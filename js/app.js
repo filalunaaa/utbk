@@ -2228,7 +2228,12 @@ function renderTombolEditSoal(s) {
   const baris = document.querySelector('#kuis .baris-info');
   if (!baris) return;
   let btn = $('btn-edit-soal-aktif');
-  const boleh = !!(ADMIN && s && Object.prototype.hasOwnProperty.call(DefaultSoal.urutan, String(s.id)));
+  // Gunakan sumber yang dicatat saat sesi dimulai. Ini lebih andal daripada
+  // hanya memeriksa ID, terutama ketika daftar soal bawaan dimuat bertahap.
+  const indeksAktif = sesi && sesi.aktif && sesi.soal[sesi.i] === s ? sesi.i : -1;
+  const dariSesiBawaan = indeksAktif >= 0 && sesi.sumberSoal && sesi.sumberSoal[indeksAktif] === 'bawaan';
+  const dariBankBawaan = Object.prototype.hasOwnProperty.call(DefaultSoal.urutan, String(s && s.id));
+  const boleh = !!(ADMIN && s && (dariSesiBawaan || dariBankBawaan));
   if (!boleh) { if (btn) btn.remove(); return; }
   if (!btn) {
     btn = document.createElement('button');
@@ -2323,7 +2328,10 @@ function bukaEditorSoalLive() {
   const s = soalPaketTarget ? soalPaketTarget.soal : (soalLaporanTarget || soalEditorTarget ||
     (sesi && sesi.aktif ? sesi.soal[sesi.i] : null));
 
-  if (!s || (!soalPaketTarget && !Object.prototype.hasOwnProperty.call(DefaultSoal.urutan, String(s.id)))) return;
+  const indeksAktif = sesi && sesi.aktif && sesi.soal[sesi.i] === s ? sesi.i : -1;
+  const dariSesiBawaan = indeksAktif >= 0 && sesi.sumberSoal && sesi.sumberSoal[indeksAktif] === 'bawaan';
+  const dariBankBawaan = s && Object.prototype.hasOwnProperty.call(DefaultSoal.urutan, String(s.id));
+  if (!s || (!soalPaketTarget && !dariSesiBawaan && !dariBankBawaan)) return;
 
   buatEditorSoalLive();
   editorSoalLiveFokus = document.activeElement;
