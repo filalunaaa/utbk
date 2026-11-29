@@ -21,4 +21,4 @@ Ringkasan tersedia di `results/results_v3_sx2_summary.txt`. Pada kondisi null, v
 
 ## Kelengkapan artefak
 
-ZIP sumber tidak memuat seluruh data mentah/antara yang diperlukan untuk menjalankan ulang setiap eksperimen. Beberapa skrip yang disalin juga memiliki dependensi pada file yang tidak ada di ZIP (misalnya `eap.ts`, `core_prod.ts`, atau `sx2.ts` pada sebagian harness). Karena itu folder ini adalah dokumentasi hasil dan skrip parsial, bukan paket reproduksi penuh.
+Branch ini belum memuat seluruh isi folder `docs/irt-validation/` dari ZIP. Berkas yang belum disalin ke branch: `scripts/core_prod.ts`, `scripts/sx2.ts`, `scripts/test_patch.mjs`, `scripts/v1_stress.mjs`, `scripts/v2_analyze.py`, `scripts/v2_mc.mjs`, `scripts/v3_analyze.py`, `scripts/v3_sx2_mc.mjs`, `scripts/v3_variant.py`, serta `results/v1_results.json`, `results/v1_stress_results.json`, `results/v2_results.json`, dan `results/v3_results.json`. Selain itu, `eap_test.mjs` merujuk `eap.ts`, tetapi file tersebut memang tidak ada dalam ZIP. Direktori `raw/` dan beberapa data antara juga tidak disertakan. Karena itu folder ini adalah dokumentasi dan skrip parsial, bukan paket reproduksi penuh.
