@@ -2627,7 +2627,7 @@ function hasilRinci(soal, jawab, poin, mode) {
 function hitungEAPPaketTryout(soal, jawab) {
   const mesin = window.PytagoIRTEAP;
   if (!mesin || typeof mesin.eapScore !== "function") return null;
-  const pg = soal.map((s, i) => ({ s, i })).filter(({ s }) => s.tipe === "pg");
+  const pg = soal.map((s, i) => ({ s, i })).filter(({ s }) => tipeSoal(s) === "pg");
   if (!pg.length || pg.some(({ s }) => !Number.isFinite(s.irt_a) || !Number.isFinite(s.irt_b))) return null;
   const responses = pg.map(({ s, i }) => {
     const raw = jawab[i];
