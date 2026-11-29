@@ -372,8 +372,10 @@ async function fetchAllAttempts(admin: any, packageId: string) {
   const rows: any[] = [];
   const seen = new Set<string>();
   let expected: number | null = null;
+  let offset = 0;
+  let completed = false;
   for (let page = 0; page < MAX_PAGES; page++) {
-    const from = rows.length;
+    const from = offset;
     const { data, error, count } = await admin
       .from("tryout_hasil")
       .select("id,user_id,jawaban,waktu_selesai,status", page === 0 ? { count: "exact" } : undefined)
@@ -385,13 +387,23 @@ async function fetchAllAttempts(admin: any, packageId: string) {
     if (error) return { error: error.message as string };
     if (page === 0) expected = typeof count === "number" ? count : null;
     const batch = data || [];
+    offset += batch.length;
     for (const row of batch) {
       if (seen.has(row.id)) continue;
       seen.add(row.id);
       rows.push(row);
     }
-    if (batch.length === 0) break;
-    if (expected !== null ? rows.length >= expected : batch.length < PAGE_SIZE) break;
+    if (batch.length === 0) {
+      completed = true;
+      break;
+    }
+    if (expected !== null ? rows.length >= expected : batch.length < PAGE_SIZE) {
+      completed = true;
+      break;
+    }
+  }
+  if (!completed) {
+    return { error: "Pagination mencapai batas maksimum " + MAX_PAGES + " halaman tanpa dapat memverifikasi seluruh respons. Ulangi kalibrasi." };
   }
   if (expected !== null && rows.length < expected) {
     return { error: "Jumlah respons yang terambil (" + rows.length + ") kurang dari jumlah di basis data (" + expected + "). Ulangi kalibrasi." };
