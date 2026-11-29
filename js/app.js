@@ -2625,6 +2625,7 @@ function hasilRinci(soal, jawab, poin, mode) {
     <p class="label">Akurasi per mata pelajaran</p>${baris}`;
 }
 function hitungEAPPaketTryout(soal, jawab) {
+  if (!soal.some((s) => Number.isFinite(s.irt_a) && Number.isFinite(s.irt_b))) return null;
   const mesin = window.PytagoIRTEAP;
   if (!mesin || typeof mesin.eapScore !== "function") return null;
   const pg = soal.map((s, i) => ({ s, i })).filter(({ s }) => tipeSoal(s) === "pg");
@@ -2727,8 +2728,16 @@ async function selesai() {
   $('persen').textContent = `Nilai ${Math.round((poin / soal.length) * 100)}%`;
   $('waktu').textContent = mode === 'tryout' ? `Waktu pengerjaan: ${format(durasi)}` : '';
   hasilRinci(soal, jawab, poin, mode);
-  const eapTryout = paketTryoutPreview ? hitungEAPPaketTryout(soal, jawab) : null;
-  if (eapTryout) {
+  let eapTryout = null;
+  if (paketTryoutPreview) {
+    try {
+      eapTryout = hitungEAPPaketTryout(soal, jawab);
+    } catch (err) {
+      console.warn('Perhitungan EAP tryout gagal; proses hasil tetap dilanjutkan:', err);
+      eapTryout = null;
+    }
+  }
+  if (ADMIN && eapTryout) {
     $('hasil-ket').textContent += ' · θ EAP ' + eapTryout.theta.toFixed(3) + ' · SE ' + eapTryout.se.toFixed(3);
   }
   renderLaporan();
