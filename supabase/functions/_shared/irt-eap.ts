@@ -19,7 +19,7 @@ export function eapScore(responses: Array<number | null>, items: ItemParam[], mi
   }
   if (used < minItems) return { status: "unavailable" as const, reason: "butir_terjawab_kurang", used };
   const m = Math.max(...logs), w = logs.map((l) => Math.exp(l - m)), s = w.reduce((a, b) => a + b, 0);
-  const post = w.map((x) => Math.exp(x - m) / s);
+  const post = w.map((x) => x / s);
   const theta = post.reduce((a, p, q) => a + p * NODES[q], 0);
   const sd = Math.sqrt(post.reduce((a, p, q) => a + p * (NODES[q] - theta) ** 2, 0));
   return { status: "computed" as const, theta, se: sd, used };
