@@ -1437,7 +1437,7 @@ async function mulaiTryoutPaket(id, nama, durasi) {
   const menit = Math.max(1, Number(durasi) || 20);
   if (!(await konfirmasiMulaiTryout(nama, menit, ADMIN))) return;
   try {
-    const rows = await rest('tryout_soal?select=id,nomor_soal,kategori,tipe_soal,data&paket_id=eq.' + encodeURIComponent(id) + '&order=nomor_soal.asc');
+    const rows = await rest('tryout_soal?select=id,nomor_soal,kategori,tipe_soal,data,irt_a,irt_b&paket_id=eq.' + encodeURIComponent(id) + '&order=nomor_soal.asc');
     if (!Array.isArray(rows) || !rows.length) throw new Error('Soal dalam paket belum tersedia.');
     const soal = rows.map((r) => {
       // Kolom data lama tersimpan sebagai JSON string di sebagian paket, bukan object JSON langsung.
@@ -1450,6 +1450,8 @@ async function mulaiTryoutPaket(id, nama, durasi) {
         mataPelajaran: dataSoal.mataPelajaran || r.kategori || 'PK',
         topik: dataSoal.topik || (r.kategori === 'PM' ? 'Tryout PM' : 'Tryout PK'),
         tipe: tipeNormal,
+        irt_a: r.irt_a == null ? null : Number(r.irt_a),
+        irt_b: r.irt_b == null ? null : Number(r.irt_b),
         sumber: 'tryout-paket'
       };
     });
@@ -2622,7 +2624,22 @@ function hasilRinci(soal, jawab, poin, mode) {
     <div class="legenda besar"><span><i class="seg-benar"></i>Benar ${benar}</span><span>Parsial ${parsial}</span><span><i class="seg-salah"></i>Salah ${salah}</span><span><i class="seg-kosong"></i>Kosong ${kosong}</span></div>
     <p class="label">Akurasi per mata pelajaran</p>${baris}`;
 }
-async function simpanHasilTryoutPaket(soal, jawab, poin, benar, mulai, durasi) {
+function hitungEAPPaketTryout(soal, jawab) {
+  const mesin = window.PytagoIRTEAP;
+  if (!mesin || typeof mesin.eapScore !== "function") return null;
+  const pg = soal.map((s, i) => ({ s, i })).filter(({ s }) => s.tipe === "pg");
+  if (!pg.length || pg.some(({ s }) => !Number.isFinite(s.irt_a) || !Number.isFinite(s.irt_b))) return null;
+  const responses = pg.map(({ s, i }) => {
+    const raw = jawab[i];
+    const kosong = raw === null || raw === undefined || raw === "" || (Array.isArray(raw) && raw.length === 0);
+    return kosong ? null : (jawabBenar(s, raw) ? 1 : 0);
+  });
+  const items = pg.map(({ s }) => ({ a: s.irt_a, b: s.irt_b }));
+  const hasil = mesin.eapScore(responses, items, 5);
+  return hasil && hasil.status === "computed" ? hasil : null;
+}
+
+async function simpanHasilTryoutPaket(soal, jawab, poin, benar, mulai, durasi, eap = null) {
   const akun = AkunApp.sesi();
   if (!akun || !akun.user_id) throw new Error('Sesi akun tidak tersedia; respons belum dapat disimpan.');
   const paketId = sesi && sesi.paketTryoutId;
@@ -2650,25 +2667,40 @@ async function simpanHasilTryoutPaket(soal, jawab, poin, benar, mulai, durasi) {
     }
   });
 
-  await rest('tryout_hasil', {
-    method: 'POST',
-    prefer: 'return=minimal',
-    body: {
-      paket_id: paketId,
-      user_id: akun.user_id,
-      jawaban: jawabanPerSoal,
-      skor: poin,
-      jumlah_benar: benar,
-      jumlah_salah: Math.max(0, soal.length - benar - kosong),
-      skor_pk: ringkas.PK.skor,
-      skor_pm: ringkas.PM.skor,
-      benar_pk: ringkas.PK.benar,
-      benar_pm: ringkas.PM.benar,
-      waktu_mulai: new Date(mulai).toISOString(),
-      waktu_selesai: new Date().toISOString(),
-      status: 'selesai'
-    }
-  });
+  const payload = {
+    paket_id: paketId,
+    user_id: akun.user_id,
+    jawaban: jawabanPerSoal,
+    skor: poin,
+    jumlah_benar: benar,
+    jumlah_salah: Math.max(0, soal.length - benar - kosong),
+    skor_pk: ringkas.PK.skor,
+    skor_pm: ringkas.PM.skor,
+    benar_pk: ringkas.PK.benar,
+    benar_pm: ringkas.PM.benar,
+    waktu_mulai: new Date(mulai).toISOString(),
+    waktu_selesai: new Date().toISOString(),
+    status: 'selesai'
+  };
+  if (eap && eap.status === 'computed') {
+    payload.irt_theta = eap.theta;
+    payload.irt_se = eap.se;
+    payload.irt_eap_used = eap.used;
+  }
+  try {
+    await rest('tryout_hasil', { method: 'POST', prefer: 'return=minimal', body: payload });
+    return { eapPersisted: !!(eap && eap.status === 'computed') };
+  } catch (err) {
+    const pesan = String(err && err.message || err);
+    const kolomIRTBelumAda = /irt_theta|irt_se|irt_eap_used|schema cache/i.test(pesan);
+    if (!eap || eap.status !== 'computed' || !kolomIRTBelumAda) throw err;
+    delete payload.irt_theta;
+    delete payload.irt_se;
+    delete payload.irt_eap_used;
+    await rest('tryout_hasil', { method: 'POST', prefer: 'return=minimal', body: payload });
+    console.warn('EAP dihitung, tetapi kolom penyimpanan IRT belum tersedia. Respons dasar tetap tersimpan.');
+    return { eapPersisted: false };
+  }
 }
 
 async function selesai() {
@@ -2695,11 +2727,16 @@ async function selesai() {
   $('persen').textContent = `Nilai ${Math.round((poin / soal.length) * 100)}%`;
   $('waktu').textContent = mode === 'tryout' ? `Waktu pengerjaan: ${format(durasi)}` : '';
   hasilRinci(soal, jawab, poin, mode);
+  const eapTryout = paketTryoutPreview ? hitungEAPPaketTryout(soal, jawab) : null;
+  if (eapTryout) {
+    $('hasil-ket').textContent += ' · θ EAP ' + eapTryout.theta.toFixed(3) + ' · SE ' + eapTryout.se.toFixed(3);
+  }
   renderLaporan();
   if (paketTryoutPreview && !ADMIN) {
     try {
-      await simpanHasilTryoutPaket(soal, jawab, poin, benar, sesi.mulai, durasi);
+      const infoSimpan = await simpanHasilTryoutPaket(soal, jawab, poin, benar, sesi.mulai, durasi, eapTryout);
       $('hasil-ket').textContent += ' · Respons tersimpan';
+      if (eapTryout && !infoSimpan.eapPersisted) $('hasil-ket').textContent += ' · EAP belum tersimpan ke kolom khusus';
     } catch (err) {
       console.error('Respons Tryout gagal disimpan untuk kalibrasi IRT:', err);
       $('hasil-ket').textContent += ' · Respons belum tersimpan ke server';
