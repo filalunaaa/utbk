@@ -135,7 +135,7 @@
     var lv=['mudah','sedang','sulit'].map(function(k){var a=E.filter(function(e){return e.lv===k});if(!a.length)return '';var b=a.filter(function(e){return !e.k&&e.b}).length,ac=Math.round(b/a.length*100);
       return '<div class="st-lv"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><div class="progress" role="progressbar" aria-valuenow="'+ac+'" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:'+ac+'%"></div></div><b>'+ac+'% <small>('+a.length+')</small></b></div>'}).join('');
     if(lv)h+='<p class="label" style="margin-bottom:4px">Akurasi per tingkat kesulitan</p>'+lv;
-    return h+'<p class="mt-info-bawah">Dihitung dari riwayat terbaru (maks. 600 percobaan). Angka dalam kurung adalah jumlah percobaan.</p></div>'}
+    return h+'</div>'}
   function tglKey(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
   function lukisStat(n){var el=$('st-grafik');if(!el||!n)return;var E=entriNode(n);if(!E.length){el.innerHTML='';return}
     var per={};E.forEach(function(e){var k=tglKey(new Date(e.t)),o=per[k]||(per[k]={n:0,b:0});o.n++;if(!e.k&&e.b)o.b++});
@@ -170,14 +170,13 @@
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
     var h='<button type="button" class="mt-balik" id="mt-balik">&lsaquo; Kembali ke daftar materi</button><div class="card"><div class="mt-crumb">'+crumbHTML(n)+'</div>'
       +'<h3 class="mt-judul">'+esc(n.nama)+(n.rel?'<span class="mt-rel">'+REL[n.rel]+'</span>':'')+'<span class="mt-badge st-'+u.status+'">'+STATUS[u.status]+'</span></h3>'
-      +'<p class="mt-desk">'+esc(deskripsi(n))+'</p>'
       +'<div class="mt-metrik">'+(ntop!==null?'<div><b>'+ntop+'</b><span>Topik</span></div>':'')+(nsub!==null?'<div><b>'+nsub+'</b><span>Subtopik</span></div>':'')
       +'<div><b>'+u.soal+'</b><span>Soal tersedia</span></div><div><b>'+u.uniq+' / '+u.soal+'</b><span>Soal unik dikerjakan</span></div><div><b>'+u.n+'</b><span>Percobaan (termasuk pengulangan)</span></div><div><b>'+(u.n?u.acc+'%':'–')+'</b><span>Akurasi percobaan</span></div></div>'
       +(u.soal?'<div class="mt-prog"><span>Cakupan soal</span><div class="progress" role="progressbar" aria-valuenow="'+u.cov+'" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:'+u.cov+'%"></div></div><b>'+u.cov+'%</b></div>':'')
       +'<p class="mt-alasan"><b>'+STATUS[u.status]+'.</b> '+esc(alasan(u))+'</p>'
       +distribusi(n)
       +(u.soal?'<button type="button" class="btn btn-primary" id="mt-latih">Mulai Latihan</button>':'<button type="button" class="btn btn-primary" disabled>Mulai Latihan</button><p class="muted" style="margin:8px 0 0">'+(n.type==='sub'?'Belum ada soal yang ditandai untuk subtopik ini.':'Belum ada soal yang terhubung ke materi ini.')+'</p>')
-      +'<p class="mt-info-bawah">Statistik dihitung dari riwayat terbaru (maks. 600 percobaan). Struktur materi disusun Nalarine, bukan kisi-kisi resmi SNPMB.</p></div>';
+      +'</div>';
     h+=statCard(n);
     var kids=anakDari(n);
     if(kids.length){h+='<div class="card"><b>'+(n.type==='subtes'?'Progres per rumpun':n.type==='rumpun'?'Progres per topik':'Progres per subtopik')+'</b><ul class="mt-daftar">'+kids.map(function(k){var kk=ukur(k);
