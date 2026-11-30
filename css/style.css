@@ -1976,7 +1976,6 @@ body, body *, body *::before, body *::after{font-family:"Plus Jakarta Sans",syst
   #pilih-mapel.pilihan.seg-r .chip span{width:auto !important;padding:0 20px}
   #pilih-mapel + .seg-ket{margin-top:8px}
 }
-#flt-setup{margin-top:10px}
 /* ===== Atur Latihan: pilihan mata pelajaran (revisi: ramping dan teks di tengah) =====
    Menggantikan blok sebelumnya; cukup ditempel di paling bawah css/style.css. */
 #pilih-mapel.pilihan.seg-r{display:inline-flex !important;align-items:center;width:fit-content !important;max-width:100%;gap:3px;padding:3px;box-sizing:border-box}
@@ -1988,7 +1987,6 @@ body, body *, body *::before, body *::after{font-family:"Plus Jakarta Sans",syst
   #pilih-mapel.pilihan.seg-r .chip span{width:auto !important;padding:0 18px !important}
   #pilih-mapel + .seg-ket{margin-top:8px}
 }
-#flt-setup{margin-top:10px}
 /* icon hapus */
 .koleksi-hapus-icon {
   width: 38px;
