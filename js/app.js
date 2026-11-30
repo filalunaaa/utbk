@@ -5507,24 +5507,19 @@ function renderRekomendasi() {
   const daftar = [...new Set(semua.map(namaTopikResmi))].map((nama) => {
     const x = d.topik[nama] || { total: 0, benar: 0 };
     const pct = x.total ? Math.round((x.benar / x.total) * 100) : null;
-    let kat, judul, saran, urut;
+    let kat, judul, urut;
     if (x.total === 0) {
       kat = 'belum'; judul = 'Belum pernah dilatih'; urut = 2;
-      saran = 'Mulai dengan 5 soal untuk mengetahui kemampuanmu di topik ini.';
     } else if (x.total < 3) {
       kat = 'sedikit'; judul = 'Data masih sedikit'; urut = 3;
-      saran = 'Kerjakan beberapa soal lagi supaya hasilnya lebih akurat.';
     } else if (pct < 60) {
       kat = 'tinggi'; judul = 'Prioritas tinggi'; urut = 0;
-      saran = 'Baca pembahasan soal yang salah, lalu latihan 5 soal lagi.';
     } else if (pct < 80) {
       kat = 'sedang'; judul = 'Perlu latihan'; urut = 1;
-      saran = 'Sudah cukup baik. Latihan lagi supaya nilainya stabil.';
     } else {
       kat = 'baik'; judul = 'Sudah baik'; urut = 4;
-      saran = 'Pertahankan dengan latihan ringan secara berkala.';
     }
-    return { nama, mapel: mapelDari[nama] || '', total: x.total, pct, kat, judul, saran, urut };
+    return { nama, mapel: mapelDari[nama] || '', total: x.total, pct, kat, judul, urut };
   }).sort((a, b) => a.urut - b.urut || (a.pct ?? 0) - (b.pct ?? 0));
 
   const jml = (...k) => daftar.filter((r) => k.includes(r.kat)).length;
