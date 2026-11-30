@@ -4458,3 +4458,95 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #setup .setup-kolom > .card {
   padding-top: 0 !important;
 }
+
+
+/* Ringkasan sesi: tampilkan nama topik dan subtopik dalam hierarki yang tetap ringkas. */
+#setup .ringkas-baris-topik {
+  display: block;
+}
+#setup .ringkas-baris-topik > span {
+  display: block;
+  margin-bottom: 7px;
+}
+#setup .ringkas-topik-konten,
+#setup .ringkas-topik-detail {
+  min-width: 0;
+}
+#setup .ringkas-topik-daftar {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#setup .ringkas-topik-item {
+  min-width: 0;
+}
+#setup .ringkas-topik-item strong {
+  display: block;
+  color: var(--text);
+  font-size: .84rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#setup .ringkas-topik-item > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .77rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#setup .ringkas-topik-kosong {
+  display: block;
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 400;
+}
+#setup .ringkas-topik-detail > summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+}
+#setup .ringkas-topik-detail > summary::-webkit-details-marker {
+  display: none;
+}
+#setup .ringkas-topik-pratinjau {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#setup .ringkas-topik-lihat,
+#setup .ringkas-topik-tutup {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--primary);
+  font-size: .78rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+#setup .ringkas-topik-tutup {
+  display: none;
+}
+#setup .ringkas-topik-detail[open] .ringkas-topik-pratinjau,
+#setup .ringkas-topik-detail[open] .ringkas-topik-lihat {
+  display: none;
+}
+#setup .ringkas-topik-detail[open] .ringkas-topik-tutup {
+  display: inline-block;
+}
+#setup .ringkas-topik-daftar-lengkap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+#setup .ringkas-topik-detail > summary:focus-visible {
+  outline: 2px solid var(--focus, #166FFB);
+  outline-offset: 3px;
+}
