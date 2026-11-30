@@ -128,3 +128,7 @@ The semantic CSS custom properties in the final **EDITORIAL ACADEMIC WORKSPACE**
 ## Verification scope
 
 This pass changes presentation assets only: `index.html` font/cache references, `css/style.css`, and this document. It must not change `js/app.js`, `js/ui-components.js`, backend functions, database schema, authentication, scoring, IRT, or answer persistence.
+
+
+### Dashboard metrics
+The dashboard summary (`#kartu-ringkasan`) is a compact three-column metric rail, not a set of bordered tiles or a table. It uses transparent surfaces, no vertical dividers, tabular numerals, restrained spacing, and only top/bottom hairline rules. On narrow screens it keeps three readable columns with compact vertical rhythm. Metric values remain clickable for opening full statistics; preserve focus-visible behavior and dark-theme contrast.
