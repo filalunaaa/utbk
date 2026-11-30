@@ -106,7 +106,7 @@ Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial 
 ## Component behavior and states
 
 - Buttons: compact, rectangular, navy primary; white outlined secondary.
-- Choice controls and segmented controls: flat text choices with an underline for selection. No filled capsule background.
+- All choice/filter menus use one shared treatment: flat text choices on a quiet baseline, with a navy underline for the selected option. This applies to segmented controls, filter rows, radio/checkbox choice chips, topic selectors, and statistics filters. No outlined button boxes or filled capsules. Primary action buttons and quiz answer choices remain distinct.
 - Inputs/select triggers: square corners, thin border, visible focus outline.
 - Badges: small rectangular status labels; only show when the status adds meaning.
 - Navigation: quiet inactive labels and a narrow navy active indicator.
