@@ -3661,3 +3661,34 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     padding: 2px 0 !important;
   }
 }
+
+
+/* Dashboard right rail: keep learning actions and education news together.
+   This prevents the news panel from being pushed down by the tall progress chart. */
+#menu > .dash-rail {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  min-width: 0;
+  gap: 22px;
+}
+#menu > .dash-rail > #mulai-belajar,
+#menu > .dash-rail > #kartu-berita {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+@media (min-width: 1100px) {
+  #menu { grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr); }
+  #menu > #kartu-hitung { grid-column: 1; grid-row: 2; }
+  #menu > #kartu-ringkasan { grid-column: 2; grid-row: 2; }
+  #menu > #kartu-grafik { grid-column: 1; grid-row: 3; }
+  #menu > .dash-rail { grid-column: 2; grid-row: 3; }
+  #menu > #kartu-perkuat { grid-column: 1; grid-row: 4; }
+}
+@media (max-width: 899px) {
+  #menu > .dash-rail { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  #menu > .dash-rail { gap: 18px; }
+}
