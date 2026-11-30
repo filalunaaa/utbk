@@ -3354,3 +3354,67 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Dashboard chart controls: editorial text tabs with an underline indicator.
+   These are navigation-like view selectors, not boxed segmented buttons. */
+#kartu-grafik .gr-ctrl{
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px 28px;
+  margin:14px 0 8px;
+}
+#kartu-grafik .gr-ctrl .seg{
+  display:inline-flex;
+  align-items:stretch;
+  flex:0 0 auto;
+  gap:22px;
+  max-width:100%;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#kartu-grafik .gr-ctrl .seg button{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:0 1px 9px;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:0;
+  background:transparent;
+  color:#647184;
+  font:inherit;
+  font-size:.84rem;
+  font-weight:500;
+  white-space:nowrap;
+  box-shadow:none;
+  transition:color .14s ease,border-color .14s ease;
+}
+#kartu-grafik .gr-ctrl .seg button:hover:not([aria-pressed="true"]){
+  color:var(--primary);
+  background:transparent;
+}
+#kartu-grafik .gr-ctrl .seg button[aria-pressed="true"]{
+  border:0;
+  border-bottom:2px solid var(--primary);
+  border-radius:0;
+  background:transparent;
+  color:var(--primary);
+  font-weight:650;
+  box-shadow:none;
+}
+#kartu-grafik .gr-ctrl .seg button:focus-visible{
+  outline:2px solid var(--pytago-focus);
+  outline-offset:3px;
+}
+@media(max-width:600px){
+  #kartu-grafik .gr-ctrl{gap:12px 22px}
+  #kartu-grafik .gr-ctrl .seg{gap:18px;flex:0 0 auto;width:auto}
+  #kartu-grafik .gr-ctrl .seg button{flex:0 0 auto;padding-inline:1px}
+}
