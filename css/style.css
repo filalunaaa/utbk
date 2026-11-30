@@ -3618,3 +3618,46 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     min-height:68px!important;
   }
 }
+
+
+/* Dashboard metrics: intrinsic-height strip on every viewport. */
+#menu > #kartu-ringkasan,
+#kartu-ringkasan.sum-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-self: start !important;
+  align-content: start !important;
+  align-items: start !important;
+  height: fit-content !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding-block: 12px !important;
+  margin-block: 0 !important;
+  gap: 0 20px !important;
+}
+#kartu-ringkasan > .sum-card {
+  align-self: start !important;
+  justify-content: flex-start !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  gap: 4px !important;
+}
+#kartu-ringkasan > .sum-card b {
+  line-height: 1.15 !important;
+}
+#kartu-ringkasan > .sum-card > span:last-child {
+  line-height: 1.25 !important;
+}
+@media (max-width: 480px) {
+  #menu > #kartu-ringkasan,
+  #kartu-ringkasan.sum-grid {
+    padding-block: 10px !important;
+    gap: 0 12px !important;
+  }
+  #kartu-ringkasan > .sum-card {
+    min-height: 0 !important;
+    padding: 2px 0 !important;
+  }
+}
