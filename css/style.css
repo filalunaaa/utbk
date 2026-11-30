@@ -3826,7 +3826,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     inset: auto !important;
     grid-area: auto !important;
     align-self: start !important;
-    margin-top: 0 !important;
+    margin-top: -40px !important;
     transform: none !important;
   }
   #menu > .dash-rail > #mulai-belajar { padding-top: 0 !important; }
