@@ -4392,3 +4392,22 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   color: #fff !important;
   border-color: var(--primary-dark) !important;
 }
+
+/* Android dashboard reading order: recommendation before news, news last. */
+@media (max-width: 600px) {
+  #menu > .dash-summary-rail > .dash-rail {
+    display: contents !important;
+  }
+  #menu > .dash-summary-rail > .dash-rail > #mulai-belajar {
+    order: 4 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #menu > #kartu-perkuat {
+    order: 5 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #menu > .dash-summary-rail > .dash-rail > #kartu-berita {
+    order: 6 !important;
+    grid-column: 1 / -1 !important;
+  }
+}
