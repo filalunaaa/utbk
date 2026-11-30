@@ -3831,3 +3831,103 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
   #menu > .dash-rail > #mulai-belajar { padding-top: 0 !important; }
 }
+
+
+/* Dashboard correction: stack metrics, learning actions, and news in the right rail.
+   The rail is anchored directly below the metric strip; it does not wait for the
+   tall countdown card or the left progress chart to finish. */
+@media (min-width: 1100px) {
+  #menu {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr) !important;
+    grid-template-areas: none !important;
+    grid-auto-flow: row !important;
+    align-items: start !important;
+    align-content: start !important;
+    row-gap: 22px !important;
+    column-gap: 30px !important;
+  }
+  #menu > .dash-head {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+  #menu > #kartu-hitung {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  #menu > .dash-summary-rail {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    position: relative !important;
+    display: block !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  #menu > .dash-summary-rail > #kartu-ringkasan {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #menu > .dash-summary-rail > .dash-rail {
+    position: absolute !important;
+    top: calc(100% + 16px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 18px !important;
+  }
+  #menu > .dash-summary-rail > .dash-rail > #mulai-belajar,
+  #menu > .dash-summary-rail > .dash-rail > #kartu-berita {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  #menu > #kartu-grafik {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+  #menu > #kartu-perkuat {
+    grid-column: 1 !important;
+    grid-row: 4 !important;
+  }
+}
+
+/* Keep the original single-column reading order on tablet and mobile. */
+@media (max-width: 1099px) {
+  #menu > .dash-summary-rail {
+    display: contents !important;
+  }
+  #menu > .dash-summary-rail > #kartu-ringkasan {
+    order: 2 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #menu > #kartu-grafik {
+    order: 3 !important;
+    grid-column: 1 / -1 !important;
+  }
+  #menu > .dash-summary-rail > .dash-rail {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    order: 4 !important;
+    grid-column: 1 / -1 !important;
+    gap: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #menu > #kartu-perkuat {
+    order: 5 !important;
+    grid-column: 1 / -1 !important;
+  }
+}
