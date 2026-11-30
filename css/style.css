@@ -4329,3 +4329,32 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Detail riwayat — perubahan statistik disusun sebagai daftar komparatif. */
+#riwayatdetail .sx-perubahan{margin-top:20px;padding:22px clamp(16px,3vw,26px);min-width:0}
+#riwayatdetail .sx-perubahan-kepala{padding-bottom:14px;border-bottom:1px solid var(--border)}
+#riwayatdetail .sx-perubahan-kepala h3{margin:0;color:var(--text);font-size:1.08rem}
+#riwayatdetail .sx-perubahan-kepala p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+#riwayatdetail .ub-grup{margin-top:18px;min-width:0}
+#riwayatdetail .ub-grup h4{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px;padding-bottom:7px;border-bottom:1px solid var(--border);font-size:.9rem;font-weight:700}
+#riwayatdetail .ub-grup h4 small{color:var(--muted);font-size:.75rem;font-weight:500}
+#riwayatdetail .ub-grup.naik h4{color:var(--benar)}
+#riwayatdetail .ub-grup.turun h4{color:var(--salah)}
+#riwayatdetail .ub-grup.tetap h4,#riwayatdetail .ub-grup.baru h4,#riwayatdetail .ub-grup.netral h4{color:var(--text)}
+#riwayatdetail .ub-chips{display:block;min-width:0}
+#riwayatdetail .ubah{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,auto) minmax(76px,auto);align-items:center;gap:12px;width:100%;min-width:0;padding:9px 2px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;font-size:.84rem}
+#riwayatdetail .ubah-nama{min-width:0;color:var(--text);font-weight:600;overflow-wrap:anywhere}
+#riwayatdetail .ubah-rentang{color:var(--muted);font-family:"IBM Plex Mono",Consolas,monospace;font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#riwayatdetail .ubah-delta{justify-self:end;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#riwayatdetail .ubah.naik .ubah-delta{color:var(--benar)}
+#riwayatdetail .ubah.turun .ubah-delta{color:var(--salah)}
+#riwayatdetail .ubah.tetap .ubah-delta{color:var(--muted)}
+#riwayatdetail .ubah.baru .ubah-delta{color:var(--accent)}
+@media(max-width:600px){
+ #riwayatdetail .sx-perubahan{padding:18px 15px}
+ #riwayatdetail .ubah{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px;padding:10px 1px}
+ #riwayatdetail .ubah-nama{grid-column:1;grid-row:1;font-size:.83rem}
+ #riwayatdetail .ubah-delta{grid-column:2;grid-row:1}
+ #riwayatdetail .ubah-rentang{grid-column:1/-1;grid-row:2;font-size:.74rem}
+}
