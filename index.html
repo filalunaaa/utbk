@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=20261130-raise-entire-learning-rail-8">
+<link rel="stylesheet" href="css/style.css?v=20261130-dashboard-summary-stack-9">
 <script>
 window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] } };
 </script>
@@ -103,7 +103,20 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
       <div class="dash-aksi"><button type="button" class="dash-gear" id="dash-pengaturan" aria-label="Buka pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="avatar dash-avatar" id="dash-avatar" aria-label="Buka profil">?</button></div>
     </header>
     <div class="card hero" id="kartu-hitung"></div>
-    <div class="sum-grid" id="kartu-ringkasan"></div>
+    <div class="dash-summary-rail">
+      <div class="sum-grid" id="kartu-ringkasan"></div>
+      <div class="dash-rail">
+        <section id="mulai-belajar" aria-labelledby="jdl-mulai">
+          <div class="sec-head"><h2 id="jdl-mulai">Mulai Belajar</h2><span class="sec-aksi"><button type="button" class="btn btn-secondary btn-kecil" id="btn-materi">Jelajahi materi</button><button type="button" class="btn btn-secondary btn-kecil" id="btn-ke-setup">Atur sesi lengkap</button></span></div>
+          <div class="qa-grid">
+            <button type="button" class="qa" data-qa="latihan"><span class="qa-ik"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><b>Latihan</b><span>Latihan soal dengan pembahasan langsung.</span></button>
+            <button type="button" class="qa" data-qa="tryout"><span class="qa-ik"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Tryout</b><span>Ikuti simulasi ujian dalam paket khusus.</span></button>
+            <button type="button" class="qa" data-qa="bank"><span class="qa-ik"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19"/></svg></span><b>Bank Soal</b><span>Jelajahi koleksi soal dan pembelajaran.</span></button>
+          </div>
+        </section>
+        <div class="card" id="kartu-berita"></div>
+      </div>
+    </div>
     <div class="card" id="kartu-grafik">
       <div class="gr-head"><div><h2>Perkembangan Belajar</h2><p class="muted">Lihat bagaimana progres belajarmu berkembang.</p></div></div>
       <div class="gr-ctrl">
@@ -111,17 +124,6 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
         <div class="seg" role="group" aria-label="Metrik" id="gr-metrik"><button type="button" data-m="jumlah" aria-pressed="true">Soal Dikerjakan</button><button type="button" data-m="akurasi" aria-pressed="false">Akurasi</button></div>
       </div>
       <div id="grafik" class="grafik"></div>
-    </div>
-    <div class="dash-rail">
-    <section id="mulai-belajar" aria-labelledby="jdl-mulai">
-      <div class="sec-head"><h2 id="jdl-mulai">Mulai Belajar</h2><span class="sec-aksi"><button type="button" class="btn btn-secondary btn-kecil" id="btn-materi">Jelajahi materi</button><button type="button" class="btn btn-secondary btn-kecil" id="btn-ke-setup">Atur sesi lengkap</button></span></div>
-      <div class="qa-grid">
-        <button type="button" class="qa" data-qa="latihan"><span class="qa-ik"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><b>Latihan</b><span>Latihan soal dengan pembahasan langsung.</span></button>
-        <button type="button" class="qa" data-qa="tryout"><span class="qa-ik"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Tryout</b><span>Ikuti simulasi ujian dalam paket khusus.</span></button>
-        <button type="button" class="qa" data-qa="bank"><span class="qa-ik"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19"/></svg></span><b>Bank Soal</b><span>Jelajahi koleksi soal dan pembelajaran.</span></button>
-      </div>
-    </section>
-    <div class="card" id="kartu-berita"></div>
     </div>
     <div class="card" id="kartu-perkuat"></div>
 
