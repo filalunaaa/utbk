@@ -3757,3 +3757,53 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
   #menu > * { grid-area: auto !important; grid-column: 1 / -1 !important; }
 }
+
+
+/* Final dashboard composition: a compact vertical right rail.
+   Learning and education news are adjacent, aligned beside the progress chart. */
+@media (min-width: 1100px) {
+  #menu {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr) !important;
+    grid-template-areas:
+      "head head"
+      "hero metrics"
+      "progress rail"
+      "reinforce ." !important;
+    align-items: start !important;
+    align-content: start !important;
+    row-gap: 22px !important;
+    column-gap: 30px !important;
+  }
+  #menu > .dash-head { grid-area: head !important; }
+  #menu > #kartu-hitung { grid-area: hero !important; }
+  #menu > #kartu-ringkasan { grid-area: metrics !important; }
+  #menu > #kartu-grafik { grid-area: progress !important; }
+  #menu > .dash-rail {
+    grid-area: rail !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    gap: 18px !important;
+    margin: 0 !important;
+  }
+  #menu > .dash-rail > #mulai-belajar,
+  #menu > .dash-rail > #kartu-berita {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  #menu > #kartu-perkuat { grid-area: reinforce !important; }
+}
+@media (max-width: 1099px) {
+  #menu { display: grid !important; grid-template-columns: minmax(0,1fr) !important; }
+  #menu > .dash-rail {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    grid-column: 1 / -1 !important;
+  }
+  #menu > .dash-rail > #mulai-belajar,
+  #menu > .dash-rail > #kartu-berita { margin: 0 !important; }
+}
