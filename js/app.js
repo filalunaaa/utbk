@@ -3032,21 +3032,31 @@ function renderDetailSesi() {
   if (!a) { $('rd-isi').innerHTML = kembali + '<p class="muted" style="margin-top:12px">Sesi tidak ditemukan.</p>'; return; }
   const { e, st } = a;
   const tglPenuh = new Date(e.t).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  // perubahan statistik: chip per topik, dikelompokkan naik / turun / tetap / baru
-  const chip = (t, lab) => `<div class="ubah ${t.d === null ? 'baru' : t.d > 0 ? 'naik' : t.d < 0 ? 'turun' : 'tetap'}">
-    <b class="ubah-nama">${esc(lab(t.nm))}</b>
-    <span class="ubah-rentang">${t.p0 === null ? 'Baru · ' + t.p1 + '%' : t.p0 + '% → ' + t.p1 + '%'}</span>
-    ${t.d === null ? '<span class="ubah-delta">Baru</span>' : `<strong class="ubah-delta">${t.d > 0 ? '+' : ''}${t.d} poin</strong>`}
-  </div>`;
-  const blok = (judul, kls, arr, lab = (x) => x) => (arr.length ? `<section class="ub-grup ${kls}">
-    <h4>${judul}<small>${arr.length} ${kls === 'netral' ? 'mata pelajaran' : 'topik'}</small></h4>
-    <div class="ub-chips">${arr.map((t) => chip(t, lab)).join('')}</div>
-  </section>` : '');
-  const perubahan = blok('Naik', 'naik', a.topik.filter((t) => t.d !== null && t.d > 0))
-    + blok('Turun', 'turun', a.topik.filter((t) => t.d !== null && t.d < 0))
-    + blok('Tetap', 'tetap', a.topik.filter((t) => t.d === 0))
-    + blok('Topik baru', 'baru', a.topik.filter((t) => t.d === null))
-    + (a.mapel.length > 1 ? blok('Per mata pelajaran', 'netral', a.mapel, namaMapel) : '');
+  // Perubahan statistik dalam tabel komparatif.
+  const statusPerubahan = (t) => t.d === null ? 'Baru' : t.d > 0 ? 'Naik' : t.d < 0 ? 'Turun' : 'Tetap';
+  const barisPerubahan = (t, lab) => `<tr class="sx-perubahan-baris ${t.d === null ? 'baru' : t.d > 0 ? 'naik' : t.d < 0 ? 'turun' : 'tetap'}">
+    <th scope="row"><span class="sx-perubahan-nama">${esc(lab(t.nm))}</span><span class="sx-perubahan-status">${statusPerubahan(t)}</span></th>
+    <td>${t.p0 === null ? '—' : t.p0 + '%'}</td>
+    <td>${t.p1}%</td>
+    <td class="sx-perubahan-selisih">${t.d === null ? '—' : (t.d > 0 ? '+' : '') + t.d + ' poin'}</td>
+  </tr>`;
+  const tabelPerubahan = (judul, arr, lab = (x) => x) => arr.length ? `<div class="sx-perubahan-tabel-wrap">
+    <h4>${judul}<span>${arr.length} data</span></h4>
+    <div class="sx-perubahan-scroll">
+      <table class="sx-perubahan-tabel">
+        <thead><tr><th scope="col">Topik / mata pelajaran</th><th scope="col">Sebelumnya</th><th scope="col">Sekarang</th><th scope="col">Perubahan</th></tr></thead>
+        <tbody>${arr.map((t) => barisPerubahan(t, lab)).join('')}</tbody>
+      </table>
+    </div>
+  </div>` : '';
+  const topikUrut = [
+    ...a.topik.filter((t) => t.d !== null && t.d > 0),
+    ...a.topik.filter((t) => t.d !== null && t.d < 0),
+    ...a.topik.filter((t) => t.d === 0),
+    ...a.topik.filter((t) => t.d === null)
+  ];
+  const perubahan = tabelPerubahan('Perubahan per topik', topikUrut)
+    + (a.mapel.length > 1 ? tabelPerubahan('Per mata pelajaran', a.mapel, namaMapel) : '');
   const daftar = daftarItem(e, peta, rdState.m);
   const hitung = { semua: daftar.length, benar: 0, parsial: 0, salah: 0, kosong: 0 };
   daftar.forEach((o) => hitung[o.s0]++);
