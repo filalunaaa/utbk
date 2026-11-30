@@ -5162,7 +5162,7 @@ function dataGrafik() {
     if (x.t < awal.getTime()) { kumN++; kumB = tambahSkor(kumB, skorRiwayat(x)); }
   });
   const pts = [];
-  for (const d of new Date(awal); d <= hariIni; d.setDate(d.getDate() + 1)) {
+  for (let d = new Date(awal); d <= hariIni; d.setDate(d.getDate() + 1)) {
     const o = per[kunciTgl(d)] || { n: 0, b: 0 };
     kumN += o.n;
     kumB = tambahSkor(kumB, o.b);
