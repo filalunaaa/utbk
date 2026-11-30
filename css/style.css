@@ -4427,3 +4427,20 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     text-transform: none;
   }
 }
+
+
+/* Jelajahi Materi: keep PK/PM tab labels readable in both themes. */
+#mt-subtes.seg button,
+#mt-subtes.seg button[aria-pressed="true"] {
+  color: var(--primary) !important;
+}
+#mt-subtes.seg button:not([aria-pressed="true"]) {
+  color: var(--muted) !important;
+}
+:root[data-theme="dark"] #mt-subtes.seg button,
+:root[data-theme="dark"] #mt-subtes.seg button[aria-pressed="true"] {
+  color: var(--primary) !important;
+}
+:root[data-theme="dark"] #mt-subtes.seg button:not([aria-pressed="true"]) {
+  color: var(--muted) !important;
+}
