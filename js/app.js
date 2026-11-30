@@ -3091,7 +3091,7 @@ function renderDetailSesi() {
         <p>${a.d === null ? 'Ini sesi pertama, belum ada pembanding.' : `Akurasi ${deltaHTML(a.d)} poin dibanding sesi sebelumnya.`}</p>
       </header>
       ${perubahan}
-    </section>`
+    </section>`;
   rumus($('riwayat-detail'));
 }
 
