@@ -5534,7 +5534,6 @@ function renderRekomendasi() {
       <h3>${esc(r.nama)}</h3>
       ${r.total ? `<div class="rek-akurasi"><div class="progress"><div class="progress-bar" style="width:${r.pct}%;background:${warnaLevel(r.pct)}"></div></div><strong>${r.pct}%</strong></div><p class="muted" style="margin:0 0 8px">${r.total} soal dikerjakan</p>` : '<p class="muted" style="margin:6px 0 8px">Belum ada latihan</p>'}
       ${subTopikRekHTML(r)}
-      <p class="rek-saran">${esc(r.saran)}</p>
       <button class="btn btn-primary btn-kecil" data-latihan="${esc(r.nama)}">Latihan 5 soal</button>
     </div>`;
   $('isi-rekomendasi').innerHTML =
