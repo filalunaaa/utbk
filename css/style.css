@@ -1749,10 +1749,8 @@ body.esl-terbuka{overflow:hidden}
  .esl-trigger{font-size:.78rem;padding:7px 10px}
 }
 
-/* Mobile parity: keep the homepage chart and segmented controls consistent with desktop.
-   Scoped to the homepage chart and narrow viewports so desktop styling is unchanged. */
-  }
-}
+/* Mobile parity: legacy stylesheet contained two orphan closing braces here.
+   Removed during syntax validation; no declarations or runtime behavior were changed. */
 /* tampilan pengaturan */
 @media (max-width: 899px) {
   #dash-pengaturan.dash-gear {
@@ -2700,7 +2698,7 @@ main.container{
 #pilih-topik .pv-grup{padding:10px 0;border:0;border-top:1px solid var(--pytago-grid);border-radius:0;background:transparent}
 #pilih-topik .pv-grup:first-child{border-top:0}
 #pilih-topik .pv-isi{gap:4px 14px}
-.pilihan.fl t-kolom,.flt-kolom{gap:4px 16px}
+.flt-kolom{gap:4px 16px}
 .tp-head{margin:16px 0 8px}
 .tp-link{border:0;border-radius:0;background:transparent;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tp-link:hover{color:var(--primary-dark)}
