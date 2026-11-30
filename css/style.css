@@ -4587,3 +4587,26 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #materi .flt-aktif {
   display: none !important;
 }
+
+
+/* Tombol Keluar: transparan dan netral pada mode latihan/tryout. */
+#btn-keluar-ujian,
+#btn-keluar-ujian:hover,
+#btn-keluar-ujian:active {
+  color: var(--muted) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+#btn-keluar-ujian svg {
+  stroke: currentColor !important;
+}
+:root[data-theme="dark"] #btn-keluar-ujian,
+:root[data-theme="dark"] #btn-keluar-ujian:hover,
+:root[data-theme="dark"] #btn-keluar-ujian:active {
+  color: var(--muted) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
