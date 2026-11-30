@@ -4411,3 +4411,19 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     grid-column: 1 / -1 !important;
   }
 }
+
+
+/* Desktop sidebar brand: restore the tagline directly beneath the logo. */
+@media (min-width: 900px) {
+  .sidebar .brand small {
+    display: block !important;
+    margin-top: 2px;
+    padding-left: 2px;
+    color: var(--muted);
+    font-size: .68rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: .02em;
+    text-transform: none;
+  }
+}
