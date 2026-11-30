@@ -3067,9 +3067,8 @@ function renderDetailSesi() {
   const { e, st } = a;
   const tglPenuh = new Date(e.t).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   // Perubahan statistik dalam tabel komparatif.
-  const statusPerubahan = (t) => t.d === null ? 'Baru' : t.d > 0 ? 'Naik' : t.d < 0 ? 'Turun' : 'Tetap';
   const barisPerubahan = (t, lab) => `<tr class="sx-perubahan-baris ${t.d === null ? 'baru' : t.d > 0 ? 'naik' : t.d < 0 ? 'turun' : 'tetap'}">
-    <th scope="row"><span class="sx-perubahan-nama">${esc(lab(t.nm))}</span><span class="sx-perubahan-status">${statusPerubahan(t)}</span></th>
+    <th scope="row"><span class="sx-perubahan-nama">${esc(lab(t.nm))}</span></th>
     <td>${t.p0 === null ? '—' : t.p0 + '%'}</td>
     <td>${t.p1}%</td>
     <td class="sx-perubahan-selisih">${t.d === null ? '—' : (t.d > 0 ? '+' : '') + t.d + ' poin'}</td>
