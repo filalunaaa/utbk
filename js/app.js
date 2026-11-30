@@ -1730,7 +1730,7 @@ function ringkasTopik(bukaSebelumnya = false) {
   return `<details class="ringkas-topik-detail"${bukaSebelumnya ? ' open' : ''}>
     <summary>
       <span class="ringkas-topik-pratinjau">${pratinjau}</span>
-      <span class="ringkas-topik-lihat">Lihat semua topik (${pilihan.length})</span>
+      <span class="ringkas-topik-lihat">Lihat rincian lengkap</span>
       <span class="ringkas-topik-tutup">Tutup daftar</span>
     </summary>
     <ul class="ringkas-topik-daftar ringkas-topik-daftar-lengkap">${lengkap}</ul>
