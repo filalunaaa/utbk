@@ -4581,3 +4581,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #materi .mt-anak .progress > .progress-bar {
   display: block;
 }
+
+
+/* Jelajahi Materi: sembunyikan ringkasan filter aktif, tanpa mengubah filter yang dipilih. */
+#materi .flt-aktif {
+  display: none !important;
+}
