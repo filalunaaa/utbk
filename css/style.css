@@ -4575,3 +4575,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #setup .setup-ringkas #info-soal {
   display: none !important;
 }
+
+
+/* Jelajahi Materi: progress fill is a span inside another span, so it must be block-level for width to render. */
+#materi .mt-anak .progress > .progress-bar {
+  display: block;
+}
