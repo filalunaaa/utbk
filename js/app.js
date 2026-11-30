@@ -5478,7 +5478,7 @@ function subTopikRekHTML(r) {
   const baris = rc.subs.map(({ n, u, k }) => `<li class="rek-sub">
       <div class="rek-sub-top"><span class="rek-sub-nama">${esc(n.nama)}</span><span class="mt-badge st-${k}">${LABEL_REK_SUB[k]}</span></div>
       ${u.n ? `<div class="rek-sub-bar"><div class="kem-bar" aria-hidden="true"><i class="st-${k}" style="width:${Math.max(2, u.acc)}%"></i></div><strong>${u.acc}%</strong></div>` : ''}
-      <div class="rek-sub-meta"><span>${u.soal ? (u.n ? `${u.b} dari ${u.n} percobaan · ${u.uniq} dari ${u.soal} soal berbeda` : `${u.soal} soal tersedia`) : 'Belum ada soal yang ditandai ke subtopik ini'}</span>${u.soal ? `<button type="button" class="btn btn-secondary btn-kecil" data-rek-sub="${esc(n.id)}" aria-label="Latihan ${esc(n.nama)}">Latih</button>` : ''}</div>
+      <div class="rek-sub-meta">${u.soal ? `<button type="button" class="btn btn-secondary btn-kecil" data-rek-sub="${esc(n.id)}" aria-label="Latihan ${esc(n.nama)}">Latih</button>` : ''}</div>
     </li>`).join('');
   return fokusSubHTML(rc) + `<details class="rek-subs"><summary>Rincian ${rc.subs.length} subtopik</summary><ul class="rek-sublist">${baris}</ul></details>`;
 }
