@@ -3108,18 +3108,25 @@ function renderDetailSesi() {
 // ---------- Statistik ----------
 // ---------- Grafik statistik (dari riwayat pengerjaan asli) ----------
 let periodeStat = '30';
-function garisHTML(data) {
+function garisHTML(data, semuaData = data) {
   const per = {};
-  data.forEach((r) => { const k = new Date(r.t).toLocaleDateString('sv-SE'); per[k] = per[k] || { n: 0, b: 0 }; per[k].n++; per[k].b = tambahSkor(per[k].b, skorRiwayat(r)); });
-  const hari = Object.keys(per).sort();
+  semuaData.forEach((r) => { const k = new Date(r.t).toLocaleDateString('sv-SE'); per[k] = per[k] || { n: 0, b: 0 }; per[k].n++; per[k].b = tambahSkor(per[k].b, skorRiwayat(r)); });
+  const kum = {};
+  let kumN = 0, kumB = 0;
+  Object.keys(per).sort().forEach((k) => {
+    kumN += per[k].n;
+    kumB = tambahSkor(kumB, per[k].b);
+    kum[k] = { n: kumN, b: kumB, v: Math.round((kumB / kumN) * 100) };
+  });
+  const hari = [...new Set(data.map((r) => new Date(r.t).toLocaleDateString('sv-SE')))].sort();
   const W = 600, H = 200, L = 36, R = 14, T = 12, B = 26;
   const x = (i) => (hari.length === 1 ? L + (W - L - R) / 2 : L + (i * (W - L - R)) / (hari.length - 1));
   const y = (v) => +(T + (H - T - B) * (1 - v / 100)).toFixed(1);
-  const pts = hari.map((k, i) => { const v = Math.round((per[k].b / per[k].n) * 100); return { k, v, n: per[k].n, X: +x(i).toFixed(1), Y: y(v) }; });
+  const pts = hari.map((k, i) => { const v = kum[k].v; return { k, v, n: kum[k].n, b: kum[k].b, X: +x(i).toFixed(1), Y: y(v) }; });
   const tgl = (k) => new Date(k + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
   const grid = [0, 50, 100].map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
   const garis = pts.length > 1 ? `<polyline class="garis" points="${pts.map((q) => q.X + ',' + q.Y).join(' ')}"/>` : '';
-  const titik = pts.map((q) => `<circle class="titik" cx="${q.X}" cy="${q.Y}" r="4"><title>${tgl(q.k)}: ${q.v}% (${q.n} soal)</title></circle>`).join('');
+  const titik = pts.map((q) => `<circle class="titik" cx="${q.X}" cy="${q.Y}" r="4"><title>${tgl(q.k)}: kumulatif ${q.v}% (${q.n} soal, ${angkaSkor(q.b)} poin benar)</title></circle>`).join('');
   const sumbu = `<text x="${pts[0].X}" y="${H - 6}" text-anchor="${pts.length > 1 ? 'start' : 'middle'}">${tgl(pts[0].k)}</text>` +
     (pts.length > 1 ? `<text x="${pts[pts.length - 1].X}" y="${H - 6}" text-anchor="end">${tgl(pts[pts.length - 1].k)}</text>` : '');
   return `<svg class="grafik-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik akurasi harian">${grid}${garis}${titik}${sumbu}</svg>` +
@@ -3127,13 +3134,14 @@ function garisHTML(data) {
 }
 function grafikStatHTML() {
   const batas = periodeStat === 'all' ? 0 : Date.now() - Number(periodeStat) * 864e5;
-  const data = Riwayat.ambil().filter((r) => r.t >= batas);
+  const semuaData = Riwayat.ambil().filter((r) => r && Number.isFinite(r.t)).sort((a, b) => a.t - b.t);
+  const data = semuaData.filter((r) => r.t >= batas);
   const chip = (v, l) => `<label class="chip"><input type="radio" name="periode-stat" value="${v}" ${periodeStat === v ? 'checked' : ''}><span>${l}</span></label>`;
   const kepala = `<div class="grafik-kepala"><p class="label" style="margin:0">Perkembangan belajar</p><div class="pilihan seg-r" role="radiogroup" aria-label="Periode">${chip('7', '7 hari')}${chip('30', '30 hari')}${chip('all', 'Semua')}</div></div>`;
   if (!data.length) return kepala + '<div class="state-kosong"><strong>Belum ada data pada periode ini</strong><p class="muted">Kerjakan soal untuk melihat grafik perkembanganmu.</p></div>';
   const kel = (kunci) => {
     const o = {};
-    data.forEach((r) => { const k = r[kunci]; if (!k) return; o[k] = o[k] || { n: 0, b: 0 }; o[k].n++; o[k].b = tambahSkor(o[k].b, skorRiwayat(r)); });
+    semuaData.forEach((r) => { const k = r[kunci]; if (!k) return; o[k] = o[k] || { n: 0, b: 0 }; o[k].n++; o[k].b = tambahSkor(o[k].b, skorRiwayat(r)); });
     return o;
   };
   const pct = (x) => Math.round((x.b / x.n) * 100);
@@ -3145,10 +3153,10 @@ function grafikStatHTML() {
     return `<div><span class="muted">${esc(namaMapel(m))}</span><div class="pct">${x ? pct(x) + '%' : '-'}</div><div class="tr"><div class="fl" style="width:${x ? pct(x) : 0}%"></div></div><span class="muted">${x ? x.n + ' soal' : 'Belum dikerjakan'}</span></div>`;
   }).join('');
   return kepala + `<div class="grafik-grid">
-    <div class="grafik-kartu lebar"><h3>Akurasi harian</h3>${garisHTML(data)}</div>
+    <div class="grafik-kartu lebar"><h3>Akurasi harian</h3>${garisHTML(data, semuaData)}</div>
     <div class="grafik-kartu"><h3>Akurasi per topik (terlemah dulu)</h3>${bar}<div class="legenda"><span><i class="lv-rendah"></i>&lt; 50%</span><span><i class="lv-sedang"></i>50-74%</span><span><i class="lv-tinggi"></i>&ge; 75%</span></div></div>
     <div class="grafik-kartu"><h3>Perbandingan Pengetahuan Kuantitatif dan Penalaran Matematika</h3><div class="bandingan">${banding}</div></div>
-  </div><p class="muted" style="margin:10px 0 0">Grafik dihitung dari riwayat pengerjaan terbaru (maksimal 600 soal tersimpan).</p>`;
+  </div><p class="muted" style="margin:10px 0 0">Grafik dan ringkasan mapel/topik memakai akumulasi riwayat yang tersimpan (maksimal 600 soal). Filter periode hanya mengubah rentang tanggal pada grafik harian.</p>`;
 }
 // Warna solid untuk bar statistik sesuai level nilai (tanpa gradasi)
 function warnaLevel(p) { return p < 50 ? 'var(--salah)' : p < 75 ? 'var(--warning)' : 'var(--benar)'; }
@@ -5139,17 +5147,26 @@ function renderHeader() {
 var grafikState = { p: '7', m: 'jumlah' };
 function kunciTgl(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function dataGrafik() {
-  const r = Riwayat.ambil().filter((x) => x && Number.isFinite(x.t));
+  const r = Riwayat.ambil().filter((x) => x && Number.isFinite(x.t)).sort((a, b) => a.t - b.t);
   const per = {};
   r.forEach((x) => { const k = kunciTgl(new Date(x.t)); const o = per[k] || (per[k] = { n: 0, b: 0 }); o.n++; o.b = tambahSkor(o.b, skorRiwayat(x)); });
   const hariIni = new Date(); hariIni.setHours(0, 0, 0, 0);
   let awal = new Date(hariIni);
-  if (grafikState.p === 'semua') { if (r.length) { awal = new Date(Math.min(...r.map((x) => x.t))); awal.setHours(0, 0, 0, 0); } }
+  if (grafikState.p === 'semua') { if (r.length) { awal = new Date(r[0].t); awal.setHours(0, 0, 0, 0); } }
   else awal.setDate(awal.getDate() - (Number(grafikState.p) - 1));
+
+  // Periode hanya membatasi tanggal yang terlihat. Nilai tetap dihitung
+  // dari seluruh riwayat sampai tanggal tersebut agar tidak kembali ke nol.
+  let kumN = 0, kumB = 0;
+  r.forEach((x) => {
+    if (x.t < awal.getTime()) { kumN++; kumB = tambahSkor(kumB, skorRiwayat(x)); }
+  });
   const pts = [];
-  for (const d = new Date(awal); d <= hariIni; d.setDate(d.getDate() + 1)) {
+  for (const d of new Date(awal); d <= hariIni; d.setDate(d.getDate() + 1)) {
     const o = per[kunciTgl(d)] || { n: 0, b: 0 };
-    pts.push({ d: new Date(d), n: o.n, b: o.b, acc: o.n ? Math.round((o.b / o.n) * 100) : null });
+    kumN += o.n;
+    kumB = tambahSkor(kumB, o.b);
+    pts.push({ d: new Date(d), n: kumN, b: kumB, acc: kumN ? Math.round((kumB / kumN) * 100) : null, hariN: o.n });
   }
   return { pts, total: r.length };
 }
@@ -5184,7 +5201,7 @@ function gambarGrafik() {
     const rc = svg.getBoundingClientRect(), x = ((ev.clientX - rc.left) / rc.width) * W;
     let b = 0, jb = 1e9; pts.forEach((p, i) => { const j = Math.abs(X(i) - x); if (j < jb) { jb = j; b = i; } });
     const p = pts[b], tgl = p.d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
-    tip.innerHTML = `<b>${tgl}</b><br>${p.n ? `${p.n} soal · ${p.acc}% akurat (${angkaSkor(p.b)} benar)` : 'Tidak ada pengerjaan'}`;
+    tip.innerHTML = `<b>${tgl}</b><br>${p.n ? `Kumulatif: ${p.n} soal · ${p.acc}% akurat (${angkaSkor(p.b)} poin benar)` : 'Belum ada pengerjaan'}${p.hariN ? `<br>Hari itu: +${p.hariN} soal` : ''}`;
     tip.hidden = false;
     const v = val(p);
     if (v !== null) { hov.setAttribute('cx', X(b)); hov.setAttribute('cy', Y(v)); hov.removeAttribute('display'); } else hov.setAttribute('display', 'none');
