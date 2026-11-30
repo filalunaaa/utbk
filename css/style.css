@@ -4569,3 +4569,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   outline: 2px solid var(--focus, #166FFB);
   outline-offset: 3px;
 }
+
+
+/* Latihan: remove the redundant question-match note beneath the session summary. */
+#setup .setup-ringkas #info-soal {
+  display: none !important;
+}
