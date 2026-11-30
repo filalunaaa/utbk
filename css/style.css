@@ -4156,3 +4156,12 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 :root[data-theme="dark"] #menu > #kartu-hitung.hero .hero-tgl { color: #AFC0D5 !important; }
 :root[data-theme="dark"] #menu > #kartu-hitung.hero .hero-hari,
 :root[data-theme="dark"] #menu > #kartu-hitung.hero h2 { color: #D6E5FA !important; }
+
+/* Countdown card: disable pointer-hover zoom/motion without affecting its click action. */
+#menu > #kartu-hitung.hero,
+#menu > #kartu-hitung.hero:hover,
+#menu > #kartu-hitung.hero:active {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
