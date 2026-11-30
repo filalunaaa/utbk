@@ -4876,3 +4876,10 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 @media(max-width:700px){
   :root[data-theme="dark"] .wl-card::before{background:#192A40;border-color:#30435C}
 }
+
+
+/* Remove the decorative panel behind NARO on the welcome screen */
+.wl-card::before{
+  content:none!important;
+  display:none!important;
+}
