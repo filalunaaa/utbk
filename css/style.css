@@ -4011,3 +4011,31 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     color: #AFC4E2 !important;
   }
 }
+
+
+/* Android dashboard chart controls: anchor both selector groups to the left edge. */
+@media (max-width: 600px) {
+  #kartu-grafik .gr-ctrl {
+    display: flex !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    text-align: left !important;
+  }
+  #kartu-grafik .gr-ctrl > .seg {
+    display: flex !important;
+    width: auto !important;
+    max-width: 100% !important;
+    flex: 0 1 auto !important;
+    align-self: flex-start !important;
+    justify-content: flex-start !important;
+    margin: 0 auto 0 0 !important;
+    text-align: left !important;
+  }
+  #kartu-grafik .gr-ctrl > .seg button {
+    flex: 0 0 auto !important;
+    text-align: center !important;
+  }
+}
