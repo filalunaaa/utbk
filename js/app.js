@@ -1709,24 +1709,27 @@ function ringkasTopik(bukaSebelumnya = false) {
 
   if (!pilihan.length) return '<span class="ringkas-topik-kosong">Belum ada topik dipilih.</span>';
 
-  const item = (data, ringkas = false) => {
-    const daftarSub = ringkas ? data.subtopik.slice(0, 2) : data.subtopik;
-    const sisa = data.subtopik.length - daftarSub.length;
-    return `<li class="ringkas-topik-item"><strong>${esc(data.nama)}</strong>${daftarSub.length
-      ? `<span>${daftarSub.map(esc).join(' · ')}${sisa > 0 ? ` · +${sisa} subtopik` : ''}</span>`
-      : ''}</li>`;
+  const item = (data) => `<li class="ringkas-topik-item"><strong>${esc(data.nama)}</strong>${data.subtopik.length
+    ? `<span>${data.subtopik.map(esc).join(' · ')}</span>`
+    : ''}</li>`;
+  const pratinjauItem = (data) => {
+    const sub = data.subtopik.slice(0, 2);
+    const sisa = data.subtopik.length - sub.length;
+    return `<span class="ringkas-topik-pratinjau-item"><strong>${esc(data.nama)}</strong>${sub.length
+      ? `<span>${sub.map(esc).join(' · ')}${sisa > 0 ? ` · +${sisa} subtopik` : ''}</span>`
+      : ''}</span>`;
   };
 
   const perluRingkas = pilihan.length > 3 || pilihan.some((x) => x.subtopik.length > 2);
   if (!perluRingkas) {
-    return `<ul class="ringkas-topik-daftar">${pilihan.map((x) => item(x)).join('')}</ul>`;
+    return `<ul class="ringkas-topik-daftar">${pilihan.map(item).join('')}</ul>`;
   }
 
-  const pratinjau = pilihan.slice(0, 3).map((x) => item(x, true)).join('');
-  const lengkap = pilihan.map((x) => item(x)).join('');
+  const pratinjau = pilihan.slice(0, 3).map(pratinjauItem).join('');
+  const lengkap = pilihan.map(item).join('');
   return `<details class="ringkas-topik-detail"${bukaSebelumnya ? ' open' : ''}>
     <summary>
-      <ul class="ringkas-topik-pratinjau">${pratinjau}</ul>
+      <span class="ringkas-topik-pratinjau">${pratinjau}</span>
       <span class="ringkas-topik-lihat">Lihat semua topik (${pilihan.length})</span>
       <span class="ringkas-topik-tutup">Tutup daftar</span>
     </summary>
