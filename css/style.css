@@ -4165,3 +4165,21 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   transition: none !important;
   animation: none !important;
 }
+
+/* Statistik: status subtopik tampil sebagai teks berwarna, bukan kapsul. */
+#isi-statistik .kem-tabel .mt-badge{
+  display:inline;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:.82rem;
+  font-weight:650;
+  white-space:normal;
+}
+#isi-statistik .kem-tabel .mt-badge.st-perlu{color:var(--warning)!important}
+#isi-statistik .kem-tabel .mt-badge.st-sedang{color:var(--accent)!important}
+#isi-statistik .kem-tabel .mt-badge.st-dikuasai{color:var(--benar)!important}
+#isi-statistik .kem-tabel .mt-badge.st-data{color:var(--muted)!important}
+
