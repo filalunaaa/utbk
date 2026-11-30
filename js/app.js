@@ -5480,9 +5480,7 @@ function subTopikRekHTML(r) {
       ${u.n ? `<div class="rek-sub-bar"><div class="kem-bar" aria-hidden="true"><i class="st-${k}" style="width:${Math.max(2, u.acc)}%"></i></div><strong>${u.acc}%</strong></div>` : ''}
       <div class="rek-sub-meta"><span>${u.soal ? (u.n ? `${u.b} dari ${u.n} percobaan · ${u.uniq} dari ${u.soal} soal berbeda` : `${u.soal} soal tersedia`) : 'Belum ada soal yang ditandai ke subtopik ini'}</span>${u.soal ? `<button type="button" class="btn btn-secondary btn-kecil" data-rek-sub="${esc(n.id)}" aria-label="Latihan ${esc(n.nama)}">Latih</button>` : ''}</div>
     </li>`).join('');
-  const lepas = r.total - rc.tercatat;
-  return fokusSubHTML(rc) + `<details class="rek-subs"><summary>Rincian ${rc.subs.length} subtopik</summary><ul class="rek-sublist">${baris}</ul>`
-    + (lepas > 0 && r.total ? `<p class="rek-catatan">${lepas} dari ${r.total} soal dikerjakan belum terhubung ke subtopik (soalnya belum ditandai subtopik, atau riwayatnya sudah lama).</p>` : '') + '</details>';
+  return fokusSubHTML(rc) + `<details class="rek-subs"><summary>Rincian ${rc.subs.length} subtopik</summary><ul class="rek-sublist">${baris}</ul></details>`;
 }
 // Latihan langsung untuk satu subtopik: hanya soal yang ditandai subtopik itu
 function latihanSubtopik(id) {
