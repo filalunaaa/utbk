@@ -130,36 +130,73 @@
     h+='<div class="st-bar" role="img" aria-label="Benar '+bn+', salah '+sl+', kosong '+ko+'">'+(bn?'<i class="st-b" style="width:'+(bn/tot*100)+'%"></i>':'')+(sl?'<i class="st-s" style="width:'+(sl/tot*100)+'%"></i>':'')+(ko?'<i class="st-k" style="width:'+(ko/tot*100)+'%"></i>':'')+'</div>'
       +'<div class="st-legend"><span class="lg-b">Benar '+bn+' ('+pc(bn)+'%)</span><span class="lg-s">Salah '+sl+' ('+pc(sl)+'%)</span>'+(ko?'<span class="lg-k">Kosong '+ko+'</span>':'')+'</div>'
       +'<div class="gr-ctrl"><div class="seg" role="group" aria-label="Periode">'+[['7','7 Hari'],['30','30 Hari'],['semua','Semua Waktu']].map(function(p){return '<button type="button" data-sp="'+p[0]+'" aria-pressed="'+(mt.gp===p[0])+'">'+p[1]+'</button>'}).join('')+'</div>'
-      +'<div class="seg" role="group" aria-label="Metrik">'+[['jumlah','Percobaan'],['akurasi','Akurasi']].map(function(p){return '<button type="button" data-sm="'+p[0]+'" aria-pressed="'+(mt.gm===p[0])+'">'+p[1]+'</button>'}).join('')+'</div></div>'
+      +'<div class="seg" role="group" aria-label="Metrik">'+[['jumlah','Total Percobaan'],['akurasi','Akurasi Kumulatif']].map(function(p){return '<button type="button" data-sm="'+p[0]+'" aria-pressed="'+(mt.gm===p[0])+'">'+p[1]+'</button>'}).join('')+'</div></div>'
       +'<div id="st-grafik" class="grafik"></div>';
     var lv=['mudah','sedang','sulit'].map(function(k){var a=E.filter(function(e){return e.lv===k});if(!a.length)return '';var b=a.filter(function(e){return !e.k&&e.b}).length,ac=Math.round(b/a.length*100);
       return '<div class="st-lv"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><div class="progress" role="progressbar" aria-valuenow="'+ac+'" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:'+ac+'%"></div></div><b>'+ac+'% <small>('+a.length+')</small></b></div>'}).join('');
     if(lv)h+='<p class="label" style="margin-bottom:4px">Akurasi per tingkat kesulitan</p>'+lv;
     return h+'</div>'}
   function tglKey(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
-  function lukisStat(n){var el=$('st-grafik');if(!el||!n)return;var E=entriNode(n);if(!E.length){el.innerHTML='';return}
-    var per={};E.forEach(function(e){var k=tglKey(new Date(e.t)),o=per[k]||(per[k]={n:0,b:0});o.n++;if(!e.k&&e.b)o.b++});
-    var hi=new Date();hi.setHours(0,0,0,0);var aw=new Date(hi);
-    if(mt.gp==='semua'){aw=new Date(Math.min.apply(null,E.map(function(e){return e.t})));aw.setHours(0,0,0,0)}else aw.setDate(aw.getDate()-(Number(mt.gp)-1));
-    var pts=[];for(var d=new Date(aw);d<=hi;d.setDate(d.getDate()+1)){var o=per[tglKey(d)]||{n:0,b:0};pts.push({d:new Date(d),n:o.n,b:o.b,acc:o.n?Math.round(o.b/o.n*100):null})}
-    var m=mt.gm,val=function(p){return m==='jumlah'?p.n:p.acc},ada=pts.filter(function(p){return m==='akurasi'?p.acc!==null:p.n>0});
-    if(!ada.length){el.innerHTML='<p class="muted" style="text-align:center;padding:24px 0">Belum ada pengerjaan di periode ini. Pilih periode yang lebih panjang.</p>';return}
-    var W=Math.max(260,el.clientWidth||320),H=200,pl=32,pr=10,pt=12,pb=26,ymax=m==='akurasi'?100:Math.max(4,Math.ceil(Math.max.apply(null,pts.map(function(p){return p.n}))*1.15));
+  function lukisStat(n){
+    var el=$('st-grafik');if(!el||!n)return;
+    var E=entriNode(n);if(!E.length){el.innerHTML='';return}
+    var per={};
+    E.forEach(function(e){
+      var k=tglKey(new Date(e.t)),o=per[k]||(per[k]={n:0,b:0});
+      o.n++;if(!e.k&&e.b)o.b++
+    });
+    var hi=new Date();hi.setHours(0,0,0,0);
+    var awal=new Date(Math.min.apply(null,E.map(function(e){return e.t})));
+    awal.setHours(0,0,0,0);
+    var aw=new Date(awal);
+    if(mt.gp!=='semua')aw.setTime(hi.getTime()-((Number(mt.gp)-1)*86400000));
+    aw.setHours(0,0,0,0);
+    var kumN=0,kumB=0;
+    Object.keys(per).forEach(function(k){
+      var z=k.split('-'),d=new Date(Number(z[0]),Number(z[1]),Number(z[2]));
+      if(d<aw){kumN+=per[k].n;kumB+=per[k].b}
+    });
+    var pts=[];
+    for(var d=new Date(aw);d<=hi;d.setDate(d.getDate()+1)){
+      var o=per[tglKey(d)]||{n:0,b:0};
+      kumN+=o.n;kumB+=o.b;
+      pts.push({d:new Date(d),n:kumN,b:kumB,acc:kumN?Math.round(kumB/kumN*100):null,harian:o.n})
+    }
+    var m=mt.gm,val=function(p){return m==='jumlah'?p.n:p.acc};
+    var ada=pts.filter(function(p){return m==='akurasi'?p.acc!==null:true});
+    if(!ada.length){el.innerHTML='<p class="muted" style="text-align:center;padding:24px 0">Belum ada pengerjaan pada periode ini. Pilih periode yang lebih panjang.</p>';return}
+    var W=Math.max(260,el.clientWidth||320),H=200,pl=32,pr=10,pt=12,pb=26;
+    var ymax=m==='akurasi'?100:Math.max(4,Math.ceil(Math.max.apply(null,pts.map(function(p){return p.n}))*1.15));
     var X=function(i){return pl+(pts.length===1?(W-pl-pr)/2:i*(W-pl-pr)/(pts.length-1))},Y=function(v){return pt+(H-pt-pb)*(1-v/ymax)};
     var ix=[];pts.forEach(function(p,i){if(m==='akurasi'?p.acc!==null:true)ix.push(i)});
-    var path='';ix.forEach(function(i,k){var x=X(i),y=Y(val(pts[i]));if(!k)path='M'+x+' '+y;else{var px=X(ix[k-1]),py=Y(val(pts[ix[k-1]])),mx=(px+x)/2;path+=' C'+mx+' '+py+' '+mx+' '+y+' '+x+' '+y}});
+    var path='';
+    ix.forEach(function(i,k){
+      var x=X(i),y=Y(val(pts[i]));
+      if(!k)path='M'+x+' '+y;
+      else{var px=X(ix[k-1]),py=Y(val(pts[ix[k-1]])),mx=(px+x)/2;path+=' C'+mx+' '+py+' '+mx+' '+y+' '+x+' '+y}
+    });
     var base=H-pb,area=ix.length>1?path+' L'+X(ix[ix.length-1])+' '+base+' L'+X(ix[0])+' '+base+' Z':'',grid='';
-    for(var g=0;g<=4;g++){var v=ymax*g/4,y=Y(v);grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--border)"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10.5" fill="var(--muted)">'+Math.round(v)+(m==='akurasi'?'%':'')+'</text>'}
+    for(var g=0;g<=4;g++){
+      var v=ymax*g/4,y=Y(v);
+      grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--border)"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10.5" fill="var(--muted)">'+Math.round(v)+(m==='akurasi'?'%':'')+'</text>'
+    }
     var st=Math.ceil(pts.length/Math.max(2,Math.floor((W-pl-pr)/62))),lb='';
     pts.forEach(function(p,i){if(i%st===0)lb+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+p.d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+'</text>'});
     var dots=pts.length<=45?ix.map(function(i){return '<circle cx="'+X(i)+'" cy="'+Y(val(pts[i]))+'" r="3.5" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>'}).join(''):'';
-    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Grafik '+(m==='jumlah'?'percobaan':'akurasi')+' per hari untuk '+esc(n.nama)+'">'+grid+(area?'<path d="'+area+'" fill="var(--primary)" fill-opacity=".12"/>':'')+'<path d="'+path+'" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots+lb+'<circle id="st-hov" r="5" fill="var(--primary)" stroke="#fff" stroke-width="2" display="none"/></svg><div class="gr-tip" id="st-tip" hidden></div>';
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Grafik kumulatif '+(m==='jumlah'?'total percobaan':'akurasi')+' untuk '+esc(n.nama)+'">'+grid+(area?'<path d="'+area+'" fill="var(--primary)" fill-opacity=".12"/>':'')+'<path d="'+path+'" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots+lb+'<circle id="st-hov" r="5" fill="var(--primary)" stroke="#fff" stroke-width="2" display="none"/></svg><div class="gr-tip" id="st-tip" hidden></div>';
     var svg=el.querySelector('svg'),tip=$('st-tip'),hov=$('st-hov');
-    var tunjuk=function(ev){var rc=svg.getBoundingClientRect(),x=(ev.clientX-rc.left)/rc.width*W,b=0,jb=1e9;pts.forEach(function(p,i){var j=Math.abs(X(i)-x);if(j<jb){jb=j;b=i}});
-      var p=pts[b];tip.innerHTML='<b>'+p.d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})+'</b><br>'+(p.n?p.n+' percobaan · '+p.acc+'% benar':'Tidak ada pengerjaan');tip.hidden=false;
+    var tunjuk=function(ev){
+      var rc=svg.getBoundingClientRect(),x=(ev.clientX-rc.left)/rc.width*W,b=0,jb=1e9;
+      pts.forEach(function(p,i){var j=Math.abs(X(i)-x);if(j<jb){jb=j;b=i}});
+      var p=pts[b];
+      tip.innerHTML='<b>'+p.d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})+'</b><br>'+p.n+' total percobaan · '+(p.acc===null?'belum ada akurasi':p.acc+'% akurasi kumulatif')+(p.harian?' · +'+p.harian+' hari ini':'');
+      tip.hidden=false;
       var v=val(p);if(v!==null){hov.setAttribute('cx',X(b));hov.setAttribute('cy',Y(v));hov.removeAttribute('display')}else hov.setAttribute('display','none');
-      tip.style.left=Math.min(Math.max(X(b)/W*rc.width,70),rc.width-70)+'px'};
-    svg.addEventListener('pointermove',tunjuk);svg.addEventListener('pointerdown',tunjuk);svg.addEventListener('pointerleave',function(){tip.hidden=true;hov.setAttribute('display','none')})}
+      tip.style.left=Math.min(Math.max(X(b)/W*rc.width,70),rc.width-70)+'px'
+    };
+    svg.addEventListener('pointermove',tunjuk);svg.addEventListener('pointerdown',tunjuk);
+    svg.addEventListener('pointerleave',function(){tip.hidden=true;hov.setAttribute('display','none')})
+  }
   $('mt-detail').addEventListener('click',function(e){var a=e.target.closest('[data-sp]'),b=e.target.closest('[data-sm]');if(!a&&!b)return;
     if(a)mt.gp=a.dataset.sp;if(b)mt.gm=b.dataset.sm;
     document.querySelectorAll('#mt-detail [data-sp]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.sp===mt.gp))});
