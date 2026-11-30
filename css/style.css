@@ -4305,8 +4305,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   max-width: 100%;
 }
 #statistik .sx-kartu {
-  max-width: 100%;
-  margin-inline: 0;
+  width: calc(100% + 24px);
+  max-width: none;
+  margin-inline: -12px;
 }
 #riwayatdetail #riwayat-detail,
 #riwayatdetail #rd-isi {
@@ -4319,6 +4320,8 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     padding: 18px 16px !important;
   }
   #statistik .sx-kartu {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
     gap: 10px;
     padding: 12px 10px 12px 12px;
   }
