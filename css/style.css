@@ -4183,3 +4183,18 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #isi-statistik .kem-tabel .mt-badge.st-dikuasai{color:var(--benar)!important}
 #isi-statistik .kem-tabel .mt-badge.st-data{color:var(--muted)!important}
 
+/* PYTAGO — status/metadata labels: remove capsule surfaces, retain semantic text colors. */
+:is(.badge,.prio,.tryout-status,.tryout-difficulty,.sx-tag,.sub-tag,
+    .badge-rek,.delta,.rs-delta,.rs-chip,.pill-topik,.pill-mapel,
+    .mt-rel,.mt-badge,.pv-tag){
+  display:inline;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-shadow:none;
+  filter:none;
+}
+
