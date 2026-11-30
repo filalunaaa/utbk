@@ -1,0 +1,20 @@
+[
+  {
+    "label": "k=20",
+    "n": 2000,
+    "rmse": 0.3619,
+    "mean_posterior_sd": 0.3555,
+    "corr": 0.9338,
+    "slope_true_on_est": 1.0082,
+    "coverage95_posterior_interval": 0.9465
+  },
+  {
+    "label": "k=40",
+    "n": 2000,
+    "rmse": 0.2496,
+    "mean_posterior_sd": 0.2547,
+    "corr": 0.9671,
+    "slope_true_on_est": 0.9945,
+    "coverage95_posterior_interval": 0.959
+  }
+]

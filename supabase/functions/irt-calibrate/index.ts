@@ -12,6 +12,10 @@ const MIN_ITEM_RESPONSES = 200;
 const MIN_CATEGORY_COUNT = 30;
 const MAX_ITERATIONS = 300;
 const TOLERANCE = 1e-4;
+// Pagination limits and stale calibration-lock threshold.
+const PAGE_SIZE = 1000;
+const MAX_PAGES = 200;
+const LOCK_STALE_MINUTES = 15;
 const THETA_NODES = Array.from({ length: 61 }, (_, i) => -4.5 + i * 0.15);
 const SQRT_2PI = Math.sqrt(2 * Math.PI);
 
@@ -298,8 +302,14 @@ function calibrate2PL(rows: Array<Array<number | null>>, itemSummaries: any[]) {
 
     const failedIndex = nextItems.findIndex((estimate) => !estimate.converged);
     if (failedIndex >= 0) {
-      failure = "M-step butir ke-" + (failedIndex + 1) + " gagal: " +
-        (nextItems[failedIndex].reason || "optimasi internal tidak konvergen");
+      const bad = itemSummaries[failedIndex];
+      const reason = nextItems[failedIndex].reason || "inner_optimizer_not_converged";
+      const mayBeBoundary = reason === "line_search_failed" || reason === "inner_optimizer_not_converged";
+      failure = "M-step butir nomor " + bad.nomor_soal + " gagal: " + reason +
+        " (n=" + bad.n + ", benar=" + bad.correct + ", salah=" + bad.incorrect + ")." +
+        (mayBeBoundary
+          ? " Kemungkinan estimasi diskriminasi butir ini melampaui batas 5 (data terlalu memisahkan peserta); tinjau butir dan kunci jawabannya."
+          : "");
       break;
     }
 
@@ -357,6 +367,50 @@ function calibrate2PL(rows: Array<Array<number | null>>, itemSummaries: any[]) {
 
   return { converged, iterations, logLikelihood, diagnostics, failure, standardErrors };
 }
+// Ambil semua percobaan selesai dengan pagination dan verifikasi jumlah baris.
+async function fetchAllAttempts(admin: any, packageId: string) {
+  const rows: any[] = [];
+  const seen = new Set<string>();
+  let expected: number | null = null;
+  let offset = 0;
+  let completed = false;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const from = offset;
+    const { data, error, count } = await admin
+      .from("tryout_hasil")
+      .select("id,user_id,jawaban,waktu_selesai,status", page === 0 ? { count: "exact" } : undefined)
+      .eq("paket_id", packageId)
+      .eq("status", "selesai")
+      .order("waktu_selesai", { ascending: true })
+      .order("id", { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) return { error: error.message as string };
+    if (page === 0) expected = typeof count === "number" ? count : null;
+    const batch = data || [];
+    offset += batch.length;
+    for (const row of batch) {
+      if (seen.has(row.id)) continue;
+      seen.add(row.id);
+      rows.push(row);
+    }
+    if (batch.length === 0) {
+      completed = true;
+      break;
+    }
+    if (expected !== null ? rows.length >= expected : batch.length < PAGE_SIZE) {
+      completed = true;
+      break;
+    }
+  }
+  if (!completed) {
+    return { error: "Pagination mencapai batas maksimum " + MAX_PAGES + " halaman tanpa dapat memverifikasi seluruh respons. Ulangi kalibrasi." };
+  }
+  if (expected !== null && rows.length < expected) {
+    return { error: "Jumlah respons yang terambil (" + rows.length + ") kurang dari jumlah di basis data (" + expected + "). Ulangi kalibrasi." };
+  }
+  return { rows, expected };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Gunakan POST." }, 405);
@@ -395,7 +449,29 @@ Deno.serve(async (req: Request) => {
     .eq("id", packageId).maybeSingle();
   if (packageError || !paket) return json({ error: "Paket tryout tidak ditemukan." }, 404);
   if (paket.irt_model !== "2PL") return json({ error: "Paket ini bukan model 2PL." }, 409);
-  if (paket.irt_status === "sedang_dikalibrasi") return json({ error: "Kalibrasi paket sedang berjalan." }, 409);
+
+  if (paket.irt_status === "sedang_dikalibrasi") {
+    const cutoff = new Date(Date.now() - LOCK_STALE_MINUTES * 60000).toISOString();
+    const { data: active, error: activeError } = await admin
+      .from("tryout_irt_kalibrasi").select("id")
+      .eq("paket_id", packageId).eq("status", "berjalan").gte("started_at", cutoff).limit(1);
+    if (activeError) return json({ error: "Gagal memeriksa status kalibrasi." }, 500);
+    if (active && active.length) return json({ error: "Kalibrasi paket sedang berjalan." }, 409);
+    const restored = (paket.irt_calibration_version ?? 0) > 0 ? "perlu_tinjauan" : "belum_dikalibrasi";
+    const reclaim = await admin.from("tryout_paket")
+      .update({ irt_status: restored })
+      .eq("id", packageId).eq("irt_status", "sedang_dikalibrasi")
+      .select("id").maybeSingle();
+    if (reclaim.error) return json({ error: "Gagal memulihkan kunci kalibrasi." }, 500);
+    if (!reclaim.data) return json({ error: "Kalibrasi paket sedang berjalan." }, 409);
+    await admin.from("tryout_irt_kalibrasi").update({
+      status: "gagal",
+      convergence: false,
+      error_message: "Kalibrasi sebelumnya tidak selesai (melewati batas " + LOCK_STALE_MINUTES + " menit); kunci dibebaskan.",
+      completed_at: new Date().toISOString(),
+    }).eq("paket_id", packageId).eq("status", "berjalan").lt("started_at", cutoff);
+    paket.irt_status = restored;
+  }
 
   const { data: questionRows, error: questionError } = await admin
     .from("tryout_soal")
@@ -419,25 +495,25 @@ Deno.serve(async (req: Request) => {
     }, 422);
   }
 
-  const { data: attempts, error: attemptsError } = await admin
-    .from("tryout_hasil")
-    .select("id,user_id,jawaban,waktu_selesai,status")
-    .eq("paket_id", packageId)
-    .eq("status", "selesai")
-    .order("waktu_selesai", { ascending: true });
-  if (attemptsError) return json({ error: "Gagal mengambil respons peserta." }, 500);
+  const fetched = await fetchAllAttempts(admin, packageId);
+  if ("error" in fetched) return json({ error: "Gagal mengambil respons peserta: " + fetched.error }, 500);
+  const attempts = fetched.rows;
 
   const firstAttemptByUser = new Map<string, any>();
-  for (const attempt of attempts || []) {
-    if (attempt.user_id && !firstAttemptByUser.has(attempt.user_id)) firstAttemptByUser.set(attempt.user_id, attempt);
+  let attemptsWithoutUser = 0;
+  for (const attempt of attempts) {
+    if (!attempt.user_id) { attemptsWithoutUser++; continue; }
+    if (!firstAttemptByUser.has(attempt.user_id)) firstAttemptByUser.set(attempt.user_id, attempt);
   }
   const selectedAttempts = [...firstAttemptByUser.values()];
+  const blankCounts = eligible.map(() => 0);
+  const invalidCounts = eligible.map(() => 0);
   const responseRows = selectedAttempts.map((attempt: any) =>
-    eligible.map((item: any) => {
+    eligible.map((item: any, index: number) => {
       const raw = attempt.jawaban?.[String(item.id)];
-      if (raw === null || raw === undefined || raw === "") return null;
+      if (raw === null || raw === undefined || raw === "") { blankCounts[index]++; return null; }
       const answer = typeof raw === "number" ? raw : Number(raw);
-      if (!Number.isInteger(answer) || answer < 0 || answer >= item.options) return null;
+      if (!Number.isInteger(answer) || answer < 0 || answer >= item.options) { invalidCounts[index]++; return null; }
       return answer === item.key ? 1 : 0;
     })
   );
@@ -449,6 +525,14 @@ Deno.serve(async (req: Request) => {
   });
 
   const sampleSize = selectedAttempts.length;
+  const responseAudit = {
+    omitted_response_policy: "omitted_and_invalid_treated_as_missing",
+    attempts_fetched: attempts.length,
+    unique_users: sampleSize,
+    attempts_without_user_dropped: attemptsWithoutUser,
+    repeat_attempts_dropped: attempts.length - attemptsWithoutUser - sampleSize,
+    per_item: eligible.map((item: any, index: number) => ({ nomor_soal: item.nomor_soal, blank: blankCounts[index], invalid: invalidCounts[index] })),
+  };
   const weakItems = itemSummaries.filter((item: any) =>
     item.n < Math.max(MIN_ITEM_RESPONSES, Math.ceil(sampleSize * 0.7)) ||
     item.correct < MIN_CATEGORY_COUNT || item.incorrect < MIN_CATEGORY_COUNT
@@ -470,6 +554,7 @@ Deno.serve(async (req: Request) => {
       quadrature: { method: "normalized_equal_step_grid_including_endpoints", min: -4.5, max: 4.5, step: 0.15, includes_endpoints: true },
       eligible_item_ids: eligible.map((item: any) => item.id),
       excluded_item_count: (questionRows || []).length - eligible.length,
+      response_audit: responseAudit,
     },
   }).select("id").single();
 
@@ -495,6 +580,7 @@ Deno.serve(async (req: Request) => {
         minimum_sample: MIN_SAMPLE,
         minimum_item_responses: MIN_ITEM_RESPONSES,
         minimum_per_response_category: MIN_CATEGORY_COUNT,
+        response_audit: responseAudit,
       },
     }).eq("id", runId);
     const keepPreviousStatus = ["terkalibrasi", "perlu_tinjauan"].includes(paket.irt_status);
@@ -558,6 +644,7 @@ Deno.serve(async (req: Request) => {
         matrix_dimension: result.standardErrors.matrix_dimension || null, min_pivot_ratio: result.standardErrors.min_pivot_ratio || null,
         computational_work: result.standardErrors.work || null },
       excluded_item_count: (questionRows || []).length - eligible.length,
+      response_audit: responseAudit,
       items: result.diagnostics,
     };
 

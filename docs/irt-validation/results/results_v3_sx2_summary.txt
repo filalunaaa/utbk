@@ -1,0 +1,18 @@
+3pl_N1000 reps 60
+    df=sel-3 (asli) item@.05=0.135 item@.01=0.0417 dataset BH=0.3333 dataset raw.01=0.5833
+    df=sel-1 (batas atas) item@.05=0.0708 item@.01=0.0208 dataset BH=0.2 dataset raw.01=0.3833
+3pl_N500 reps 150
+    df=sel-3 (asli) item@.05=0.0997 item@.01=0.0233 dataset BH=0.1267 dataset raw.01=0.36
+    df=sel-1 (batas atas) item@.05=0.0433 item@.01=0.0077 dataset BH=0.06 dataset raw.01=0.1333
+md_N1000 reps 4
+    df=sel-3 (asli) item@.05=0.1625 item@.01=0.0375 dataset BH=0.0 dataset raw.01=0.75
+    df=sel-1 (batas atas) item@.05=0.075 item@.01=0.025 dataset BH=0.0 dataset raw.01=0.5
+md_N500 reps 150
+    df=sel-3 (asli) item@.05=0.0847 item@.01=0.0173 dataset BH=0.0467 dataset raw.01=0.32
+    df=sel-1 (batas atas) item@.05=0.028 item@.01=0.003 dataset BH=0.0133 dataset raw.01=0.0533
+null_N300 reps 400
+    df=sel-3 (asli) item@.05=0.0865 item@.01=0.0195 dataset BH=0.105 dataset raw.01=0.3125
+    df=sel-1 (batas atas) item@.05=0.027 item@.01=0.0043 dataset BH=0.0175 dataset raw.01=0.0775
+null_N500 reps 300
+    df=sel-3 (asli) item@.05=0.0828 item@.01=0.0207 dataset BH=0.12 dataset raw.01=0.36
+    df=sel-1 (batas atas) item@.05=0.0338 item@.01=0.0073 dataset BH=0.0167 dataset raw.01=0.1367
