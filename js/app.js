@@ -676,7 +676,9 @@ async function tokenAktif() {
   return j.access_token;
 }
 async function rest(path, opts = {}) {
-  const token = await tokenAktif();
+  // Permintaan publik tidak boleh bergantung pada sesi login atau refresh token.
+  // Ini penting agar daftar paket terbit tetap bisa dimuat saat sesi pengguna kedaluwarsa.
+  const token = opts.public ? null : await tokenAktif();
   const headers = { apikey: SB_KEY, 'Content-Type': 'application/json' };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (opts.prefer) headers.Prefer = opts.prefer;
@@ -1196,7 +1198,7 @@ async function renderDaftarTryout() {
   wadah.innerHTML = '<div class="card tryout-empty"><span class="muted">Memuat paket tryout...</span></div>';
   // Paket yang sudah diterbitkan dapat dilihat publik; login tetap diwajibkan saat memulai tryout.
   try {
-    const paket = await rest('tryout_paket?select=id,nama,deskripsi,kategori,durasi_menit,jumlah_soal,status,dibuat_pada&order=dibuat_pada.desc');
+    const paket = await rest('tryout_paket?select=id,nama,deskripsi,kategori,durasi_menit,jumlah_soal,status,dibuat_pada&order=dibuat_pada.desc', { public: true });
     let ringkasanIRT = {};
     if (ADMIN) {
       try {
