@@ -1697,10 +1697,41 @@ function labelSub(blok) {
   const a = [...blok.querySelectorAll('input[data-sub]')], c = a.filter((i) => i.checked).length;
   t.textContent = c === a.length ? `${a.length} subtopik` : `${c} dari ${a.length} subtopik`;
 }
-function ringkasTopik() {
-  const t = document.querySelectorAll('#pilih-topik input[data-tp]'), subs = [...document.querySelectorAll('#pilih-topik input[data-sub]')];
-  const sebagian = subs.some((i) => !i.checked && i.closest('.tp-blok').querySelector('input[data-tp]').checked);
-  return `${topikDipilih().length} dari ${t.length}` + (sebagian ? ` · ${subs.filter((i) => i.checked).length} dari ${subs.length} subtopik` : '');
+function ringkasTopik(bukaSebelumnya = false) {
+  const pilihan = [...document.querySelectorAll('#pilih-topik .tp-blok')].map((blok) => {
+    const tp = blok.querySelector('input[data-tp]');
+    if (!tp || !tp.checked) return null;
+    const subtopik = [...blok.querySelectorAll('input[data-sub]:checked')]
+      .map((i) => i.nextElementSibling ? i.nextElementSibling.textContent.trim() : '')
+      .filter(Boolean);
+    return { nama: tp.value, subtopik };
+  }).filter(Boolean);
+
+  if (!pilihan.length) return '<span class="ringkas-topik-kosong">Belum ada topik dipilih.</span>';
+
+  const item = (data, ringkas = false) => {
+    const daftarSub = ringkas ? data.subtopik.slice(0, 2) : data.subtopik;
+    const sisa = data.subtopik.length - daftarSub.length;
+    return `<li class="ringkas-topik-item"><strong>${esc(data.nama)}</strong>${daftarSub.length
+      ? `<span>${daftarSub.map(esc).join(' · ')}${sisa > 0 ? ` · +${sisa} subtopik` : ''}</span>`
+      : ''}</li>`;
+  };
+
+  const perluRingkas = pilihan.length > 3 || pilihan.some((x) => x.subtopik.length > 2);
+  if (!perluRingkas) {
+    return `<ul class="ringkas-topik-daftar">${pilihan.map((x) => item(x)).join('')}</ul>`;
+  }
+
+  const pratinjau = pilihan.slice(0, 3).map((x) => item(x, true)).join('');
+  const lengkap = pilihan.map((x) => item(x)).join('');
+  return `<details class="ringkas-topik-detail"${bukaSebelumnya ? ' open' : ''}>
+    <summary>
+      <ul class="ringkas-topik-pratinjau">${pratinjau}</ul>
+      <span class="ringkas-topik-lihat">Lihat semua topik (${pilihan.length})</span>
+      <span class="ringkas-topik-tutup">Tutup daftar</span>
+    </summary>
+    <ul class="ringkas-topik-daftar ringkas-topik-daftar-lengkap">${lengkap}</ul>
+  </details>`;
 }
 // Daftar topik dibangun dari taksonomi (sama dengan Jelajahi Materi), bukan dari soal yang ada,
 // supaya hierarki tetap tampil walau sumber soal masih kosong atau belum termuat.
@@ -1807,7 +1838,7 @@ function ringkasSesi() {
   const b = (a, v) => `<div class="ringkas-baris"><span>${a}</span><b>${v}</b></div>`;
   $('ringkas-sesi').innerHTML = b('Sumber', esc(teks('sumber'))) + b('Mata pelajaran', esc(teks('mapel'))) +
     b('Mode', mode === 'tryout' ? `Ngebut · ${waktu} dtk/soal` : 'Santai') + b('Jumlah soal', n ? jml : 0) +
-    b('Topik', ringkasTopik()) + b('Kesulitan', esc(lv)) +
+    `<div class="ringkas-baris ringkas-baris-topik"><span>Topik</span><div class="ringkas-topik-konten">${ringkasTopik(Boolean($('ringkas-sesi').querySelector('.ringkas-topik-detail')?.open))}</div></div>` + b('Kesulitan', esc(lv)) +
     (mode === 'tryout' && n ? b('Estimasi durasi', `± ${Math.ceil((jml * waktu) / 60)} menit`) : '');
   sinkronFolderUI();
 }
