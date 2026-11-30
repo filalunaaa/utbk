@@ -3692,3 +3692,39 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 @media (max-width: 600px) {
   #menu > .dash-rail { gap: 18px; }
 }
+
+
+/* Dashboard: explicit two-column content groups.
+   The chart and reinforcement list stay left; learning and news rise into the right rail. */
+#menu > .dash-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr);
+  gap: 20px 34px;
+  align-items: start;
+  min-width: 0;
+}
+#menu .dash-main,
+#menu .dash-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: start;
+  gap: 22px;
+  min-width: 0;
+}
+#menu .dash-main > #kartu-grafik,
+#menu .dash-main > #kartu-perkuat,
+#menu .dash-side > #mulai-belajar,
+#menu .dash-side > #kartu-berita {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+@media (max-width: 899px) {
+  #menu > .dash-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  #menu .dash-main,
+  #menu .dash-side { gap: 18px; }
+}
