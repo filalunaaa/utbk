@@ -3418,3 +3418,60 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   #kartu-grafik .gr-ctrl .seg{gap:18px;flex:0 0 auto;width:auto}
   #kartu-grafik .gr-ctrl .seg button{flex:0 0 auto;padding-inline:1px}
 }
+
+
+/* ==========================================================================
+   PYTAGO — GLOBAL UNDERLINE SELECTION LANGUAGE
+   One treatment for navigation-like choices and filters across the product.
+   Primary action buttons, quiz answers, and destructive actions are excluded.
+   ========================================================================== */
+:root{--pytago-tab-ink:#0A2C6E;--pytago-tab-muted:#647184;--pytago-tab-rule:#DCE2E9}
+.seg,.pilihan.seg-r{
+ display:flex;align-items:stretch;flex-wrap:wrap;gap:0 24px;width:auto;max-width:100%;
+ padding:0;border:0;border-bottom:1px solid var(--pytago-tab-rule);border-radius:0;background:transparent;box-shadow:none
+}
+.seg button,.pilihan.seg-r .chip span{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;width:auto;
+ padding:0 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent!important;
+ color:var(--pytago-tab-muted);font:inherit;font-size:.86rem;font-weight:500;white-space:nowrap;box-shadow:none;
+ transition:color .14s ease,border-color .14s ease
+}
+.pilihan.seg-r .chip{flex:0 0 auto;min-width:0}
+.seg button:hover:not([aria-pressed="true"]),.pilihan.seg-r .chip:hover input:not(:checked)+span{color:var(--pytago-tab-ink);background:transparent!important}
+.seg button[aria-pressed="true"],.seg button.aktif,.pilihan.seg-r .chip input:checked+span{
+ border:0;border-bottom:2px solid var(--pytago-tab-ink);border-radius:0;background:transparent!important;
+ color:var(--pytago-tab-ink)!important;font-weight:650;box-shadow:none
+}
+.seg button:focus-visible,.pilihan.seg-r .chip input:focus-visible+span{outline:2px solid #166FFB;outline-offset:3px}
+.flt-baris{align-items:stretch;gap:0 22px;border-bottom:1px solid var(--pytago-tab-rule)}
+.flt-btn,.kem-chip{
+ position:relative;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 1px 8px;
+ border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent!important;
+ color:var(--pytago-tab-muted);font:inherit;font-size:.86rem;font-weight:500;box-shadow:none!important;
+ text-shadow:none;filter:none;transition:color .14s ease,border-color .14s ease
+}
+.flt-btn:hover:not([aria-pressed="true"]),.kem-chip:hover:not([aria-pressed="true"]){color:var(--pytago-tab-ink);background:transparent!important}
+.flt-btn[aria-pressed="true"],.kem-chip[aria-pressed="true"]{
+ border:0;border-bottom:2px solid var(--pytago-tab-ink);border-radius:0;background:transparent!important;
+ color:var(--pytago-tab-ink)!important;font-weight:650
+}
+.flt-btn .flt-dot{width:6px;height:6px;box-shadow:none!important}
+.flt-btn:focus-visible,.kem-chip:focus-visible{outline:2px solid #166FFB;outline-offset:3px}
+.chip span{
+ display:inline-flex;align-items:center;min-height:36px;padding:0 1px 7px;border:0;border-bottom:2px solid transparent;
+ border-radius:0;background:transparent!important;color:var(--pytago-tab-muted);font-size:.86rem;box-shadow:none;
+ transition:color .14s ease,border-color .14s ease
+}
+.chip input:checked+span,#menu .chip input:checked+span,#pilih-topik .chip input:checked+span{
+ border:0;border-bottom:2px solid var(--pytago-tab-ink);border-radius:0;background:transparent!important;
+ color:var(--pytago-tab-ink)!important;font-weight:650
+}
+.chip input:focus-visible+span{outline:2px solid #166FFB;outline-offset:3px}
+.chip span:hover{color:var(--pytago-tab-ink)}
+@media(max-width:600px){
+ .seg,.pilihan.seg-r{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0 20px}
+ .seg button,.pilihan.seg-r .chip{flex:0 0 auto}
+ .pilihan.seg-r .chip span{width:auto;padding:0 1px 8px}
+ .flt-baris{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0 18px}
+ .flt-btn,.kem-chip{flex:0 0 auto;padding-inline:1px}
+}
