@@ -4455,3 +4455,8 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #setup #pilih-mapel .chip input:not(:checked) + span .mapel-label {
   color: var(--muted) !important;
 }
+
+/* Latihan setup: remove the empty top inset left by the removed section headings. */
+#setup .setup-kolom > .card {
+  padding-top: 0 !important;
+}
