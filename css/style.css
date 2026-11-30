@@ -4198,3 +4198,96 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   filter:none;
 }
 
+
+
+/* Hasil latihan/tryout: keep the result surface inside the viewport
+   and give its content a real horizontal gutter on narrow screens. */
+#hasil,
+#hasil > .card,
+#hasil > #laporan-kemajuan {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+#hasil > .card:first-child {
+  width: 100%;
+  padding: 24px clamp(16px, 3.5vw, 30px) !important;
+  overflow: visible;
+}
+#hasil .hasil-atas {
+  min-width: 0;
+  align-items: center;
+}
+#hasil .hasil-atas > div:last-child {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#hasil #hasil-rinci,
+#hasil #hasil-rinci > *,
+#hasil #laporan-kemajuan {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#hasil .hbar {
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr) auto;
+  min-width: 0;
+}
+#hasil .hbar .nm,
+#hasil .hbar .nilai {
+  min-width: 0;
+}
+#hasil .aksi {
+  min-width: 0;
+  gap: 10px;
+}
+#hasil .aksi .btn {
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  #hasil > .card:first-child {
+    padding: 20px 16px !important;
+  }
+  #hasil .hasil-atas {
+    gap: 16px;
+    align-items: flex-start;
+  }
+  #hasil .ring {
+    width: 92px;
+    height: 92px;
+  }
+  #hasil .hasil-atas > div:last-child {
+    flex: 1 1 150px;
+  }
+  #hasil .hbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 5px;
+    margin: 14px 0;
+  }
+  #hasil .hbar .nm {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #hasil .hbar .tr {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+  #hasil .hbar .nilai {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  #hasil .aksi {
+    align-items: stretch;
+  }
+  #hasil .aksi .btn {
+    flex: 1 1 130px;
+  }
+  #hasil #laporan-kemajuan {
+    padding-inline: 16px;
+  }
+}
