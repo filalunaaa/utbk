@@ -4361,3 +4361,18 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
  #riwayatdetail #riwayat-detail .sx-perubahan-tabel{min-width:470px;font-size:.8rem}
  #riwayatdetail #riwayat-detail .sx-perubahan-tabel th,#riwayatdetail #riwayat-detail .sx-perubahan-tabel td{padding:10px 9px}
 }
+
+
+/* Dashboard: match the two learning actions to the primary practice button. */
+#menu #mulai-belajar .sec-aksi > #btn-materi,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup {
+  background: var(--primary) !important;
+  color: #fff !important;
+  border: 1px solid var(--primary) !important;
+  box-shadow: none !important;
+}
+#menu #mulai-belajar .sec-aksi > #btn-materi:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:hover:enabled {
+  background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}
