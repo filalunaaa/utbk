@@ -4969,3 +4969,29 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 :root[data-theme="dark"] #onboarding .ob-opsi:has(input:checked){
   background:var(--primary-soft);
 }
+
+
+/* Onboarding: pastikan lapisan form dan kolom identitas menerima interaksi pointer. */
+#onboarding .ob-panggung,
+#onboarding .ob-slide{
+  position:relative;
+  z-index:1;
+}
+#onboarding .ob-bubble::before{
+  pointer-events:none;
+}
+#onboarding .ob-kartu,
+#onboarding .ob-selesai{
+  position:relative;
+  z-index:2;
+  pointer-events:auto;
+}
+#onboarding .ob-kartu input,
+#onboarding .ob-kartu textarea,
+#onboarding .ob-selesai input,
+#onboarding .ob-selesai textarea{
+  position:relative;
+  z-index:3;
+  pointer-events:auto;
+  cursor:text;
+}
