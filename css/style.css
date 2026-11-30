@@ -3475,3 +3475,34 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
  .flt-baris{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0 18px}
  .flt-btn,.kem-chip{flex:0 0 auto;padding-inline:1px}
 }
+
+
+/* ==========================================================================
+   PYTAGO — GLOBAL UNDERLINE FINISHING PASS
+   Normalize the actual label surface only; nested label content stays plain.
+   ========================================================================== */
+.pilihan:not(.flt-kolom){gap:0 20px}
+.pilihan .chip{flex:0 0 auto;min-width:0}
+.chip>span{
+ display:inline-flex;align-items:center;justify-content:center;min-height:38px;width:auto;
+ padding:0 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;
+ background:transparent!important;color:var(--pytago-tab-muted);
+ font:inherit;font-size:.86rem;font-weight:500;box-shadow:none;
+}
+.chip>input:checked+span{
+ border:0;border-bottom:2px solid var(--pytago-tab-ink);border-radius:0;
+ background:transparent!important;color:var(--pytago-tab-ink)!important;font-weight:650;
+}
+.chip>input:focus-visible+span{outline:2px solid #166FFB;outline-offset:3px}
+.chip>span>.mapel-label{
+ display:inline;padding:0;border:0;border-radius:0;background:transparent;
+ color:inherit;font:inherit;box-shadow:none;
+}
+#menu .chip>span,#pilih-topik .chip>span{padding:0 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent!important}
+#menu .chip>input:checked+span,#pilih-topik .chip>input:checked+span{
+ border:0;border-bottom:2px solid var(--pytago-tab-ink);border-radius:0;background:transparent!important;color:var(--pytago-tab-ink)!important
+}
+@media(max-width:600px){
+ .pilihan:not(.flt-kolom){gap:0 18px}
+ .pilihan .chip{flex:0 0 auto}
+}
