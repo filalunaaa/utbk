@@ -3807,3 +3807,27 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   #menu > .dash-rail > #mulai-belajar,
   #menu > .dash-rail > #kartu-berita { margin: 0 !important; }
 }
+
+
+/* Lift the entire right rail as one unit; both learning and news move together. */
+@media (min-width: 1100px) {
+  #menu > .dash-rail {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    grid-area: auto !important;
+    align-self: start !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    gap: 14px !important;
+  }
+  #menu > .dash-rail > #mulai-belajar,
+  #menu > .dash-rail > #kartu-berita {
+    position: relative !important;
+    inset: auto !important;
+    grid-area: auto !important;
+    align-self: start !important;
+    margin-top: 0 !important;
+    transform: none !important;
+  }
+  #menu > .dash-rail > #mulai-belajar { padding-top: 0 !important; }
+}
