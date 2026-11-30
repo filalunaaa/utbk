@@ -1,122 +1,130 @@
 ---
 version: alpha
 name: "Pytago"
-description: "Platform latihan UTBK dengan identitas akademik deep navy, navigasi terstruktur, dan antarmuka yang tenang."
+description: "Platform latihan UTBK dengan bahasa visual editorial-akademik: tenang, terstruktur, dan berorientasi pada konten."
 colors:
   primary: "#0A2C6E"
-  accent: "#166FFB"
-  background: "#F5F7FA"
+  accent: "#145CC5"
+  focus: "#166FFB"
+  background: "#F4F6F8"
   surface: "#FFFFFF"
-  text: "#17263D"
-  muted: "#64748B"
-  border: "#DCE3EC"
-  success: "#16A34A"
-  danger: "#E11D48"
+  text: "#18283D"
+  muted: "#647184"
+  border: "#DCE2E9"
+  success: "#16734A"
+  danger: "#B42335"
 typography:
   sans:
-    fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif'
+    fontFamily: '"IBM Plex Sans", Arial, sans-serif'
   mono:
-    fontFamily: 'ui-monospace, SFMono-Regular, Consolas, monospace'
+    fontFamily: '"IBM Plex Mono", "SFMono-Regular", Consolas, monospace'
 rounded:
-  DEFAULT: "12px"
-  control: "8px"
-  compact: "9px"
+  DEFAULT: "4px"
+  control: "4px"
+  compact: "2px"
 spacing:
-  content-max: "1280px"
-  sidebar-width: "252px"
+  content-max: "1260px"
+  sidebar-width: "244px"
 components:
   button:
-    radius: "8px"
+    radius: "4px"
     shadow: "none"
   card:
-    radius: "12px"
-    border: "1px solid #DCE3EC"
+    radius: "0"
     shadow: "none"
+    treatment: "ruled sections or contextual panels; do not wrap every item in a card"
   navigation:
-    active-background: "#EAF0F8"
+    active-background: "#EEF2F7"
     active-foreground: "#0A2C6E"
+    active-indicator: "2px left rule"
 ---
 
 # Pytago Design System
 
-## Overview
+## Creative direction
 
-### Creative North Star
+### North Star
 
-Pytago should feel like a well-edited academic workspace: a quiet study room with a clear desk, printed assessment sheets, navy ink, and restrained blue annotation. The interface is a learning instrument, not a futuristic AI dashboard.
+Pytago is an academic workspace for deliberate practice. Its visual language should feel closer to a well-designed assessment paper, a university research portal, or a data notebook than a generic SaaS dashboard. The information itself should create the hierarchy. The interface should not decorate every piece of information as a floating card.
 
-### Product context and register
+### Product context
 
-- **Audience and primary job:** Indonesian UTBK learners use Pytago to practice, take tryouts, review results, and monitor learning progress.
-- **Target market(s) and evidence:** Indonesian-language UTBK platform; interface copy and assessment categories are in Bahasa Indonesia.
-- **Locale(s) and language policy:** Indonesian UI; use Indonesian labels and local date/number formatting already owned by the application.
-- **Usage scene:** Desktop for study and analysis; mobile for short practice sessions and checking progress.
-- **Register:** Product UI, with restrained academic brand expression.
-- **Memorable signature:** Deep navy surfaces paired with a small, precise bright-blue accent; the dashboard uses an asymmetrical two-column editorial grid rather than a wall of equal cards.
-- **Restraint:** White/soft-neutral surfaces, thin borders, low visual noise, and state changes communicated through solid color and border changes.
-- **Anti-references:** Generic AI SaaS gradients, neon/cyan glows, glassmorphism, floating glowing blobs, oversized pill controls, and repetitive card grids.
-- **Token ownership/runtime mapping:** This file documents the approved visual tokens; runtime mapping is implemented in the appended Pytago section of `css/style.css`. The root CSS custom properties are the runtime source for semantic colors and layout dimensions. Keep these values synchronized.
+- Indonesian UTBK learners use Pytago to study material, practise questions, complete tryouts, review results, and monitor progress.
+- The main usage contexts are focused desktop study and short mobile practice/check-ins.
+- All product-facing labels remain in Bahasa Indonesia.
+- The brand anchor is deep navy. Bright blue is reserved for focus and occasional emphasis.
+- The interface must retain the current information architecture, application behavior, routes, and state ownership.
 
-## Colors
+### Anti-references
 
-The core brand navy is `#0A2C6E`. Use it for primary actions, selected navigation, headings with strong emphasis, and the dashboard's single dominant hero surface. Bright blue `#166FFB` is an interaction accent for keyboard focus and limited emphasis only; it must not become a large background. Neutral surfaces use `#F5F7FA` and `#FFFFFF`; borders use `#DCE3EC`. Success and error colors retain their semantic meanings.
+- Generic AI-generated SaaS dashboards.
+- Repeating grids of identical floating cards.
+- Every control rendered as a pill or capsule.
+- Icon tiles that repeat regardless of meaning.
+- Gradient, neon, glow, glassmorphism, blur, and decorative ambient motion.
+- Hover lift, scale, or floating-card shadows.
+- Excessive badges, uppercase micro-labels, and ornamental borders.
+
+## Color tokens
+
+| Token | Value | Usage |
+|---|---|---|
+| Primary | `#0A2C6E` | Main action, active navigation, lead dashboard block |
+| Accent | `#145CC5` | Links and restrained interactive emphasis |
+| Focus | `#166FFB` | Keyboard focus only |
+| Background | `#F4F6F8` | App canvas |
+| Surface | `#FFFFFF` | Forms, exam paper, contextual panels |
+| Text | `#18283D` | Primary copy |
+| Muted | `#647184` | Secondary copy |
+| Border | `#DCE2E9` | Rules and field boundaries |
+| Success | `#16734A` | Correct/positive state |
+| Danger | `#B42335` | Incorrect/destructive state |
+
+Do not promote the focus blue into large surfaces. Preserve semantic success, warning, and error colors.
 
 ## Typography
 
-Use Plus Jakarta Sans for the existing UI to avoid unnecessary font-loading changes. Use weight and scale, not decorative display treatments, to create hierarchy. Dense statistics and timers should remain tabular/legible; mathematical content must preserve MathJax sizing and line-height.
+Use IBM Plex Sans for interface text and IBM Plex Mono for timers, large score values, and tabular numeric data. Establish hierarchy with size, weight, line length, and whitespace. Do not use heavy display typography or excessive letter spacing for small labels. Keep mathematical content and MathJax line height readable.
 
-## Layout
+## Layout and composition
 
-At desktop widths (900px and above), use a fixed 252px sidebar and a fluid content region capped at 1280px. The dashboard is an asymmetric two-column grid: the main study action and progress chart occupy the wider column; summary metrics and quick actions occupy the narrower column. At tablet and mobile widths, collapse to one content column and retain the existing bottom navigation. The assessment route remains a focused, distraction-minimized workspace.
+- Desktop: 244px fixed left navigation and a fluid content column capped at 1260px.
+- Mobile: existing bottom navigation remains; all page content collapses to one column.
+- Dashboard: asymmetric composition. A single navy lead block, an open three-metric strip, a broad progress chart, and compact quick-action rows.
+- Setup: form groups are separated by rules; the session summary is a contextual side panel.
+- Quiz: focused exam-paper surface with persistent progress/navigation and an unambiguous answer area.
+- Results and statistics: numeric hierarchy, compact metric strips, rules, and readable tables instead of card grids.
+- Settings and navigation: simple list rows with subtle dividers.
+- Tryout catalogue: package metadata and action hierarchy should be legible without decorative cards.
+- Dialogs: restrained square-corner panels with clear title, body, and actions.
+- Welcome/onboarding: calm, content-led entry with a clear form progression.
 
-## Elevation & Depth
+## Shape and elevation
 
-Use borders and tonal contrast to define surfaces. Static cards and routine controls have no shadow. No glow, blurred backdrop, luminous gradient, or glass effect. Dialog dimming remains functional rather than decorative.
+Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial section rules and large content groupings. Avatars may remain square. Avoid universal rounded surfaces. Default elevation is none; use a modest shadow only for overlays that must separate from the page.
 
-## Shapes
+## Component behavior and states
 
-Use 12px radius for major content surfaces, 8–9px for controls and compact rows. Avoid universal pill shapes; reserve fully rounded shapes for avatars, progress tracks, or existing semantic chips where their shape communicates selection.
+- Buttons: compact, rectangular, navy primary; white outlined secondary.
+- Choice controls and segmented controls: flat text choices with an underline for selection. No filled capsule background.
+- Inputs/select triggers: square corners, thin border, visible focus outline.
+- Badges: small rectangular status labels; only show when the status adds meaning.
+- Navigation: quiet inactive labels and a narrow navy active indicator.
+- Hover: subtle surface or border change; never lift, scale, glow, or animate position.
+- Focus: visible 2px bright-blue outline with offset.
+- Active/pressed: solid color change without transform.
+- Disabled and busy states retain their semantic and dimensional affordances.
+- Progress indicators: low-height rectangular tracks.
+- Tables and histories: use alignment, typography, and row dividers before card treatments.
 
-## Components
+## Interaction and accessibility
 
-### Foundational visual states
+Keep the existing JavaScript state model and native semantics. All existing buttons, form controls, select/listbox, calendar, keyboard navigation, quiz answer handling, authentication, tryout actions, and data persistence must continue to behave as before. Maintain keyboard-visible focus, semantic labels, contrast, and reduced-motion support. Never hide a functional control solely for aesthetic reasons.
 
-- **Default:** white or neutral surface with a thin cool-gray border.
-- **Hover:** subtle solid surface tint or border-color change only; no glow, lift, or scale.
-- **Focus-visible:** 2px bright-blue outline with a 3px offset; no box-shadow.
-- **Active/pressed:** no transform; use a darker solid fill.
-- **Selected:** navy fill for high-priority selection or pale navy tint for navigation.
-- **Disabled:** preserve readable contrast and a clear non-interactive cursor.
-- **Busy:** retain control dimensions and use existing status text.
-- **Success/warning/error:** retain semantic colors, not brand-blue substitutions.
+## Runtime mapping
 
-### Buttons and actions
+The semantic CSS custom properties in the final **EDITORIAL ACADEMIC WORKSPACE** section of `css/style.css` are the runtime token source. Keep this section and the token table in this document synchronized. The original HTML/JS component contracts remain the behavioral source of truth.
 
-Primary actions use solid navy with white text. Secondary actions use a pale neutral-blue fill and thin border. Destructive actions retain red semantic styling. No gradients or glow.
+## Verification scope
 
-### Navigation and data display
-
-Desktop uses a fixed left sidebar; mobile keeps the existing bottom navigation. Active navigation is identified by pale navy fill and a narrow navy edge. Statistics use compact typographic hierarchy; tables and long lists retain existing application semantics.
-
-### Forms and overlays
-
-Inputs use thin neutral borders and a clear bright-blue focus outline. Existing dialogs and overlays retain their current behavior. Do not replace application flows as part of visual-only changes.
-
-### Iconography
-
-Keep the existing inline SVG icon set and its stroke geometry. Icons support labels rather than replacing them.
-
-### Motion
-
-Use short color/border transitions only. No floating decoration, hover lift, glow, or ambient animation in routine application interactions. Respect `prefers-reduced-motion`.
-
-### Content and data visualization
-
-Keep Indonesian UI language. Data visualization should use a restrained navy-led palette with semantic success/error colors and readable text alternatives.
-
-## Do's and Don'ts
-
-- **Do:** Use deep navy as the stable brand anchor and bright blue as a small interaction accent.
-- **Do:** Let the dashboard's two-column information hierarchy reflect task importance.
-- **Don't:** Put a luminous background, gradient, or glow behind routine interactions.
-- **Don't:** turn every content block into an identically shaped floating card.
+This pass changes presentation assets only: `index.html` font/cache references, `css/style.css`, and this document. It must not change `js/app.js`, `js/ui-components.js`, backend functions, database schema, authentication, scoring, IRT, or answer persistence.
