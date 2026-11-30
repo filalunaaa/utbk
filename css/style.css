@@ -4055,3 +4055,104 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     text-align: center !important;
   }
 }
+
+
+/* ==========================================================================
+   PYTAGO — UTBK COUNTDOWN / EDITORIAL DATE MARKER
+   Replace the generic solid-blue hero with a quiet, typographic exam marker.
+   Existing countdown content and click-to-open behavior remain unchanged.
+   ========================================================================== */
+#menu > #kartu-hitung.hero,
+#menu > #kartu-hitung.hero:hover,
+#menu > #kartu-hitung.hero:active,
+#menu > #kartu-hitung.hero:focus-visible {
+  position: relative !important;
+  isolation: isolate;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 176px !important;
+  padding: 28px 34px !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-left: 4px solid #0A2C6E !important;
+  border-radius: 0 !important;
+  background: #F0F3F7 !important;
+  color: #18283D !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  text-shadow: none !important;
+  text-align: left !important;
+}
+#menu > #kartu-hitung.hero::before {
+  content: "UTBK";
+  display: block !important;
+  position: absolute;
+  z-index: -1;
+  right: 28px;
+  bottom: -22px;
+  color: #E1E7EF;
+  font-size: clamp(5rem, 10vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.09em;
+  pointer-events: none;
+}
+#menu > #kartu-hitung.hero::after { display: none !important; }
+#menu > #kartu-hitung.hero > div {
+  position: relative;
+  z-index: 1;
+  max-width: 72%;
+}
+#menu > #kartu-hitung.hero .hero-lbl {
+  margin: 0 0 9px !important;
+  color: #52647B !important;
+  font-size: .72rem !important;
+  font-weight: 650 !important;
+  letter-spacing: .16em !important;
+}
+#menu > #kartu-hitung.hero .hero-hari {
+  margin: 0 !important;
+  color: #0A2C6E !important;
+  font-size: clamp(2.7rem, 5vw, 4.1rem) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: -.055em !important;
+  font-variant-numeric: tabular-nums;
+}
+#menu > #kartu-hitung.hero .hero-tgl {
+  margin: 12px 0 0 !important;
+  color: #647184 !important;
+  font-size: .88rem !important;
+  font-weight: 500 !important;
+}
+#menu > #kartu-hitung.hero h2 {
+  color: #0A2C6E !important;
+  font-weight: 600 !important;
+}
+@media (max-width: 600px) {
+  #menu > #kartu-hitung.hero {
+    min-height: 150px !important;
+    padding: 22px 20px !important;
+  }
+  #menu > #kartu-hitung.hero > div { max-width: 82%; }
+  #menu > #kartu-hitung.hero::before {
+    right: 12px;
+    bottom: -10px;
+    font-size: 5rem;
+  }
+  #menu > #kartu-hitung.hero .hero-hari { font-size: clamp(2.5rem, 11vw, 3.3rem) !important; }
+}
+:root[data-theme="dark"] #menu > #kartu-hitung.hero,
+:root[data-theme="dark"] #menu > #kartu-hitung.hero:hover,
+:root[data-theme="dark"] #menu > #kartu-hitung.hero:active {
+  background: #17263A !important;
+  border-left-color: #8EACD6 !important;
+  color: #E7EEF8 !important;
+}
+:root[data-theme="dark"] #menu > #kartu-hitung.hero::before { color: #223650; }
+:root[data-theme="dark"] #menu > #kartu-hitung.hero .hero-lbl,
+:root[data-theme="dark"] #menu > #kartu-hitung.hero .hero-tgl { color: #AFC0D5 !important; }
+:root[data-theme="dark"] #menu > #kartu-hitung.hero .hero-hari,
+:root[data-theme="dark"] #menu > #kartu-hitung.hero h2 { color: #D6E5FA !important; }
