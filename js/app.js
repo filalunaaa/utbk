@@ -3217,7 +3217,7 @@ function kemampuanSubHTML() {
   dicoba.sort((a, b) => urut[a.k] - urut[b.k] || a.u.acc - b.u.acc || b.u.n - a.u.n || a.n.nama.localeCompare(b.n.nama));
   const hitung = { semua: dicoba.length, perlu: 0, sedang: 0, data: 0, dikuasai: 0 };
   dicoba.forEach((x) => { hitung[x.k]++; });
-  let judul = '<p class="label">Kemampuan per subtopik</p>';
+  let judul = '';
   if (!dicoba.length) {
     return judul + `<p class="muted">Belum ada data subtopik. Kerjakan soal yang sudah ditandai ke subtopik, nanti akurasi dan statusnya muncul di sini.</p>`
       + `<div class="kem-foot">${belum ? `<span>${belum} subtopik punya soal tapi belum dikerjakan.</span>` : ''}<button type="button" class="btn btn-secondary btn-kecil" data-kem-materi>Jelajahi materi</button></div>`;
@@ -3235,8 +3235,7 @@ function kemampuanSubHTML() {
       <td class="kem-aksi"><button type="button" class="btn btn-secondary btn-kecil kem-latih-btn" data-kem-latih="${esc(n.id)}" aria-label="Latih ${esc(n.nama)}" title="Latih ${esc(n.nama)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M14 3v5h5M8 12h5M8 16h3"/><path d="m16 8 3-3 2 2-3 3-4 1z"/></svg></button></td>
     </tr>`).join('');
   const K = M.K;
-  return judul + `<p class="muted" style="margin:0">Akurasi dihitung dari semua percobaanmu di subtopik tersebut. Urutan teratas adalah yang paling perlu diperkuat.</p>
-    <div class="kem-ringkas">${chips}</div>
+  return judul + `    <div class="kem-ringkas">${chips}</div>
     <div class="kem-wrap"><table class="kem-tabel"><thead><tr><th>Subtopik</th><th>Akurasi</th><th>Status</th><th></th></tr></thead><tbody>${baris}</tbody></table></div>
     <div class="kem-foot">${terpilih.length > lihat.length ? `<button type="button" class="btn btn-secondary btn-kecil" data-kem-lagi>Tampilkan semua (${terpilih.length})</button>` : ''}
       ${belum ? `<span>${belum} subtopik lain belum dikerjakan.</span><button type="button" class="tp-link" data-kem-materi>Jelajahi materi</button>` : ''}</div>
