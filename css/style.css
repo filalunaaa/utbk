@@ -4916,3 +4916,56 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 #materi .mt-tree>li.mt-r>.mt-row .mt-chev:hover{
   background:var(--primary-soft);
 }
+
+
+/* Onboarding — samakan form identitas dengan tata letak datar Pytago. */
+#onboarding .ob-kartu,
+#onboarding .ob-selesai{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#onboarding .ob-kartu{
+  gap:0;
+}
+#onboarding .ob-f{
+  margin:0 0 20px;
+}
+#onboarding .ob-opsi{
+  padding:0;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  background:transparent;
+}
+#onboarding .ob-opsi:first-child{
+  border-top:1px solid var(--border);
+}
+#onboarding .ob-opsi span{
+  min-height:44px;
+  justify-content:flex-start;
+  padding:10px 8px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  font-weight:500;
+}
+#onboarding .ob-opsi:has(input:checked){
+  border-color:var(--border);
+  background:var(--primary-soft);
+}
+#onboarding .ob-opsi input:checked+span{
+  background:transparent;
+  color:var(--primary);
+  font-weight:600;
+}
+#onboarding .ob-aksi{
+  margin-top:4px;
+}
+:root[data-theme="dark"] #onboarding .ob-opsi:has(input:checked){
+  background:var(--primary-soft);
+}
