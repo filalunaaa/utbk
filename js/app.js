@@ -3033,8 +3033,15 @@ function renderDetailSesi() {
   const { e, st } = a;
   const tglPenuh = new Date(e.t).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   // perubahan statistik: chip per topik, dikelompokkan naik / turun / tetap / baru
-  const chip = (t, lab) => `<span class="ubah ${t.d === null ? 'baru' : t.d > 0 ? 'naik' : t.d < 0 ? 'turun' : 'tetap'}"><b>${esc(lab(t.nm))}</b><span>${t.p0 === null ? t.p1 + '%' : t.p0 + '&rarr;' + t.p1 + '%'}</span>${t.d === null ? '' : `<i>${t.d > 0 ? '+' : ''}${t.d}</i>`}</span>`;
-  const blok = (judul, kls, arr, lab = (x) => x) => (arr.length ? `<div class="ub-grup ${kls}"><p>${judul}</p><div class="ub-chips">${arr.map((t) => chip(t, lab)).join('')}</div></div>` : '');
+  const chip = (t, lab) => `<div class="ubah ${t.d === null ? 'baru' : t.d > 0 ? 'naik' : t.d < 0 ? 'turun' : 'tetap'}">
+    <b class="ubah-nama">${esc(lab(t.nm))}</b>
+    <span class="ubah-rentang">${t.p0 === null ? 'Baru · ' + t.p1 + '%' : t.p0 + '% → ' + t.p1 + '%'}</span>
+    ${t.d === null ? '<span class="ubah-delta">Baru</span>' : `<strong class="ubah-delta">${t.d > 0 ? '+' : ''}${t.d} poin</strong>`}
+  </div>`;
+  const blok = (judul, kls, arr, lab = (x) => x) => (arr.length ? `<section class="ub-grup ${kls}">
+    <h4>${judul}<small>${arr.length} ${kls === 'netral' ? 'mata pelajaran' : 'topik'}</small></h4>
+    <div class="ub-chips">${arr.map((t) => chip(t, lab)).join('')}</div>
+  </section>` : '');
   const perubahan = blok('Naik', 'naik', a.topik.filter((t) => t.d !== null && t.d > 0))
     + blok('Turun', 'turun', a.topik.filter((t) => t.d !== null && t.d < 0))
     + blok('Tetap', 'tetap', a.topik.filter((t) => t.d === 0))
@@ -3078,11 +3085,13 @@ function renderDetailSesi() {
     </div>
     <div class="pilihan" style="margin-bottom:12px">${chips}</div>
     ${daftarSoalHorizontal}${lagi}
-    <div class="card" style="margin-top:20px">
-      <h3 style="margin-top:0">Perubahan statistik</h3>
-      <p class="muted" style="margin:0">${a.d === null ? 'Ini sesi pertama, belum ada pembanding.' : `Akurasi ${deltaHTML(a.d)} poin dibanding sesi sebelumnya.`}</p>
+    <section class="card sx-perubahan" aria-labelledby="sx-perubahan-judul">
+      <header class="sx-perubahan-kepala">
+        <h3 id="sx-perubahan-judul">Perubahan statistik</h3>
+        <p>${a.d === null ? 'Ini sesi pertama, belum ada pembanding.' : `Akurasi ${deltaHTML(a.d)} poin dibanding sesi sebelumnya.`}</p>
+      </header>
       ${perubahan}
-    </div>`;
+    </section>`
   rumus($('riwayat-detail'));
 }
 
