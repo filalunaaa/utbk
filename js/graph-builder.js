@@ -444,7 +444,10 @@
       }).join('') + '</div>';
     }
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
-    return svg + legend;
+    var interactionHint = g.jenis === 'fungsi'
+      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Klik/ketuk kurva untuk melihat koordinat</div>'
+      : '';
+    return svg + legend + interactionHint;
   }
   var zoomInstances = new Set();
 
@@ -743,7 +746,6 @@
 
       var x = x0 + (cursor.x - left) / plotWidth * (x1 - x0);
       var rect = svg.getBoundingClientRect();
-      var pxScale = rect.width / width;
       var pyScale = rect.height / height;
       var best = null;
       compiled.forEach(function (candidate) {
@@ -762,8 +764,6 @@
         return;
       }
 
-      var axisX = y0 <= 0 && y1 >= 0 ? top + (y1 / (y1 - y0)) * plotHeight : height - bottom;
-      var axisY = x0 <= 0 && x1 >= 0 ? left + ((0 - x0) / (x1 - x0)) * plotWidth : left;
       var labelText = best.nama + ': (' + fmt(best.x) + ', ' + fmt(best.y) + ')';
       var approxTextWidth = Math.min(250, Math.max(90, labelText.length * 6.5));
       var useEnd = best.xPosition + approxTextWidth + 18 > width - right;
