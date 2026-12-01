@@ -6355,3 +6355,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   #setup .setup-ringkas>#btn-mulai *,
   #setup .setup-ringkas>#btn-kembali-menu *{text-align:center!important}
 }
+
+
+/* Android: hilangkan catatan jumlah soal yang cocok, sama seperti tampilan PC. */
+@media(max-width:899px){
+  #setup .setup-ringkas>#info-soal{display:none!important}
+}
