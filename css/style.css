@@ -6230,3 +6230,33 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   width:100%;
   text-align:center!important;
 }
+
+
+/* Android/mobile: remove the header bar and let the compact brand scroll with the page. */
+@media(max-width:899px){
+  .topbar{
+    position:static!important;
+    top:auto!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  .topbar-inner{
+    min-height:0!important;
+    padding:7px 15px 4px!important;
+  }
+  .topbar .brand{
+    gap:6px!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  .topbar .brand-logo{
+    width:auto!important;
+    max-width:108px!important;
+    height:auto!important;
+    max-height:23px!important;
+    object-fit:contain;
+  }
+  .topbar .brand small{display:none!important}
+}
