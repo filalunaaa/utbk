@@ -508,7 +508,7 @@
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-label', kind === 'image'
       ? 'Area gambar soal. Gunakan tombol zoom atau cubit layar.'
-      : 'Area grafik. Gunakan tombol zoom atau cubit layar.');
+      : 'Area grafik. Gunakan tombol zoom, cubit dua jari, atau roda mouse. Klik kurva untuk koordinat.');
 
     var stage = document.createElement('div');
     stage.className = 'ng-zoom-stage';
@@ -625,9 +625,15 @@
       }
     });
     viewport.addEventListener('wheel', function (event) {
-      if (!event.ctrlKey) return;
+      /* Pada grafik, roda mouse/trackpad langsung mengatur zoom di posisi kursor.
+         Pada gambar biasa, Ctrl + roda tetap menjadi pintasan agar scroll halaman tidak terganggu. */
+      if (kind !== 'graph' && !event.ctrlKey) return;
       event.preventDefault();
-      setScale(scale + (event.deltaY < 0 ? 0.1 : -0.1), { x: event.clientX, y: event.clientY });
+      var delta = event.deltaY;
+      if (event.deltaMode === 1) delta *= 16;
+      else if (event.deltaMode === 2) delta *= viewport.clientHeight || 300;
+      var factor = Math.exp(-delta * 0.0015);
+      setScale(scale * factor, { x: event.clientX, y: event.clientY });
     }, { passive: false });
     viewport.addEventListener('touchstart', function (event) {
       if (event.touches.length === 2) {
@@ -673,6 +679,122 @@
     });
   }
 
+  function attachFunctionReadout(svg, functions, ranges) {
+    if (!svg || !Array.isArray(functions) || !functions.length || svg.dataset.ngReadoutAttached === '1') return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var width = 680, height = 390, left = 58, right = 22, top = 22, bottom = 48;
+    var x0 = Number(ranges.x[0]), x1 = Number(ranges.x[1]);
+    var y0 = Number(ranges.y[0]), y1 = Number(ranges.y[1]);
+    var plotWidth = width - left - right, plotHeight = height - top - bottom;
+    var compiled = functions.map(function (f, index) {
+      try {
+        return { nama: f.nama || ('f' + (index + 1) + '(x)'), fn: compileSafe(f.persamaan) };
+      } catch (e) { return null; }
+    }).filter(Boolean);
+    if (!compiled.length) return;
+
+    function element(tag, attrs, className) {
+      var el = document.createElementNS(NS, tag);
+      Object.keys(attrs || {}).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+      if (className) el.setAttribute('class', className);
+      return el;
+    }
+
+    var readout = element('g', { 'display': 'none', 'aria-hidden': 'true' }, 'ng-coordinate-readout');
+    var guideX = element('line', {}, 'ng-coordinate-guide');
+    var guideY = element('line', {}, 'ng-coordinate-guide');
+    var marker = element('circle', { r: 7 }, 'ng-coordinate-marker');
+    var center = element('circle', { r: 2.5 }, 'ng-coordinate-center');
+    var label = element('text', { 'text-anchor': 'start' }, 'ng-coordinate-label');
+    readout.appendChild(guideX);
+    readout.appendChild(guideY);
+    readout.appendChild(marker);
+    readout.appendChild(center);
+    readout.appendChild(label);
+    svg.appendChild(readout);
+
+    function hideReadout() {
+      readout.setAttribute('display', 'none');
+      readout.setAttribute('aria-hidden', 'true');
+    }
+
+    function svgPointFromClient(clientX, clientY) {
+      var matrix = svg.getScreenCTM();
+      if (matrix && typeof svg.createSVGPoint === 'function') {
+        var point = svg.createSVGPoint();
+        point.x = clientX;
+        point.y = clientY;
+        try { return point.matrixTransform(matrix.inverse()); } catch (e) {}
+      }
+      var rect = svg.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) * width / Math.max(1, rect.width),
+        y: (clientY - rect.top) * height / Math.max(1, rect.height)
+      };
+    }
+
+    svg.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      var cursor = svgPointFromClient(event.clientX, event.clientY);
+      if (cursor.x < left || cursor.x > width - right || cursor.y < top || cursor.y > height - bottom) {
+        hideReadout();
+        return;
+      }
+
+      var x = x0 + (cursor.x - left) / plotWidth * (x1 - x0);
+      var rect = svg.getBoundingClientRect();
+      var pxScale = rect.width / width;
+      var pyScale = rect.height / height;
+      var best = null;
+      compiled.forEach(function (candidate) {
+        var y = candidate.fn(x);
+        if (!Number.isFinite(y) || y < y0 || y > y1) return;
+        var yPosition = top + (y1 - y) / (y1 - y0) * plotHeight;
+        var distance = Math.abs(yPosition - cursor.y) * pyScale;
+        if (!best || distance < best.distance) {
+          best = { nama: candidate.nama, x: x, y: y, xPosition: cursor.x, yPosition: yPosition, distance: distance };
+        }
+      });
+
+      /* Klik harus cukup dekat dengan kurva agar tidak memilih fungsi yang tidak dimaksud. */
+      if (!best || best.distance > 34) {
+        hideReadout();
+        return;
+      }
+
+      var axisX = y0 <= 0 && y1 >= 0 ? top + (y1 / (y1 - y0)) * plotHeight : height - bottom;
+      var axisY = x0 <= 0 && x1 >= 0 ? left + ((0 - x0) / (x1 - x0)) * plotWidth : left;
+      var labelText = best.nama + ': (' + fmt(best.x) + ', ' + fmt(best.y) + ')';
+      var approxTextWidth = Math.min(250, Math.max(90, labelText.length * 6.5));
+      var useEnd = best.xPosition + approxTextWidth + 18 > width - right;
+      var labelX = useEnd ? best.xPosition - 10 : best.xPosition + 10;
+      var labelY = best.yPosition < top + 24 ? best.yPosition + 22 : best.yPosition - 12;
+
+      guideX.setAttribute('x1', best.xPosition);
+      guideX.setAttribute('x2', best.xPosition);
+      guideX.setAttribute('y1', top);
+      guideX.setAttribute('y2', height - bottom);
+      guideY.setAttribute('x1', left);
+      guideY.setAttribute('x2', width - right);
+      guideY.setAttribute('y1', best.yPosition);
+      guideY.setAttribute('y2', best.yPosition);
+      marker.setAttribute('cx', best.xPosition);
+      marker.setAttribute('cy', best.yPosition);
+      center.setAttribute('cx', best.xPosition);
+      center.setAttribute('cy', best.yPosition);
+      label.setAttribute('x', Math.max(left + 4, Math.min(width - right - 4, labelX)));
+      label.setAttribute('y', labelY);
+      label.setAttribute('text-anchor', useEnd ? 'end' : 'start');
+      label.textContent = labelText;
+      readout.setAttribute('display', 'inline');
+      readout.setAttribute('aria-hidden', 'false');
+    });
+
+    svg.dataset.ngReadoutAttached = '1';
+    svg.style.cursor = 'crosshair';
+    svg.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Grafik fungsi') + '. Klik atau ketuk kurva untuk melihat koordinat.');
+  }
+
   function drawGraph(node, g) {
     var title = g.judul ? '<div class="ng-visual-title">' + esc(g.judul) + '</div>' : '';
     node.classList.add('ng-visualisasi');
@@ -681,8 +803,12 @@
     if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
       drawChart(box, g);
     } else {
-      try { box.innerHTML = plotSvg(g); }
-      catch (e) { box.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>'; }
+      try {
+        box.innerHTML = plotSvg(g);
+        if (g.jenis === 'fungsi') {
+          attachFunctionReadout(box.querySelector('.ng-plot'), g.fungsi, { x: g.rentangX, y: g.rentangY });
+        }
+      } catch (e) { box.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>'; }
     }
   }
   function renderAll(root) {
