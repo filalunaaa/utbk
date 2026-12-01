@@ -6157,3 +6157,31 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   line-height:1.4;
   text-align:center;
 }
+
+
+/* Grafik fungsi memakai jendela koordinat dinamis, bukan gambar yang sekadar diperbesar. */
+.ng-zoomable-function .ng-zoom-viewport{
+  overflow:hidden;
+  touch-action:none;
+  cursor:grab;
+}
+.ng-zoomable-function .ng-zoom-viewport:active{cursor:grabbing}
+.ng-zoomable-function .ng-function-stage{
+  width:100%;
+  max-width:100%;
+  height:auto;
+  margin:0;
+}
+.ng-zoomable-function .ng-function-stage>.ng-canvas-wrap{
+  width:100%;
+  height:auto!important;
+  min-height:0;
+  max-width:100%;
+  overflow:visible;
+}
+.ng-zoomable-function .ng-plot{
+  width:100%;
+  max-height:none;
+  touch-action:none;
+  cursor:crosshair;
+}
