@@ -381,7 +381,7 @@
       });
       if (found) {
         var spanY = maxY - minY;
-        var paddingY = Math.max(spanY * 0.1, 1);
+        var paddingY = Math.max(spanY * 0.1, 0.5);
         yRange = [minY - paddingY, maxY + paddingY];
       }
     } else if (g && g.jenis === 'koordinat' && Array.isArray(g.titik) && g.titik.length) {
