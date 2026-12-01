@@ -37,9 +37,9 @@
     if (type.indexOf('fungsi-') === 0) {
       var sub = type.slice(7);
       var expr = sub === 'linear' ? '2*x+1' : sub === 'kuadrat' ? 'x^2-2*x-3' : sub === 'eksponen' ? '2^x' : 'sin(x)';
-      return Object.assign(base, { jenis: 'fungsi', subjenis: sub, fungsi: [{ nama: 'f(x)', persamaan: expr }], rentangX: [-5, 5], rentangY: [-5, 12] });
+      return Object.assign(base, { jenis: 'fungsi', subjenis: sub, fungsi: [{ nama: 'f(x)', persamaan: expr }] });
     }
-    if (type === 'koordinat') return Object.assign(base, { jenis: 'koordinat', titik: [{ nama: 'A', x: -2, y: 1 }, { nama: 'B', x: 1, y: 3 }, { nama: 'C', x: 4, y: -1 }], hubungkan: true, rentangX: [-5, 5], rentangY: [-5, 5] });
+    if (type === 'koordinat') return Object.assign(base, { jenis: 'koordinat', titik: [{ nama: 'A', x: -2, y: 1 }, { nama: 'B', x: 1, y: 3 }, { nama: 'C', x: 4, y: -1 }], hubungkan: true });
     return Object.assign(base, { jenis: 'pertidaksamaan', pertidaksamaan: 'y >= 2*x+1', rentangX: [-5, 5], rentangY: [-5, 12] });
   }
   function typeFromGraph(g) {
@@ -142,19 +142,13 @@
     }
     if (g.jenis === 'fungsi') {
       if (!Array.isArray(g.fungsi) || !g.fungsi.length || g.fungsi.length > 8) return 'Tambahkan 1–8 fungsi.';
-      var rx = safeRange(g.rentangX, 'Rentang X'), ry = safeRange(g.rentangY, 'Rentang Y');
-      if (rx || ry) return rx || ry;
       try { g.fungsi.forEach(function (f) { compileSafe(f.persamaan); }); } catch (e) { return e.message; }
     }
     if (g.jenis === 'koordinat') {
       if (!Array.isArray(g.titik) || !g.titik.length || g.titik.length > 40) return 'Grafik koordinat membutuhkan 1–40 titik.';
-      var rx2 = safeRange(g.rentangX, 'Rentang X'), ry2 = safeRange(g.rentangY, 'Rentang Y');
-      if (rx2 || ry2) return rx2 || ry2;
       if (g.titik.some(function (p) { return !String(p.nama || '').trim() || !Number.isFinite(Number(p.x)) || !Number.isFinite(Number(p.y)); })) return 'Setiap titik harus memiliki nama serta koordinat X dan Y berupa angka.';
     }
     if (g.jenis === 'pertidaksamaan') {
-      var rx3 = safeRange(g.rentangX, 'Rentang X'), ry3 = safeRange(g.rentangY, 'Rentang Y');
-      if (rx3 || ry3) return rx3 || ry3;
       var m = String(g.pertidaksamaan || '').replace(/≥/g, '>=').replace(/≤/g, '<=').match(/^\s*y\s*(>=|<=|>|<)\s*(.+)$/i);
       if (!m) return 'Gunakan bentuk pertidaksamaan seperti y >= 2*x + 1.';
       try { compileSafe(m[2]); } catch (e) { return e.message; }
@@ -367,9 +361,53 @@
     return found;
   }
 
+  function graphViewRanges(g) {
+    var xRange = [-10, 10];
+    var yRange = [-10, 10];
+
+    if (g && g.jenis === 'fungsi' && Array.isArray(g.fungsi) && g.fungsi.length) {
+      var minY = 0, maxY = 0, found = false;
+      g.fungsi.forEach(function (f) {
+        var fn;
+        try { fn = compileSafe(f.persamaan); } catch (e) { return; }
+        for (var i = 0; i <= 600; i++) {
+          var x = xRange[0] + (xRange[1] - xRange[0]) * i / 600;
+          var y = fn(x);
+          if (!Number.isFinite(y) || Math.abs(y) > 1e8) continue;
+          minY = Math.min(minY, y);
+          maxY = Math.max(maxY, y);
+          found = true;
+        }
+      });
+      if (found) {
+        var spanY = maxY - minY;
+        var paddingY = Math.max(spanY * 0.1, 1);
+        yRange = [minY - paddingY, maxY + paddingY];
+      }
+    } else if (g && g.jenis === 'koordinat' && Array.isArray(g.titik) && g.titik.length) {
+      var xs = g.titik.map(function (p) { return Number(p.x); }).filter(Number.isFinite);
+      var ys = g.titik.map(function (p) { return Number(p.y); }).filter(Number.isFinite);
+      if (xs.length && ys.length) {
+        var minX = Math.min.apply(Math, xs), maxX = Math.max.apply(Math, xs);
+        var minPointY = Math.min.apply(Math, ys), maxPointY = Math.max.apply(Math, ys);
+        var padX = Math.max((maxX - minX) * 0.15, 1);
+        var padY = Math.max((maxPointY - minPointY) * 0.15, 1);
+        xRange = [minX - padX, maxX + padX];
+        yRange = [minPointY - padY, maxPointY + padY];
+        if (xRange[0] >= 0) xRange[0] = 0;
+        if (yRange[0] >= 0) yRange[0] = 0;
+      }
+    }
+
+    return { x: xRange, y: yRange };
+  }
+
   function plotSvg(g) {
     var width = 680, height = 390, left = 58, right = 22, top = 22, bottom = 48;
-    var x0 = Number(g.rentangX[0]), x1 = Number(g.rentangX[1]), y0 = Number(g.rentangY[0]), y1 = Number(g.rentangY[1]);
+    var defaultRanges = graphViewRanges(g);
+    var xRange = Array.isArray(g.__viewX) ? g.__viewX : defaultRanges.x;
+    var yRange = Array.isArray(g.__viewY) ? g.__viewY : defaultRanges.y;
+    var x0 = Number(xRange[0]), x1 = Number(xRange[1]), y0 = Number(yRange[0]), y1 = Number(yRange[1]);
     var pw = width - left - right, ph = height - top - bottom;
     var px = function (x) { return left + (x - x0) / (x1 - x0) * pw; };
     var py = function (y) { return top + (y1 - y) / (y1 - y0) * ph; };
@@ -910,9 +948,7 @@
     } else {
       try {
         box.innerHTML = plotSvg(g);
-        if (g.jenis === 'fungsi') {
-          attachFunctionReadout(box.querySelector('.ng-plot'), g.fungsi, { x: g.rentangX, y: g.rentangY });
-        }
+        if (g.jenis === 'fungsi') box.__ngFunctionGraph = g;
       } catch (e) { box.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>'; }
     }
   }
@@ -940,11 +976,6 @@
   function field(label, key, value, type, placeholder, hint) {
     return '<label class="ng-field"><span>' + esc(label) + '</span><input class="input" type="' + (type || 'text') + '" data-ng-field="' + esc(key) + '" value="' + esc(value == null ? '' : value) + '" placeholder="' + esc(placeholder || '') + '">' + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</label>';
   }
-  function rangeFields(g) {
-    var rx = g.rentangX || [-5, 5], ry = g.rentangY || [-5, 5];
-    return '<div class="ng-grid-fields">' + field('X minimum', 'xMin', rx[0], 'number') + field('X maksimum', 'xMax', rx[1], 'number')
-      + field('Y minimum', 'yMin', ry[0], 'number') + field('Y maksimum', 'yMax', ry[1], 'number') + '</div>';
-  }
   function rowButton(action, index, label) {
     return '<button type="button" class="btn btn-secondary btn-kecil" data-ng-action="' + action + '" data-index="' + index + '">' + esc(label || 'Hapus') + '</button>';
   }
@@ -970,7 +1001,6 @@
       html += '<div class="ng-subtitle">Kategori dan nilai</div><div id="ng-row-list">' + rowInputs(g.kategori, 'pie') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-kategori">+ Tambah kategori</button>';
     } else if (g.jenis === 'fungsi') {
       html += '<div class="ng-subtitle">Persamaan fungsi</div><div id="ng-row-list">' + rowInputs(g.fungsi, 'fungsi') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-fungsi">+ Tambah fungsi</button><p class="ng-help">Gunakan x sebagai variabel. Operator yang didukung: +, −, ×, ÷, pangkat (^), serta sqrt, abs, sin, cos, tan, exp, log. Contoh: 2*x+3 atau x^2-4.</p>';
-      html += rangeFields(g);
     } else if (g.jenis === 'koordinat') {
       html += '<div class="ng-subtitle">Titik koordinat</div><div id="ng-row-list">' + rowInputs(g.titik, 'titik') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-titik">+ Tambah titik</button><label class="ng-check"><input type="checkbox" data-ng-field="hubungkan" ' + (g.hubungkan ? 'checked' : '') + '> Hubungkan titik sesuai urutan</label>';
       html += rangeFields(g);
@@ -985,8 +1015,6 @@
     var type = editorRoot.querySelector('[data-ng-type]').value;
     var g = { versi: 1, judul: editorRoot.querySelector('[data-ng-field="judul"]').value.trim() };
     function val(key) { var el = editorRoot.querySelector('[data-ng-field="' + key + '"]'); return el ? el.value.trim() : ''; }
-    function num(key) { var raw = val(key); return raw === '' ? NaN : Number(raw); }
-    function readRange() { return { rentangX: [num('xMin'), num('xMax')], rentangY: [num('yMin'), num('yMax')] }; }
     if (type === 'bar') {
       g.jenis = 'bar'; g.sumbuX = val('sumbuX'); g.sumbuY = val('sumbuY'); g.namaDataset = val('namaDataset');
       g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="bar"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)) }; });
@@ -1003,7 +1031,6 @@
     } else if (type.indexOf('fungsi-') === 0) {
       g.jenis = 'fungsi'; g.subjenis = type.slice(7);
       g.fungsi = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="fungsi"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), persamaan: r.querySelector('[data-ng-key="persamaan"]').value.trim() }; });
-      Object.assign(g, readRange());
     } else if (type === 'koordinat') {
       g.jenis = 'koordinat';
       g.titik = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="titik"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), x: (r.querySelector('[data-ng-key="x"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="x"]').value)), y: (r.querySelector('[data-ng-key="y"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="y"]').value)) }; });
