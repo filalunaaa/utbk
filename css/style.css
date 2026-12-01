@@ -2220,8 +2220,12 @@ body.kty-terbuka{overflow:hidden}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{
-  background:var(--bg)!important;
-  background-image:none!important;
+  background-color:var(--bg)!important;
+  background-image:url("../nalarin-math-bg.png")!important;
+  background-position:0 0;
+  background-size:480px 320px;
+  background-repeat:repeat;
+  background-attachment:fixed;
   color:var(--text);
   font-family:"IBM Plex Sans",Arial,sans-serif;
   font-size:15px;
@@ -2229,6 +2233,10 @@ body{
   letter-spacing:0;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+}
+/* Pertahankan ilustrasi khusus untuk tema gelap di seluruh menu. */
+:root[data-theme="dark"] body{
+  background-image:url("../assets/nalarin-math-bg-dark.webp")!important;
 }
 h1,h2,h3,h4,h5{
   color:var(--text);
