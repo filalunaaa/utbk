@@ -513,16 +513,30 @@
     return svg + legend;
   }
   function typesetGraphMath(root) {
-    if (!root) return;
+    if (!root || !root.isConnected) return;
     var attempts = 0;
+    var finished = false;
     function render() {
+      if (finished || !root.isConnected) return;
       var mj = window.MathJax;
+      if (mj && mj.startup && mj.startup.promise && typeof mj.typesetPromise === 'function') {
+        mj.startup.promise.then(function () {
+          if (finished || !root.isConnected) return;
+          finished = true;
+          try { mj.typesetClear && mj.typesetClear([root]); } catch (e) {}
+          return mj.typesetPromise([root]);
+        }).catch(function () {
+          finished = false;
+          if (attempts++ < 300) window.setTimeout(render, 100);
+        });
+        return;
+      }
       if (mj && typeof mj.typesetPromise === 'function') {
-        try { mj.typesetClear && mj.typesetClear([root]); } catch (e) {}
+        finished = true;
         mj.typesetPromise([root]).catch(function () {});
         return;
       }
-      if (attempts++ < 80) window.setTimeout(render, 50);
+      if (attempts++ < 300) window.setTimeout(render, 100);
     }
     render();
   }
