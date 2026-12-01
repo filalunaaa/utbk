@@ -503,8 +503,9 @@
       }).join('') + '</div>';
     }
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
-    var interactionHint = g.jenis === 'fungsi'
-      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Geser bidang kosong untuk berpindah · Tahan kurva lalu geser untuk membaca koordinat</div>'
+    var interactionHint = (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan')
+      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Geser bidang kosong untuk menjelajahi grafik'
+        + (g.jenis === 'fungsi' ? ' · Tahan kurva lalu geser untuk membaca koordinat' : '') + '</div>'
       : '';
     return svg + legend + interactionHint;
   }
@@ -786,7 +787,7 @@
     var toolbar = document.createElement('div');
     toolbar.className = 'ng-zoom-toolbar';
     toolbar.setAttribute('role', 'group');
-    toolbar.setAttribute('aria-label', 'Kontrol tampilan grafik fungsi');
+    toolbar.setAttribute('aria-label', 'Kontrol tampilan grafik');
 
     var level = document.createElement('span');
     level.className = 'ng-zoom-level';
