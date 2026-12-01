@@ -876,10 +876,6 @@
     svg.addEventListener('pointerup', stopTracking);
     svg.addEventListener('pointercancel', stopTracking);
     svg.addEventListener('lostpointercapture', stopTracking);
-    /* Pointer-up tetap terdeteksi walau kursor dilepas di luar area SVG atau pointer
-       sempat ditangkap viewport saat gesture pinch dimulai. */
-    window.addEventListener('pointerup', stopTracking);
-    window.addEventListener('pointercancel', stopTracking);
 
     /* Fallback untuk klik keyboard/aksesibilitas dan browser tanpa pointer event. */
     svg.addEventListener('click', function (event) {
