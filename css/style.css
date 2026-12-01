@@ -6119,3 +6119,41 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   stroke-linejoin:round;
   pointer-events:none;
 }
+
+
+/* Interaksi langsung pada grafik fungsi: kursor dan pembacaan koordinat. */
+.ng-zoomable-graph .ng-zoom-viewport{touch-action:pan-x pan-y}
+.ng-plot{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ng-coordinate-guide{
+  stroke:var(--accent,#145CC5);
+  stroke-width:1.1;
+  stroke-dasharray:4 4;
+  opacity:.78;
+  pointer-events:none;
+  vector-effect:non-scaling-stroke;
+}
+.ng-coordinate-marker{
+  fill:var(--card);
+  stroke:var(--accent,#145CC5);
+  stroke-width:2.8;
+  pointer-events:none;
+  vector-effect:non-scaling-stroke;
+}
+.ng-coordinate-center{fill:var(--accent,#145CC5);pointer-events:none}
+.ng-coordinate-label{
+  fill:var(--text);
+  font-size:11px;
+  font-weight:700;
+  paint-order:stroke;
+  stroke:var(--card);
+  stroke-width:4px;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.ng-graph-hint{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:.72rem;
+  line-height:1.4;
+  text-align:center;
+}
