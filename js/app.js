@@ -5365,6 +5365,7 @@ $('mulai-belajar').addEventListener('click', (e) => {
 });
 $('btn-kembali-tryout')?.addEventListener('click', () => tampil('setup'));
 $('dash-avatar').addEventListener('click', () => { renderProfil(!ProfilApp.ambil()); tampil('profil'); });
+$('dash-pengaturan')?.addEventListener('click', () => { renderPengaturan(); tampil('pengaturan'); });
 var _rsz = null;
 window.addEventListener('resize', () => { clearTimeout(_rsz); _rsz = setTimeout(() => { if (!$('menu').hidden) gambarGrafik(); }, 150); });
 $('kartu-ringkasan').addEventListener('click', () => renderStatistik());
