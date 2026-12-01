@@ -904,6 +904,9 @@
       var cursorY = normalized.y;
       var bestDistance = Infinity;
       var spanY = view.y[1] - view.y[0];
+      var svg = target.querySelector('.ng-plot');
+      var rect = svg ? svg.getBoundingClientRect() : { height: 390 };
+      var plotHeightPixels = Math.max(1, rect.height * (320 / 390));
       graph.fungsi.forEach(function (f) {
         var fn;
         try { fn = compileSafe(f.persamaan); } catch (e) { return; }
@@ -911,9 +914,6 @@
         var y = fn(x);
         if (!Number.isFinite(y) || y < view.y[0] || y > view.y[1]) return;
         var expectedY = (view.y[1] - y) / spanY;
-        var svg = target.querySelector('.ng-plot');
-        var rect = svg ? svg.getBoundingClientRect() : { height: 390 };
-        var plotHeightPixels = Math.max(1, rect.height * (320 / 390));
         bestDistance = Math.min(bestDistance, Math.abs(expectedY - cursorY) * plotHeightPixels);
       });
       return bestDistance <= 34;
