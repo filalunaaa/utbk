@@ -384,6 +384,26 @@
         var paddingY = Math.max(spanY * 0.1, 0.5);
         yRange = [minY - paddingY, maxY + paddingY];
       }
+    } else if (g && g.jenis === 'pertidaksamaan') {
+      var match = String(g.pertidaksamaan || '').replace(/≥/g, '>=').replace(/≤/g, '<=').match(/^\s*y\s*(>=|<=|>|<)\s*(.+)$/i);
+      if (match) {
+        try {
+          var boundary = compileSafe(match[2]);
+          var minBoundaryY = 0, maxBoundaryY = 0, hasBoundary = false;
+          for (var k = 0; k <= 600; k++) {
+            var sampleX = xRange[0] + (xRange[1] - xRange[0]) * k / 600;
+            var sampleY = boundary(sampleX);
+            if (!Number.isFinite(sampleY) || Math.abs(sampleY) > 1e8) continue;
+            minBoundaryY = Math.min(minBoundaryY, sampleY);
+            maxBoundaryY = Math.max(maxBoundaryY, sampleY);
+            hasBoundary = true;
+          }
+          if (hasBoundary) {
+            var boundaryPadding = Math.max((maxBoundaryY - minBoundaryY) * 0.1, 0.5);
+            yRange = [minBoundaryY - boundaryPadding, maxBoundaryY + boundaryPadding];
+          }
+        } catch (e) {}
+      }
     } else if (g && g.jenis === 'koordinat' && Array.isArray(g.titik) && g.titik.length) {
       var xs = g.titik.map(function (p) { return Number(p.x); }).filter(Number.isFinite);
       var ys = g.titik.map(function (p) { return Number(p.y); }).filter(Number.isFinite);
@@ -746,8 +766,9 @@
 
   function attachFunctionViewport(target) {
     if (!target || target.dataset.ngFunctionViewport === '1') return;
-    var graph = target.__ngFunctionGraph;
-    if (!graph || graph.jenis !== 'fungsi') return;
+    var graph = target.__ngInteractiveGraph;
+    if (!graph || (graph.jenis !== 'fungsi' && graph.jenis !== 'pertidaksamaan')) return;
+    var isFunctionGraph = graph.jenis === 'fungsi';
     var initial = graphViewRanges(graph);
     var view = { x: initial.x.slice(), y: initial.y.slice() };
     var initialSpanX = view.x[1] - view.x[0];
@@ -793,7 +814,7 @@
     viewport.className = 'ng-zoom-viewport ng-function-viewport';
     viewport.tabIndex = 0;
     viewport.setAttribute('role', 'region');
-    viewport.setAttribute('aria-label', 'Grafik fungsi interaktif. Gunakan roda mouse atau cubit dua jari untuk zoom, geser area kosong untuk menggeser bidang, dan tahan kurva untuk membaca koordinat.');
+    viewport.setAttribute('aria-label', 'Grafik interaktif. Gunakan roda mouse atau cubit dua jari untuk zoom, dan geser untuk menjelajahi bidang koordinat. Pada grafik fungsi, tahan kurva untuk membaca koordinat.');
 
     var stage = document.createElement('div');
     stage.className = 'ng-zoom-stage ng-function-stage';
@@ -824,7 +845,7 @@
       target.style.width = '100%';
       target.style.height = 'auto';
       var svg = target.querySelector('.ng-plot');
-      if (svg) attachFunctionReadout(svg, graph.fungsi, { x: view.x, y: view.y });
+      if (svg && isFunctionGraph) attachFunctionReadout(svg, graph.fungsi, { x: view.x, y: view.y });
       updateControls();
     }
 
@@ -907,6 +928,7 @@
       var svg = target.querySelector('.ng-plot');
       var rect = svg ? svg.getBoundingClientRect() : { height: 390 };
       var plotHeightPixels = Math.max(1, rect.height * (320 / 390));
+      if (!isFunctionGraph) return false;
       graph.fungsi.forEach(function (f) {
         var fn;
         try { fn = compileSafe(f.persamaan); } catch (e) { return; }
@@ -949,7 +971,7 @@
       }
 
       /* Klik pada kurva digunakan untuk membaca koordinat. Area kosong dapat digeser. */
-      if (isCurveTarget(event.target) || isNearFunction(event.clientX, event.clientY)) {
+      if (isFunctionGraph && (isCurveTarget(event.target) || isNearFunction(event.clientX, event.clientY))) {
         navigationMode = '';
         panStart = null;
         return;
@@ -1042,7 +1064,7 @@
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
-      if (area.__ngFunctionGraph) attachFunctionViewport(area);
+      if (area.__ngInteractiveGraph) attachFunctionViewport(area);
       else if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
     });
   }
@@ -1236,7 +1258,7 @@
     } else {
       try {
         box.innerHTML = plotSvg(g);
-        if (g.jenis === 'fungsi') box.__ngFunctionGraph = g;
+        if (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan') box.__ngInteractiveGraph = g;
       } catch (e) { box.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>'; }
     }
   }
