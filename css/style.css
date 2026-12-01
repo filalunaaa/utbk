@@ -6339,3 +6339,19 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 }
 /* Ringkasan sesi hanya milik halaman persiapan, tidak tampil saat soal dikerjakan. */
 #setup[hidden] .setup-ringkas{display:none!important}
+
+
+/* Android: pusatkan label tombol aksi pada kartu ringkasan sesi. */
+@media(max-width:899px){
+  #setup .setup-ringkas>#btn-mulai,
+  #setup .setup-ringkas>#btn-kembali-menu{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  #setup .setup-ringkas>#btn-mulai *,
+  #setup .setup-ringkas>#btn-kembali-menu *{text-align:center!important}
+}
