@@ -4046,7 +4046,7 @@ async function keluarModeAdmin() {
   tampilkanPanelAdmin();
   terapkanModeAdmin();
   await DefaultSoal.antrean;
-  segarkanSoalBawaan(true);
+  await segarkanSoalBawaan(true);
 }
 async function bukaKonfirmasiMuatAdmin() {
   const dialog = $('modal-admin-muat');
