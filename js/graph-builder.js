@@ -362,7 +362,7 @@
   }
 
   function graphViewRanges(g) {
-    var xRange = [-10, 10];
+    var xRange = g && g.jenis === 'fungsi' ? [-5, 5] : [-10, 10];
     var yRange = [-10, 10];
 
     if (g && g.jenis === 'fungsi' && Array.isArray(g.fungsi) && g.fungsi.length) {
@@ -484,7 +484,7 @@
     }
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
     var interactionHint = g.jenis === 'fungsi'
-      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Tahan klik kiri/sentuh kurva lalu geser untuk membaca koordinat</div>'
+      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Geser bidang kosong untuk berpindah · Tahan kurva lalu geser untuk membaca koordinat</div>'
       : '';
     return svg + legend + interactionHint;
   }
@@ -712,8 +712,7 @@
       viewport.addEventListener('pointermove', pointerMove, { passive: false });
       viewport.addEventListener('pointerup', pointerEnd, { passive: true });
       viewport.addEventListener('pointercancel', pointerEnd, { passive: true });
-      viewport.addEventListener('lostpointercapture', pointerEnd, { passive: true });
-    } else {
+      } else {
       /* Fallback untuk browser lama yang belum mendukung Pointer Events. */
       viewport.addEventListener('touchstart', function (event) {
         if (event.touches.length === 2) {
