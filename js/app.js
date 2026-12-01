@@ -3191,7 +3191,7 @@ function grafikStatHTML() {
     <div class="grafik-kartu lebar"><h3>Akurasi harian</h3>${garisHTML(data, semuaData)}</div>
     <div class="grafik-kartu"><h3>Akurasi per topik (terlemah dulu)</h3>${bar}<div class="legenda"><span><i class="lv-rendah"></i>&lt; 50%</span><span><i class="lv-sedang"></i>50-74%</span><span><i class="lv-tinggi"></i>&ge; 75%</span></div></div>
     <div class="grafik-kartu"><h3>Perbandingan Pengetahuan Kuantitatif dan Penalaran Matematika</h3><div class="bandingan">${banding}</div></div>
-  </div><p class="muted" style="margin:10px 0 0">Grafik dan ringkasan mapel/topik memakai akumulasi riwayat yang tersimpan (maksimal 600 soal). Filter periode hanya mengubah rentang tanggal pada grafik harian.</p>`;
+  </div>`;
 }
 // Warna solid untuk bar statistik sesuai level nilai (tanpa gradasi)
 function warnaLevel(p) { return p < 50 ? 'var(--salah)' : p < 75 ? 'var(--warning)' : 'var(--benar)'; }
@@ -3241,7 +3241,7 @@ function kemampuanSubHTML() {
     <div class="kem-wrap"><table class="kem-tabel"><thead><tr><th>Subtopik</th><th>Akurasi</th><th>Status</th><th></th></tr></thead><tbody>${baris}</tbody></table></div>
     <div class="kem-foot">${terpilih.length > lihat.length ? `<button type="button" class="btn btn-secondary btn-kecil" data-kem-lagi>Tampilkan semua (${terpilih.length})</button>` : ''}
       ${belum ? `<span>${belum} subtopik lain belum dikerjakan.</span><button type="button" class="tp-link" data-kem-materi>Jelajahi materi</button>` : ''}</div>
-    <p class="muted" style="font-size:.78rem;margin:8px 0 0">Dikuasai: akurasi ${K.AKU_KUASAI}% atau lebih dengan minimal ${K.MIN_KUASAI} percobaan di beberapa soal berbeda. Perlu penguatan: akurasi di bawah ${K.AKU_PERLU}% dengan minimal ${K.MIN_PERLU} percobaan. Di antaranya Berkembang. Kurang dari ${K.MIN_PERLU} percobaan belum cukup data.</p>`;
+  `;
 }
 $('isi-statistik').addEventListener('click', (e) => {
   const f = e.target.closest('[data-kem-filter]'), l = e.target.closest('[data-kem-latih]');
