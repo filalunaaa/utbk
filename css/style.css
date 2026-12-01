@@ -6306,3 +6306,38 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .sidebar .side-profile-wrap{display:none!important}
   #menu .dash-aksi #dash-pengaturan{display:none!important}
 }
+
+
+/* Android latihan: ringkasan sesi dipadatkan, tombol aksi tetap mudah dijangkau. */
+@media(max-width:899px){
+  #setup .setup-grid{gap:14px!important}
+  #setup .setup-ringkas{
+    order:1!important;
+    position:static!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  #setup .setup-ringkas>.kartu-judul,
+  #setup .setup-ringkas>#ringkas-sesi,
+  #setup .setup-ringkas>#info-soal{display:none!important}
+  #setup .setup-ringkas>#btn-mulai,
+  #setup .setup-ringkas>#btn-kembali-menu{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:10px 12px!important;
+    font-size:.88rem!important;
+  }
+}
