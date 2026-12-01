@@ -744,6 +744,271 @@
     zoomInstances.add({ frame: frame, observer: observer });
   }
 
+  function attachFunctionViewport(target) {
+    if (!target || target.dataset.ngFunctionViewport === '1') return;
+    var graph = target.__ngFunctionGraph;
+    if (!graph || graph.jenis !== 'fungsi') return;
+    var initial = graphViewRanges(graph);
+    var view = { x: initial.x.slice(), y: initial.y.slice() };
+    var initialSpanX = view.x[1] - view.x[0];
+    var activePointers = Object.create(null);
+    var navigationMode = '';
+    var panStart = null;
+    var pinchStart = null;
+
+    var parent = target.parentNode;
+    if (!parent) return;
+    var frame = document.createElement('div');
+    frame.className = 'ng-zoomable ng-zoomable-graph ng-zoomable-function';
+    frame.dataset.ngFunctionViewport = '1';
+
+    var toolbar = document.createElement('div');
+    toolbar.className = 'ng-zoom-toolbar';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', 'Kontrol tampilan grafik fungsi');
+
+    var level = document.createElement('span');
+    level.className = 'ng-zoom-level';
+    level.setAttribute('aria-live', 'polite');
+    level.setAttribute('aria-atomic', 'true');
+
+    function makeButton(label, aria) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ng-zoom-button';
+      button.textContent = label;
+      button.setAttribute('aria-label', aria);
+      button.title = aria;
+      return button;
+    }
+    var minus = makeButton('−', 'Perkecil skala grafik');
+    var plus = makeButton('+', 'Perbesar skala grafik');
+    var reset = makeButton('Reset', 'Kembalikan tampilan awal grafik');
+    toolbar.appendChild(minus);
+    toolbar.appendChild(level);
+    toolbar.appendChild(plus);
+    toolbar.appendChild(reset);
+
+    var viewport = document.createElement('div');
+    viewport.className = 'ng-zoom-viewport ng-function-viewport';
+    viewport.tabIndex = 0;
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', 'Grafik fungsi interaktif. Gunakan roda mouse atau cubit dua jari untuk zoom, geser area kosong untuk menggeser bidang, dan tahan kurva untuk membaca koordinat.');
+
+    var stage = document.createElement('div');
+    stage.className = 'ng-zoom-stage ng-function-stage';
+    parent.insertBefore(frame, target);
+    frame.appendChild(toolbar);
+    frame.appendChild(viewport);
+    viewport.appendChild(stage);
+    stage.appendChild(target);
+    target.style.width = '100%';
+    target.style.height = 'auto';
+    target.style.maxWidth = 'none';
+    target.style.maxHeight = 'none';
+    stage.style.width = '100%';
+    stage.style.height = 'auto';
+    stage.style.maxWidth = '100%';
+    stage.style.margin = '0';
+    viewport.style.overflow = 'hidden';
+
+    function cloneForView() {
+      var current = clone(graph);
+      current.__viewX = view.x.slice();
+      current.__viewY = view.y.slice();
+      return current;
+    }
+
+    function renderPlot() {
+      target.innerHTML = plotSvg(cloneForView());
+      target.style.width = '100%';
+      target.style.height = 'auto';
+      var svg = target.querySelector('.ng-plot');
+      if (svg) attachFunctionReadout(svg, graph.fungsi, { x: view.x, y: view.y });
+      updateControls();
+    }
+
+    function updateControls() {
+      var percentage = Math.round((initialSpanX / (view.x[1] - view.x[0])) * 100);
+      percentage = Math.max(1, Math.min(999999, percentage));
+      level.textContent = percentage.toLocaleString('id-ID') + '%';
+      minus.disabled = (view.x[1] - view.x[0]) >= 1e8;
+      plus.disabled = (view.x[1] - view.x[0]) <= 1e-5;
+      reset.disabled = Math.abs(view.x[0] - initial.x[0]) < 1e-8
+        && Math.abs(view.x[1] - initial.x[1]) < 1e-8
+        && Math.abs(view.y[0] - initial.y[0]) < 1e-8
+        && Math.abs(view.y[1] - initial.y[1]) < 1e-8;
+      frame.dataset.zoom = String(percentage);
+    }
+
+    function pointInPlot(clientX, clientY) {
+      var svg = target.querySelector('.ng-plot');
+      if (!svg) return { x: 0.5, y: 0.5 };
+      var matrix = svg.getScreenCTM();
+      var p;
+      if (matrix && typeof svg.createSVGPoint === 'function') {
+        p = svg.createSVGPoint();
+        p.x = clientX;
+        p.y = clientY;
+        try { p = p.matrixTransform(matrix.inverse()); } catch (e) { p = null; }
+      }
+      if (!p) {
+        var rect = svg.getBoundingClientRect();
+        p = {
+          x: (clientX - rect.left) * 680 / Math.max(1, rect.width),
+          y: (clientY - rect.top) * 390 / Math.max(1, rect.height)
+        };
+      }
+      return {
+        x: Math.max(0, Math.min(1, (p.x - 58) / (680 - 58 - 22))),
+        y: Math.max(0, Math.min(1, (p.y - 22) / (390 - 22 - 48)))
+      };
+    }
+
+    function zoomAt(factor, normalizedX, normalizedY, baseView) {
+      var source = baseView || view;
+      var oldSpanX = source.x[1] - source.x[0];
+      var oldSpanY = source.y[1] - source.y[0];
+      var nextSpanX = Math.max(1e-5, Math.min(1e8, oldSpanX / factor));
+      var nextSpanY = Math.max(1e-5, Math.min(1e8, oldSpanY / factor));
+      var anchorX = source.x[0] + oldSpanX * normalizedX;
+      var anchorY = source.y[1] - oldSpanY * normalizedY;
+      var nextX0 = anchorX - nextSpanX * normalizedX;
+      var nextY1 = anchorY + nextSpanY * normalizedY;
+      view.x = [nextX0, nextX0 + nextSpanX];
+      view.y = [nextY1 - nextSpanY, nextY1];
+      renderPlot();
+    }
+
+    function zoomCenter(factor) {
+      zoomAt(factor, 0.5, 0.5);
+    }
+
+    function panBy(dx, dy, startView, startClient) {
+      var svg = target.querySelector('.ng-plot');
+      if (!svg) return;
+      var rect = svg.getBoundingClientRect();
+      var plotPixelWidth = Math.max(1, rect.width * (600 / 680));
+      var plotPixelHeight = Math.max(1, rect.height * (320 / 390));
+      var spanX = startView.x[1] - startView.x[0];
+      var spanY = startView.y[1] - startView.y[0];
+      var shiftX = -dx / plotPixelWidth * spanX;
+      var shiftY = dy / plotPixelHeight * spanY;
+      view.x = [startView.x[0] + shiftX, startView.x[1] + shiftX];
+      view.y = [startView.y[0] + shiftY, startView.y[1] + shiftY];
+      renderPlot();
+    }
+
+    function isCurveTarget(targetNode) {
+      return !!(targetNode && targetNode.closest
+        && targetNode.closest('.ng-curve,.ng-intersection-point,.ng-intersection-center,.ng-point,.ng-point-label,.ng-intersection-label'));
+    }
+
+    function pointerDown(event) {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      activePointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      var pointerIds = Object.keys(activePointers);
+      if (pointerIds.length >= 2) {
+        var a = activePointers[pointerIds[0]], b = activePointers[pointerIds[1]];
+        var dx = a.x - b.x, dy = a.y - b.y;
+        var distance = Math.sqrt(dx * dx + dy * dy);
+        var midpoint = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        var normalized = pointInPlot(midpoint.x, midpoint.y);
+        navigationMode = 'pinch';
+        panStart = null;
+        pinchStart = {
+          distance: Math.max(1, distance),
+          view: { x: view.x.slice(), y: view.y.slice() },
+          normalized: normalized
+        };
+        try { viewport.setPointerCapture(event.pointerId); } catch (e) {}
+        event.preventDefault();
+        return;
+      }
+
+      /* Klik pada kurva digunakan untuk membaca koordinat. Area kosong dapat digeser. */
+      if (isCurveTarget(event.target)) {
+        navigationMode = '';
+        panStart = null;
+        return;
+      }
+      navigationMode = 'pan';
+      panStart = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        view: { x: view.x.slice(), y: view.y.slice() }
+      };
+      try { viewport.setPointerCapture(event.pointerId); } catch (e) {}
+      event.preventDefault();
+    }
+
+    function pointerMove(event) {
+      if (!Object.prototype.hasOwnProperty.call(activePointers, event.pointerId)) return;
+      activePointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      var pointerIds = Object.keys(activePointers);
+      if (navigationMode === 'pinch' && pointerIds.length >= 2 && pinchStart) {
+        var a = activePointers[pointerIds[0]], b = activePointers[pointerIds[1]];
+        var dx = a.x - b.x, dy = a.y - b.y;
+        var distance = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+        zoomAt(distance / pinchStart.distance, pinchStart.normalized.x, pinchStart.normalized.y, pinchStart.view);
+        event.preventDefault();
+        return;
+      }
+      if (navigationMode === 'pan' && panStart && event.pointerId === panStart.pointerId) {
+        panBy(event.clientX - panStart.x, event.clientY - panStart.y, panStart.view, panStart);
+        event.preventDefault();
+      }
+    }
+
+    function pointerEnd(event) {
+      delete activePointers[event.pointerId];
+      var pointerIds = Object.keys(activePointers);
+      if (pointerIds.length < 2) pinchStart = null;
+      if (!pointerIds.length) {
+        navigationMode = '';
+        panStart = null;
+      }
+    }
+
+    minus.addEventListener('click', function () { zoomCenter(1 / 1.25); });
+    plus.addEventListener('click', function () { zoomCenter(1.25); });
+    reset.addEventListener('click', function () {
+      view = { x: initial.x.slice(), y: initial.y.slice() };
+      renderPlot();
+    });
+
+    viewport.addEventListener('wheel', function (event) {
+      event.preventDefault();
+      var delta = event.deltaY;
+      if (event.deltaMode === 1) delta *= 16;
+      else if (event.deltaMode === 2) delta *= viewport.clientHeight || 300;
+      var factor = Math.exp(-delta * 0.0015);
+      var normalized = pointInPlot(event.clientX, event.clientY);
+      zoomAt(factor, normalized.x, normalized.y);
+    }, { passive: false });
+
+    viewport.addEventListener('pointerdown', pointerDown, { passive: false });
+    viewport.addEventListener('pointermove', pointerMove, { passive: false });
+    viewport.addEventListener('pointerup', pointerEnd, { passive: true });
+    viewport.addEventListener('pointercancel', pointerEnd, { passive: true });
+    viewport.addEventListener('lostpointercapture', pointerEnd, { passive: true });
+    viewport.addEventListener('keydown', function (event) {
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault(); zoomCenter(1.25);
+      } else if (event.key === '-') {
+        event.preventDefault(); zoomCenter(1 / 1.25);
+      } else if (event.key === '0') {
+        event.preventDefault();
+        view = { x: initial.x.slice(), y: initial.y.slice() };
+        renderPlot();
+      }
+    });
+
+    renderPlot();
+    target.dataset.ngFunctionViewport = '1';
+  }
+
   function enhanceZoom(root) {
     if (!root || !root.querySelectorAll) return;
     var images = [];
@@ -755,7 +1020,8 @@
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
-      if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
+      if (area.__ngFunctionGraph) attachFunctionViewport(area);
+      else if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
     });
   }
 
