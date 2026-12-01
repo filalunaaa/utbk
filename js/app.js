@@ -2652,7 +2652,7 @@ function hasilRinci(soal, jawab, poin, mode) {
   const p = Math.round((poin / n) * 100);
   const C = 2 * Math.PI * 52;
   $('hasil-ring').innerHTML = `<svg viewBox="0 0 128 128" aria-hidden="true"><circle class="dasar" cx="64" cy="64" r="52"/><circle class="isi ${p >= 75 ? 't' : p >= 50 ? 's' : 'r'}" cx="64" cy="64" r="52" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p / 100)).toFixed(1)}"/></svg><b>${p}%</b>`;
-  $('hasil-ket').textContent = `${mode === 'tryout' ? 'Ngebut' : 'Santai'} · ${n} soal`;
+  $('hasil-ket').textContent = `${mode === 'tryout' ? 'Tryout' : 'Santai'} · ${n} soal`;
   const w = (v) => `${(v / n) * 100}%`;
   const mp = {};
   soal.forEach((s, k) => { const m = s.mataPelajaran; mp[m] = mp[m] || { n: 0, b: 0 }; mp[m].n++; mp[m].b = tambahSkor(mp[m].b, skorJawaban(s, jawab[k])); });
