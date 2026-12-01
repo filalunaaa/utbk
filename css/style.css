@@ -5818,3 +5818,36 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     border-bottom:1px solid var(--border)!important;
   }
 }
+
+
+/* Profile imagery: use circular crops consistently throughout the product. */
+:root .avatar,
+:root .akun-ringkas .avatar,
+:root .btn-profil-baris .avatar,
+:root .side-profil .avatar,
+:root .profil-hero .avatar,
+:root .pub-hero .avatar,
+:root .av-baris .avatar,
+:root #pf-av-prev,
+:root .dash-avatar,
+:root #onboarding .ob-av-prev,
+:root #onboarding .ob-av{
+  border-radius:50%!important;
+  overflow:hidden;
+}
+:root .avatar img,
+:root .avatar svg,
+:root #pf-av-prev img,
+:root #pf-av-prev svg,
+:root #onboarding .ob-av-prev img,
+:root #onboarding .ob-av-prev svg,
+:root #onboarding .ob-av img,
+:root #onboarding .ob-av svg{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+:root .dash-avatar{
+  aspect-ratio:1;
+}
