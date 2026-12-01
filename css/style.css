@@ -3338,7 +3338,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 :root[data-theme="dark"] .nav-link{color:var(--text)}
 :root[data-theme="dark"] .stat-tile span{color:#A9B7C9}
 :root[data-theme="dark"] .stat-baris{border-color:var(--pytago-grid)}
-:root[data-theme="dark"] .sx,.gm-sesi,.kartu-soal{background:#172438}
+:root[data-theme="dark"] .sx,
+:root[data-theme="dark"] .gm-sesi,
+:root[data-theme="dark"] .kartu-soal{background:#172438}
 :root[data-theme="dark"] .kartu-soal>summary:hover,
 :root[data-theme="dark"] .sx>summary:hover,
 :root[data-theme="dark"] .gm-sesi>summary:hover{background:#21334A}
