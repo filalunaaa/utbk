@@ -5020,3 +5020,100 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   outline-offset:2px!important;
   box-shadow:none!important;
 }
+
+
+/* Onboarding: polished, consistent choice tiles for education status and study field. */
+#onboarding .ob-f[role="radiogroup"]{
+  gap:10px;
+  margin:0 0 22px;
+}
+#onboarding .ob-f[role="radiogroup"]>.ob-lab{
+  display:block;
+  margin:0 0 3px;
+  color:var(--text);
+  font-size:.88rem;
+  font-weight:650;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi{
+  position:relative;
+  display:flex;
+  min-width:0;
+  min-height:58px;
+  margin:0;
+  padding:0;
+  border:1px solid #D7DEE8;
+  border-radius:4px;
+  background:#fff;
+  cursor:pointer;
+  transition:background-color .15s,border-color .15s;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi span{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  min-height:58px;
+  box-sizing:border-box;
+  padding:12px 14px;
+  border:0;
+  border-radius:3px;
+  background:transparent;
+  color:#243449;
+  font-size:.9rem;
+  font-weight:500;
+  line-height:1.35;
+  text-align:left;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi:has(input:checked){
+  border-color:#A9B9CD;
+  border-left:3px solid #0A2C6E;
+  background:#EEF2F7;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi input:checked+span{
+  padding-left:12px;
+  background:transparent;
+  color:#0A2C6E;
+  font-weight:650;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi:has(input:focus-visible){
+  outline:1px solid #8793A5;
+  outline-offset:2px;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi input:focus-visible+span{
+  outline:none;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi:hover:not(:has(input:checked)){
+  border-color:#A9B9CD;
+  background:#F7F9FC;
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi{
+  border-color:#3B4C62;
+  background:#142237;
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi span{
+  color:#D8E1ED;
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi:has(input:checked){
+  border-color:#7186A2;
+  border-left-color:#A9C6F4;
+  background:#20334B;
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi input:checked+span{
+  color:#E5EEF9;
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi:hover:not(:has(input:checked)){
+  border-color:#7186A2;
+  background:#1A2B40;
+}
+@media(max-width:520px){
+  #onboarding .ob-f[role="radiogroup"] .ob-grid2{gap:8px}
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi,
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi span{min-height:54px}
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi span{padding:10px 11px;font-size:.84rem}
+}
