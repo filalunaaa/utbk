@@ -173,6 +173,12 @@
         chartInstances.delete(chart);
       }
     });
+    zoomInstances.forEach(function (zoom) {
+      if (!zoom.frame.isConnected) {
+        if (zoom.observer) zoom.observer.disconnect();
+        zoomInstances.delete(zoom);
+      }
+    });
   }
   function paletteColor(i) { return palette[i % palette.length]; }
   function cssColor(name, fallback) {
@@ -301,6 +307,233 @@
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
     return svg + legend;
   }
+  var zoomInstances = new Set();
+
+  function zoomDistance(touches) {
+    var dx = touches[0].clientX - touches[1].clientX;
+    var dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function zoomMidpoint(touches) {
+    return { x: (touches[0].clientX + touches[1].clientX) / 2, y: (touches[0].clientY + touches[1].clientY) / 2 };
+  }
+  function attachZoom(target, kind) {
+    if (!target || target.dataset.ngZoomAttached === '1') return;
+    if (kind === 'image' && (!target.complete || !target.naturalWidth)) {
+      if (target.dataset.ngZoomPending !== '1') {
+        target.dataset.ngZoomPending = '1';
+        target.addEventListener('load', function () {
+          target.dataset.ngZoomPending = '0';
+          attachZoom(target, 'image');
+        }, { once: true });
+      }
+      return;
+    }
+    var parent = target.parentNode;
+    if (!parent) return;
+
+    var frame = document.createElement('div');
+    frame.className = 'ng-zoomable ng-zoomable-' + kind;
+    frame.dataset.ngZoomAttached = '1';
+
+    var toolbar = document.createElement('div');
+    toolbar.className = 'ng-zoom-toolbar';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', kind === 'image' ? 'Kontrol pembesaran gambar' : 'Kontrol pembesaran grafik');
+
+    var level = document.createElement('span');
+    level.className = 'ng-zoom-level';
+    level.setAttribute('aria-live', 'polite');
+    level.setAttribute('aria-atomic', 'true');
+
+    function makeButton(label, aria) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ng-zoom-button';
+      button.textContent = label;
+      button.setAttribute('aria-label', aria);
+      button.title = aria;
+      return button;
+    }
+    var minus = makeButton('−', 'Perkecil ' + (kind === 'image' ? 'gambar' : 'grafik'));
+    var plus = makeButton('+', 'Perbesar ' + (kind === 'image' ? 'gambar' : 'grafik'));
+    var reset = makeButton('Reset', 'Kembalikan ukuran semula');
+    toolbar.appendChild(minus);
+    toolbar.appendChild(level);
+    toolbar.appendChild(plus);
+    toolbar.appendChild(reset);
+
+    var viewport = document.createElement('div');
+    viewport.className = 'ng-zoom-viewport';
+    viewport.tabIndex = 0;
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', kind === 'image'
+      ? 'Area gambar soal. Gunakan tombol zoom atau cubit layar.'
+      : 'Area grafik. Gunakan tombol zoom atau cubit layar.');
+
+    var stage = document.createElement('div');
+    stage.className = 'ng-zoom-stage';
+    parent.insertBefore(frame, target);
+    frame.appendChild(toolbar);
+    frame.appendChild(viewport);
+    viewport.appendChild(stage);
+    stage.appendChild(target);
+    target.dataset.ngZoomAttached = '1';
+
+    var scale = 1;
+    var minScale = 0.65;
+    var maxScale = 3;
+    var baseWidth = 0;
+    var baseHeight = 0;
+    var lastViewportWidth = 0;
+    var pinchStartDistance = 0;
+    var pinchStartScale = 1;
+    var observer = null;
+
+    function measureBase() {
+      var available = viewport.clientWidth || frame.clientWidth || 1;
+      if (kind === 'image') {
+        var rect = target.getBoundingClientRect();
+        var naturalWidth = target.naturalWidth || rect.width || available;
+        var naturalHeight = target.naturalHeight || rect.height || 1;
+        baseWidth = Math.max(1, Math.min(naturalWidth, available));
+        baseHeight = Math.max(1, baseWidth * naturalHeight / naturalWidth);
+        target.style.width = baseWidth + 'px';
+        target.style.height = 'auto';
+      } else {
+        target.style.width = '100%';
+        target.style.height = '';
+        baseWidth = Math.max(1, available);
+        target.style.width = baseWidth + 'px';
+        var rectGraph = target.getBoundingClientRect();
+        baseHeight = Math.max(180, rectGraph.height, target.scrollHeight || 0);
+        target.style.height = baseHeight + 'px';
+        var plot = target.querySelector('.ng-plot');
+        if (plot) plot.style.maxHeight = 'none';
+      }
+      target.style.maxWidth = 'none';
+      target.style.maxHeight = 'none';
+      stage.style.width = baseWidth + 'px';
+      stage.style.height = baseHeight + 'px';
+      lastViewportWidth = available;
+    }
+
+    function updateControls() {
+      level.textContent = Math.round(scale * 100) + '%';
+      minus.disabled = scale <= minScale + 0.001;
+      plus.disabled = scale >= maxScale - 0.001;
+      reset.disabled = Math.abs(scale - 1) < 0.001;
+      frame.classList.toggle('is-zoomed', Math.abs(scale - 1) >= 0.001);
+      frame.dataset.zoom = String(Math.round(scale * 100));
+    }
+
+    function setScale(value, focalPoint) {
+      var next = Math.max(minScale, Math.min(maxScale, Number(value) || 1));
+      next = Math.round(next * 100) / 100;
+      var old = scale;
+      if (Math.abs(next - old) < 0.001) return;
+      if (Math.abs(next - 1) < 0.001) {
+        scale = 1;
+        measureBase();
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+        updateControls();
+        return;
+      }
+
+      var rect = viewport.getBoundingClientRect();
+      var focusX = focalPoint ? focalPoint.x - rect.left : viewport.clientWidth / 2;
+      var focusY = focalPoint ? focalPoint.y - rect.top : viewport.clientHeight / 2;
+      var logicalX = (viewport.scrollLeft + focusX) / old;
+      var logicalY = (viewport.scrollTop + focusY) / old;
+      scale = next;
+
+      var width = baseWidth * scale;
+      var height = baseHeight * scale;
+      stage.style.width = width + 'px';
+      stage.style.height = height + 'px';
+      target.style.width = width + 'px';
+      target.style.height = kind === 'image' ? 'auto' : height + 'px';
+      target.style.maxWidth = 'none';
+      target.style.maxHeight = 'none';
+
+      var plot = kind === 'graph' ? target.querySelector('.ng-plot') : null;
+      if (plot) plot.style.maxHeight = 'none';
+      window.requestAnimationFrame(function () {
+        viewport.scrollLeft = Math.max(0, logicalX * scale - focusX);
+        viewport.scrollTop = Math.max(0, logicalY * scale - focusY);
+      });
+      if (kind === 'graph') {
+        chartInstances.forEach(function (chart) {
+          if (chart.canvas && target.contains(chart.canvas)) {
+            try { chart.resize(); } catch (e) {}
+          }
+        });
+      }
+      updateControls();
+    }
+
+    minus.addEventListener('click', function () { setScale(scale - 0.25); });
+    plus.addEventListener('click', function () { setScale(scale + 0.25); });
+    reset.addEventListener('click', function () { setScale(1); });
+    viewport.addEventListener('keydown', function (event) {
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault(); setScale(scale + 0.25);
+      } else if (event.key === '-') {
+        event.preventDefault(); setScale(scale - 0.25);
+      } else if (event.key === '0') {
+        event.preventDefault(); setScale(1);
+      }
+    });
+    viewport.addEventListener('wheel', function (event) {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      setScale(scale + (event.deltaY < 0 ? 0.1 : -0.1), { x: event.clientX, y: event.clientY });
+    }, { passive: false });
+    viewport.addEventListener('touchstart', function (event) {
+      if (event.touches.length === 2) {
+        pinchStartDistance = zoomDistance(event.touches);
+        pinchStartScale = scale;
+      }
+    }, { passive: true });
+    viewport.addEventListener('touchmove', function (event) {
+      if (event.touches.length !== 2 || !pinchStartDistance) return;
+      event.preventDefault();
+      setScale(pinchStartScale * zoomDistance(event.touches) / pinchStartDistance, zoomMidpoint(event.touches));
+    }, { passive: false });
+    viewport.addEventListener('touchend', function (event) {
+      if (event.touches.length < 2) pinchStartDistance = 0;
+    }, { passive: true });
+    viewport.addEventListener('touchcancel', function () { pinchStartDistance = 0; }, { passive: true });
+
+    measureBase();
+    updateControls();
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(function () {
+        if (scale !== 1 || !frame.isConnected) return;
+        if (Math.abs(viewport.clientWidth - lastViewportWidth) < 2) return;
+        measureBase();
+      });
+      observer.observe(viewport);
+    }
+    zoomInstances.add({ frame: frame, observer: observer });
+  }
+
+  function enhanceZoom(root) {
+    if (!root || !root.querySelectorAll) return;
+    var images = [];
+    if (root.matches && root.matches('.konten img')) images.push(root);
+    images = images.concat(Array.prototype.slice.call(root.querySelectorAll('.konten img')));
+    images.forEach(function (image) { attachZoom(image, 'image'); });
+
+    var graphAreas = [];
+    if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
+    graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
+    graphAreas.forEach(function (area) {
+      if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
+    });
+  }
+
   function drawGraph(node, g) {
     var title = g.judul ? '<div class="ng-visual-title">' + esc(g.judul) + '</div>' : '';
     node.classList.add('ng-visualisasi');
@@ -331,6 +564,7 @@
       }
       node.dataset.ngRendered = '1';
     });
+    enhanceZoom(root);
   }
 
   function field(label, key, value, type, placeholder, hint) {
