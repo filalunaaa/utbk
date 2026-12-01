@@ -6190,3 +6190,21 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   touch-action:none;
   cursor:crosshair;
 }
+
+
+/* Mobile equation alignment: keep function equations centered below the graph. */
+@media(max-width:430px){
+  .ng-function-equations{
+    justify-content:center!important;
+    width:100%;
+    text-align:center;
+  }
+  .ng-function-equation{
+    justify-content:center!important;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .ng-function-equation mjx-container{
+    text-align:center!important;
+  }
+}
