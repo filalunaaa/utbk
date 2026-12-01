@@ -6280,3 +6280,29 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .sidebar .side-profil{border-top:1px solid var(--pytago-grid);border-radius:0!important;background:transparent!important;padding:12px 4px 8px 8px!important}
   .side-profile-gear{align-self:flex-end;margin-bottom:5px}
 }
+
+
+/* Desktop sidebar footer: profile at bottom-left, settings icon at its right edge. */
+@media(min-width:900px){
+  .sidebar .side-profile-wrap{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    flex:0 0 auto!important;width:100%!important;margin-top:auto!important;gap:6px!important;
+    position:relative!important;order:999!important;
+  }
+  .sidebar .side-profile-wrap .side-profil{
+    display:flex!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;
+    margin:0!important;padding:12px 4px 8px 8px!important;
+  }
+  .sidebar .side-profile-wrap #dash-pengaturan{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    position:static!important;flex:0 0 34px!important;width:34px!important;height:34px!important;
+    margin:0 2px 0 0!important;padding:0!important;border:0!important;border-radius:50%!important;
+    background:transparent!important;box-shadow:none!important;color:var(--muted)!important;
+  }
+  .sidebar .side-profile-wrap #dash-pengaturan:hover{background:var(--primary-soft)!important;color:var(--primary)!important}
+  #menu .dash-aksi #dash-pengaturan{display:none!important}
+}
+@media(max-width:899px){
+  .sidebar .side-profile-wrap{display:none!important}
+  #menu .dash-aksi #dash-pengaturan{display:none!important}
+}
