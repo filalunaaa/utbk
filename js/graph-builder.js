@@ -755,6 +755,10 @@
     readout.appendChild(label);
     svg.appendChild(readout);
 
+    var draggingPointerId = null;
+    var draggingFunction = null;
+    var lastPointerType = '';
+
     function hideReadout() {
       readout.setAttribute('display', 'none');
       readout.setAttribute('aria-hidden', 'true');
@@ -775,34 +779,28 @@
       };
     }
 
-    svg.addEventListener('click', function (event) {
-      if (event.defaultPrevented || event.button !== 0) return;
-      var cursor = svgPointFromClient(event.clientX, event.clientY);
-      if (cursor.x < left || cursor.x > width - right || cursor.y < top || cursor.y > height - bottom) {
-        hideReadout();
-        return;
-      }
-
-      var x = x0 + (cursor.x - left) / plotWidth * (x1 - x0);
-      var rect = svg.getBoundingClientRect();
-      var pyScale = rect.height / height;
+    function nearestFunction(cursor, preferredFunction) {
+      var clampedX = Math.max(left, Math.min(width - right, cursor.x));
+      var x = x0 + (clampedX - left) / plotWidth * (x1 - x0);
+      var candidates = preferredFunction ? [preferredFunction] : compiled;
       var best = null;
-      compiled.forEach(function (candidate) {
+      candidates.forEach(function (candidate) {
         var y = candidate.fn(x);
         if (!Number.isFinite(y) || y < y0 || y > y1) return;
         var yPosition = top + (y1 - y) / (y1 - y0) * plotHeight;
-        var distance = Math.abs(yPosition - cursor.y) * pyScale;
+        var distance = Math.abs(yPosition - cursor.y);
         if (!best || distance < best.distance) {
-          best = { nama: candidate.nama, x: x, y: y, xPosition: cursor.x, yPosition: yPosition, distance: distance };
+          best = { candidate: candidate, nama: candidate.nama, x: x, y: y, xPosition: clampedX, yPosition: yPosition, distance: distance };
         }
       });
+      return best;
+    }
 
-      /* Klik harus cukup dekat dengan kurva agar tidak memilih fungsi yang tidak dimaksud. */
-      if (!best || best.distance > 34) {
+    function renderCoordinate(best) {
+      if (!best) {
         hideReadout();
-        return;
+        return false;
       }
-
       var labelText = best.nama + ': (' + fmt(best.x) + ', ' + fmt(best.y) + ')';
       var approxTextWidth = Math.min(250, Math.max(90, labelText.length * 6.5));
       var useEnd = best.xPosition + approxTextWidth + 18 > width - right;
@@ -827,11 +825,79 @@
       label.textContent = labelText;
       readout.setAttribute('display', 'inline');
       readout.setAttribute('aria-hidden', 'false');
+      return true;
+    }
+
+    function startTracking(event) {
+      if (event.defaultPrevented) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      var cursor = svgPointFromClient(event.clientX, event.clientY);
+      if (cursor.x < left || cursor.x > width - right || cursor.y < top || cursor.y > height - bottom) return;
+      var rect = svg.getBoundingClientRect();
+      var yScale = rect.height / height;
+      var best = nearestFunction(cursor, null);
+
+      /* Awal drag harus dimulai dekat salah satu kurva agar fungsi yang dipilih jelas. */
+      if (!best || best.distance * yScale > 34) return;
+      draggingPointerId = event.pointerId;
+      draggingFunction = best.candidate;
+      lastPointerType = event.pointerType || '';
+      renderCoordinate(best);
+      if (typeof svg.setPointerCapture === 'function' && event.pointerId != null) {
+        try { svg.setPointerCapture(event.pointerId); } catch (e) {}
+      }
+      if (event.pointerType === 'mouse') event.preventDefault();
+    }
+
+    function moveTracking(event) {
+      if (draggingPointerId == null || event.pointerId !== draggingPointerId) return;
+      var cursor = svgPointFromClient(event.clientX, event.clientY);
+      /* Selama drag, kunci pada kurva yang pertama dipilih supaya tidak lompat
+         ke fungsi lain ketika kedua kurva berdekatan atau berpotongan. */
+      var best = nearestFunction(cursor, draggingFunction);
+      renderCoordinate(best);
+      if (event.pointerType === 'mouse') event.preventDefault();
+    }
+
+    function stopTracking(event) {
+      if (draggingPointerId == null || (event.pointerId != null && event.pointerId !== draggingPointerId)) return;
+      var pointerId = draggingPointerId;
+      draggingPointerId = null;
+      draggingFunction = null;
+      if (typeof svg.releasePointerCapture === 'function' && pointerId != null) {
+        try {
+          if (svg.hasPointerCapture(pointerId)) svg.releasePointerCapture(pointerId);
+        } catch (e) {}
+      }
+    }
+
+    svg.addEventListener('pointerdown', startTracking);
+    svg.addEventListener('pointermove', moveTracking);
+    svg.addEventListener('pointerup', stopTracking);
+    svg.addEventListener('pointercancel', stopTracking);
+    svg.addEventListener('lostpointercapture', stopTracking);
+
+    /* Fallback untuk klik keyboard/aksesibilitas dan browser tanpa pointer event. */
+    svg.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.detail !== 0 || draggingPointerId != null) return;
+      var cursor = svgPointFromClient(event.clientX, event.clientY);
+      if (cursor.x < left || cursor.x > width - right || cursor.y < top || cursor.y > height - bottom) {
+        hideReadout();
+        return;
+      }
+      var best = nearestFunction(cursor, null);
+      var rect = svg.getBoundingClientRect();
+      if (!best || best.distance * (rect.height / height) > 34) {
+        hideReadout();
+        return;
+      }
+      renderCoordinate(best);
     });
 
     svg.dataset.ngReadoutAttached = '1';
     svg.style.cursor = 'crosshair';
-    svg.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Grafik fungsi') + '. Klik atau ketuk kurva untuk melihat koordinat.');
+    svg.style.touchAction = 'none';
+    svg.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Grafik fungsi') + '. Tahan klik kiri lalu geser sepanjang kurva untuk membaca koordinat.');
   }
 
   function drawGraph(node, g) {
