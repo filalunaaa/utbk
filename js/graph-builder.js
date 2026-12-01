@@ -40,7 +40,7 @@
       return Object.assign(base, { jenis: 'fungsi', subjenis: sub, fungsi: [{ nama: 'f(x)', persamaan: expr }] });
     }
     if (type === 'koordinat') return Object.assign(base, { jenis: 'koordinat', titik: [{ nama: 'A', x: -2, y: 1 }, { nama: 'B', x: 1, y: 3 }, { nama: 'C', x: 4, y: -1 }], hubungkan: true });
-    return Object.assign(base, { jenis: 'pertidaksamaan', pertidaksamaan: 'y >= 2*x+1', rentangX: [-5, 5], rentangY: [-5, 12] });
+    return Object.assign(base, { jenis: 'pertidaksamaan', pertidaksamaan: 'y >= 2*x+1' });
   }
   function typeFromGraph(g) {
     if (!g) return 'bar';
@@ -404,9 +404,10 @@
 
   function plotSvg(g) {
     var width = 680, height = 390, left = 58, right = 22, top = 22, bottom = 48;
-    var defaultRanges = graphViewRanges(g);
-    var xRange = Array.isArray(g.__viewX) ? g.__viewX : defaultRanges.x;
-    var yRange = Array.isArray(g.__viewY) ? g.__viewY : defaultRanges.y;
+    var hasLiveView = Array.isArray(g.__viewX) && Array.isArray(g.__viewY);
+    var defaultRanges = hasLiveView ? null : graphViewRanges(g);
+    var xRange = hasLiveView ? g.__viewX : defaultRanges.x;
+    var yRange = hasLiveView ? g.__viewY : defaultRanges.y;
     var x0 = Number(xRange[0]), x1 = Number(xRange[1]), y0 = Number(yRange[0]), y1 = Number(yRange[1]);
     var pw = width - left - right, ph = height - top - bottom;
     var px = function (x) { return left + (x - x0) / (x1 - x0) * pw; };
@@ -899,6 +900,23 @@
       renderPlot();
     }
 
+    function isNearFunction(clientX, clientY) {
+      var normalized = pointInPlot(clientX, clientY);
+      var cursorY = normalized.y;
+      var bestDistance = Infinity;
+      var spanY = view.y[1] - view.y[0];
+      graph.fungsi.forEach(function (f) {
+        var fn;
+        try { fn = compileSafe(f.persamaan); } catch (e) { return; }
+        var x = view.x[0] + normalized.x * (view.x[1] - view.x[0]);
+        var y = fn(x);
+        if (!Number.isFinite(y) || y < view.y[0] || y > view.y[1]) return;
+        var expectedY = (view.y[1] - y) / spanY;
+        bestDistance = Math.min(bestDistance, Math.abs(expectedY - cursorY) * 320);
+      });
+      return bestDistance <= 34;
+    }
+
     function isCurveTarget(targetNode) {
       return !!(targetNode && targetNode.closest
         && targetNode.closest('.ng-curve,.ng-intersection-point,.ng-intersection-center,.ng-point,.ng-point-label,.ng-intersection-label'));
@@ -921,13 +939,15 @@
           view: { x: view.x.slice(), y: view.y.slice() },
           normalized: normalized
         };
-        try { viewport.setPointerCapture(event.pointerId); } catch (e) {}
+        pointerIds.forEach(function (id) {
+          try { viewport.setPointerCapture(Number(id)); } catch (e) {}
+        });
         event.preventDefault();
         return;
       }
 
       /* Klik pada kurva digunakan untuk membaca koordinat. Area kosong dapat digeser. */
-      if (isCurveTarget(event.target)) {
+      if (isCurveTarget(event.target) || isNearFunction(event.clientX, event.clientY)) {
         navigationMode = '';
         panStart = null;
         return;
@@ -1133,7 +1153,7 @@
     }
 
     function startTracking(event) {
-      if (event.defaultPrevented) return;
+      if (event.defaultPrevented || draggingPointerId != null) return;
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       var cursor = svgPointFromClient(event.clientX, event.clientY);
       if (cursor.x < left || cursor.x > width - right || cursor.y < top || cursor.y > height - bottom) return;
@@ -1269,10 +1289,8 @@
       html += '<div class="ng-subtitle">Persamaan fungsi</div><div id="ng-row-list">' + rowInputs(g.fungsi, 'fungsi') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-fungsi">+ Tambah fungsi</button><p class="ng-help">Gunakan x sebagai variabel. Operator yang didukung: +, −, ×, ÷, pangkat (^), serta sqrt, abs, sin, cos, tan, exp, log. Contoh: 2*x+3 atau x^2-4.</p>';
     } else if (g.jenis === 'koordinat') {
       html += '<div class="ng-subtitle">Titik koordinat</div><div id="ng-row-list">' + rowInputs(g.titik, 'titik') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-titik">+ Tambah titik</button><label class="ng-check"><input type="checkbox" data-ng-field="hubungkan" ' + (g.hubungkan ? 'checked' : '') + '> Hubungkan titik sesuai urutan</label>';
-      html += rangeFields(g);
     } else if (g.jenis === 'pertidaksamaan') {
       html += field('Pertidaksamaan', 'pertidaksamaan', g.pertidaksamaan || 'y >= 2*x+1', 'text', 'y >= 2*x + 1', 'Gunakan tanda >=, <=, >, atau <. Area penyelesaian akan diarsir.');
-      html += rangeFields(g);
     }
     return html;
   }
