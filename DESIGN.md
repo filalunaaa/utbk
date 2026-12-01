@@ -97,7 +97,7 @@ Use IBM Plex Sans for interface text and IBM Plex Mono for timers, large score v
 - Settings and navigation: simple list rows with subtle dividers.
 - Tryout catalogue: package metadata and action hierarchy should be legible without decorative cards.
 - Dialogs: restrained square-corner panels with clear title, body, and actions.
-- Welcome/onboarding: calm, content-led entry with a clear form progression.
+- Welcome/onboarding: a compact editorial form layout with a small character illustration, strong left-aligned question typography, a slim progress rule, quiet fields, and flat choice rows. Avoid speech-bubble panels, centered card stacks, pill controls, and decorative motion.
 
 ## Shape and elevation
 
@@ -112,6 +112,7 @@ Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial 
 - Navigation: quiet inactive labels and a narrow navy active indicator.
 - Hover: subtle surface or border change; never lift, scale, glow, or animate position.
 - Focus: visible 1px neutral-gray outline with offset; no glow, neon ring, or colored halo.
+- Onboarding: keep the mascot as a small supporting accent beside the question on desktop and above it on mobile. The form itself stays open and unboxed; choices use quiet rectangular rows with a restrained selected state.
 - Active/pressed: solid color change without transform.
 - Disabled and busy states retain their semantic and dimensional affordances.
 - Progress indicators: low-height rectangular tracks.
