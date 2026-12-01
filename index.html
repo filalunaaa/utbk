@@ -37,7 +37,7 @@
   var tampil=(sessionStorage.getItem('pytago_google_login_pending')==='1'||
     reloadDiTengahOnboarding||
     (!welcomePernahDilihat&&!L.getItem('utbk_sesi')&&!L.getItem('utbk_profil')));
-  if(tampil&&!/access_token=|error_description=|^#\\/u\\//.test(location.hash))
+  if(tampil&&!/access_token=|error_description=|^#\/u\/.test(location.hash))
     document.documentElement.classList.add('welcome-on');
 }catch(e){} })();
 </script>
