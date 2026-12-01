@@ -5853,3 +5853,230 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 :root .dash-avatar{
   aspect-ratio:1;
 }
+
+
+/* Tryout final result: dedicated score summary, answer breakdown and subject accuracy. */
+#hasil.hasil-tryout > .card:first-child{
+  padding:26px clamp(18px,3.8vw,34px)!important;
+  border-top:3px solid var(--primary);
+  background:var(--card);
+}
+#hasil.hasil-tryout h2{
+  margin:0;
+  padding:0 0 16px;
+  border-bottom:1px solid var(--border);
+  font-size:1.3rem;
+  font-weight:650;
+  letter-spacing:-.02em;
+}
+#hasil.hasil-tryout .hasil-atas{
+  display:grid;
+  grid-template-columns:116px minmax(0,1fr);
+  align-items:center;
+  gap:22px;
+  max-width:640px;
+  margin:22px 0 24px;
+}
+#hasil.hasil-tryout .ring{
+  width:116px;
+  height:116px;
+}
+#hasil.hasil-tryout .ring .dasar,
+#hasil.hasil-tryout .ring .isi{stroke-width:8}
+#hasil.hasil-tryout .ring b{
+  font-size:1.35rem;
+  font-weight:650;
+  font-family:"IBM Plex Sans",Arial,sans-serif;
+}
+#hasil.hasil-tryout .hasil-skor-info{
+  min-width:0;
+}
+#hasil.hasil-tryout .skor{
+  margin:0;
+  color:var(--text);
+  font-size:2.55rem;
+  font-weight:650;
+  line-height:1.05;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+#hasil.hasil-tryout #persen{
+  margin:5px 0 12px;
+  color:var(--muted);
+  font-size:.9rem;
+  font-weight:500;
+}
+#hasil.hasil-tryout .hasil-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0;
+  border-top:1px solid var(--border);
+}
+#hasil.hasil-tryout .hasil-meta p{
+  margin:0;
+  padding:9px 14px 0 0;
+  color:var(--muted);
+  font-size:.8rem;
+  line-height:1.4;
+}
+#hasil.hasil-tryout .hasil-meta p+p{
+  padding-left:14px;
+  border-left:1px solid var(--border);
+}
+#hasil.hasil-tryout #hasil-rinci{
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+#hasil.hasil-tryout .hasil-bagian+.hasil-bagian{
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+#hasil.hasil-tryout .hasil-bagian>.label{
+  margin:0 0 10px;
+  color:var(--text);
+  font-size:.9rem;
+  font-weight:650;
+  letter-spacing:0;
+  text-transform:none;
+}
+#hasil.hasil-tryout .komposisi{
+  height:10px;
+  margin:0 0 12px;
+  border-radius:2px;
+}
+#hasil.hasil-tryout .komposisi-rincian{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+#hasil.hasil-tryout .komposisi-item{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+  padding:11px 12px 12px;
+  border-right:1px solid var(--border);
+}
+#hasil.hasil-tryout .komposisi-item:first-child{padding-left:0}
+#hasil.hasil-tryout .komposisi-item:last-child{
+  padding-right:0;
+  border-right:0;
+}
+#hasil.hasil-tryout .komposisi-item span{
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:500;
+}
+#hasil.hasil-tryout .komposisi-item strong{
+  color:var(--text);
+  font-size:1.25rem;
+  font-weight:650;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+#hasil.hasil-tryout .komposisi-item.benar strong{color:var(--benar)}
+#hasil.hasil-tryout .komposisi-item.parsial strong{color:var(--warning)}
+#hasil.hasil-tryout .komposisi-item.salah strong{color:var(--salah)}
+#hasil.hasil-tryout .komposisi-item.kosong strong{color:var(--muted)}
+#hasil.hasil-tryout .hasil-mapel-list .hbar{
+  grid-template-columns:minmax(150px,34%) minmax(60px,1fr) auto;
+  gap:12px;
+  margin:14px 0 4px;
+  font-size:.86rem;
+}
+#hasil.hasil-tryout .hasil-mapel-list .tr{
+  height:8px;
+  border-radius:2px;
+}
+#hasil.hasil-tryout .hasil-mapel-list .fl{border-radius:2px}
+#hasil.hasil-tryout .hasil-mapel-list .nilai{
+  font-size:.83rem;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+#hasil.hasil-tryout .aksi{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+#hasil.hasil-tryout .aksi .btn{
+  min-height:42px;
+  border-radius:3px;
+}
+#hasil.hasil-tryout .aksi #btn-menu,
+#hasil.hasil-tryout .aksi #btn-riwayat-sesi{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+#hasil.hasil-tryout .aksi #btn-menu:hover,
+#hasil.hasil-tryout .aksi #btn-riwayat-sesi:hover{
+  background:var(--hover);
+}
+#hasil.hasil-tryout .aksi #btn-review{
+  margin-left:auto;
+}
+#hasil.hasil-tryout #laporan-kemajuan{display:none!important}
+:root[data-theme="dark"] #hasil.hasil-tryout > .card:first-child{background:var(--card)}
+:root[data-theme="dark"] #hasil.hasil-tryout .hasil-meta p{color:var(--muted)}
+:root[data-theme="dark"] #hasil.hasil-tryout .komposisi-item strong{color:var(--text)}
+:root[data-theme="dark"] #hasil.hasil-tryout .komposisi-item.benar strong{color:var(--benar)}
+:root[data-theme="dark"] #hasil.hasil-tryout .komposisi-item.parsial strong{color:var(--warning)}
+:root[data-theme="dark"] #hasil.hasil-tryout .komposisi-item.salah strong{color:var(--salah)}
+:root[data-theme="dark"] #hasil.hasil-tryout .aksi #btn-menu,
+:root[data-theme="dark"] #hasil.hasil-tryout .aksi #btn-riwayat-sesi{
+  background:transparent;
+  border-color:var(--border);
+  color:var(--text);
+}
+@media(max-width:600px){
+  #hasil.hasil-tryout > .card:first-child{padding:20px 16px!important}
+  #hasil.hasil-tryout .hasil-atas{
+    grid-template-columns:82px minmax(0,1fr);
+    gap:14px;
+    margin:18px 0 20px;
+  }
+  #hasil.hasil-tryout .ring{width:82px;height:82px}
+  #hasil.hasil-tryout .ring .dasar,
+  #hasil.hasil-tryout .ring .isi{stroke-width:9}
+  #hasil.hasil-tryout .ring b{font-size:1.05rem}
+  #hasil.hasil-tryout .skor{font-size:2rem}
+  #hasil.hasil-tryout #persen{margin:4px 0 8px;font-size:.82rem}
+  #hasil.hasil-tryout .hasil-meta p{padding-top:7px;font-size:.73rem}
+  #hasil.hasil-tryout .hasil-meta p+p{padding-left:9px}
+  #hasil.hasil-tryout .komposisi-rincian{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #hasil.hasil-tryout .komposisi-item{
+    padding:10px 12px;
+    border-bottom:1px solid var(--border);
+  }
+  #hasil.hasil-tryout .komposisi-item:nth-child(2){border-right:0}
+  #hasil.hasil-tryout .komposisi-item:nth-child(3){padding-left:0}
+  #hasil.hasil-tryout .komposisi-item:nth-last-child(-n+2){border-bottom:0}
+  #hasil.hasil-tryout .hasil-mapel-list .hbar{
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:12px;
+    row-gap:6px;
+  }
+  #hasil.hasil-tryout .hasil-mapel-list .nm{white-space:normal}
+  #hasil.hasil-tryout .hasil-mapel-list .tr{
+    grid-column:1/-1;
+    grid-row:2;
+    width:100%;
+  }
+  #hasil.hasil-tryout .hasil-mapel-list .nilai{
+    grid-column:2;
+    grid-row:1;
+  }
+  #hasil.hasil-tryout .aksi{flex-wrap:wrap;gap:8px}
+  #hasil.hasil-tryout .aksi .btn{flex:1 1 calc(50% - 8px);min-width:0}
+  #hasil.hasil-tryout .aksi #btn-review{margin-left:0;flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  #hasil.hasil-tryout .ring .isi{transition:none}
+}
