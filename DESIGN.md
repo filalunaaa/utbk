@@ -116,9 +116,9 @@ Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial 
 - Active/pressed: solid color change without transform.
 - Disabled and busy states retain their semantic and dimensional affordances.
 - Progress indicators: low-height rectangular tracks.
-- Grafik dan gambar diagram di dalam soal menyediakan kontrol pembesaran/perkecilan yang ringkas, persentase zoom, dan reset. Kontrol tetap dapat digunakan dengan keyboard dan layar sentuh; area visual dapat digulir saat diperbesar. Kontrol tidak ikut dicetak.
-- Grafik fungsi mendukung pembesaran dengan roda mouse atau pinch dua jari pada layar sentuh. Klik atau ketuk kurva menampilkan titik terdekat, garis pandu, nama fungsi, serta koordinatnya.
-- Grafik fungsi dengan dua atau lebih kurva menandai setiap titik potong atau titik singgung yang terdeteksi, disertai koordinatnya. Kurva yang berhimpit tidak menghasilkan penanda berulang.
+- Grafik dan gambar diagram di dalam soal menyediakan kontrol pembesaran/perkecilan yang ringkas, persentase zoom, dan reset. Kontrol tetap dapat digunakan dengan keyboard dan layar sentuh; kontrol tidak ikut dicetak.
+- Grafik fungsi tidak meminta batas X minimum/maksimum atau Y minimum/maksimum saat dibuat maupun diedit. Jendela koordinat awal dihitung otomatis; kurva dihitung ulang pada rentang yang sedang terlihat, sehingga tidak berhenti di batas rentang yang ditentukan pembuat soal. Roda mouse, pinch dua jari, dan tombol zoom mengubah skala matematika; geser area kosong untuk berpindah bidang. Tahan dan geser di atas kurva untuk membaca koordinat secara langsung.
+- Grafik fungsi dengan dua atau lebih kurva menandai setiap titik potong atau titik singgung yang terdeteksi pada jendela yang terlihat, disertai koordinatnya. Kurva yang berhimpit tidak menghasilkan penanda berulang.
 - Tables and histories: use alignment, typography, and row dividers before card treatments.
 
 ## Interaction and accessibility
@@ -131,7 +131,7 @@ The semantic CSS custom properties in the final **EDITORIAL ACADEMIC WORKSPACE**
 
 ## Verification scope
 
-This pass changes presentation assets only: `index.html` font/cache references, `css/style.css`, and this document. It must not change `js/app.js`, `js/ui-components.js`, backend functions, database schema, authentication, scoring, IRT, or answer persistence.
+This pass updates `js/graph-builder.js` for the graph editor, automatic coordinate ranges, and interactive mathematical viewport; `css/style.css` for its presentation; `index.html` for asset cache references; and this document. It does not change backend functions, database schema, authentication, scoring, IRT, or answer persistence.
 
 
 ### Dashboard metrics
