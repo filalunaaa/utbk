@@ -5,7 +5,7 @@ description: "Platform latihan UTBK dengan bahasa visual editorial-akademik: ten
 colors:
   primary: "#0A2C6E"
   accent: "#145CC5"
-  focus: "#166FFB"
+  focus: "#8793A5"
   background: "#F4F6F8"
   surface: "#FFFFFF"
   text: "#18283D"
@@ -52,7 +52,7 @@ Pytago is an academic workspace for deliberate practice. Its visual language sho
 - Indonesian UTBK learners use Pytago to study material, practise questions, complete tryouts, review results, and monitor progress.
 - The main usage contexts are focused desktop study and short mobile practice/check-ins.
 - All product-facing labels remain in Bahasa Indonesia.
-- The brand anchor is deep navy. Bright blue is reserved for focus and occasional emphasis.
+- The brand anchor is deep navy. Accent blue is reserved for restrained emphasis; focus treatment uses quiet neutral gray.
 - The interface must retain the current information architecture, application behavior, routes, and state ownership.
 
 ### Anti-references
@@ -71,7 +71,7 @@ Pytago is an academic workspace for deliberate practice. Its visual language sho
 |---|---|---|
 | Primary | `#0A2C6E` | Main action, active navigation, lead dashboard block |
 | Accent | `#145CC5` | Links and restrained interactive emphasis |
-| Focus | `#166FFB` | Keyboard focus only |
+| Focus | `#8793A5` | Quiet neutral keyboard-focus indicator |
 | Background | `#F4F6F8` | App canvas |
 | Surface | `#FFFFFF` | Forms, exam paper, contextual panels |
 | Text | `#18283D` | Primary copy |
@@ -80,7 +80,7 @@ Pytago is an academic workspace for deliberate practice. Its visual language sho
 | Success | `#16734A` | Correct/positive state |
 | Danger | `#B42335` | Incorrect/destructive state |
 
-Do not promote the focus blue into large surfaces. Preserve semantic success, warning, and error colors.
+Keep the neutral focus indicator restrained. Preserve semantic success, warning, and error colors.
 
 ## Typography
 
@@ -107,11 +107,11 @@ Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial 
 
 - Buttons: compact, rectangular, navy primary; white outlined secondary.
 - All choice/filter menus use one shared treatment: flat text choices on a quiet baseline, with a navy underline for the selected option. This applies to segmented controls, filter rows, radio/checkbox choice chips, topic selectors, settings choices, and statistics filters. Only the direct option label receives the underline; nested label content stays unboxed. No outlined button boxes or filled capsules. Primary action buttons, calendar cells, and quiz answer choices remain distinct.
-- Inputs/select triggers: square corners, thin border, visible focus outline.
+- Inputs/select triggers: square corners, thin neutral border, and a restrained neutral focus outline; never use a bright-blue halo.
 - Badges: small rectangular status labels; only show when the status adds meaning.
 - Navigation: quiet inactive labels and a narrow navy active indicator.
 - Hover: subtle surface or border change; never lift, scale, glow, or animate position.
-- Focus: visible 2px bright-blue outline with offset.
+- Focus: visible 1px neutral-gray outline with offset; no glow, neon ring, or colored halo.
 - Active/pressed: solid color change without transform.
 - Disabled and busy states retain their semantic and dimensional affordances.
 - Progress indicators: low-height rectangular tracks.
