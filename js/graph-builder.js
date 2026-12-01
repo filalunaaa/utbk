@@ -445,7 +445,7 @@
     }
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
     var interactionHint = g.jenis === 'fungsi'
-      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Klik/ketuk kurva untuk melihat koordinat</div>'
+      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Tahan klik kiri/sentuh kurva lalu geser untuk membaca koordinat</div>'
       : '';
     return svg + legend + interactionHint;
   }
@@ -876,6 +876,10 @@
     svg.addEventListener('pointerup', stopTracking);
     svg.addEventListener('pointercancel', stopTracking);
     svg.addEventListener('lostpointercapture', stopTracking);
+    /* Pointer-up tetap terdeteksi walau kursor dilepas di luar area SVG atau pointer
+       sempat ditangkap viewport saat gesture pinch dimulai. */
+    window.addEventListener('pointerup', stopTracking);
+    window.addEventListener('pointercancel', stopTracking);
 
     /* Fallback untuk klik keyboard/aksesibilitas dan browser tanpa pointer event. */
     svg.addEventListener('click', function (event) {
@@ -897,7 +901,7 @@
     svg.dataset.ngReadoutAttached = '1';
     svg.style.cursor = 'crosshair';
     svg.style.touchAction = 'none';
-    svg.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Grafik fungsi') + '. Tahan klik kiri lalu geser sepanjang kurva untuk membaca koordinat.');
+    svg.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Grafik fungsi') + '. Tahan klik kiri atau sentuh kurva, lalu geser untuk membaca koordinat secara langsung.');
   }
 
   function drawGraph(node, g) {
