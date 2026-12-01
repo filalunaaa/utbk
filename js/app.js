@@ -5636,7 +5636,7 @@ async function hapusAkunDanData() {
 // ---------- Profil ----------
 const PROFIL_STATUS = [
   ['', 'Pilih status'], ['smp', 'SMP'], ['sma10', 'SMA/SMK kelas 10'], ['sma11', 'SMA/SMK kelas 11'],
-  ['sma12', 'SMA/SMK kelas 12'], ['lulus', 'Lulusan SMA/SMK (persiapan UTBK)'], ['mahasiswa', 'Mahasiswa'], ['alumni', 'Alumni'], ['lainnya', 'Lainnya']
+  ['sma12', 'SMA/SMK kelas 12'], ['lulus', 'Gap year'], ['mahasiswa', 'Mahasiswa'], ['alumni', 'Alumni'], ['lainnya', 'Lainnya']
 ];
 const PROFIL_JURUSAN = [['', 'Belum dipilih'], ['IPA', 'IPA'], ['IPS', 'IPS'], ['Bahasa', 'Bahasa'], ['SMK', 'SMK'], ['Lainnya', 'Lainnya']];
 function labelStatus(v) { const o = PROFIL_STATUS.find((x) => x[0] === v); return o ? o[1] : '-'; }
