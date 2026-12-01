@@ -6578,12 +6578,20 @@ segarkanSoalBawaan();
       sinkron().catch(() => {});
       return tutup();
     }
-    tahap = s && Number.isInteger(s.tahap) ? Math.min(Math.max(s.tahap, 0), TOTAL - 1) : 0;
-    // PTN dan program studi: pakai draf progres, kalau belum ada ambil dari field target profil
+    // Sementara: setiap browser reload saat onboarding belum selesai kembali ke pertanyaan pertama.
+    // Hanya posisi tahap yang direset; data profil dan draf target tetap dipertahankan.
+    const navigasi = performance.getEntriesByType('navigation')[0];
+    const halamanDi-reload = !!(navigasi && navigasi.type === 'reload');
     draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(ambilProfil().target);
-    // data profil sudah terisi (misal progres format lama): jangan mengulang dari nama
-    if (tahap === 0 && String(ambilProfil().nama).trim()) tahap = 1;
-    if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
+    if (halamanDi-reload) {
+      tahap = 0;
+      st.simpan({ selesai: false, tahap: 0 });
+    } else {
+      tahap = s && Number.isInteger(s.tahap) ? Math.min(Math.max(s.tahap, 0), TOTAL - 1) : 0;
+      // data profil sudah terisi (misal progres format lama): jangan mengulang dari nama
+      if (tahap === 0 && String(ambilProfil().nama).trim()) tahap = 1;
+      if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
+    }
     render();
   };
   window.tutupOnboarding = tutup;
