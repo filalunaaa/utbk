@@ -5177,3 +5177,468 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     padding-left:9px!important;
   }
 }
+
+
+/* ==========================================================================
+   Nalarine onboarding — quiet, contemporary editorial form
+   Preserve the existing step flow, form semantics, and JavaScript behavior.
+   ========================================================================== */
+#onboarding{
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  --ob-blue:var(--primary);
+  --ob-navy:var(--text);
+  --ob-muted:var(--muted);
+  --ob-line:var(--border);
+  --ob-soft:var(--primary-soft);
+  --ob-err:var(--salah);
+}
+#onboarding .ob-wrap{
+  width:min(100%,1040px);
+  min-height:100%;
+  min-height:100dvh;
+  max-width:1040px;
+  margin:0 auto;
+  padding:clamp(24px,4vw,48px) clamp(20px,5vw,64px) 20px;
+}
+#onboarding .ob-atas{
+  min-height:42px;
+  padding:0 0 15px;
+  border-bottom:1px solid var(--border);
+  justify-content:space-between;
+}
+#onboarding .ob-logo{
+  color:var(--primary);
+  font-size:1.04rem;
+  font-weight:650;
+  letter-spacing:-.035em;
+}
+#onboarding .ob-langkah{
+  color:var(--muted);
+  font-family:"IBM Plex Sans",Arial,sans-serif;
+  font-size:.8rem;
+  font-weight:500;
+  letter-spacing:0;
+}
+#onboarding .ob-bar{
+  height:3px;
+  margin:14px 0 0;
+  border-radius:2px;
+  background:var(--border);
+}
+#onboarding .ob-bar i{
+  border-radius:2px;
+  background:var(--primary);
+  transition:width .24s ease;
+}
+#onboarding .ob-panggung{
+  display:flex;
+  flex:1;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:860px;
+  margin:clamp(28px,5vh,58px) auto 30px;
+  padding:0;
+}
+#onboarding .ob-slide{
+  display:grid;
+  grid-template-columns:minmax(132px,.42fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(26px,5vw,64px);
+  row-gap:18px;
+  width:100%;
+  animation:none;
+}
+#onboarding .ob-slide.mundur{animation:none}
+#onboarding .ob-naro{
+  grid-column:1;
+  grid-row:1 / span 2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  width:100%;
+  height:auto;
+  min-height:150px;
+  max-height:230px;
+  margin:0;
+}
+#onboarding .ob-spr{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:clamp(150px,24vh,220px);
+  max-width:190px;
+  margin:0 auto;
+  animation:none;
+}
+#onboarding .ob-gerak{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  animation:none!important;
+}
+#onboarding .ob-gerak img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:100%;
+  object-fit:contain;
+}
+#onboarding .ob-aksen{display:none}
+#onboarding .ob-bubble{
+  grid-column:2;
+  grid-row:1;
+  max-width:100%;
+  margin:0;
+  padding:0 0 17px;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  text-align:left;
+}
+#onboarding .ob-bubble::before{display:none}
+#onboarding .ob-bubble p{
+  margin:0;
+  color:var(--text);
+  font-size:clamp(1.18rem,2.2vw,1.55rem);
+  font-weight:600;
+  line-height:1.28;
+  letter-spacing:-.025em;
+}
+#onboarding .ob-bubble p+p{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:.92rem;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:0;
+}
+#onboarding .ob-kartu,
+#onboarding .ob-selesai{
+  grid-column:2;
+  grid-row:2;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  width:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  text-align:left;
+}
+#onboarding .ob-f{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+  margin:0 0 18px;
+}
+#onboarding .ob-f>label,
+#onboarding .ob-f>.ob-lab,
+#onboarding .ob-lab{
+  color:var(--text);
+  font-size:.84rem;
+  font-weight:600;
+  line-height:1.4;
+}
+#onboarding .ob-input{
+  width:100%;
+  min-height:46px;
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--card);
+  color:var(--text);
+  font:inherit;
+  font-size:.92rem;
+  box-shadow:none!important;
+}
+#onboarding textarea.ob-input{
+  min-height:104px;
+  resize:vertical;
+  line-height:1.5;
+}
+#onboarding .ob-input::placeholder{color:var(--muted);opacity:.8}
+#onboarding .ob-input:focus{
+  border-color:var(--border)!important;
+  outline:none;
+  box-shadow:none!important;
+}
+#onboarding .ob-f[role="radiogroup"]{
+  gap:10px!important;
+  margin:0 0 14px!important;
+}
+#onboarding .ob-f[role="radiogroup"]>.ob-lab{
+  margin:0 0 2px;
+  font-size:.84rem;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(58px,auto);
+  align-items:stretch;
+  gap:9px!important;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi{
+  position:relative;
+  display:flex;
+  min-width:0;
+  min-height:58px!important;
+  margin:0;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--card);
+  cursor:pointer;
+  transition:background-color .14s,border-color .14s;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi span{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%;
+  min-height:58px!important;
+  padding:11px 13px!important;
+  border:0;
+  border-radius:3px;
+  background:transparent;
+  color:var(--text);
+  font-size:.88rem;
+  font-weight:500;
+  line-height:1.38;
+  text-align:left!important;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi:has(input:checked){
+  border-color:var(--primary);
+  background:var(--primary-soft);
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi input:checked+span{
+  padding-left:13px!important;
+  background:transparent;
+  color:var(--primary);
+  font-weight:650;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi:hover:not(:has(input:checked)){
+  border-color:#AEB9C7;
+  background:var(--hover);
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi:has(input:focus-visible){
+  outline:1px solid var(--pytago-focus);
+  outline-offset:2px;
+}
+#onboarding .ob-f[role="radiogroup"] .ob-opsi input:focus-visible+span{outline:none}
+#onboarding .ob-switch{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:0;
+  padding:14px 0;
+  border:0;
+  border-top:1px solid var(--border);
+  border-radius:0;
+  background:transparent;
+  cursor:pointer;
+}
+#onboarding .ob-switch input{
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  margin:3px 0 0;
+  accent-color:var(--primary);
+}
+#onboarding .ob-switch b{color:var(--text);font-size:.9rem;font-weight:600}
+#onboarding .ob-switch small{display:block;margin-top:3px;color:var(--muted);font-size:.8rem;line-height:1.5}
+#onboarding .ob-switch:has(input:checked){background:transparent;border-color:var(--border)}
+#onboarding .ob-catatan,
+#onboarding .ob-ctx{
+  margin:0 0 16px;
+  padding:10px 12px;
+  border:0;
+  border-left:2px solid #A9B9CD;
+  border-radius:0;
+  background:var(--hover);
+  color:var(--muted);
+  font-size:.8rem;
+  line-height:1.5;
+}
+#onboarding .ob-hit,
+#onboarding .ob-cekuser{color:var(--muted);font-size:.78rem}
+#onboarding .ob-cekuser.ok{color:var(--benar)}
+#onboarding .ob-cekuser.salah{color:var(--salah)}
+#onboarding .ob-pesan{
+  min-height:1.2em;
+  margin:2px 0 0;
+  color:var(--salah);
+  font-size:.82rem;
+  font-weight:500;
+}
+#onboarding .ob-aksi{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  margin:0;
+  padding:12px 0 0;
+  border:0;
+}
+#onboarding .ob-btn{
+  min-height:44px;
+  padding:0 18px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--card);
+  color:var(--text);
+  font:inherit;
+  font-size:.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color .14s,border-color .14s;
+}
+#onboarding .ob-btn:hover{background:var(--hover);border-color:#AEB9C7}
+#onboarding .ob-btn.pri{
+  min-width:150px;
+  border-color:var(--primary);
+  background:var(--primary);
+  color:#fff;
+}
+#onboarding .ob-btn.pri:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+#onboarding .ob-btn:disabled{opacity:.55;cursor:not-allowed}
+#onboarding .ob-keluar{
+  padding:10px 2px 2px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font:inherit;
+  font-size:.78rem;
+  text-decoration:none;
+  cursor:pointer;
+}
+#onboarding .ob-keluar:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+#onboarding .ob-selesai{gap:12px}
+#onboarding .ob-selesai .ob-bubble{border:0}
+#onboarding .ob-av-baris{gap:14px}
+#onboarding .ob-av-prev,
+#onboarding .ob-av{border-radius:4px}
+#onboarding .ob-av{border:1px solid var(--border)}
+#onboarding .ob-av.aktif{border-color:var(--primary);box-shadow:none}
+#onboarding .ob-av-grid{gap:8px;margin-top:12px}
+#onboarding .ob-av svg{display:block}
+#onboarding .ob-muat{color:var(--muted)}
+#onboarding .ob-spin{border-color:var(--border);border-top-color:var(--primary)}
+#onboarding .ob-wrap>footer{
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  text-align:right!important;
+}
+:root[data-theme="dark"] #onboarding{
+  background:var(--bg)!important;
+}
+:root[data-theme="dark"] #onboarding .ob-bubble p,
+:root[data-theme="dark"] #onboarding .ob-f>label,
+:root[data-theme="dark"] #onboarding .ob-f>.ob-lab,
+:root[data-theme="dark"] #onboarding .ob-lab,
+:root[data-theme="dark"] #onboarding .ob-switch b{
+  color:var(--text);
+}
+:root[data-theme="dark"] #onboarding .ob-input,
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi{
+  background:#172438;
+  border-color:var(--border);
+  color:var(--text);
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi span{color:var(--text)}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi:has(input:checked){
+  border-color:#8BA6CA;
+  background:#20334B;
+}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi input:checked+span{color:#E6ECF4}
+:root[data-theme="dark"] #onboarding .ob-f[role="radiogroup"] .ob-opsi:hover:not(:has(input:checked)){
+  background:#1E3045;
+  border-color:#71839A;
+}
+:root[data-theme="dark"] #onboarding .ob-btn{
+  background:#172438;
+  border-color:var(--border);
+  color:var(--text);
+}
+:root[data-theme="dark"] #onboarding .ob-btn.pri{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#102440;
+}
+:root[data-theme="dark"] #onboarding .ob-catatan,
+:root[data-theme="dark"] #onboarding .ob-ctx{background:#1D3047;color:#CFD9E7;border-color:#71839A}
+@media(max-width:720px){
+  #onboarding .ob-wrap{padding:18px 18px 16px}
+  #onboarding .ob-panggung{align-items:flex-start;margin:28px auto 22px}
+  #onboarding .ob-slide{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    row-gap:12px;
+  }
+  #onboarding .ob-naro{
+    grid-column:1;
+    grid-row:1;
+    justify-content:flex-start;
+    align-self:auto;
+    min-height:0;
+    height:84px;
+    max-height:84px;
+    margin:0;
+  }
+  #onboarding .ob-spr{
+    width:auto;
+    height:82px;
+    max-width:110px;
+    margin:0;
+  }
+  #onboarding .ob-bubble{
+    grid-column:1;
+    grid-row:2;
+    padding-bottom:13px;
+  }
+  #onboarding .ob-kartu,
+  #onboarding .ob-selesai{
+    grid-column:1;
+    grid-row:3;
+  }
+  #onboarding .ob-bubble p{font-size:clamp(1.12rem,4.5vw,1.38rem)}
+  #onboarding .ob-bubble p+p{font-size:.88rem}
+  #onboarding .ob-f[role="radiogroup"] .ob-grid2{gap:8px!important}
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi,
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi span{min-height:56px!important}
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi span{padding:10px 11px!important;font-size:.84rem}
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi input:checked+span{padding-left:11px!important}
+  #onboarding .ob-wrap>footer{margin-top:12px}
+}
+@media(max-width:380px){
+  #onboarding .ob-f[role="radiogroup"] .ob-grid2{grid-template-columns:1fr}
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi,
+  #onboarding .ob-f[role="radiogroup"] .ob-opsi span{min-height:48px!important}
+}
+@media(max-height:650px) and (min-width:721px){
+  #onboarding .ob-wrap{padding-top:18px;padding-bottom:14px}
+  #onboarding .ob-panggung{margin-top:18px;margin-bottom:14px}
+  #onboarding .ob-spr{height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+  #onboarding .ob-slide,
+  #onboarding .ob-gerak,
+  #onboarding .ob-spr,
+  #onboarding .ob-aksen,
+  #onboarding .ob-bar i,
+  #onboarding .ob-opsi,
+  #onboarding .ob-btn{animation:none!important;transition:none!important}
+}
