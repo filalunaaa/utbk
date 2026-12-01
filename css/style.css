@@ -6208,3 +6208,12 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     text-align:center!important;
   }
 }
+
+
+/* Android/mobile: make Cartesian coordinate numbers comfortably readable. */
+@media(max-width:600px){
+  .ng-tick{font-size:13px!important}
+  .ng-axis-label{font-size:13px!important}
+  .ng-coordinate-label{font-size:12px!important}
+  .ng-intersection-label{font-size:12px!important}
+}
