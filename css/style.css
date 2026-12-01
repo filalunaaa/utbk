@@ -6217,3 +6217,16 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .ng-coordinate-label{font-size:12px!important}
   .ng-intersection-label{font-size:12px!important}
 }
+
+
+/* Dashboard summary metrics: center each value and its label within its own column. */
+#kartu-ringkasan > .sum-card{
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:center!important;
+}
+#kartu-ringkasan > .sum-card > b,
+#kartu-ringkasan > .sum-card > span:last-child{
+  width:100%;
+  text-align:center!important;
+}
