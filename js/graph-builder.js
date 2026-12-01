@@ -239,6 +239,134 @@
     if (Math.abs(v) < 0.000001) return '0';
     return Number(v.toPrecision(4)).toString();
   }
+  /* Cari titik potong antar-kurva secara numerik. Bisection menangani perpotongan biasa,
+     sedangkan pencarian minimum lokal menangani kurva yang hanya bersinggungan. */
+  function findFunctionIntersections(functions, x0, x1, y0, y1) {
+    if (!Array.isArray(functions) || functions.length < 2) return [];
+    var steps = 840;
+    var yScale = Math.max(1, Math.abs(y0), Math.abs(y1), y1 - y0);
+    var tolerance = yScale * 1e-7;
+    var xDedup = Math.max((x1 - x0) * 1e-5, 1e-8);
+    var yDedup = Math.max((y1 - y0) * 1e-5, 1e-8);
+    var found = [];
+
+    function difference(fnA, fnB, x) {
+      var a = fnA(x), b = fnB(x);
+      return Number.isFinite(a) && Number.isFinite(b) ? a - b : NaN;
+    }
+    function addPoint(fnA, fnB, x) {
+      if (!Number.isFinite(x) || x < x0 - xDedup || x > x1 + xDedup) return;
+      var a = fnA(x), b = fnB(x);
+      if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a - b) > tolerance * 8) return;
+      var y = (a + b) / 2;
+      if (!Number.isFinite(y) || y < y0 - tolerance || y > y1 + tolerance) return;
+      x = Math.max(x0, Math.min(x1, x));
+      y = Math.max(y0, Math.min(y1, y));
+      for (var q = 0; q < found.length; q++) {
+        if (Math.abs(found[q].x - x) <= xDedup && Math.abs(found[q].y - y) <= yDedup) return;
+      }
+      found.push({ x: x, y: y });
+    }
+    function bisect(fnA, fnB, left, right, dLeft, dRight) {
+      if (Math.abs(dLeft) <= tolerance) return left;
+      if (Math.abs(dRight) <= tolerance) return right;
+      if (!Number.isFinite(dLeft) || !Number.isFinite(dRight) || dLeft * dRight > 0) return null;
+      var mid = (left + right) / 2;
+      for (var n = 0; n < 64; n++) {
+        mid = (left + right) / 2;
+        var dMid = difference(fnA, fnB, mid);
+        if (!Number.isFinite(dMid)) return null;
+        if (Math.abs(dMid) <= tolerance * 0.05) return mid;
+        if (dLeft * dMid <= 0) {
+          right = mid;
+          dRight = dMid;
+        } else {
+          left = mid;
+          dLeft = dMid;
+        }
+      }
+      return Math.abs(difference(fnA, fnB, mid)) <= tolerance * 8 ? mid : null;
+    }
+    function minimizeDifference(fnA, fnB, left, right) {
+      var ratio = (Math.sqrt(5) - 1) / 2;
+      var c = right - ratio * (right - left);
+      var d = left + ratio * (right - left);
+      var fc = Math.abs(difference(fnA, fnB, c));
+      var fd = Math.abs(difference(fnA, fnB, d));
+      for (var n = 0; n < 42; n++) {
+        if (!Number.isFinite(fc)) fc = Infinity;
+        if (!Number.isFinite(fd)) fd = Infinity;
+        if (fc <= fd) {
+          right = d;
+          d = c;
+          fd = fc;
+          c = right - ratio * (right - left);
+          fc = Math.abs(difference(fnA, fnB, c));
+        } else {
+          left = c;
+          c = d;
+          fc = fd;
+          d = left + ratio * (right - left);
+          fd = Math.abs(difference(fnA, fnB, d));
+        }
+      }
+      var x = (left + right) / 2;
+      return Number.isFinite(difference(fnA, fnB, x)) && Math.abs(difference(fnA, fnB, x)) <= tolerance * 2 ? x : null;
+    }
+
+    for (var i = 0; i < functions.length - 1; i++) {
+      var fnA;
+      try { fnA = compileSafe(functions[i].persamaan); } catch (e) { continue; }
+      for (var j = i + 1; j < functions.length; j++) {
+        var fnB;
+        try { fnB = compileSafe(functions[j].persamaan); } catch (e) { continue; }
+        var values = [], nearCount = 0;
+        for (var k = 0; k <= steps; k++) {
+          var x = x0 + (x1 - x0) * k / steps;
+          var diff = difference(fnA, fnB, x);
+          values.push(diff);
+          if (Number.isFinite(diff) && Math.abs(diff) <= tolerance) nearCount++;
+        }
+        /* Dua persamaan yang berhimpit pada hampir seluruh rentang tidak punya
+           satu titik potong yang terpisah untuk ditandai. */
+        if (nearCount > steps * 0.95) continue;
+
+        if (Number.isFinite(values[0]) && Math.abs(values[0]) <= tolerance) addPoint(fnA, fnB, x0);
+        if (Number.isFinite(values[steps]) && Math.abs(values[steps]) <= tolerance) addPoint(fnA, fnB, x1);
+
+        for (var n = 1; n <= steps; n++) {
+          var d0 = values[n - 1], d1 = values[n];
+          if (!Number.isFinite(d0) || !Number.isFinite(d1)) continue;
+          if (d0 * d1 < 0) {
+            var root = bisect(fnA, fnB, x0 + (x1 - x0) * (n - 1) / steps,
+              x0 + (x1 - x0) * n / steps, d0, d1);
+            if (root !== null) addPoint(fnA, fnB, root);
+          }
+        }
+
+        /* Perpotongan singgung tidak mengubah tanda selisih kedua fungsi.
+           Cari minimum lokal |f(x)-g(x)| untuk menangkap kasus tersebut. */
+        for (var m = 1; m < steps; m++) {
+          var before = values[m - 1], current = values[m], after = values[m + 1];
+          if (!Number.isFinite(before) || !Number.isFinite(current) || !Number.isFinite(after)) continue;
+          var absCurrent = Math.abs(current);
+          if (absCurrent > Math.abs(before) || absCurrent > Math.abs(after)) continue;
+          var leftX = x0 + (x1 - x0) * (m - 1) / steps;
+          var centerX = x0 + (x1 - x0) * m / steps;
+          var rightX = x0 + (x1 - x0) * (m + 1) / steps;
+          if (absCurrent <= tolerance) {
+            addPoint(fnA, fnB, centerX);
+          } else if (before * after > 0) {
+            var tangent = minimizeDifference(fnA, fnB, leftX, rightX);
+            if (tangent !== null) addPoint(fnA, fnB, tangent);
+          }
+        }
+      }
+    }
+    found.sort(function (a, b) { return a.x - b.x; });
+    return found;
+  }
+
   function plotSvg(g) {
     var width = 680, height = 390, left = 58, right = 22, top = 22, bottom = 48;
     var x0 = Number(g.rentangX[0]), x1 = Number(g.rentangX[1]), y0 = Number(g.rentangY[0]), y1 = Number(g.rentangY[1]);
@@ -274,6 +402,17 @@
           active = true;
         }
         marks += '<path d="' + path + '" class="ng-curve" stroke="' + paletteColor(fi) + '"/>';
+      });
+      var intersections = findFunctionIntersections(g.fungsi, x0, x1, y0, y1);
+      intersections.forEach(function (point) {
+        var cx = px(point.x), cy = py(point.y);
+        var labelY = cy < top + 26 ? cy + 19 : cy - 10;
+        var labelX = cx > width - right - 105 ? cx - 9 : cx + 9;
+        var anchor = cx > width - right - 105 ? 'end' : 'start';
+        var label = '(' + fmt(point.x) + ', ' + fmt(point.y) + ')';
+        marks += '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="6" class="ng-intersection-point"/>'
+          + '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="2.3" class="ng-intersection-center"/>'
+          + '<text x="' + labelX.toFixed(2) + '" y="' + labelY.toFixed(2) + '" text-anchor="' + anchor + '" class="ng-intersection-label">' + esc(label) + '</text>';
       });
     } else if (g.jenis === 'pertidaksamaan') {
       var m = String(g.pertidaksamaan).replace(/≥/g, '>=').replace(/≤/g, '<=').match(/^\s*y\s*(>=|<=|>|<)\s*(.+)$/i);
