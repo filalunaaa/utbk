@@ -97,7 +97,7 @@ Use IBM Plex Sans for interface text and IBM Plex Mono for timers, large score v
 - Settings and navigation: simple list rows with subtle dividers.
 - Tryout catalogue: package metadata and action hierarchy should be legible without decorative cards.
 - Dialogs: restrained square-corner panels with clear title, body, and actions.
-- Welcome/onboarding: a compact editorial form layout with a small character illustration, strong left-aligned question typography, a slim progress rule, quiet fields, and flat choice rows. Avoid speech-bubble panels, centered card stacks, pill controls, and decorative motion.
+- Welcome/onboarding: a compact editorial form layout with a small character illustration, strong left-aligned question typography, a slim progress rule, quiet fields, and flat radio-choice rows separated by fine rules. Avoid boxed choice tiles, speech-bubble panels, centered card stacks, pill controls, and decorative motion.
 
 ## Shape and elevation
 
