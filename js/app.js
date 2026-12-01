@@ -6537,6 +6537,7 @@ segarkanSoalBawaan();
 
   // Dipanggil di awal mulaiSesi: tahan tampilan dashboard sampai status onboarding jelas
   window.obMemuat = function () {
+    if (document.documentElement.classList.contains('welcome-on')) return;
     const s = st.ambil();
     if ((AkunApp.sesi() || /access_token=/.test(location.hash)) && !(s && s.selesai)) tampilMemuat();
   };
