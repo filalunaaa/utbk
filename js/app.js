@@ -529,6 +529,35 @@ async function segarkanSoalBawaan(paksa = false) {
   renderSemuaBank();
 }
 
+// Untuk akun admin, pemuatan bank bawaan ditunda sampai halaman Atur Sesi dibuka.
+// Ini menjaga mode editor admin tetap memuat subset sesuai pilihan admin, tetapi
+// halaman latihan tetap memperoleh data server yang lengkap dan jumlah subtopik yang akurat.
+let _muatSoalBawaanSetup = null;
+async function pastikanSoalBawaanUntukSetup() {
+  if (!ADMIN || modeAdmin) return;
+  if (!DefaultSoal.muatTerbatas && Object.keys(DefaultSoal.urutan || {}).length) return;
+  if (_muatSoalBawaanSetup) return _muatSoalBawaanSetup;
+
+  _muatSoalBawaanSetup = (async () => {
+    try {
+      await DefaultSoal.muat();
+      if (document.body.dataset.hal === 'setup' && !modeAdmin) {
+        renderPilihSumber();
+        buatTopik();
+        hitungSoal();
+      }
+    } catch (err) {
+      console.warn('Soal bawaan gagal dimuat untuk Atur Sesi:', err);
+      const info = $('info-soal');
+      if (info) info.textContent = 'Soal bawaan belum berhasil dimuat dari server. Periksa koneksi lalu buka ulang Atur Sesi.';
+    } finally {
+      _muatSoalBawaanSetup = null;
+    }
+  })();
+
+  return _muatSoalBawaanSetup;
+}
+
 // ---------- Akun & sinkronisasi (Supabase) ----------
 const SB_URL = 'https://umgmagvfbmtjpzprhdnj.supabase.co';
 const SB_KEY = 'sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p';
@@ -1546,7 +1575,14 @@ function tampil(id) {
     window._dariMateri = false;
     terapkanDefaultSetup();
     syncBlokWaktu();
-    hitungSoal();
+    // Hitung ulang daftar dan jumlah subtopik setiap kali halaman sesi dibuka.
+    buatTopik();
+    // Akun admin tidak memuat seluruh bank saat login. Muat soal bawaan secara
+    // lazy ketika admin benar-benar membuka Atur Sesi (kecuali sedang di mode editor admin).
+    if (ADMIN && !modeAdmin &&
+        (DefaultSoal.muatTerbatas || !Object.keys(DefaultSoal.urutan || {}).length)) {
+      pastikanSoalBawaanUntukSetup();
+    }
   }
   if (AkunApp.sesi()) sinkron().catch(() => {});
   document.querySelectorAll('.nav-link').forEach((a) => a.classList.toggle('aktif', a.dataset.hal === aktif));
@@ -6101,6 +6137,12 @@ $('pilih-waktu').addEventListener('change', (e) => {
   ringkasSesi();
 });
 $('btn-ke-setup').addEventListener('click', () => tampil('setup'));
+// Saat sumber soal berubah, bangun ulang penghitung per topik dan subtopik.
+$('pilih-sumber').addEventListener('change', (e) => {
+  if (!e.target.matches('input[name="sumber"]')) return;
+  buatTopik();
+  sinkronFolderUI();
+});
 $('setup').addEventListener('change', ringkasSesi);
 function temaTersimpan() { try { return localStorage.getItem('neon_tema') || 'sistem'; } catch (e) { return 'sistem'; } }
 function terapkanTema(t) {
