@@ -498,17 +498,35 @@
     }
     var legend = '';
     if (g.jenis === 'fungsi') {
-      legend = '<div class="ng-legend">' + g.fungsi.map(function (f, i) {
-        return '<span><i style="background:' + paletteColor(i) + '"></i>' + esc(f.nama) + ': ' + esc(f.persamaan) + '</span>';
+      legend = '<div class="ng-legend ng-function-equations">' + g.fungsi.map(function (f, i) {
+        var equation = '';
+        try {
+          var parsed = window.math.parse(String(f.persamaan || '').replace(/^\\s*y\\s*=\\s*/i, ''));
+          equation = parsed.toTex({ parenthesis: 'keep' });
+        } catch (e) {
+          equation = esc(f.persamaan);
+        }
+        return '<span class="ng-function-equation"><i style="background:' + paletteColor(i) + '"></i><span>\\\\(' + esc(f.nama || 'f(x)') + ' = ' + equation + '\\\\)</span></span>';
       }).join('') + '</div>';
     }
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
-    var interactionHint = (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan')
-      ? '<div class="ng-graph-hint">Roda mouse atau cubit dua jari untuk zoom · Geser bidang kosong untuk menjelajahi grafik'
-        + (g.jenis === 'fungsi' ? ' · Tahan kurva lalu geser untuk membaca koordinat' : '') + '</div>'
-      : '';
-    return svg + legend + interactionHint;
+    return svg + legend;
   }
+  function typesetGraphMath(root) {
+    if (!root) return;
+    var attempts = 0;
+    function render() {
+      var mj = window.MathJax;
+      if (mj && typeof mj.typesetPromise === 'function') {
+        try { mj.typesetClear && mj.typesetClear([root]); } catch (e) {}
+        mj.typesetPromise([root]).catch(function () {});
+        return;
+      }
+      if (attempts++ < 80) window.setTimeout(render, 50);
+    }
+    render();
+  }
+
   var zoomInstances = new Set();
 
   function zoomDistance(touches) {
@@ -847,6 +865,7 @@
       target.style.height = 'auto';
       var svg = target.querySelector('.ng-plot');
       if (svg && isFunctionGraph) attachFunctionReadout(svg, graph.fungsi, { x: view.x, y: view.y });
+      typesetGraphMath(target);
       updateControls();
     }
 
@@ -1262,6 +1281,7 @@
         if (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan') box.__ngInteractiveGraph = g;
       } catch (e) { box.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>'; }
     }
+    typesetGraphMath(box);
   }
   function renderAll(root) {
     destroyDisconnected();
