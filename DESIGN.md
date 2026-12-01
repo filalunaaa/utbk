@@ -101,7 +101,7 @@ Use IBM Plex Sans for interface text and IBM Plex Mono for timers, large score v
 
 ## Shape and elevation
 
-Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial section rules and large content groupings. Avatars may remain square. Avoid universal rounded surfaces. Default elevation is none; use a modest shadow only for overlays that must separate from the page.
+Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial section rules and large content groupings. Profile avatars and avatar previews are circular across onboarding, settings, dashboard, sidebar, and public profiles. Avoid universal rounded surfaces. Default elevation is none; use a modest shadow only for overlays that must separate from the page.
 
 ## Component behavior and states
 
