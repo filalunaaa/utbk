@@ -638,21 +638,60 @@
       var factor = Math.exp(-delta * 0.0015);
       setScale(scale * factor, { x: event.clientX, y: event.clientY });
     }, { passive: false });
-    viewport.addEventListener('touchstart', function (event) {
-      if (event.touches.length === 2) {
-        pinchStartDistance = zoomDistance(event.touches);
-        pinchStartScale = scale;
+    if (typeof window.PointerEvent === 'function') {
+      /* Pointer Events menangani pinch dua jari pada browser modern. */
+      var activeTouchPoints = Object.create(null);
+      function pointerPair() {
+        var ids = Object.keys(activeTouchPoints);
+        if (ids.length !== 2) return null;
+        return [activeTouchPoints[ids[0]], activeTouchPoints[ids[1]]];
       }
-    }, { passive: true });
-    viewport.addEventListener('touchmove', function (event) {
-      if (event.touches.length !== 2 || !pinchStartDistance) return;
-      event.preventDefault();
-      setScale(pinchStartScale * zoomDistance(event.touches) / pinchStartDistance, zoomMidpoint(event.touches));
-    }, { passive: false });
-    viewport.addEventListener('touchend', function (event) {
-      if (event.touches.length < 2) pinchStartDistance = 0;
-    }, { passive: true });
-    viewport.addEventListener('touchcancel', function () { pinchStartDistance = 0; }, { passive: true });
+      function pointerDown(event) {
+        if (event.pointerType !== 'touch') return;
+        activeTouchPoints[event.pointerId] = { clientX: event.clientX, clientY: event.clientY };
+        var pair = pointerPair();
+        if (!pair) return;
+        pinchStartDistance = zoomDistance(pair);
+        pinchStartScale = scale;
+        try { viewport.setPointerCapture(event.pointerId); } catch (e) {}
+      }
+      function pointerMove(event) {
+        if (event.pointerType !== 'touch' || !Object.prototype.hasOwnProperty.call(activeTouchPoints, event.pointerId)) return;
+        activeTouchPoints[event.pointerId] = { clientX: event.clientX, clientY: event.clientY };
+        var pair = pointerPair();
+        if (!pair || !pinchStartDistance) return;
+        event.preventDefault();
+        setScale(pinchStartScale * zoomDistance(pair) / pinchStartDistance, zoomMidpoint(pair));
+      }
+      function pointerEnd(event) {
+        if (Object.prototype.hasOwnProperty.call(activeTouchPoints, event.pointerId)) {
+          delete activeTouchPoints[event.pointerId];
+        }
+        if (!pointerPair()) pinchStartDistance = 0;
+      }
+      viewport.addEventListener('pointerdown', pointerDown, { passive: true });
+      viewport.addEventListener('pointermove', pointerMove, { passive: false });
+      viewport.addEventListener('pointerup', pointerEnd, { passive: true });
+      viewport.addEventListener('pointercancel', pointerEnd, { passive: true });
+      viewport.addEventListener('lostpointercapture', pointerEnd, { passive: true });
+    } else {
+      /* Fallback untuk browser lama yang belum mendukung Pointer Events. */
+      viewport.addEventListener('touchstart', function (event) {
+        if (event.touches.length === 2) {
+          pinchStartDistance = zoomDistance(event.touches);
+          pinchStartScale = scale;
+        }
+      }, { passive: true });
+      viewport.addEventListener('touchmove', function (event) {
+        if (event.touches.length !== 2 || !pinchStartDistance) return;
+        event.preventDefault();
+        setScale(pinchStartScale * zoomDistance(event.touches) / pinchStartDistance, zoomMidpoint(event.touches));
+      }, { passive: false });
+      viewport.addEventListener('touchend', function (event) {
+        if (event.touches.length < 2) pinchStartDistance = 0;
+      }, { passive: true });
+      viewport.addEventListener('touchcancel', function () { pinchStartDistance = 0; }, { passive: true });
+    }
 
     measureBase();
     updateControls();
