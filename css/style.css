@@ -6260,3 +6260,23 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
   .topbar .brand small{display:none!important}
 }
+
+
+/* Settings gear: icon-only; on desktop place it beside the profile at the sidebar bottom. */
+.dash-gear,
+.dash-gear:hover,
+.dash-gear:active{
+  width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;
+  box-shadow:none!important;color:var(--muted)!important;
+}
+.dash-gear:hover{color:var(--primary)!important;background:var(--primary-soft)!important}
+.side-profile-wrap{display:flex;align-items:center;gap:4px;margin-top:auto;min-width:0}
+.side-profile-wrap .side-profil{flex:1;min-width:0;margin-top:0!important}
+.side-profile-gear{flex:0 0 36px}
+@media(max-width:899px){.side-profile-wrap{display:none!important}}
+@media(min-width:900px){
+  .side-profile-wrap{width:100%}
+  .sidebar .side-profil{border-top:1px solid var(--pytago-grid);border-radius:0!important;background:transparent!important;padding:12px 4px 8px 8px!important}
+  .side-profile-gear{align-self:flex-end;margin-bottom:5px}
+}
