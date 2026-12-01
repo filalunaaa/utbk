@@ -807,7 +807,8 @@ async function sinkron() {
 async function mulaiSesi() {
   if (!AkunApp.sesi()) return;
     $('nav-laporan-admin').hidden = false;
-  if (window.obMemuat) window.obMemuat(); // tahan dashboard sampai status onboarding jelas
+  const welcomeAktif = document.documentElement.classList.contains('welcome-on');
+  if (window.obMemuat && !welcomeAktif) window.obMemuat(); // tahan dashboard sampai status onboarding jelas
   // Kalau data di browser ini milik akun lain, bersihkan dulu sebelum mengambil data akun yang baru masuk
   const uid = AkunApp.sesi().user_id;
   const pemilik = localStorage.getItem('utbk_pemilik');
@@ -836,7 +837,7 @@ if (!ADMIN) await segarkanSoalBawaan(true);
   renderSemuaBank();
   renderBeranda();
   renderSalam();
-  if (window.cekOnboarding) await window.cekOnboarding(); // pengguna baru diarahkan ke onboarding
+  if (window.cekOnboarding && !welcomeAktif) await window.cekOnboarding(); // onboarding dimulai setelah menekan Mulai Gratis
 }
 
 // Pengaturan aplikasi (disimpan di localStorage browser)
@@ -6116,7 +6117,7 @@ segarkanSoalBawaan();
   if (window.obMemuat) window.obMemuat();
   const baruMasuk = await tanganiRedirectOAuth();
   if (AkunApp.sesi()) await mulaiSesi();
-  else if (window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
+  else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
   else if (window.tutupOnboarding) window.tutupOnboarding();
   // Pulihkan sesi latihan/try out setelah data dan tampilan akun selesai diinisialisasi.
   pulihkanSesiAktif();
@@ -6130,14 +6131,14 @@ segarkanSoalBawaan();
   var root=document.documentElement;
   function lain(fn){Array.prototype.forEach.call(document.body.children,function(el){if(el!==w&&el.tagName!=='SCRIPT')fn(el)})}
   if(root.classList.contains('welcome-on')){lain(function(el){el.inert=true})}
-  function tutup(){try{localStorage.setItem('Nalarine_welcome_seen','1')}catch(e){}root.classList.remove('welcome-on');lain(function(el){el.inert=false});window.scrollTo(0,0)}
+  function tutup(){try{localStorage.setItem('nalarine_welcome_seen','1');localStorage.removeItem('Nalarine_welcome_seen')}catch(e){}root.classList.remove('welcome-on');lain(function(el){el.inert=false});window.scrollTo(0,0)}
   function keAkun(bukaEmail){
     tutup();renderProfil(!ProfilApp.ambil());tampil('profil');
     setTimeout(function(){var a=document.querySelector('#kartu-profil .akun-box');if(!a)return;var d=a.querySelector('.opsi-email');if(d&&bukaEmail)d.open=true;a.scrollIntoView({behavior:'smooth',block:'center'})},60);
   }
   // Dipanggil setelah keluar akun: kembali ke halaman Welcome
-  window.tampilWelcome=function(){try{localStorage.removeItem('Nalarine_welcome_seen')}catch(e){}root.classList.add('welcome-on');lain(function(el){el.inert=true});w.scrollTop=0};
-  $('wl-mulai').addEventListener('click',function(){   tutup();   window.mulaiOnboardingPublik(); });
+  window.tampilWelcome=function(){try{localStorage.removeItem('nalarine_welcome_seen');localStorage.removeItem('Nalarine_welcome_seen')}catch(e){}root.classList.add('welcome-on');lain(function(el){el.inert=true});w.scrollTop=0};
+  $('wl-mulai').addEventListener('click',function(){   tutup();   window.mulaiOnboardingPublik(true); });
   $('wl-masuk').addEventListener('click',function(){try{sessionStorage.setItem('pytago_google_login_pending','1')}catch(e){}aksiAkun('google')});
   $('wl-lokal').addEventListener('click',function(){tutup();terapkanAksesTamu();tampil('setup')});
   // Kalau ternyata sudah ada sesi (mis. kembali dari login Google), halaman ini tidak perlu tampil
@@ -6544,10 +6545,18 @@ segarkanSoalBawaan();
     const s = st.ambil();
     return !!(s && !s.selesai);
   };
-  window.mulaiOnboardingPublik = function () {
+  window.mulaiOnboardingPublik = function (mulaiDariAwal) {
   let s = st.ambil();
-  if (!s || s.selesai) {
-    st.simpan({ selesai: false, tahap: 0, ptn: '', prodi: '' });
+  draf = (s && (s.ptn || s.prodi))
+    ? { ptn: s.ptn, prodi: s.prodi }
+    : pecahTarget(ambilProfil().target);
+
+  if (mulaiDariAwal) {
+    st.simpan({ selesai: false, tahap: 0, ptn: draf.ptn, prodi: draf.prodi });
+    s = st.ambil();
+    if (AkunApp.sesi()) sinkron().catch(() => {});
+  } else if (!s || s.selesai) {
+    st.simpan({ selesai: false, tahap: 0, ptn: draf.ptn, prodi: draf.prodi });
     s = st.ambil();
   }
 
@@ -6559,11 +6568,7 @@ segarkanSoalBawaan();
       : 0;
   }
 
-  draf = (s && (s.ptn || s.prodi))
-    ? { ptn: s.ptn, prodi: s.prodi }
-    : pecahTarget(ambilProfil().target);
   if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
-
   render();
 };
   window.cekOnboarding = async function () {
