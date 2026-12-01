@@ -713,7 +713,7 @@ async function pullProfil() {
   ProfilApp.simpan({
     nama: r.nama || '', tanggalLahir: r.tanggal_lahir || '', statusPendidikan: r.status_pendidikan || '',
     sekolah: r.sekolah || '', jurusan: r.jurusan || '', perguruanTinggiNpsn: r.perguruan_tinggi_npsn || '',
-    programStudiId: r.program_studi_id == null ? '' : String(r.program_studi_id), target: r.target || '', kota: r.kota || '',
+    programStudiId: r.program_studi_id == null ? '' : String(r.program_studi_id), angkatan: r.angkatan == null ? '' : String(r.angkatan), target: r.target || '', kota: r.kota || '',
     tanggalUjian: r.tanggal_ujian || '', username: r.username || '', deskripsi: r.deskripsi || '',
     publik: !!r.publik, tampilkanStatistik: !!r.tampilkan_statistik
   });
@@ -734,6 +734,7 @@ async function pushProfil() {
       sekolah: p.sekolah || null, jurusan: p.jurusan || null,
       perguruan_tinggi_npsn: p.perguruanTinggiNpsn || null,
       program_studi_id: p.programStudiId ? Number(p.programStudiId) : null,
+      angkatan: p.angkatan == null || String(p.angkatan).trim() === '' ? null : Number(p.angkatan),
       target: p.target || null,
       kota: p.kota || null, tanggal_ujian: p.tanggalUjian || null, deskripsi: p.deskripsi || null,
       publik: !!p.publik, tampilkan_statistik: !!p.tampilkanStatistik,
@@ -1978,7 +1979,7 @@ function renderSoal() {
     const kelasIsi = evaluasiAktif ? (jawabBenar(s, j) ? ' benar' : ' salah') : '';
     $('opsi-list').innerHTML = `<div class="isian">
       <input id="inp-isian" aria-label="Jawaban Anda (bilangan cacah)" class="input isian-input${kelasIsi}" type="text" inputmode="numeric" autocomplete="off" maxlength="12"
-        placeholder="Contoh: 24" value="${j === null || j === undefined ? '' : esc(j)}" ${evaluasiAktif ? 'disabled' : ''}>
+         value="${j === null || j === undefined ? '' : esc(j)}" ${evaluasiAktif ? 'disabled' : ''}>
       <p class="muted" style="margin:4px 0 0;font-size:.8rem">Angka bulat, tanpa koma atau minus.</p></div>`;
   } else {
     $('opsi-list').innerHTML = s.opsi.map((o, k) => {
@@ -4943,7 +4944,7 @@ function renderPratinjau() {
   const nama = { pg: 'pilihan ganda', kompleks: 'centang semua yang benar', isian: 'isian bilangan cacah' }[s.tipe];
   const kunci = isian ? esc(s.jawaban || '(belum diisi)') : kunciHuruf(s);
   const badan = isian
-    ? '<div class="isian"><input class="input isian-input" disabled placeholder="Contoh: 24"></div>'
+    ? '<div class="isian"><input class="input isian-input" disabled ></div>'
     : `<div class="opsi-list">${s.opsi.map((o, k) => `<div class="opsi${kunciEditor && kunciOpsi(s, k) ? ' benar' : ''}">${s.tipe === 'kompleks' ? '<span class="cek"></span>' : ''}<span class="huruf">${HURUF[k]}</span>${isiOpsi(o)}</div>`).join('')}</div>`;
   const cek = bacaForm();
   kotak.innerHTML = `<div class="pratinjau-judul"><strong>Pratinjau</strong><span class="muted">Tampilan siswa: kunci dan pembahasan disembunyikan.</span></div>
@@ -4990,7 +4991,7 @@ function renderPv() {
   $('pv-info').textContent = `Soal ${pv.i + 1} dari ${n} (${namaMapel(s.mataPelajaran)}, ${s.topik})${adaGanda(s) ? ', centang semua yang benar' : adaIsian(s) ? ', isian bilangan cacah' : ''}`;
   $('pv-soal').innerHTML = konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik);
   $('pv-opsi').innerHTML = adaIsian(s)
-    ? `<div class="isian"><input id="pv-isian" aria-label="Jawaban Anda (bilangan cacah)" class="input isian-input" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Contoh: 24" value="${p === null ? '' : esc(p)}"></div>`
+    ? `<div class="isian"><input id="pv-isian" aria-label="Jawaban Anda (bilangan cacah)" class="input isian-input" type="text" inputmode="numeric" autocomplete="off" maxlength="12"  value="${p === null ? '' : esc(p)}"></div>`
     : s.opsi.map((o, k) => {
       const dipil = adaGanda(s) ? Array.isArray(p) && p.includes(k) : p === k;
       const kelas = pv.kunci && kunciOpsi(s, k) ? ' benar' : dipil ? ' terpilih' : '';
@@ -5689,12 +5690,12 @@ function htmlBidangAkademik(p, status) {
     return `
       <div class="full"><p class="label">Perguruan tinggi *</p><input class="input" id="pf-kampus" list="pf-kampus-list" autocomplete="off" placeholder="Ketik nama universitas atau institut..."><datalist id="pf-kampus-list"></datalist><input type="hidden" id="pf-kampus-npsn"></div>
       <div class="full"><p class="label">Program studi *</p><input class="input" id="pf-prodi" list="pf-prodi-list" autocomplete="off" placeholder="Pilih perguruan tinggi terlebih dahulu" disabled><datalist id="pf-prodi-list"></datalist><input type="hidden" id="pf-prodi-id"></div>
-      <div><p class="label">Angkatan</p><input class="input" type="number" id="pf-angkatan" min="1950" max="${new Date().getFullYear()}" inputmode="numeric" placeholder="Contoh: 2024" value="${v('angkatan')}"></div>`;
+      <div><p class="label">Angkatan</p><input class="input" type="number" id="pf-angkatan" min="1950" max="${new Date().getFullYear()}" inputmode="numeric"  value="${v('angkatan')}"></div>`;
   }
   return `
-    ${fld('Sekolah (SMA/SMK)', `<input class="input" id="pf-sekolah" maxlength="80" placeholder="contoh: SMA Negeri 1" value="${v('sekolah')}">`)}
+    ${fld('Sekolah (SMA/SMK)', `<input class="input" id="pf-sekolah" maxlength="80"  value="${v('sekolah')}">`)}
     ${fld('Jurusan sekolah (opsional)', `<select class="input" id="pf-jurusan">${(PROFIL_JURUSAN || []).map(([val, lab]) => `<option value="${val}" ${p && p.jurusan === val ? 'selected' : ''}>${lab}</option>`).join('')}</select>`)}
-    ${fld('Target PTN dan prodi (opsional)', `<input class="input" id="pf-target" maxlength="120" placeholder="contoh: UI, Kedokteran" value="${v('target')}">`)}`;
+    ${fld('Target PTN dan prodi (opsional)', `<input class="input" id="pf-target" maxlength="120"  value="${v('target')}">`)}`;
 }
 $('kartu-profil').addEventListener('change', async (e) => {
   if (e.target.id !== 'pf-foto') return;
@@ -5852,7 +5853,7 @@ function renderProfil(mengedit = false) {
         <div class="form-grid">
           ${fld('Nama lengkap *', `<input class="input" id="pf-nama" maxlength="50" value="${v('nama')}">`)}
           ${fld('Username (untuk link profil publik)', `<input class="input" id="pf-username" maxlength="20" placeholder="huruf kecil, angka, atau _ (3-20 karakter)" value="${v('username')}">`)}
-          ${fld('Deskripsi singkat (opsional, maks 300 karakter)', `<textarea class="input" id="pf-deskripsi" maxlength="300" rows="3" placeholder="contoh: Fokus di PM, target UI">${v('deskripsi')}</textarea>`, true)}
+          ${fld('Deskripsi singkat (opsional, maks 300 karakter)', `<textarea class="input" id="pf-deskripsi" maxlength="300" rows="3" >${v('deskripsi')}</textarea>`, true)}
         </div></div>
       <div class="card"><p class="panel-judul">Informasi akademik</p>
         ${fld('Status pendidikan sekarang *', `<select class="input" id="pf-status">${opt(PROFIL_STATUS, 'statusPendidikan')}</select>`)}
@@ -6254,7 +6255,7 @@ segarkanSoalBawaan();
         form: `<div class="ob-f">${lab('ob-in', 'Username', true, false)}<input class="ob-input" id="ob-in" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Contoh: khabib_nurmagomedov" value="${esc(p.username)}"><small class="ob-cekuser" id="ob-cekuser">Username wajib diisi. Gunakan huruf kecil, angka, dan _ (3-20 karakter).</small></div>` };
       case 2: return { teks: bubble('Yuk, pilih foto profil yang paling menggambarkan dirimu!'), tombol: 'Lanjut', form: avatarHTML(p) };
       case 3: return { teks: bubble('Sekarang ceritakan sedikit tentang dirimu. Apa yang sedang kamu perjuangkan?'), tombol: 'Lanjut',
-        form: `<div class="ob-f">${lab('ob-in', 'Deskripsi singkat', false, true)}<textarea class="ob-input" id="ob-in" maxlength="300" rows="4" placeholder="Contoh: Sedang mempersiapkan UTBK 2027 dengan fokus pada PKPM.">${esc(p.deskripsi)}</textarea><span class="ob-hit" id="ob-hit">${(p.deskripsi || '').length}/300</span></div>` };
+        form: `<div class="ob-f">${lab('ob-in', 'Deskripsi singkat', false, true)}<textarea class="ob-input" id="ob-in" maxlength="300" rows="4" >${esc(p.deskripsi)}</textarea><span class="ob-hit" id="ob-hit">${(p.deskripsi || '').length}/300</span></div>` };
       case 4: return { teks: bubble('Sekarang kamu sedang berada di jenjang pendidikan apa?'), tombol: 'Lanjut',
         form: `<div class="ob-f" role="radiogroup" aria-label="Status pendidikan"><span class="ob-lab">Status pendidikan <span style="color:var(--ob-err)">*</span></span><div class="ob-grid2">${radio('ob-status', PROFIL_STATUS, p.statusPendidikan)}</div></div>` };
       case 5: return { teks: bubble('Di mana kamu sedang menempuh pendidikan?'), tombol: 'Lanjut',
