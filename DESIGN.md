@@ -117,6 +117,7 @@ Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial 
 - Disabled and busy states retain their semantic and dimensional affordances.
 - Progress indicators: low-height rectangular tracks.
 - Grafik dan gambar diagram di dalam soal menyediakan kontrol pembesaran/perkecilan yang ringkas, persentase zoom, dan reset. Kontrol tetap dapat digunakan dengan keyboard dan layar sentuh; area visual dapat digulir saat diperbesar. Kontrol tidak ikut dicetak.
+- Grafik fungsi dengan dua atau lebih kurva menandai setiap titik potong atau titik singgung yang terdeteksi, disertai koordinatnya. Kurva yang berhimpit tidak menghasilkan penanda berulang.
 - Tables and histories: use alignment, typography, and row dividers before card treatments.
 
 ## Interaction and accessibility
