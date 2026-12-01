@@ -2642,6 +2642,8 @@ async function pantauPerubahanSoalAktif() {
 setInterval(pantauPerubahanSoalAktif, 15000);
 
 function hasilRinci(soal, jawab, poin, mode) {
+  $('hasil').classList.toggle('hasil-tryout', mode === 'tryout');
+  $('hasil').classList.toggle('hasil-latihan', mode !== 'tryout');
   const n = soal.length;
   const kosong = soal.filter((s, k) => jawab[k] === null || jawab[k] === undefined).length;
   const benar = soal.filter((s, k) => jawabBenar(s, jawab[k])).length;
@@ -2655,10 +2657,28 @@ function hasilRinci(soal, jawab, poin, mode) {
   const mp = {};
   soal.forEach((s, k) => { const m = s.mataPelajaran; mp[m] = mp[m] || { n: 0, b: 0 }; mp[m].n++; mp[m].b = tambahSkor(mp[m].b, skorJawaban(s, jawab[k])); });
   const baris = Object.entries(mp).map(([m, x]) => { const q = Math.round((x.b / x.n) * 100); return `<div class="hbar"><span class="nm">${esc(namaMapel(m))}</span><div class="tr"><div class="fl ${q < 50 ? 'lv-rendah' : q < 75 ? 'lv-sedang' : 'lv-tinggi'}" style="width:${Math.max(2, q)}%"></div></div><span class="nilai">${q}% <span class="muted">· ${angkaSkor(x.b)}/${x.n}</span></span></div>`; }).join('');
-  $('hasil-rinci').innerHTML = `<p class="label" style="margin-top:0">Komposisi jawaban</p>
-    <div class="komposisi" role="img" aria-label="${benar} benar, ${parsial} parsial, ${salah} salah, ${kosong} kosong"><span class="seg-benar" style="width:${w(benar)}"></span><span class="seg-parsial" style="width:${w(parsial)}"></span><span class="seg-salah" style="width:${w(salah)}"></span><span class="seg-kosong" style="width:${w(kosong)}"></span></div>
-    <div class="legenda besar"><span><i class="seg-benar"></i>Benar ${benar}</span><span>Parsial ${parsial}</span><span><i class="seg-salah"></i>Salah ${salah}</span><span><i class="seg-kosong"></i>Kosong ${kosong}</span></div>
-    <p class="label">Akurasi per mata pelajaran</p>${baris}`;
+  const komposisiBar = `<div class="komposisi" aria-hidden="true"><span class="seg-benar" style="width:${w(benar)}"></span><span class="seg-parsial" style="width:${w(parsial)}"></span><span class="seg-salah" style="width:${w(salah)}"></span><span class="seg-kosong" style="width:${w(kosong)}"></span></div>`;
+  if (mode === 'tryout') {
+    $('hasil-rinci').innerHTML = `<section class="hasil-bagian hasil-komposisi" aria-labelledby="judul-komposisi">
+      <p class="label" id="judul-komposisi">Komposisi jawaban</p>
+      ${komposisiBar}
+      <div class="komposisi-rincian" aria-label="Rincian komposisi jawaban">
+        <div class="komposisi-item benar"><span>Benar</span><strong>${benar}</strong></div>
+        <div class="komposisi-item parsial"><span>Parsial</span><strong>${parsial}</strong></div>
+        <div class="komposisi-item salah"><span>Salah</span><strong>${salah}</strong></div>
+        <div class="komposisi-item kosong"><span>Kosong</span><strong>${kosong}</strong></div>
+      </div>
+    </section>
+    <section class="hasil-bagian hasil-akurasi-mapel" aria-labelledby="judul-akurasi-mapel">
+      <p class="label" id="judul-akurasi-mapel">Akurasi per mata pelajaran</p>
+      <div class="hasil-mapel-list">${baris}</div>
+    </section>`;
+  } else {
+    $('hasil-rinci').innerHTML = `<p class="label" style="margin-top:0">Komposisi jawaban</p>
+      ${komposisiBar}
+      <div class="legenda besar"><span><i class="seg-benar"></i>Benar ${benar}</span><span>Parsial ${parsial}</span><span><i class="seg-salah"></i>Salah ${salah}</span><span><i class="seg-kosong"></i>Kosong ${kosong}</span></div>
+      <p class="label">Akurasi per mata pelajaran</p>${baris}`;
+  }
 }
 async function simpanHasilTryoutPaket(soal, jawab, poin, benar, mulai, durasi) {
   const akun = AkunApp.sesi();
@@ -2733,7 +2753,13 @@ async function selesai() {
   $('persen').textContent = `Nilai ${Math.round((poin / soal.length) * 100)}%`;
   $('waktu').textContent = mode === 'tryout' ? `Waktu pengerjaan: ${format(durasi)}` : '';
   hasilRinci(soal, jawab, poin, mode);
-  renderLaporan();
+  if (mode === 'tryout') {
+    $('laporan-kemajuan').hidden = true;
+    $('laporan-kemajuan').innerHTML = '';
+  } else {
+    $('laporan-kemajuan').hidden = false;
+    renderLaporan();
+  }
   if (paketTryoutPreview && !ADMIN) {
     try {
       await simpanHasilTryoutPaket(soal, jawab, poin, benar, sesi.mulai, durasi);
