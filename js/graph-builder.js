@@ -1319,9 +1319,9 @@
       g.jenis = 'koordinat';
       g.titik = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="titik"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), x: (r.querySelector('[data-ng-key="x"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="x"]').value)), y: (r.querySelector('[data-ng-key="y"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="y"]').value)) }; });
       var check = editorRoot.querySelector('[data-ng-field="hubungkan"]'); g.hubungkan = !!(check && check.checked);
-      Object.assign(g, readRange());
+      
     } else {
-      g.jenis = 'pertidaksamaan'; g.pertidaksamaan = val('pertidaksamaan'); Object.assign(g, readRange());
+      g.jenis = 'pertidaksamaan'; g.pertidaksamaan = val('pertidaksamaan'); 
     }
     return g;
   }
