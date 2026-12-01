@@ -2196,7 +2196,7 @@ body.kty-terbuka{overflow:hidden}
   --primary-dark:#061D49;
   --primary-soft:#EAF0F7;
   --accent:#145CC5;
-  --pytago-focus:#166FFB;
+  --pytago-focus:#8793A5;
   --text:#18283D;
   --muted:#647184;
   --bg:#F4F6F8;
@@ -3217,7 +3217,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   --primary-dark:#D0E0FA;
   --primary-soft:#1E3048;
   --accent:#9ABDF2;
-  --pytago-focus:#78A9FF;
+  --pytago-focus:#8793A5;
   --text:#E6ECF4;
   --muted:#9BA9BB;
   --bg:#111B2A;
@@ -4994,4 +4994,29 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   z-index:3;
   pointer-events:auto;
   cursor:text;
+}
+
+
+/* Global interaction focus — quiet neutral indicator, never a bright-blue neon ring. */
+:root :is(a,button,input,select,textarea,summary,[tabindex],[contenteditable="true"]):focus-visible{
+  outline:1px solid var(--pytago-focus)!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+:root :is(input,select,textarea,[contenteditable="true"],.input,.ob-input,.nl-trigger,.nl-cari):focus{
+  border-color:var(--border)!important;
+  box-shadow:none!important;
+}
+:root :is(input,select,textarea,[contenteditable="true"],.input,.ob-input,.nl-trigger,.nl-cari):focus:not(:focus-visible){
+  outline:none!important;
+}
+:root .chip input:focus-visible+span,
+:root .pilihan.seg-r .chip input:focus-visible+span,
+:root #pilih-topik .pv-chip:has(input:focus-visible)::before,
+:root #pilih-topik .sb-chip:has(input:focus-visible)::before{
+  outline:1px solid var(--pytago-focus)!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
 }
