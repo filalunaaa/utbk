@@ -6581,9 +6581,9 @@ segarkanSoalBawaan();
     // Sementara: setiap browser reload saat onboarding belum selesai kembali ke pertanyaan pertama.
     // Hanya posisi tahap yang direset; data profil dan draf target tetap dipertahankan.
     const navigasi = performance.getEntriesByType('navigation')[0];
-    const halamanDi-reload = !!(navigasi && navigasi.type === 'reload');
+    const halamanDiReload = !!(navigasi && navigasi.type === 'reload');
     draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(ambilProfil().target);
-    if (halamanDi-reload) {
+    if (halamanDiReload) {
       tahap = 0;
       st.simpan({ selesai: false, tahap: 0 });
     } else {
