@@ -6079,3 +6079,28 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 @media(prefers-reduced-motion:reduce){
   #hasil.hasil-tryout .ring .isi{transition:none}
 }
+
+
+/* Kontrol zoom untuk grafik dan gambar di dalam soal */
+.ng-zoomable{width:100%;min-width:0;clear:both}
+.ng-zoom-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 0 6px;color:var(--muted)}
+.ng-zoom-button{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:29px;padding:0 8px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font:600 .78rem "IBM Plex Sans",Arial,sans-serif;cursor:pointer;transition:background-color .14s,border-color .14s}
+.ng-zoom-button:hover:not(:disabled){background:var(--bg);border-color:var(--muted)}
+.ng-zoom-button:focus-visible,.ng-zoom-viewport:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+.ng-zoom-button:disabled{opacity:.42;cursor:not-allowed}
+.ng-zoom-level{min-width:45px;text-align:center;font:500 .72rem "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--muted)}
+.ng-zoom-viewport{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-x pan-y;border-radius:4px}
+.ng-zoom-stage{position:relative;width:max-content;max-width:none;margin:0 auto;min-width:0;min-height:1px}
+.ng-zoom-stage>img{display:block;max-width:none;height:auto;margin:0;border-radius:4px}
+.ng-zoom-stage>.ng-canvas-wrap{margin:0;max-width:none;min-width:0}
+.ng-zoomable-image .ng-zoom-viewport{padding:4px;border:1px solid var(--border);background:var(--card)}
+.ng-zoomable-graph .ng-zoom-viewport{border:1px solid var(--border);background:var(--card)}
+.ng-zoom-stage .ng-plot{max-height:none}
+@media print{
+  .ng-zoom-toolbar{display:none!important}
+  .ng-zoom-viewport{max-height:none!important;overflow:visible!important;border:0!important;padding:0!important}
+  .ng-zoom-stage{width:100%!important;height:auto!important;margin:0!important}
+  .ng-zoom-stage>img{width:100%!important;height:auto!important}
+  .ng-zoom-stage>.ng-canvas-wrap{width:100%!important;height:300px!important}
+}
+@media(prefers-reduced-motion:reduce){.ng-zoom-button{transition:none}}
