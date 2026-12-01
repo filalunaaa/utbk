@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=20261201-mobile-header-clean-13">
+<link rel="stylesheet" href="css/style.css?v=20261201-sidebar-profile-settings-14">
 <script>
 window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] } };
 </script>
@@ -99,7 +99,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
     <a href="#" class="nav-link nl" data-hal="rekomendasi" aria-label="Rekomendasi Belajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Rekomendasi Belajar</span></a>
     <a href="#" class="nav-link nl" data-hal="pengaturan" aria-label="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg><span>Pengaturan</span></a>
   </nav>
-  <a href="#" class="nav-link nl side-profil" data-hal="profil" aria-label="Profil saya"><span class="avatar" id="avatar-side">?</span><span><b id="side-nama">Profil</b><small>Lihat profil</small></span></a>
+  <div class="side-profile-wrap"><a href="#" class="nav-link nl side-profil" data-hal="profil" aria-label="Profil saya"><span class="avatar" id="avatar-side">?</span><span><b id="side-nama">Profil</b><small>Lihat profil</small></span></a><button type="button" class="dash-gear side-profile-gear" id="dash-pengaturan" aria-label="Buka pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l-.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </aside>
 <header class="topbar"><div class="topbar-inner">
   <div class="brand"><img class="brand-logo" src="/logo-nalarine.png?v=2" alt="nalarine"><small>Learn. Practice. Improve.</small></div>
@@ -117,7 +117,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
   <section id="menu" class="halaman">
     <header class="dash-head">
       <div class="dash-teks"><h1 id="salam"></h1><p class="muted" id="salam-sub"></p><p class="muted dash-tgl" id="tgl-hari"></p></div>
-      <div class="dash-aksi"><button type="button" class="dash-gear" id="dash-pengaturan" aria-label="Buka pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="avatar dash-avatar" id="dash-avatar" aria-label="Buka profil">?</button></div>
+      <div class="dash-aksi"><button type="button" class="avatar dash-avatar" id="dash-avatar" aria-label="Buka profil">?</button></div>
     </header>
     <div class="card hero" id="kartu-hitung"></div>
     <div class="dash-summary-rail">
