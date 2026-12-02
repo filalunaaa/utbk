@@ -2516,9 +2516,7 @@ function bukaEditorSoalLive() {
   renderEditorSoalLivePreview();
 
   const tipe = tipeSoal(s);
-  const jumlahOpsi = tipe === 'kompleks'
-    ? Math.max(4, Math.min(5, (s.opsi || []).length || 5))
-    : 5;
+  const jumlahOpsi = tipe === 'kompleks' ? 4 : 5;
 
   $('esl-opsi-wrap').dataset.jumlah = String(jumlahOpsi);
 
@@ -2601,7 +2599,7 @@ async function simpanEditorSoalLive(e) {
     return;
   }
 
-  const jumlahOpsi = Number($('esl-opsi-wrap').dataset.jumlah || 5);
+  const jumlahOpsi = tipe === 'kompleks' ? 4 : Number($('esl-opsi-wrap').dataset.jumlah || 5);
   const opsi = tipe === 'isian' ? [] : Array.from(
     { length: jumlahOpsi },
     (_, i) => $('esl-opsi-' + i).querySelector('.editor-area').innerHTML.trim()
@@ -4245,8 +4243,9 @@ function validasiSoal(daftar) {
         while (opsiAudit.length && kosong(opsiAudit[opsiAudit.length - 1])) opsiAudit.pop();
       }
       const minOpsi = tipe === 'kompleks' ? 4 : 3;
-      if (opsiAudit.length < minOpsi || opsiAudit.length > 5) {
-        err.push(tipe === 'kompleks' ? 'Pilihan kompleks harus 4 atau 5.' : 'Soal PG wajib memiliki pilihan A, B, dan C; D dan E opsional.');
+      const maxOpsi = tipe === 'kompleks' ? 4 : 5;
+      if (opsiAudit.length < minOpsi || opsiAudit.length > maxOpsi) {
+        err.push(tipe === 'kompleks' ? 'PG kompleks harus memiliki tepat 4 pernyataan.' : 'Soal PG wajib memiliki pilihan A, B, dan C; D dan E opsional.');
       } else {
         const lihat = new Map();
         opsiAudit.forEach((o, k) => {
@@ -4263,7 +4262,7 @@ function validasiSoal(daftar) {
       }
       if (tipe === 'kompleks') {
         if (!s.jawaban.length) err.push('Kunci kompleks kosong');
-        if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k > 4)) err.push('Kunci di luar A-E');
+        if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k > 3)) err.push('Kunci PG kompleks harus berada pada pernyataan A-D');
         if (new Set(s.jawaban).size !== s.jawaban.length) err.push('Kunci kompleks ada yang dobel');
       } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban >= opsiAudit.length) {
         err.push('Kunci jawaban harus menunjuk opsi yang tersedia.');
@@ -4379,6 +4378,9 @@ function buatDatalist() {
 function ubahTipeForm() {
   const tipe = nilai('f-tipe');
   $('blok-opsi').hidden = tipe === 'isian';
+  // PG kompleks berisi empat pernyataan yang dicentang, bukan opsi A-E.
+  $('baris-opsi-e').hidden = tipe === 'kompleks' || tipe === 'isian';
+  $('kunci-kompleks-e').hidden = tipe === 'kompleks';
   $('kunci-pg').hidden = tipe !== 'pg';
   $('kunci-kompleks').hidden = tipe !== 'kompleks';
   $('kunci-isian').hidden = tipe !== 'isian';
@@ -4408,7 +4410,8 @@ function bacaForm() {
   if (adaRumusTanpaTanda(getArea('soal').textContent)) return { error: 'Teks soal punya rumus tanpa tanda $. Blok rumusnya lalu klik ikon fx.' };
   const opsiTerisi = [];
   if (tipe !== 'isian') {
-    for (let k = 0; k < 5; k++) {
+    const jumlahOpsiForm = tipe === 'kompleks' ? 4 : 5;
+    for (let k = 0; k < jumlahOpsiForm; k++) {
       const kosong = kosongEditor(getArea('opsi' + k));
       if (tipe === 'pg' && k >= 3 && kosong) {
         const opsiLanjutanTerisi = [k + 1, k + 2, k + 3, k + 4]
