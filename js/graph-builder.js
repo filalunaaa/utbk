@@ -276,11 +276,6 @@
         if((mx+nx*18-centerX)*(nx)+(my+ny*18-centerY)*(ny)<0){nx=-nx;ny=-ny;}
         var tx=mx+nx*19,ty=my+ny*19,label=String(value)+' cm';
         ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-        var tw=ctx.measureText(label).width,padX=5,padY=3;
-        ctx.fillStyle='rgba(255,255,255,.96)';
-        ctx.fillRect(tx-tw/2-padX,ty-8-padY,tw+padX*2,16+padY*2);
-        ctx.strokeStyle='rgba(36,86,166,.16)';ctx.lineWidth=.7;
-        ctx.strokeRect(tx-tw/2-padX,ty-8-padY,tw+padX*2,16+padY*2);
         ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);
       }
       if(g.labelTitik!==false && ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0){
@@ -290,8 +285,6 @@
           if(!name.trim())return;
           ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
           var tx=p.x+(p.x>=cx?11:-11),ty=p.y+(p.y>=baseY?13:-13);
-          var tw=ctx.measureText(name).width;
-          ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(tx-tw/2-4,ty-9,tw+8,18);
           ctx.fillStyle='#102a43';ctx.fillText(name,tx,ty);
         });
       }
@@ -345,6 +338,16 @@
     else {var r=Number(g.jariJari)*S;if(b==='lingkaran'||b==='setengah_lingkaran'){x.beginPath();if(b==='lingkaran'){x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}else{x.arc(cx,cy,r,Math.PI,0);x.lineTo(cx-r,cy);x.closePath();x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}x.setLineDash([8,7]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();x.setLineDash([]);if(g.labelUkuran!==false){x.fillStyle='#172b4d';x.font='bold 20px Arial';x.fillText('r = '+cm(g.jariJari),cx+10,cy-12);}return;}poly([[-r,0],[r,0],[0,-r]]);d=[[0,'r = '+cm(g.jariJari)]];}
     var q=p.map(function(v){return{x:cx+v[0],y:cy-v[1]};});x.fillStyle='rgba(37,99,235,.08)';x.beginPath();x.moveTo(q[0].x,q[0].y);q.slice(1).forEach(function(v){x.lineTo(v.x,v.y);});x.closePath();x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;e.forEach(function(v){x.beginPath();x.moveTo(q[v[0]].x,q[v[0]].y);x.lineTo(q[v[1]].x,q[v[1]].y);x.stroke();});
     x.setLineDash([9,7]);x.strokeStyle='#64748b';x.lineWidth=2;if(p.length===4){x.beginPath();x.moveTo(q[0].x,q[0].y);x.lineTo(q[2].x,q[2].y);x.stroke();}x.setLineDash([]);
+    if(g.labelTitik2D!==false){
+      var planarNames=Array.isArray(g.namaTitik2D)?g.namaTitik2D:[];
+      q.forEach(function(point,index){
+        var name=String(planarNames[index]||String.fromCharCode(65+index));
+        if(!name.trim())return;
+        var vx=point.x-cx,vy=point.y-cy,dist=Math.hypot(vx,vy)||1;
+        x.font='bold 19px Arial';x.fillStyle='#102a43';x.textAlign='center';x.textBaseline='middle';
+        x.fillText(name,point.x+(vx/dist)*20,point.y+(vy/dist)*20);
+      });
+    }
     if(g.labelUkuran!==false)d.forEach(function(v){var z=e[v[0]],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1;x.font='bold 19px Arial';x.fillStyle='#172b4d';x.textAlign='center';x.fillText(v[1],(u.x+t.x)/2-dy/n*22,(u.y+t.y)/2+dx/n*22);});
     if(g.tandaKongruen!==false)m.forEach(function(i){var z=e[i],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1,mx=(u.x+t.x)/2,my=(u.y+t.y)/2;x.beginPath();x.moveTo(mx-dy/n*8,my+dx/n*8);x.lineTo(mx+dy/n*8,my-dx/n*8);x.strokeStyle='#0f766e';x.lineWidth=2.5;x.stroke();});
     x.fillStyle='#64748b';x.font='16px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,495);
@@ -1542,7 +1545,14 @@
       var opts=[['persegi','Persegi'],['persegi_panjang','Persegi panjang'],['segitiga_sama_sisi','Segitiga sama sisi'],['segitiga_siku_siku','Segitiga siku-siku'],['segitiga_sama_kaki','Segitiga sama kaki'],['jajar_genjang','Jajar genjang'],['belah_ketupat','Belah ketupat'],['trapesium','Trapesium'],['layang_layang','Layang-layang'],['lingkaran','Lingkaran'],['setengah_lingkaran','Setengah lingkaran']];
       html+='<label class="ng-field"><span>Jenis bangun datar</span><select class="input" data-ng-field="bentuk">'+opts.map(function(o){return '<option value="'+o[0]+'" '+(g.bentuk===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';
       if(['persegi','segitiga_sama_sisi'].indexOf(g.bentuk)>=0)html+=field('Panjang sisi','sisi',g.sisi,'number');else if(g.bentuk==='persegi_panjang')html+='<div class="ng-grid-fields">'+field('Panjang','panjang',g.panjang,'number')+field('Lebar','lebar',g.lebar,'number')+'</div>';else if(['lingkaran','setengah_lingkaran'].indexOf(g.bentuk)>=0)html+=field('Jari-jari','jariJari',g.jariJari,'number');else if(g.bentuk==='belah_ketupat'||g.bentuk==='layang_layang')html+='<div class="ng-grid-fields">'+field('Sisi','sisi',g.sisi,'number')+field('Diagonal','diagonal',g.diagonal,'number')+'</div>';else html+='<div class="ng-grid-fields">'+field('Alas','alas',g.alas,'number')+field('Tinggi','tinggi',g.tinggi,'number')+field('Sisi miring','sisi',g.sisi,'number')+'</div>';
-      html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan ukuran di sisi</label><label class="ng-check"><input type="checkbox" data-ng-field="tandaKongruen" '+(g.tandaKongruen!==false?'checked':'')+'> Tampilkan tanda kongruen</label><p class="ng-help">Garis bantu dan diagonal ditampilkan putus-putus; label ukuran berada di dekat sisi.</p>';
+      html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan ukuran di sisi</label><label class="ng-check"><input type="checkbox" data-ng-field="tandaKongruen" '+(g.tandaKongruen!==false?'checked':'')+'> Tampilkan tanda kongruen</label>';
+      var planarVertexCount=['lingkaran','setengah_lingkaran'].indexOf(g.bentuk)>=0?0:((g.bentuk==='segitiga_sama_sisi'||g.bentuk.indexOf('segitiga_')===0)?3:4);
+      if(planarVertexCount){
+        html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelTitik2D" '+(g.labelTitik2D!==false?'checked':'')+'> Tampilkan huruf titik sudut</label><div class="ng-subtitle">Nama setiap titik sudut</div><div class="ng-grid-fields ng-vertex-labels">';
+        for(var pi=0;pi<planarVertexCount;pi++){var planarDefault=String.fromCharCode(65+pi),planarName=Array.isArray(g.namaTitik2D)&&g.namaTitik2D[pi]!=null?g.namaTitik2D[pi]:planarDefault;html+='<label class="ng-field"><span>Titik '+planarDefault+'</span><input class="input" maxlength="8" data-ng-vertex2d-index="'+pi+'" value="'+esc(planarName)+'" placeholder="'+planarDefault+'"></label>';}
+        html+='</div>';
+      }
+      html+='<p class="ng-help">Huruf titik sudut dapat diubah atau disembunyikan. Label mengikuti posisi setiap sudut bangun.</p>';
     } else if (g.jenis === 'bangun_ruang') {
       var options = [['kubus','Kubus'],['balok','Balok'],['prisma_segitiga','Prisma segitiga'],['prisma_segi_lima','Prisma segi lima'],['prisma_segi_enam','Prisma segi enam'],['limas_segitiga','Limas segitiga'],['limas_segiempat','Limas segiempat'],['limas_segi_lima','Limas segi lima'],['limas_segi_enam','Limas segi enam'],['tabung','Tabung'],['kerucut','Kerucut'],['bola','Bola']];
       html += '<label class="ng-field"><span>Jenis bangun ruang</span><select class="input" data-ng-field="bentuk">' + options.map(function(o){return '<option value="'+o[0]+'" '+(g.bentuk===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('') + '</select></label>';
@@ -1586,6 +1596,10 @@
     function val(key) { var el = editorRoot.querySelector('[data-ng-field="' + key + '"]'); return el ? el.value.trim() : ''; }
     if (type === 'bangun-datar') {
       var old=draft||{};g.jenis='bangun_datar';g.bentuk=val('bentuk')||old.bentuk||'persegi_panjang';['panjang','lebar','alas','tinggi','sisi','diagonal','jariJari'].forEach(function(k){var el=editorRoot.querySelector('[data-ng-field="'+k+'"]');if(el)g[k]=el.value.trim()===''?NaN:Number(el.value);else if(old[k]!=null)g[k]=old[k];});['labelUkuran','tandaKongruen'].forEach(function(k){var el=editorRoot.querySelector('[data-ng-field="'+k+'"]');g[k]=el?el.checked:old[k]!==false;});
+      var planarCheck=editorRoot.querySelector('[data-ng-field="labelTitik2D"]');g.labelTitik2D=planarCheck?planarCheck.checked:old.labelTitik2D!==false;
+      var planarInputs=Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-vertex2d-index]'));
+      g.namaTitik2D=planarInputs.map(function(input,index){return input.value.trim()||String.fromCharCode(65+index);});
+      if(!planarInputs.length&&Array.isArray(old.namaTitik2D))g.namaTitik2D=old.namaTitik2D.slice();
     } else if (type === 'bangun-ruang') {
       var previous=draft||{};g.jenis='bangun_ruang';g.bentuk=val('bentuk')||previous.bentuk||'kubus';
       ['sisi','panjang','lebar','tinggi','alas','tinggiAlas','panjangPrisma','panjangAlas','lebarAlas','jariJari','jumlahSisi'].forEach(function(key){var el=editorRoot.querySelector('[data-ng-field="'+key+'"]');if(el)g[key]=el.value.trim()===''?NaN:Number(el.value);else if(previous[key]!=null)g[key]=previous[key];});
@@ -1694,10 +1708,10 @@
         renderEditor();
       } else if (e.target.matches('[data-ng-field="bentuk"]')) {
         var current=readEditorForm()||clone(draft)||blank(editorRoot.querySelector('[data-ng-type]').value);current.bentuk=e.target.value;draft=current;renderEditor();
-      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"]')) drawEditorPreview();
+      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"], [data-ng-field="labelTitik2D"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
-      if ((e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) || e.target.matches('[data-ng-vertex-index]')) drawEditorPreview();
+      if ((e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) || e.target.matches('[data-ng-vertex-index], [data-ng-vertex2d-index]')) drawEditorPreview();
     });
     editorRoot.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ng-action]');
