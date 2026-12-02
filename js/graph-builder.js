@@ -37,6 +37,11 @@
     if (type === 'pie') return Object.assign(base, { jenis: 'pie', kategori: [{ nama: 'Kategori A', nilai: 40 }, { nama: 'Kategori B', nilai: 35 }, { nama: 'Kategori C', nilai: 25 }] });
     if (type === 'bangun-ruang') return Object.assign(base, { jenis: 'bangun_ruang', bentuk: 'kubus', sisi: 5, panjang: 6, lebar: 4, tinggi: 5, alas: 4, tinggiAlas: 3, panjangPrisma: 6, panjangAlas: 5, lebarAlas: 4, jariJari: 3, jumlahSisi: 5, labelUkuran: true });
     if (type === 'bangun-datar') return Object.assign(base, { jenis: 'bangun_datar', bentuk: 'persegi_panjang', panjang: 8, lebar: 5, alas: 8, tinggi: 6, sisi: 6, diagonal: 8, jariJari: 4, labelUkuran: true, tandaKongruen: true });
+    if (type === 'geometry-2d') return Object.assign(base, { jenis: 'geometry_scene', sceneWidth: 1000, sceneHeight: 620, selectedId: 'geo-1', objects: [
+      { id: 'geo-1', type: 'segment', x: 180, y: 190, w: 260, h: 0, label: 'AB', stroke: '#2456a6', fill: 'none', strokeWidth: 4, size: 22 },
+      { id: 'geo-2', type: 'point', x: 180, y: 190, w: 40, h: 40, label: 'A', stroke: '#2456a6', fill: '#ffffff', strokeWidth: 3, size: 20 },
+      { id: 'geo-3', type: 'point', x: 440, y: 190, w: 40, h: 40, label: 'B', stroke: '#2456a6', fill: '#ffffff', strokeWidth: 3, size: 20 }
+    ] });
     if (type.indexOf('fungsi-') === 0) {
       var sub = type.slice(7);
       var expr = sub === 'linear' ? '2*x+1' : sub === 'kuadrat' ? 'x^2-2*x-3' : sub === 'eksponen' ? '2^x' : 'sin(x)';
@@ -49,6 +54,7 @@
     if (!g) return 'bar';
     if (g.jenis === 'fungsi') return 'fungsi-' + (g.subjenis || 'lainnya');
     if (g.jenis === 'bangun_ruang') return 'bangun-ruang';
+    if (g.jenis === 'geometry_scene') return 'geometry-2d';
     if (g.jenis === 'bangun_datar') return 'bangun-datar';
     if (['bar', 'line', 'pie', 'koordinat', 'pertidaksamaan'].indexOf(g.jenis) >= 0) return g.jenis;
     if (['fungsi-linear', 'fungsi-kuadrat', 'fungsi-eksponen', 'fungsi-lainnya'].indexOf(g.jenis) >= 0) return g.jenis;
@@ -129,7 +135,7 @@
   function validation(g) {
     if (!g || typeof g !== 'object') return 'Grafik belum dipilih.';
     if (String(g.judul || '').length > 120) return 'Judul grafik maksimal 120 karakter.';
-    if (['bar', 'line', 'pie', 'fungsi', 'koordinat', 'pertidaksamaan', 'bangun_ruang', 'bangun_datar'].indexOf(g.jenis) < 0) return 'Jenis visualisasi tidak dikenal.';
+    if (['bar', 'line', 'pie', 'fungsi', 'koordinat', 'pertidaksamaan', 'bangun_ruang', 'bangun_datar', 'geometry_scene'].indexOf(g.jenis) < 0) return 'Jenis visualisasi tidak dikenal.';
     if (g.jenis === 'bar') {
       if (!Array.isArray(g.kategori) || !g.kategori.length) return 'Grafik batang membutuhkan minimal satu kategori.';
       if (g.kategori.length > 40) return 'Maksimal 40 kategori.';
@@ -144,6 +150,21 @@
       if (!Array.isArray(g.kategori) || !g.kategori.length || g.kategori.length > 30) return 'Diagram lingkaran membutuhkan 1–30 kategori.';
       if (g.kategori.some(function (x) { return !String(x.nama || '').trim() || !Number.isFinite(Number(x.nilai)) || Number(x.nilai) < 0; })) return 'Kategori diagram lingkaran harus memiliki nama dan nilai nol atau lebih.';
       if (g.kategori.reduce(function (a, x) { return a + Number(x.nilai); }, 0) <= 0) return 'Jumlah nilai diagram lingkaran harus lebih dari nol.';
+    }
+    if (g.jenis === 'geometry_scene') {
+      if (!Array.isArray(g.objects) || !g.objects.length) return 'Kanvas harus memiliki minimal satu objek.';
+      if (g.objects.length > 100) return 'Maksimal 100 objek dalam satu kanvas.';
+      var allowedGeometry = ['point','segment','line','ray','circle','rectangle','triangle','text'], ids = {};
+      for (var gi=0; gi<g.objects.length; gi++) {
+        var ob=g.objects[gi];
+        if (!ob || allowedGeometry.indexOf(ob.type)<0) return 'Ada objek geometri dengan jenis yang tidak dikenal.';
+        if (!String(ob.id||'') || ids[ob.id]) return 'ID setiap objek harus unik.';
+        ids[ob.id]=true;
+        if ([ob.x,ob.y].some(function(v){return !Number.isFinite(Number(v)) || Math.abs(Number(v))>10000;})) return 'Posisi objek harus berupa koordinat yang valid.';
+        if ([ob.w,ob.h,ob.size,ob.strokeWidth].some(function(v){return v!=null && (!Number.isFinite(Number(v)) || Math.abs(Number(v))>10000);})) return 'Ukuran objek tidak valid.';
+        if (String(ob.label||'').length>60) return 'Label objek maksimal 60 karakter.';
+      }
+      return '';
     }
     if (g.jenis === 'fungsi') {
       if (!Array.isArray(g.fungsi) || !g.fungsi.length || g.fungsi.length > 8) return 'Tambahkan 1–8 fungsi.';
@@ -361,6 +382,55 @@
     if(g.labelUkuran!==false)d.forEach(function(v){var z=e[v[0]],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1;x.font='bold 19px Arial';x.fillStyle='#172b4d';x.textAlign='center';x.fillText(v[1],(u.x+t.x)/2-dy/n*22,(u.y+t.y)/2+dx/n*22);});
     if(g.tandaKongruen!==false)m.forEach(function(i){var z=e[i],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1,mx=(u.x+t.x)/2,my=(u.y+t.y)/2;x.beginPath();x.moveTo(mx-dy/n*8,my+dx/n*8);x.lineTo(mx+dy/n*8,my-dx/n*8);x.strokeStyle='#0f766e';x.lineWidth=2.5;x.stroke();});
     x.fillStyle='#64748b';x.font='16px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,495);
+  }
+
+  /* Kanvas geometri 2D bebas: model scene tersimpan terpisah dari SVG renderer. */
+  function geometrySceneSvg(g, interactive) {
+    var objects=Array.isArray(g.objects)?g.objects:[];
+    var parts=['<svg class="ng-geometry-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-label="'+esc(g.judul||'Kanvas geometri')+'" preserveAspectRatio="xMidYMid meet">'];
+    parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs><rect width="1000" height="620" fill="#fff"/>');
+    if(interactive)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
+    objects.forEach(function(o,i){
+      var x=number(o.x,100),y=number(o.y,100),w=Math.max(24,number(o.w,120)),h=Math.max(24,number(o.h,90));
+      var stroke=esc(o.stroke||'#2456a6'),fill=esc(o.fill||'none'),sw=Math.max(1,number(o.strokeWidth,3)),label=esc(o.label||''),size=Math.max(10,number(o.size,20));
+      var selected=interactive&&String(g.selectedId||'')===String(o.id);
+      parts.push('<g data-geo-index="'+i+'" transform="translate('+x+' '+y+')"'+(interactive?' tabindex="0" role="button" aria-label="Pilih objek '+(label||o.type)+'"':'')+'>');
+      if(selected)parts.push('<rect class="ng-geo-selection" x="-13" y="-13" width="'+(o.type==='point'?44:w+26)+'" height="'+(o.type==='point'?44:h+26)+'" rx="3"/>');
+      if(o.type==='point'){parts.push('<circle r="7" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>');if(label)parts.push('<text x="12" y="-13" font-size="'+size+'" font-weight="700" fill="#172b4d">'+label+'</text>');}
+      else if(o.type==='segment'||o.type==='line'||o.type==='ray'){
+        var x1=0,y1=0,x2=w,y2=h;if(o.type==='line'){x1=-w*.35;y1=-h*.35;x2=w*1.35;y2=h*1.35;}
+        parts.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linecap="round"'+(o.type==='ray'?' marker-end="url(#ng-geo-arrow)"':'')+(o.type==='line'?' marker-start="url(#ng-geo-arrow)" marker-end="url(#ng-geo-arrow)"':'')+'/>');
+        if(label)parts.push('<text x="'+(w/2)+'" y="'+(h/2-12)+'" font-size="'+size+'" font-weight="700" text-anchor="middle" fill="#172b4d">'+label+'</text>');
+      }else if(o.type==='circle'){parts.push('<circle cx="'+w/2+'" cy="'+h/2+'" r="'+Math.min(w,h)/2+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>');if(label)parts.push('<text x="'+w/2+'" y="'+(h/2+size/3)+'" font-size="'+size+'" text-anchor="middle" fill="#172b4d">'+label+'</text>');}
+      else if(o.type==='rectangle'){parts.push('<rect width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>');if(label)parts.push('<text x="'+w/2+'" y="'+(h/2+size/3)+'" font-size="'+size+'" text-anchor="middle" fill="#172b4d">'+label+'</text>');}
+      else if(o.type==='triangle'){parts.push('<polygon points="0,'+h+' '+w+','+h+' '+w/2+',0" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>');if(label)parts.push('<text x="'+w/2+'" y="'+h*.68+'" font-size="'+size+'" text-anchor="middle" fill="#172b4d">'+label+'</text>');}
+      else if(o.type==='text')parts.push('<text y="'+size+'" font-size="'+size+'" fill="'+stroke+'" font-weight="600">'+label+'</text>');
+      if(selected)parts.push('<rect data-geo-handle="resize" x="'+(o.type==='point'?24:w)+'" y="'+(o.type==='point'?24:h)+'" width="14" height="14" rx="2" class="ng-geo-resize-handle"/>');
+      parts.push('</g>');
+    });
+    parts.push('</svg>');return parts.join('');
+  }
+  function drawGeometryScene(box,g,interactive) {
+    box.classList.add('ng-geometry-box');box.innerHTML=geometrySceneSvg(g,interactive);if(!interactive)return;
+    var svg=box.querySelector('svg'),drag=null;if(!svg)return;
+    function pointFromEvent(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+    svg.addEventListener('pointerdown',function(e){
+      var group=e.target.closest('[data-geo-index]');
+      if(!group){if(e.target===svg||e.target.hasAttribute('fill')){draft.selectedId='';renderEditor();}return;}
+      var obj=draft.objects[Number(group.getAttribute('data-geo-index'))];if(!obj)return;draft.selectedId=obj.id;
+      var p=pointFromEvent(e);drag={obj:obj,group:group,resize:!!e.target.closest('[data-geo-handle]'),sx:p.x,sy:p.y,x:number(obj.x,0),y:number(obj.y,0),w:number(obj.w,120),h:number(obj.h,90)};
+      try{svg.setPointerCapture(e.pointerId);}catch(ex){}e.preventDefault();
+    });
+    svg.addEventListener('pointermove',function(e){
+      if(!drag)return;var p=pointFromEvent(e),dx=p.x-drag.sx,dy=p.y-drag.sy;
+      if(drag.resize){drag.obj.w=Math.max(24,Math.min(900,drag.w+dx));drag.obj.h=Math.max(24,Math.min(540,drag.h+dy));}
+      else{drag.obj.x=Math.max(-100,Math.min(1000,drag.x+dx));drag.obj.y=Math.max(-100,Math.min(620,drag.y+dy));}
+      drag.group.setAttribute('transform','translate('+drag.obj.x+' '+drag.obj.y+')');
+      var handle=drag.group.querySelector('[data-geo-handle]');if(handle&&drag.resize){handle.setAttribute('x',drag.obj.w);handle.setAttribute('y',drag.obj.h);}e.preventDefault();
+    });
+    function finish(){if(!drag)return;drag=null;renderEditor();}
+    svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
+    svg.addEventListener('dblclick',function(e){var group=e.target.closest('[data-geo-index]');if(!group)return;var obj=draft.objects[Number(group.getAttribute('data-geo-index'))];if(!obj)return;draft.selectedId=obj.id;renderEditor();var input=editorRoot.querySelector('[data-ng-geo-prop="label"]');if(input){input.focus();input.select();}});
   }
 
   function graphHTML(g) {
@@ -1517,6 +1587,8 @@
       drawSolidGeometry(box, g);
     } else if (g.jenis === 'bangun_datar') {
       drawPlanarGeometry(box,g);
+    } else if (g.jenis === 'geometry_scene') {
+      drawGeometryScene(box,g,!!(editorRoot&&node.closest&&node.closest('#ng-preview')));
     } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
       drawChart(box, g);
     } else {
@@ -1565,7 +1637,21 @@
   }
   function renderControls(g, type) {
     var html = field('Judul grafik', 'judul', g.judul || '');
-    if (g.jenis === 'bangun_datar') {
+    if (g.jenis === 'geometry_scene') {
+      var geoTools=[['point','+ Titik'],['segment','+ Garis'],['line','+ Garis lurus'],['ray','+ Sinar'],['circle','+ Lingkaran'],['rectangle','+ Persegi panjang'],['triangle','+ Segitiga'],['text','+ Teks']];
+      html+='<p class="ng-help">Pilih objek di kanvas untuk memindahkannya. Tarik gagang sudut untuk mengubah ukuran. Klik dua kali objek untuk mengedit label.</p><div class="ng-geometry-tools">'+geoTools.map(function(t){return '<button type="button" class="btn btn-secondary btn-kecil" data-ng-action="geo-add-'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>';
+      var selected=(g.objects||[]).filter(function(o){return String(o.id)===String(g.selectedId);})[0];
+      if(selected){
+        html+='<div class="ng-subtitle">Objek terpilih · '+esc(selected.type)+'</div><div class="ng-grid-fields">';
+        html+='<label class="ng-field"><span>Label / teks</span><input class="input" data-ng-geo-prop="label" maxlength="60" value="'+esc(selected.label||'')+'"></label>';
+        html+='<label class="ng-field"><span>Warna garis / teks</span><input class="input ng-color-input" type="color" data-ng-geo-prop="stroke" value="'+esc(/^#[0-9a-f]{6}$/i.test(selected.stroke||'')?selected.stroke:'#2456a6')+'"></label>';
+        html+='<label class="ng-field"><span>Warna isi</span><input class="input ng-color-input" type="color" data-ng-geo-prop="fill" value="'+esc(/^#[0-9a-f]{6}$/i.test(selected.fill||'')?selected.fill:'#ffffff')+'"></label>';
+        html+='<label class="ng-field"><span>Ukuran teks</span><input class="input" type="number" min="10" max="64" data-ng-geo-prop="size" value="'+number(selected.size,20)+'"></label></div>';
+        html+='<div class="ng-grid-fields">'+field('Posisi X','geo-x',number(selected.x,0),'number')+field('Posisi Y','geo-y',number(selected.y,0),'number')+field('Lebar','geo-w',number(selected.w,120),'number')+field('Tinggi','geo-h',number(selected.h,90),'number')+'</div>';
+        html+='<button type="button" class="btn btn-secondary btn-kecil" data-ng-action="geo-remove-selected">Hapus objek terpilih</button>';
+      }else html+='<p class="ng-help">Belum ada objek dipilih. Tambahkan objek atau pilih langsung dari kanvas.</p>';
+      html+='<p class="ng-help">Kanvas menggunakan bidang 1.000 × 620 satuan. Data objek disimpan di dalam konfigurasi visualisasi soal.</p>';
+    } else if (g.jenis === 'bangun_datar') {
       var opts=[['persegi','Persegi'],['persegi_panjang','Persegi panjang'],['segitiga_sama_sisi','Segitiga sama sisi'],['segitiga_siku_siku','Segitiga siku-siku'],['segitiga_sama_kaki','Segitiga sama kaki'],['jajar_genjang','Jajar genjang'],['belah_ketupat','Belah ketupat'],['trapesium','Trapesium'],['layang_layang','Layang-layang'],['lingkaran','Lingkaran'],['setengah_lingkaran','Setengah lingkaran']];
       html+='<label class="ng-field"><span>Jenis bangun datar</span><select class="input" data-ng-field="bentuk">'+opts.map(function(o){return '<option value="'+o[0]+'" '+(g.bentuk===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';
       if(['persegi','segitiga_sama_sisi'].indexOf(g.bentuk)>=0)html+=field('Panjang sisi','sisi',g.sisi,'number');else if(g.bentuk==='persegi_panjang')html+='<div class="ng-grid-fields">'+field('Panjang','panjang',g.panjang,'number')+field('Lebar','lebar',g.lebar,'number')+'</div>';else if(['lingkaran','setengah_lingkaran'].indexOf(g.bentuk)>=0)html+=field('Jari-jari','jariJari',g.jariJari,'number');else if(g.bentuk==='belah_ketupat'||g.bentuk==='layang_layang')html+='<div class="ng-grid-fields">'+field('Sisi','sisi',g.sisi,'number')+field('Diagonal','diagonal',g.diagonal,'number')+'</div>';else html+='<div class="ng-grid-fields">'+field('Alas','alas',g.alas,'number')+field('Tinggi','tinggi',g.tinggi,'number')+field('Sisi miring','sisi',g.sisi,'number')+'</div>';
@@ -1617,6 +1703,7 @@
     if (!editorRoot || editorMode !== 'on') return null;
     var type = editorRoot.querySelector('[data-ng-type]').value;
     var g = { versi: 1, judul: editorRoot.querySelector('[data-ng-field="judul"]').value.trim() };
+    if (type === 'geometry-2d') { var scene=clone(draft)||blank(type); scene.judul=g.judul; return scene; }
     function val(key) { var el = editorRoot.querySelector('[data-ng-field="' + key + '"]'); return el ? el.value.trim() : ''; }
     if (type === 'bangun-datar') {
       var old=draft||{};g.jenis='bangun_datar';g.bentuk=val('bentuk')||old.bentuk||'persegi_panjang';['panjang','lebar','alas','tinggi','sisi','diagonal','jariJari'].forEach(function(k){var el=editorRoot.querySelector('[data-ng-field="'+k+'"]');if(el)g[k]=el.value.trim()===''?NaN:Number(el.value);else if(old[k]!=null)g[k]=old[k];});['labelUkuran','tandaKongruen'].forEach(function(k){var el=editorRoot.querySelector('[data-ng-field="'+k+'"]');g[k]=el?el.checked:old[k]!==false;});
@@ -1688,8 +1775,15 @@
     editorRoot.querySelector('#ng-controls').innerHTML = renderControls(draft, type);
     drawEditorPreview();
   }
+  var nextGeometryId = 10;
   function mutateRows(action, index) {
     var g = readEditorForm(), type = editorRoot.querySelector('[data-ng-type]').value;
+    if (type === 'geometry-2d') {
+      var kinds={point:{w:40,h:40,label:'A'},segment:{w:180,h:0,label:'AB'},line:{w:180,h:0,label:'g'},ray:{w:180,h:0,label:'r'},circle:{w:120,h:120,label:''},rectangle:{w:150,h:100,label:''},triangle:{w:150,h:120,label:''},text:{w:180,h:40,label:'Teks'}};
+      if(action.indexOf('geo-add-')===0){var kind=action.slice(8),d=kinds[kind];if(d&&g.objects.length<100){var id='geo-'+(nextGeometryId++);g.objects.push({id:id,type:kind,x:130+(g.objects.length%4)*45,y:100+(g.objects.length%5)*42,w:d.w,h:d.h,label:d.label,stroke:'#2456a6',fill:kind==='point'?'#ffffff':(kind==='text'?'none':'#eff6ff'),strokeWidth:3,size:20});g.selectedId=id;}}
+      if(action==='geo-remove-selected'){g.objects=g.objects.filter(function(o){return String(o.id)!==String(g.selectedId);});g.selectedId=g.objects.length?g.objects[g.objects.length-1].id:'';}
+      draft=g;renderEditor();return;
+    }
     if (type === 'bar' || type === 'pie') {
       if (action === 'add-kategori') g.kategori.push({ nama: 'Kategori ' + (g.kategori.length + 1), nilai: 1 });
       if (action === 'remove-' + type) g.kategori.splice(index, 1);
@@ -1714,15 +1808,26 @@
     draft = g;
     renderEditor();
   }
+  function updateGeometryProperty(input){
+    if(!draft||draft.jenis!=='geometry_scene')return;
+    var obj=(draft.objects||[]).filter(function(o){return String(o.id)===String(draft.selectedId);})[0];if(!obj)return;
+    var key=input.getAttribute('data-ng-geo-prop');
+    if(!key){var map={'geo-x':'x','geo-y':'y','geo-w':'w','geo-h':'h'};key=map[input.getAttribute('data-ng-field')];}
+    if(!key)return;
+    var numeric=['size','strokeWidth','x','y','w','h'].indexOf(key)>=0;
+    obj[key]=numeric?(input.value.trim()===''?0:Number(input.value)):input.value;drawEditorPreview();
+  }
   function initEditor(root) {
     editorRoot = root;
     if (!editorRoot) return;
     editorRoot.innerHTML = '<div class="ng-head"><div><h3>Grafik &amp; Visualisasi</h3><p class="muted">Tambahkan visual yang akan muncul bersama teks soal.</p></div><label class="ng-field ng-mode-field"><span>Visualisasi soal</span><select class="input" data-ng-mode><option value="off">Tanpa grafik</option><option value="on">Tambahkan grafik</option></select></label></div>'
       + '<div class="ng-actions"><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="enable">+ Tambah grafik</button><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="delete">Hapus grafik</button><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="reset">Reset grafik</button></div>'
-      + '<div data-ng-config hidden><label class="ng-field"><span>Jenis visualisasi</span><select class="input" data-ng-type><option value="bar">Grafik batang</option><option value="line">Grafik garis</option><option value="pie">Diagram lingkaran</option><option value="fungsi-linear">Grafik fungsi linear</option><option value="fungsi-kuadrat">Grafik fungsi kuadrat</option><option value="fungsi-eksponen">Grafik fungsi eksponen</option><option value="fungsi-lainnya">Grafik fungsi lainnya</option><option value="koordinat">Grafik koordinat Kartesius</option><option value="pertidaksamaan">Grafik pertidaksamaan</option><option value="bangun-datar">Bangun datar 2D</option><option value="bangun-ruang">Bangun ruang 3D</option></select></label>'
+      + '<div data-ng-config hidden><label class="ng-field"><span>Jenis visualisasi</span><select class="input" data-ng-type><option value="bar">Grafik batang</option><option value="line">Grafik garis</option><option value="pie">Diagram lingkaran</option><option value="fungsi-linear">Grafik fungsi linear</option><option value="fungsi-kuadrat">Grafik fungsi kuadrat</option><option value="fungsi-eksponen">Grafik fungsi eksponen</option><option value="fungsi-lainnya">Grafik fungsi lainnya</option><option value="koordinat">Grafik koordinat Kartesius</option><option value="pertidaksamaan">Grafik pertidaksamaan</option><option value="bangun-datar">Bangun datar parametrik 2D</option><option value="geometry-2d">Kanvas geometri 2D bebas</option><option value="bangun-ruang">Bangun ruang 3D</option></select></label>'
       + '<div class="ng-editor-layout"><div class="ng-editor-fields" id="ng-controls"></div><div class="ng-preview-wrap"><div class="ng-preview-heading">Pratinjau siswa</div><div id="ng-preview" class="ng-preview"><p class="ng-empty">Belum ada grafik.</p></div></div></div></div>';
     editorMode = 'off'; draft = null;
     editorRoot.addEventListener('change', function (e) {
+      if(e.target.matches('[data-ng-geo-prop]')){updateGeometryProperty(e.target);return;}
+      if(e.target.matches('[data-ng-field="geo-x"],[data-ng-field="geo-y"],[data-ng-field="geo-w"],[data-ng-field="geo-h"]')){updateGeometryProperty(e.target);return;}
       if (e.target.matches('[data-ng-mode]')) {
         editorMode = e.target.value;
         if (editorMode === 'on' && !draft) draft = blank(editorRoot.querySelector('[data-ng-type]').value);
@@ -1735,6 +1840,8 @@
       } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"], [data-ng-field="labelTitik2D"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
+      if(e.target.matches('[data-ng-geo-prop]')){updateGeometryProperty(e.target);return;}
+      if(e.target.matches('[data-ng-field="geo-x"],[data-ng-field="geo-y"],[data-ng-field="geo-w"],[data-ng-field="geo-h"]')){updateGeometryProperty(e.target);return;}
       if ((e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) || e.target.matches('[data-ng-vertex-index], [data-ng-vertex2d-index]')) drawEditorPreview();
     });
     editorRoot.addEventListener('click', function (e) {
@@ -1751,7 +1858,7 @@
         if (editorMode === 'off') { editorMode = 'on'; }
         draft = blank(editorRoot.querySelector('[data-ng-type]').value);
         renderEditor();
-      } else if (action.indexOf('add-') === 0 || action.indexOf('remove-') === 0) {
+      } else if (action.indexOf('geo-add-')===0 || action==='geo-remove-selected' || action.indexOf('add-')===0 || action.indexOf('remove-')===0) {
         mutateRows(action, index);
       }
     });
