@@ -405,7 +405,7 @@
       else if(o.type==='rectangle'){parts.push('<rect width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>');if(label)parts.push('<text x="'+w/2+'" y="'+(h/2+size/3)+'" font-size="'+size+'" text-anchor="middle" fill="#172b4d">'+label+'</text>');}
       else if(o.type==='triangle'){parts.push('<polygon points="0,'+h+' '+w+','+h+' '+w/2+',0" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>');if(label)parts.push('<text x="'+w/2+'" y="'+h*.68+'" font-size="'+size+'" text-anchor="middle" fill="#172b4d">'+label+'</text>');}
       else if(o.type==='text')parts.push('<text y="'+size+'" font-size="'+size+'" fill="'+stroke+'" font-weight="600">'+label+'</text>');
-      if(selected)parts.push('<rect data-geo-handle="resize" x="'+(o.type==='point'?24:w)+'" y="'+(o.type==='point'?24:h)+'" width="14" height="14" rx="2" class="ng-geo-resize-handle"/>');
+      if(selected&&['point','text'].indexOf(o.type)<0)parts.push('<rect data-geo-handle="resize" x="'+w+'" y="'+h+'" width="14" height="14" rx="2" class="ng-geo-resize-handle"/>');
       parts.push('</g>');
     });
     parts.push('</svg>');return parts.join('');
@@ -1790,7 +1790,7 @@
     var g = readEditorForm(), type = editorRoot.querySelector('[data-ng-type]').value;
     if (type === 'geometry-2d') {
       var kinds={point:{w:40,h:40,label:'A'},segment:{w:180,h:0,label:'AB'},line:{w:180,h:0,label:'g'},ray:{w:180,h:0,label:'r'},circle:{w:120,h:120,label:''},rectangle:{w:150,h:100,label:''},triangle:{w:150,h:120,label:''},text:{w:180,h:40,label:'Teks'}};
-      if(action.indexOf('geo-add-')===0){var kind=action.slice(8),d=kinds[kind];if(d&&g.objects.length<100){var id='geo-'+(nextGeometryId++);g.objects.push({id:id,type:kind,x:130+(g.objects.length%4)*45,y:100+(g.objects.length%5)*42,w:d.w,h:d.h,label:d.label,stroke:'#2456a6',fill:kind==='point'?'#ffffff':(kind==='text'?'none':'#eff6ff'),strokeWidth:3,size:20});g.selectedId=id;}}
+      if(action.indexOf('geo-add-')===0){var kind=action.slice(8),d=kinds[kind];if(d&&g.objects.length<100){var id;do{id='geo-'+(nextGeometryId++);}while(g.objects.some(function(o){return String(o.id)===id;}));g.objects.push({id:id,type:kind,x:130+(g.objects.length%4)*45,y:100+(g.objects.length%5)*42,w:d.w,h:d.h,label:d.label,stroke:'#2456a6',fill:kind==='point'?'#ffffff':(kind==='text'?'none':'#eff6ff'),strokeWidth:3,size:20});g.selectedId=id;}}
       if(action==='geo-remove-selected'){g.objects=g.objects.filter(function(o){return String(o.id)!==String(g.selectedId);});g.selectedId=g.objects.length?g.objects[g.objects.length-1].id:'';}
       draft=g;renderEditor();return;
     }
