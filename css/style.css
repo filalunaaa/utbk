@@ -6543,3 +6543,61 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     color: var(--primary) !important;
   }
 }
+
+
+/* Kanvas geometri 2D bebas pada editor soal dan tampilan siswa. */
+.ng-geometry-box{
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--border,#dce4ee);
+  border-radius:8px;
+  background:#fff;
+}
+.ng-geometry-scene{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1000/620;
+  max-height:680px;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ng-geometry-scene [data-geo-index]{cursor:move;outline:none}
+.ng-geometry-scene [data-geo-index]:focus-visible{outline:none}
+.ng-geo-selection{
+  fill:none;
+  stroke:#0f766e;
+  stroke-width:2;
+  stroke-dasharray:7 5;
+  pointer-events:none;
+}
+.ng-geo-resize-handle{
+  fill:var(--primary,#2456a6);
+  stroke:#fff;
+  stroke-width:2;
+  cursor:nwse-resize;
+}
+.ng-geometry-tools{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:8px 0 14px;
+}
+.ng-geometry-tools .btn{min-height:34px;padding:6px 10px}
+.ng-color-input{
+  width:48px!important;
+  min-width:48px!important;
+  height:36px!important;
+  padding:3px!important;
+  cursor:pointer;
+}
+@media(max-width:600px){
+  .ng-geometry-scene{max-height:420px}
+  .ng-geometry-tools{gap:6px}
+  .ng-geometry-tools .btn{flex:1 1 calc(50% - 6px);min-width:0}
+  .ng-geometry-box{border-radius:5px}
+}
