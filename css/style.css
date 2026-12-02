@@ -6395,3 +6395,22 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     color:#AAB8CA!important;
   }
 }
+
+
+/* Android Bank Soal: keep page title anchored to the left edge. */
+@media(max-width:620px){
+  #bank>.page-head{
+    align-items:flex-start!important;
+    text-align:left!important;
+  }
+  #bank>.page-head>div{
+    align-self:flex-start!important;
+    width:100%!important;
+    text-align:left!important;
+    margin-right:auto!important;
+  }
+  #bank>.page-head h2,
+  #bank>.page-head p{
+    text-align:left!important;
+  }
+}
