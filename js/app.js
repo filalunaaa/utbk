@@ -4397,7 +4397,13 @@ function bacaForm() {
   if (tipe !== 'isian') {
     for (let k = 0; k < 5; k++) {
       const kosong = kosongEditor(getArea('opsi' + k));
-      if (tipe === 'pg' && k >= 3 && kosong) continue;
+      if (tipe === 'pg' && k >= 3 && kosong) {
+        const opsiLanjutanTerisi = [k + 1, k + 2, k + 3, k + 4]
+          .filter((i) => i < 5)
+          .some((i) => !kosongEditor(getArea('opsi' + i)));
+        if (opsiLanjutanTerisi) return { error: `Pilihan ${HURUF[k]} harus diisi sebelum pilihan setelahnya.` };
+        break;
+      }
       if (kosong) return { error: `Pilihan ${HURUF[k]} belum diisi (teks atau gambar).` };
       if (adaRumusTanpaTanda(getArea('opsi' + k).textContent)) return { error: `Pilihan ${HURUF[k]} punya rumus tanpa tanda $. Blok rumusnya lalu klik ikon fx.` };
       opsiTerisi.push(sanitize(getArea('opsi' + k).innerHTML));
@@ -5079,7 +5085,7 @@ function dataPratinjau() {
   else if (tipe === 'kompleks') jawaban = [...document.querySelectorAll('input[name="f-jawaban-ganda"]:checked')].map((c) => Number(c.value)).sort();
   else jawaban = Number(nilai('f-jawaban'));
   return { tipe, jawaban, soal: baca('soal'), pembahasan: baca('pembahasan'),
-    opsi: tipe === 'isian' ? [] : [0, 1, 2, 3, 4].map((k) => baca('opsi' + k)).filter((v, i, a) => i <= a.reduce((last, x, j) => x ? j : last, -1)),
+    opsi: tipe === 'isian' ? [] : (() => { const a = [0, 1, 2, 3, 4].map((k) => baca('opsi' + k)); let n = a.length; while (n > 0 && !a[n - 1]) n--; return a.slice(0, n); })(),
     grafik: window.NalarineGraph ? window.NalarineGraph.getEditorValue() : null,
     mapel: nilai('f-mapel'), topik: (topikTaxById($('f-topiktax').value) || { topik: { nama: '' } }).topik.nama, level: nilai('f-level') };
 }
