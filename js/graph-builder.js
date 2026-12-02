@@ -1319,7 +1319,7 @@
   }
 
   function field(label, key, value, type, placeholder, hint) {
-    return '<label class="ng-field"><span>' + esc(label) + '</span><input class="input" type="' + (type || 'text') + '" data-ng-field="' + esc(key) + '" value="' + esc(value == null ? '' : value) + '" placeholder="' + esc(placeholder || '') + '">' + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</label>';
+    return '<label class="ng-field"><span>' + esc(label) + '</span><input class="input" type="' + (type || 'text') + '"' + (type === 'number' ? ' step="any"' : '') + ' data-ng-field="' + esc(key) + '" value="' + esc(value == null ? '' : value) + '" placeholder="' + esc(placeholder || '') + '">' + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</label>';
   }
   function rowButton(action, index, label) {
     return '<button type="button" class="btn btn-secondary btn-kecil" data-ng-action="' + action + '" data-index="' + index + '">' + esc(label || 'Hapus') + '</button>';
