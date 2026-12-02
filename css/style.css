@@ -4453,7 +4453,8 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 /* Latihan: keep subject names readable in the PK/PM selector, including checked state. */
 #setup #pilih-mapel .chip input:checked + span,
 #setup #pilih-mapel .chip input:checked + span .mapel-label {
-  color: var(--primary) !important;
+  /* Latar tombol terpilih memakai --primary; teks harus memakai warna kontras. */
+  color: var(--card) !important;
 }
 #setup #pilih-mapel .chip input:not(:checked) + span,
 #setup #pilih-mapel .chip input:not(:checked) + span .mapel-label {
