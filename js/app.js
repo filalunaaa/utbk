@@ -700,14 +700,57 @@ async function authReq(path, body, token) {
   if (!r.ok) throw new Error(j.msg || j.error_description || j.message || 'Permintaan gagal');
   return j;
 }
-// Token yang masih berlaku; diperbarui otomatis kalau hampir habis
+// Satu proses refresh untuk seluruh permintaan dalam tab ini.
+// Supabase merotasi refresh token; refresh paralel dengan token lama dapat
+// membuat permintaan lain menerima "Invalid Refresh Token: Refresh Token Not Found".
+let refreshTokenAktifPromise = null;
 async function tokenAktif() {
-  const s = AkunApp.sesi();
-  if (!s) return null;
-  if (Date.now() < s.expires_at - 60000) return s.access_token;
-  const j = await authReq('token?grant_type=refresh_token', { refresh_token: s.refresh_token });
-  simpanSesiDariRespon(j, s.email);
-  return j.access_token;
+  const sesiAwal = AkunApp.sesi();
+  if (!sesiAwal) return null;
+  if (Date.now() < Number(sesiAwal.expires_at || 0) - 60000) return sesiAwal.access_token;
+
+  // Tab/perangkat lain mungkin sudah menyimpan token hasil rotasi.
+  const sesiTerbaru = AkunApp.sesi();
+  if (sesiTerbaru && sesiTerbaru.refresh_token !== sesiAwal.refresh_token &&
+      Date.now() < Number(sesiTerbaru.expires_at || 0)) return sesiTerbaru.access_token;
+
+  if (!refreshTokenAktifPromise) {
+    refreshTokenAktifPromise = (async () => {
+      const sesiSebelumRefresh = AkunApp.sesi();
+      if (!sesiSebelumRefresh) return null;
+      if (sesiSebelumRefresh.refresh_token !== sesiAwal.refresh_token &&
+          Date.now() < Number(sesiSebelumRefresh.expires_at || 0)) return sesiSebelumRefresh.access_token;
+      try {
+        const j = await authReq('token?grant_type=refresh_token', {
+          refresh_token: sesiSebelumRefresh.refresh_token
+        });
+        // Jangan menimpa sesi yang lebih baru jika tab lain lebih dahulu
+        // menyelesaikan rotasi token.
+        const setelahRefresh = AkunApp.sesi();
+        if (setelahRefresh &&
+            setelahRefresh.refresh_token !== sesiSebelumRefresh.refresh_token &&
+            Date.now() < Number(setelahRefresh.expires_at || 0)) {
+          return setelahRefresh.access_token;
+        }
+        simpanSesiDariRespon(j, sesiSebelumRefresh.email);
+        return j.access_token;
+      } catch (error) {
+        // Access token tetap dapat dipakai sampai waktu kedaluwarsanya.
+        // Jangan memutus tampilan akun/admin hanya karena refresh gagal terlalu awal.
+        const sesiTersimpan = AkunApp.sesi();
+        if (sesiTersimpan && Date.now() < Number(sesiTersimpan.expires_at || 0)) {
+          console.warn('Refresh token gagal; memakai access token yang masih berlaku:', error);
+          return sesiTersimpan.access_token;
+        }
+        throw error;
+      }
+    })();
+  }
+  try {
+    return await refreshTokenAktifPromise;
+  } finally {
+    refreshTokenAktifPromise = null;
+  }
 }
 async function rest(path, opts = {}) {
   // Permintaan publik tidak boleh bergantung pada sesi login atau refresh token.
