@@ -6361,3 +6361,37 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 @media(max-width:899px){
   #setup .setup-ringkas>#info-soal{display:none!important}
 }
+
+
+/* Android Latihan: selected mapel PK/PM needs a filled high-contrast state. */
+@media(max-width:899px){
+  #setup #pilih-mapel .chip>input:checked+span{
+    background:#0A2C6E!important;
+    color:#FFFFFF!important;
+    border:1px solid #0A2C6E!important;
+    border-bottom:1px solid #0A2C6E!important;
+    border-radius:7px!important;
+    box-shadow:none!important;
+  }
+  #setup #pilih-mapel .chip>input:checked+span .mapel-label,
+  #setup #pilih-mapel .chip>input:checked+span .mapel-label::after{
+    color:#FFFFFF!important;
+  }
+  #setup #pilih-mapel .chip>input:not(:checked)+span,
+  #setup #pilih-mapel .chip>input:not(:checked)+span .mapel-label{
+    color:#647184!important;
+  }
+  :root[data-theme="dark"] #setup #pilih-mapel .chip>input:checked+span{
+    background:#A9C6F4!important;
+    color:#0B1326!important;
+    border-color:#A9C6F4!important;
+  }
+  :root[data-theme="dark"] #setup #pilih-mapel .chip>input:checked+span .mapel-label,
+  :root[data-theme="dark"] #setup #pilih-mapel .chip>input:checked+span .mapel-label::after{
+    color:#0B1326!important;
+  }
+  :root[data-theme="dark"] #setup #pilih-mapel .chip>input:not(:checked)+span,
+  :root[data-theme="dark"] #setup #pilih-mapel .chip>input:not(:checked)+span .mapel-label{
+    color:#AAB8CA!important;
+  }
+}
