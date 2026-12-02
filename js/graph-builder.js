@@ -167,7 +167,9 @@
         bentuk === 'balok' ? ['panjang', 'lebar', 'tinggi'] :
         bentuk === 'prisma_segitiga' ? ['alas', 'tinggiAlas', 'panjangPrisma'] :
         bentuk === 'limas_segiempat' ? ['panjangAlas', 'lebarAlas', 'tinggi'] :
-        (bentuk === 'tabung' || bentuk === 'kerucut') ? ['jariJari', 'tinggi'] : ['jariJari'];
+        (bentuk === 'tabung' || bentuk === 'kerucut') ? ['jariJari', 'tinggi'] :
+        bentuk.indexOf('prisma_segi_')===0 ? ['jariJari','tinggi','panjangPrisma'] :
+        bentuk.indexOf('limas_segi_')===0 && bentuk!=='limas_segiempat' ? ['jariJari','tinggi'] : ['jariJari'];
       if (keys.some(function (key) { return !Number.isFinite(Number(g[key])) || Number(g[key]) <= 0 || Number(g[key]) > 10000; })) return 'Semua ukuran bangun ruang harus berupa angka lebih dari 0 dan maksimal 10.000.';
     }
     if (g.jenis === 'pertidaksamaan') {
@@ -198,6 +200,11 @@
       tri.forEach(function(p){v.push([p[0],p[1],-len/2]);});tri.forEach(function(p){v.push([p[0],p[1],len/2]);});
       [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]].forEach(function(e){edge(e[0],e[1]);});
       faces=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]];
+    }else if(b.indexOf('prisma_segi_')===0||b.indexOf('limas_segi_')===0){
+      var sides=b==='limas_segiempat'?4:(b.indexOf('segitiga')>=0?3:(b.indexOf('segi_enam')>=0?6:5)),rad=Number(g.jariJari),height=Number(g.tinggi),isPrism=b.indexOf('prisma_')===0,depth=isPrism?Number(g.panjangPrisma):0,base=[];
+      for(i=0;i<sides;i++){var ang=-Math.PI/2+2*Math.PI*i/sides;base.push([rad*Math.cos(ang),rad*Math.sin(ang)]);}
+      if(isPrism){base.forEach(function(p){v.push([p[0],p[1],-depth/2]);});base.forEach(function(p){v.push([p[0],p[1],depth/2]);});for(i=0;i<sides;i++){var nx=(i+1)%sides;edge(i,nx);edge(sides+i,sides+nx);edge(i,sides+i);faces.push([i,nx,sides+nx,sides+i]);}faces.push(Array.from({length:sides},function(_,k){return sides-1-k;}));faces.push(Array.from({length:sides},function(_,k){return sides+k;}));}
+      else{base.forEach(function(p){v.push([p[0],p[1],0]);});var apex=v.length;v.push([0,0,height]);for(i=0;i<sides;i++){var nn=(i+1)%sides;edge(i,nn);edge(i,apex);faces.push([i,nn,apex]);}faces.push(Array.from({length:sides},function(_,k){return sides-1-k;}));}
     }else if(b==='tabung'){
       var r=Number(g.jariJari),hh=Number(g.tinggi);
       for(i=0;i<n;i++){var an=2*Math.PI*i/n;v.push([r*Math.cos(an),r*Math.sin(an),0]);}
@@ -222,10 +229,12 @@
     return {vertices:v,edges:edges,faces:faces};
   }
   function solidCaption(g){
-    var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',limas_segiempat:'Limas segiempat',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
+    var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',prisma_segi_lima:'Prisma segi lima',prisma_segi_enam:'Prisma segi enam',limas_segitiga:'Limas segitiga',limas_segiempat:'Limas segiempat',limas_segi_lima:'Limas segi lima',limas_segi_enam:'Limas segi enam',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
     if(b==='kubus')d.push('s = '+g.sisi);
     if(b==='balok')d.push('p = '+g.panjang,'l = '+g.lebar,'t = '+g.tinggi);
     if(b==='prisma_segitiga')d.push('alas = '+g.alas,'tinggi segitiga = '+g.tinggiAlas,'panjang = '+g.panjangPrisma);
+    if(b.indexOf('prisma_segi_')===0)d.push('r = '+g.jariJari,'tinggi = '+g.tinggi,'panjang = '+g.panjangPrisma);
+    if(b.indexOf('limas_segi_')===0&&b!=='limas_segiempat')d.push('r = '+g.jariJari,'tinggi = '+g.tinggi);
     if(b==='limas_segiempat')d.push('alas = '+g.panjangAlas+' × '+g.lebarAlas,'tinggi = '+g.tinggi);
     if(b==='tabung'||b==='kerucut')d.push('r = '+g.jariJari,'t = '+g.tinggi);
     if(b==='bola')d.push('r = '+g.jariJari);
@@ -256,7 +265,7 @@
         ctx.fillStyle=g.bentuk==='bola'?'rgba(59,130,246,0.07)':'rgba(37,99,235,'+(.055+(index%3)*.025)+')';ctx.fill();
       });
       ctx.strokeStyle='#2456a6';ctx.lineWidth=1.8;
-      geo.edges.forEach(function(e){var a=pts[e[0]],b=pts[e[1]];if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});
+      geo.edges.forEach(function(e){var a=pts[e[0]],b=pts[e[1]];if(!a||!b)return;var depth=(rotated[e[0]].z+rotated[e[1]].z)/2;ctx.setLineDash(depth<0?[6,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});ctx.setLineDash([]);
       if(g.bentuk==='bola'){ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,Math.max(8,spanX*scale*.5),Math.max(8,spanY*scale*.5),0,0,Math.PI*2);ctx.stroke();}
     }
     canvas.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;dragging={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch};try{canvas.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
@@ -1487,6 +1496,7 @@
       else if(g.bentuk==='balok')html+='<div class="ng-grid-fields">'+field('Panjang (p)','panjang',g.panjang,'number')+field('Lebar (l)','lebar',g.lebar,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
       else if(g.bentuk==='prisma_segitiga')html+='<div class="ng-grid-fields">'+field('Alas segitiga','alas',g.alas,'number')+field('Tinggi segitiga','tinggiAlas',g.tinggiAlas,'number')+field('Panjang prisma','panjangPrisma',g.panjangPrisma,'number')+'</div>';
       else if(g.bentuk==='limas_segiempat')html+='<div class="ng-grid-fields">'+field('Panjang alas','panjangAlas',g.panjangAlas,'number')+field('Lebar alas','lebarAlas',g.lebarAlas,'number')+field('Tinggi limas','tinggi',g.tinggi,'number')+'</div>';
+      else if(g.bentuk.indexOf('prisma_segi_')===0||g.bentuk.indexOf('limas_segi_')===0)html+='<div class="ng-grid-fields">'+field('Jari-jari alas','jariJari',g.jariJari,'number')+field('Tinggi','tinggi',g.tinggi,'number')+(g.bentuk.indexOf('prisma_')===0?field('Panjang prisma','panjangPrisma',g.panjangPrisma,'number'):'')+'</div>';
       else if(g.bentuk==='tabung'||g.bentuk==='kerucut')html+='<div class="ng-grid-fields">'+field('Jari-jari (r)','jariJari',g.jariJari,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
       else html+=field('Jari-jari (r)','jariJari',g.jariJari,'number');
       html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan keterangan ukuran</label><p class="ng-help">Geser objek pada pratinjau untuk memutarnya. Pengaturan bentuk dan ukuran akan ikut tersimpan pada soal.</p>';
