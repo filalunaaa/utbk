@@ -6399,3 +6399,30 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .dash-aksi{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0!important}
   .dash-gear-mobile{display:inline-flex!important;align-items:center!important;justify-content:center!important}
 }
+
+
+/* Pytago desktop typography: readable baseline; mobile remains unchanged. */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Prevent compact utility text from dropping below a comfortable reading size. */
+  body :where(
+    p, li, label, button, input, select, textarea, td, th, small, summary,
+    span, div, a, strong, b, em
+  ) {
+    font-size: max(14px, 1em);
+  }
+
+  /* Keep page and section hierarchy clear on larger screens. */
+  body :where(h1) { font-size: max(30px, 1em); }
+  body :where(h2) { font-size: max(24px, 1em); }
+  body :where(h3) { font-size: max(19px, 1em); }
+
+  /* Comfortable line length and legibility for the main reading areas. */
+  body :where(.teks-soal, .konten, .pembahasan, .editor-area) {
+    line-height: 1.7;
+  }
+}
