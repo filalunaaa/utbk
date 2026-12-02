@@ -538,10 +538,11 @@ async function segarkanSoalBawaan(paksa = false) {
 // halaman latihan tetap memperoleh data server yang lengkap dan jumlah subtopik yang akurat.
 let _muatSoalBawaanSetup = null;
 async function pastikanSoalBawaanUntukSetup() {
-  if (modeAdmin) return;
-  // Refresh at most once every 15 seconds; the bank may receive new questions while the app is open.
-  if (Date.now() - (DefaultSoal.dimuatPada || 0) < 15000) return;
+  if (modeAdmin) return true;
+  // Tunggu pemuatan yang sudah berlangsung sebelum mengecek batas refresh.
   if (_muatSoalBawaanSetup) return _muatSoalBawaanSetup;
+  // Refresh paling sering sekali dalam 15 detik.
+  if (Date.now() - (DefaultSoal.dimuatPada || 0) < 15000) return true;
 
   _muatSoalBawaanSetup = (async () => {
     try {
@@ -551,10 +552,12 @@ async function pastikanSoalBawaanUntukSetup() {
         buatTopik();
         hitungSoal();
       }
+      return true;
     } catch (err) {
       console.warn('Soal bawaan gagal dimuat untuk Atur Sesi:', err);
       const info = $('info-soal');
       if (info) info.textContent = 'Soal bawaan belum berhasil dimuat dari server. Periksa koneksi lalu buka ulang Atur Sesi.';
+      return false;
     } finally {
       _muatSoalBawaanSetup = null;
     }
@@ -1971,13 +1974,21 @@ function hitungSoal() {
 }
 
 // ---------- Sesi soal ----------
-function mulai() {
+async function mulai() {
   if (!AkunApp.sesi()) {
     const latihan = document.querySelector('input[name="mode"][value="latihan"]');
     if (latihan) latihan.checked = true;
     const bawaan = document.querySelector('input[name="sumber"][value="bawaan"]');
     if (bawaan) bawaan.checked = true;
     if (nilai('mode') !== 'latihan') return tampilkanToast('Mode tamu hanya dapat menggunakan fitur Latihan.');
+  }
+  // Pastikan sesi baru menggunakan bank soal terbaru, bukan salinan lokal yang lama.
+  if (!modeAdmin && ['bawaan', 'semua'].includes(nilai('sumber'))) {
+    const bankTerbaru = await pastikanSoalBawaanUntukSetup();
+    if (!bankTerbaru) {
+      tampilkanToast('Bank soal belum berhasil dimuat dari server. Periksa koneksi lalu coba mulai lagi.');
+      return;
+    }
   }
   migrasiSesiLama();
  const soal = acak(soalTerfilter()).slice(0, jumlahDipilih(Infinity));
