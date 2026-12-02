@@ -53,11 +53,13 @@
     else if(n.type==='rumpun')topikTampak(n.r).forEach(function(t){t.sub.forEach(function(sb){o.push(idx[sb.id])})});
     else if(n.type==='subtes')taksonomiMapel(n.s).rumpun.forEach(function(r){topikTampak(r).forEach(function(t){t.sub.forEach(function(sb){o.push(idx[sb.id])})})});
     return o}
+  // Samakan klasifikasi "Belum cukup data" dengan ringkasan Statistik.
+  function statusTampil(u){return u.status==='sedang'&&u.n>0&&u.n<MIN_PERLU?'data':u.status}
   function filterAktif(){return mt.f!=='semua'||!!mt.st}
-  function lolos(n){var u=ukur(n);return (mt.f==='semua'||u.soal>0)&&(!mt.st||mt.st===u.status)}
+  function lolos(n){var u=ukur(n);return (mt.f==='semua'||u.soal>0)&&(!mt.st||mt.st===statusTampil(u))}
   function tampakTopik(r,t){return lolos(idx[t.id])}
   var CH='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
-  function titik(u){return '<span class="mt-dot st-'+u.status+'" role="img" aria-label="Status: '+STATUS[u.status]+'" title="'+STATUS[u.status]+'"></span>'}
+  function titik(u){var st=statusTampil(u),label=st==='data'?'Belum Cukup Data':STATUS[st];return '<span class="mt-dot st-'+st+'" role="img" aria-label="Status: '+label+'" title="'+label+'"></span>'}
   function hitungTeks(u){return u.soal?u.soal+' soal':'0 soal'}
   function baris(n,anak,lbl){var u=ukur(n),a=mt.sel===n.id,b=mt.buka[n.id];
     return '<div class="mt-row'+(a?' aktif':'')+'"><button type="button" class="mt-chev" data-tog="'+n.id+'" aria-expanded="'+(!!b)+'" aria-label="Buka atau tutup '+esc(n.nama)+'"'+(anak?'':' disabled')+'>'+CH+'</button><button type="button" class="mt-nama" data-pilih="'+n.id+'"'+(a?' aria-current="true"':'')+'>'+titik(u)+'<span class="tx">'+esc(lbl||n.nama)+'</span><span class="mt-n'+(u.soal?'':' nol')+'">'+hitungTeks(u)+'</span></button></div>'}
@@ -221,7 +223,7 @@
     else if(n.type==='topik')h+='<div class="card"><p class="muted" style="margin:0">Subtopik untuk topik ini belum disusun.</p></div>';
     h+='<div class="card mt-cara"><details><summary>Cara status dihitung</summary><ul><li><b>Belum Dipelajari</b>: ada soal, belum pernah dikerjakan.</li><li><b>Berkembang</b>: sudah dikerjakan dan akurasinya cukup, tetapi belum memenuhi kriteria Dikuasai.</li><li><b>Perlu Penguatan</b>: minimal '+MIN_PERLU+' percobaan dengan akurasi di bawah '+AKU_PERLU+'%.</li><li><b>Dikuasai</b>: minimal '+MIN_KUASAI+' percobaan, akurasi '+AKU_KUASAI+'% ke atas, pada minimal '+MIN_UNIK+' soal berbeda.</li><li>Soal unik dan percobaan dihitung terpisah: mengulang soal yang sama menambah percobaan, bukan soal unik.</li></ul></details></div>';
     el.innerHTML=h;lukisStat(n)}
-  var CAK=[['semua','Semua materi'],['soal','Materi dengan soal']],STF=[['belum','Belum dipelajari'],['sedang','Berkembang'],['perlu','Perlu penguatan'],['dikuasai','Dikuasai']];
+  var CAK=[['semua','Semua materi'],['soal','Materi dengan soal']],STF=[['belum','Belum dipelajari'],['data','Belum cukup data'],['sedang','Berkembang'],['perlu','Perlu penguatan'],['dikuasai','Dikuasai']];
   function filterUI(){
     var cak=CAK.map(function(f){return '<button type="button" role="radio" aria-checked="'+(mt.f===f[0])+'" aria-pressed="'+(mt.f===f[0])+'" data-cak="'+f[0]+'">'+f[1]+'</button>'}).join('');
     var st=STF.map(function(f){return '<button type="button" class="flt-btn" data-st="'+f[0]+'" aria-pressed="'+(mt.st===f[0])+'"><span class="flt-dot" aria-hidden="true"></span>'+f[1]+'</button>'}).join('');
