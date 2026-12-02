@@ -242,10 +242,15 @@
   }
   function drawSolidGeometry(box,g){
     box.style.height='auto';
+    // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
+    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';
+    toolbar.innerHTML='<span class="ng-solid-help">Geser objek untuk memutar · Gunakan sentuhan di layar ponsel</span><button type="button" class="btn btn-secondary btn-kecil" data-solid-reset>Atur ulang sudut</button>';
+    if(box.parentNode)box.parentNode.insertBefore(toolbar,box);
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
-    wrap.innerHTML='<div class="ng-solid-toolbar"><span class="ng-solid-help">Geser objek untuk memutar · Gunakan sentuhan di layar ponsel</span><button type="button" class="btn btn-secondary btn-kecil" data-solid-reset>Atur ulang sudut</button></div><canvas class="ng-solid-canvas" tabindex="0"></canvas><div class="ng-solid-caption"></div>';
-    box.appendChild(wrap);
-    var canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));wrap.querySelector('.ng-solid-caption').textContent=solidCaption(g);
+    var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=0;
+    var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
+    wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
+    var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
     var geo=solidGeometry(g),yaw=0.68,pitch=-0.46,dragging=null;
     if(!ctx){box.innerHTML='<div class="ng-gagal">Pratinjau bangun ruang tidak tersedia di browser ini.</div>';return;}
     function render(){
@@ -870,6 +875,8 @@
       if (Math.abs(next - old) < 0.001) return;
       if (Math.abs(next - 1) < 0.001) {
         scale = 1;
+        target.style.transform = '';
+        target.style.transformOrigin = '';
         measureBase();
         viewport.scrollLeft = 0;
         viewport.scrollTop = 0;
@@ -888,10 +895,22 @@
       var height = baseHeight * scale;
       stage.style.width = width + 'px';
       stage.style.height = height + 'px';
-      target.style.width = width + 'px';
-      target.style.height = kind === 'image' ? 'auto' : height + 'px';
       target.style.maxWidth = 'none';
       target.style.maxHeight = 'none';
+
+      if (kind === 'graph') {
+        // Perbesar seluruh visual sebagai satu bidang dengan rasio tetap.
+        // Mengubah tinggi kontainer saja membuat kanvas 3D tetap kecil dan
+        // menghasilkan ruang kosong panjang di bawah gambar.
+        target.style.width = baseWidth + 'px';
+        target.style.height = baseHeight + 'px';
+        target.style.transformOrigin = 'top left';
+        target.style.transform = 'scale(' + scale + ')';
+      } else {
+        target.style.transform = '';
+        target.style.width = width + 'px';
+        target.style.height = 'auto';
+      }
 
       var plot = kind === 'graph' ? target.querySelector('.ng-plot') : null;
       if (plot) plot.style.maxHeight = 'none';
