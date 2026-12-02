@@ -1221,7 +1221,13 @@ function sanitize(html) {
 }
 // Konten soal/pembahasan yang sudah dibersihkan, plus gambar lama dan grafik opsional.
 function konten(html, gambarLama, alt, grafik, visual) {
-  return `<div class="konten">${sanitize(html)}${gambarLama && gambarLama.startsWith('data:image/') ? `<img class="gambar-soal" src="${gambarLama}" alt="${esc(alt)}">` : ''}${visualHTML(visual, grafik)}</div>`;
+  // Field gambar lama menerima satu data URI atau beberapa gambar dalam array.
+  const daftarGambar = (Array.isArray(gambarLama) ? gambarLama : [gambarLama])
+    .filter((src) => typeof src === 'string' && src.startsWith('data:image/'));
+  const htmlGambar = daftarGambar.map((src, i) =>
+    `<img class="gambar-soal" src="${src}" alt="${esc(daftarGambar.length > 1 ? (alt || 'Gambar') + ' ' + (i + 1) : (alt || 'Gambar'))}">`
+  ).join('');
+  return `<div class="konten">${sanitize(html)}${htmlGambar}${visualHTML(visual, grafik)}</div>`;
 }
 function grafikHTML(g) {
   return window.NalarineGraph && g ? window.NalarineGraph.graphHTML(g) : '';
@@ -4452,7 +4458,10 @@ function isiForm(s) {
   ubahTipeForm();
   renderOpsiFolder(s.folderId || '');
   // Gambar dari format lama ikut dimasukkan ke editor agar bisa diatur posisinya
-  const gambarLama = (g) => (g ? `<p><img src="${g}" alt="Gambar" style="display:block;margin:8px auto;width:60%"></p>` : '');
+  const gambarLama = (g) => (Array.isArray(g) ? g : [g])
+    .filter((src) => typeof src === 'string' && src.startsWith('data:image/'))
+    .map((src) => `<p><img src="${src}" alt="Gambar" style="display:block;margin:8px auto;width:60%"></p>`)
+    .join('');
   getArea('soal').innerHTML = sanitize(s.soal) + gambarLama(s.gambarSoal);
   getArea('pembahasan').innerHTML = sanitize(s.pembahasan) + gambarLama(s.gambarPembahasan);
   [0, 1, 2, 3, 4].forEach((k) => (getArea('opsi' + k).innerHTML = s.opsi[k] ? sanitize(s.opsi[k]) : ''));
