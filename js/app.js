@@ -4241,15 +4241,22 @@ function validasiSoal(daftar) {
       if (s.opsi && s.opsi.length) per.push('Soal isian tidak perlu pilihan');
     } else {
       const minOpsi = tipe === 'kompleks' ? 4 : 3;
-      if (!Array.isArray(s.opsi) || s.opsi.length < minOpsi || s.opsi.length > 5) err.push((tipe === 'kompleks' ? 'Pilihan kompleks harus 4 atau 5' : 'Pilihan PG harus 3 sampai 5 (A-C wajib)') + ' (sekarang: ' + (s.opsi ? s.opsi.length : 0) + ')');
-      else {
+      if (!Array.isArray(s.opsi) || s.opsi.length < minOpsi || s.opsi.length > 5) {
+        err.push('Jumlah opsi tidak sesuai tipe soal.');
+      } else {
         const lihat = new Map();
         s.opsi.forEach((o, k) => {
           if (kosong(o)) err.push('Pilihan ' + HURUF[k] + ' kosong');
           else {
             const kunci = norm(o);
-            if (lihat.has(kunci)) err.push('Pilihan ' + HURUF[k] + ' sama dengan pilihan ' + HURUF[lihat.get(kunci)]); else lihat.set(kunci, k);
-            if (adaRumusTanpaTanda(teksDari(o).textContent)) per.push('Pilihan ' + HURUF[k] + ' punya rumus tanpa tanda 
+            if (lihat.has(kunci)) err.push('Pilihan ' + HURUF[k] + ' sama dengan pilihan ' + HURUF[lihat.get(kunci)]);
+            else lihat.set(kunci, k);
+            const teksOpsi = teksDari(o).textContent;
+            if (adaRumusTanpaTanda(teksOpsi)) per.push('Pilihan ' + HURUF[k] + ' punya rumus tanpa tanda $');
+            if ((teksOpsi.split('$').length - 1) % 2) per.push('Pilihan ' + HURUF[k] + ' punya jumlah tanda $ ganjil');
+          }
+        });
+      }
       if (tipe === 'kompleks') {
         if (!s.jawaban.length) err.push('Kunci kompleks kosong');
         if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k > 4)) err.push('Kunci di luar A-E');
