@@ -4240,12 +4240,16 @@ function validasiSoal(daftar) {
       if (!Number.isInteger(s.jawaban) || s.jawaban < 0) err.push('Kunci isian harus bilangan cacah (sekarang: ' + s.jawaban + ')');
       if (s.opsi && s.opsi.length) per.push('Soal isian tidak perlu pilihan');
     } else {
+      const opsiAudit = Array.isArray(s.opsi) ? s.opsi.slice() : [];
+      if (tipe === 'pg') {
+        while (opsiAudit.length && kosong(opsiAudit[opsiAudit.length - 1])) opsiAudit.pop();
+      }
       const minOpsi = tipe === 'kompleks' ? 4 : 3;
-      if (!Array.isArray(s.opsi) || s.opsi.length < minOpsi || s.opsi.length > 5) {
-        err.push('Jumlah opsi tidak sesuai tipe soal.');
+      if (opsiAudit.length < minOpsi || opsiAudit.length > 5) {
+        err.push(tipe === 'kompleks' ? 'Pilihan kompleks harus 4 atau 5.' : 'Soal PG wajib memiliki pilihan A, B, dan C; D dan E opsional.');
       } else {
         const lihat = new Map();
-        s.opsi.forEach((o, k) => {
+        opsiAudit.forEach((o, k) => {
           if (kosong(o)) err.push('Pilihan ' + HURUF[k] + ' kosong');
           else {
             const kunci = norm(o);
@@ -4261,7 +4265,9 @@ function validasiSoal(daftar) {
         if (!s.jawaban.length) err.push('Kunci kompleks kosong');
         if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k > 4)) err.push('Kunci di luar A-E');
         if (new Set(s.jawaban).size !== s.jawaban.length) err.push('Kunci kompleks ada yang dobel');
-      } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban >= s.opsi.length) err.push('Kunci jawaban harus menunjuk opsi yang tersedia (A-' + HURUF[Math.max(0, (s.opsi || []).length - 1)] + ').');
+      } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban >= opsiAudit.length) {
+        err.push('Kunci jawaban harus menunjuk opsi yang tersedia.');
+      }
     }
     [['soal', s.soal], ['pembahasan', s.pembahasan]].forEach(([nm, h]) => {
       const tk = teksDari(h).textContent;
