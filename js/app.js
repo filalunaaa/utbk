@@ -4254,7 +4254,7 @@ function validasiSoal(daftar) {
         if (!s.jawaban.length) err.push('Kunci kompleks kosong');
         if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k > 4)) err.push('Kunci di luar A-E');
         if (new Set(s.jawaban).size !== s.jawaban.length) err.push('Kunci kompleks ada yang dobel');
-      } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban > 4) err.push('Kunci di luar A-E (sekarang: ' + s.jawaban + ')');
+      } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban >= s.opsi.length) err.push('Kunci jawaban harus menunjuk opsi yang tersedia (A-' + HURUF[Math.max(0, (s.opsi || []).length - 1)] + ').');
     }
     [['soal', s.soal], ['pembahasan', s.pembahasan]].forEach(([nm, h]) => {
       const tk = teksDari(h).textContent;
@@ -4422,6 +4422,7 @@ function bacaForm() {
     if (!jawaban.length) return { error: 'Centang minimal satu kunci jawaban.' };
   } else {
     jawaban = Number(nilai('f-jawaban'));
+    if (jawaban >= opsiTerisi.length) return { error: 'Kunci jawaban harus memilih opsi yang sudah diisi.' };
   }
   return {
     tipe,
