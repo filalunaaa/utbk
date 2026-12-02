@@ -283,6 +283,18 @@
         ctx.strokeRect(tx-tw/2-padX,ty-8-padY,tw+padX*2,16+padY*2);
         ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);
       }
+      if(g.labelTitik!==false && ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0){
+        var vertexNames=Array.isArray(g.namaTitik)?g.namaTitik:[];
+        pts.forEach(function(p,index){
+          var name=String(vertexNames[index]||String.fromCharCode(65+index));
+          if(!name.trim())return;
+          ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+          var tx=p.x+(p.x>=cx?11:-11),ty=p.y+(p.y>=baseY?13:-13);
+          var tw=ctx.measureText(name).width;
+          ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(tx-tw/2-4,ty-9,tw+8,18);
+          ctx.fillStyle='#102a43';ctx.fillText(name,tx,ty);
+        });
+      }
       if(g.labelUkuran!==false){
         var dim=[];
         if(g.bentuk==='kubus')dim=[[0,1,g.sisi],[0,4,g.sisi],[1,5,g.sisi]];
@@ -1541,7 +1553,14 @@
       else if(g.bentuk.indexOf('prisma_segi_')===0||g.bentuk.indexOf('limas_segi_')===0)html+='<div class="ng-grid-fields">'+field('Jari-jari alas','jariJari',g.jariJari,'number')+field('Tinggi','tinggi',g.tinggi,'number')+(g.bentuk.indexOf('prisma_')===0?field('Panjang prisma','panjangPrisma',g.panjangPrisma,'number'):'')+'</div>';
       else if(g.bentuk==='tabung'||g.bentuk==='kerucut')html+='<div class="ng-grid-fields">'+field('Jari-jari (r)','jariJari',g.jariJari,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
       else html+=field('Jari-jari (r)','jariJari',g.jariJari,'number');
-      html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan keterangan ukuran</label><p class="ng-help">Geser objek pada pratinjau untuk memutarnya. Pengaturan bentuk dan ukuran akan ikut tersimpan pada soal.</p>';
+      html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan keterangan ukuran</label>';
+      var solidVertexCount=solidGeometry(g).vertices.length,solidHasNamedVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0;
+      if(solidHasNamedVertices){
+        html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelTitik" '+(g.labelTitik!==false?'checked':'')+'> Tampilkan huruf titik sudut</label><div class="ng-subtitle">Nama setiap titik sudut</div><div class="ng-grid-fields ng-vertex-labels">';
+        for(var vi=0;vi<solidVertexCount;vi++){var defaultVertexName=String.fromCharCode(65+vi),vertexName=Array.isArray(g.namaTitik)&&g.namaTitik[vi]!=null?g.namaTitik[vi]:defaultVertexName;html+='<label class="ng-field"><span>Titik '+defaultVertexName+'</span><input class="input" maxlength="8" data-ng-vertex-index="'+vi+'" value="'+esc(vertexName)+'" placeholder="'+defaultVertexName+'"></label>';}
+        html+='</div>';
+      }
+      html+='<p class="ng-help">Geser objek pada pratinjau untuk memutarnya. Huruf titik sudut dapat diubah dan akan mengikuti posisi titik saat bangun diputar.</p>';
     } else if (g.jenis === 'bar') {
       html += '<div class="ng-grid-fields">' + field('Nama sumbu X', 'sumbuX', g.sumbuX || 'Kategori') + field('Nama sumbu Y', 'sumbuY', g.sumbuY || 'Nilai') + field('Nama dataset', 'namaDataset', g.namaDataset || 'Jumlah') + '</div>';
       html += '<div class="ng-subtitle">Kategori dan nilai</div><div id="ng-row-list">' + rowInputs(g.kategori, 'bar') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-kategori">+ Tambah kategori</button>';
@@ -1571,6 +1590,10 @@
       var previous=draft||{};g.jenis='bangun_ruang';g.bentuk=val('bentuk')||previous.bentuk||'kubus';
       ['sisi','panjang','lebar','tinggi','alas','tinggiAlas','panjangPrisma','panjangAlas','lebarAlas','jariJari','jumlahSisi'].forEach(function(key){var el=editorRoot.querySelector('[data-ng-field="'+key+'"]');if(el)g[key]=el.value.trim()===''?NaN:Number(el.value);else if(previous[key]!=null)g[key]=previous[key];});
       var labelCheck=editorRoot.querySelector('[data-ng-field="labelUkuran"]');g.labelUkuran=labelCheck?labelCheck.checked:previous.labelUkuran!==false;
+      var vertexCheck=editorRoot.querySelector('[data-ng-field="labelTitik"]');g.labelTitik=vertexCheck?vertexCheck.checked:previous.labelTitik!==false;
+      var vertexInputs=Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-vertex-index]'));
+      g.namaTitik=vertexInputs.map(function(input,index){return input.value.trim()||String.fromCharCode(65+index);});
+      if(!vertexInputs.length&&Array.isArray(previous.namaTitik))g.namaTitik=previous.namaTitik.slice();
     } else if (type === 'bar') {
       g.jenis = 'bar'; g.sumbuX = val('sumbuX'); g.sumbuY = val('sumbuY'); g.namaDataset = val('namaDataset');
       g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="bar"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)) }; });
@@ -1671,10 +1694,10 @@
         renderEditor();
       } else if (e.target.matches('[data-ng-field="bentuk"]')) {
         var current=readEditorForm()||clone(draft)||blank(editorRoot.querySelector('[data-ng-type]').value);current.bentuk=e.target.value;draft=current;renderEditor();
-      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"]')) drawEditorPreview();
+      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
-      if (e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) drawEditorPreview();
+      if ((e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) || e.target.matches('[data-ng-vertex-index]')) drawEditorPreview();
     });
     editorRoot.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ng-action]');
