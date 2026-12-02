@@ -1528,7 +1528,7 @@
       var old=draft||{};g.jenis='bangun_datar';g.bentuk=val('bentuk')||old.bentuk||'persegi_panjang';['panjang','lebar','alas','tinggi','sisi','diagonal','jariJari'].forEach(function(k){var el=editorRoot.querySelector('[data-ng-field="'+k+'"]');if(el)g[k]=el.value.trim()===''?NaN:Number(el.value);else if(old[k]!=null)g[k]=old[k];});['labelUkuran','tandaKongruen'].forEach(function(k){var el=editorRoot.querySelector('[data-ng-field="'+k+'"]');g[k]=el?el.checked:old[k]!==false;});
     } else if (type === 'bangun-ruang') {
       var previous=draft||{};g.jenis='bangun_ruang';g.bentuk=val('bentuk')||previous.bentuk||'kubus';
-      ['sisi','panjang','lebar','tinggi','alas','tinggiAlas','panjangPrisma','panjangAlas','lebarAlas','jariJari'].forEach(function(key){var el=editorRoot.querySelector('[data-ng-field="'+key+'"]');if(el)g[key]=el.value.trim()===''?NaN:Number(el.value);else if(previous[key]!=null)g[key]=previous[key];});
+      ['sisi','panjang','lebar','tinggi','alas','tinggiAlas','panjangPrisma','panjangAlas','lebarAlas','jariJari','jumlahSisi'].forEach(function(key){var el=editorRoot.querySelector('[data-ng-field="'+key+'"]');if(el)g[key]=el.value.trim()===''?NaN:Number(el.value);else if(previous[key]!=null)g[key]=previous[key];});
       var labelCheck=editorRoot.querySelector('[data-ng-field="labelUkuran"]');g.labelUkuran=labelCheck?labelCheck.checked:previous.labelUkuran!==false;
     } else if (type === 'bar') {
       g.jenis = 'bar'; g.sumbuX = val('sumbuX'); g.sumbuY = val('sumbuY'); g.namaDataset = val('namaDataset');
@@ -1630,7 +1630,7 @@
         renderEditor();
       } else if (e.target.matches('[data-ng-field="bentuk"]')) {
         var current=readEditorForm()||clone(draft)||blank(editorRoot.querySelector('[data-ng-type]').value);current.bentuk=e.target.value;draft=current;renderEditor();
-      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"]')) drawEditorPreview();
+      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
       if (e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) drawEditorPreview();
