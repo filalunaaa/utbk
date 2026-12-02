@@ -266,7 +266,48 @@
       });
       ctx.strokeStyle='#2456a6';ctx.lineWidth=1.8;
       geo.edges.forEach(function(e){var a=pts[e[0]],b=pts[e[1]];if(!a||!b)return;var depth=(rotated[e[0]].z+rotated[e[1]].z)/2;ctx.setLineDash(depth<0?[6,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});ctx.setLineDash([]);
-      var dim=[];if(g.labelUkuran!==false){if(g.bentuk==='kubus')dim=[[0,1,g.sisi],[0,4,g.sisi],[1,5,g.sisi]];else if(g.bentuk==='balok')dim=[[0,1,g.panjang],[1,2,g.lebar],[0,4,g.tinggi]];else if(g.bentuk==='prisma_segitiga')dim=[[0,1,g.alas],[0,3,g.panjangPrisma],[0,2,g.tinggiAlas]];else if(g.bentuk==='limas_segiempat')dim=[[0,1,g.panjangAlas],[1,2,g.lebarAlas],[0,4,g.tinggi]];else if(g.bentuk==='tabung'||g.bentuk==='kerucut')dim=[[0,20,'r '+g.jariJari],[0,40,'t '+g.tinggi]];else if(g.bentuk==='bola')dim=[[0,14,'r '+g.jariJari]];else dim=[[0,1,'r '+g.jariJari],[0,Math.min(geo.vertices.length-1,geo.vertices.length-1),'t '+g.tinggi]];ctx.font='bold 15px Arial';ctx.textAlign='center';dim.forEach(function(d){var a=pts[d[0]],b=pts[d[1]];if(!a||!b)return;var tx=(a.x+b.x)/2,ty=(a.y+b.y)/2-9,label=String(d[2])+' cm';ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(tx-25,ty-14,50,20);ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);});}
+      function labelPadaSisi(a,b,value){
+        if(!a||!b)return;
+        var dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+        var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+        var nx=-dy/len,ny=dx/len;
+        var centerX=pts.reduce(function(sum,p){return sum+p.x;},0)/Math.max(1,pts.length);
+        var centerY=pts.reduce(function(sum,p){return sum+p.y;},0)/Math.max(1,pts.length);
+        if((mx+nx*18-centerX)*(nx)+(my+ny*18-centerY)*(ny)<0){nx=-nx;ny=-ny;}
+        var tx=mx+nx*19,ty=my+ny*19,label=String(value)+' cm';
+        ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+        var tw=ctx.measureText(label).width,padX=5,padY=3;
+        ctx.fillStyle='rgba(255,255,255,.96)';
+        ctx.fillRect(tx-tw/2-padX,ty-8-padY,tw+padX*2,16+padY*2);
+        ctx.strokeStyle='rgba(36,86,166,.16)';ctx.lineWidth=.7;
+        ctx.strokeRect(tx-tw/2-padX,ty-8-padY,tw+padX*2,16+padY*2);
+        ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);
+      }
+      if(g.labelUkuran!==false){
+        var dim=[];
+        if(g.bentuk==='kubus')dim=[[0,1,g.sisi],[0,4,g.sisi],[1,5,g.sisi]];
+        else if(g.bentuk==='balok')dim=[[0,1,g.panjang],[1,2,g.lebar],[0,4,g.tinggi]];
+        else if(g.bentuk==='prisma_segitiga')dim=[[0,1,g.alas],[0,3,g.panjangPrisma],[0,2,g.tinggiAlas]];
+        else if(g.bentuk==='limas_segiempat')dim=[[0,1,g.panjangAlas],[1,2,g.lebarAlas],[0,4,g.tinggi]];
+        else if(g.bentuk==='tabung'||g.bentuk==='kerucut')dim=[];
+        else if(g.bentuk==='bola')dim=[];
+        else dim=[[0,1,'r '+g.jariJari],[0,Math.max(1,geo.vertices.length-1),'t '+g.tinggi]];
+        dim.forEach(function(d){labelPadaSisi(pts[d[0]],pts[d[1]],d[2]);});
+        if(g.bentuk==='tabung'||g.bentuk==='kerucut'||g.bentuk==='bola'){
+          function projectLocal(v){
+            var xx=v[0]*cy-v[1]*sy,yy=v[0]*sy+v[1]*cy,zz=v[2];
+            var ry=yy*cp-zz*sp;
+            return{x:cx+(xx-(minX+maxX)/2)*scale,y:baseY-(ry-(minY+maxY)/2)*scale};
+          }
+          var radius=Number(g.jariJari)||0,height=Number(g.tinggi)||0;
+          if(g.bentuk==='tabung'||g.bentuk==='kerucut'){
+            labelPadaSisi(projectLocal([0,0,0]),projectLocal([radius,0,0]),'r '+radius);
+            labelPadaSisi(projectLocal([0,0,0]),projectLocal([0,0,height]),'t '+height);
+          }else{
+            labelPadaSisi(projectLocal([0,0,0]),projectLocal([radius,0,0]),'r '+radius);
+          }
+        }
+      }
       if(g.bentuk==='bola'){ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,Math.max(8,spanX*scale*.5),Math.max(8,spanY*scale*.5),0,0,Math.PI*2);ctx.stroke();}
     }
     canvas.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;dragging={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch};try{canvas.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
