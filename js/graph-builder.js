@@ -244,7 +244,12 @@
     box.style.height='auto';
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
     var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';
-    toolbar.innerHTML='<span class="ng-solid-help">Geser objek untuk memutar · Gunakan sentuhan di layar ponsel</span><button type="button" class="btn btn-secondary btn-kecil" data-solid-reset>Atur ulang sudut</button>';
+    var help=document.createElement('span');help.className='ng-solid-help';
+    help.textContent='Geser objek untuk memutar · Gunakan sentuhan di layar ponsel';
+    var resetButton=document.createElement('button');resetButton.type='button';
+    resetButton.className='btn btn-secondary btn-kecil';resetButton.setAttribute('data-solid-reset','');
+    resetButton.textContent='Atur ulang sudut';
+    toolbar.appendChild(help);toolbar.appendChild(resetButton);
     if(box.parentNode)box.parentNode.insertBefore(toolbar,box);
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
     var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=0;
@@ -326,7 +331,7 @@
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
     canvas.addEventListener('dblclick',function(){yaw=.68;pitch=-.46;render();});
     canvas.addEventListener('keydown',function(e){var step=.12;if(e.key==='ArrowLeft')yaw-=step;else if(e.key==='ArrowRight')yaw+=step;else if(e.key==='ArrowUp')pitch=Math.max(-1.35,pitch-step);else if(e.key==='ArrowDown')pitch=Math.min(1.35,pitch+step);else return;e.preventDefault();render();});
-    toolbar.querySelector('[data-solid-reset]').addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
+    resetButton.addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
     if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.__ngSolidTarget=wrap;solidObservers.add(ro);ro.observe(wrap);}
     render();
   }
