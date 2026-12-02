@@ -391,7 +391,7 @@
     parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs><rect width="1000" height="620" fill="#fff"/>');
     if(interactive)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
     objects.forEach(function(o,i){
-      var x=number(o.x,100),y=number(o.y,100),w=Math.max(24,number(o.w,120)),h=Math.max(24,number(o.h,90));
+      var x=number(o.x,100),y=number(o.y,100),w=Math.max(24,number(o.w,120)),h=(o.type==='segment'||o.type==='line'||o.type==='ray')?number(o.h,0):Math.max(24,number(o.h,90));
       var stroke=esc(o.stroke||'#2456a6'),fill=esc(o.fill||'none'),sw=Math.max(1,number(o.strokeWidth,3)),label=esc(o.label||''),size=Math.max(10,number(o.size,20));
       var selected=interactive&&String(g.selectedId||'')===String(o.id);
       parts.push('<g data-geo-index="'+i+'" transform="translate('+x+' '+y+')"'+(interactive?' tabindex="0" role="button" aria-label="Pilih objek '+(label||o.type)+'"':'')+'>');
@@ -426,7 +426,17 @@
       if(drag.resize){drag.obj.w=Math.max(24,Math.min(900,drag.w+dx));drag.obj.h=Math.max(24,Math.min(540,drag.h+dy));}
       else{drag.obj.x=Math.max(-100,Math.min(1000,drag.x+dx));drag.obj.y=Math.max(-100,Math.min(620,drag.y+dy));}
       drag.group.setAttribute('transform','translate('+drag.obj.x+' '+drag.obj.y+')');
-      var handle=drag.group.querySelector('[data-geo-handle]');if(handle&&drag.resize){handle.setAttribute('x',drag.obj.w);handle.setAttribute('y',drag.obj.h);}e.preventDefault();
+      var handle=drag.group.querySelector('[data-geo-handle]');
+      if(handle&&drag.resize){handle.setAttribute('x',drag.obj.w);handle.setAttribute('y',drag.obj.h);}
+      if(drag.resize){
+        var shape=Array.prototype.filter.call(drag.group.children,function(el){return !el.hasAttribute('data-geo-handle')&&!el.classList.contains('ng-geo-selection');})[0];
+        if(shape&&drag.obj.type==='circle'){shape.setAttribute('cx',drag.obj.w/2);shape.setAttribute('cy',drag.obj.h/2);shape.setAttribute('r',Math.min(drag.obj.w,drag.obj.h)/2);}
+        else if(shape&&drag.obj.type==='rectangle'){shape.setAttribute('width',drag.obj.w);shape.setAttribute('height',drag.obj.h);}
+        else if(shape&&drag.obj.type==='triangle'){shape.setAttribute('points','0,'+drag.obj.h+' '+drag.obj.w+','+drag.obj.h+' '+(drag.obj.w/2)+',0');}
+        else if(shape&&(drag.obj.type==='segment'||drag.obj.type==='line'||drag.obj.type==='ray')){shape.setAttribute('x2',drag.obj.type==='line'?drag.obj.w*1.35:drag.obj.w);shape.setAttribute('y2',drag.obj.type==='line'?drag.obj.h*1.35:drag.obj.h);}
+        var frame=drag.group.querySelector('.ng-geo-selection');if(frame){frame.setAttribute('width',drag.obj.w+26);frame.setAttribute('height',drag.obj.h+26);}
+      }
+      e.preventDefault();
     });
     function finish(){if(!drag)return;drag=null;renderEditor();}
     svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
