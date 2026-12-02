@@ -409,6 +409,7 @@ const DefaultSoal = {
   antrean: Promise.resolve(),
   muatTerbatas: false,
   jumlahMuatTerbatas: 0,
+  dimuatPada: 0,
   simpanCache() {
     // Jangan menimpa cache lengkap dengan subset yang sedang dibuka admin.
     if (this.muatTerbatas) return;
@@ -430,7 +431,8 @@ const DefaultSoal = {
   async muatTerbaru(jumlah) {
     const n = Math.max(0, Math.floor(Number(jumlah) || 0));
     const halaman = n ? await rest(
-      `soal_default?select=id,urutan,data&order=urutan.desc,id.desc&limit=${n}`
+      `soal_default?select=id,urutan,data&order=urutan.desc,id.desc&limit=${n}`,
+      { public: true }
     ) : [];
     if (!Array.isArray(halaman)) throw new Error('Respons server soal_default tidak valid.');
     const terbaru = halaman.reverse();
@@ -453,7 +455,8 @@ const DefaultSoal = {
 
     while (true) {
       const halaman = await rest(
-        `soal_default?select=id,urutan,data&order=urutan.asc,id.asc&limit=${ukuranHalaman}&offset=${offset}`
+        `soal_default?select=id,urutan,data&order=urutan.asc,id.asc&limit=${ukuranHalaman}&offset=${offset}`,
+        { public: true }
       );
 
       if (!Array.isArray(halaman)) {
@@ -479,6 +482,7 @@ const DefaultSoal = {
       return s;
     });
 
+    this.dimuatPada = Date.now();
     this.simpanCache();
   },
 
@@ -534,8 +538,9 @@ async function segarkanSoalBawaan(paksa = false) {
 // halaman latihan tetap memperoleh data server yang lengkap dan jumlah subtopik yang akurat.
 let _muatSoalBawaanSetup = null;
 async function pastikanSoalBawaanUntukSetup() {
-  if (!ADMIN || modeAdmin) return;
-  if (!DefaultSoal.muatTerbatas && Object.keys(DefaultSoal.urutan || {}).length) return;
+  if (modeAdmin) return;
+  // Refresh at most once every 15 seconds; the bank may receive new questions while the app is open.
+  if (Date.now() - (DefaultSoal.dimuatPada || 0) < 15000) return;
   if (_muatSoalBawaanSetup) return _muatSoalBawaanSetup;
 
   _muatSoalBawaanSetup = (async () => {
@@ -1577,12 +1582,9 @@ function tampil(id) {
     syncBlokWaktu();
     // Hitung ulang daftar dan jumlah subtopik setiap kali halaman sesi dibuka.
     buatTopik();
-    // Akun admin tidak memuat seluruh bank saat login. Muat soal bawaan secara
-    // lazy ketika admin benar-benar membuka Atur Sesi (kecuali sedang di mode editor admin).
-    if (ADMIN && !modeAdmin &&
-        (DefaultSoal.muatTerbatas || !Object.keys(DefaultSoal.urutan || {}).length)) {
-      pastikanSoalBawaanUntukSetup();
-    }
+    // Refresh soal bawaan saat Latihan dibuka, agar soal baru segera masuk ke filter.
+    // Fungsi ini dibatasi 15 detik dan dilewati saat mode editor admin aktif.
+    if (!modeAdmin) pastikanSoalBawaanUntukSetup();
   }
   if (AkunApp.sesi()) sinkron().catch(() => {});
   document.querySelectorAll('.nav-link').forEach((a) => a.classList.toggle('aktif', a.dataset.hal === aktif));
