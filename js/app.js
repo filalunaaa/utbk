@@ -1802,11 +1802,35 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#flt-reset-setup')) return;
   ['sumber', 'mapel'].forEach((nm) => { const r = document.querySelector(`input[name="${nm}"][value="semua"]`); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } });
 });
-// Subtopik satu soal (bisa lebih dari satu), dari subtopikId / subtopikIds
+// Subtopik satu soal (bisa lebih dari satu), dari subtopikId / subtopikIds.
 function idSub(s) { return [...new Set([s.subtopikId, ...(s.subtopikIds || [])].filter(Boolean))]; }
-const topikDipilih = () => [...document.querySelectorAll('#pilih-topik input[data-tp]:checked')].map((i) => i.value);
-const subDikecualikan = () => new Set([...document.querySelectorAll('#pilih-topik input[data-sub]:not(:checked)')].map((i) => i.dataset.sub));
-function lolosSub(s, ex) { const ids = idSub(s); return !ex.size || !ids.length || ids.some((id) => !ex.has(id)); }
+// Baca pilihan per topik. Subtopik yang dicentang menjadi whitelist, bukan sekadar pengecualian.
+function pilihanTaksonomiLatihan() {
+  const pilihan = new Map();
+  document.querySelectorAll('#pilih-topik .tp-blok').forEach((blok) => {
+    const tp = blok.querySelector('input[data-tp]');
+    if (!tp || !tp.checked) return;
+    const sub = [...blok.querySelectorAll('input[data-sub]')];
+    const terpilih = sub.filter((i) => i.checked).map((i) => i.dataset.sub);
+    pilihan.set(tp.value, {
+      punyaSubtopik: sub.length > 0,
+      semuaSubtopik: sub.length > 0 && terpilih.length === sub.length,
+      topikId: tp.dataset.tpId || '',
+      subtopik: new Set(terpilih)
+    });
+  });
+  return pilihan;
+}
+function lolosPilihanTaksonomi(s, pilihan) {
+  const filter = pilihan.get(namaTopikResmi(s));
+  if (!filter) return false;
+  if (!filter.punyaSubtopik) return true;
+  const ids = idSub(s);
+  // Soal lama yang baru dipetakan sampai tingkat topik tetap muncul saat seluruh subtopik dipilih,
+  // tetapi tidak boleh menyusup ke sesi yang hanya meminta satu subtopik tertentu.
+  if (!ids.length || ids.includes(filter.topikId)) return filter.semuaSubtopik;
+  return ids.some((id) => filter.subtopik.has(id));
+}
 function labelSub(blok) {
   const t = blok.querySelector('[data-sb]');
   if (!t) return;
@@ -1876,7 +1900,7 @@ function buatTopik() {
   const blok = (tp) => {
     const n = jTopik[tp.nama] || 0, subs = tp.sub || [];
     return `<div class="tp-blok${n ? '' : ' nol'}">
-      <label class="chip pv-chip"><input type="checkbox" value="${esc(tp.nama)}" data-tp checked><span>${esc(tp.nama)}</span><em>${n} soal</em></label>
+      <label class="chip pv-chip"><input type="checkbox" value="${esc(tp.nama)}" data-tp data-tp-id="${esc(tp.id)}" checked><span>${esc(tp.nama)}</span><em>${n} soal</em></label>
       ${subs.length ? `<button type="button" class="sb-toggle" data-sb aria-expanded="false">${subs.length} subtopik</button>
       <div class="sb-isi" hidden>${subs.map((sb) => `<label class="chip sb-chip${jSub[sb.id] ? '' : ' nol'}"><input type="checkbox" data-sub="${esc(sb.id)}" checked><span>${esc(sb.nama)}</span><em>${jSub[sb.id] || 0}</em></label>`).join('')}</div>` : ''}
     </div>`;
@@ -1899,6 +1923,9 @@ function buatTopik() {
   }).join('');
   const catatan = soalPilih.length ? '' : '<p class="tp-catatan muted">Belum ada soal pada sumber ini. Struktur materi tetap ditampilkan; tambahkan soal lewat Bank Soal.</p>';
   $('pilih-topik').innerHTML = catatan + html;
+  // Tampilan awal berarti semua materi dipilih. Interaksi pertama pada checkbox akan
+  // memulai pilihan eksplisit agar satu subtopik tidak bercampur dengan topik lain.
+  window._filterTopikTouched = false;
   hitungSoal();
 }
 // Saat PK/PM berubah, bangun ulang topik sesuai kunci taksonomi (nama lengkap).
@@ -1911,8 +1938,22 @@ $('pilih-topik').addEventListener('click', (e) => {
   const aksi = e.target.closest('[data-pv]');
   if (aksi) {
     const v = aksi.dataset.pv === 'pilih';
-    aksi.closest('.pv-grup').querySelectorAll('.tp-blok:not([hidden])').forEach((b) => { b.querySelectorAll('input').forEach((i) => (i.checked = v)); labelSub(b); });
+    const grup = aksi.closest('.pv-grup');
+    if (v && !window._filterTopikTouched) {
+      document.querySelectorAll('#pilih-topik .tp-blok input').forEach((i) => (i.checked = false));
+      grup.querySelectorAll('.tp-blok:not([hidden])').forEach((b) => {
+        b.querySelectorAll('input').forEach((i) => (i.checked = true));
+        labelSub(b);
+      });
+      window._filterTopikTouched = true;
+    } else {
+      grup.querySelectorAll('.tp-blok:not([hidden])').forEach((b) => {
+        b.querySelectorAll('input').forEach((i) => (i.checked = v));
+        labelSub(b);
+      });
+    }
     $('pilih-topik').dispatchEvent(new Event('change', { bubbles: true }));
+    hitungSoal();
     return;
   }
   const sb = e.target.closest('[data-sb]');
@@ -1934,19 +1975,40 @@ $('pilih-topik').addEventListener('click', (e) => {
     if (tutup) window._pvBuka.delete(g.dataset.kunci); else window._pvBuka.add(g.dataset.kunci);
   }
 });
-// Topik dan subtopiknya selalu sinkron: centang topik = semua subtopik ikut, hapus semua subtopik = topik ikut terhapus
+// Topik dan subtopiknya selalu sinkron. Pada interaksi pertama, checkbox yang diklik
+// dianggap sebagai pilihan eksplisit dan otomatis mengosongkan filter lain.
 $('pilih-topik').addEventListener('change', (e) => {
   const t = e.target, b = t.closest('.tp-blok');
-  if (!b) return;
+  if (!b || (!t.matches('[data-tp]') && !t.matches('[data-sub]'))) return;
+  if (!window._filterTopikTouched) {
+    document.querySelectorAll('#pilih-topik .tp-blok input').forEach((i) => (i.checked = false));
+    if (t.matches('[data-tp]')) {
+      const tp = b.querySelector('input[data-tp]');
+      tp.checked = true;
+      b.querySelectorAll('input[data-sub]').forEach((i) => (i.checked = true));
+    } else {
+      t.checked = true;
+      b.querySelector('input[data-tp]').checked = true;
+    }
+    window._filterTopikTouched = true;
+    document.querySelectorAll('#pilih-topik .tp-blok').forEach(labelSub);
+    hitungSoal();
+    return;
+  }
   const subs = [...b.querySelectorAll('input[data-sub]')];
   if (t.matches('[data-tp]')) subs.forEach((i) => (i.checked = t.checked));
   else if (t.matches('[data-sub]')) b.querySelector('input[data-tp]').checked = subs.some((i) => i.checked);
   labelSub(b);
+  hitungSoal();
 });
 function soalTerfilter() {
-  const mapel = nilai('mapel'), topik = topikDipilih(), level = nilai('level') || 'semua', ex = subDikecualikan();
+  const mapel = nilai('mapel'), pilihan = pilihanTaksonomiLatihan(), level = nilai('level') || 'semua';
   return sumberSoal().filter((s) =>
-    (mapel === 'semua' || s.mataPelajaran === mapel) && topik.includes(namaTopikResmi(s)) && lolosSub(s, ex) && (level === 'semua' || level === s.tingkatKesulitan) && (modeAdmin || s.status !== 'draf') && (!window._subAktif || s.subtopikId === window._subAktif || (s.subtopikIds || []).includes(window._subAktif)));
+    (mapel === 'semua' || s.mataPelajaran === mapel) &&
+    lolosPilihanTaksonomi(s, pilihan) &&
+    (level === 'semua' || level === s.tingkatKesulitan) &&
+    (modeAdmin || s.status !== 'draf') &&
+    (!window._subAktif || s.subtopikId === window._subAktif || (s.subtopikIds || []).includes(window._subAktif)));
 }
 function ringkasSesi() {
   const teks = (nm) => { const i = document.querySelector(`input[name="${nm}"]:checked`); return i && i.nextElementSibling ? i.nextElementSibling.textContent : '-'; };
