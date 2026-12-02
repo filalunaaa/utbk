@@ -4,6 +4,7 @@
 
   var palette = ['#2563eb', '#0f9d78', '#e08a22', '#8b5cf6', '#e05274', '#0891b2'];
   var chartInstances = new Set();
+  var solidObservers = new Set();
   var editorRoot = null;
   var draft = null;
   var editorMode = 'off';
@@ -223,10 +224,11 @@
     return (labels[b]||'Bangun ruang')+(g.labelUkuran!==false?' · '+d.join(' · '):'');
   }
   function drawSolidGeometry(box,g){
+    box.style.height='auto';
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
     wrap.innerHTML='<div class="ng-solid-toolbar"><span class="ng-solid-help">Geser objek untuk memutar · Gunakan sentuhan di layar ponsel</span><button type="button" class="btn btn-secondary btn-kecil" data-solid-reset>Atur ulang sudut</button></div><canvas class="ng-solid-canvas" tabindex="0"></canvas><div class="ng-solid-caption"></div>';
     box.appendChild(wrap);
-    var canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d');wrap.querySelector('.ng-solid-caption').textContent=solidCaption(g);
+    var canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));wrap.querySelector('.ng-solid-caption').textContent=solidCaption(g);
     var geo=solidGeometry(g),yaw=0.68,pitch=-0.46,dragging=null;
     if(!ctx){box.innerHTML='<div class="ng-gagal">Pratinjau bangun ruang tidak tersedia di browser ini.</div>';return;}
     function render(){
@@ -256,7 +258,7 @@
     canvas.addEventListener('dblclick',function(){yaw=.68;pitch=-.46;render();});
     canvas.addEventListener('keydown',function(e){var step=.12;if(e.key==='ArrowLeft')yaw-=step;else if(e.key==='ArrowRight')yaw+=step;else if(e.key==='ArrowUp')pitch=Math.max(-1.35,pitch-step);else if(e.key==='ArrowDown')pitch=Math.min(1.35,pitch+step);else return;e.preventDefault();render();});
     wrap.querySelector('[data-solid-reset]').addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
-    if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.observe(wrap);}
+    if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.__ngSolidTarget=wrap;solidObservers.add(ro);ro.observe(wrap);}
     render();
   }
 
@@ -275,6 +277,11 @@
       if (!zoom.frame.isConnected) {
         if (zoom.observer) zoom.observer.disconnect();
         zoomInstances.delete(zoom);
+      }
+    });
+    solidObservers.forEach(function (observer) {
+      if (!observer.__ngSolidTarget || !document.documentElement.contains(observer.__ngSolidTarget)) {
+        observer.disconnect(); solidObservers.delete(observer);
       }
     });
   }
