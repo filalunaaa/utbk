@@ -56,7 +56,22 @@
   // Samakan klasifikasi "Belum cukup data" dengan ringkasan Statistik.
   function statusTampil(u){return u.status==='sedang'&&u.n>0&&u.n<MIN_PERLU?'data':u.status}
   function filterAktif(){return mt.f!=='semua'||!!mt.st}
-  function lolos(n){var u=ukur(n);return (mt.f==='semua'||u.soal>0)&&(!mt.st||mt.st===statusTampil(u))}
+  function cocokStatus(n){
+    if(!mt.st)return true;
+    // Filter pada topik/rumpun harus mengikuti status subtopiknya,
+    // bukan status agregat induk yang dapat berbeda.
+    if(n.type==='topik')return n.t.sub.some(function(sb){return lolos(idx[sb.id],true)});
+    if(n.type==='rumpun')return n.r.topik.some(function(t){return t.sub.some(function(sb){return lolos(idx[sb.id],true)})});
+    return true;
+  }
+  function lolos(n,abaikanInduk){
+    var u=ukur(n),statusOk=!mt.st||mt.st===statusTampil(u);
+    if(n.type==='subtes'||n.type==='rumpun'||n.type==='topik'){
+      if(mt.f!=='semua'&&u.soal===0)return false;
+      return abaikanInduk?statusOk:cocokStatus(n);
+    }
+    return (mt.f==='semua'||u.soal>0)&&statusOk;
+  }
   function tampakTopik(r,t){return lolos(idx[t.id])}
   var CH='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   function titik(u){var st=statusTampil(u),label=st==='data'?'Belum Cukup Data':STATUS[st];return '<span class="mt-dot st-'+st+'" role="img" aria-label="Status: '+label+'" title="'+label+'"></span>'}
@@ -93,7 +108,7 @@
       out+='<li class="mt-r" role="treeitem">'+baris(rn,true);
       if(ob){out+='<ul>';tp.forEach(function(t){var tn=idx[t.id],tb=mt.buka[t.id];
           out+='<li class="mt-t" role="treeitem">'+baris(tn,t.sub.length>0);
-          if(tb&&t.sub.length){out+='<ul>'+t.sub.map(function(sb){return '<li class="mt-s">'+baris(idx[sb.id],false)+'</li>'}).join('')+'</ul>'}
+          if(tb&&t.sub.length){var subsTampil=t.sub.filter(function(sb){return !mt.st||lolos(idx[sb.id],true)});out+='<ul>'+subsTampil.map(function(sb){return '<li class="mt-s">'+baris(idx[sb.id],false)+'</li>'}).join('')+'</ul>'}
           out+='</li>'});
         if(umOk||(r.umum.length&&!filterAktif()&&ukur(um).soal>0))out+='<li class="mt-t">'+baris(um,false,'Belum diklasifikasikan')+'</li>';
         out+='</ul>'}
