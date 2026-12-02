@@ -326,7 +326,7 @@
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
     canvas.addEventListener('dblclick',function(){yaw=.68;pitch=-.46;render();});
     canvas.addEventListener('keydown',function(e){var step=.12;if(e.key==='ArrowLeft')yaw-=step;else if(e.key==='ArrowRight')yaw+=step;else if(e.key==='ArrowUp')pitch=Math.max(-1.35,pitch-step);else if(e.key==='ArrowDown')pitch=Math.min(1.35,pitch+step);else return;e.preventDefault();render();});
-    wrap.querySelector('[data-solid-reset]').addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
+    toolbar.querySelector('[data-solid-reset]').addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
     if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.__ngSolidTarget=wrap;solidObservers.add(ro);ro.observe(wrap);}
     render();
   }
