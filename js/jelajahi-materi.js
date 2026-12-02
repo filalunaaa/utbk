@@ -101,6 +101,21 @@
       el.innerHTML=sh.length?'<div class="mt-info-cari">'+c.hasil.length+' hasil'+(c.hasil.length>sh.length?' (menampilkan '+sh.length+' teratas)':'')+'. Tekan Enter untuk membuka yang pertama.</div>'+sh.map(function(x){var u=ukur(x.n);
         return '<button type="button" class="mt-hasil" data-pilih="'+x.n.id+'">'+titik(u)+'<span><b>'+sorot(x.n.nama,c.terms)+'</b><small>'+esc(x.path)+' · '+hitungTeks(u)+'</small></span><span class="mt-tipe">'+({rumpun:'Rumpun',topik:'Topik',sub:'Subtopik'}[x.tipe])+'</span></button>'}).join(''):'<p class="muted mt-kosong">Tidak ada materi yang cocok dengan &ldquo;'+esc(q)+'&rdquo;.</p>';return}
     lastHasil=[];
+    // Saat filter status aktif, tampilkan hanya subtopik yang statusnya cocok.
+    // Jangan tampilkan rumpun/topik induk: status agregat induk tidak menentukan
+    // apakah setiap subtopik perlu penguatan atau masih kekurangan data.
+    if(mt.st){
+      var daftar=[];
+      T.rumpun.forEach(function(r){r.topik.forEach(function(t){t.sub.forEach(function(sb){
+        var n=idx[sb.id],u=ukur(n);
+        if((mt.f==='semua'||u.soal>0)&&statusTampil(u)===mt.st)daftar.push(n);
+      })})});
+      daftar.sort(function(a,b){return a.nama.localeCompare(b.nama)});
+      el.innerHTML=daftar.length
+        ?'<ul class="mt-tree mt-status-list" role="list">'+daftar.map(function(n){return '<li class="mt-s">'+baris(n,false)+'</li>'}).join('')+'</ul>'
+        :'<p class="muted mt-kosong">Tidak ada subtopik dengan status '+esc(mt.st==='data'?'Belum cukup data':STATUS[mt.st]||mt.st)+' pada mapel ini.</p>';
+      return;
+    }
     var out='<ul class="mt-tree" role="tree">';
     T.rumpun.forEach(function(r){var tp=r.topik.filter(function(t){return tampakTopik(r,t)}),um=idx[r.id+'.umum'],umOk=r.umum.length&&ukur(um).soal>0&&lolos(um);
       if(!tp.length&&!umOk&&filterAktif())return;
