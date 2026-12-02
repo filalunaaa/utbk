@@ -34,6 +34,7 @@
     if (type === 'bar') return Object.assign(base, { jenis: 'bar', sumbuX: 'Kategori', sumbuY: 'Nilai', namaDataset: 'Jumlah', kategori: [{ nama: 'A', nilai: 5 }, { nama: 'B', nilai: 8 }, { nama: 'C', nilai: 3 }] });
     if (type === 'line') return Object.assign(base, { jenis: 'line', sumbuX: 'Waktu', sumbuY: 'Nilai', kategori: ['Jan', 'Feb', 'Mar'], datasets: [{ nama: 'Dataset 1', nilai: [4, 7, 5] }] });
     if (type === 'pie') return Object.assign(base, { jenis: 'pie', kategori: [{ nama: 'Kategori A', nilai: 40 }, { nama: 'Kategori B', nilai: 35 }, { nama: 'Kategori C', nilai: 25 }] });
+    if (type === 'bangun-ruang') return Object.assign(base, { jenis: 'bangun_ruang', bentuk: 'kubus', sisi: 5, panjang: 6, lebar: 4, tinggi: 5, alas: 4, tinggiAlas: 3, panjangPrisma: 6, panjangAlas: 5, lebarAlas: 4, jariJari: 3, labelUkuran: true });
     if (type.indexOf('fungsi-') === 0) {
       var sub = type.slice(7);
       var expr = sub === 'linear' ? '2*x+1' : sub === 'kuadrat' ? 'x^2-2*x-3' : sub === 'eksponen' ? '2^x' : 'sin(x)';
@@ -45,6 +46,7 @@
   function typeFromGraph(g) {
     if (!g) return 'bar';
     if (g.jenis === 'fungsi') return 'fungsi-' + (g.subjenis || 'lainnya');
+    if (g.jenis === 'bangun_ruang') return 'bangun-ruang';
     if (['bar', 'line', 'pie', 'koordinat', 'pertidaksamaan'].indexOf(g.jenis) >= 0) return g.jenis;
     if (['fungsi-linear', 'fungsi-kuadrat', 'fungsi-eksponen', 'fungsi-lainnya'].indexOf(g.jenis) >= 0) return g.jenis;
     return 'bar';
@@ -124,7 +126,7 @@
   function validation(g) {
     if (!g || typeof g !== 'object') return 'Grafik belum dipilih.';
     if (String(g.judul || '').length > 120) return 'Judul grafik maksimal 120 karakter.';
-    if (['bar', 'line', 'pie', 'fungsi', 'koordinat', 'pertidaksamaan'].indexOf(g.jenis) < 0) return 'Jenis grafik tidak dikenal.';
+    if (['bar', 'line', 'pie', 'fungsi', 'koordinat', 'pertidaksamaan', 'bangun_ruang'].indexOf(g.jenis) < 0) return 'Jenis visualisasi tidak dikenal.';
     if (g.jenis === 'bar') {
       if (!Array.isArray(g.kategori) || !g.kategori.length) return 'Grafik batang membutuhkan minimal satu kategori.';
       if (g.kategori.length > 40) return 'Maksimal 40 kategori.';
@@ -148,12 +150,114 @@
       if (!Array.isArray(g.titik) || !g.titik.length || g.titik.length > 40) return 'Grafik koordinat membutuhkan 1–40 titik.';
       if (g.titik.some(function (p) { return !String(p.nama || '').trim() || !Number.isFinite(Number(p.x)) || !Number.isFinite(Number(p.y)); })) return 'Setiap titik harus memiliki nama serta koordinat X dan Y berupa angka.';
     }
+    if (g.jenis === 'bangun_ruang') {
+      var bentuk = String(g.bentuk || '');
+      var bentukValid = ['kubus', 'balok', 'prisma_segitiga', 'limas_segiempat', 'tabung', 'kerucut', 'bola'];
+      if (bentukValid.indexOf(bentuk) < 0) return 'Pilih jenis bangun ruang yang tersedia.';
+      var keys = bentuk === 'kubus' ? ['sisi'] :
+        bentuk === 'balok' ? ['panjang', 'lebar', 'tinggi'] :
+        bentuk === 'prisma_segitiga' ? ['alas', 'tinggiAlas', 'panjangPrisma'] :
+        bentuk === 'limas_segiempat' ? ['panjangAlas', 'lebarAlas', 'tinggi'] :
+        (bentuk === 'tabung' || bentuk === 'kerucut') ? ['jariJari', 'tinggi'] : ['jariJari'];
+      if (keys.some(function (key) { return !Number.isFinite(Number(g[key])) || Number(g[key]) <= 0 || Number(g[key]) > 10000; })) return 'Semua ukuran bangun ruang harus berupa angka lebih dari 0 dan maksimal 10.000.';
+    }
     if (g.jenis === 'pertidaksamaan') {
       var m = String(g.pertidaksamaan || '').replace(/≥/g, '>=').replace(/≤/g, '<=').match(/^\s*y\s*(>=|<=|>|<)\s*(.+)$/i);
       if (!m) return 'Gunakan bentuk pertidaksamaan seperti y >= 2*x + 1.';
       try { compileSafe(m[2]); } catch (e) { return e.message; }
     }
     return '';
+  }
+
+
+  /* Renderer bangun ruang 3D berbasis proyeksi ortografis. */
+  function solidGeometry(g) {
+    var v=[],edges=[],faces=[],i,n=40,b=g.bentuk;
+    function edge(a,c){edges.push([a,c]);}
+    if(b==='kubus'||b==='balok'){
+      var p=b==='kubus'?Number(g.sisi):Number(g.panjang),l=b==='kubus'?Number(g.sisi):Number(g.lebar),t=b==='kubus'?Number(g.sisi):Number(g.tinggi);
+      v=[[-p/2,-l/2,0],[p/2,-l/2,0],[p/2,l/2,0],[-p/2,l/2,0],[-p/2,-l/2,t],[p/2,-l/2,t],[p/2,l/2,t],[-p/2,l/2,t]];
+      [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(e){edge(e[0],e[1]);});
+      faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+    }else if(b==='limas_segiempat'){
+      var pw=Number(g.panjangAlas),lw=Number(g.lebarAlas),ht=Number(g.tinggi);
+      v=[[-pw/2,-lw/2,0],[pw/2,-lw/2,0],[pw/2,lw/2,0],[-pw/2,lw/2,0],[0,0,ht]];
+      [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]].forEach(function(e){edge(e[0],e[1]);});
+      faces=[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]];
+    }else if(b==='prisma_segitiga'){
+      var a=Number(g.alas),h=Number(g.tinggiAlas),len=Number(g.panjangPrisma),tri=[[-a/2,-h/3],[a/2,-h/3],[0,2*h/3]];
+      tri.forEach(function(p){v.push([p[0],p[1],-len/2]);});tri.forEach(function(p){v.push([p[0],p[1],len/2]);});
+      [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]].forEach(function(e){edge(e[0],e[1]);});
+      faces=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]];
+    }else if(b==='tabung'){
+      var r=Number(g.jariJari),hh=Number(g.tinggi);
+      for(i=0;i<n;i++){var an=2*Math.PI*i/n;v.push([r*Math.cos(an),r*Math.sin(an),0]);}
+      for(i=0;i<n;i++){var an2=2*Math.PI*i/n;v.push([r*Math.cos(an2),r*Math.sin(an2),hh]);}
+      for(i=0;i<n;i++){var j=(i+1)%n;edge(i,j);edge(n+i,n+j);if(i%5===0)edge(i,n+i);faces.push([i,j,n+j,n+i]);}
+      faces.push(Array.from({length:n},function(_,k){return n-1-k;}));faces.push(Array.from({length:n},function(_,k){return n+k;}));
+    }else if(b==='kerucut'){
+      var rc=Number(g.jariJari),hc=Number(g.tinggi),apex=n;
+      for(i=0;i<n;i++){var ac=2*Math.PI*i/n;v.push([rc*Math.cos(ac),rc*Math.sin(ac),0]);}
+      v.push([0,0,hc]);
+      for(i=0;i<n;i++){var k=(i+1)%n;edge(i,k);if(i%4===0)edge(i,apex);faces.push([i,k,apex]);}
+      faces.push(Array.from({length:n},function(_,k){return n-1-k;}));
+    }else if(b==='bola'){
+      var rb=Number(g.jariJari),lat=12,lon=28;
+      for(var il=0;il<=lat;il++){var phi=-Math.PI/2+Math.PI*il/lat;for(var jl=0;jl<lon;jl++){var theta=2*Math.PI*jl/lon;v.push([rb*Math.cos(phi)*Math.cos(theta),rb*Math.cos(phi)*Math.sin(theta),rb*Math.sin(phi)]);}}
+      for(var row=0;row<=lat;row++)for(var col=0;col<lon;col++){
+        var idx=row*lon+col,next=row*lon+(col+1)%lon;
+        if(row<lat){edge(idx,(row+1)*lon+col);if(col%4===0)faces.push([idx,next,(row+1)*lon+(col+1)%lon,(row+1)*lon+col]);}
+        if(row>0)edge(idx,next);
+      }
+    }
+    return {vertices:v,edges:edges,faces:faces};
+  }
+  function solidCaption(g){
+    var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',limas_segiempat:'Limas segiempat',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
+    if(b==='kubus')d.push('s = '+g.sisi);
+    if(b==='balok')d.push('p = '+g.panjang,'l = '+g.lebar,'t = '+g.tinggi);
+    if(b==='prisma_segitiga')d.push('alas = '+g.alas,'tinggi segitiga = '+g.tinggiAlas,'panjang = '+g.panjangPrisma);
+    if(b==='limas_segiempat')d.push('alas = '+g.panjangAlas+' × '+g.lebarAlas,'tinggi = '+g.tinggi);
+    if(b==='tabung'||b==='kerucut')d.push('r = '+g.jariJari,'t = '+g.tinggi);
+    if(b==='bola')d.push('r = '+g.jariJari);
+    return (labels[b]||'Bangun ruang')+(g.labelUkuran!==false?' · '+d.join(' · '):'');
+  }
+  function drawSolidGeometry(box,g){
+    var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
+    wrap.innerHTML='<div class="ng-solid-toolbar"><span class="ng-solid-help">Geser objek untuk memutar · Gunakan sentuhan di layar ponsel</span><button type="button" class="btn btn-secondary btn-kecil" data-solid-reset>Atur ulang sudut</button></div><canvas class="ng-solid-canvas" tabindex="0"></canvas><div class="ng-solid-caption"></div>';
+    box.appendChild(wrap);
+    var canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d');wrap.querySelector('.ng-solid-caption').textContent=solidCaption(g);
+    var geo=solidGeometry(g),yaw=0.68,pitch=-0.46,dragging=null;
+    if(!ctx){box.innerHTML='<div class="ng-gagal">Pratinjau bangun ruang tidak tersedia di browser ini.</div>';return;}
+    function render(){
+      var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
+      var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      var rotated=geo.vertices.map(function(v){var x=v[0]*cy-v[1]*sy,y=v[0]*sy+v[1]*cy,z=v[2];return{x:x,y:y*cp-z*sp,z:y*sp+z*cp};});
+      var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+      rotated.forEach(function(p){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+      var spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY),scale=Math.min((w-76)/spanX,(h-62)/spanY)*.86,cx=w/2,baseY=h/2+8;
+      var pts=rotated.map(function(p){return{x:cx+(p.x-(minX+maxX)/2)*scale,y:baseY-(p.y-(minY+maxY)/2)*scale,z:p.z};});
+      ctx.lineJoin='round';ctx.lineCap='round';
+      geo.faces.map(function(face){return{face:face,depth:face.reduce(function(a,id){return a+rotated[id].z;},0)/face.length};}).sort(function(a,b){return a.depth-b.depth;}).forEach(function(item,index){
+        var poly=item.face.map(function(id){return pts[id];});if(poly.length<3)return;
+        ctx.beginPath();ctx.moveTo(poly[0].x,poly[0].y);for(var q=1;q<poly.length;q++)ctx.lineTo(poly[q].x,poly[q].y);ctx.closePath();
+        ctx.fillStyle=g.bentuk==='bola'?'rgba(59,130,246,0.07)':'rgba(37,99,235,'+(.055+(index%3)*.025)+')';ctx.fill();
+      });
+      ctx.strokeStyle='#2456a6';ctx.lineWidth=1.8;
+      geo.edges.forEach(function(e){var a=pts[e[0]],b=pts[e[1]];if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});
+      if(g.bentuk==='bola'){ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,Math.max(8,spanX*scale*.5),Math.max(8,spanY*scale*.5),0,0,Math.PI*2);ctx.stroke();}
+    }
+    canvas.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;dragging={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch};try{canvas.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+    canvas.addEventListener('pointermove',function(e){if(!dragging||dragging.id!==e.pointerId)return;yaw=dragging.yaw+(e.clientX-dragging.x)*.012;pitch=Math.max(-1.35,Math.min(1.35,dragging.pitch+(e.clientY-dragging.y)*.01));render();e.preventDefault();});
+    function stop(e){if(dragging&&(!e||e.pointerId==null||e.pointerId===dragging.id))dragging=null;}
+    canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+    canvas.addEventListener('dblclick',function(){yaw=.68;pitch=-.46;render();});
+    canvas.addEventListener('keydown',function(e){var step=.12;if(e.key==='ArrowLeft')yaw-=step;else if(e.key==='ArrowRight')yaw+=step;else if(e.key==='ArrowUp')pitch=Math.max(-1.35,pitch-step);else if(e.key==='ArrowDown')pitch=Math.min(1.35,pitch+step);else return;e.preventDefault();render();});
+    wrap.querySelector('[data-solid-reset]').addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
+    if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.observe(wrap);}
+    render();
   }
 
   function graphHTML(g) {
@@ -1287,7 +1391,9 @@
     node.classList.add('ng-visualisasi');
     node.innerHTML = '<div class="ng-visual-card">' + title + '<div class="ng-canvas-wrap"></div></div>';
     var box = node.querySelector('.ng-canvas-wrap');
-    if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
+    if (g.jenis === 'bangun_ruang') {
+      drawSolidGeometry(box, g);
+    } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
       drawChart(box, g);
     } else {
       try {
@@ -1335,7 +1441,17 @@
   }
   function renderControls(g, type) {
     var html = field('Judul grafik', 'judul', g.judul || '');
-    if (g.jenis === 'bar') {
+    if (g.jenis === 'bangun_ruang') {
+      var options = [['kubus','Kubus'],['balok','Balok'],['prisma_segitiga','Prisma segitiga'],['limas_segiempat','Limas segiempat'],['tabung','Tabung'],['kerucut','Kerucut'],['bola','Bola']];
+      html += '<label class="ng-field"><span>Jenis bangun ruang</span><select class="input" data-ng-field="bentuk">' + options.map(function(o){return '<option value="'+o[0]+'" '+(g.bentuk===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('') + '</select></label>';
+      if(g.bentuk==='kubus')html+=field('Panjang rusuk (s)','sisi',g.sisi,'number','5','Semua rusuk kubus sama panjang.');
+      else if(g.bentuk==='balok')html+='<div class="ng-grid-fields">'+field('Panjang (p)','panjang',g.panjang,'number')+field('Lebar (l)','lebar',g.lebar,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
+      else if(g.bentuk==='prisma_segitiga')html+='<div class="ng-grid-fields">'+field('Alas segitiga','alas',g.alas,'number')+field('Tinggi segitiga','tinggiAlas',g.tinggiAlas,'number')+field('Panjang prisma','panjangPrisma',g.panjangPrisma,'number')+'</div>';
+      else if(g.bentuk==='limas_segiempat')html+='<div class="ng-grid-fields">'+field('Panjang alas','panjangAlas',g.panjangAlas,'number')+field('Lebar alas','lebarAlas',g.lebarAlas,'number')+field('Tinggi limas','tinggi',g.tinggi,'number')+'</div>';
+      else if(g.bentuk==='tabung'||g.bentuk==='kerucut')html+='<div class="ng-grid-fields">'+field('Jari-jari (r)','jariJari',g.jariJari,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
+      else html+=field('Jari-jari (r)','jariJari',g.jariJari,'number');
+      html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan keterangan ukuran</label><p class="ng-help">Geser objek pada pratinjau untuk memutarnya. Pengaturan bentuk dan ukuran akan ikut tersimpan pada soal.</p>';
+    } else if (g.jenis === 'bar') {
       html += '<div class="ng-grid-fields">' + field('Nama sumbu X', 'sumbuX', g.sumbuX || 'Kategori') + field('Nama sumbu Y', 'sumbuY', g.sumbuY || 'Nilai') + field('Nama dataset', 'namaDataset', g.namaDataset || 'Jumlah') + '</div>';
       html += '<div class="ng-subtitle">Kategori dan nilai</div><div id="ng-row-list">' + rowInputs(g.kategori, 'bar') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-kategori">+ Tambah kategori</button>';
     } else if (g.jenis === 'line') {
@@ -1358,7 +1474,11 @@
     var type = editorRoot.querySelector('[data-ng-type]').value;
     var g = { versi: 1, judul: editorRoot.querySelector('[data-ng-field="judul"]').value.trim() };
     function val(key) { var el = editorRoot.querySelector('[data-ng-field="' + key + '"]'); return el ? el.value.trim() : ''; }
-    if (type === 'bar') {
+    if (type === 'bangun-ruang') {
+      var previous=draft||{};g.jenis='bangun_ruang';g.bentuk=val('bentuk')||previous.bentuk||'kubus';
+      ['sisi','panjang','lebar','tinggi','alas','tinggiAlas','panjangPrisma','panjangAlas','lebarAlas','jariJari'].forEach(function(key){var el=editorRoot.querySelector('[data-ng-field="'+key+'"]');if(el)g[key]=el.value.trim()===''?NaN:Number(el.value);else if(previous[key]!=null)g[key]=previous[key];});
+      var labelCheck=editorRoot.querySelector('[data-ng-field="labelUkuran"]');g.labelUkuran=labelCheck?labelCheck.checked:previous.labelUkuran!==false;
+    } else if (type === 'bar') {
       g.jenis = 'bar'; g.sumbuX = val('sumbuX'); g.sumbuY = val('sumbuY'); g.namaDataset = val('namaDataset');
       g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="bar"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)) }; });
     } else if (type === 'pie') {
@@ -1445,7 +1565,7 @@
     if (!editorRoot) return;
     editorRoot.innerHTML = '<div class="ng-head"><div><h3>Grafik &amp; Visualisasi</h3><p class="muted">Tambahkan visual yang akan muncul bersama teks soal.</p></div><label class="ng-field ng-mode-field"><span>Visualisasi soal</span><select class="input" data-ng-mode><option value="off">Tanpa grafik</option><option value="on">Tambahkan grafik</option></select></label></div>'
       + '<div class="ng-actions"><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="enable">+ Tambah grafik</button><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="delete">Hapus grafik</button><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="reset">Reset grafik</button></div>'
-      + '<div data-ng-config hidden><label class="ng-field"><span>Jenis visualisasi</span><select class="input" data-ng-type><option value="bar">Grafik batang</option><option value="line">Grafik garis</option><option value="pie">Diagram lingkaran</option><option value="fungsi-linear">Grafik fungsi linear</option><option value="fungsi-kuadrat">Grafik fungsi kuadrat</option><option value="fungsi-eksponen">Grafik fungsi eksponen</option><option value="fungsi-lainnya">Grafik fungsi lainnya</option><option value="koordinat">Grafik koordinat Kartesius</option><option value="pertidaksamaan">Grafik pertidaksamaan</option></select></label>'
+      + '<div data-ng-config hidden><label class="ng-field"><span>Jenis visualisasi</span><select class="input" data-ng-type><option value="bar">Grafik batang</option><option value="line">Grafik garis</option><option value="pie">Diagram lingkaran</option><option value="fungsi-linear">Grafik fungsi linear</option><option value="fungsi-kuadrat">Grafik fungsi kuadrat</option><option value="fungsi-eksponen">Grafik fungsi eksponen</option><option value="fungsi-lainnya">Grafik fungsi lainnya</option><option value="koordinat">Grafik koordinat Kartesius</option><option value="pertidaksamaan">Grafik pertidaksamaan</option><option value="bangun-ruang">Bangun ruang 3D</option></select></label>'
       + '<div class="ng-editor-layout"><div class="ng-editor-fields" id="ng-controls"></div><div class="ng-preview-wrap"><div class="ng-preview-heading">Pratinjau siswa</div><div id="ng-preview" class="ng-preview"><p class="ng-empty">Belum ada grafik.</p></div></div></div></div>';
     editorMode = 'off'; draft = null;
     editorRoot.addEventListener('change', function (e) {
@@ -1456,7 +1576,9 @@
       } else if (e.target.matches('[data-ng-type]')) {
         draft = blank(e.target.value);
         renderEditor();
-      } else if (e.target.matches('[data-ng-field="hubungkan"]')) drawEditorPreview();
+      } else if (e.target.matches('[data-ng-field="bentuk"]')) {
+        var current=readEditorForm()||clone(draft)||blank('bangun-ruang');current.bentuk=e.target.value;draft=current;renderEditor();
+      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
       if (e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) drawEditorPreview();
