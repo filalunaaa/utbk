@@ -712,7 +712,7 @@ async function tokenAktif() {
 async function rest(path, opts = {}) {
   // Permintaan publik tidak boleh bergantung pada sesi login atau refresh token.
   // Ini penting agar daftar paket terbit tetap bisa dimuat saat sesi pengguna kedaluwarsa.
-  const token = opts.public ? null : await tokenAktif();
+  const token = opts.public ? null : opts.skipRefresh ? ((AkunApp.sesi() || {}).access_token || null) : await tokenAktif();
   const headers = { apikey: SB_KEY, 'Content-Type': 'application/json' };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (opts.prefer) headers.Prefer = opts.prefer;
@@ -849,14 +849,38 @@ async function mulaiSesi() {
   const pemilik = localStorage.getItem('utbk_pemilik');
   if (pemilik && pemilik !== uid) bersihkanDataAkunLokal();
   try { localStorage.setItem('utbk_pemilik', uid); } catch (e) {}
+  // Verifikasi admin terlebih dahulu con token akses saat ini. tokenAktif() biasanya
+  // menyegarkan token 60 detik lebih awal; jika refresh token bermasalah, panel
+  // sebelumnya langsung disembunyikan meskipun access token masih berlaku.
+  const kunciAdminTerverifikasi = 'utbk_admin_terverifikasi_uid';
+  let adminTerverifikasi = false;
   try {
-  const a = await rest(`admin_users?user_id=eq.${uid}&select=user_id`);
-  ADMIN = !!(a && a.length);
-} catch (e) {
-  ADMIN = false;
-}
+    let a;
+    try {
+      a = await rest(`admin_users?user_id=eq.${uid}&select=user_id`, { skipRefresh: true });
+    } catch (aksesError) {
+      // Jika access token memang kedaluwarsa, coba jalur refresh normal.
+      a = await rest(`admin_users?user_id=eq.${uid}&select=user_id`);
+    }
+    adminTerverifikasi = !!(a && a.length);
+    ADMIN = adminTerverifikasi;
+    if (ADMIN) {
+      try { localStorage.setItem(kunciAdminTerverifikasi, uid); } catch (e) {}
+    } else {
+      // Hasil negatif dari server yang berhasil diverifikasi mengalahkan cache lama.
+      try { if (localStorage.getItem(kunciAdminTerverifikasi) === uid) localStorage.removeItem(kunciAdminTerverifikasi); } catch (e) {}
+    }
+  } catch (e) {
+    // Gangguan jaringan/refresh sementara tidak boleh menghilangkan panel admin
+    // yang sebelumnya sudah diverifikasi untuk akun yang sama. RLS tetap menjadi
+    // pengaman sebenarnya untuk seluruh operasi server.
+    let uidTerverifikasiSebelumnya = '';
+    try { uidTerverifikasiSebelumnya = localStorage.getItem(kunciAdminTerverifikasi) || ''; } catch (err) {}
+    ADMIN = uidTerverifikasiSebelumnya === uid;
+    console.warn('Verifikasi admin sementara gagal:', e);
+  }
 
-tampilkanPanelAdmin();
+  tampilkanPanelAdmin();
   try {
     await pullData();
     const adaProfil = await pullProfil();
