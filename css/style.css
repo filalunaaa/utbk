@@ -1965,9 +1965,11 @@ body, body *, body *::before, body *::after{font-family:"Plus Jakarta Sans",syst
 /* Label mapel: nama lengkap di layar lebar, otomatis disingkat PK/PM di layar sempit (termasuk Android)
    lewat aturan .pilihan.seg-r di atas (@media max-width:600px) yang sudah menyamakan lebar tiap pilihan
    dan menampilkan attr(data-short) — jadi satu baris rapi, bukan bertumpuk ke bawah. */
+/* Pilihan mapel mengikuti warna tab aktif pada tema terang maupun gelap. */
+#pilih-mapel{--pytago-tab-ink:var(--primary);--pytago-tab-muted:var(--muted)}
 #pilih-mapel .mapel-label{display:inline;color:inherit}
 #pilih-mapel .chip input:checked+span .mapel-label,
-#pilih-mapel .chip input:checked+span .mapel-label::after{color:#fff!important}
+#pilih-mapel .chip input:checked+span .mapel-label::after{color:var(--pytago-tab-ink)!important}
 
 /* ===== Atur Latihan: pilihan mata pelajaran, spasi proporsional =====
    Segmen selebar isinya dengan padding seragam, sehingga "Semua", PK/PM, dan
@@ -4450,15 +4452,15 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 }
 
 
-/* Latihan: keep subject names readable in the PK/PM selector, including checked state. */
+/* Latihan: teks PK/PM harus tetap terlihat pada tab aktif yang berlatar transparan. */
 #setup #pilih-mapel .chip input:checked + span,
-#setup #pilih-mapel .chip input:checked + span .mapel-label {
-  /* Latar tombol terpilih memakai --primary; teks harus memakai warna kontras. */
-  color: var(--card) !important;
+#setup #pilih-mapel .chip input:checked + span .mapel-label,
+#setup #pilih-mapel .chip input:checked + span .mapel-label::after {
+  color: var(--pytago-tab-ink) !important;
 }
 #setup #pilih-mapel .chip input:not(:checked) + span,
 #setup #pilih-mapel .chip input:not(:checked) + span .mapel-label {
-  color: var(--muted) !important;
+  color: var(--pytago-tab-muted) !important;
 }
 
 /* Latihan setup: remove the empty top inset left by the removed section headings. */
