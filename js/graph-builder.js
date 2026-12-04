@@ -667,6 +667,16 @@
         if(!line||!Array.isArray(line.dari)||!Array.isArray(line.ke)||!line.dari.concat(line.ke).every(function(v){return Number.isFinite(Number(v));})||!insideCut(line.dari)||!insideCut(line.ke))return;
         var a=projectPoint(line.dari),b=projectPoint(line.ke);ctx.save();ctx.strokeStyle=validSolidColor(line.warna)?line.warna:'#475569';ctx.lineWidth=Number(line.tebal)||1.5;ctx.setLineDash(line.putusPutus===false?[]:[5,4]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
       });
+      (Array.isArray(g.dimensiTambahan)?g.dimensiTambahan:[]).forEach(function(dimension){
+        if(!dimension||!Array.isArray(dimension.dari)||!Array.isArray(dimension.ke)||!dimension.dari.concat(dimension.ke).every(function(v){return Number.isFinite(Number(v));})||!insideCut(dimension.dari)||!insideCut(dimension.ke))return;
+        var a=projectPoint(dimension.dari),b=projectPoint(dimension.ke),color=validSolidColor(dimension.warna)?dimension.warna:'#334155';
+        ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.setLineDash(dimension.putusPutus===false?[]:[4,3]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        if(dimension.label||dimension.nilai){var txt=String(dimension.label||dimension.nilai)+' cm';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(txt,(a.x+b.x)/2,(a.y+b.y)/2-7);ctx.fillStyle=color;ctx.fillText(txt,(a.x+b.x)/2,(a.y+b.y)/2-7);}ctx.restore();
+      });
+      (Array.isArray(g.labelTitikTambahan)?g.labelTitikTambahan:[]).forEach(function(item){
+        if(!item||!Array.isArray(item.titik)||item.titik.length!==3||!item.titik.every(function(v){return Number.isFinite(Number(v));})||!insideCut(item.titik)||!item.label)return;
+        var p=projectPoint(item.titik);ctx.font='bold 11px Arial';ctx.textAlign='left';ctx.fillStyle='#102a43';ctx.fillText(String(item.label),p.x+number(item.dx,6),p.y+number(item.dy,-8));
+      });
       ctx.restore();ctx.save();ctx.strokeStyle='#d7dfeb';ctx.lineWidth=1;ctx.strokeRect(area.x+0.5,area.y+0.5,Math.max(1,area.w-1),Math.max(1,area.h-1));ctx.restore();
     }
     function drawProjectionView(w,h,mode){
@@ -913,6 +923,24 @@
           ctx.stroke();var dist=Math.hypot(a.point[0]-b.point[0],a.point[1]-b.point[1],a.point[2]-b.point[2]),suffix=String(dimension.satuan||''),text=(label?label+' = ':'')+formatSolidMeasure(dist)+(suffix?' '+suffix:'');
           ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(text,(pa.x+pb.x)/2,(pa.y+pb.y)/2-7);ctx.fillStyle=color;ctx.fillText(text,(pa.x+pb.x)/2,(pa.y+pb.y)/2-7);
         }ctx.restore();
+      });
+      // Titik bantu, garis konstruksi, dan dimensi tambahan ikut mengikuti
+      // bidang tempat koordinatnya berada ketika jaring-jaring dibentangkan.
+      (Array.isArray(g.titikBantu3D)?g.titikBantu3D:[]).forEach(function(point){
+        var raw=[Number(point.x),Number(point.y),Number(point.z)];if(!raw.every(Number.isFinite))return;
+        var p=unfoldMeasurePoint(raw);if(!p)return;
+        ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle='#dc2626';ctx.fill();
+        if(point.nama){ctx.font='bold 11px Arial';ctx.textAlign='left';ctx.fillStyle='#991b1b';ctx.fillText(String(point.nama),p.x+6,p.y-6);}
+      });
+      (Array.isArray(g.garisBantu3D)?g.garisBantu3D:[]).concat(Array.isArray(g.dimensiTambahan)?g.dimensiTambahan:[]).forEach(function(line){
+        if(!line||!Array.isArray(line.dari)||!Array.isArray(line.ke)||!line.dari.concat(line.ke).every(function(v){return Number.isFinite(Number(v));}))return;
+        var a=unfoldMeasurePoint(line.dari),b=unfoldMeasurePoint(line.ke);if(!a||!b)return;
+        ctx.save();ctx.strokeStyle=validSolidColor(line.warna)?line.warna:'#475569';ctx.lineWidth=Number(line.tebal)||1.4;ctx.setLineDash(line.putusPutus===false?[]:[4,3]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        if(line.label||line.nilai){var txt=String(line.label||line.nilai)+(line.nilai?'':' cm');ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(txt,(a.x+b.x)/2,(a.y+b.y)/2-7);ctx.fillStyle=validSolidColor(line.warna)?line.warna:'#334155';ctx.fillText(txt,(a.x+b.x)/2,(a.y+b.y)/2-7);}ctx.restore();
+      });
+      (Array.isArray(g.labelTitikTambahan)?g.labelTitikTambahan:[]).forEach(function(item){
+        if(!item||!Array.isArray(item.titik)||item.titik.length!==3||!item.titik.every(function(v){return Number.isFinite(Number(v));})||!item.label)return;
+        var p=unfoldMeasurePoint(item.titik);if(!p)return;ctx.font='bold 11px Arial';ctx.textAlign='left';ctx.fillStyle='#102a43';ctx.fillText(String(item.label),p.x+6,p.y-8);
       });
       if(netViewState.selectedFace>=0){
         ctx.fillStyle='#92400e';ctx.font='bold 12px Arial';ctx.textAlign='left';
