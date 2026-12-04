@@ -192,8 +192,8 @@
         bentuk.indexOf('prisma_segi_')===0 ? ['jariJari','tinggi','panjangPrisma'] :
         bentuk.indexOf('limas_segi_')===0 && bentuk!=='limas_segiempat' ? ['jariJari','tinggi'] : ['jariJari'];
       if (keys.some(function (key) { return !Number.isFinite(Number(g[key])) || Number(g[key]) <= 0 || Number(g[key]) > 10000; })) return 'Semua ukuran bangun ruang harus berupa angka lebih dari 0 dan maksimal 10.000.';
-      if(g.warnaRusuk&&Object.keys(g.warnaRusuk).some(function(key){return !/^\\d+$/.test(key)||!validSolidColor(g.warnaRusuk[key]);}))return 'Warna rusuk tidak valid.';
-      if(g.warnaSisi&&Object.keys(g.warnaSisi).some(function(key){return !/^\\d+$/.test(key)||!validSolidColor(g.warnaSisi[key]);}))return 'Warna bidang tidak valid.';
+      if(g.warnaRusuk&&Object.keys(g.warnaRusuk).some(function(key){return !/^\d+$/.test(key)||!validSolidColor(g.warnaRusuk[key]);}))return 'Warna rusuk tidak valid.';
+      if(g.warnaSisi&&Object.keys(g.warnaSisi).some(function(key){return !/^\d+$/.test(key)||!validSolidColor(g.warnaSisi[key]);}))return 'Warna bidang tidak valid.';
       if(g.sisiTersembunyi!=null&&(!Array.isArray(g.sisiTersembunyi)||g.sisiTersembunyi.some(function(index){return !Number.isInteger(Number(index))||Number(index)<0;})))return 'Daftar bidang tersembunyi tidak valid.';
       if(g.potongan){
         if([g.potongan.arah,g.potongan.kemiringan,g.potongan.posisi].some(function(value){return value!=null&&!Number.isFinite(Number(value));}))return 'Parameter bidang potong harus berupa angka.';
