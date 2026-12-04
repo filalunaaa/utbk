@@ -371,6 +371,198 @@
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
     var geo=solidGeometry(g),dragging=null;
+    var displayMode='3d';
+    var viewSelect=document.createElement('select');
+    viewSelect.className='input btn btn-secondary btn-kecil';
+    viewSelect.setAttribute('aria-label','Pilih tampilan bangun ruang');
+    viewSelect.title='Ubah tampilan 3D, proyeksi, atau jaring-jaring';
+    [
+      ['3d','3D interaktif'],['front','Tampak depan'],['back','Tampak belakang'],
+      ['right','Tampak kanan'],['left','Tampak kiri'],['top','Tampak atas'],
+      ['bottom','Tampak bawah'],['all','Proyeksi lengkap'],['net','Jaring-jaring']
+    ].forEach(function(option){
+      var item=document.createElement('option');item.value=option[0];item.textContent=option[1];viewSelect.appendChild(item);
+    });
+    toolbar.insertBefore(viewSelect,resetButton);
+    function netShapeData(){
+      var data={polygons:[],circles:[],message:''},b=g.bentuk;
+      function polygon(points,kind){data.polygons.push({points:points,kind:kind||'side'});}
+      function circle(x,y,r,kind){data.circles.push({x:x,y:y,r:r,kind:kind||'base'});}
+      function distance2(a,c){return Math.hypot(a[0]-c[0],a[1]-c[1]);}
+      function distance3(a,c){return Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2]);}
+      if(b==='bola'){
+        data.message='Bola tidak memiliki jaring-jaring datar yang tepat tanpa distorsi.';
+        return data;
+      }
+      if(b==='tabung'){
+        var cr=Number(g.jariJari)||1,ch=Number(g.tinggi)||1,cw=2*Math.PI*cr;
+        polygon([[0,0],[cw,0],[cw,ch],[0,ch]],'side');
+        circle(cw/2,ch+cr*1.35,cr,'base');circle(cw/2,-cr*1.35,cr,'base');
+        return data;
+      }
+      if(b==='kerucut'){
+        var kr=Number(g.jariJari)||1,kh=Number(g.tinggi)||1,slant=Math.hypot(kr,kh);
+        var arcAngle=2*Math.PI*kr/slant,sector=[];
+        sector.push([0,0]);
+        var steps=Math.max(24,Math.ceil(arcAngle*24));
+        for(var si=0;si<=steps;si++){
+          var angle=-arcAngle/2+arcAngle*si/steps;
+          sector.push([slant*Math.cos(angle),slant*Math.sin(angle)]);
+        }
+        polygon(sector,'side');circle(slant*1.55,0,kr,'base');
+        return data;
+      }
+      var isBox=b==='kubus'||b==='balok';
+      var isPrism=b==='prisma_segitiga'||b.indexOf('prisma_segi_')===0;
+      var isPyramid=b==='limas_segiempat'||b.indexOf('limas_segi_')===0;
+      if(isBox||isPrism){
+        var baseCount=isBox?4:(b==='prisma_segitiga'?3:geo.vertices.length/2);
+        var base=geo.vertices.slice(0,baseCount).map(function(v){return[v[0],v[1]];});
+        var depth=isBox?(b==='kubus'?Number(g.sisi):Number(g.tinggi)):(b==='prisma_segitiga'?Number(g.panjangPrisma):Number(g.panjangPrisma));
+        if(base.length<3||!Number.isFinite(depth)||depth<=0){data.message='Jaring-jaring belum tersedia untuk konfigurasi bangun ini.';return data;}
+        var widths=[],perimeter=0;
+        for(var ei=0;ei<base.length;ei++){var next=(ei+1)%base.length;var width=distance3(geo.vertices[ei],geo.vertices[next]);widths.push(width);perimeter+=width;}
+        var cursor=0;
+        widths.forEach(function(width){polygon([[cursor,0],[cursor+width,0],[cursor+width,depth],[cursor,depth]],'side');cursor+=width;});
+        var v0=base[0],v1=base[1],edgeLength=distance2(v0,v1)||1;
+        var ux=(v1[0]-v0[0])/edgeLength,uy=(v1[1]-v0[1])/edgeLength;
+        var nx=-uy,ny=ux,centroid=[0,0];
+        base.forEach(function(p){centroid[0]+=p[0]/base.length;centroid[1]+=p[1]/base.length;});
+        var interiorSign=((centroid[0]-v0[0])*nx+(centroid[1]-v0[1])*ny)>=0?1:-1;
+        var upper=base.map(function(p){
+          var dx=p[0]-v0[0],dy=p[1]-v0[1];
+          return[dx*ux+dy*uy,depth+interiorSign*(dx*nx+dy*ny)];
+        });
+        var lower=base.map(function(p){
+          var dx=p[0]-v0[0],dy=p[1]-v0[1];
+          return[edgeLength-(dx*ux+dy*uy),-interiorSign*(dx*nx+dy*ny)];
+        });
+        polygon(upper,'base');polygon(lower,'base');
+        return data;
+      }
+      if(isPyramid){
+        var baseFace=geo.faces.slice().sort(function(a,c){return c.length-a.length;})[0];
+        if(!baseFace||baseFace.length<3||geo.vertices.length<baseFace.length+1){
+          data.message='Jaring-jaring belum tersedia untuk konfigurasi limas ini.';return data;
+        }
+        var baseVertices=baseFace.map(function(index){return geo.vertices[index];});
+        var base2=baseVertices.map(function(v){return[v[0],v[1]];});
+        var center=[0,0];base2.forEach(function(p){center[0]+=p[0]/base2.length;center[1]+=p[1]/base2.length;});
+        polygon(base2,'base');
+        var apex=geo.vertices[geo.vertices.length-1];
+        for(var pi=0;pi<baseVertices.length;pi++){
+          var pa=baseVertices[pi],pb=baseVertices[(pi+1)%baseVertices.length];
+          var a2=base2[pi],b2=base2[(pi+1)%base2.length],edge=distance2(a2,b2)||1;
+          var da=distance3(pa,apex),db=distance3(pb,apex);
+          var along=(da*da-db*db+edge*edge)/(2*edge);
+          var altitude=Math.sqrt(Math.max(0,da*da-along*along));
+          var ex=(b2[0]-a2[0])/edge,ey=(b2[1]-a2[1])/edge;
+          var normal=[-ey,ex],mid=[(a2[0]+b2[0])/2,(a2[1]+b2[1])/2];
+          var inward=((center[0]-mid[0])*normal[0]+(center[1]-mid[1])*normal[1])>=0?1:-1;
+          var outward=-inward;
+          var tip=[a2[0]+ex*along+normal[0]*outward*altitude,a2[1]+ey*along+normal[1]*outward*altitude];
+          polygon([a2,b2,tip],'side');
+        }
+        return data;
+      }
+      data.message='Jaring-jaring otomatis belum tersedia untuk jenis bangun ini.';
+      return data;
+    }
+    function drawProjectionPanel(area,mode,title){
+      var maps={
+        front:{x:0,y:2,depth:1,sign:-1},back:{x:0,y:2,depth:1,sign:1},
+        right:{x:1,y:2,depth:0,sign:1},left:{x:1,y:2,depth:0,sign:-1},
+        top:{x:0,y:1,depth:2,sign:1},bottom:{x:0,y:1,depth:2,sign:-1}
+      };
+      var map=maps[mode],projected=geo.vertices.map(function(v){
+        return{x:v[map.x],y:v[map.y],d:v[map.depth]*map.sign};
+      });
+      var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+      projected.forEach(function(p){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+      if(!Number.isFinite(minX)||!Number.isFinite(maxX)){return;}
+      var pad=34,topPad=42,availableW=Math.max(20,area.w-pad*2),availableH=Math.max(20,area.h-topPad-pad);
+      var spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY),scale=Math.min(availableW/spanX,availableH/spanY);
+      var ox=area.x+(area.w-spanX*scale)/2-minX*scale,oy=area.y+topPad+(area.h-topPad-spanY*scale)/2+maxY*scale;
+      function pt(index){var p=projected[index];return{x:ox+p.x*scale,y:oy-p.y*scale,d:p.d};}
+      ctx.save();ctx.fillStyle='#172b4d';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText(title,area.x+area.w/2,area.y+22);
+      var faceItems=geo.faces.map(function(face,index){
+        var points=face.map(pt),depth=points.reduce(function(sum,p){return sum+p.d;},0)/points.length;
+        return{points:points,depth:depth,index:index};
+      }).sort(function(a,c){return a.depth-c.depth;});
+      faceItems.forEach(function(item){
+        if(item.points.length<3)return;
+        ctx.beginPath();ctx.moveTo(item.points[0].x,item.points[0].y);
+        for(var i=1;i<item.points.length;i++)ctx.lineTo(item.points[i].x,item.points[i].y);
+        ctx.closePath();
+        var fill=g.warnaSisi&&validSolidColor(g.warnaSisi[item.index])?g.warnaSisi[item.index]:'#bfdbfe';
+        var opacity=g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.index])?Number(g.opasitasSisi[item.index]):34;
+        ctx.fillStyle=solidColorWithOpacity(fill,Math.min(42,opacity));ctx.fill();
+      });
+      geo.edges.forEach(function(edge){
+        var a=pt(edge[0]),b=pt(edge[1]);
+        ctx.beginPath();ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[geo.edges.indexOf(edge)])?g.warnaRusuk[geo.edges.indexOf(edge)]:'#2456a6';
+        ctx.lineWidth=1.7;ctx.setLineDash((a.d+b.d)/2<0?[5,4]:[]);
+        ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      if(g.labelTitik!==false&&Array.isArray(g.namaTitik)){
+        projected.forEach(function(p,index){
+          var q=pt(index),name=String(g.namaTitik[index]||String.fromCharCode(65+index));
+          if(index>45||!name)return;
+          ctx.fillStyle='#102a43';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText(name,q.x+8,q.y-8);
+        });
+      }
+      ctx.restore();
+    }
+    function drawProjectionView(w,h,mode){
+      ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+      if(mode==='all'){
+        var gap=12,pad=12,pw=(w-pad*2-gap)/2,ph=(h-pad*2-gap)/2;
+        drawProjectionPanel({x:pad,y:pad,w:pw,h:ph},'front','Tampak depan');
+        drawProjectionPanel({x:pad+pw+gap,y:pad,w:pw,h:ph},'right','Tampak kanan');
+        drawProjectionPanel({x:pad,y:pad+ph+gap,w:pw,h:ph},'top','Tampak atas');
+        ctx.strokeStyle='#e2e8f0';ctx.strokeRect(pad+pw+gap,y=pad+ph+gap,pw,ph);
+        ctx.restore();return;
+      }
+      var labels={front:'Tampak depan',back:'Tampak belakang',right:'Tampak kanan',left:'Tampak kiri',top:'Tampak atas',bottom:'Tampak bawah'};
+      drawProjectionPanel({x:0,y:0,w:w,h:h},mode,labels[mode]||'Proyeksi ortogonal');
+      ctx.restore();
+    }
+    function drawNetView(w,h){
+      ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+      var net=netShapeData();
+      if(net.message){
+        ctx.fillStyle='#334155';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText(net.message,w/2,h/2-5);
+        ctx.font='12px Arial';ctx.fillStyle='#64748b';ctx.fillText('Pilih bangun lain untuk melihat jaring-jaringnya.',w/2,h/2+20);
+        ctx.restore();return;
+      }
+      var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+      net.polygons.forEach(function(poly){poly.points.forEach(function(p){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);});});
+      net.circles.forEach(function(c){minX=Math.min(minX,c.x-c.r);maxX=Math.max(maxX,c.x+c.r);minY=Math.min(minY,c.y-c.r);maxY=Math.max(maxY,c.y+c.r);});
+      if(!Number.isFinite(minX)){ctx.restore();return;}
+      var margin=42,heading=28,spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY);
+      var scale=Math.min((w-margin*2)/spanX,(h-margin-heading*2)/spanY);
+      var ox=(w-spanX*scale)/2-minX*scale,oy=(h-heading+spanY*scale)/2+maxY*scale;
+      function p2(p){return{x:ox+p[0]*scale,y:oy-p[1]*scale};}
+      ctx.font='bold 14px Arial';ctx.fillStyle='#172b4d';ctx.textAlign='center';ctx.fillText('Jaring-jaring bangun ruang',w/2,20);
+      net.polygons.forEach(function(poly,index){
+        if(!poly.points.length)return;
+        var points=poly.points.map(p2);
+        ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+        for(var i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
+        ctx.closePath();
+        ctx.fillStyle=poly.kind==='base'?'rgba(14,165,233,.19)':'rgba(37,99,235,.12)';
+        ctx.strokeStyle=poly.kind==='base'?'#0284c7':'#2456a6';ctx.lineWidth=1.8;ctx.fill();ctx.stroke();
+      });
+      net.circles.forEach(function(circleItem){
+        var center=p2([circleItem.x,circleItem.y]);
+        ctx.beginPath();ctx.arc(center.x,center.y,circleItem.r*scale,0,Math.PI*2);
+        ctx.fillStyle='rgba(14,165,233,.19)';ctx.strokeStyle='#0284c7';ctx.lineWidth=1.8;ctx.fill();ctx.stroke();
+      });
+      ctx.fillStyle='#64748b';ctx.font='11px Arial';ctx.textAlign='center';
+      ctx.fillText('Biru muda: alas/tutup · Biru: sisi tegak atau selimut',w/2,h-10);
+      ctx.restore();
+    }
     // Orientasi disimpan sebagai quaternion agar rotasi bebas tidak terkunci pada
     // batas pitch dan tidak mengalami gimbal lock.
     function quaternionMultiply(a,b){
@@ -449,6 +641,10 @@
       var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
       var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      if(displayMode!=='3d'){
+        if(displayMode==='net')drawNetView(w,h);else drawProjectionView(w,h,displayMode);
+        return;
+      }
       // Offset label dihitung pada koordinat model, bukan koordinat layar.
       // Posisi label karena itu tetap melekat pada bangun saat quaternion berubah.
       function stablePointLabelPoint(point,distance){
@@ -842,14 +1038,16 @@
       });
       if(g.bentuk==='bola'){var sphereRadius=Math.max(8,(Number(g.jariJari)||0)*scale);ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,sphereRadius,sphereRadius,0,0,Math.PI*2);ctx.stroke();}
     }
+    viewSelect.addEventListener('change',function(){displayMode=viewSelect.value;canvas.style.cursor=displayMode==='3d'?'grab':'default';render();});
     canvas.addEventListener('pointerdown',function(e){
+      if(displayMode!=='3d')return;
       if(e.pointerType==='mouse'&&e.button!==0)return;
       dragging={id:e.pointerId,last:pointerToTrackball(e.clientX,e.clientY)};
       try{canvas.setPointerCapture(e.pointerId);}catch(err){}
       e.preventDefault();
     });
     canvas.addEventListener('pointermove',function(e){
-      if(!dragging||dragging.id!==e.pointerId)return;
+      if(displayMode!=='3d'||!dragging||dragging.id!==e.pointerId)return;
       var next=pointerToTrackball(e.clientX,e.clientY);
       applyTrackballDelta(dragging.last,next);
       dragging.last=next;
@@ -859,8 +1057,9 @@
     function stop(e){if(dragging&&(!e||e.pointerId==null||e.pointerId===dragging.id))dragging=null;}
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
     function resetRotation(){rotation=initialRotation.slice();render();}
-    canvas.addEventListener('dblclick',resetRotation);
+    canvas.addEventListener('dblclick',function(){if(displayMode==='3d')resetRotation();});
     canvas.addEventListener('keydown',function(e){
+      if(displayMode!=='3d')return;
       var step=.12,changed=true;
       if(e.key==='ArrowLeft')rotateByAxis([0,1,0],step);
       else if(e.key==='ArrowRight')rotateByAxis([0,1,0],-step);
