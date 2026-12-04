@@ -2152,6 +2152,7 @@
       if(e.target.matches('[data-ng-geo-prop]')){updateGeometryProperty(e.target);return;}
       if(e.target.matches('[data-ng-field="geo-x"],[data-ng-field="geo-y"],[data-ng-field="geo-w"],[data-ng-field="geo-h"]')){updateGeometryProperty(e.target);return;}
       if(e.target.matches('[data-ng-solid-edge-select],[data-ng-solid-face-select]')){draft=readEditorForm();renderEditor();return;}
+      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){draft=readEditorForm();drawEditorPreview();return;}
       if (e.target.matches('[data-ng-mode]')) {
         editorMode = e.target.value;
         if (editorMode === 'on' && !draft) draft = blank(editorRoot.querySelector('[data-ng-type]').value);
@@ -2166,7 +2167,7 @@
     editorRoot.addEventListener('input', function (e) {
       if(e.target.matches('[data-ng-geo-prop]')){updateGeometryProperty(e.target);return;}
       if(e.target.matches('[data-ng-field="geo-x"],[data-ng-field="geo-y"],[data-ng-field="geo-w"],[data-ng-field="geo-h"]')){updateGeometryProperty(e.target);return;}
-      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){drawEditorPreview();return;}
+      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){draft=readEditorForm();drawEditorPreview();return;}
       if ((e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) || e.target.matches('[data-ng-vertex-index], [data-ng-vertex2d-index]')) drawEditorPreview();
     });
     editorRoot.addEventListener('click', function (e) {
