@@ -484,7 +484,8 @@
       }
       netAnimateButton.textContent='Ⅱ Jeda';netAnimationFrame=window.requestAnimationFrame(step);
     });
-    netAnimateButton.textContent='▶ Lipat';
+    netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
+    netProgressInput.value=String(Math.round(netProgress));netProgressValue.textContent=Math.round(netProgress)+'%';
     netButton('↶ X','Putar sudut vertikal -15°',function(){rotateByAxis([1,0,0],-Math.PI/12);render();});
     netButton('↷ X','Putar sudut vertikal +15°',function(){rotateByAxis([1,0,0],Math.PI/12);render();});
     netButton('↶ Y','Putar sudut horizontal -15°',function(){rotateByAxis([0,1,0],-Math.PI/12);render();});
@@ -627,13 +628,16 @@
       ctx.beginPath();ctx.rect(clipX,clipY,clipW,clipH);ctx.clip();
       var hidden=Array.isArray(g.sisiTersembunyi)?g.sisiTersembunyi.map(Number):[];
       var faceItems=viewGeo.faces.map(function(face,index){var points=face.map(pt),depth=points.reduce(function(s,p){return s+p.d;},0)/points.length;return{points:points,depth:depth,index:index,source:viewGeo.faceSourceIndices[index]};}).sort(function(a,b){return a.depth-b.depth;});
+      faceItems.forEach(function(item){if(item.source>=0)netViewState.projectionFaces.push({faceIndex:item.index,sourceFaceIndex:item.source,points:item.points});});
+      viewGeo.edges.forEach(function(edge,index){var source=viewGeo.edgeSourceIndices[index];if(source>=0)netViewState.projectionEdges.push({sourceEdgeIndex:source,a:pt(edge[0]),b:pt(edge[1])});});
       faceItems.forEach(function(item){
         if(item.points.length<3||(item.source>=0&&hidden.indexOf(item.source)>=0))return;
         ctx.beginPath();ctx.moveTo(item.points[0].x,item.points[0].y);for(var i=1;i<item.points.length;i++)ctx.lineTo(item.points[i].x,item.points[i].y);ctx.closePath();
         var cutColor=g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b';
         var fill=item.source<0?cutColor:(g.warnaSisi&&validSolidColor(g.warnaSisi[item.source])?g.warnaSisi[item.source]:'#bfdbfe');
         var opacity=item.source<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.source])?Number(g.opasitasSisi[item.source]):34);
-        ctx.fillStyle=solidColorWithOpacity(fill,opacity);ctx.fill();if(item.source<0){ctx.strokeStyle=cutColor;ctx.lineWidth=2;ctx.stroke();}
+        ctx.fillStyle=solidColorWithOpacity(fill,opacity);ctx.fill();
+        if(item.source<0||item.source===netViewState.selectedSourceFace){ctx.strokeStyle=item.source<0?cutColor:'#f59e0b';ctx.lineWidth=item.source<0?2:2.5;ctx.stroke();}
       });
       viewGeo.edges.forEach(function(edge,index){
         var a=pt(edge[0]),b=pt(edge[1]),source=viewGeo.edgeSourceIndices[index];
@@ -688,6 +692,7 @@
       ctx.restore();ctx.save();ctx.strokeStyle='#d7dfeb';ctx.lineWidth=1;ctx.strokeRect(area.x+0.5,area.y+0.5,Math.max(1,area.w-1),Math.max(1,area.h-1));ctx.restore();
     }
     function drawProjectionView(w,h,mode){
+      netViewState.projectionFaces=[];netViewState.projectionEdges=[];
       ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
       if(mode==='all'){
         var gap=12,pad=12,pw=(w-pad*2-gap)/2,ph=(h-pad*2-gap)/2;
@@ -848,8 +853,9 @@
         var hidden=sourceFace>=0&&Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(sourceFace)>=0;
         var opacity=hidden?0:(isCutFace?100:(sourceFace>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[sourceFace])?Number(g.opasitasSisi[sourceFace]):32));
         ctx.fillStyle=solidColorWithOpacity(color,Math.max(0,Math.min(100,opacity)));ctx.fill();
-        ctx.lineWidth=sourceFace===netViewState.selectedFace?3:1.7;
-        ctx.strokeStyle=sourceFace===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
+        var faceSelected=panel.faceIndex===netViewState.selectedFace||sourceFace===netViewState.selectedSourceFace;
+        ctx.lineWidth=faceSelected?3:1.7;
+        ctx.strokeStyle=faceSelected?'#f59e0b':color;ctx.stroke();
       });
       // Rusuk digambar mengikuti bidang masing-masing, sehingga saat sebuah bidang
       // ditarik menjauh, rusuknya ikut bergerak dan engsel terlihat terpisah.
@@ -864,8 +870,8 @@
           var aPoint=panel.points[ei],bPoint=panel.points[(ei+1)%panel.points.length];
           ctx.beginPath();
           var sourceEdge=edgeIndex>=0?viewGeo.edgeSourceIndices[edgeIndex]:-1;
-          ctx.strokeStyle=panel.sourceFaceIndex>=0&&panel.sourceFaceIndex===netViewState.selectedFace?'#f59e0b':(panel.kind==='cut'?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(sourceEdge>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
-          ctx.lineWidth=panel.sourceFaceIndex>=0&&panel.sourceFaceIndex===netViewState.selectedFace?2.5:1.45;
+          ctx.strokeStyle=(panel.faceIndex===netViewState.selectedFace||panel.sourceFaceIndex===netViewState.selectedSourceFace)?'#f59e0b':(panel.kind==='cut'?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(sourceEdge>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
+          ctx.lineWidth=(panel.faceIndex===netViewState.selectedFace||panel.sourceFaceIndex===netViewState.selectedSourceFace)?2.5:1.45;
           ctx.moveTo(aPoint.x,aPoint.y);ctx.lineTo(bPoint.x,bPoint.y);ctx.stroke();
         }
       });
@@ -878,8 +884,19 @@
         }
         ctx.closePath();ctx.fillStyle='rgba(14,165,233,.18)';ctx.strokeStyle='#0284c7';ctx.lineWidth=1.8;ctx.fill();ctx.stroke();
       });
-      var screenPolygons=screenPanels.filter(function(panel){return panel.faceIndex>=0;}).map(function(panel){return{faceIndex:panel.faceIndex,points:panel.points};});
+      var screenPolygons=screenPanels.filter(function(panel){return panel.faceIndex>=0;}).map(function(panel){return{faceIndex:panel.faceIndex,sourceFaceIndex:panel.sourceFaceIndex,points:panel.points};});
       netViewState.screenPolygons=screenPolygons;
+      var screenEdges=[];
+      screenPanels.forEach(function(panel){
+        var source=net.polygons.filter(function(poly){return poly.faceIndex===panel.faceIndex;})[0];if(!source||!source.vertexIndices)return;
+        for(var ei=0;ei<panel.points.length;ei++){
+          var aIndex=source.vertexIndices[ei],bIndex=source.vertexIndices[(ei+1)%source.vertexIndices.length];
+          var viewEdge=viewGeo.edges.findIndex(function(edge){return(edge[0]===aIndex&&edge[1]===bIndex)||(edge[0]===bIndex&&edge[1]===aIndex);});
+          var sourceEdge=viewEdge>=0?viewGeo.edgeSourceIndices[viewEdge]:-1;
+          if(sourceEdge>=0)screenEdges.push({sourceEdgeIndex:sourceEdge,a:panel.points[ei],b:panel.points[(ei+1)%panel.points.length]});
+        }
+      });
+      netViewState.screenEdges=screenEdges;
       if(g.labelTitik!==false&&net.unfoldable&&progress<.12){
         var labelPoints={};
         screenPanels.forEach(function(panel){
@@ -1445,7 +1462,7 @@
       netControls.hidden=displayMode!=='net';
       if(displayMode==='3d')help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
       else if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
-      else help.textContent='Geser untuk menggeser proyeksi · scroll untuk zoom · gunakan tombol putar untuk mengatur orientasi.';
+      else help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
       render();
     });
     function pointInPolygon(point,polygon){
@@ -1457,12 +1474,28 @@
       }
       return inside;
     }
-    function hitNetFace(x,y){
-      for(var i=netViewState.screenPolygons.length-1;i>=0;i--){
-        var poly=netViewState.screenPolygons[i];
-        if(poly.faceIndex>=0&&pointInPolygon({x:x,y:y},poly.points))return poly.faceIndex;
-      }
-      return -1;
+    function hitNetFaceInfo(x,y){
+      for(var i=netViewState.screenPolygons.length-1;i>=0;i--){var poly=netViewState.screenPolygons[i];if(poly.faceIndex>=0&&pointInPolygon({x:x,y:y},poly.points))return{faceIndex:poly.faceIndex,sourceFaceIndex:poly.sourceFaceIndex};}
+      return null;
+    }
+    function hitProjectionFace(x,y){
+      for(var i=netViewState.projectionFaces.length-1;i>=0;i--){var item=netViewState.projectionFaces[i];if(pointInPolygon({x:x,y:y},item.points))return item;}
+      return null;
+    }
+    function distanceToScreenSegment(point,a,b){
+      var dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy,t=l2?Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.y-a.y)*dy)/l2)):0;
+      return Math.hypot(point.x-(a.x+t*dx),point.y-(a.y+t*dy));
+    }
+    function hitScreenEdge(x,y,edges){
+      var best=null,bestDistance=8,point={x:x,y:y};
+      (edges||[]).forEach(function(edge){var d=distanceToScreenSegment(point,edge.a,edge.b);if(d<bestDistance){bestDistance=d;best=edge;}});
+      return best;
+    }
+    function selectEditorComponent(kind,index){
+      if(!editorPreview||!editorRoot||!Number.isInteger(index)||index<0)return;
+      var selector=editorRoot.querySelector(kind==='face'?'[data-ng-solid-face-select]':'[data-ng-solid-edge-select]');
+      if(!selector||Number(selector.value)===index)return;
+      selector.value=String(index);selector.dispatchEvent(new Event('change',{bubbles:true}));
     }
     canvas.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
@@ -1470,9 +1503,15 @@
         dragging={id:e.pointerId,last:pointerToTrackball(e.clientX,e.clientY)};
       }else{
         var rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
-        var hit=displayMode==='net'?hitNetFace(x,y):-1;
-        netViewState.selectedFace=hit;
-        netDrag={id:e.pointerId,mode:displayMode==='net'&&e.shiftKey&&hit>=0?'face':(displayMode==='net'&&!e.altKey?'rotate':'pan'),faceIndex:hit,last:e.pointerType==='mouse'&&displayMode==='net'&&!e.altKey?pointerToTrackball(e.clientX,e.clientY):null,lastX:e.clientX,lastY:e.clientY};
+        var faceHit=displayMode==='net'?(function(){for(var i=netViewState.screenPolygons.length-1;i>=0;i--){var p=netViewState.screenPolygons[i];if(p.faceIndex>=0&&pointInPolygon({x:x,y:y},p.points))return{faceIndex:p.faceIndex,sourceFaceIndex:p.sourceFaceIndex};}return null;})():hitProjectionFace(x,y);
+        var localFace=faceHit?faceHit.faceIndex:-1,sourceFace=faceHit?faceHit.sourceFaceIndex:-1;
+        var edgeHit=hitScreenEdge(x,y,displayMode==='net'?netViewState.screenEdges:netViewState.projectionEdges);
+        netViewState.selectedFace=displayMode==='net'?localFace:-1;netViewState.selectedSourceFace=sourceFace;
+        netViewState.selectedSourceEdge=edgeHit?edgeHit.sourceEdgeIndex:-1;
+        netDrag={id:e.pointerId,mode:displayMode==='net'&&e.shiftKey&&localFace>=0?'face':(displayMode==='net'&&!e.altKey?'rotate':'pan'),
+          faceIndex:localFace,sourceFaceIndex:sourceFace,sourceEdgeIndex:edgeHit?edgeHit.sourceEdgeIndex:-1,
+          last:e.pointerType==='mouse'&&displayMode==='net'&&!e.altKey?pointerToTrackball(e.clientX,e.clientY):null,
+          lastX:e.clientX,lastY:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};
       }
       try{canvas.setPointerCapture(e.pointerId);}catch(err){}
       render();e.preventDefault();
@@ -1484,6 +1523,7 @@
       }else{
         if(!netDrag||netDrag.id!==e.pointerId)return;
         var dx=e.clientX-netDrag.lastX,dy=e.clientY-netDrag.lastY;
+        if(Math.hypot(e.clientX-netDrag.startX,e.clientY-netDrag.startY)>3)netDrag.moved=true;
         if(netDrag.mode==='face'&&netDrag.faceIndex>=0){
           var offset=netViewState.faceOffsets[netDrag.faceIndex]||[0,0];
           netViewState.faceOffsets[netDrag.faceIndex]=[offset[0]+dx,offset[1]+dy];
@@ -1498,7 +1538,14 @@
     });
     function stop(e){
       if(dragging&&(!e||e.pointerId==null||e.pointerId===dragging.id))dragging=null;
-      if(netDrag&&(!e||e.pointerId==null||e.pointerId===netDrag.id))netDrag=null;
+      if(netDrag&&(!e||e.pointerId==null||e.pointerId===netDrag.id)){
+        var completed=netDrag;netDrag=null;
+        if(!completed.moved){
+          if(completed.sourceFaceIndex>=0)selectEditorComponent('face',completed.sourceFaceIndex);
+          else if(completed.sourceEdgeIndex>=0)selectEditorComponent('edge',completed.sourceEdgeIndex);
+          else if(editorPreview)persistEditorViewState();
+        }else if(editorPreview)persistEditorViewState();
+      }
     }
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
     function resetRotation(){rotation=initialRotation.slice();render();}
