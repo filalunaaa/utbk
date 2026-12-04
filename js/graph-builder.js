@@ -296,6 +296,63 @@
     return {vertices:v,edges:edges,faces:faces};
   }
 
+
+  // Shared edited geometry for projection and net modes, including manual cuts.
+  function makeEditedSolidGeometry(base,g){
+    var cut=g.potongan||{},active=!!cut.aktif;
+    if(!active)return{vertices:base.vertices,edges:base.edges,faces:base.faces,
+      faceSourceIndices:base.faces.map(function(_,i){return i;}),edgeSourceIndices:base.edges.map(function(_,i){return i;})};
+    var normal=solidCutNormal(cut.arah,cut.kemiringan),offset=Number(cut.posisi)||0,keepPositive=cut.sisi!=='negatif';
+    function signedDistance(p){return p[0]*normal[0]+p[1]*normal[1]+p[2]*normal[2]-offset;}
+    function kept(p){var d=signedDistance(p);return keepPositive?d>=-1e-8:d<=1e-8;}
+    function intersect(a,b,da,db){var den=da-db,t=Math.abs(den)<1e-12?.5:da/den;t=Math.max(0,Math.min(1,t));return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+    function close(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<1e-7;}
+    function pointOnSegment(p,a,b){
+      var ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],ap=[p[0]-a[0],p[1]-a[1],p[2]-a[2]],l2=ab[0]*ab[0]+ab[1]*ab[1]+ab[2]*ab[2];
+      if(l2<1e-14)return close(p,a);var t=(ap[0]*ab[0]+ap[1]*ab[1]+ap[2]*ab[2])/l2;
+      if(t< -1e-7||t>1+1e-7)return false;return close(p,[a[0]+t*ab[0],a[1]+t*ab[1],a[2]+t*ab[2]]);
+    }
+    function sourceEdgeForSegment(a,b,face){
+      for(var i=0;i<face.length;i++){
+        var ia=face[i],ib=face[(i+1)%face.length],pa=base.vertices[ia],pb=base.vertices[ib];
+        if(pointOnSegment(a,pa,pb)&&pointOnSegment(b,pa,pb)){
+          for(var ei=0;ei<base.edges.length;ei++){var e=base.edges[ei];if((e[0]===ia&&e[1]===ib)||(e[0]===ib&&e[1]===ia))return ei;}
+        }
+      }return -1;
+    }
+    var out={vertices:[],edges:[],faces:[],faceSourceIndices:[],edgeSourceIndices:[]},vertexMap=Object.create(null),edgeMap=Object.create(null),section=[];
+    function addVertex(p){
+      var key=p.map(function(x){return Math.round(x*1e7);}).join(',');if(vertexMap[key]!=null)return vertexMap[key];
+      var i=out.vertices.length;out.vertices.push(p.slice());vertexMap[key]=i;
+      if(Math.abs(signedDistance(p))<1e-6&&!section.some(function(q){return close(q,p);}))section.push(p.slice());return i;
+    }
+    function addEdge(a,b,source){
+      if(a===b)return;var key=a<b?a+':'+b:b+':'+a;
+      if(edgeMap[key]!=null){var ix=edgeMap[key];if(out.edgeSourceIndices[ix]<0&&source>=0)out.edgeSourceIndices[ix]=source;return;}
+      edgeMap[key]=out.edges.length;out.edges.push([a,b]);out.edgeSourceIndices.push(source==null?-1:source);
+    }
+    base.faces.forEach(function(face,faceIndex){
+      if(!Array.isArray(face)||face.length<3)return;
+      var input=face.map(function(i){return base.vertices[i];}),clipped=[];
+      for(var i=0;i<input.length;i++){
+        var a=input[i],b=input[(i+input.length-1)%input.length],da=signedDistance(a),db=signedDistance(b),ia=kept(a),ib=kept(b);
+        if(ia){if(!ib)clipped.push(intersect(b,a,db,da));clipped.push(a);}else if(ib)clipped.push(intersect(b,a,db,da));
+      }
+      var ids=[];clipped.forEach(function(p){var id=addVertex(p);if(!ids.length||ids[ids.length-1]!==id)ids.push(id);});
+      if(ids.length>2&&ids[0]===ids[ids.length-1])ids.pop();if(ids.length<3)return;
+      out.faces.push(ids);out.faceSourceIndices.push(faceIndex);
+      for(var ei=0;ei<ids.length;ei++){var ia=ids[ei],ib=ids[(ei+1)%ids.length];addEdge(ia,ib,sourceEdgeForSegment(out.vertices[ia],out.vertices[ib],face));}
+    });
+    if(section.length>=3){
+      var center=[0,0,0];section.forEach(function(p){center[0]+=p[0]/section.length;center[1]+=p[1]/section.length;center[2]+=p[2]/section.length;});
+      var ref=Math.abs(normal[2])<.9?[0,0,1]:[0,1,0],u=[normal[1]*ref[2]-normal[2]*ref[1],normal[2]*ref[0]-normal[0]*ref[2],normal[0]*ref[1]-normal[1]*ref[0]];
+      var ul=Math.hypot(u[0],u[1],u[2])||1;u=u.map(function(x){return x/ul;});var v=[normal[1]*u[2]-normal[2]*u[1],normal[2]*u[0]-normal[0]*u[2],normal[0]*u[1]-normal[1]*u[0]];
+      section.sort(function(a,b){function angle(p){var d=[p[0]-center[0],p[1]-center[1],p[2]-center[2]];return Math.atan2(d[0]*v[0]+d[1]*v[1]+d[2]*v[2],d[0]*u[0]+d[1]*u[1]+d[2]*u[2]);}return angle(a)-angle(b);});
+      var cap=section.map(addVertex);if(cap.length>=3){out.faces.push(cap);out.faceSourceIndices.push(-1);for(var ci=0;ci<cap.length;ci++)addEdge(cap[ci],cap[(ci+1)%cap.length],-1);}
+    }
+    return out;
+  }
+
   function solidVertexNames(g, count){
     var custom=Array.isArray(g.namaTitik)?g.namaTitik:[];
     return Array.from({length:count},function(_,i){
@@ -378,7 +435,7 @@
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
-    var geo=solidGeometry(g),dragging=null;
+    var geo=solidGeometry(g),viewGeo=makeEditedSolidGeometry(geo,g),dragging=null;
     var displayMode='3d';
     var netViewState={zoom:1,panX:0,panY:0,selectedFace:-1,faceOffsets:{},screenPolygons:[]};
     var netProgress=100,netAnimationFrame=0,netDrag=null;
@@ -443,7 +500,8 @@
     function netShapeData(){
       var data={polygons:[],circles:[],parents:[],message:'',unfoldable:true},b=g.bentuk;
       function addPolygon(points,kind,faceIndex,vertexIndices,parentInfo){
-        data.polygons.push({points:points,kind:kind||'side',faceIndex:faceIndex==null?-1:faceIndex,vertexIndices:vertexIndices||null,parentInfo:parentInfo||null});
+        var sourceFace=vertexIndices&&faceIndex!=null&&faceIndex>=0?(viewGeo.faceSourceIndices[faceIndex]==null?faceIndex:viewGeo.faceSourceIndices[faceIndex]):-1;
+        data.polygons.push({points:points,kind:kind||'side',faceIndex:faceIndex==null?-1:faceIndex,sourceFaceIndex:sourceFace,vertexIndices:vertexIndices||null,parentInfo:parentInfo||null});
       }
       function addCircle(x,y,r,kind){data.circles.push({x:x,y:y,r:r,kind:kind||'base'});}
       function distance(a,c){return Math.hypot(a[0]-c[0],a[1]-c[1],(a[2]||0)-(c[2]||0));}
@@ -451,6 +509,8 @@
         data.message='Bola tidak memiliki jaring-jaring datar yang tepat tanpa distorsi.';
         data.unfoldable=false;return data;
       }
+      if(b==='tabung'&&g.potongan&&g.potongan.aktif){data.message='Jaring-jaring potongan tabung miring belum dapat dibentangkan secara eksak. Proyeksi dan model 3D tetap mengikuti hasil potongan.';data.unfoldable=false;return data;}
+      if(b==='kerucut'&&g.potongan&&g.potongan.aktif){data.message='Jaring-jaring potongan kerucut belum dapat dibentangkan secara eksak. Proyeksi dan model 3D tetap mengikuti hasil potongan.';data.unfoldable=false;return data;}
       if(b==='tabung'){
         var r=Number(g.jariJari)||1,h=Number(g.tinggi)||1,circumference=2*Math.PI*r;
         addPolygon([[0,0],[circumference,0],[circumference,h],[0,h]],'side',0,null);
@@ -467,10 +527,10 @@
         addPolygon(sector,'side',0,null);addCircle(slant*1.6,0,coneR,'base');
         data.unfoldable=false;return data;
       }
-      var faces=geo.faces.filter(function(face){return Array.isArray(face)&&face.length>=3;});
+      var faces=viewGeo.faces.filter(function(face){return Array.isArray(face)&&face.length>=3;});
       if(!faces.length){data.message='Jaring-jaring tidak tersedia untuk bangun ini.';data.unfoldable=false;return data;}
       function localFace(face){
-        var origin=geo.vertices[face[0]],p1=geo.vertices[face[1]],u=[p1[0]-origin[0],p1[1]-origin[1],p1[2]-origin[2]];
+        var origin=viewGeo.vertices[face[0]],p1=geo.vertices[face[1]],u=[p1[0]-origin[0],p1[1]-origin[1],p1[2]-origin[2]];
         var ul=Math.hypot(u[0],u[1],u[2])||1;u=u.map(function(v){return v/ul;});
         var normal=null;
         for(var i=2;i<face.length;i++){
@@ -538,61 +598,76 @@
       }
       return data;
     }
+
     function drawProjectionPanel(area,mode,title){
-      var maps={
-        front:{x:0,y:2,depth:1,sign:-1},back:{x:0,y:2,depth:1,sign:1},
-        right:{x:1,y:2,depth:0,sign:1},left:{x:1,y:2,depth:0,sign:-1},
-        top:{x:0,y:1,depth:2,sign:1},bottom:{x:0,y:1,depth:2,sign:-1}
-      };
-      var map=maps[mode],projected=geo.vertices.map(function(v){
-        return{x:v[map.x],y:v[map.y],d:v[map.depth]*map.sign};
-      });
+      var maps={front:{x:0,y:2,depth:1,sign:-1},back:{x:0,y:2,depth:1,sign:1},right:{x:1,y:2,depth:0,sign:1},left:{x:1,y:2,depth:0,sign:-1},top:{x:0,y:1,depth:2,sign:1},bottom:{x:0,y:1,depth:2,sign:-1}};
+      var map=maps[mode],projected=viewGeo.vertices.map(function(v){return{x:v[map.x],y:v[map.y],d:v[map.depth]*map.sign};});
       var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
       projected.forEach(function(p){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
-      if(!Number.isFinite(minX)||!Number.isFinite(maxX)){return;}
-      var pad=34,topPad=42,availableW=Math.max(20,area.w-pad*2),availableH=Math.max(20,area.h-topPad-pad);
-      var spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY),baseScale=Math.min(availableW/spanX,availableH/spanY),scale=baseScale*netViewState.zoom;
+      if(!Number.isFinite(minX)||!Number.isFinite(maxX))return;
+      var pad=34,topPad=42,availableW=Math.max(20,area.w-pad*2),availableH=Math.max(20,area.h-topPad-pad),spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY);
+      var scale=Math.min(availableW/spanX,availableH/spanY)*netViewState.zoom;
       var ox=area.x+area.w/2+netViewState.panX-(minX+maxX)/2*scale,oy=area.y+topPad+availableH/2+netViewState.panY+(minY+maxY)/2*scale;
       function pt(index){var p=projected[index];return{x:ox+p.x*scale,y:oy-p.y*scale,d:p.d};}
-      ctx.save();
-      ctx.fillStyle='#172b4d';ctx.font='bold 14px Arial';ctx.textAlign='center';
-      ctx.fillText(title,area.x+area.w/2,area.y+22);
-      // Setiap tampak memiliki viewport terpisah. Zoom boleh melewati batas
-      // panel untuk melihat detail, tetapi gambar tidak boleh masuk ke panel lain.
+      function projectPoint(p){return{x:ox+p[map.x]*scale,y:oy-p[map.y]*scale,d:p[map.depth]*map.sign};}
+      function insideCut(p){
+        var cut=g.potongan||{};if(!cut.aktif)return true;var n=solidCutNormal(cut.arah,cut.kemiringan),d=p[0]*n[0]+p[1]*n[1]+p[2]*n[2]-(Number(cut.posisi)||0);
+        return cut.sisi==='negatif'?d<=1e-7:d>=-1e-7;
+      }
+      ctx.save();ctx.fillStyle='#172b4d';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText(title,area.x+area.w/2,area.y+22);
       var clipX=area.x+4,clipY=area.y+31,clipW=Math.max(1,area.w-8),clipH=Math.max(1,area.h-35);
       ctx.beginPath();ctx.rect(clipX,clipY,clipW,clipH);ctx.clip();
-      var faceItems=geo.faces.map(function(face,index){
-        var points=face.map(pt),depth=points.reduce(function(sum,p){return sum+p.d;},0)/points.length;
-        return{points:points,depth:depth,index:index};
-      }).sort(function(a,c){return a.depth-c.depth;});
+      var hidden=Array.isArray(g.sisiTersembunyi)?g.sisiTersembunyi.map(Number):[];
+      var faceItems=viewGeo.faces.map(function(face,index){var points=face.map(pt),depth=points.reduce(function(s,p){return s+p.d;},0)/points.length;return{points:points,depth:depth,index:index,source:viewGeo.faceSourceIndices[index]};}).sort(function(a,b){return a.depth-b.depth;});
       faceItems.forEach(function(item){
-        if(item.points.length<3)return;
-        ctx.beginPath();ctx.moveTo(item.points[0].x,item.points[0].y);
-        for(var i=1;i<item.points.length;i++)ctx.lineTo(item.points[i].x,item.points[i].y);
-        ctx.closePath();
-        var fill=g.warnaSisi&&validSolidColor(g.warnaSisi[item.index])?g.warnaSisi[item.index]:'#bfdbfe';
-        var opacity=g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.index])?Number(g.opasitasSisi[item.index]):34;
-        ctx.fillStyle=solidColorWithOpacity(fill,Math.min(42,opacity));ctx.fill();
+        if(item.points.length<3||(item.source>=0&&hidden.indexOf(item.source)>=0))return;
+        ctx.beginPath();ctx.moveTo(item.points[0].x,item.points[0].y);for(var i=1;i<item.points.length;i++)ctx.lineTo(item.points[i].x,item.points[i].y);ctx.closePath();
+        var cutColor=g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b';
+        var fill=item.source<0?cutColor:(g.warnaSisi&&validSolidColor(g.warnaSisi[item.source])?g.warnaSisi[item.source]:'#bfdbfe');
+        var opacity=item.source<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.source])?Number(g.opasitasSisi[item.source]):34);
+        ctx.fillStyle=solidColorWithOpacity(fill,opacity);ctx.fill();if(item.source<0){ctx.strokeStyle=cutColor;ctx.lineWidth=2;ctx.stroke();}
       });
-      geo.edges.forEach(function(edge){
-        var a=pt(edge[0]),b=pt(edge[1]);
-        ctx.beginPath();ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[geo.edges.indexOf(edge)])?g.warnaRusuk[geo.edges.indexOf(edge)]:'#2456a6';
-        ctx.lineWidth=1.7;ctx.setLineDash((a.d+b.d)/2<0?[5,4]:[]);
-        ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      viewGeo.edges.forEach(function(edge,index){
+        var a=pt(edge[0]),b=pt(edge[1]),source=viewGeo.edgeSourceIndices[index];
+        ctx.beginPath();ctx.strokeStyle=source<0?(g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b'):(g.warnaRusuk&&validSolidColor(g.warnaRusuk[source])?g.warnaRusuk[source]:'#2456a6');
+        ctx.lineWidth=source<0?2:1.7;ctx.setLineDash((a.d+b.d)/2<0?[5,4]:[]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
       });
       ctx.setLineDash([]);
-      if(g.labelTitik!==false&&Array.isArray(g.namaTitik)){
-        projected.forEach(function(p,index){
-          var q=pt(index),name=String(g.namaTitik[index]||String.fromCharCode(65+index));
-          if(index>45||!name)return;
-          ctx.fillStyle='#102a43';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText(name,q.x+8,q.y-8);
+      if(g.labelTitik!==false){
+        var names=solidVertexNames(g,geo.vertices.length);
+        viewGeo.vertices.forEach(function(v,index){
+          var source=-1;for(var i=0;i<geo.vertices.length;i++)if(Math.hypot(v[0]-geo.vertices[i][0],v[1]-geo.vertices[i][1],v[2]-geo.vertices[i][2])<1e-7){source=i;break;}
+          if(source<0||!insideCut(v))return;var q=pt(index),name=String(names[source]||'');if(!name)return;
+          ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.strokeText(name,q.x+8,q.y-8);ctx.fillStyle='#102a43';ctx.fillText(name,q.x+8,q.y-8);
         });
       }
-      ctx.restore();
-      // Bingkai viewport digambar di atas clipping agar batas tiap tampak jelas.
-      ctx.save();ctx.strokeStyle='#d7dfeb';ctx.lineWidth=1;
-      ctx.strokeRect(area.x+0.5,area.y+0.5,Math.max(1,area.w-1),Math.max(1,area.h-1));
-      ctx.restore();
+      (Array.isArray(g.titikBantu3D)?g.titikBantu3D:[]).forEach(function(point){
+        var p=[Number(point.x),Number(point.y),Number(point.z)];if(!p.every(Number.isFinite)||!insideCut(p))return;var q=projectPoint(p);
+        ctx.beginPath();ctx.arc(q.x,q.y,3.5,0,Math.PI*2);ctx.fillStyle='#dc2626';ctx.fill();
+        if(point.nama){ctx.font='bold 11px Arial';ctx.textAlign='left';ctx.fillStyle='#991b1b';ctx.fillText(String(point.nama),q.x+6,q.y-6);}
+      });
+      (Array.isArray(g.dimensiCerdas)?g.dimensiCerdas:[]).forEach(function(dimension){
+        if(!dimension||dimension.tampil===false)return;
+        var a=resolveSolidMeasurePoint(dimension.a,g,geo),b=resolveSolidMeasurePoint(dimension.b,g,geo),cc=dimension.jenis==='sudut'?resolveSolidMeasurePoint(dimension.c,g,geo):null;
+        if(!a||!b||(dimension.jenis==='sudut'&&!cc)||!insideCut(a.point)||!insideCut(b.point)||(cc&&!insideCut(cc.point)))return;
+        var pa=projectPoint(a.point),pb=projectPoint(b.point),color=validSolidColor(dimension.warna)?dimension.warna:'#0f172a',label=String(dimension.label||'').trim();
+        ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);
+        if(dimension.jenis==='sudut'&&cc){
+          var pc=projectPoint(cc.point);ctx.moveTo(pb.x,pb.y);ctx.lineTo(pc.x,pc.y);ctx.stroke();
+          var va=a.point.map(function(v,i){return v-b.point[i];}),vc=cc.point.map(function(v,i){return v-b.point[i];}),la=Math.hypot(va[0],va[1],va[2]),lc=Math.hypot(vc[0],vc[1],vc[2]);
+          var angle=Math.acos(Math.max(-1,Math.min(1,(va[0]*vc[0]+va[1]*vc[1]+va[2]*vc[2])/((la||1)*(lc||1)))))*180/Math.PI;
+          var aa=Math.atan2(pa.y-pb.y,pa.x-pb.x),ac=Math.atan2(pc.y-pb.y,pc.x-pb.x),delta=ac-aa;while(delta>Math.PI)delta-=Math.PI*2;while(delta<-Math.PI)delta+=Math.PI*2;
+          ctx.beginPath();ctx.arc(pb.x,pb.y,15,aa,aa+delta,delta<0);ctx.stroke();ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText((label?label+' = ':'')+formatSolidMeasure(angle)+'°',pb.x+24*Math.cos(aa+delta/2),pb.y+24*Math.sin(aa+delta/2));
+        }else{
+          ctx.stroke();var distance=Math.hypot(a.point[0]-b.point[0],a.point[1]-b.point[1],a.point[2]-b.point[2]),suffix=String(dimension.satuan||''),value=(label?label+' = ':'')+formatSolidMeasure(distance)+(suffix?' '+suffix:'');
+          ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(value,(pa.x+pb.x)/2,(pa.y+pb.y)/2-7);ctx.fillStyle=color;ctx.fillText(value,(pa.x+pb.x)/2,(pa.y+pb.y)/2-7);
+        }ctx.restore();
+      });
+      (Array.isArray(g.garisBantu3D)?g.garisBantu3D:[]).forEach(function(line){
+        if(!line||!Array.isArray(line.dari)||!Array.isArray(line.ke)||!line.dari.concat(line.ke).every(function(v){return Number.isFinite(Number(v));})||!insideCut(line.dari)||!insideCut(line.ke))return;
+        var a=projectPoint(line.dari),b=projectPoint(line.ke);ctx.save();ctx.strokeStyle=validSolidColor(line.warna)?line.warna:'#475569';ctx.lineWidth=Number(line.tebal)||1.5;ctx.setLineDash(line.putusPutus===false?[]:[5,4]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+      });
+      ctx.restore();ctx.save();ctx.strokeStyle='#d7dfeb';ctx.lineWidth=1;ctx.strokeRect(area.x+0.5,area.y+0.5,Math.max(1,area.w-1),Math.max(1,area.h-1));ctx.restore();
     }
     function drawProjectionView(w,h,mode){
       ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
@@ -631,13 +706,13 @@
         return[r[1],r[2],r[3]];
       }
       var solidCenter=[0,0,0];
-      geo.vertices.forEach(function(vertex){solidCenter=add(solidCenter,vertex.map(function(value){return value/Math.max(1,geo.vertices.length);}));});
+      viewGeo.vertices.forEach(function(vertex){solidCenter=add(solidCenter,vertex.map(function(value){return value/Math.max(1,viewGeo.vertices.length);}));});
       function faceNormal(face){
         if(!face||face.length<3)return[0,0,1];
-        var origin=geo.vertices[face[0]],normal=[0,0,0],faceCenter=[0,0,0];
-        face.forEach(function(index){faceCenter=add(faceCenter,geo.vertices[index].map(function(value){return value/face.length;}));});
+        var origin=viewGeo.vertices[face[0]],normal=[0,0,0],faceCenter=[0,0,0];
+        face.forEach(function(index){faceCenter=add(faceCenter,viewGeo.vertices[index].map(function(value){return value/face.length;}));});
         for(var i=1;i<face.length-1;i++){
-          var a=sub(geo.vertices[face[i]],origin),b=sub(geo.vertices[face[i+1]],origin);
+          var a=sub(viewGeo.vertices[face[i]],origin),b=sub(viewGeo.vertices[face[i+1]],origin);
           normal=cross(a,b);
           if(Math.hypot(normal[0],normal[1],normal[2])>1e-8)break;
         }
@@ -649,7 +724,7 @@
       function applyTransform(transform,point){
         return add(rotateVector(transform.q,point),transform.t);
       }
-      var faces=geo.faces;
+      var faces=viewGeo.faces;
       function buildHingeTransforms(unfoldAmount){
         var result={};
         if(net.unfoldable&&net.polygons.length&&net.polygons[0].vertexIndices){
@@ -660,7 +735,7 @@
             var parentIndex=pending.shift(),parentTransform=result[parentIndex];
             net.parents.forEach(function(info,childIndex){
               if(!info||info.parent!==parentIndex||result[childIndex])return;
-              var hingeA=geo.vertices[info.hinge[0]],hingeB=geo.vertices[info.hinge[1]];
+              var hingeA=viewGeo.vertices[info.hinge[0]],hingeB=viewGeo.vertices[info.hinge[1]];
               var worldA=applyTransform(parentTransform,hingeA),worldB=applyTransform(parentTransform,hingeB);
               var axis=unit(sub(worldB,worldA));
               var parentNormal=rotateVector(parentTransform.q,faceNormal(faces[parentIndex]));
@@ -687,12 +762,12 @@
       net.polygons.forEach(function(poly){
         if(poly.vertexIndices&&poly.faceIndex>=0){
           var transform=transforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
-          var points=poly.vertexIndices.map(function(index){return applyTransform(transform,geo.vertices[index]);});
-          panels.push({faceIndex:poly.faceIndex,kind:poly.kind,points:points,vertexIndices:poly.vertexIndices});
+          var points=poly.vertexIndices.map(function(index){return applyTransform(transform,viewGeo.vertices[index]);});
+          panels.push({faceIndex:poly.faceIndex,sourceFaceIndex:poly.sourceFaceIndex,kind:poly.kind,points:points,vertexIndices:poly.vertexIndices});
           points.forEach(function(point){worldPoints.push(point);});
         }else{
           var points=poly.points.map(function(point){return[point[0],point[1],0];});
-          panels.push({faceIndex:poly.faceIndex,kind:poly.kind,points:points});
+          panels.push({faceIndex:poly.faceIndex,sourceFaceIndex:poly.sourceFaceIndex,kind:poly.kind,points:points});
           points.forEach(function(point){worldPoints.push(point);});
         }
       });
@@ -711,11 +786,11 @@
           if(!poly.vertexIndices||poly.faceIndex<0)return;
           var frameTransform=frameTransforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
           poly.vertexIndices.forEach(function(index){
-            framePoints.push(applyTransform(frameTransform,geo.vertices[index]));
+            framePoints.push(applyTransform(frameTransform,viewGeo.vertices[index]));
           });
         });
         // Sertakan bangun utuh agar muat pada ukuran kamera yang sama saat progress 0%.
-        geo.vertices.forEach(function(vertex){framePoints.push(vertex);});
+        viewGeo.vertices.forEach(function(vertex){framePoints.push(vertex);});
       }else{
         framePoints=worldPoints.slice();
       }
@@ -740,7 +815,7 @@
       var screenPanels=panels.map(function(panel){
         var offset=netViewState.faceOffsets[panel.faceIndex]||[0,0];
         var points=panel.points.map(function(point){return project(point,offset);});
-        return{faceIndex:panel.faceIndex,kind:panel.kind,points:points,
+        return{faceIndex:panel.faceIndex,sourceFaceIndex:panel.sourceFaceIndex,kind:panel.kind,points:points,
           depth:points.reduce(function(sum,p){return sum+p.depth;},0)/points.length};
       }).sort(function(a,b){return a.depth-b.depth;});
       ctx.font='bold 14px Arial';ctx.fillStyle='#172b4d';ctx.textAlign='center';
@@ -750,12 +825,13 @@
         ctx.beginPath();ctx.moveTo(panel.points[0].x,panel.points[0].y);
         for(var i=1;i<panel.points.length;i++)ctx.lineTo(panel.points[i].x,panel.points[i].y);
         ctx.closePath();
-        var faceIndex=panel.faceIndex,custom=faceIndex>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[faceIndex])?g.warnaSisi[faceIndex]:null;
-        var color=custom||(panel.kind==='base'?'#0ea5e9':'#2563eb');
-        var opacity=faceIndex>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[faceIndex])?Number(g.opasitasSisi[faceIndex]):32;
+        var faceIndex=panel.faceIndex,sourceFace=panel.sourceFaceIndex,custom=sourceFace>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[sourceFace])?g.warnaSisi[sourceFace]:null;
+        var color=sourceFace<0?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(custom||(panel.kind==='base'?'#0ea5e9':'#2563eb'));
+        var hidden=sourceFace>=0&&Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(sourceFace)>=0;
+        var opacity=hidden?0:(sourceFace<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[sourceFace])?Number(g.opasitasSisi[sourceFace]):32));
         ctx.fillStyle=solidColorWithOpacity(color,Math.max(16,Math.min(55,opacity)));ctx.fill();
-        ctx.lineWidth=faceIndex===netViewState.selectedFace?3:1.7;
-        ctx.strokeStyle=faceIndex===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
+        ctx.lineWidth=sourceFace===netViewState.selectedFace?3:1.7;
+        ctx.strokeStyle=sourceFace===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
       });
       // Rusuk digambar mengikuti bidang masing-masing, sehingga saat sebuah bidang
       // ditarik menjauh, rusuknya ikut bergerak dan engsel terlihat terpisah.
@@ -764,14 +840,14 @@
         if(!source||!source.vertexIndices)return;
         for(var ei=0;ei<panel.points.length;ei++){
           var aIndex=source.vertexIndices[ei],bIndex=source.vertexIndices[(ei+1)%source.vertexIndices.length];
-          var edgeIndex=geo.edges.findIndex(function(edge){
+          var edgeIndex=viewGeo.edges.findIndex(function(edge){
             return(edge[0]===aIndex&&edge[1]===bIndex)||(edge[0]===bIndex&&edge[1]===aIndex);
           });
           var aPoint=panel.points[ei],bPoint=panel.points[(ei+1)%panel.points.length];
           ctx.beginPath();
-          ctx.strokeStyle=panel.faceIndex===netViewState.selectedFace?'#f59e0b':
-            (edgeIndex>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:'#2456a6');
-          ctx.lineWidth=panel.faceIndex===netViewState.selectedFace?2.5:1.45;
+          var sourceEdge=edgeIndex>=0?viewGeo.edgeSourceIndices[edgeIndex]:-1;
+          ctx.strokeStyle=panel.sourceFaceIndex===netViewState.selectedFace?'#f59e0b':(sourceEdge<0?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
+          ctx.lineWidth=panel.sourceFaceIndex===netViewState.selectedFace?2.5:1.45;
           ctx.moveTo(aPoint.x,aPoint.y);ctx.lineTo(bPoint.x,bPoint.y);ctx.stroke();
         }
       });
@@ -786,7 +862,7 @@
       });
       var screenPolygons=screenPanels.filter(function(panel){return panel.faceIndex>=0;}).map(function(panel){return{faceIndex:panel.faceIndex,points:panel.points};});
       netViewState.screenPolygons=screenPolygons;
-      if(g.labelTitik!==false&&Array.isArray(g.namaTitik)&&net.unfoldable&&progress<.12){
+      if(g.labelTitik!==false&&net.unfoldable&&progress<.12){
         var labelPoints={};
         screenPanels.forEach(function(panel){
           var poly=net.polygons.filter(function(p){return p.faceIndex===panel.faceIndex;})[0];
@@ -794,10 +870,50 @@
           poly.vertexIndices.forEach(function(vertexIndex,i){if(!labelPoints[vertexIndex])labelPoints[vertexIndex]=panel.points[i];});
         });
         Object.keys(labelPoints).forEach(function(key){
-          var index=Number(key),p=labelPoints[key],label=String(g.namaTitik[index]||String.fromCharCode(65+index));
+          var index=Number(key),p=labelPoints[key],label=String((g.namaTitik&&g.namaTitik[index])||String.fromCharCode(65+index));
           if(label){ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillStyle='#102a43';ctx.fillText(label,p.x+8,p.y-8);}
         });
       }
+      
+      // Smart Dimension ikut dipetakan ke bidang tempat titik asal berada.
+      function faceForNetPoint(point){
+        for(var fi=0;fi<viewGeo.faces.length;fi++){
+          var face=viewGeo.faces[fi];if(!face||face.length<3)continue;
+          var origin=viewGeo.vertices[face[0]],a=viewGeo.vertices[face[1]],b=viewGeo.vertices[face[2]];
+          var u=sub(a,origin),v=sub(b,origin),normal=cross(u,v),nl=Math.hypot(normal[0],normal[1],normal[2])||1;
+          var delta=sub(point,origin),plane=Math.abs(dot(delta,normal))/nl;
+          if(plane<1e-5){
+            if(face.some(function(index){var p=viewGeo.vertices[index];return Math.hypot(p[0]-point[0],p[1]-point[1],p[2]-point[2])<1e-6;}))return fi;
+            // Helper point on a face is accepted when it lies within the face's coordinate bounds.
+            var xs=face.map(function(index){return viewGeo.vertices[index][0];}),ys=face.map(function(index){return viewGeo.vertices[index][1];}),zs=face.map(function(index){return viewGeo.vertices[index][2];});
+            if(point[0]>=Math.min.apply(Math,xs)-1e-6&&point[0]<=Math.max.apply(Math,xs)+1e-6&&point[1]>=Math.min.apply(Math,ys)-1e-6&&point[1]<=Math.max.apply(Math,ys)+1e-6&&point[2]>=Math.min.apply(Math,zs)-1e-6&&point[2]<=Math.max.apply(Math,zs)+1e-6)return fi;
+          }
+        }return -1;
+      }
+      function unfoldMeasurePoint(point){
+        var faceIndex=faceForNetPoint(point);if(faceIndex<0)return null;
+        var transform=transforms[faceIndex]||{q:[1,0,0,0],t:[0,0,0]};return project(applyTransform(transform,point));
+      }
+      (Array.isArray(g.dimensiCerdas)?g.dimensiCerdas:[]).forEach(function(dimension){
+        if(!dimension||dimension.tampil===false)return;
+        var a=resolveSolidMeasurePoint(dimension.a,g,geo),b=resolveSolidMeasurePoint(dimension.b,g,geo),cc=dimension.jenis==='sudut'?resolveSolidMeasurePoint(dimension.c,g,geo):null;
+        if(!a||!b||(dimension.jenis==='sudut'&&!cc))return;
+        var cut=g.potongan||{};
+        function isKept(p){if(!cut.aktif)return true;var n=solidCutNormal(cut.arah,cut.kemiringan),d=p[0]*n[0]+p[1]*n[1]+p[2]*n[2]-(Number(cut.posisi)||0);return cut.sisi==='negatif'?d<=1e-7:d>=-1e-7;}
+        if(!isKept(a.point)||!isKept(b.point)||(cc&&!isKept(cc.point)))return;
+        var pa=unfoldMeasurePoint(a.point),pb=unfoldMeasurePoint(b.point),pc=cc?unfoldMeasurePoint(cc.point):null;if(!pa||!pb||(cc&&!pc))return;
+        var color=validSolidColor(dimension.warna)?dimension.warna:'#0f172a',label=String(dimension.label||'').trim();
+        ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);
+        if(cc&&pc){
+          ctx.moveTo(pb.x,pb.y);ctx.lineTo(pc.x,pc.y);ctx.stroke();
+          var va=a.point.map(function(v,i){return v-b.point[i];}),vc=cc.point.map(function(v,i){return v-b.point[i];}),la=Math.hypot(va[0],va[1],va[2]),lc=Math.hypot(vc[0],vc[1],vc[2]);
+          var angle=Math.acos(Math.max(-1,Math.min(1,(va[0]*vc[0]+va[1]*vc[1]+va[2]*vc[2])/((la||1)*(lc||1)))))*180/Math.PI;
+          var text=(label?label+' = ':'')+formatSolidMeasure(angle)+'°';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText(text,(pa.x+pb.x+pc.x)/3,(pa.y+pb.y+pc.y)/3-8);
+        }else{
+          ctx.stroke();var dist=Math.hypot(a.point[0]-b.point[0],a.point[1]-b.point[1],a.point[2]-b.point[2]),suffix=String(dimension.satuan||''),text=(label?label+' = ':'')+formatSolidMeasure(dist)+(suffix?' '+suffix:'');
+          ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(text,(pa.x+pb.x)/2,(pa.y+pb.y)/2-7);ctx.fillStyle=color;ctx.fillText(text,(pa.x+pb.x)/2,(pa.y+pb.y)/2-7);
+        }ctx.restore();
+      });
       if(netViewState.selectedFace>=0){
         ctx.fillStyle='#92400e';ctx.font='bold 12px Arial';ctx.textAlign='left';
         ctx.fillText('Bidang terpilih: '+(netViewState.selectedFace+1),12,42);
