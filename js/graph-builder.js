@@ -449,7 +449,9 @@
         return data;
       }
       if(isPyramid){
-        var baseFace=geo.faces.slice().sort(function(a,c){return c.length-a.length;})[0];
+        var baseFace=b==='limas_segitiga'
+          ?geo.faces.filter(function(face){return face.every(function(index){return index<3;});})[0]
+          :geo.faces.slice().sort(function(a,c){return c.length-a.length;})[0];
         if(!baseFace||baseFace.length<3||geo.vertices.length<baseFace.length+1){
           data.message='Jaring-jaring belum tersedia untuk konfigurasi limas ini.';return data;
         }
