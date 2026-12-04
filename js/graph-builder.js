@@ -530,11 +530,11 @@
       var faces=viewGeo.faces.filter(function(face){return Array.isArray(face)&&face.length>=3;});
       if(!faces.length){data.message='Jaring-jaring tidak tersedia untuk bangun ini.';data.unfoldable=false;return data;}
       function localFace(face){
-        var origin=viewGeo.vertices[face[0]],p1=geo.vertices[face[1]],u=[p1[0]-origin[0],p1[1]-origin[1],p1[2]-origin[2]];
+        var origin=viewGeo.vertices[face[0]],p1=viewGeo.vertices[face[1]],u=[p1[0]-origin[0],p1[1]-origin[1],p1[2]-origin[2]];
         var ul=Math.hypot(u[0],u[1],u[2])||1;u=u.map(function(v){return v/ul;});
         var normal=null;
         for(var i=2;i<face.length;i++){
-          var p=geo.vertices[face[i]],v=[p[0]-origin[0],p[1]-origin[1],p[2]-origin[2]];
+          var p=viewGeo.vertices[face[i]],v=[p[0]-origin[0],p[1]-origin[1],p[2]-origin[2]];
           var cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
           var length=Math.hypot(cross[0],cross[1],cross[2]);
           if(length>1e-8){normal=cross.map(function(value){return value/length;});break;}
@@ -542,7 +542,7 @@
         if(!normal)return null;
         var vAxis=[normal[1]*u[2]-normal[2]*u[1],normal[2]*u[0]-normal[0]*u[2],normal[0]*u[1]-normal[1]*u[0]];
         var points=face.map(function(index){
-          var p=geo.vertices[index],d=[p[0]-origin[0],p[1]-origin[1],p[2]-origin[2]];
+          var p=viewGeo.vertices[index],d=[p[0]-origin[0],p[1]-origin[1],p[2]-origin[2]];
           return[d[0]*u[0]+d[1]*u[1]+d[2]*u[2],d[0]*vAxis[0]+d[1]*vAxis[1]+d[2]*vAxis[2]];
         });
         return{face:face,points:points};
@@ -829,7 +829,7 @@
         var color=sourceFace<0?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(custom||(panel.kind==='base'?'#0ea5e9':'#2563eb'));
         var hidden=sourceFace>=0&&Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(sourceFace)>=0;
         var opacity=hidden?0:(sourceFace<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[sourceFace])?Number(g.opasitasSisi[sourceFace]):32));
-        ctx.fillStyle=solidColorWithOpacity(color,Math.max(16,Math.min(55,opacity)));ctx.fill();
+        ctx.fillStyle=solidColorWithOpacity(color,Math.max(0,Math.min(100,opacity)));ctx.fill();
         ctx.lineWidth=sourceFace===netViewState.selectedFace?3:1.7;
         ctx.strokeStyle=sourceFace===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
       });
