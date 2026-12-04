@@ -620,15 +620,21 @@
         var r=quaternionMultiply(quaternionMultiply(q,[0,p[0],p[1],p[2]]),[q[0],-q[1],-q[2],-q[3]]);
         return[r[1],r[2],r[3]];
       }
+      var solidCenter=[0,0,0];
+      geo.vertices.forEach(function(vertex){solidCenter=add(solidCenter,vertex.map(function(value){return value/Math.max(1,geo.vertices.length);}));});
       function faceNormal(face){
         if(!face||face.length<3)return[0,0,1];
-        var origin=geo.vertices[face[0]],normal=[0,0,0];
+        var origin=geo.vertices[face[0]],normal=[0,0,0],faceCenter=[0,0,0];
+        face.forEach(function(index){faceCenter=add(faceCenter,geo.vertices[index].map(function(value){return value/face.length;}));});
         for(var i=1;i<face.length-1;i++){
           var a=sub(geo.vertices[face[i]],origin),b=sub(geo.vertices[face[i+1]],origin);
           normal=cross(a,b);
-          if(Math.hypot(normal[0],normal[1],normal[2])>1e-8)return unit(normal);
+          if(Math.hypot(normal[0],normal[1],normal[2])>1e-8)break;
         }
-        return[0,0,1];
+        normal=unit(normal);
+        // Pastikan normal mengarah keluar dari pusat bangun, terlepas dari urutan vertex.
+        if(dot(normal,sub(faceCenter,solidCenter))<0)normal=normal.map(function(value){return-value;});
+        return normal;
       }
       function applyTransform(transform,point){
         return add(rotateVector(transform.q,point),transform.t);
@@ -647,6 +653,7 @@
             var axis=unit(sub(worldB,worldA));
             var parentNormal=rotateVector(parentTransform.q,faceNormal(faces[parentIndex]));
             var childNormal=rotateVector(parentTransform.q,faceNormal(faces[childIndex]));
+            // Saat dibentangkan, sisi luar kedua bidang harus menghadap arah yang sama.
             var sine=dot(axis,cross(childNormal,parentNormal));
             var cosine=Math.max(-1,Math.min(1,dot(childNormal,parentNormal)));
             var foldAngle=Math.atan2(sine,cosine);
@@ -663,7 +670,7 @@
         if(poly.vertexIndices&&poly.faceIndex>=0){
           var transform=transforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
           var points=poly.vertexIndices.map(function(index){return applyTransform(transform,geo.vertices[index]);});
-          panels.push({faceIndex:poly.faceIndex,kind:poly.kind,points:points});
+          panels.push({faceIndex:poly.faceIndex,kind:poly.kind,points:points,vertexIndices:poly.vertexIndices});
           points.forEach(function(point){worldPoints.push(point);});
         }else{
           var points=poly.points.map(function(point){return[point[0],point[1],0];});
@@ -708,23 +715,24 @@
         ctx.lineWidth=faceIndex===netViewState.selectedFace?3:1.7;
         ctx.strokeStyle=faceIndex===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
       });
-      if(net.unfoldable&&geo.edges.length){
-        geo.edges.forEach(function(edge,edgeIndex){
-          var aWorld=null,bWorld=null;
-          for(var pi=0;pi<net.polygons.length;pi++){
-            var poly=net.polygons[pi],face=poly.vertexIndices;
-            if(!face||face.indexOf(edge[0])<0||face.indexOf(edge[1])<0)continue;
-            var transform=transforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
-            aWorld=applyTransform(transform,geo.vertices[edge[0]]);
-            bWorld=applyTransform(transform,geo.vertices[edge[1]]);
-            break;
-          }
-          if(!aWorld||!bWorld)return;
-          var a=project(aWorld),b=project(bWorld);
-          ctx.beginPath();ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:'#2456a6';
-          ctx.lineWidth=1.5;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-        });
-      }
+      // Rusuk digambar mengikuti bidang masing-masing, sehingga saat sebuah bidang
+      // ditarik menjauh, rusuknya ikut bergerak dan engsel terlihat terpisah.
+      screenPanels.forEach(function(panel){
+        var source=net.polygons.filter(function(poly){return poly.faceIndex===panel.faceIndex;})[0];
+        if(!source||!source.vertexIndices)return;
+        for(var ei=0;ei<panel.points.length;ei++){
+          var aIndex=source.vertexIndices[ei],bIndex=source.vertexIndices[(ei+1)%source.vertexIndices.length];
+          var edgeIndex=geo.edges.findIndex(function(edge){
+            return(edge[0]===aIndex&&edge[1]===bIndex)||(edge[0]===bIndex&&edge[1]===aIndex);
+          });
+          var aPoint=panel.points[ei],bPoint=panel.points[(ei+1)%panel.points.length];
+          ctx.beginPath();
+          ctx.strokeStyle=panel.faceIndex===netViewState.selectedFace?'#f59e0b':
+            (edgeIndex>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:'#2456a6');
+          ctx.lineWidth=panel.faceIndex===netViewState.selectedFace?2.5:1.45;
+          ctx.moveTo(aPoint.x,aPoint.y);ctx.lineTo(bPoint.x,bPoint.y);ctx.stroke();
+        }
+      });
       circleItems.forEach(function(item){
         var centerPoint=project(item.center),radiusScreen=item.r*scale;
         var steps=64;ctx.beginPath();
