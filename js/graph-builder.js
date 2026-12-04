@@ -380,7 +380,7 @@
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
     var geo=solidGeometry(g),dragging=null;
     var displayMode='3d';
-    var netViewState={zoom:1,panX:0,panY:0,rotation:0,selectedFace:-1,faceOffsets:{},screenPolygons:[]};
+    var netViewState={zoom:1,panX:0,panY:0,selectedFace:-1,faceOffsets:{},screenPolygons:[]};
     var netProgress=100,netAnimationFrame=0,netDrag=null;
     var viewSelect=document.createElement('select');
     viewSelect.className='input btn btn-secondary btn-kecil';
@@ -421,8 +421,10 @@
       netAnimateButton.textContent='Ⅱ Jeda';netAnimationFrame=window.requestAnimationFrame(step);
     });
     netAnimateButton.textContent='▶ Lipat';
-    netButton('↶ 15°','Putar jaring-jaring ke kiri',function(){netViewState.rotation-=Math.PI/12;render();});
-    netButton('↷ 15°','Putar jaring-jaring ke kanan',function(){netViewState.rotation+=Math.PI/12;render();});
+    netButton('↶ X','Putar sudut vertikal -15°',function(){rotateByAxis([1,0,0],-Math.PI/12);render();});
+    netButton('↷ X','Putar sudut vertikal +15°',function(){rotateByAxis([1,0,0],Math.PI/12);render();});
+    netButton('↶ Y','Putar sudut horizontal -15°',function(){rotateByAxis([0,1,0],-Math.PI/12);render();});
+    netButton('↷ Y','Putar sudut horizontal +15°',function(){rotateByAxis([0,1,0],Math.PI/12);render();});
     netButton('−','Perkecil tampilan',function(){netViewState.zoom=Math.max(.35,netViewState.zoom/1.2);render();});
     netButton('+','Perbesar tampilan',function(){netViewState.zoom=Math.min(4,netViewState.zoom*1.2);render();});
     netControls.appendChild(netControlTitle);netControls.appendChild(netProgressLabel);netControls.appendChild(netControlButtons);toolbar.appendChild(netControls);
@@ -434,14 +436,14 @@
       stopNetAnimation();netProgress=Number(netProgressInput.value)||0;netProgressValue.textContent=netProgress+'%';netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';render();
     });
     function resetNetView(){
-      stopNetAnimation();netViewState.zoom=1;netViewState.panX=0;netViewState.panY=0;netViewState.rotation=0;
+      stopNetAnimation();netViewState.zoom=1;netViewState.panX=0;netViewState.panY=0;rotation=initialRotation.slice();
       netViewState.selectedFace=-1;netViewState.faceOffsets={};netProgress=100;
       netProgressInput.value='100';netProgressValue.textContent='100%';netAnimateButton.textContent='▶ Lipat';render();
     }
     function netShapeData(){
-      var data={polygons:[],circles:[],message:'',unfoldable:true},b=g.bentuk;
-      function addPolygon(points,kind,faceIndex,vertexIndices){
-        data.polygons.push({points:points,kind:kind||'side',faceIndex:faceIndex==null?-1:faceIndex,vertexIndices:vertexIndices||null});
+      var data={polygons:[],circles:[],parents:[],message:'',unfoldable:true},b=g.bentuk;
+      function addPolygon(points,kind,faceIndex,vertexIndices,parentInfo){
+        data.polygons.push({points:points,kind:kind||'side',faceIndex:faceIndex==null?-1:faceIndex,vertexIndices:vertexIndices||null,parentInfo:parentInfo||null});
       }
       function addCircle(x,y,r,kind){data.circles.push({x:x,y:y,r:r,kind:kind||'base'});}
       function distance(a,c){return Math.hypot(a[0]-c[0],a[1]-c[1],(a[2]||0)-(c[2]||0));}
@@ -513,6 +515,7 @@
           var parentSide=targetVector[0]*(parentCenter[1]-targetA[1])-targetVector[1]*(parentCenter[0]-targetA[0]);
           var sourceSide=sourceVector[0]*(childCenter[1]-sourceA[1])-sourceVector[1]*(childCenter[0]-sourceA[0]);
           var perpendicularSign=parentSide*sourceSide>=0?-1:1;
+          data.parents[childIndex]={parent:parentIndex,hinge:shared.slice()};
           placed[childIndex]=local[childIndex].points.map(function(p){
             var dx=p[0]-sourceA[0],dy=p[1]-sourceA[1];
             var along=dx*sourceUnit[0]+dy*sourceUnit[1],perpendicular=(sourceVector[0]*dy-sourceVector[1]*dx)/sourceLength;
@@ -526,7 +529,7 @@
       }
       for(var fi=0;fi<faces.length;fi++){
         if(!placed[fi])continue;
-        addPolygon(placed[fi],fi===root?'base':'side',fi,faces[fi].slice());
+        addPolygon(placed[fi],fi===root?'base':'side',fi,faces[fi].slice(),data.parents[fi]||null);
       }
       if(data.polygons.length!==faces.length){
         data.message='Sebagian bidang tidak terhubung. Periksa geometri bangun ruang.';
@@ -599,68 +602,157 @@
       var net=netShapeData();
       netProgressInput.disabled=!net.unfoldable;
       netAnimateButton.disabled=!net.unfoldable;
-      netProgressLabel.title=net.unfoldable?'Geser untuk membuka atau melipat bangun.':'Bangun ini memakai jaring-jaring selimut khusus; animasi lipat tidak tersedia.';
+      netProgressLabel.title=net.unfoldable?'Geser slider untuk melihat setiap bidang berputar pada rusuk engsel.':'Bangun ini memakai jaring-jaring selimut khusus; animasi engsel poliedron tidak tersedia.';
       if(net.message){
         ctx.fillStyle='#334155';ctx.font='bold 14px Arial';ctx.textAlign='center';
         ctx.fillText(net.message,w/2,h/2-5);
         if(g.bentuk==='bola')ctx.fillText('Gunakan proyeksi atau tampilan 3D untuk mempelajari permukaannya.',w/2,h/2+20);
         ctx.restore();netViewState.screenPolygons=[];return;
       }
-      var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-      net.polygons.forEach(function(poly){poly.points.forEach(function(p){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);});});
-      net.circles.forEach(function(c){minX=Math.min(minX,c.x-c.r);maxX=Math.max(maxX,c.x+c.r);minY=Math.min(minY,c.y-c.r);maxY=Math.max(maxY,c.y+c.r);});
-      var spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY);
-      var baseScale=Math.min((w-88)/spanX,(h-88)/spanY);
-      if(!Number.isFinite(baseScale)||baseScale<=0){ctx.restore();return;}
-      var center=[(minX+maxX)/2,(minY+maxY)/2],scale=baseScale*netViewState.zoom;
-      var cos=Math.cos(netViewState.rotation),sin=Math.sin(netViewState.rotation);
-      function transform(p,offset){
-        var dx=p[0]-center[0],dy=p[1]-center[1];
-        var rx=dx*cos-dy*sin,ry=dx*sin+dy*cos;
-        return{x:w/2+netViewState.panX+rx*scale+(offset?offset[0]:0),
-          y:h/2+netViewState.panY-ry*scale+(offset?offset[1]:0)};
+      var progress=net.unfoldable?netProgress/100:1;
+      function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+      function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+      function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+      function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+      function unit(a){var length=Math.hypot(a[0],a[1],a[2])||1;return a.map(function(v){return v/length;});}
+      function rotateVector(q,p){
+        var r=quaternionMultiply(quaternionMultiply(q,[0,p[0],p[1],p[2]]),[q[0],-q[1],-q[2],-q[3]]);
+        return[r[1],r[2],r[3]];
       }
-      function startPoint(index){
-        var v=geo.vertices[index];
-        return[v[0]-.55*v[1],v[2]+.25*(v[0]+v[1])];
+      function faceNormal(face){
+        if(!face||face.length<3)return[0,0,1];
+        var origin=geo.vertices[face[0]],normal=[0,0,0];
+        for(var i=1;i<face.length-1;i++){
+          var a=sub(geo.vertices[face[i]],origin),b=sub(geo.vertices[face[i+1]],origin);
+          normal=cross(a,b);
+          if(Math.hypot(normal[0],normal[1],normal[2])>1e-8)return unit(normal);
+        }
+        return[0,0,1];
       }
-      var progress=netProgress/100,screenPolygons=[];
-      ctx.font='bold 14px Arial';ctx.fillStyle='#172b4d';ctx.textAlign='center';
-      ctx.fillText('Jaring-jaring bangun ruang',w/2,20);
-      net.polygons.forEach(function(poly,index){
-        if(!poly.points.length)return;
-        var positions=poly.points.map(function(p,i){
-          if(poly.vertexIndices&&poly.vertexIndices[i]!=null){
-            var initial=startPoint(poly.vertexIndices[i]);
-            return[initial[0]+(p[0]-initial[0])*progress,initial[1]+(p[1]-initial[1])*progress];
-          }
-          return p;
-        });
-        var offset=netViewState.faceOffsets[poly.faceIndex]||[0,0];
-        var points=positions.map(function(p){return transform(p,offset);});
-        ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
-        for(var i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
-        ctx.closePath();
-        var custom=poly.faceIndex>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[poly.faceIndex])?g.warnaSisi[poly.faceIndex]:null;
-        var color=custom|| (poly.kind==='base'?'#0ea5e9':'#2563eb');
-        var opacity=poly.faceIndex>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[poly.faceIndex])?Number(g.opasitasSisi[poly.faceIndex]):20;
-        ctx.fillStyle=solidColorWithOpacity(color,Math.max(12,Math.min(45,opacity)));ctx.fill();
-        ctx.lineWidth=poly.faceIndex===netViewState.selectedFace?3:1.8;
-        ctx.strokeStyle=poly.faceIndex===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
-        screenPolygons.push({faceIndex:poly.faceIndex,points:points});
+      function applyTransform(transform,point){
+        return add(rotateVector(transform.q,point),transform.t);
+      }
+      var transforms={},faces=geo.faces;
+      if(net.unfoldable&&net.polygons.length&&net.polygons[0].vertexIndices){
+        var root=net.rootFace,rootTransform={q:[1,0,0,0],t:[0,0,0]};
+        transforms[root]=rootTransform;
+        var pending=[root],guard=0;
+        while(pending.length&&guard++<faces.length*faces.length){
+          var parentIndex=pending.shift(),parentTransform=transforms[parentIndex];
+          net.parents.forEach(function(info,childIndex){
+            if(!info||info.parent!==parentIndex||transforms[childIndex])return;
+            var hingeA=geo.vertices[info.hinge[0]],hingeB=geo.vertices[info.hinge[1]];
+            var worldA=applyTransform(parentTransform,hingeA),worldB=applyTransform(parentTransform,hingeB);
+            var axis=unit(sub(worldB,worldA));
+            var parentNormal=rotateVector(parentTransform.q,faceNormal(faces[parentIndex]));
+            var childNormal=rotateVector(parentTransform.q,faceNormal(faces[childIndex]));
+            var sine=dot(axis,cross(childNormal,parentNormal));
+            var cosine=Math.max(-1,Math.min(1,dot(childNormal,parentNormal)));
+            var foldAngle=Math.atan2(sine,cosine);
+            var hingeRotation=quaternionFromAxisAngle(axis,foldAngle*progress);
+            var childQ=normalizeQuaternion(quaternionMultiply(hingeRotation,parentTransform.q));
+            var childT=add(rotateVector(hingeRotation,sub(parentTransform.t,worldA)),worldA);
+            transforms[childIndex]={q:childQ,t:childT};
+            pending.push(childIndex);
+          });
+        }
+      }
+      var panels=[],worldPoints=[],circleItems=[];
+      net.polygons.forEach(function(poly){
+        if(poly.vertexIndices&&poly.faceIndex>=0){
+          var transform=transforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
+          var points=poly.vertexIndices.map(function(index){return applyTransform(transform,geo.vertices[index]);});
+          panels.push({faceIndex:poly.faceIndex,kind:poly.kind,points:points});
+          points.forEach(function(point){worldPoints.push(point);});
+        }else{
+          var points=poly.points.map(function(point){return[point[0],point[1],0];});
+          panels.push({faceIndex:poly.faceIndex,kind:poly.kind,points:points});
+          points.forEach(function(point){worldPoints.push(point);});
+        }
       });
       net.circles.forEach(function(circleItem){
-        var centerPoint=transform([circleItem.x,circleItem.y]),radius=circleItem.r*scale;
-        ctx.beginPath();ctx.arc(centerPoint.x,centerPoint.y,radius,0,Math.PI*2);
-        ctx.fillStyle='rgba(14,165,233,.18)';ctx.strokeStyle='#0284c7';ctx.lineWidth=1.8;ctx.fill();ctx.stroke();
+        var center=[circleItem.x,circleItem.y,0];circleItems.push({center:center,r:circleItem.r});
+        worldPoints.push([center[0]-circleItem.r,center[1],0],[center[0]+circleItem.r,center[1],0],
+          [center[0],center[1]-circleItem.r,0],[center[0],center[1]+circleItem.r,0]);
       });
+      if(!worldPoints.length){ctx.restore();return;}
+      var center=[0,0,0];
+      worldPoints.forEach(function(point){center[0]+=point[0]/worldPoints.length;center[1]+=point[1]/worldPoints.length;center[2]+=point[2]/worldPoints.length;});
+      var radius=0;
+      worldPoints.forEach(function(point){radius=Math.max(radius,Math.hypot(point[0]-center[0],point[1]-center[1],point[2]-center[2]));});
+      radius=Math.max(.001,radius);
+      var scale=Math.min((w-92)/(2*radius),(h-100)/(2*radius))*.88*netViewState.zoom;
+      function project(point,screenOffset){
+        var local=sub(point,center),view=rotateVector(rotation,local);
+        return{x:w/2+netViewState.panX+view[0]*scale+(screenOffset?screenOffset[0]:0),
+          y:h/2+netViewState.panY-view[1]*scale+(screenOffset?screenOffset[1]:0),depth:view[2]};
+      }
+      var screenPanels=panels.map(function(panel){
+        var offset=netViewState.faceOffsets[panel.faceIndex]||[0,0];
+        var points=panel.points.map(function(point){return project(point,offset);});
+        return{faceIndex:panel.faceIndex,kind:panel.kind,points:points,
+          depth:points.reduce(function(sum,p){return sum+p.depth;},0)/points.length};
+      }).sort(function(a,b){return a.depth-b.depth;});
+      ctx.font='bold 14px Arial';ctx.fillStyle='#172b4d';ctx.textAlign='center';
+      ctx.fillText(progress<=.01?'Bangun ruang utuh':(progress>=.99?'Jaring-jaring terbentang':'Proses pembentangan jaring-jaring'),w/2,20);
+      screenPanels.forEach(function(panel){
+        if(panel.points.length<3)return;
+        ctx.beginPath();ctx.moveTo(panel.points[0].x,panel.points[0].y);
+        for(var i=1;i<panel.points.length;i++)ctx.lineTo(panel.points[i].x,panel.points[i].y);
+        ctx.closePath();
+        var faceIndex=panel.faceIndex,custom=faceIndex>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[faceIndex])?g.warnaSisi[faceIndex]:null;
+        var color=custom||(panel.kind==='base'?'#0ea5e9':'#2563eb');
+        var opacity=faceIndex>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[faceIndex])?Number(g.opasitasSisi[faceIndex]):32;
+        ctx.fillStyle=solidColorWithOpacity(color,Math.max(16,Math.min(55,opacity)));ctx.fill();
+        ctx.lineWidth=faceIndex===netViewState.selectedFace?3:1.7;
+        ctx.strokeStyle=faceIndex===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
+      });
+      if(net.unfoldable&&geo.edges.length){
+        geo.edges.forEach(function(edge,edgeIndex){
+          var aWorld=null,bWorld=null;
+          for(var pi=0;pi<net.polygons.length;pi++){
+            var poly=net.polygons[pi],face=poly.vertexIndices;
+            if(!face||face.indexOf(edge[0])<0||face.indexOf(edge[1])<0)continue;
+            var transform=transforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
+            aWorld=applyTransform(transform,geo.vertices[edge[0]]);
+            bWorld=applyTransform(transform,geo.vertices[edge[1]]);
+            break;
+          }
+          if(!aWorld||!bWorld)return;
+          var a=project(aWorld),b=project(bWorld);
+          ctx.beginPath();ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:'#2456a6';
+          ctx.lineWidth=1.5;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        });
+      }
+      circleItems.forEach(function(item){
+        var centerPoint=project(item.center),radiusScreen=item.r*scale;
+        var steps=64;ctx.beginPath();
+        for(var i=0;i<=steps;i++){
+          var angle=Math.PI*2*i/steps,p=project([item.center[0]+item.r*Math.cos(angle),item.center[1]+item.r*Math.sin(angle),0]);
+          if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+        }
+        ctx.closePath();ctx.fillStyle='rgba(14,165,233,.18)';ctx.strokeStyle='#0284c7';ctx.lineWidth=1.8;ctx.fill();ctx.stroke();
+      });
+      var screenPolygons=screenPanels.filter(function(panel){return panel.faceIndex>=0;}).map(function(panel){return{faceIndex:panel.faceIndex,points:panel.points};});
       netViewState.screenPolygons=screenPolygons;
+      if(g.labelTitik!==false&&Array.isArray(g.namaTitik)&&net.unfoldable&&progress<.12){
+        var labelPoints={};
+        screenPanels.forEach(function(panel){
+          var poly=net.polygons.filter(function(p){return p.faceIndex===panel.faceIndex;})[0];
+          if(!poly||!poly.vertexIndices)return;
+          poly.vertexIndices.forEach(function(vertexIndex,i){if(!labelPoints[vertexIndex])labelPoints[vertexIndex]=panel.points[i];});
+        });
+        Object.keys(labelPoints).forEach(function(key){
+          var index=Number(key),p=labelPoints[key],label=String(g.namaTitik[index]||String.fromCharCode(65+index));
+          if(label){ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillStyle='#102a43';ctx.fillText(label,p.x+8,p.y-8);}
+        });
+      }
       if(netViewState.selectedFace>=0){
         ctx.fillStyle='#92400e';ctx.font='bold 12px Arial';ctx.textAlign='left';
         ctx.fillText('Bidang terpilih: '+(netViewState.selectedFace+1),12,42);
       }
       ctx.fillStyle='#64748b';ctx.font='11px Arial';ctx.textAlign='center';
-      ctx.fillText(net.unfoldable?'Geser: pindah · Alt + geser: putar · Shift + geser bidang: pisahkan · Scroll: zoom':'Geser: pindah · Alt + geser: putar · Scroll: zoom',w/2,h-12);
+      ctx.fillText(net.unfoldable?'Drag: rotasi 3D bebas · Alt + drag: geser · Shift + drag bidang: pisahkan · Scroll: zoom':'Drag: rotasi 3D bebas · Alt + drag: geser · Scroll: zoom',w/2,h-12);
       ctx.restore();
     }
     // Orientasi disimpan sebagai quaternion agar rotasi bebas tidak terkunci pada
@@ -1147,7 +1239,7 @@
       displayMode=viewSelect.value;canvas.setAttribute('data-view',displayMode);canvas.style.cursor='grab';
       netControls.hidden=displayMode!=='net';
       if(displayMode==='3d')help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
-      else if(displayMode==='net')help.textContent='Jaring-jaring: geser untuk memindahkan · Alt + geser untuk memutar bebas · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
+      else if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
       else help.textContent='Geser untuk menggeser proyeksi · scroll untuk zoom · gunakan tombol putar untuk mengatur orientasi.';
       render();
     });
@@ -1175,7 +1267,7 @@
         var rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
         var hit=displayMode==='net'?hitNetFace(x,y):-1;
         netViewState.selectedFace=hit;
-        netDrag={id:e.pointerId,mode:displayMode==='net'&&e.altKey?'rotate':(displayMode==='net'&&e.shiftKey&&hit>=0?'face':'pan'),faceIndex:hit,lastX:e.clientX,lastY:e.clientY};
+        netDrag={id:e.pointerId,mode:displayMode==='net'&&e.shiftKey&&hit>=0?'face':(displayMode==='net'&&!e.altKey?'rotate':'pan'),faceIndex:hit,last:e.pointerType==='mouse'&&displayMode==='net'&&!e.altKey?pointerToTrackball(e.clientX,e.clientY):null,lastX:e.clientX,lastY:e.clientY};
       }
       try{canvas.setPointerCapture(e.pointerId);}catch(err){}
       render();e.preventDefault();
@@ -1191,7 +1283,9 @@
           var offset=netViewState.faceOffsets[netDrag.faceIndex]||[0,0];
           netViewState.faceOffsets[netDrag.faceIndex]=[offset[0]+dx,offset[1]+dy];
         }else if(netDrag.mode==='rotate'){
-          netViewState.rotation+=dx*.012;
+          var nextTrackball=pointerToTrackball(e.clientX,e.clientY);
+          if(netDrag.last)applyTrackballDelta(netDrag.last,nextTrackball);
+          netDrag.last=nextTrackball;
         }else{netViewState.panX+=dx;netViewState.panY+=dy;}
         netDrag.lastX=e.clientX;netDrag.lastY=e.clientY;
       }
