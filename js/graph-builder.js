@@ -504,6 +504,8 @@
     netControls.hidden=displayMode!=='net';
     if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
     else if(displayMode!=='3d')help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
+    canvas.setAttribute('data-view',displayMode);canvas.style.cursor='grab';
+    if(editorPreview)help.textContent+=' Mode yang aktif saat disimpan akan menjadi tampilan awal siswa.';
     function stopNetAnimation(){
       if(netAnimationFrame){window.cancelAnimationFrame(netAnimationFrame);netAnimationFrame=0;}
       if(netAnimateButton)netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
@@ -1475,6 +1477,7 @@
       if(displayMode==='3d')help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
       else if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
       else help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
+      if(editorPreview)help.textContent+=' Mode yang aktif saat disimpan akan menjadi tampilan awal siswa.';
       render();
     });
     function pointInPolygon(point,polygon){
