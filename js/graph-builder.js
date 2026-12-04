@@ -554,7 +554,13 @@
       var spanX=Math.max(.001,maxX-minX),spanY=Math.max(.001,maxY-minY),baseScale=Math.min(availableW/spanX,availableH/spanY),scale=baseScale*netViewState.zoom;
       var ox=area.x+area.w/2+netViewState.panX-(minX+maxX)/2*scale,oy=area.y+topPad+availableH/2+netViewState.panY+(minY+maxY)/2*scale;
       function pt(index){var p=projected[index];return{x:ox+p.x*scale,y:oy-p.y*scale,d:p.d};}
-      ctx.save();ctx.fillStyle='#172b4d';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText(title,area.x+area.w/2,area.y+22);
+      ctx.save();
+      ctx.fillStyle='#172b4d';ctx.font='bold 14px Arial';ctx.textAlign='center';
+      ctx.fillText(title,area.x+area.w/2,area.y+22);
+      // Setiap tampak memiliki viewport terpisah. Zoom boleh melewati batas
+      // panel untuk melihat detail, tetapi gambar tidak boleh masuk ke panel lain.
+      var clipX=area.x+4,clipY=area.y+31,clipW=Math.max(1,area.w-8),clipH=Math.max(1,area.h-35);
+      ctx.beginPath();ctx.rect(clipX,clipY,clipW,clipH);ctx.clip();
       var faceItems=geo.faces.map(function(face,index){
         var points=face.map(pt),depth=points.reduce(function(sum,p){return sum+p.d;},0)/points.length;
         return{points:points,depth:depth,index:index};
@@ -582,6 +588,10 @@
           ctx.fillStyle='#102a43';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText(name,q.x+8,q.y-8);
         });
       }
+      ctx.restore();
+      // Bingkai viewport digambar di atas clipping agar batas tiap tampak jelas.
+      ctx.save();ctx.strokeStyle='#d7dfeb';ctx.lineWidth=1;
+      ctx.strokeRect(area.x+0.5,area.y+0.5,Math.max(1,area.w-1),Math.max(1,area.h-1));
       ctx.restore();
     }
     function drawProjectionView(w,h,mode){
