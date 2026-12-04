@@ -494,6 +494,7 @@
       var local=faces.map(localFace),root=0;
       for(var ri=1;ri<faces.length;ri++)if(faces[ri].length>faces[root].length)root=ri;
       var placed={},queue=[];
+      data.rootFace=root;data.parents[root]=null;
       if(!local[root]){data.message='Bidang bangun tidak dapat dibentangkan.';data.unfoldable=false;return data;}
       placed[root]=local[root].points.map(function(p){return p.slice();});queue.push(root);
       while(queue.length){
