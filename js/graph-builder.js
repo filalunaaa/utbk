@@ -3270,10 +3270,12 @@
       if (!b) return;
       var action = b.getAttribute('data-ng-action'), index = Number(b.getAttribute('data-index'));
       if (action === 'enable') {
+        if (!draft) solidEditorViewMemory=null;
         editorMode = 'on';
         if (!draft) draft = blank(editorRoot.querySelector('[data-ng-type]').value);
         renderEditor();
       } else if (action === 'delete') {
+        solidEditorViewMemory=null;
         editorMode = 'off'; draft = null; renderEditor();
       } else if (action === 'reset') {
         solidEditorViewMemory=null;
