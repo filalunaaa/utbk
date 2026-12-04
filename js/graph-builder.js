@@ -266,7 +266,7 @@
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
     var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';
     var help=document.createElement('span');help.className='ng-solid-help';
-    help.textContent='Geser objek untuk memutar · Gunakan sentuhan di layar ponsel';
+    help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
     var resetButton=document.createElement('button');resetButton.type='button';
     resetButton.className='btn btn-secondary btn-kecil';resetButton.setAttribute('data-solid-reset','');
     resetButton.textContent='Atur ulang sudut';
@@ -277,7 +277,62 @@
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
-    var geo=solidGeometry(g),yaw=0.68,pitch=-0.46,dragging=null;
+    var geo=solidGeometry(g),dragging=null;
+    // Orientasi disimpan sebagai quaternion agar rotasi bebas tidak terkunci pada
+    // batas pitch dan tidak mengalami gimbal lock.
+    function quaternionMultiply(a,b){
+      return [
+        a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],
+        a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],
+        a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],
+        a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]
+      ];
+    }
+    function normalizeQuaternion(q){
+      var length=Math.hypot(q[0],q[1],q[2],q[3])||1;
+      return q.map(function(value){return value/length;});
+    }
+    function quaternionFromAxisAngle(axis,angle){
+      var half=angle/2,s=Math.sin(half);
+      return [Math.cos(half),axis[0]*s,axis[1]*s,axis[2]*s];
+    }
+    var initialRotation=normalizeQuaternion(quaternionMultiply(
+      quaternionFromAxisAngle([1,0,0],-.46),
+      quaternionFromAxisAngle([0,0,1],.68)
+    ));
+    var rotation=initialRotation.slice();
+    function rotateByAxis(axis,angle){
+      rotation=normalizeQuaternion(quaternionMultiply(quaternionFromAxisAngle(axis,angle),rotation));
+    }
+    function pointerToTrackball(clientX,clientY){
+      var rect=canvas.getBoundingClientRect();
+      var radius=Math.max(1,Math.min(rect.width,rect.height)*.48);
+      var x=(clientX-(rect.left+rect.width/2))/radius;
+      var y=((rect.top+rect.height/2)-clientY)/radius;
+      var distanceSquared=x*x+y*y;
+      if(distanceSquared<=1)return[x,y,Math.sqrt(1-distanceSquared)];
+      var distance=Math.sqrt(distanceSquared);
+      return[x/distance,y/distance,0];
+    }
+    function applyTrackballDelta(from,to){
+      var dot=Math.max(-1,Math.min(1,from[0]*to[0]+from[1]*to[1]+from[2]*to[2]));
+      var axis=[
+        from[1]*to[2]-from[2]*to[1],
+        from[2]*to[0]-from[0]*to[2],
+        from[0]*to[1]-from[1]*to[0]
+      ];
+      var axisLength=Math.hypot(axis[0],axis[1],axis[2]);
+      if(axisLength<1e-8){
+        if(dot>-0.999999)return;
+        axis=Math.abs(from[0])<.8
+          ?[0,from[2],-from[1]]
+          :[from[2],0,-from[0]];
+        axisLength=Math.hypot(axis[0],axis[1],axis[2])||1;
+      }
+      var angle=Math.acos(dot);
+      axis=axis.map(function(value){return value/axisLength;});
+      rotation=normalizeQuaternion(quaternionMultiply(quaternionFromAxisAngle(axis,angle),rotation));
+    }
     if(!ctx){box.innerHTML='<div class="ng-gagal">Pratinjau bangun ruang tidak tersedia di browser ini.</div>';return;}
 
     // Titik putar dan skala model dihitung sekali dari geometri 3D asli.
@@ -301,11 +356,13 @@
       var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
       var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-      var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
       function rotatePoint(v){
         var vx=v[0]-modelCenter[0],vy=v[1]-modelCenter[1],vz=v[2]-modelCenter[2];
-        var x=vx*cy-vy*sy,y=vx*sy+vy*cy,z=vz;
-        return{x:x,y:y*cp-z*sp,z:y*sp+z*cp};
+        var qv=quaternionMultiply(
+          quaternionMultiply(rotation,[0,vx,vy,vz]),
+          [rotation[0],-rotation[1],-rotation[2],-rotation[3]]
+        );
+        return{x:qv[1],y:qv[2],z:qv[3]};
       }
       var rotated=geo.vertices.map(rotatePoint);
       var scale=Math.min((w-88)/(2*modelRadius),(h-82)/(2*modelRadius))*.9;
@@ -379,13 +436,37 @@
       }
       if(g.bentuk==='bola'){var sphereRadius=Math.max(8,(Number(g.jariJari)||0)*scale);ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,sphereRadius,sphereRadius,0,0,Math.PI*2);ctx.stroke();}
     }
-    canvas.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;dragging={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch};try{canvas.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
-    canvas.addEventListener('pointermove',function(e){if(!dragging||dragging.id!==e.pointerId)return;yaw=dragging.yaw+(e.clientX-dragging.x)*.012;pitch=Math.max(-1.35,Math.min(1.35,dragging.pitch+(e.clientY-dragging.y)*.01));render();e.preventDefault();});
+    canvas.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      dragging={id:e.pointerId,last:pointerToTrackball(e.clientX,e.clientY)};
+      try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointermove',function(e){
+      if(!dragging||dragging.id!==e.pointerId)return;
+      var next=pointerToTrackball(e.clientX,e.clientY);
+      applyTrackballDelta(dragging.last,next);
+      dragging.last=next;
+      render();
+      e.preventDefault();
+    });
     function stop(e){if(dragging&&(!e||e.pointerId==null||e.pointerId===dragging.id))dragging=null;}
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
-    canvas.addEventListener('dblclick',function(){yaw=.68;pitch=-.46;render();});
-    canvas.addEventListener('keydown',function(e){var step=.12;if(e.key==='ArrowLeft')yaw-=step;else if(e.key==='ArrowRight')yaw+=step;else if(e.key==='ArrowUp')pitch=Math.max(-1.35,pitch-step);else if(e.key==='ArrowDown')pitch=Math.min(1.35,pitch+step);else return;e.preventDefault();render();});
-    resetButton.addEventListener('click',function(){yaw=.68;pitch=-.46;render();});
+    function resetRotation(){rotation=initialRotation.slice();render();}
+    canvas.addEventListener('dblclick',resetRotation);
+    canvas.addEventListener('keydown',function(e){
+      var step=.12,changed=true;
+      if(e.key==='ArrowLeft')rotateByAxis([0,1,0],step);
+      else if(e.key==='ArrowRight')rotateByAxis([0,1,0],-step);
+      else if(e.key==='ArrowUp')rotateByAxis([1,0,0],step);
+      else if(e.key==='ArrowDown')rotateByAxis([1,0,0],-step);
+      else if(e.key==='q'||e.key==='Q')rotateByAxis([0,0,1],step);
+      else if(e.key==='e'||e.key==='E')rotateByAxis([0,0,1],-step);
+      else changed=false;
+      if(!changed)return;
+      e.preventDefault();render();
+    });
+    resetButton.addEventListener('click',resetRotation);
     if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.__ngSolidTarget=wrap;solidObservers.add(ro);ro.observe(wrap);}
     render();
   }
