@@ -408,13 +408,14 @@
     }
     var netAnimateButton=netButton('▶ Bentangkan','Animasi buka dan lipat jaring-jaring',function(){
       stopNetAnimation();
-      var start=netProgress>=100?0:netProgress,startTime=0,duration=2200;
+      var start=netProgress,target=netProgress>=99?0:100,startTime=0,duration=2200;
       function step(time){
         if(!startTime)startTime=time;
         var t=Math.min(1,(time-startTime)/duration);
-        netProgress=start+(100-start)*(t*t*(3-2*t));
+        netProgress=start+(target-start)*(t*t*(3-2*t));
         netProgressInput.value=String(Math.round(netProgress));netProgressValue.textContent=Math.round(netProgress)+'%';render();
-        if(t<1)netAnimationFrame=window.requestAnimationFrame(step);else{netAnimationFrame=0;netAnimateButton.textContent='▶ Bentangkan';}
+        if(t<1)netAnimationFrame=window.requestAnimationFrame(step);
+        else{netAnimationFrame=0;netAnimateButton.textContent=target===100?'▶ Lipat':'▶ Bentangkan';}
       }
       netAnimateButton.textContent='Ⅱ Jeda';netAnimationFrame=window.requestAnimationFrame(step);
     });
@@ -425,15 +426,15 @@
     netControls.appendChild(netControlTitle);netControls.appendChild(netProgressLabel);netControls.appendChild(netControlButtons);toolbar.appendChild(netControls);
     function stopNetAnimation(){
       if(netAnimationFrame){window.cancelAnimationFrame(netAnimationFrame);netAnimationFrame=0;}
-      if(netAnimateButton)netAnimateButton.textContent='▶ Bentangkan';
+      if(netAnimateButton)netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
     }
     netProgressInput.addEventListener('input',function(){
-      stopNetAnimation();netProgress=Number(netProgressInput.value)||0;netProgressValue.textContent=netProgress+'%';render();
+      stopNetAnimation();netProgress=Number(netProgressInput.value)||0;netProgressValue.textContent=netProgress+'%';netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';render();
     });
     function resetNetView(){
       stopNetAnimation();netViewState.zoom=1;netViewState.panX=0;netViewState.panY=0;netViewState.rotation=0;
       netViewState.selectedFace=-1;netViewState.faceOffsets={};netProgress=100;
-      netProgressInput.value='100';netProgressValue.textContent='100%';render();
+      netProgressInput.value='100';netProgressValue.textContent='100%';netAnimateButton.textContent='▶ Lipat';render();
     }
     function netShapeData(){
       var data={polygons:[],circles:[],message:'',unfoldable:true},b=g.bentuk;
