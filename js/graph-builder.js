@@ -449,6 +449,48 @@
       var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
       var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      // Semua teks anotasi memakai satu tata letak bersama. Label yang berdekatan
+      // dipindahkan ke ruang kosong terdekat agar tidak saling menutupi.
+      var occupiedLabels=[];
+      function placeCanvasLabel(value,x,y,color,fontSize){
+        var label=String(value==null?'':value).trim();if(!label)return;
+        var size=fontSize||13,font='bold '+size+'px Arial';
+        ctx.save();ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';
+        var labelWidth=ctx.measureText(label).width,labelHeight=size+6;
+        var candidates=[{x:x,y:y}];
+        [22,38,54,70,88,108].forEach(function(radius){
+          for(var step=0;step<16;step++){
+            var angle=(Math.PI*2*step)/16;
+            candidates.push({x:x+Math.cos(angle)*radius,y:y+Math.sin(angle)*radius});
+          }
+        });
+        var best=null,bestScore=Infinity;
+        candidates.forEach(function(candidate){
+          var left=candidate.x-labelWidth/2-4,right=candidate.x+labelWidth/2+4;
+          var top=candidate.y-labelHeight/2-3,bottom=candidate.y+labelHeight/2+3;
+          var overflow=Math.max(0,8-left)+Math.max(0,right-(w-8))+Math.max(0,8-top)+Math.max(0,bottom-(h-8));
+          var score=Math.hypot(candidate.x-x,candidate.y-y)*.22+overflow*80;
+          occupiedLabels.forEach(function(occupied){
+            var overlapX=Math.max(0,Math.min(right,occupied.right)-Math.max(left,occupied.left));
+            var overlapY=Math.max(0,Math.min(bottom,occupied.bottom)-Math.max(top,occupied.top));
+            if(overlapX>0&&overlapY>0)score+=1200+overlapX*overlapY*12;
+          });
+          if(score<bestScore){bestScore=score;best={x:candidate.x,y:candidate.y,left:left,right:right,top:top,bottom:bottom};}
+        });
+        if(!best)best={x:x,y:y,left:x-labelWidth/2,right:x+labelWidth/2,top:y-labelHeight/2,bottom:y+labelHeight/2};
+        var shiftX=best.x-x,shiftY=best.y-y,shiftLength=Math.hypot(shiftX,shiftY);
+        if(shiftLength>18){
+          var ux=shiftX/shiftLength,uy=shiftY/shiftLength;
+          ctx.beginPath();ctx.moveTo(x+ux*4,y+uy*4);
+          ctx.lineTo(best.x-ux*(Math.min(labelWidth/2,shiftLength-5)),best.y-uy*(Math.min(labelHeight/2,shiftLength-5)));
+          ctx.strokeStyle=color;ctx.globalAlpha=.45;ctx.lineWidth=.9;ctx.stroke();ctx.globalAlpha=1;
+        }
+        // Stroke putih tipis hanya menjadi outline huruf, bukan bidang/kotak putih.
+        ctx.lineWidth=2.6;ctx.strokeStyle='rgba(255,255,255,.82)';ctx.strokeText(label,best.x,best.y);
+        ctx.fillStyle=color;ctx.fillText(label,best.x,best.y);
+        occupiedLabels.push({left:best.left-3,right:best.right+3,top:best.top-2,bottom:best.bottom+2});
+        ctx.restore();
+      }
       function rotatePoint(v){
         var vx=v[0]-modelCenter[0],vy=v[1]-modelCenter[1],vz=v[2]-modelCenter[2];
         var qv=quaternionMultiply(
@@ -616,8 +658,7 @@
         var centerY=pts.reduce(function(sum,p){return sum+p.y;},0)/Math.max(1,pts.length);
         if((mx+nx*18-centerX)*(nx)+(my+ny*18-centerY)*(ny)<0){nx=-nx;ny=-ny;}
         var tx=mx+nx*19,ty=my+ny*19,label=String(value)+' cm';
-        ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);
+        placeCanvasLabel(label,tx,ty,'#172b4d',14);
       }
       if(g.labelTitik!==false && ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0){
         var vertexNames=Array.isArray(g.namaTitik)?g.namaTitik:[];
@@ -625,9 +666,8 @@
           if(!insideCut(geo.vertices[index]))return;
           var name=String(vertexNames[index]||String.fromCharCode(65+index));
           if(!name.trim())return;
-          ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
           var tx=p.x+(p.x>=cx?11:-11),ty=p.y+(p.y>=baseY?13:-13);
-          ctx.fillStyle='#102a43';ctx.fillText(name,tx,ty);
+          placeCanvasLabel(name,tx,ty,'#102a43',15);
         });
       }
       if(g.labelUkuran!==false){
@@ -696,9 +736,7 @@
           if(!label||!capPoints[index])return;
           var dx=capPoints[index].x-capCenterX,dy=capPoints[index].y-capCenterY,distance=Math.hypot(dx,dy)||1;
           var tx=capPoints[index].x+dx/distance*14,ty=capPoints[index].y+dy/distance*14;
-          ctx.save();ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-          ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.96)';ctx.strokeText(label,tx,ty);
-          ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);ctx.restore();
+          placeCanvasLabel(label,tx,ty,'#172b4d',14);
         });
       }
       // Titik tambahan digunakan untuk menandai puncak/rujukan yang tidak lagi
@@ -708,9 +746,7 @@
         if(pointLabel.titik.some(function(value){return !Number.isFinite(Number(value));}))return;
         var p=projectLocal(pointLabel.titik),tx=p.x+number(pointLabel.dx,0),ty=p.y+number(pointLabel.dy,-14);
         var label=String(pointLabel.label||'');if(!label)return;
-        ctx.save();ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.96)';ctx.strokeText(label,tx,ty);
-        ctx.fillStyle='#102a43';ctx.fillText(label,tx,ty);ctx.restore();
+        placeCanvasLabel(label,tx,ty,'#102a43',15);
       });
       // Smart Dimension Engine: ukuran dihitung langsung dari koordinat geometri,
       // lalu anotasi diproyeksikan ulang setiap kali bangun diputar.
@@ -743,10 +779,7 @@
           var midAngle=angleA+delta/2,tx=projectedB.x+Math.cos(midAngle)*31,ty=projectedB.y+Math.sin(midAngle)*31;
           var angleName=label||('∠'+pointA.name+pointB.name+pointC.name);
           var angleText=angleName+' = '+formatSolidMeasure(angle)+'°';
-          ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-          var angleWidth=ctx.measureText(angleText).width+12;
-          ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(tx-angleWidth/2,ty-10,angleWidth,20);
-          ctx.fillStyle=color;ctx.fillText(angleText,tx,ty);
+          placeCanvasLabel(angleText,tx,ty,color,12);
         }else{
           var dx=projectedB.x-projectedA.x,dy=projectedB.y-projectedA.y;
           var projectedLength=Math.hypot(dx,dy)||1,nx=-dy/projectedLength,ny=dx/projectedLength;
@@ -779,10 +812,7 @@
           var measureName=label||(pointA.name+pointB.name);
           var measureText=measureName+' = '+formatSolidMeasure(actualDistance)+(String(measure.satuan||'cm')?' '+String(measure.satuan||'cm'):'');
           var textX=(ax+bx)/2+nx*9,textY=(ay+by)/2+ny*9;
-          ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-          var textWidth=ctx.measureText(measureText).width+12;
-          ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(textX-textWidth/2,textY-10,textWidth,20);
-          ctx.fillStyle=color;ctx.fillText(measureText,textX,textY);
+          placeCanvasLabel(measureText,textX,textY,color,12);
         }
         ctx.restore();
       });
@@ -794,9 +824,7 @@
         var p=projectLocal(point),name=String(helper.nama||'P');
         ctx.save();ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=1.6;
         ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();ctx.stroke();
-        ctx.font='bold 13px Arial';ctx.textAlign='left';ctx.textBaseline='bottom';
-        ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.96)';ctx.strokeText(name,p.x+6,p.y-5);
-        ctx.fillStyle='#0f172a';ctx.fillText(name,p.x+6,p.y-5);ctx.restore();
+        placeCanvasLabel(name,p.x+6,p.y-5,'#0f172a',13);ctx.restore();
       });
       if(g.bentuk==='bola'){var sphereRadius=Math.max(8,(Number(g.jariJari)||0)*scale);ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,sphereRadius,sphereRadius,0,0,Math.PI*2);ctx.stroke();}
     }
