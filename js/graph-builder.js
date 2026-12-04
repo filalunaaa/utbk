@@ -182,7 +182,7 @@
     }
     if (g.jenis === 'bangun_ruang') {
       var bentuk = String(g.bentuk || '');
-      var bentukValid = ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','tabung','kerucut','bola'];
+      var bentukValid = ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas','tabung','kerucut','bola'];
       if (bentukValid.indexOf(bentuk) < 0) return 'Pilih jenis bangun ruang yang tersedia.';
       var keys = bentuk === 'kubus' ? ['sisi'] :
         bentuk === 'balok' ? ['panjang', 'lebar', 'tinggi'] :
@@ -261,7 +261,7 @@
       [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]].forEach(function(e){edge(e[0],e[1]);});
       faces=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]];
     }else if(b.indexOf('prisma_segi_')===0||b.indexOf('limas_segi_')===0){
-      var sides=b==='limas_segiempat'?4:(b.indexOf('segitiga')>=0?3:(b.indexOf('segi_enam')>=0?6:5)),rad=Number(g.jariJari),height=Number(g.tinggi),isPrism=b.indexOf('prisma_')===0,depth=isPrism?Number(g.panjangPrisma):0,base=[];
+      var sideToken=b.replace(/^(prisma|limas)_segi_/,'');var sideMap={lima:5,enam:6,tujuh:7,delapan:8,sepuluh:10,duabelas:12};var sides=b==='limas_segiempat'?4:(b.indexOf('segitiga')>=0?3:(sideMap[sideToken]||5)),rad=Number(g.jariJari),height=Number(g.tinggi),isPrism=b.indexOf('prisma_')===0,depth=isPrism?Number(g.panjangPrisma):0,base=[];
       for(i=0;i<sides;i++){var ang=-Math.PI/2+2*Math.PI*i/sides;base.push([rad*Math.cos(ang),rad*Math.sin(ang)]);}
       if(isPrism){base.forEach(function(p){v.push([p[0],p[1],-depth/2]);});base.forEach(function(p){v.push([p[0],p[1],depth/2]);});for(i=0;i<sides;i++){var nx=(i+1)%sides;edge(i,nx);edge(sides+i,sides+nx);edge(i,sides+i);faces.push([i,nx,sides+nx,sides+i]);}faces.push(Array.from({length:sides},function(_,k){return sides-1-k;}));faces.push(Array.from({length:sides},function(_,k){return sides+k;}));}
       else{base.forEach(function(p){v.push([p[0],p[1],0]);});var apex=v.length;v.push([0,0,height]);for(i=0;i<sides;i++){var nn=(i+1)%sides;edge(i,nn);edge(i,apex);faces.push([i,nn,apex]);}faces.push(Array.from({length:sides},function(_,k){return sides-1-k;}));}
@@ -300,7 +300,7 @@
     if(!Number.isInteger(index)||index<0)return null;
     if(kind==='v'&&geo.vertices[index]){
       var names=solidVertexNames(g,geo.vertices.length);
-      var semanticVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0;
+      var semanticVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas'].indexOf(g.bentuk)>=0;
       return {point:geo.vertices[index],name:semanticVertices?String(names[index]||('Titik '+(index+1))):('P'+(index+1))};
     }
     if(kind==='h'&&Array.isArray(g.titikBantu3D)&&g.titikBantu3D[index]){
@@ -341,7 +341,7 @@
     return 'rgba('+r+','+g+','+b+','+alpha+')';
   }
   function solidCaption(g){
-    var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',prisma_segi_lima:'Prisma segi lima',prisma_segi_enam:'Prisma segi enam',limas_segitiga:'Limas segitiga',limas_segiempat:'Limas segiempat',limas_segi_lima:'Limas segi lima',limas_segi_enam:'Limas segi enam',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
+    var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',prisma_segi_lima:'Prisma segi lima',prisma_segi_enam:'Prisma segi enam',prisma_segi_tujuh:'Prisma segi tujuh',prisma_segi_delapan:'Prisma segi delapan',prisma_segi_sepuluh:'Prisma segi sepuluh',prisma_segi_duabelas:'Prisma segi dua belas',limas_segitiga:'Limas segitiga',limas_segiempat:'Limas segiempat',limas_segi_lima:'Limas segi lima',limas_segi_enam:'Limas segi enam',limas_segi_tujuh:'Limas segi tujuh',limas_segi_delapan:'Limas segi delapan',limas_segi_sepuluh:'Limas segi sepuluh',limas_segi_duabelas:'Limas segi dua belas',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
     if(b==='kubus')d.push('s = '+g.sisi);
     if(b==='balok')d.push('p = '+g.panjang,'l = '+g.lebar,'t = '+g.tinggi);
     if(b==='prisma_segitiga')d.push('alas = '+g.alas,'tinggi segitiga = '+g.tinggiAlas,'panjang = '+g.panjangPrisma);
@@ -657,7 +657,7 @@
         var projectedAnchor=projectLocal(anchor);
         placeCanvasLabel(String(value)+' cm',projectedAnchor.x,projectedAnchor.y,'#172b4d',14);
       }
-      if(g.labelTitik!==false && ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0){
+      if(g.labelTitik!==false && ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas'].indexOf(g.bentuk)>=0){
         var vertexNames=Array.isArray(g.namaTitik)?g.namaTitik:[];
         pts.forEach(function(p,index){
           if(!insideCut(geo.vertices[index]))return;
@@ -2194,7 +2194,7 @@
       }
       html+='<p class="ng-help">Huruf titik sudut dapat diubah atau disembunyikan. Label mengikuti posisi setiap sudut bangun.</p>';
     } else if (g.jenis === 'bangun_ruang') {
-      var options = [['kubus','Kubus'],['balok','Balok'],['prisma_segitiga','Prisma segitiga'],['prisma_segi_lima','Prisma segi lima'],['prisma_segi_enam','Prisma segi enam'],['limas_segitiga','Limas segitiga'],['limas_segiempat','Limas segiempat'],['limas_segi_lima','Limas segi lima'],['limas_segi_enam','Limas segi enam'],['tabung','Tabung'],['kerucut','Kerucut'],['bola','Bola']];
+      var options = [['kubus','Kubus'],['balok','Balok'],['prisma_segitiga','Prisma segitiga'],['prisma_segi_lima','Prisma segi lima'],['prisma_segi_enam','Prisma segi enam'],['prisma_segi_tujuh','Prisma segi tujuh'],['prisma_segi_delapan','Prisma segi delapan'],['prisma_segi_sepuluh','Prisma segi sepuluh'],['prisma_segi_duabelas','Prisma segi dua belas'],['limas_segitiga','Limas segitiga'],['limas_segiempat','Limas segiempat'],['limas_segi_lima','Limas segi lima'],['limas_segi_enam','Limas segi enam'],['limas_segi_tujuh','Limas segi tujuh'],['limas_segi_delapan','Limas segi delapan'],['limas_segi_sepuluh','Limas segi sepuluh'],['limas_segi_duabelas','Limas segi dua belas'],['tabung','Tabung'],['kerucut','Kerucut'],['bola','Bola']];
       html += '<label class="ng-field"><span>Jenis bangun ruang</span><select class="input" data-ng-field="bentuk">' + options.map(function(o){return '<option value="'+o[0]+'" '+(g.bentuk===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('') + '</select></label>';
       if(g.bentuk==='kubus')html+=field('Panjang rusuk (s)','sisi',g.sisi,'number','5','Semua rusuk kubus sama panjang.');
       else if(g.bentuk==='balok')html+='<div class="ng-grid-fields">'+field('Panjang (p)','panjang',g.panjang,'number')+field('Lebar (l)','lebar',g.lebar,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
@@ -2204,7 +2204,7 @@
       else if(g.bentuk==='tabung'||g.bentuk==='kerucut')html+='<div class="ng-grid-fields">'+field('Jari-jari (r)','jariJari',g.jariJari,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
       else html+=field('Jari-jari (r)','jariJari',g.jariJari,'number');
       html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelUkuran" '+(g.labelUkuran!==false?'checked':'')+'> Tampilkan keterangan ukuran</label>';
-      var solidVertexCount=solidGeometry(g).vertices.length,solidHasNamedVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0;
+      var solidVertexCount=solidGeometry(g).vertices.length,solidHasNamedVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas'].indexOf(g.bentuk)>=0;
       if(solidHasNamedVertices){
         html+='<label class="ng-check"><input type="checkbox" data-ng-field="labelTitik" '+(g.labelTitik!==false?'checked':'')+'> Tampilkan huruf titik sudut</label><div class="ng-subtitle">Nama setiap titik sudut</div><div class="ng-grid-fields ng-vertex-labels">';
         for(var vi=0;vi<solidVertexCount;vi++){var defaultVertexName=String.fromCharCode(65+vi),vertexName=Array.isArray(g.namaTitik)&&g.namaTitik[vi]!=null?g.namaTitik[vi]:defaultVertexName;html+='<label class="ng-field"><span>Titik '+defaultVertexName+'</span><input class="input" maxlength="8" data-ng-vertex-index="'+vi+'" value="'+esc(vertexName)+'" placeholder="'+defaultVertexName+'"></label>';}
@@ -2226,7 +2226,7 @@
       var faceOpacity=g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[selectedFace])?Number(g.opasitasSisi[selectedFace]):100;
       var hiddenCurrent=Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(selectedFace)>=0;
       var helperPoints=Array.isArray(g.titikBantu3D)?g.titikBantu3D:[];
-      var semanticMeasureVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0;
+      var semanticMeasureVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas'].indexOf(g.bentuk)>=0;
       var measurePoints=solidNames.slice(0,120).map(function(name,index){
         return {value:'v:'+index,label:semanticMeasureVertices?name:('P'+(index+1))};
       });
