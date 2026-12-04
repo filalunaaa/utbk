@@ -188,6 +188,7 @@
         bentuk === 'balok' ? ['panjang', 'lebar', 'tinggi'] :
         bentuk === 'prisma_segitiga' ? ['alas', 'tinggiAlas', 'panjangPrisma'] :
         bentuk === 'limas_segiempat' ? ['panjangAlas', 'lebarAlas', 'tinggi'] :
+        bentuk === 'limas_segitiga' ? ['jariJari','tinggi'] :
         (bentuk === 'tabung' || bentuk === 'kerucut') ? ['jariJari', 'tinggi'] :
         bentuk.indexOf('prisma_segi_')===0 ? ['jariJari','tinggi','panjangPrisma'] :
         bentuk.indexOf('limas_segi_')===0 && bentuk!=='limas_segiempat' ? ['jariJari','tinggi'] : ['jariJari'];
@@ -255,6 +256,12 @@
       v=[[-pw/2,-lw/2,0],[pw/2,-lw/2,0],[pw/2,lw/2,0],[-pw/2,lw/2,0],[0,0,ht]];
       [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]].forEach(function(e){edge(e[0],e[1]);});
       faces=[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]];
+    }else if(b==='limas_segitiga'){
+      var triRadius=Number(g.jariJari),triHeight=Number(g.tinggi);
+      for(i=0;i<3;i++){var triAngle=-Math.PI/2+2*Math.PI*i/3;v.push([triRadius*Math.cos(triAngle),triRadius*Math.sin(triAngle),0]);}
+      v.push([0,0,triHeight]);
+      for(i=0;i<3;i++){var triNext=(i+1)%3;edge(i,triNext);edge(i,3);faces.push([i,triNext,3]);}
+      faces.push([2,1,0]);
     }else if(b==='prisma_segitiga'){
       var a=Number(g.alas),h=Number(g.tinggiAlas),len=Number(g.panjangPrisma),tri=[[-a/2,-h/3],[a/2,-h/3],[0,2*h/3]];
       tri.forEach(function(p){v.push([p[0],p[1],-len/2]);});tri.forEach(function(p){v.push([p[0],p[1],len/2]);});
@@ -348,6 +355,7 @@
     if(b.indexOf('prisma_segi_')===0)d.push('r = '+g.jariJari,'tinggi = '+g.tinggi,'panjang = '+g.panjangPrisma);
     if(b.indexOf('limas_segi_')===0&&b!=='limas_segiempat')d.push('r = '+g.jariJari,'tinggi = '+g.tinggi);
     if(b==='limas_segiempat')d.push('alas = '+g.panjangAlas+' × '+g.lebarAlas,'tinggi = '+g.tinggi);
+    if(b==='limas_segitiga')d.push('r = '+g.jariJari,'tinggi = '+g.tinggi);
     if(b==='tabung'||b==='kerucut')d.push('r = '+g.jariJari,'t = '+g.tinggi);
     if(b==='bola')d.push('r = '+g.jariJari);
     return (labels[b]||'Bangun ruang')+(g.labelUkuran!==false?' · '+d.join(' · '):'');
@@ -870,10 +878,15 @@
         else if(g.bentuk==='balok')dim=[[0,1,g.panjang],[1,2,g.lebar],[0,4,g.tinggi]];
         else if(g.bentuk==='prisma_segitiga')dim=[[0,1,g.alas],[0,3,g.panjangPrisma]];
         else if(g.bentuk==='limas_segiempat')dim=[[0,1,g.panjangAlas],[1,2,g.lebarAlas],[0,4,g.tinggi]];
-        else if(g.bentuk==='tabung'||g.bentuk==='kerucut')dim=[];
+        else if(g.bentuk==='tabung'||g.bentuk==='kerucut'||g.bentuk==='limas_segitiga')dim=[];
         else if(g.bentuk==='bola')dim=[];
         else dim=[[0,1,'r '+g.jariJari],[0,Math.max(1,geo.vertices.length-1),'t '+g.tinggi]];
         dim.forEach(function(d){labelPadaSisi(pts[d[0]],pts[d[1]],d[2],geo.vertices[d[0]],geo.vertices[d[1]]);});
+        if(g.bentuk==='limas_segitiga'){
+          var triangleR=Number(g.jariJari)||0,triangleH=Number(g.tinggi)||0;
+          labelPadaSisi(projectLocal([0,0,0]),projectLocal([0,-triangleR,0]),'r '+triangleR,[0,0,0],[0,-triangleR,0]);
+          labelPadaSisi(projectLocal([0,0,0]),projectLocal([0,0,triangleH]),'t '+triangleH,[0,0,0],[0,0,triangleH]);
+        }
 
         // Tinggi segitiga adalah garis tegak lurus dari titik tengah alas ke puncak,
         // bukan sisi miring A-C. Garis bantu ini ikut berputar sebagai bagian model.
@@ -2399,6 +2412,7 @@
       else if(g.bentuk==='balok')html+='<div class="ng-grid-fields">'+field('Panjang (p)','panjang',g.panjang,'number')+field('Lebar (l)','lebar',g.lebar,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
       else if(g.bentuk==='prisma_segitiga')html+='<div class="ng-grid-fields">'+field('Alas segitiga','alas',g.alas,'number')+field('Tinggi segitiga','tinggiAlas',g.tinggiAlas,'number')+field('Panjang prisma','panjangPrisma',g.panjangPrisma,'number')+'</div>';
       else if(g.bentuk==='limas_segiempat')html+='<div class="ng-grid-fields">'+field('Panjang alas','panjangAlas',g.panjangAlas,'number')+field('Lebar alas','lebarAlas',g.lebarAlas,'number')+field('Tinggi limas','tinggi',g.tinggi,'number')+'</div>';
+      else if(g.bentuk==='limas_segitiga')html+='<div class="ng-grid-fields">'+field('Jari-jari alas (r)','jariJari',g.jariJari,'number')+field('Tinggi limas (t)','tinggi',g.tinggi,'number')+'</div>';
       else if(g.bentuk.indexOf('prisma_segi_')===0||g.bentuk.indexOf('limas_segi_')===0)html+='<div class="ng-grid-fields">'+field('Jari-jari alas','jariJari',g.jariJari,'number')+field('Tinggi','tinggi',g.tinggi,'number')+(g.bentuk.indexOf('prisma_')===0?field('Panjang prisma','panjangPrisma',g.panjangPrisma,'number'):'')+'</div>';
       else if(g.bentuk==='tabung'||g.bentuk==='kerucut')html+='<div class="ng-grid-fields">'+field('Jari-jari (r)','jariJari',g.jariJari,'number')+field('Tinggi (t)','tinggi',g.tinggi,'number')+'</div>';
       else html+=field('Jari-jari (r)','jariJari',g.jariJari,'number');
