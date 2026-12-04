@@ -451,8 +451,6 @@
       selectedSourceEdge:savedView&&Number.isInteger(savedView.selectedSourceEdge)?savedView.selectedSourceEdge:-1,
       faceOffsets:savedView&&savedView.faceOffsets?clone(savedView.faceOffsets):{},screenPolygons:[],screenEdges:[],projectionFaces:[],projectionEdges:[]};
     var netProgress=savedView&&Number.isFinite(savedView.netProgress)?Math.max(0,Math.min(100,savedView.netProgress)):100,netAnimationFrame=0,netDrag=null;
-    netProgressInput.value=String(Math.round(netProgress));netProgressValue.textContent=Math.round(netProgress)+'%';
-    netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
     var viewSelect=document.createElement('select');
     viewSelect.className='input btn btn-secondary btn-kecil';
     viewSelect.setAttribute('aria-label','Pilih tampilan bangun ruang');
