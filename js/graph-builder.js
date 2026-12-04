@@ -437,14 +437,22 @@
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
     var geo=solidGeometry(g),viewGeo=makeEditedSolidGeometry(geo,g),dragging=null;
-    var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:null;
-    var displayMode=savedView&&savedView.mode?savedView.mode:'3d';
+    var savedConfigView=g.tampilanAwal?{
+      mode:g.tampilanAwal,rotation:g.rotasiTampilanAwal,zoom:g.zoomTampilanAwal,
+      panX:g.geserTampilanAwal&&g.geserTampilanAwal.x,panY:g.geserTampilanAwal&&g.geserTampilanAwal.y,
+      netProgress:g.progresJaringAwal,faceOffsets:g.posisiBidangJaringAwal
+    }:null;
+    var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:savedConfigView;
+    var validViewModes=['3d','front','back','right','left','top','bottom','all','net'];
+    var displayMode=savedView&&validViewModes.indexOf(savedView.mode)>=0?savedView.mode:'3d';
     var netViewState={zoom:savedView&&Number.isFinite(savedView.zoom)?savedView.zoom:1,panX:savedView&&Number.isFinite(savedView.panX)?savedView.panX:0,panY:savedView&&Number.isFinite(savedView.panY)?savedView.panY:0,
       selectedFace:savedView&&Number.isInteger(savedView.selectedFace)?savedView.selectedFace:-1,
       selectedSourceFace:savedView&&Number.isInteger(savedView.selectedSourceFace)?savedView.selectedSourceFace:-1,
       selectedSourceEdge:savedView&&Number.isInteger(savedView.selectedSourceEdge)?savedView.selectedSourceEdge:-1,
       faceOffsets:savedView&&savedView.faceOffsets?clone(savedView.faceOffsets):{},screenPolygons:[],screenEdges:[],projectionFaces:[],projectionEdges:[]};
-    var netProgress=savedView&&Number.isFinite(savedView.netProgress)?savedView.netProgress:100,netAnimationFrame=0,netDrag=null;
+    var netProgress=savedView&&Number.isFinite(savedView.netProgress)?Math.max(0,Math.min(100,savedView.netProgress)):100,netAnimationFrame=0,netDrag=null;
+    netProgressInput.value=String(Math.round(netProgress));netProgressValue.textContent=Math.round(netProgress)+'%';
+    netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
     var viewSelect=document.createElement('select');
     viewSelect.className='input btn btn-secondary btn-kecil';
     viewSelect.setAttribute('aria-label','Pilih tampilan bangun ruang');
@@ -3028,7 +3036,7 @@
       g.warnaSisi=clone(previous.warnaSisi||{});
       g.opasitasSisi=clone(previous.opasitasSisi||{});
       g.sisiTersembunyi=Array.isArray(previous.sisiTersembunyi)?previous.sisiTersembunyi.map(Number):[];
-      ['tinggiKanvas','namaTitikPotongan','garisBantu3D','dimensiTambahan','labelTitikTambahan'].forEach(function(key){
+      ['tinggiKanvas','namaTitikPotongan','garisBantu3D','dimensiTambahan','labelTitikTambahan','tampilanAwal','rotasiTampilanAwal','zoomTampilanAwal','geserTampilanAwal','progresJaringAwal','posisiBidangJaringAwal'].forEach(function(key){
         if(previous[key]!==undefined)g[key]=clone(previous[key]);
       });
       var helperRows=Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-helper-row]'));
@@ -3283,7 +3291,17 @@
   }
   function getEditorValue() {
     if (editorMode !== 'on') return null;
-    return normalize(readEditorForm());
+    var value=normalize(readEditorForm());
+    if(value&&value.jenis==='bangun_ruang'&&solidEditorViewMemory){
+      var view=solidEditorViewMemory;
+      value.tampilanAwal=view.mode||'3d';
+      value.rotasiTampilanAwal=Array.isArray(view.rotation)?view.rotation.slice():null;
+      value.zoomTampilanAwal=Number.isFinite(view.zoom)?view.zoom:1;
+      value.geserTampilanAwal={x:Number(view.panX)||0,y:Number(view.panY)||0};
+      value.progresJaringAwal=Number.isFinite(view.netProgress)?Math.max(0,Math.min(100,view.netProgress)):100;
+      value.posisiBidangJaringAwal=clone(view.faceOffsets||{});
+    }
+    return normalize(value);
   }
   function validateEditor() {
     if (editorMode !== 'on') return '';
