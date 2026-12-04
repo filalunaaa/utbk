@@ -9,6 +9,7 @@
   var draft = null;
   var editorMode = 'off';
   var nextSvgId = 0;
+  var solidEditorViewMemory = null;
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -417,7 +418,7 @@
     if(b==='bola')d.push('r = '+g.jariJari);
     return (labels[b]||'Bangun ruang')+(g.labelUkuran!==false?' · '+d.join(' · '):'');
   }
-  function drawSolidGeometry(box,g){
+  function drawSolidGeometry(box,g,editorPreview){
     box.style.height='auto';
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
     var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';
@@ -436,9 +437,14 @@
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
     var geo=solidGeometry(g),viewGeo=makeEditedSolidGeometry(geo,g),dragging=null;
-    var displayMode='3d';
-    var netViewState={zoom:1,panX:0,panY:0,selectedFace:-1,faceOffsets:{},screenPolygons:[]};
-    var netProgress=100,netAnimationFrame=0,netDrag=null;
+    var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:null;
+    var displayMode=savedView&&savedView.mode?savedView.mode:'3d';
+    var netViewState={zoom:savedView&&Number.isFinite(savedView.zoom)?savedView.zoom:1,panX:savedView&&Number.isFinite(savedView.panX)?savedView.panX:0,panY:savedView&&Number.isFinite(savedView.panY)?savedView.panY:0,
+      selectedFace:savedView&&Number.isInteger(savedView.selectedFace)?savedView.selectedFace:-1,
+      selectedSourceFace:savedView&&Number.isInteger(savedView.selectedSourceFace)?savedView.selectedSourceFace:-1,
+      selectedSourceEdge:savedView&&Number.isInteger(savedView.selectedSourceEdge)?savedView.selectedSourceEdge:-1,
+      faceOffsets:savedView&&savedView.faceOffsets?clone(savedView.faceOffsets):{},screenPolygons:[],screenEdges:[],projectionFaces:[],projectionEdges:[]};
+    var netProgress=savedView&&Number.isFinite(savedView.netProgress)?savedView.netProgress:100,netAnimationFrame=0,netDrag=null;
     var viewSelect=document.createElement('select');
     viewSelect.className='input btn btn-secondary btn-kecil';
     viewSelect.setAttribute('aria-label','Pilih tampilan bangun ruang');
@@ -450,6 +456,7 @@
     ].forEach(function(option){
       var item=document.createElement('option');item.value=option[0];item.textContent=option[1];viewSelect.appendChild(item);
     });
+    viewSelect.value=displayMode;
     toolbar.insertBefore(viewSelect,resetButton);
     resetButton.textContent='Atur ulang tampilan';
     var netControls=document.createElement('div');netControls.className='ng-net-controls';netControls.hidden=true;
@@ -485,6 +492,7 @@
     netButton('−','Perkecil tampilan',function(){netViewState.zoom=Math.max(.35,netViewState.zoom/1.2);render();});
     netButton('+','Perbesar tampilan',function(){netViewState.zoom=Math.min(4,netViewState.zoom*1.2);render();});
     netControls.appendChild(netControlTitle);netControls.appendChild(netProgressLabel);netControls.appendChild(netControlButtons);toolbar.appendChild(netControls);
+    netControls.hidden=displayMode!=='net';
     function stopNetAnimation(){
       if(netAnimationFrame){window.cancelAnimationFrame(netAnimationFrame);netAnimationFrame=0;}
       if(netAnimateButton)netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
@@ -972,7 +980,8 @@
       quaternionFromAxisAngle([1,0,0],-.46),
       quaternionFromAxisAngle([0,0,1],.68)
     ));
-    var rotation=initialRotation.slice();
+    var rotation=savedView&&Array.isArray(savedView.rotation)&&savedView.rotation.length===4?normalizeQuaternion(savedView.rotation):initialRotation.slice();
+    function persistEditorViewState(){if(!editorPreview)return;solidEditorViewMemory={mode:displayMode,rotation:rotation.slice(),zoom:netViewState.zoom,panX:netViewState.panX,panY:netViewState.panY,selectedFace:netViewState.selectedFace,selectedSourceFace:netViewState.selectedSourceFace,selectedSourceEdge:netViewState.selectedSourceEdge,faceOffsets:clone(netViewState.faceOffsets),netProgress:netProgress};}
     function rotateByAxis(axis,angle){
       rotation=normalizeQuaternion(quaternionMultiply(quaternionFromAxisAngle(axis,angle),rotation));
     }
@@ -1025,6 +1034,7 @@
     modelRadius=Math.max(.001,modelRadius);
 
     function render(){
+      persistEditorViewState();
       var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
       var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
@@ -2754,7 +2764,7 @@
     node.innerHTML = '<div class="ng-visual-card">' + title + '<div class="ng-canvas-wrap"></div></div>';
     var box = node.querySelector('.ng-canvas-wrap');
     if (g.jenis === 'bangun_ruang') {
-      drawSolidGeometry(box, g);
+      drawSolidGeometry(box, g, !!(editorRoot&&node.closest&&node.closest('#ng-preview')));
     } else if (g.jenis === 'bangun_datar') {
       drawPlanarGeometry(box,g);
     } else if (g.jenis === 'geometry_scene') {
@@ -3155,6 +3165,7 @@
     obj[key]=numeric?(input.value.trim()===''?0:Number(input.value)):input.value;drawEditorPreview();
   }
   function initEditor(root) {
+    solidEditorViewMemory=null;
     editorRoot = root;
     if (!editorRoot) return;
     editorRoot.innerHTML = '<div class="ng-head"><div><h3>Grafik &amp; Visualisasi</h3><p class="muted">Tambahkan visual yang akan muncul bersama teks soal.</p></div><label class="ng-field ng-mode-field"><span>Visualisasi soal</span><select class="input" data-ng-mode><option value="off">Tanpa grafik</option><option value="on">Tambahkan grafik</option></select></label></div>'
@@ -3174,6 +3185,7 @@
         if (editorMode === 'on' && !draft) draft = blank(editorRoot.querySelector('[data-ng-type]').value);
         renderEditor();
       } else if (e.target.matches('[data-ng-type]')) {
+        solidEditorViewMemory=null;
         draft = blank(e.target.value);
         renderEditor();
       } else if (e.target.matches('[data-ng-field="bentuk"]')) {
@@ -3202,6 +3214,7 @@
       } else if (action === 'delete') {
         editorMode = 'off'; draft = null; renderEditor();
       } else if (action === 'reset') {
+        solidEditorViewMemory=null;
         if (editorMode === 'off') { editorMode = 'on'; }
         draft = blank(editorRoot.querySelector('[data-ng-type]').value);
         renderEditor();
@@ -3212,6 +3225,7 @@
     renderEditor();
   }
   function setEditorValue(g) {
+    solidEditorViewMemory=null;
     draft = normalize(g);
     editorMode = draft ? 'on' : 'off';
     renderEditor();
