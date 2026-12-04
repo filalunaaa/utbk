@@ -594,6 +594,9 @@
     function drawNetView(w,h){
       ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
       var net=netShapeData();
+      netProgressInput.disabled=!net.unfoldable;
+      netAnimateButton.disabled=!net.unfoldable;
+      netProgressLabel.title=net.unfoldable?'Geser untuk membuka atau melipat bangun.':'Bangun ini memakai jaring-jaring selimut khusus; animasi lipat tidak tersedia.';
       if(net.message){
         ctx.fillStyle='#334155';ctx.font='bold 14px Arial';ctx.textAlign='center';
         ctx.fillText(net.message,w/2,h/2-5);
@@ -1138,7 +1141,7 @@
       if(g.bentuk==='bola'){var sphereRadius=Math.max(8,(Number(g.jariJari)||0)*scale);ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,sphereRadius,sphereRadius,0,0,Math.PI*2);ctx.stroke();}
     }
     viewSelect.addEventListener('change',function(){
-      displayMode=viewSelect.value;canvas.style.cursor=displayMode==='3d'?'grab':'grab';
+      displayMode=viewSelect.value;canvas.setAttribute('data-view',displayMode);canvas.style.cursor='grab';
       netControls.hidden=displayMode!=='net';
       if(displayMode==='3d')help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
       else if(displayMode==='net')help.textContent='Jaring-jaring interaktif: geser untuk memindahkan, Shift + geser bidang untuk memisahkan, scroll untuk zoom.';
