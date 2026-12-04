@@ -658,7 +658,7 @@
         ctx.fillText('Bidang terpilih: '+(netViewState.selectedFace+1),12,42);
       }
       ctx.fillStyle='#64748b';ctx.font='11px Arial';ctx.textAlign='center';
-      ctx.fillText(net.unfoldable?'Geser untuk memindahkan · Shift + geser bidang untuk memisahkan · Scroll untuk zoom':'Geser untuk memindahkan · Scroll untuk zoom',w/2,h-12);
+      ctx.fillText(net.unfoldable?'Geser: pindah · Alt + geser: putar · Shift + geser bidang: pisahkan · Scroll: zoom':'Geser: pindah · Alt + geser: putar · Scroll: zoom',w/2,h-12);
       ctx.restore();
     }
     // Orientasi disimpan sebagai quaternion agar rotasi bebas tidak terkunci pada
@@ -1145,7 +1145,7 @@
       displayMode=viewSelect.value;canvas.setAttribute('data-view',displayMode);canvas.style.cursor='grab';
       netControls.hidden=displayMode!=='net';
       if(displayMode==='3d')help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
-      else if(displayMode==='net')help.textContent='Jaring-jaring interaktif: geser untuk memindahkan, Shift + geser bidang untuk memisahkan, scroll untuk zoom.';
+      else if(displayMode==='net')help.textContent='Jaring-jaring: geser untuk memindahkan · Alt + geser untuk memutar bebas · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
       else help.textContent='Geser untuk menggeser proyeksi · scroll untuk zoom · gunakan tombol putar untuk mengatur orientasi.';
       render();
     });
@@ -1173,7 +1173,7 @@
         var rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
         var hit=displayMode==='net'?hitNetFace(x,y):-1;
         netViewState.selectedFace=hit;
-        netDrag={id:e.pointerId,mode:displayMode==='net'&&e.shiftKey&&hit>=0?'face':'pan',faceIndex:hit,lastX:e.clientX,lastY:e.clientY};
+        netDrag={id:e.pointerId,mode:displayMode==='net'&&e.altKey?'rotate':(displayMode==='net'&&e.shiftKey&&hit>=0?'face':'pan'),faceIndex:hit,lastX:e.clientX,lastY:e.clientY};
       }
       try{canvas.setPointerCapture(e.pointerId);}catch(err){}
       render();e.preventDefault();
@@ -1188,6 +1188,8 @@
         if(netDrag.mode==='face'&&netDrag.faceIndex>=0){
           var offset=netViewState.faceOffsets[netDrag.faceIndex]||[0,0];
           netViewState.faceOffsets[netDrag.faceIndex]=[offset[0]+dx,offset[1]+dy];
+        }else if(netDrag.mode==='rotate'){
+          netViewState.rotation+=dx*.012;
         }else{netViewState.panX+=dx;netViewState.panY+=dy;}
         netDrag.lastX=e.clientX;netDrag.lastY=e.clientY;
       }
