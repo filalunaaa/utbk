@@ -590,7 +590,7 @@
       }
       for(var fi=0;fi<faces.length;fi++){
         if(!placed[fi])continue;
-        addPolygon(placed[fi],fi===root?'base':'side',fi,faces[fi].slice(),data.parents[fi]||null);
+        addPolygon(placed[fi],viewGeo.faceSourceIndices[fi]<0?'cut':(fi===root?'base':'side'),fi,faces[fi].slice(),data.parents[fi]||null);
       }
       if(data.polygons.length!==faces.length){
         data.message='Sebagian bidang tidak terhubung. Periksa geometri bangun ruang.';
@@ -835,10 +835,10 @@
         ctx.beginPath();ctx.moveTo(panel.points[0].x,panel.points[0].y);
         for(var i=1;i<panel.points.length;i++)ctx.lineTo(panel.points[i].x,panel.points[i].y);
         ctx.closePath();
-        var faceIndex=panel.faceIndex,sourceFace=panel.sourceFaceIndex,custom=sourceFace>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[sourceFace])?g.warnaSisi[sourceFace]:null;
-        var color=sourceFace<0?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(custom||(panel.kind==='base'?'#0ea5e9':'#2563eb'));
+        var faceIndex=panel.faceIndex,sourceFace=panel.sourceFaceIndex,isCutFace=panel.kind==='cut',custom=sourceFace>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[sourceFace])?g.warnaSisi[sourceFace]:null;
+        var color=isCutFace?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(custom||(panel.kind==='base'?'#0ea5e9':'#2563eb'));
         var hidden=sourceFace>=0&&Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(sourceFace)>=0;
-        var opacity=hidden?0:(sourceFace<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[sourceFace])?Number(g.opasitasSisi[sourceFace]):32));
+        var opacity=hidden?0:(isCutFace?100:(sourceFace>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[sourceFace])?Number(g.opasitasSisi[sourceFace]):32));
         ctx.fillStyle=solidColorWithOpacity(color,Math.max(0,Math.min(100,opacity)));ctx.fill();
         ctx.lineWidth=sourceFace===netViewState.selectedFace?3:1.7;
         ctx.strokeStyle=sourceFace===netViewState.selectedFace?'#f59e0b':color;ctx.stroke();
@@ -856,8 +856,8 @@
           var aPoint=panel.points[ei],bPoint=panel.points[(ei+1)%panel.points.length];
           ctx.beginPath();
           var sourceEdge=edgeIndex>=0?viewGeo.edgeSourceIndices[edgeIndex]:-1;
-          ctx.strokeStyle=panel.sourceFaceIndex===netViewState.selectedFace?'#f59e0b':(sourceEdge<0?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
-          ctx.lineWidth=panel.sourceFaceIndex===netViewState.selectedFace?2.5:1.45;
+          ctx.strokeStyle=panel.sourceFaceIndex>=0&&panel.sourceFaceIndex===netViewState.selectedFace?'#f59e0b':(panel.kind==='cut'?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(sourceEdge>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
+          ctx.lineWidth=panel.sourceFaceIndex>=0&&panel.sourceFaceIndex===netViewState.selectedFace?2.5:1.45;
           ctx.moveTo(aPoint.x,aPoint.y);ctx.lineTo(bPoint.x,bPoint.y);ctx.stroke();
         }
       });
