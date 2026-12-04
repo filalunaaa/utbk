@@ -494,6 +494,8 @@
     netButton('+','Perbesar tampilan',function(){netViewState.zoom=Math.min(4,netViewState.zoom*1.2);render();});
     netControls.appendChild(netControlTitle);netControls.appendChild(netProgressLabel);netControls.appendChild(netControlButtons);toolbar.appendChild(netControls);
     netControls.hidden=displayMode!=='net';
+    if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
+    else if(displayMode!=='3d')help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
     function stopNetAnimation(){
       if(netAnimationFrame){window.cancelAnimationFrame(netAnimationFrame);netAnimationFrame=0;}
       if(netAnimateButton)netAnimateButton.textContent=netProgress>=99?'▶ Lipat':'▶ Bentangkan';
@@ -642,7 +644,9 @@
       viewGeo.edges.forEach(function(edge,index){
         var a=pt(edge[0]),b=pt(edge[1]),source=viewGeo.edgeSourceIndices[index];
         ctx.beginPath();ctx.strokeStyle=source<0?(g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b'):(g.warnaRusuk&&validSolidColor(g.warnaRusuk[source])?g.warnaRusuk[source]:'#2456a6');
-        ctx.lineWidth=source<0?2:1.7;ctx.setLineDash((a.d+b.d)/2<0?[5,4]:[]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        var edgeSelected=source>=0&&source===netViewState.selectedSourceEdge;
+        ctx.strokeStyle=edgeSelected?'#f59e0b':ctx.strokeStyle;ctx.lineWidth=edgeSelected?2.8:(source<0?2:1.7);
+        ctx.setLineDash((a.d+b.d)/2<0?[5,4]:[]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
       });
       ctx.setLineDash([]);
       if(g.labelTitik!==false){
@@ -870,8 +874,8 @@
           var aPoint=panel.points[ei],bPoint=panel.points[(ei+1)%panel.points.length];
           ctx.beginPath();
           var sourceEdge=edgeIndex>=0?viewGeo.edgeSourceIndices[edgeIndex]:-1;
-          ctx.strokeStyle=(panel.faceIndex===netViewState.selectedFace||panel.sourceFaceIndex===netViewState.selectedSourceFace)?'#f59e0b':(panel.kind==='cut'?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(sourceEdge>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
-          ctx.lineWidth=(panel.faceIndex===netViewState.selectedFace||panel.sourceFaceIndex===netViewState.selectedSourceFace)?2.5:1.45;
+          ctx.strokeStyle=(panel.faceIndex===netViewState.selectedFace||panel.sourceFaceIndex===netViewState.selectedSourceFace||sourceEdge===netViewState.selectedSourceEdge)?'#f59e0b':(panel.kind==='cut'?((g.potongan&&validSolidColor(g.potongan.warna))?g.potongan.warna:'#f59e0b'):(sourceEdge>=0&&g.warnaRusuk&&validSolidColor(g.warnaRusuk[sourceEdge])?g.warnaRusuk[sourceEdge]:'#2456a6'));
+          ctx.lineWidth=(panel.faceIndex===netViewState.selectedFace||panel.sourceFaceIndex===netViewState.selectedSourceFace||sourceEdge===netViewState.selectedSourceEdge)?2.5:1.45;
           ctx.moveTo(aPoint.x,aPoint.y);ctx.lineTo(bPoint.x,bPoint.y);ctx.stroke();
         }
       });
@@ -1541,8 +1545,8 @@
       if(netDrag&&(!e||e.pointerId==null||e.pointerId===netDrag.id)){
         var completed=netDrag;netDrag=null;
         if(!completed.moved){
-          if(completed.sourceFaceIndex>=0)selectEditorComponent('face',completed.sourceFaceIndex);
-          else if(completed.sourceEdgeIndex>=0)selectEditorComponent('edge',completed.sourceEdgeIndex);
+          if(completed.sourceEdgeIndex>=0)selectEditorComponent('edge',completed.sourceEdgeIndex);
+          else if(completed.sourceFaceIndex>=0)selectEditorComponent('face',completed.sourceFaceIndex);
           else if(editorPreview)persistEditorViewState();
         }else if(editorPreview)persistEditorViewState();
       }
