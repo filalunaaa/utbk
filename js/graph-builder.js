@@ -521,7 +521,7 @@
         drawProjectionPanel({x:pad,y:pad,w:pw,h:ph},'front','Tampak depan');
         drawProjectionPanel({x:pad+pw+gap,y:pad,w:pw,h:ph},'right','Tampak kanan');
         drawProjectionPanel({x:pad,y:pad+ph+gap,w:pw,h:ph},'top','Tampak atas');
-        ctx.strokeStyle='#e2e8f0';ctx.strokeRect(pad+pw+gap,y=pad+ph+gap,pw,ph);
+        ctx.strokeStyle='#e2e8f0';ctx.strokeRect(pad+pw+gap,pad+ph+gap,pw,ph);
         ctx.restore();return;
       }
       var labels={front:'Tampak depan',back:'Tampak belakang',right:'Tampak kanan',left:'Tampak kiri',top:'Tampak atas',bottom:'Tampak bawah'};
