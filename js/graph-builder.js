@@ -407,6 +407,7 @@
       button.addEventListener('click',action);netControlButtons.appendChild(button);return button;
     }
     var netAnimateButton=netButton('▶ Bentangkan','Animasi buka dan lipat jaring-jaring',function(){
+
       stopNetAnimation();
       var start=netProgress,target=netProgress>=99?0:100,startTime=0,duration=2200;
       function step(time){
@@ -419,6 +420,7 @@
       }
       netAnimateButton.textContent='Ⅱ Jeda';netAnimationFrame=window.requestAnimationFrame(step);
     });
+    netAnimateButton.textContent='▶ Lipat';
     netButton('↶ 15°','Putar jaring-jaring ke kiri',function(){netViewState.rotation-=Math.PI/12;render();});
     netButton('↷ 15°','Putar jaring-jaring ke kanan',function(){netViewState.rotation+=Math.PI/12;render();});
     netButton('−','Perkecil tampilan',function(){netViewState.zoom=Math.max(.35,netViewState.zoom/1.2);render();});
