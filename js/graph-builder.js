@@ -317,6 +317,8 @@
     if(box.parentNode)box.parentNode.insertBefore(toolbar,box);
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
     var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=0;
+    var requestedCanvasHeight=Number(g.tinggiKanvas);
+    if(Number.isFinite(requestedCanvasHeight)&&requestedCanvasHeight>=280&&requestedCanvasHeight<=520)canvas.style.height=requestedCanvasHeight+'px';
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
@@ -457,16 +459,33 @@
       });
 
       // Hitung poligon penampang dari titik-titik perpotongan bidang dengan rusuk.
-      var cutPoints=[];
+      var cutPoints=[],cutPointLabels=[];
+      function labelForSectionEdge(edge){
+        if(g.bentuk!=='limas_segiempat')return '';
+        var apexIndex=geo.vertices.length-1;
+        var baseIndex=edge[0]===apexIndex?edge[1]:(edge[1]===apexIndex?edge[0]:-1);
+        return baseIndex>=0&&g.namaTitikPotongan
+          ?String(g.namaTitikPotongan[baseIndex]||'')
+          :'';
+      }
       if(cutActive){
-        function addCutPoint(point){
-          if(!cutPoints.some(function(existing){return Math.hypot(existing[0]-point[0],existing[1]-point[1],existing[2]-point[2])<1e-6;}))cutPoints.push(point);
+        function addCutPoint(point,label){
+          var existingIndex=-1;
+          for(var pi=0;pi<cutPoints.length;pi++){
+            if(Math.hypot(cutPoints[pi][0]-point[0],cutPoints[pi][1]-point[1],cutPoints[pi][2]-point[2])<1e-6){existingIndex=pi;break;}
+          }
+          if(existingIndex>=0){
+            if(label&&!cutPointLabels[existingIndex])cutPointLabels[existingIndex]=label;
+            return;
+          }
+          cutPoints.push(point);cutPointLabels.push(label||'');
         }
         function inspectSectionEdge(edge){
           var a=geo.vertices[edge[0]],b=geo.vertices[edge[1]],da=cutDistance(a),db=cutDistance(b);
-          if(Math.abs(da)<1e-8)addCutPoint(a);
-          if(Math.abs(db)<1e-8)addCutPoint(b);
-          if(da*db<0)addCutPoint(cutIntersection(a,b,da,db));
+          var pointLabel=labelForSectionEdge(edge);
+          if(Math.abs(da)<1e-8)addCutPoint(a,pointLabel);
+          if(Math.abs(db)<1e-8)addCutPoint(b,pointLabel);
+          if(da*db<0)addCutPoint(cutIntersection(a,b,da,db),pointLabel);
         }
         geo.edges.forEach(inspectSectionEdge);
         // Sebagian rusuk silinder hanya digambar berselang-seling agar kanvas
@@ -485,10 +504,13 @@
         var u=[cutNormal[1]*reference[2]-cutNormal[2]*reference[1],cutNormal[2]*reference[0]-cutNormal[0]*reference[2],cutNormal[0]*reference[1]-cutNormal[1]*reference[0]];
         var uLength=Math.hypot(u[0],u[1],u[2])||1;u=u.map(function(value){return value/uLength;});
         var v=[cutNormal[1]*u[2]-cutNormal[2]*u[1],cutNormal[2]*u[0]-cutNormal[0]*u[2],cutNormal[0]*u[1]-cutNormal[1]*u[0]];
-        cutPoints.sort(function(a,b){
+        var cutOrder=cutPoints.map(function(_,index){return index;});
+        cutOrder.sort(function(indexA,indexB){
           function angle(p){var dx=p[0]-center[0],dy=p[1]-center[1],dz=p[2]-center[2];return Math.atan2(dx*v[0]+dy*v[1]+dz*v[2],dx*u[0]+dy*u[1]+dz*u[2]);}
-          return angle(a)-angle(b);
+          return angle(cutPoints[indexA])-angle(cutPoints[indexB]);
         });
+        cutPoints=cutOrder.map(function(index){return cutPoints[index];});
+        cutPointLabels=cutOrder.map(function(index){return cutPointLabels[index];});
         capPoints=cutPoints.map(projectLocal);
         faceItems.push({points:capPoints,faceIndex:-1,depth:capPoints.reduce(function(sum,p){return sum+p.z;},0)/capPoints.length});
       }
@@ -521,6 +543,16 @@
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
       });
       ctx.setLineDash([]);
+      // Garis konstruksi 3D opsional: misalnya perpanjangan rusuk limas menuju
+      // puncak yang berada di sisi bangun yang dipotong.
+      (Array.isArray(g.garisBantu3D)?g.garisBantu3D:[]).forEach(function(line){
+        if(!line||!Array.isArray(line.dari)||!Array.isArray(line.ke)||line.dari.length!==3||line.ke.length!==3)return;
+        if(line.dari.concat(line.ke).some(function(value){return !Number.isFinite(Number(value));}))return;
+        var a=projectLocal(line.dari),b=projectLocal(line.ke);
+        ctx.save();ctx.strokeStyle=validSolidColor(line.warna)?line.warna:'#475569';ctx.lineWidth=Number(line.tebal)||1.5;
+        ctx.setLineDash(line.putusPutus===false?[]:[6,5]);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+      });
       if(capPoints.length>=3){
         ctx.save();ctx.strokeStyle=cutColor;ctx.lineWidth=2.2;ctx.setLineDash([]);
         ctx.beginPath();ctx.moveTo(capPoints[0].x,capPoints[0].y);
@@ -582,6 +614,56 @@
           }
         }
       }
+      // Dimensi tambahan dapat ditentukan pada koordinat model agar ukuran
+      // penting tampil langsung di gambar, bukan hanya di tabel soal.
+      (Array.isArray(g.dimensiTambahan)?g.dimensiTambahan:[]).forEach(function(dimension){
+        if(!dimension||!Array.isArray(dimension.dari)||!Array.isArray(dimension.ke)||dimension.dari.length!==3||dimension.ke.length!==3)return;
+        if(dimension.dari.concat(dimension.ke).some(function(value){return !Number.isFinite(Number(value));}))return;
+        var a=projectLocal(dimension.dari),b=projectLocal(dimension.ke);
+        if(dimension.garis){
+          ctx.save();ctx.strokeStyle=validSolidColor(dimension.warna)?dimension.warna:'#334155';ctx.lineWidth=1.35;
+          ctx.setLineDash(dimension.putusPutus===false?[]:[4,3]);
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+          if(dimension.panah){
+            function arrowHead(tip,other){
+              var angle=Math.atan2(other.y-tip.y,other.x-tip.x),size=6,spread=.48;
+              ctx.beginPath();ctx.moveTo(tip.x,tip.y);
+              ctx.lineTo(tip.x+size*Math.cos(angle+spread),tip.y+size*Math.sin(angle+spread));
+              ctx.moveTo(tip.x,tip.y);
+              ctx.lineTo(tip.x+size*Math.cos(angle-spread),tip.y+size*Math.sin(angle-spread));
+              ctx.stroke();
+            }
+            arrowHead(a,b);arrowHead(b,a);
+          }
+          ctx.restore();
+        }
+        if(dimension.label||dimension.nilai)labelPadaSisi(a,b,dimension.label||dimension.nilai);
+      });
+
+      // Nama titik pada bidang potong mengikuti rusuk asal yang dipotong.
+      if(capPoints.length>=3&&cutPointLabels.some(function(label){return !!label;})){
+        var capCenterX=capPoints.reduce(function(sum,p){return sum+p.x;},0)/capPoints.length;
+        var capCenterY=capPoints.reduce(function(sum,p){return sum+p.y;},0)/capPoints.length;
+        cutPointLabels.forEach(function(label,index){
+          if(!label||!capPoints[index])return;
+          var dx=capPoints[index].x-capCenterX,dy=capPoints[index].y-capCenterY,distance=Math.hypot(dx,dy)||1;
+          var tx=capPoints[index].x+dx/distance*14,ty=capPoints[index].y+dy/distance*14;
+          ctx.save();ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.96)';ctx.strokeText(label,tx,ty);
+          ctx.fillStyle='#172b4d';ctx.fillText(label,tx,ty);ctx.restore();
+        });
+      }
+      // Titik tambahan digunakan untuk menandai puncak/rujukan yang tidak lagi
+      // berada pada bagian bangun yang dipertahankan setelah pemotongan.
+      (Array.isArray(g.labelTitikTambahan)?g.labelTitikTambahan:[]).forEach(function(pointLabel){
+        if(!pointLabel||!Array.isArray(pointLabel.titik)||pointLabel.titik.length!==3)return;
+        if(pointLabel.titik.some(function(value){return !Number.isFinite(Number(value));}))return;
+        var p=projectLocal(pointLabel.titik),tx=p.x+number(pointLabel.dx,0),ty=p.y+number(pointLabel.dy,-14);
+        var label=String(pointLabel.label||'');if(!label)return;
+        ctx.save();ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.96)';ctx.strokeText(label,tx,ty);
+        ctx.fillStyle='#102a43';ctx.fillText(label,tx,ty);ctx.restore();
+      });
       if(g.bentuk==='bola'){var sphereRadius=Math.max(8,(Number(g.jariJari)||0)*scale);ctx.strokeStyle='rgba(36,86,166,0.24)';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,baseY,sphereRadius,sphereRadius,0,0,Math.PI*2);ctx.stroke();}
     }
     canvas.addEventListener('pointerdown',function(e){
@@ -2031,6 +2113,9 @@
       g.warnaSisi=clone(previous.warnaSisi||{});
       g.opasitasSisi=clone(previous.opasitasSisi||{});
       g.sisiTersembunyi=Array.isArray(previous.sisiTersembunyi)?previous.sisiTersembunyi.map(Number):[];
+      ['tinggiKanvas','namaTitikPotongan','garisBantu3D','dimensiTambahan','labelTitikTambahan'].forEach(function(key){
+        if(previous[key]!==undefined)g[key]=clone(previous[key]);
+      });
       var edgeSelect=editorRoot.querySelector('[data-ng-solid-edge-select]'),edgeColorInput=editorRoot.querySelector('[data-ng-solid-edge-color]');
       if(edgeSelect){
         var uiEdgeIndex=Number(edgeSelect.value),previousEdgeIndex=Number(previous.rusukTerpilih);
