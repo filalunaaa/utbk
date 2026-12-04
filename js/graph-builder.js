@@ -1946,6 +1946,10 @@
       if(selectedEdge<0||selectedEdge>=solidGeoForEditor.edges.length)selectedEdge=0;
       var selectedFace=Number.isInteger(Number(g.sisiTerpilih))?Number(g.sisiTerpilih):0;
       if(selectedFace<0||selectedFace>=solidGeoForEditor.faces.length)selectedFace=0;
+      // Simpan indeks aktif pada draft agar perubahan dropdown tidak salah
+      // menerapkan warna kontrol lama ke komponen yang baru dipilih.
+      g.rusukTerpilih=selectedEdge;
+      g.sisiTerpilih=selectedFace;
       var edgeOptions=solidGeoForEditor.edges.map(function(edge,index){return '<option value="'+index+'" '+(index===selectedEdge?'selected':'')+'>'+esc(solidEdgeLabel(g,edge,index,solidNames))+'</option>';}).join('');
       var faceOptions=solidGeoForEditor.faces.map(function(face,index){return '<option value="'+index+'" '+(index===selectedFace?'selected':'')+'>'+esc(solidFaceLabel(g,face,index,solidNames))+'</option>';}).join('');
       var edgeColor=g.warnaRusuk&&validSolidColor(g.warnaRusuk[selectedEdge])?g.warnaRusuk[selectedEdge]:'#2456a6';
@@ -2015,15 +2019,19 @@
       g.sisiTersembunyi=Array.isArray(previous.sisiTersembunyi)?previous.sisiTersembunyi.map(Number):[];
       var edgeSelect=editorRoot.querySelector('[data-ng-solid-edge-select]'),edgeColorInput=editorRoot.querySelector('[data-ng-solid-edge-color]');
       if(edgeSelect){
-        g.rusukTerpilih=Number(edgeSelect.value);
-        if(edgeColorInput&&validSolidColor(edgeColorInput.value))g.warnaRusuk[g.rusukTerpilih]=edgeColorInput.value;
+        var uiEdgeIndex=Number(edgeSelect.value),previousEdgeIndex=Number(previous.rusukTerpilih);
+        g.rusukTerpilih=uiEdgeIndex;
+        if((!Number.isFinite(previousEdgeIndex)||uiEdgeIndex===previousEdgeIndex)&&edgeColorInput&&validSolidColor(edgeColorInput.value))g.warnaRusuk[uiEdgeIndex]=edgeColorInput.value;
       }
       var faceSelect=editorRoot.querySelector('[data-ng-solid-face-select]'),faceColorInput=editorRoot.querySelector('[data-ng-solid-face-color]'),faceHiddenInput=editorRoot.querySelector('[data-ng-solid-face-hidden]');
       if(faceSelect){
-        g.sisiTerpilih=Number(faceSelect.value);
-        if(faceColorInput&&validSolidColor(faceColorInput.value))g.warnaSisi[g.sisiTerpilih]=faceColorInput.value;
-        g.sisiTersembunyi=g.sisiTersembunyi.filter(function(index){return index!==g.sisiTerpilih;});
-        if(faceHiddenInput&&!faceHiddenInput.checked)g.sisiTersembunyi.push(g.sisiTerpilih);
+        var uiFaceIndex=Number(faceSelect.value),previousFaceIndex=Number(previous.sisiTerpilih);
+        g.sisiTerpilih=uiFaceIndex;
+        if(!Number.isFinite(previousFaceIndex)||uiFaceIndex===previousFaceIndex){
+          if(faceColorInput&&validSolidColor(faceColorInput.value))g.warnaSisi[uiFaceIndex]=faceColorInput.value;
+          g.sisiTersembunyi=g.sisiTersembunyi.filter(function(index){return index!==uiFaceIndex;});
+          if(faceHiddenInput&&!faceHiddenInput.checked)g.sisiTersembunyi.push(uiFaceIndex);
+        }
       }
       var cutActiveInput=editorRoot.querySelector('[data-ng-cut-active]');
       g.potongan={
