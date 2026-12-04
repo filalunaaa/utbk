@@ -6603,3 +6603,19 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .ng-geometry-tools .btn{flex:1 1 calc(50% - 6px);min-width:0}
   .ng-geometry-box{border-radius:5px}
 }
+
+
+/* Editor komponen individual untuk bangun ruang 3D */
+.ng-solid-editor{margin:14px 0 10px;padding:14px;border:1px solid var(--border,#dbe3ef);border-radius:12px;background:var(--surface,#f8fafc)}
+.ng-solid-editor .ng-subtitle{margin:12px 0 8px;font-size:13px;font-weight:700;color:var(--text,#172b4d)}
+.ng-solid-editor .ng-subtitle:first-child{margin-top:0}
+.ng-solid-editor .ng-grid-fields{margin:8px 0}
+.ng-solid-editor .ng-field{min-width:0}
+.ng-solid-editor .ng-field input[type="range"]{width:100%;min-height:28px;padding:0;accent-color:var(--primary,#2563eb)}
+.ng-solid-editor .ng-color-input{width:100%;min-height:38px;padding:4px;cursor:pointer}
+.ng-solid-editor .ng-check{margin:8px 0}
+.ng-solid-editor .ng-help{margin:6px 0 10px;font-size:12px;line-height:1.5;color:var(--muted,#52627a)}
+@media(max-width:600px){
+ .ng-solid-editor{padding:10px}
+ .ng-solid-editor .ng-grid-fields{grid-template-columns:1fr}
+}
