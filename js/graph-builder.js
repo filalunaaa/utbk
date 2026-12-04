@@ -271,7 +271,7 @@
   }
   function solidFaceLabel(g, face, index, names){
     if(g.bentuk==='bola')return 'Bagian permukaan '+(index+1);
-    if(g.bentuk==='tabung')return index===face.length*0 ? 'Bidang lengkung '+(index+1) : (index===40?'Alas bawah':index===41?'Alas atas':'Bidang lengkung '+(index-1));
+    if(g.bentuk==='tabung')return index===40?'Alas bawah':index===41?'Alas atas':'Bidang lengkung '+(index+1);
     if(g.bentuk==='kerucut')return index===40?'Alas lingkaran':'Bidang lengkung '+(index+1);
     return 'Bidang '+face.map(function(vertex){return names[vertex]||String(vertex+1);}).join('');
   }
@@ -452,11 +452,19 @@
         function addCutPoint(point){
           if(!cutPoints.some(function(existing){return Math.hypot(existing[0]-point[0],existing[1]-point[1],existing[2]-point[2])<1e-6;}))cutPoints.push(point);
         }
-        geo.edges.forEach(function(edge){
+        function inspectSectionEdge(edge){
           var a=geo.vertices[edge[0]],b=geo.vertices[edge[1]],da=cutDistance(a),db=cutDistance(b);
           if(Math.abs(da)<1e-8)addCutPoint(a);
           if(Math.abs(db)<1e-8)addCutPoint(b);
           if(da*db<0)addCutPoint(cutIntersection(a,b,da,db));
+        }
+        geo.edges.forEach(inspectSectionEdge);
+        // Sebagian rusuk silinder hanya digambar berselang-seling agar kanvas
+        // tidak terlalu padat. Untuk hitungan penampang, pakai semua batas bidang.
+        geo.faces.forEach(function(face){
+          face.forEach(function(vertexIndex,index){
+            inspectSectionEdge([vertexIndex,face[(index+1)%face.length]]);
+          });
         });
       }
       var capPoints=[];
