@@ -639,32 +639,40 @@
       function applyTransform(transform,point){
         return add(rotateVector(transform.q,point),transform.t);
       }
-      var transforms={},faces=geo.faces;
-      if(net.unfoldable&&net.polygons.length&&net.polygons[0].vertexIndices){
-        var root=net.rootFace,rootTransform={q:[1,0,0,0],t:[0,0,0]};
-        transforms[root]=rootTransform;
-        var pending=[root],guard=0;
-        while(pending.length&&guard++<faces.length*faces.length){
-          var parentIndex=pending.shift(),parentTransform=transforms[parentIndex];
-          net.parents.forEach(function(info,childIndex){
-            if(!info||info.parent!==parentIndex||transforms[childIndex])return;
-            var hingeA=geo.vertices[info.hinge[0]],hingeB=geo.vertices[info.hinge[1]];
-            var worldA=applyTransform(parentTransform,hingeA),worldB=applyTransform(parentTransform,hingeB);
-            var axis=unit(sub(worldB,worldA));
-            var parentNormal=rotateVector(parentTransform.q,faceNormal(faces[parentIndex]));
-            var childNormal=rotateVector(parentTransform.q,faceNormal(faces[childIndex]));
-            // Saat dibentangkan, sisi luar kedua bidang harus menghadap arah yang sama.
-            var sine=dot(axis,cross(childNormal,parentNormal));
-            var cosine=Math.max(-1,Math.min(1,dot(childNormal,parentNormal)));
-            var foldAngle=Math.atan2(sine,cosine);
-            var hingeRotation=quaternionFromAxisAngle(axis,foldAngle*progress);
-            var childQ=normalizeQuaternion(quaternionMultiply(hingeRotation,parentTransform.q));
-            var childT=add(rotateVector(hingeRotation,sub(parentTransform.t,worldA)),worldA);
-            transforms[childIndex]={q:childQ,t:childT};
-            pending.push(childIndex);
-          });
+      var faces=geo.faces;
+      function buildHingeTransforms(unfoldAmount){
+        var result={};
+        if(net.unfoldable&&net.polygons.length&&net.polygons[0].vertexIndices){
+          var root=net.rootFace,rootTransform={q:[1,0,0,0],t:[0,0,0]};
+          result[root]=rootTransform;
+          var pending=[root],guard=0;
+          while(pending.length&&guard++<faces.length*faces.length){
+            var parentIndex=pending.shift(),parentTransform=result[parentIndex];
+            net.parents.forEach(function(info,childIndex){
+              if(!info||info.parent!==parentIndex||result[childIndex])return;
+              var hingeA=geo.vertices[info.hinge[0]],hingeB=geo.vertices[info.hinge[1]];
+              var worldA=applyTransform(parentTransform,hingeA),worldB=applyTransform(parentTransform,hingeB);
+              var axis=unit(sub(worldB,worldA));
+              var parentNormal=rotateVector(parentTransform.q,faceNormal(faces[parentIndex]));
+              var childNormal=rotateVector(parentTransform.q,faceNormal(faces[childIndex]));
+              // Saat dibentangkan, sisi luar kedua bidang harus menghadap arah yang sama.
+              var sine=dot(axis,cross(childNormal,parentNormal));
+              var cosine=Math.max(-1,Math.min(1,dot(childNormal,parentNormal)));
+              var foldAngle=Math.atan2(sine,cosine);
+              var hingeRotation=quaternionFromAxisAngle(axis,foldAngle*unfoldAmount);
+              var childQ=normalizeQuaternion(quaternionMultiply(hingeRotation,parentTransform.q));
+              var childT=add(rotateVector(hingeRotation,sub(parentTransform.t,worldA)),worldA);
+              result[childIndex]={q:childQ,t:childT};
+              pending.push(childIndex);
+            });
+          }
         }
+        return result;
       }
+      // Transformasi saat ini untuk animasi; transformasi penuh hanya untuk
+      // menentukan kamera tetap agar skala tidak berubah sepanjang slider.
+      var transforms=buildHingeTransforms(progress);
+      var frameTransforms=buildHingeTransforms(1);
       var panels=[],worldPoints=[],circleItems=[];
       net.polygons.forEach(function(poly){
         if(poly.vertexIndices&&poly.faceIndex>=0){
@@ -684,10 +692,34 @@
           [center[0],center[1]-circleItem.r,0],[center[0],center[1]+circleItem.r,0]);
       });
       if(!worldPoints.length){ctx.restore();return;}
+      // Bingkai kamera dihitung dari gabungan bangun utuh dan jaring-jaring 100%.
+      // Karena framePoints tidak bergantung pada progress slider, zoom dan pusat
+      // proyeksi terkunci selama semua bidang sedang membuka maupun melipat.
+      var framePoints=[];
+      if(net.unfoldable&&net.polygons.length&&net.polygons[0].vertexIndices){
+        net.polygons.forEach(function(poly){
+          if(!poly.vertexIndices||poly.faceIndex<0)return;
+          var frameTransform=frameTransforms[poly.faceIndex]||{q:[1,0,0,0],t:[0,0,0]};
+          poly.vertexIndices.forEach(function(index){
+            framePoints.push(applyTransform(frameTransform,geo.vertices[index]));
+          });
+        });
+        // Sertakan bangun utuh agar muat pada ukuran kamera yang sama saat progress 0%.
+        geo.vertices.forEach(function(vertex){framePoints.push(vertex);});
+      }else{
+        framePoints=worldPoints.slice();
+      }
+      if(!framePoints.length)framePoints=worldPoints.slice();
       var center=[0,0,0];
-      worldPoints.forEach(function(point){center[0]+=point[0]/worldPoints.length;center[1]+=point[1]/worldPoints.length;center[2]+=point[2]/worldPoints.length;});
+      framePoints.forEach(function(point){
+        center[0]+=point[0]/framePoints.length;
+        center[1]+=point[1]/framePoints.length;
+        center[2]+=point[2]/framePoints.length;
+      });
       var radius=0;
-      worldPoints.forEach(function(point){radius=Math.max(radius,Math.hypot(point[0]-center[0],point[1]-center[1],point[2]-center[2]));});
+      framePoints.forEach(function(point){
+        radius=Math.max(radius,Math.hypot(point[0]-center[0],point[1]-center[1],point[2]-center[2]));
+      });
       radius=Math.max(.001,radius);
       var scale=Math.min((w-92)/(2*radius),(h-100)/(2*radius))*.88*netViewState.zoom;
       function project(point,screenOffset){
