@@ -2222,7 +2222,7 @@
       });
       html+='<button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-helper-point">+ Tambah titik bantu</button>';
       html+='<div class="ng-subtitle">Smart Dimension · ukuran otomatis</div>';
-      html+='<p class="ng-help">Jarak dihitung dari koordinat 3D, bukan dari panjang garis pada layar. Pilih dua titik untuk panjang; pilih tiga titik untuk sudut A–B–C.</p>';
+      html+='<p class="ng-help">Jarak dihitung dari koordinat 3D, bukan dari panjang garis pada layar. Pilih dua titik untuk panjang; pilih tiga titik untuk sudut A–B–C. Nilai sudut dihitung di ruang 3D, sedangkan busur hanya penanda pada tampilan 2D.</p>';
       var smartDimensions=Array.isArray(g.dimensiCerdas)?g.dimensiCerdas:[];
       smartDimensions.forEach(function(dimension,index){
         var kind=dimension.jenis==='sudut'?'sudut':'jarak';
@@ -2410,9 +2410,17 @@
         g.dimensiCerdas.push({jenis:'jarak',a:'v:0',b:'v:1',satuan:'cm',warna:palette[g.dimensiCerdas.length%palette.length],tampil:true,label:''});
       }else if(action==='remove-smart-dimension')g.dimensiCerdas.splice(index,1);
       else if(action==='add-helper-point'){
-        var vertices=solidGeometry(g).vertices,center=[0,0,0];
-        if(vertices.length)vertices.forEach(function(point){center[0]+=point[0]/vertices.length;center[1]+=point[1]/vertices.length;center[2]+=point[2]/vertices.length;});
-        g.titikBantu3D.push({nama:'O',x:Number(center[0].toFixed(3)),y:Number(center[1].toFixed(3)),z:Number(center[2].toFixed(3))});
+        // Titik O bawaan ditempatkan di pusat alas, bukan centroid seluruh
+        // titik sudut. Untuk prisma, bidang alas pertama berada pada z=-panjang/2.
+        var helperOrigin=[0,0,0];
+        if(g.bentuk==='prisma_segitiga'||String(g.bentuk).indexOf('prisma_segi_')===0){
+          helperOrigin[2]=-Number(g.panjangPrisma||0)/2;
+        }
+        var helperName='O',helperSuffix=2;
+        while(g.titikBantu3D.some(function(point){return String(point.nama).toLowerCase()===helperName.toLowerCase();})){
+          helperName='O'+helperSuffix++;
+        }
+        g.titikBantu3D.push({nama:helperName,x:helperOrigin[0],y:helperOrigin[1],z:helperOrigin[2]});
       }else if(action==='remove-helper-point'){
         g.titikBantu3D.splice(index,1);
         g.dimensiCerdas=g.dimensiCerdas.filter(function(measure){
