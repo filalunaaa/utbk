@@ -194,6 +194,7 @@
       if (keys.some(function (key) { return !Number.isFinite(Number(g[key])) || Number(g[key]) <= 0 || Number(g[key]) > 10000; })) return 'Semua ukuran bangun ruang harus berupa angka lebih dari 0 dan maksimal 10.000.';
       if(g.warnaRusuk&&Object.keys(g.warnaRusuk).some(function(key){return !/^\d+$/.test(key)||!validSolidColor(g.warnaRusuk[key]);}))return 'Warna rusuk tidak valid.';
       if(g.warnaSisi&&Object.keys(g.warnaSisi).some(function(key){return !/^\d+$/.test(key)||!validSolidColor(g.warnaSisi[key]);}))return 'Warna bidang tidak valid.';
+      if(g.opasitasSisi&&Object.keys(g.opasitasSisi).some(function(key){return !/^\d+$/.test(key)||!validSolidOpacity(g.opasitasSisi[key]);}))return 'Opasitas bidang harus antara 0% dan 100%.';
       if(g.sisiTersembunyi!=null&&(!Array.isArray(g.sisiTersembunyi)||g.sisiTersembunyi.some(function(index){return !Number.isInteger(Number(index))||Number(index)<0;})))return 'Daftar bidang tersembunyi tidak valid.';
       if(g.potongan){
         if([g.potongan.arah,g.potongan.kemiringan,g.potongan.posisi].some(function(value){return value!=null&&!Number.isFinite(Number(value));}))return 'Parameter bidang potong harus berupa angka.';
@@ -281,6 +282,15 @@
   }
   function validSolidColor(value){
     return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
+  }
+  function validSolidOpacity(value){
+    return Number.isFinite(Number(value))&&Number(value)>=0&&Number(value)<=100;
+  }
+  function solidColorWithOpacity(color,opacity){
+    if(!validSolidColor(color))return color;
+    var hex=color.slice(1),r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
+    var alpha=Math.max(0,Math.min(100,Number(opacity)))/100;
+    return 'rgba('+r+','+g+','+b+','+alpha+')';
   }
   function solidCaption(g){
     var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',prisma_segi_lima:'Prisma segi lima',prisma_segi_enam:'Prisma segi enam',limas_segitiga:'Limas segitiga',limas_segiempat:'Limas segiempat',limas_segi_lima:'Limas segi lima',limas_segi_enam:'Limas segi enam',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
@@ -486,7 +496,8 @@
         var poly=item.points;if(poly.length<3)return;
         ctx.beginPath();ctx.moveTo(poly[0].x,poly[0].y);for(var q=1;q<poly.length;q++)ctx.lineTo(poly[q].x,poly[q].y);ctx.closePath();
         var customColor=item.faceIndex>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[item.faceIndex])?g.warnaSisi[item.faceIndex]:null;
-        ctx.fillStyle=item.faceIndex<0?cutColor:(customColor|| (g.bentuk==='bola'?'rgba(59,130,246,0.07)':'rgba(37,99,235,'+(.055+(index%3)*.025)+')'));
+        var customOpacity=item.faceIndex>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.faceIndex])?Number(g.opasitasSisi[item.faceIndex]):100;
+        ctx.fillStyle=item.faceIndex<0?cutColor:(customColor?solidColorWithOpacity(customColor,customOpacity):(g.bentuk==='bola'?'rgba(59,130,246,0.07)':'rgba(37,99,235,'+(.055+(index%3)*.025)+')'));
         ctx.fill();
         if(item.faceIndex<0){ctx.save();ctx.strokeStyle=cutColor;ctx.lineWidth=2;ctx.stroke();ctx.restore();}
       });
@@ -1954,6 +1965,7 @@
       var faceOptions=solidGeoForEditor.faces.map(function(face,index){return '<option value="'+index+'" '+(index===selectedFace?'selected':'')+'>'+esc(solidFaceLabel(g,face,index,solidNames))+'</option>';}).join('');
       var edgeColor=g.warnaRusuk&&validSolidColor(g.warnaRusuk[selectedEdge])?g.warnaRusuk[selectedEdge]:'#2456a6';
       var faceColor=g.warnaSisi&&validSolidColor(g.warnaSisi[selectedFace])?g.warnaSisi[selectedFace]:'#dbeafe';
+      var faceOpacity=g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[selectedFace])?Number(g.opasitasSisi[selectedFace]):100;
       var hiddenCurrent=Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(selectedFace)>=0;
       html+='<div class="ng-solid-editor"><div class="ng-subtitle">Warna setiap rusuk</div><div class="ng-grid-fields">';
       html+='<label class="ng-field"><span>Pilih rusuk</span><select class="input" data-ng-solid-edge-select>'+edgeOptions+'</select></label>';
@@ -1961,6 +1973,7 @@
       html+='<div class="ng-subtitle">Atur setiap bidang sisi</div><div class="ng-grid-fields">';
       html+='<label class="ng-field"><span>Pilih bidang</span><select class="input" data-ng-solid-face-select>'+faceOptions+'</select></label>';
       html+='<label class="ng-field"><span>Warna bidang terpilih</span><input class="input ng-color-input" type="color" data-ng-solid-face-color value="'+faceColor+'"></label></div>';
+      html+='<label class="ng-field"><span>Opasitas bidang terpilih · <strong data-ng-solid-face-opacity-value>'+faceOpacity+'%</strong></span><input class="input" type="range" min="0" max="100" step="1" data-ng-solid-face-opacity value="'+faceOpacity+'"><small>0% = transparan · 100% = warna penuh / solid.</small></label>';
       html+='<label class="ng-check"><input type="checkbox" data-ng-solid-face-hidden '+(hiddenCurrent?'':'checked')+'> Tampilkan bidang terpilih</label>';
       html+='<p class="ng-help">Warna dan visibilitas diatur satu per satu. Menyembunyikan bidang hanya menghilangkan permukaannya; rusuk tetap dapat terlihat.</p>';
       var cutConfig=g.potongan||{},cutRadius=0;
@@ -2016,6 +2029,7 @@
       if(!vertexInputs.length&&Array.isArray(previous.namaTitik))g.namaTitik=previous.namaTitik.slice();
       g.warnaRusuk=clone(previous.warnaRusuk||{});
       g.warnaSisi=clone(previous.warnaSisi||{});
+      g.opasitasSisi=clone(previous.opasitasSisi||{});
       g.sisiTersembunyi=Array.isArray(previous.sisiTersembunyi)?previous.sisiTersembunyi.map(Number):[];
       var edgeSelect=editorRoot.querySelector('[data-ng-solid-edge-select]'),edgeColorInput=editorRoot.querySelector('[data-ng-solid-edge-color]');
       if(edgeSelect){
@@ -2023,12 +2037,13 @@
         g.rusukTerpilih=uiEdgeIndex;
         if((!Number.isFinite(previousEdgeIndex)||uiEdgeIndex===previousEdgeIndex)&&edgeColorInput&&validSolidColor(edgeColorInput.value))g.warnaRusuk[uiEdgeIndex]=edgeColorInput.value;
       }
-      var faceSelect=editorRoot.querySelector('[data-ng-solid-face-select]'),faceColorInput=editorRoot.querySelector('[data-ng-solid-face-color]'),faceHiddenInput=editorRoot.querySelector('[data-ng-solid-face-hidden]');
+      var faceSelect=editorRoot.querySelector('[data-ng-solid-face-select]'),faceColorInput=editorRoot.querySelector('[data-ng-solid-face-color]'),faceHiddenInput=editorRoot.querySelector('[data-ng-solid-face-hidden]'),faceOpacityInput=editorRoot.querySelector('[data-ng-solid-face-opacity]');
       if(faceSelect){
         var uiFaceIndex=Number(faceSelect.value),previousFaceIndex=Number(previous.sisiTerpilih);
         g.sisiTerpilih=uiFaceIndex;
         if(!Number.isFinite(previousFaceIndex)||uiFaceIndex===previousFaceIndex){
           if(faceColorInput&&validSolidColor(faceColorInput.value))g.warnaSisi[uiFaceIndex]=faceColorInput.value;
+          if(faceOpacityInput&&validSolidOpacity(faceOpacityInput.value))g.opasitasSisi[uiFaceIndex]=Number(faceOpacityInput.value);
           g.sisiTersembunyi=g.sisiTersembunyi.filter(function(index){return index!==uiFaceIndex;});
           if(faceHiddenInput&&!faceHiddenInput.checked)g.sisiTersembunyi.push(uiFaceIndex);
         }
@@ -2153,7 +2168,7 @@
       if(e.target.matches('[data-ng-field="geo-x"],[data-ng-field="geo-y"],[data-ng-field="geo-w"],[data-ng-field="geo-h"]')){updateGeometryProperty(e.target);return;}
       if(e.target.matches('[data-ng-vertex-index]')){draft=readEditorForm();renderEditor();return;}
       if(e.target.matches('[data-ng-solid-edge-select],[data-ng-solid-face-select]')){draft=readEditorForm();renderEditor();return;}
-      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){draft=readEditorForm();drawEditorPreview();return;}
+      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-opacity],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){draft=readEditorForm();drawEditorPreview();return;}
       if (e.target.matches('[data-ng-mode]')) {
         editorMode = e.target.value;
         if (editorMode === 'on' && !draft) draft = blank(editorRoot.querySelector('[data-ng-type]').value);
@@ -2166,9 +2181,14 @@
       } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"], [data-ng-field="labelTitik2D"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
+      if(e.target.matches('[data-ng-solid-face-opacity]')){
+        var opacityLabel=editorRoot.querySelector('[data-ng-solid-face-opacity-value]');
+        if(opacityLabel)opacityLabel.textContent=e.target.value+'%';
+        draft=readEditorForm();drawEditorPreview();return;
+      }
       if(e.target.matches('[data-ng-geo-prop]')){updateGeometryProperty(e.target);return;}
       if(e.target.matches('[data-ng-field="geo-x"],[data-ng-field="geo-y"],[data-ng-field="geo-w"],[data-ng-field="geo-h"]')){updateGeometryProperty(e.target);return;}
-      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){draft=readEditorForm();drawEditorPreview();return;}
+      if(e.target.matches('[data-ng-solid-edge-color],[data-ng-solid-face-color],[data-ng-solid-face-opacity],[data-ng-solid-face-hidden],[data-ng-cut-active],[data-ng-cut-angle],[data-ng-cut-tilt],[data-ng-cut-position],[data-ng-cut-side],[data-ng-cut-color]')){draft=readEditorForm();drawEditorPreview();return;}
       if ((e.target.matches('[data-ng-field]') && !e.target.matches('[data-ng-field="hubungkan"]')) || e.target.matches('[data-ng-vertex-index], [data-ng-vertex2d-index]')) drawEditorPreview();
     });
     editorRoot.addEventListener('click', function (e) {
