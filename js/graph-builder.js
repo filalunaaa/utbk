@@ -502,7 +502,7 @@
     netControls.hidden=displayMode!=='net';
     if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
     else if(displayMode!=='3d')help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
-    canvas.setAttribute('data-view',displayMode);canvas.style.cursor='grab';
+    canvas.setAttribute('data-view',displayMode);canvas.style.cursor=editorPreview?'grab':'default';
     if(editorPreview)help.textContent+=' Mode yang aktif saat disimpan akan menjadi tampilan awal siswa.';
     function stopNetAnimation(){
       if(netAnimationFrame){window.cancelAnimationFrame(netAnimationFrame);netAnimationFrame=0;}
