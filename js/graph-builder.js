@@ -505,7 +505,7 @@
     });
     function resetNetView(){
       stopNetAnimation();netViewState.zoom=1;netViewState.panX=0;netViewState.panY=0;rotation=initialRotation.slice();
-      netViewState.selectedFace=-1;netViewState.faceOffsets={};netProgress=100;
+      netViewState.selectedFace=-1;netViewState.selectedSourceFace=-1;netViewState.selectedSourceEdge=-1;netViewState.faceOffsets={};netProgress=100;
       netProgressInput.value='100';netProgressValue.textContent='100%';netAnimateButton.textContent='▶ Lipat';render();
     }
     function netShapeData(){
@@ -630,7 +630,7 @@
       ctx.beginPath();ctx.rect(clipX,clipY,clipW,clipH);ctx.clip();
       var hidden=Array.isArray(g.sisiTersembunyi)?g.sisiTersembunyi.map(Number):[];
       var faceItems=viewGeo.faces.map(function(face,index){var points=face.map(pt),depth=points.reduce(function(s,p){return s+p.d;},0)/points.length;return{points:points,depth:depth,index:index,source:viewGeo.faceSourceIndices[index]};}).sort(function(a,b){return a.depth-b.depth;});
-      faceItems.forEach(function(item){if(item.source>=0)netViewState.projectionFaces.push({faceIndex:item.index,sourceFaceIndex:item.source,points:item.points});});
+      faceItems.forEach(function(item){if(item.source>=0&&hidden.indexOf(item.source)<0&&item.points.length>=3)netViewState.projectionFaces.push({faceIndex:item.index,sourceFaceIndex:item.source,points:item.points});});
       viewGeo.edges.forEach(function(edge,index){var source=viewGeo.edgeSourceIndices[index];if(source>=0)netViewState.projectionEdges.push({sourceEdgeIndex:source,a:pt(edge[0]),b:pt(edge[1])});});
       faceItems.forEach(function(item){
         if(item.points.length<3||(item.source>=0&&hidden.indexOf(item.source)>=0))return;
