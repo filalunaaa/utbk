@@ -421,7 +421,7 @@
   function drawSolidGeometry(box,g,editorPreview){
     box.style.height='auto';
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
-    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';
+    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!editorPreview;
     var help=document.createElement('span');help.className='ng-solid-help';
     help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
     var resetButton=document.createElement('button');resetButton.type='button';
@@ -430,7 +430,7 @@
     toolbar.appendChild(help);toolbar.appendChild(resetButton);
     if(box.parentNode)box.parentNode.insertBefore(toolbar,box);
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
-    var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=0;
+    var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=editorPreview?0:-1;canvas.style.cursor=editorPreview?'grab':'default';
     var requestedCanvasHeight=Number(g.tinggiKanvas);
     if(Number.isFinite(requestedCanvasHeight)&&requestedCanvasHeight>=280&&requestedCanvasHeight<=520)canvas.style.height=requestedCanvasHeight+'px';
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
@@ -1511,6 +1511,7 @@
       selector.value=String(index);selector.dispatchEvent(new Event('change',{bubbles:true}));
     }
     canvas.addEventListener('pointerdown',function(e){
+      if(!editorPreview)return;
       if(e.pointerType==='mouse'&&e.button!==0)return;
       if(displayMode==='3d'){
         dragging={id:e.pointerId,last:pointerToTrackball(e.clientX,e.clientY)};
@@ -1530,6 +1531,7 @@
       render();e.preventDefault();
     });
     canvas.addEventListener('pointermove',function(e){
+      if(!editorPreview)return;
       if(displayMode==='3d'){
         if(!dragging||dragging.id!==e.pointerId)return;
         var next=pointerToTrackball(e.clientX,e.clientY);applyTrackballDelta(dragging.last,next);dragging.last=next;
@@ -1563,14 +1565,14 @@
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
     function resetRotation(){rotation=initialRotation.slice();render();}
     canvas.addEventListener('wheel',function(e){
-      if(displayMode==='3d')return;
+      if(!editorPreview||displayMode==='3d')return;
       e.preventDefault();
       netViewState.zoom=Math.max(.35,Math.min(4,netViewState.zoom*Math.exp(-e.deltaY*.0012)));
       render();
     },{passive:false});
-    canvas.addEventListener('dblclick',function(){if(displayMode==='3d')resetRotation();});
+    canvas.addEventListener('dblclick',function(){if(editorPreview&&displayMode==='3d')resetRotation();});
     canvas.addEventListener('keydown',function(e){
-      if(displayMode!=='3d')return;
+      if(!editorPreview||displayMode!=='3d')return;
       var step=.12,changed=true;
       if(e.key==='ArrowLeft')rotateByAxis([0,1,0],step);
       else if(e.key==='ArrowRight')rotateByAxis([0,1,0],-step);
@@ -2634,6 +2636,7 @@
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
+      if (area.querySelector('.ng-solid-wrap')) return;
       if (area.__ngInteractiveGraph) attachFunctionViewport(area);
       else if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
     });
