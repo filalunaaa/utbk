@@ -6634,3 +6634,17 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .ng-smart-helper-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ng-smart-helper-row .btn{grid-column:1/-1;justify-self:start}
 }
+
+
+/* Kontrol jaring-jaring dan pembentangan geometri */
+.ng-net-controls{display:flex;align-items:center;gap:8px 12px;flex:1 1 100%;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border,#dbe3ef);border-radius:10px;background:var(--card,#fff)}
+.ng-net-controls[hidden]{display:none!important}
+.ng-net-control-title{font-size:12px;color:var(--text,#172b4d);white-space:nowrap}
+.ng-net-progress-label{display:flex;align-items:center;gap:8px;min-width:150px;flex:1 1 180px;font-size:12px;color:var(--text,#334155)}
+.ng-net-progress-label input{width:100%;min-width:90px;accent-color:var(--primary,#2456a6)}
+.ng-net-progress-label span{min-width:38px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ng-net-control-buttons{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ng-net-control-buttons .btn{white-space:nowrap}
+.ng-net-control-buttons .btn:disabled,.ng-net-progress-label input:disabled{opacity:.45;cursor:not-allowed}
+.ng-solid-canvas[data-view="net"],.ng-solid-canvas[data-view]:not([data-view="3d"]){cursor:grab}
+@media(max-width:600px){.ng-net-controls{align-items:flex-start;gap:8px}.ng-net-control-title{flex:1 1 100%}.ng-net-progress-label{flex:1 1 100%}.ng-net-control-buttons{width:100%}.ng-net-control-buttons .btn{flex:1 1 auto}}
