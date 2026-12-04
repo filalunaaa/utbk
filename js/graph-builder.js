@@ -206,7 +206,10 @@
       if(g.titikBantu3D!=null&&(!Array.isArray(g.titikBantu3D)||g.titikBantu3D.length>30||
         g.titikBantu3D.some(function(point){
           return !point||typeof point.nama!=='string'||!point.nama.trim()||point.nama.length>12||
-            [point.x,point.y,point.z].some(function(value){return !Number.isFinite(Number(value))||Math.abs(Number(value))>10000;});
+            [point.x,point.y,point.z].some(function(value){
+              return value===null||value===undefined||String(value).trim()===''||
+                !Number.isFinite(Number(value))||Math.abs(Number(value))>10000;
+            });
         })))return 'Titik bantu 3D harus memiliki nama dan koordinat X, Y, Z yang valid.';
       if(g.dimensiCerdas!=null&&(!Array.isArray(g.dimensiCerdas)||g.dimensiCerdas.length>20))return 'Maksimal 20 anotasi ukuran dapat ditambahkan.';
       if(Array.isArray(g.dimensiCerdas)){
@@ -297,7 +300,8 @@
     if(!Number.isInteger(index)||index<0)return null;
     if(kind==='v'&&geo.vertices[index]){
       var names=solidVertexNames(g,geo.vertices.length);
-      return {point:geo.vertices[index],name:String(names[index]||('Titik '+(index+1)))};
+      var semanticVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0;
+      return {point:geo.vertices[index],name:semanticVertices?String(names[index]||('Titik '+(index+1))):('P'+(index+1))};
     }
     if(kind==='h'&&Array.isArray(g.titikBantu3D)&&g.titikBantu3D[index]){
       var helper=g.titikBantu3D[index],point=[Number(helper.x),Number(helper.y),Number(helper.z)];
@@ -2180,7 +2184,10 @@
       var faceOpacity=g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[selectedFace])?Number(g.opasitasSisi[selectedFace]):100;
       var hiddenCurrent=Array.isArray(g.sisiTersembunyi)&&g.sisiTersembunyi.map(Number).indexOf(selectedFace)>=0;
       var helperPoints=Array.isArray(g.titikBantu3D)?g.titikBantu3D:[];
-      var measurePoints=solidNames.map(function(name,index){return {value:'v:'+index,label:name};});
+      var semanticMeasureVertices=['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam'].indexOf(g.bentuk)>=0;
+      var measurePoints=solidNames.slice(0,120).map(function(name,index){
+        return {value:'v:'+index,label:semanticMeasureVertices?name:('P'+(index+1))};
+      });
       helperPoints.forEach(function(point,index){measurePoints.push({value:'h:'+index,label:String(point.nama||('Titik bantu '+(index+1)))});});
       var smartPointOptions=function(selected){return measurePoints.map(function(point){return '<option value="'+point.value+'" '+(String(selected||'')===point.value?'selected':'')+'>'+esc(point.label)+'</option>';}).join('');};
       html+='<div class="ng-solid-editor"><div class="ng-subtitle">Warna setiap rusuk</div><div class="ng-grid-fields">';
