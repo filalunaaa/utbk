@@ -3,3 +3,4 @@
 api/
 worker/
 wrangler.jsonc
+naro-bridge/
