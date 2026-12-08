@@ -4247,6 +4247,107 @@ async function ujiNaroWorkersAdmin() {
   }
 }
 $('btn-naro-test-workers')?.addEventListener('click', ujiNaroWorkersAdmin);
+function setNaroAdminStatus(message, isError = false) {
+  const node = $('naro-admin-status');
+  if (!node) return;
+  node.textContent = message;
+  node.className = 'pesan ' + (isError ? 'err' : 'ok');
+}
+function renderNaroBridgeAdminState(state) {
+  const bridgeState = $('naro-admin-bridge-state');
+  const bridgeDetail = $('naro-admin-bridge-detail');
+  const chatState = $('naro-admin-chatgpt-state');
+  const chatDetail = $('naro-admin-chatgpt-detail');
+  const bridgeOnline = !!(state && state.ok);
+  const chatConnected = !!(state && state.connected);
+  const usageEnabled = !!(state && state.usageEnabled);
+  if (bridgeState) bridgeState.textContent = bridgeOnline ? 'Aktif di perangkat ini' : 'Tidak terdeteksi';
+  if (bridgeDetail) bridgeDetail.textContent = bridgeOnline
+    ? 'Layanan lokal menjawab pada 127.0.0.1:1456.'
+    : 'Jalankan naro-bridge/Start-NARO-Bridge.bat di komputer admin.';
+  if (chatState) chatState.textContent = usageEnabled ? 'Terhubung · izin aktif' : chatConnected ? 'Akun terhubung' : 'Belum terhubung';
+  if (chatDetail) chatDetail.textContent = usageEnabled
+    ? 'Akun siap diuji melalui izin penggunaan paket ChatGPT.'
+    : chatConnected ? 'Izin penggunaan paket belum aktif pada sesi ini.' : 'Hubungkan akun ChatGPT pada perangkat admin.';
+  $('btn-naro-connect-chatgpt').disabled = !bridgeOnline || chatConnected;
+  $('btn-naro-disconnect-chatgpt').hidden = !chatConnected;
+  $('btn-naro-test-chatgpt').hidden = !usageEnabled;
+}
+async function periksaNaroBridgeAdmin() {
+  if (!ADMIN) return setNaroAdminStatus('Akses ditolak. Hanya admin yang dapat memeriksa Bridge.', true);
+  const tombol = $('btn-naro-check-bridge');
+  tombol.disabled = true;
+  setNaroAdminStatus('Memeriksa NARO Bridge di perangkat ini…');
+  try {
+    const state = await window.NAROBridgeAdmin.check();
+    renderNaroBridgeAdminState(state);
+    setNaroAdminStatus(state.connected && state.usageEnabled
+      ? 'Bridge aktif dan akun ChatGPT memiliki izin yang diperlukan.'
+      : state.connected
+        ? 'Bridge aktif, tetapi izin penggunaan paket ChatGPT belum tersedia.'
+        : 'Bridge aktif. Belum ada akun ChatGPT yang dihubungkan.');
+  } catch (error) {
+    renderNaroBridgeAdminState(null);
+    $('btn-naro-connect-chatgpt').disabled = true;
+    setNaroAdminStatus((error.message || 'Bridge lokal belum dapat dihubungi.') +
+      ' Pastikan aplikasi Bridge berjalan di komputer ini.', true);
+  } finally {
+    tombol.disabled = false;
+  }
+}
+async function hubungkanNaroChatGPTAdmin() {
+  if (!ADMIN) return setNaroAdminStatus('Akses ditolak. Hanya admin yang dapat menghubungkan akun.', true);
+  const tombol = $('btn-naro-connect-chatgpt');
+  tombol.disabled = true;
+  try {
+    const result = await window.NAROBridgeAdmin.connect();
+    setNaroAdminStatus((result.message || 'Otorisasi dimulai.') +
+      ' Selesaikan persetujuan di browser OpenAI, lalu tekan Periksa Bridge lokal.');
+  } catch (error) {
+    setNaroAdminStatus(error.message || 'Proses otorisasi ChatGPT gagal dimulai.', true);
+  } finally {
+    tombol.disabled = false;
+    periksaNaroBridgeAdmin();
+  }
+}
+async function putuskanNaroChatGPTAdmin() {
+  if (!ADMIN) return setNaroAdminStatus('Akses ditolak. Hanya admin yang dapat memutus akun.', true);
+  const tombol = $('btn-naro-disconnect-chatgpt');
+  tombol.disabled = true;
+  try {
+    await window.NAROBridgeAdmin.disconnect();
+    await periksaNaroBridgeAdmin();
+    setNaroAdminStatus('Koneksi lokal ChatGPT dihapus dari perangkat ini. Periksa pengelolaan izin aplikasi di pengaturan ChatGPT bila ingin mencabut otorisasi jarak jauh.');
+  } catch (error) {
+    setNaroAdminStatus(error.message || 'Gagal memutus koneksi ChatGPT.', true);
+  } finally {
+    tombol.disabled = false;
+  }
+}
+async function ujiNaroChatGPTAdmin() {
+  if (!ADMIN) return setNaroAdminStatus('Akses ditolak. Hanya admin yang dapat menguji ChatGPT.', true);
+  const tombol = $('btn-naro-test-chatgpt');
+  const output = $('naro-admin-output');
+  tombol.disabled = true;
+  output.hidden = true;
+  output.textContent = '';
+  setNaroAdminStatus('Mengirim tes langsung melalui NARO Bridge lokal ke ChatGPT…');
+  try {
+    const result = await window.NAROBridgeAdmin.test();
+    output.textContent = result.answer + '\\n\\nModel: ' + result.model;
+    output.hidden = false;
+    setNaroAdminStatus('Tes berhasil: respons ChatGPT diterima melalui Bridge lokal.');
+  } catch (error) {
+    setNaroAdminStatus(error.message || 'Tes ChatGPT gagal.', true);
+  } finally {
+    tombol.disabled = false;
+  }
+}
+$('btn-naro-check-bridge')?.addEventListener('click', periksaNaroBridgeAdmin);
+$('btn-naro-connect-chatgpt')?.addEventListener('click', hubungkanNaroChatGPTAdmin);
+$('btn-naro-disconnect-chatgpt')?.addEventListener('click', putuskanNaroChatGPTAdmin);
+$('btn-naro-test-chatgpt')?.addEventListener('click', ujiNaroChatGPTAdmin);
+
 
 function terapkanModeAdmin() {
   filterAktif = 'semua';

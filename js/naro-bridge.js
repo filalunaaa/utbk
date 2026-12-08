@@ -293,6 +293,93 @@
     context = { soal, session };
   }
 
+  async function adminBridgeCheck() {
+    const response = await fetch(BRIDGE + "/health", { cache: "no-store" });
+    const state = await response.json().catch(() => ({}));
+    if (!response.ok || !state.ok) throw new Error(state.error || "NARO Bridge tidak merespons.");
+    return state;
+  }
+
+  async function adminBridgeConnect() {
+    const response = await fetch(BRIDGE + "/connect", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Tidak dapat memulai otorisasi ChatGPT.");
+    return data;
+  }
+
+  async function adminBridgeDisconnect() {
+    const response = await fetch(BRIDGE + "/disconnect", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Tidak dapat memutus koneksi ChatGPT.");
+    history = [];
+    return data;
+  }
+
+  async function adminBridgeTest() {
+    const state = await adminBridgeCheck();
+    if (!state.connected || !state.usageEnabled) {
+      throw new Error("ChatGPT belum terhubung dengan izin penggunaan paket yang diperlukan.");
+    }
+    const modelsResponse = await fetch(BRIDGE + "/models", { cache: "no-store" });
+    const modelsData = await modelsResponse.json().catch(() => ({}));
+    if (!modelsResponse.ok) throw new Error(modelsData.error || "Daftar model ChatGPT gagal dimuat.");
+    const model = Array.isArray(modelsData.models) && modelsData.models.length ? modelsData.models[0].slug : "";
+    if (!model) throw new Error("Tidak ada model yang tersedia untuk akun ini.");
+
+    const response = await fetch(BRIDGE + "/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "explain",
+        mataPelajaran: "PK",
+        topik: "Uji koneksi NARO",
+        pertanyaan: "",
+        opsi: [],
+        pekerjaanSiswa: "",
+        visualisasi: "",
+        riwayat: "",
+        message: "Ini adalah tes konektivitas NARO. Balas persis dengan kalimat: CHATGPT PLAN BERHASIL TERHUBUNG KE NARO BRIDGE.",
+        model
+      })
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || "Permintaan tes ke ChatGPT gagal.");
+    }
+    if (!response.body) throw new Error("Browser tidak mendukung aliran jawaban NARO.");
+    const textBody = await response.text();
+    const blocks = textBody.split(/\\r?\\n\\r?\\n/);
+    let answer = "";
+    let completed = false;
+    for (const block of blocks) {
+      const dataText = block.split(/\\r?\\n/).filter(line => line.startsWith("data:"))
+        .map(line => line.slice(5).trim()).join("\\n");
+      if (!dataText || dataText === "[DONE]") continue;
+      let event;
+      try { event = JSON.parse(dataText); } catch { continue; }
+      if (event.type === "delta" && typeof event.text === "string") answer += event.text;
+      else if (event.type === "completed") completed = true;
+      else if (event.type === "error") throw new Error(event.message || "Respons ChatGPT gagal.");
+    }
+    if (!completed || !answer.trim()) throw new Error("Aliran respons berakhir sebelum jawaban uji selesai.");
+    return { answer: answer.trim(), model };
+  }
+
+  window.NAROBridgeAdmin = {
+    check: adminBridgeCheck,
+    connect: adminBridgeConnect,
+    disconnect: adminBridgeDisconnect,
+    test: adminBridgeTest
+  };
+
   window.NAROBridgeUI = { setContext };
   try {
     if (typeof sesi !== "undefined" && sesi && Array.isArray(sesi.soal) && sesi.soal[sesi.i]) {
