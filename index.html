@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=20261208-naro-bridge-01">
+<link rel="stylesheet" href="css/style.css?v=20261208-naro-admin-01">
 <script>
 window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] } };
 </script>
@@ -379,6 +379,36 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
       <p class="muted" style="margin-top:8px">Saat aktif, form dan daftar di bawah mengubah soal bawaan di server, bukan bank soal pribadi Anda. Matikan untuk kembali ke bank pribadi.</p>
       <div class="aksi-kecil"><button class="btn btn-secondary btn-kecil" id="btn-muat-ulang-bawaan">Muat ulang dari server</button></div>
       <p class="pesan" id="pesan-admin"></p>
+      <details class="alat-dev" id="alat-naro">
+        <summary>NARO AI &amp; Bridge</summary>
+        <div class="naro-admin-console">
+          <div class="naro-admin-grid">
+            <div class="naro-admin-status-card">
+              <span class="naro-admin-caption">Mesin AI saat ini</span>
+              <strong>Cloudflare Workers AI</strong>
+              <span class="naro-admin-state naro-state-available">Endpoint pengujian tersedia</span>
+            </div>
+            <div class="naro-admin-status-card">
+              <span class="naro-admin-caption">ChatGPT Plan / SIWC</span>
+              <strong>Belum terhubung</strong>
+              <span class="naro-admin-state naro-state-pending">Menunggu jalur integrasi yang disetujui</span>
+            </div>
+            <div class="naro-admin-status-card">
+              <span class="naro-admin-caption">NARO Bridge lokal</span>
+              <strong>Belum dipasang</strong>
+              <span class="naro-admin-state">Runtime pendamping belum tersedia</span>
+            </div>
+          </div>
+          <p class="muted naro-admin-note">Panel ini hanya untuk pengujian admin. Tes di bawah memanggil Workers AI milik Pytago, bukan akun ChatGPT pribadi. Kredensial ChatGPT tidak diminta atau disimpan di Pytago.</p>
+          <div class="naro-admin-actions">
+            <button type="button" class="btn btn-primary btn-kecil" id="btn-naro-test-workers">Uji respons NARO</button>
+            <a class="btn btn-secondary btn-kecil naro-admin-doc" href="https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt" target="_blank" rel="noopener noreferrer">Dokumentasi SIWC</a>
+          </div>
+          <p class="pesan" id="naro-admin-status" role="status" aria-live="polite">Belum ada pengujian pada sesi ini.</p>
+          <pre class="naro-admin-output" id="naro-admin-output" hidden></pre>
+          <div class="naro-admin-footnote">Catatan integrasi: dokumentasi OpenAI saat ini membatasi penggunaan ChatGPT Plan berbasis DevKit pada aplikasi lokal/open-source; aplikasi yang di-host secara remote seperti Pytago perlu mengajukan akses terlebih dahulu. Bridge tidak boleh memindahkan token atau kuota antarpengguna.</div>
+        </div>
+      </details>
       <details class="alat-dev" id="alat-dev">
         <summary>Alat developer</summary>
         <p class="muted">Periksa semua soal bawaan yang sedang aktif: opsi kembar, kunci di luar jangkauan, pembahasan kosong, rumus tanpa tanda $, dan lainnya.</p>
