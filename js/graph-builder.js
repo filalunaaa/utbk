@@ -1621,7 +1621,7 @@
     parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs><rect width="1000" height="620" fill="#fff"/>');
     if(interactive)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
     objects.forEach(function(o,i){
-      var x=number(o.x,100),y=number(o.y,100),w=Math.max(24,number(o.w,120)),h=(o.type==='segment'||o.type==='line'||o.type==='ray')?number(o.h,0):Math.max(24,number(o.h,90));
+      var x=number(o.x,100),y=number(o.y,100),isLinearObject=(o.type==='segment'||o.type==='line'||o.type==='ray'),w=isLinearObject?number(o.w,0):Math.max(24,number(o.w,120)),h=isLinearObject?number(o.h,0):Math.max(24,number(o.h,90));
       var stroke=esc(o.stroke||'#2456a6'),fill=esc(o.fill||'none'),sw=Math.max(1,number(o.strokeWidth,3)),label=esc(o.label||''),size=Math.max(10,number(o.size,20));
       var selected=interactive&&String(g.selectedId||'')===String(o.id);
       parts.push('<g data-geo-index="'+i+'" transform="translate('+x+' '+y+')"'+(interactive?' tabindex="0" role="button" aria-label="Pilih objek '+(label||o.type)+'"':'')+'>');
