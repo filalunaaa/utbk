@@ -137,6 +137,19 @@ function b64url(buffer) {
   return Buffer.from(buffer).toString("base64url");
 }
 
+function oauthTimestampMs(value) {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return Math.abs(value) < 1e12 ? value * 1000 : value;
+  }
+  if (typeof value === "string" && value.trim()) {
+    const numeric = Number(value);
+    if (Number.isFinite(numeric)) return Math.abs(numeric) < 1e12 ? numeric * 1000 : numeric;
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+}
+
 function createPkce() {
   const verifier = b64url(randomBytes(64));
   const challenge = b64url(createHash("sha256").update(verifier).digest());
@@ -216,7 +229,15 @@ async function exchangeToken(form) {
 }
 
 async function refreshProfile(profile) {
-  if (profile.expires_at > Date.now() + 120000) return profile;
+  const now = Date.now();
+  const earliestRefreshAt = oauthTimestampMs(profile.earliest_refresh_at);
+  if (profile.expires_at > now + 120000) return profile;
+  if (earliestRefreshAt && earliestRefreshAt > now) {
+    if (profile.expires_at <= now) {
+      throw new Error("Token ChatGPT kedaluwarsa sebelum waktu pembaruan yang diizinkan. Coba lagi sebentar atau hubungkan ulang akun.");
+    }
+    return profile;
+  }
   if (!profile.refresh_token) throw new Error("Sesi ChatGPT perlu dihubungkan ulang.");
   const form = new URLSearchParams({
     grant_type: "refresh_token",
@@ -241,6 +262,7 @@ async function refreshProfile(profile) {
     token_type: data.token_type || "Bearer",
     expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000,
     scopes: typeof data.scope === "string" ? data.scope.split(/\s+/).filter(Boolean) : profile.scopes,
+    earliest_refresh_at: data.earliest_refresh_at ?? profile.earliest_refresh_at ?? null,
     saved_at: new Date().toISOString()
   };
   saveProfile(updated);
@@ -262,6 +284,13 @@ async function finishOAuthCallback(req, res) {
   }
   if (url.searchParams.get("state") !== pending.state) {
     html(res, 400, authPage("Verifikasi gagal", "State autentikasi tidak cocok. Tutup halaman ini dan mulai kembali."));
+    return;
+  }
+  const callbackIssuer = url.searchParams.get("iss");
+  if (callbackIssuer && callbackIssuer !== ISSUER) {
+    pendingAuth = null;
+    html(res, 400, authPage("Penerbit autentikasi tidak cocok", "Callback tidak berasal dari penerbit OpenAI yang diharapkan."));
+    callbackServer?.close();
     return;
   }
   const oauthError = url.searchParams.get("error");
@@ -313,6 +342,7 @@ async function finishOAuthCallback(req, res) {
       token_type: data.token_type || "Bearer",
       expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000,
       scopes,
+      earliest_refresh_at: data.earliest_refresh_at ?? null,
       connected_at: new Date().toISOString(),
       saved_at: new Date().toISOString()
     };
