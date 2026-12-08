@@ -6649,3 +6649,23 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .ng-net-control-buttons .btn:disabled,.ng-net-progress-label input:disabled{opacity:.45;cursor:not-allowed}
 .ng-solid-canvas[data-view="net"],.ng-solid-canvas[data-view]:not([data-view="3d"]){cursor:grab}
 @media(max-width:600px){.ng-net-controls{align-items:flex-start;gap:8px}.ng-net-control-title{flex:1 1 100%}.ng-net-progress-label{flex:1 1 100%}.ng-net-control-buttons{width:100%}.ng-net-control-buttons .btn{flex:1 1 auto}}
+
+/* NARO Bridge — tutor AI lokal pada layar Latihan */
+.naro-ai-panel{margin:14px 0;padding:14px;border:1px solid var(--border,#dbe3ef);border-radius:12px;background:var(--surface,#fff);color:var(--text,#172b4d)}
+.naro-ai-panel[hidden],.naro-ai-panel [hidden]{display:none!important}
+.naro-ai-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.naro-ai-heading strong{font-size:14px;font-weight:750}
+.naro-ai-heading p{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted,#64748b)}
+#naro-ai-status{font-size:12px;color:var(--muted,#64748b);max-width:100%;overflow-wrap:anywhere}
+.naro-ai-connect{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.naro-ai-model-label{display:block;margin:12px 0 5px;font-size:12px;font-weight:650}
+.naro-ai-model{width:100%;max-width:360px;min-height:38px}
+.naro-ai-mode-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.naro-ai-input{display:block;width:100%;min-height:68px;resize:vertical;margin-top:8px;padding:10px;line-height:1.5}
+.naro-ai-send-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+#naro-ai-privacy{font-size:11px;color:var(--muted,#64748b);line-height:1.4}
+.naro-ai-output{display:none;margin-top:12px;padding:12px;border:1px solid var(--border,#dbe3ef);border-radius:9px;background:var(--bg,#f8fafc);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:13px;max-height:520px;overflow:auto}
+.naro-ai-output.is-visible{display:block}
+.naro-ai-output.is-error{border-color:#d97706;background:#fffbeb;color:#854d0e}
+.naro-ai-panel button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.naro-ai-panel{padding:11px;margin:12px 0}.naro-ai-heading{display:block}.naro-ai-heading p{margin-bottom:6px}.naro-ai-connect,.naro-ai-mode-row{width:100%}.naro-ai-connect .btn,.naro-ai-mode-row .btn{flex:1 1 auto}.naro-ai-output{max-height:420px;padding:10px}}
