@@ -418,6 +418,8 @@ function buildTutorPrompts(body) {
   const question = cleanText(body.pertanyaan, 7000);
   const message = cleanText(body.message, 4000);
   const work = cleanText(body.pekerjaanSiswa, 5000);
+  const visualisasi = cleanText(body.visualisasi, 6000);
+  const riwayat = cleanText(body.riwayat, 9000);
   const options = Array.isArray(body.opsi) ? body.opsi.slice(0, 5).map(x => cleanText(x, 400)).filter(Boolean) : [];
   if (!message && !question) throw Object.assign(new Error("Kirim pertanyaan atau konteks soal terlebih dahulu."), { status: 400 });
   const instructions = [
