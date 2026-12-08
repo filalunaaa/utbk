@@ -307,7 +307,13 @@
     document.querySelectorAll('#pilih-topik label,#pilih-topik .tp-blok').forEach(function(l){l.hidden=false});
     hitungSoal();ringkasSesi();$('pilih-topik').dispatchEvent(new Event('change',{bubbles:true}))}
   $('sub-info').addEventListener('click',function(e){if(e.target.id==='sub-hapus'){window._subAktif=null;this.hidden=true;hitungSoal();ringkasSesi()}});
-  document.querySelectorAll('.nav-link[data-hal="materi"]').forEach(function(a){a.addEventListener('click',function(){mt.sheet=false;render();tampil('materi')})});
-  $('btn-materi').addEventListener('click',function(){mt.sheet=false;render();tampil('materi')});
+  async function bukaJelajahiMateri(){
+    mt.sheet=false;
+    if(typeof window.muatUlangSoalUntukMateri==='function') await window.muatUlangSoalUntukMateri();
+    render();
+    tampil('materi');
+  }
+  document.querySelectorAll('.nav-link[data-hal="materi"]').forEach(function(a){a.addEventListener('click',bukaJelajahiMateri)});
+  $('btn-materi').addEventListener('click',bukaJelajahiMateri);
   window._mt=function(){return {idx:idx,ukur:ukur,mt:mt,reset:function(){cache={};base=null},mulai:mulaiMateri,K:{MIN_PERLU:MIN_PERLU,AKU_PERLU:AKU_PERLU,MIN_KUASAI:MIN_KUASAI,AKU_KUASAI:AKU_KUASAI}}};
 })();
