@@ -307,13 +307,26 @@
     document.querySelectorAll('#pilih-topik label,#pilih-topik .tp-blok').forEach(function(l){l.hidden=false});
     hitungSoal();ringkasSesi();$('pilih-topik').dispatchEvent(new Event('change',{bubbles:true}))}
   $('sub-info').addEventListener('click',function(e){if(e.target.id==='sub-hapus'){window._subAktif=null;this.hidden=true;hitungSoal();ringkasSesi()}});
-  async function bukaJelajahiMateri(){
+  function bukaJelajahiMateri(e){
+    if(e && typeof e.preventDefault==='function') e.preventDefault();
     mt.sheet=false;
-    if(typeof window.muatUlangSoalUntukMateri==='function') await window.muatUlangSoalUntukMateri();
+    // Jangan menahan navigasi sambil menunggu seluruh bank soal diunduh.
     render();
     tampil('materi');
+    if(typeof window.muatUlangSoalUntukMateri==='function'){
+      Promise.resolve()
+        .then(function(){return window.muatUlangSoalUntukMateri();})
+        .then(function(berhasil){
+          if(berhasil && document.body.dataset.hal==='materi'){
+            mt.sheet=false;
+            render();
+          }
+        })
+        .catch(function(err){console.warn('Pembaruan hitungan materi gagal:',err);});
+    }
   }
   document.querySelectorAll('.nav-link[data-hal="materi"]').forEach(function(a){a.addEventListener('click',bukaJelajahiMateri)});
-  $('btn-materi').addEventListener('click',bukaJelajahiMateri);
+  var tombolMateri=$('btn-materi');
+  if(tombolMateri)tombolMateri.addEventListener('click',bukaJelajahiMateri);
   window._mt=function(){return {idx:idx,ukur:ukur,mt:mt,reset:function(){cache={};base=null},mulai:mulaiMateri,K:{MIN_PERLU:MIN_PERLU,AKU_PERLU:AKU_PERLU,MIN_KUASAI:MIN_KUASAI,AKU_KUASAI:AKU_KUASAI}}};
 })();
