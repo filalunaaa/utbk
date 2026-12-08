@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>NARO AI Lab — Pytago</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f5f7fb}
+    *{box-sizing:border-box}
+    body{margin:0;padding:28px 16px}
+    main{max-width:760px;margin:0 auto}
+    header{margin-bottom:22px}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
+    h1{font-size:30px;letter-spacing:-.04em;margin:7px 0}
+    .sub{color:#64748b;line-height:1.6;margin:0}
+    .panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #0f172a08}
+    label{display:block;font-size:13px;font-weight:650;margin:14px 0 7px}
+    textarea,select,input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#172033}
+    textarea{min-height:112px;resize:vertical;line-height:1.5}
+    input{height:44px}
+    select{height:44px}
+    button{border:0;border-radius:10px;background:#174ea6;color:#fff;font:inherit;font-weight:700;padding:12px 18px;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    .actions{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+    #status{font-size:13px;color:#64748b}
+    #answer{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+    .hidden{display:none}
+    .back{color:#174ea6;text-decoration:none;font-size:13px;font-weight:650}
+    @media(max-width:520px){body{padding:20px 12px}.panel{padding:16px}h1{font-size:26px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Pytago · Internal prototype</div>
+    <h1>NARO AI Lab</h1>
+    <p class="sub">Ruang uji tutor matematika. Akses dibatasi untuk akun admin Pytago. Pertanyaan uji tidak disimpan oleh halaman ini.</p>
+    <p style="margin-top:12px"><a class="back" href="/">← Kembali ke Pytago</a></p>
+  </header>
+
+  <section class="panel">
+    <label for="mode">Cara NARO membantu</label>
+    <select id="mode">
+      <option value="hint">Petunjuk bertahap</option>
+      <option value="explain">Pembahasan lengkap</option>
+      <option value="check">Periksa jawaban saya</option>
+    </select>
+
+    <label for="subject">Mata pelajaran</label>
+    <select id="subject">
+      <option>PK</option>
+      <option>PM</option>
+    </select>
+
+    <label for="topic">Topik (opsional)</label>
+    <input id="topic" maxlength="100" placeholder="Contoh: Kesebangunan">
+
+    <label for="question">Konteks soal (opsional)</label>
+    <textarea id="question" maxlength="3000" placeholder="Tempelkan soal yang sedang diuji..."></textarea>
+
+    <label for="message">Pertanyaan siswa</label>
+    <textarea id="message" maxlength="2500" placeholder="Contoh: Aku bingung menentukan perbandingan sisi yang bersesuaian." required></textarea>
+
+    <div class="actions">
+      <button id="send" type="button">Tanya NARO</button>
+      <span id="status" role="status">Memeriksa sesi Pytago…</span>
+    </div>
+  </section>
+
+  <section id="resultPanel" class="panel hidden" aria-live="polite">
+    <div class="eyebrow">Jawaban NARO</div>
+    <p id="answer"></p>
+    <p id="model" class="sub" style="font-size:11px;margin-top:14px"></p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const button = $("send");
+  const status = $("status");
+  let token = null;
+
+  try {
+    const session = JSON.parse(localStorage.getItem("utbk_sesi") || "null");
+    token = session && session.access_token ? session.access_token : null;
+  } catch (_) {}
+
+  if (!token) {
+    status.textContent = "Sesi tidak ditemukan. Masuk ke Pytago terlebih dahulu, lalu buka halaman ini lagi.";
+    button.disabled = true;
+  } else {
+    status.textContent = "Sesi ditemukan. Endpoint akan memeriksa hak akses admin.";
+  }
+
+  button.addEventListener("click", async () => {
+    const message = $("message").value.trim();
+    if (!message) {
+      status.textContent = "Tulis pertanyaan siswa terlebih dahulu.";
+      $("message").focus();
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "NARO sedang berpikir…";
+    $("resultPanel").classList.add("hidden");
+    try {
+      const response = await fetch("/api/ai/tutor", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          mode: $("mode").value,
+          message,
+          context: {
+            mataPelajaran: $("subject").value,
+            topik: $("topic").value,
+            pertanyaan: $("question").value
+          }
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Permintaan NARO AI gagal.");
+      $("answer").textContent = data.answer || "NARO belum memberikan jawaban.";
+      $("model").textContent = "Model uji: " + (data.model || "Workers AI") + " · Mode: " + (data.mode || "hint");
+      $("resultPanel").classList.remove("hidden");
+      status.textContent = "Respons diterima.";
+    } catch (error) {
+      status.textContent = error.message || "Terjadi kendala. Coba lagi.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
