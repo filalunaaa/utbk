@@ -75,7 +75,7 @@ npm start
 
 ## Current implementation status
 
-The Bridge is integrated into the active Pytago practice screen, but the panel is intentionally visible only to the administrator during testing. It is available only in regular Practice mode, not in timed Try Out mode. The web UI talks to the loopback bridge; ChatGPT credentials never pass through the Pytago server.
+The Bridge is integrated into the active Pytago practice screen, but the panel is intentionally visible only to the administrator during testing. The existing Bank Soal → Panel Admin → NARO AI & Bridge console can check the local service, start/clear ChatGPT authorization on this computer, and run an explicit connection test without sending credentials to the hosted Pytago backend. It is available only in regular Practice mode, not in timed Try Out mode. The web UI talks to the loopback bridge; ChatGPT credentials never pass through the Pytago server.
 
 This is an experimental first release, not yet production-ready. No real eligible ChatGPT account has been used to complete the OAuth and inference smoke tests. The repository is public but does not yet contain a project-level open-source license; the project owner must choose and add a license before representing the project as a licensed open-source app.
 

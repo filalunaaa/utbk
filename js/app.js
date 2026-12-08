@@ -4235,7 +4235,7 @@ async function ujiNaroWorkersAdmin() {
     if (typeof data.answer !== 'string' || !data.answer.trim()) {
       throw new Error('Endpoint merespons, tetapi isi jawaban kosong.');
     }
-    output.textContent = data.answer.trim() + '\\n\\nModel: ' + (data.model || 'Workers AI') + ' · Mode: ' + (data.mode || 'explain');
+    output.textContent = data.answer.trim() + '\n\nModel: ' + (data.model || 'Workers AI') + ' · Mode: ' + (data.mode || 'explain');
     output.hidden = false;
     status.textContent = 'Tes berhasil: endpoint NARO dan inferensi Workers AI memberikan respons.';
     status.className = 'pesan ok';
@@ -4307,7 +4307,6 @@ async function hubungkanNaroChatGPTAdmin() {
     setNaroAdminStatus(error.message || 'Proses otorisasi ChatGPT gagal dimulai.', true);
   } finally {
     tombol.disabled = false;
-    periksaNaroBridgeAdmin();
   }
 }
 async function putuskanNaroChatGPTAdmin() {
@@ -4334,7 +4333,7 @@ async function ujiNaroChatGPTAdmin() {
   setNaroAdminStatus('Mengirim tes langsung melalui NARO Bridge lokal ke ChatGPT…');
   try {
     const result = await window.NAROBridgeAdmin.test();
-    output.textContent = result.answer + '\\n\\nModel: ' + result.model;
+    output.textContent = result.answer + '\n\nModel: ' + result.model;
     output.hidden = false;
     setNaroAdminStatus('Tes berhasil: respons ChatGPT diterima melalui Bridge lokal.');
   } catch (error) {

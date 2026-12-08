@@ -356,12 +356,12 @@
     }
     if (!response.body) throw new Error("Browser tidak mendukung aliran jawaban NARO.");
     const textBody = await response.text();
-    const blocks = textBody.split(/\\r?\\n\\r?\\n/);
+    const blocks = textBody.split(/\r?\n\r?\n/);
     let answer = "";
     let completed = false;
     for (const block of blocks) {
-      const dataText = block.split(/\\r?\\n/).filter(line => line.startsWith("data:"))
-        .map(line => line.slice(5).trim()).join("\\n");
+      const dataText = block.split(/\r?\n/).filter(line => line.startsWith("data:"))
+        .map(line => line.slice(5).trim()).join("\n");
       if (!dataText || dataText === "[DONE]") continue;
       let event;
       try { event = JSON.parse(dataText); } catch { continue; }
