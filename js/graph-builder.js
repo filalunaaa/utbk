@@ -2028,7 +2028,7 @@
         } catch (e) {
           equation = esc(f.persamaan);
         }
-        return '<span class="ng-function-equation"><i style="background:' + paletteColor(i) + '"></i><span>\\(' + esc(f.nama || 'f(x)') + ' = ' + equation + '\\)</span></span>';
+        return '<span class="ng-function-equation"><i style="background:' + paletteColor(i) + '"></i><span>\\(' + esc(f.nama || 'f(x)') + ' = ' + equation + '\\)</span>' + (f.keterangan ? '<small class="ng-function-description">' + esc(f.keterangan) + '</small>' : '') + '</span>';
       }).join('') + '</div>';
     }
     var svg = '<svg class="ng-plot" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(g.judul || 'Grafik koordinat') + '">' + defs + grid + axes + '<g clip-path="url(#' + clipId + ')">' + marks + '</g></svg>';
