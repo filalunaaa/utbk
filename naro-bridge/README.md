@@ -73,4 +73,12 @@ npm run check
 npm start
 ```
 
-This first implementation is a local-runtime foundation. It still needs integration into the actual NARO panel in Pytago and testing on a real eligible ChatGPT account before it should be considered production-ready.
+## Current implementation status
+
+The Bridge is integrated into the active Pytago practice screen, but the panel is intentionally visible only to the administrator during testing. It is available only in regular Practice mode, not in timed Try Out mode. The web UI talks to the loopback bridge; ChatGPT credentials never pass through the Pytago server.
+
+This is an experimental first release, not yet production-ready. No real eligible ChatGPT account has been used to complete the OAuth and inference smoke tests. The repository is public but does not yet contain a project-level open-source license; the project owner must choose and add a license before representing the project as a licensed open-source app.
+
+**Important OpenAI eligibility boundary:** OpenAI documents self-serve ChatGPT-plan usage for open-source applications that run locally. Pytago's interface is still hosted remotely on Cloudflare, even though model requests are executed by this local companion. Do not assume this hybrid arrangement is automatically eligible. Before making it available to ordinary Pytago users, confirm the hybrid app's eligibility with OpenAI or use the official interest form for remotely hosted apps.
+
+Disconnecting in this first version deletes the local credential profile. It does not guarantee remote revocation; users can review and revoke the app's plan access in [ChatGPT Settings → Usage](https://chatgpt.com/settings/usage).
