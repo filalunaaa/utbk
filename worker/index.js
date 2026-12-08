@@ -166,7 +166,11 @@ async function naroTutor(request, env) {
 
     const declaredLength = Number(request.headers.get("Content-Length") || 0);
     if (declaredLength > 9000) return naroJson({ error: "Permintaan terlalu besar." }, 413);
-    const body = await request.json();
+    const rawBody = await request.text();
+    if (rawBody.length > 9000) return naroJson({ error: "Permintaan terlalu besar." }, 413);
+    let body;
+    try { body = JSON.parse(rawBody); }
+    catch { return naroJson({ error: "Format permintaan tidak valid." }, 400); }
     const message = naroText(body?.message, 2500);
     if (!message) return naroJson({ error: "Tulis pertanyaan terlebih dahulu." }, 400);
     if (message.length < 2) return naroJson({ error: "Pertanyaan terlalu pendek." }, 400);
