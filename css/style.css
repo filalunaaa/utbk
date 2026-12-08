@@ -1460,6 +1460,7 @@ textarea.ob-input{resize:vertical;min-height:84px;line-height:1.45}
 .ng-function-equation{min-height:28px;gap:8px!important;max-width:100%;flex-wrap:wrap}
 .ng-function-equation i{flex:0 0 18px}
 .ng-function-equation mjx-container{margin:0!important;font-size:1.02em!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ng-function-description{display:inline-flex;align-items:center;font-size:.78em;color:var(--muted);font-style:normal;font-weight:600;white-space:normal}
 @media(max-width:430px){.ng-function-equations{justify-content:flex-start;gap:8px 14px}.ng-function-equation{font-size:.88rem}}
 @media(max-width:760px){.ng-editor-layout{grid-template-columns:minmax(0,1fr)}.ng-preview-wrap{position:static}.ng-canvas-wrap{height:250px}}
 @media(max-width:430px){.ng-graph-editor{padding:12px}.ng-grid-fields{grid-template-columns:1fr 1fr}.ng-data-row,.ng-function-row,.ng-point-row,.ng-dataset-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ng-data-row .btn{grid-column:1/-1;justify-self:start}.ng-canvas-wrap{height:220px}}
