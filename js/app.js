@@ -566,6 +566,26 @@ async function pastikanSoalBawaanUntukSetup() {
   return _muatSoalBawaanSetup;
 }
 
+// Segarkan sumber soal sebelum menghitung cakupan Jelajahi Materi.
+// Mode admin sengaja memakai subset soal terbaru untuk editor; pertahankan batas itu,
+// tetapi ambil ulang subsetnya agar soal yang baru masuk Supabase tidak tertinggal di cache.
+window.muatUlangSoalUntukMateri = async function () {
+  try {
+    if (modeAdmin && DefaultSoal.muatTerbatas) {
+      await DefaultSoal.muatTerbaru(Math.max(100, DefaultSoal.jumlahMuatTerbatas || 100));
+      DefaultSoal.dimuatPada = Date.now();
+    } else {
+      await DefaultSoal.muat();
+    }
+    if (window._mt && typeof window._mt === 'function') window._mt().reset();
+    return true;
+  } catch (err) {
+    console.warn('Penyegaran soal untuk Jelajahi Materi gagal:', err);
+    if (window._mt && typeof window._mt === 'function') window._mt().reset();
+    return false;
+  }
+};
+
 // ---------- Akun & sinkronisasi (Supabase) ----------
 const SB_URL = 'https://umgmagvfbmtjpzprhdnj.supabase.co';
 const SB_KEY = 'sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p';
