@@ -191,6 +191,7 @@
       else message = "Berikan pembahasan lengkap dan runtut sampai jawaban akhir serta verifikasi.";
     }
     const output = $("naro-ai-output");
+    try { window.MathJax?.typesetClear?.([output]); } catch {}
     output.classList.remove("is-error");
     output.classList.add("is-visible");
     output.textContent = "NARO sedang menyusun jawaban…\n\n";
@@ -236,6 +237,11 @@
       buffer += decoder.decode();
       if (buffer.trim()) parseSseBlock(buffer, onEvent);
       if (!finished) throw new Error("Aliran jawaban berakhir sebelum NARO menyelesaikan pembahasan.");
+      try {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+          await window.MathJax.typesetPromise([output]);
+        }
+      } catch {}
       history.push({ role: "user", content: message });
       history.push({ role: "assistant", content: answer });
       if (input.value.trim()) input.value = "";
