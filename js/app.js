@@ -2178,6 +2178,7 @@ function renderSoal() {
   renderTombolEditSoal(s);
   const evaluasiAktif = mode === 'latihan' && kunci[i];
   $('teks-soal').innerHTML = konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual);
+  window.NAROBridgeUI?.setContext(s, mode, sesi);
   if (adaIsian(s)) {
     const j = jawab[i];
     const kelasIsi = evaluasiAktif ? (jawabBenar(s, j) ? ' benar' : ' salah') : '';
