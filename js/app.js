@@ -4200,6 +4200,54 @@ function tampilkanPanelAdmin() {
   $('nav-laporan-admin').hidden = !ADMIN;
   if (!ADMIN) $('sw-admin').checked = false;
 }
+
+async function ujiNaroWorkersAdmin() {
+  const tombol = $('btn-naro-test-workers');
+  const status = $('naro-admin-status');
+  const output = $('naro-admin-output');
+  if (!ADMIN) {
+    status.textContent = 'Akses ditolak. Pengujian hanya tersedia untuk admin.';
+    status.className = 'pesan err';
+    return;
+  }
+  tombol.disabled = true;
+  output.hidden = true;
+  output.textContent = '';
+  status.textContent = 'Mengirim permintaan uji ke NARO…';
+  status.className = 'pesan';
+  try {
+    const token = await tokenAktif();
+    if (!token) throw new Error('Sesi Pytago tidak ditemukan. Masuk kembali sebagai admin.');
+    const response = await fetch('/api/ai/tutor', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({
+        mode: 'explain',
+        message: 'Ini adalah tes konektivitas. Balas persis dengan kalimat: NARO WORKERS AI BERHASIL.',
+        context: { mataPelajaran: 'PK', topik: 'Uji koneksi', pertanyaan: '' }
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+    if (typeof data.answer !== 'string' || !data.answer.trim()) {
+      throw new Error('Endpoint merespons, tetapi isi jawaban kosong.');
+    }
+    output.textContent = data.answer.trim() + '\\n\\nModel: ' + (data.model || 'Workers AI') + ' · Mode: ' + (data.mode || 'explain');
+    output.hidden = false;
+    status.textContent = 'Tes berhasil: endpoint NARO dan inferensi Workers AI memberikan respons.';
+    status.className = 'pesan ok';
+  } catch (error) {
+    status.textContent = 'Tes gagal: ' + (error && error.message ? error.message : 'Koneksi tidak berhasil.');
+    status.className = 'pesan err';
+  } finally {
+    tombol.disabled = false;
+  }
+}
+$('btn-naro-test-workers')?.addEventListener('click', ujiNaroWorkersAdmin);
+
 function terapkanModeAdmin() {
   filterAktif = 'semua';
   resetForm();
