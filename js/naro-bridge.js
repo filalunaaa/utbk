@@ -123,7 +123,6 @@
   }
 
   async function disconnectChatGPT() {
-    if (!window.confirm("Putuskan akun ChatGPT dari NARO Bridge di perangkat ini?")) return;
     try {
       const response = await fetch(BRIDGE + "/disconnect", {
         method: "POST",
@@ -177,7 +176,9 @@
     const data = block.split(/\r?\n/).filter(line => line.startsWith("data:"))
       .map(line => line.slice(5).trim()).join("\n");
     if (!data || data === "[DONE]") return;
-    try { onEvent(JSON.parse(data)); } catch {}
+    let event;
+    try { event = JSON.parse(data); } catch { return; }
+    onEvent(event);
   }
 
   async function sendToNaro(mode) {
