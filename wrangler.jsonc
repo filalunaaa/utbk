@@ -6,11 +6,30 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/api/*", "/og-image.jpg", "/og-image.png", "/js/app.js"]
+    "run_worker_first": [
+      "/",
+      "/api/*",
+      "/og-image.jpg",
+      "/og-image.png",
+      "/js/app.js"
+    ]
   },
   "observability": {
     "enabled": true,
-    "logs": { "enabled": true, "persist": true },
-    "traces": { "enabled": true, "persist": true }
+    "logs": {
+      "enabled": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "persist": true
+    }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "SUPABASE_URL": "https://umgmagvfbmtjpzprhdnj.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p"
   }
 }
