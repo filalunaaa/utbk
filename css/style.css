@@ -6686,3 +6686,82 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .naro-admin-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;margin:10px 0 0;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);font:inherit;font-size:12px;line-height:1.65;color:var(--text)}
 .naro-admin-footnote{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;line-height:1.55;color:var(--muted)}
 @media(max-width:700px){.naro-admin-grid{grid-template-columns:1fr}.naro-admin-actions .btn{flex:1 1 auto;justify-content:center}}
+
+
+/* NARO — percakapan, riwayat, dan memori per akun */
+.naro-chat-shell{display:flex;flex-direction:column;gap:12px;min-width:0}
+.naro-chat-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border,#dbe3ef)}
+.naro-chat-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.naro-chat-brand strong{display:block;font-size:15px;font-weight:800;letter-spacing:.01em}
+.naro-chat-brand p{margin:2px 0 0;font-size:11px;color:var(--muted,#64748b)}
+.naro-chat-avatar{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#e9efff;color:#244c9a;font-size:14px;font-weight:800}
+.naro-chat-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0}
+#naro-ai-status{font-size:11px;color:var(--muted,#64748b);overflow-wrap:anywhere}
+.naro-chat-tools{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.naro-chat-disclosure{position:relative;min-width:0;flex:1 1 220px;border:1px solid var(--border,#dbe3ef);border-radius:10px;background:var(--surface,#fff)}
+.naro-chat-disclosure>summary{display:flex;align-items:center;gap:7px;min-height:38px;padding:8px 11px;cursor:pointer;list-style:none;font-size:12px;font-weight:700}
+.naro-chat-disclosure>summary::-webkit-details-marker{display:none}
+.naro-chat-disclosure>summary:after{content:"⌄";margin-left:auto;color:var(--muted,#64748b);font-size:14px}
+.naro-chat-disclosure[open]>summary:after{content:"⌃"}
+.naro-chat-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--bg,#f1f5f9);font-size:10px;color:var(--muted,#64748b)}
+.naro-chat-disclosure-body{padding:0 10px 10px;border-top:1px solid var(--border,#dbe3ef)}
+.naro-chat-history{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow:auto;padding-top:8px}
+.naro-chat-history-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 9px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text,#172b4d);text-align:left;font:inherit;cursor:pointer}
+.naro-chat-history-item:hover,.naro-chat-history-item.is-active{background:var(--bg,#f8fafc);border-color:var(--border,#dbe3ef)}
+.naro-chat-history-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.naro-chat-history-item small{margin-left:auto;flex:0 0 auto;color:var(--muted,#64748b);font-size:10px}
+.naro-chat-muted{margin:8px 0;color:var(--muted,#64748b);font-size:11px;line-height:1.5}
+.naro-chat-memory-note{margin:9px 0;color:var(--muted,#64748b);font-size:11px;line-height:1.5}
+.naro-memory-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.naro-memory-item{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border:1px solid var(--border,#dbe3ef);border-radius:8px;background:var(--bg,#f8fafc)}
+.naro-memory-item p{flex:1;min-width:0;margin:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.naro-memory-item small{display:block;margin-bottom:2px;color:var(--muted,#64748b);font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.naro-memory-delete{flex:0 0 auto;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--muted,#64748b);font-size:16px;cursor:pointer}
+.naro-memory-delete:hover{background:#fee2e2;color:#991b1b}
+.naro-memory-form{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.naro-memory-form label{margin-top:4px;font-size:11px;font-weight:650}
+.naro-memory-form .input{width:100%;min-height:36px;padding:8px;font-size:12px}
+.naro-memory-form textarea.input{min-height:58px;resize:vertical}
+.naro-memory-form button{justify-self:start}
+.naro-chat-quick-actions{display:flex;flex-wrap:wrap;gap:7px}
+.naro-chat-quick-actions .btn{font-size:11px}
+.naro-chat-messages{display:flex;flex-direction:column;gap:12px;min-height:265px;max-height:480px;overflow-y:auto;padding:14px 10px;border:1px solid var(--border,#dbe3ef);border-radius:12px;background:#fbfcfe;scroll-behavior:smooth}
+.naro-chat-welcome{display:flex;align-items:flex-start;gap:9px;max-width:88%;padding:10px 12px;border:1px solid var(--border,#e2e8f0);border-radius:4px 14px 14px 14px;background:#fff;color:var(--text,#172b4d)}
+.naro-chat-welcome strong{display:block;font-size:12px}
+.naro-chat-welcome p{margin:4px 0 0;color:var(--muted,#64748b);font-size:12px;line-height:1.6}
+.naro-chat-message-row{display:flex;align-items:flex-end;gap:7px;width:100%}
+.naro-chat-message-row.is-user{justify-content:flex-end}
+.naro-chat-message-row.is-assistant{justify-content:flex-start}
+.naro-chat-message-avatar{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#e9efff;color:#244c9a;font-size:10px;font-weight:800}
+.naro-chat-message-content{display:flex;flex-direction:column;gap:3px;max-width:min(86%,720px);min-width:0}
+.naro-chat-message-row.is-user .naro-chat-message-content{align-items:flex-end}
+.naro-chat-bubble{padding:10px 12px;border:1px solid #e2e8f0;border-radius:4px 13px 13px 13px;background:#fff;color:var(--text,#172b4d);font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.naro-chat-message-row.is-user .naro-chat-bubble{border-color:#d9e5ff;border-radius:13px 4px 13px 13px;background:#edf3ff;color:#1e3a70}
+.naro-chat-message-meta{padding:0 3px;color:var(--muted,#94a3b8);font-size:9px}
+.naro-chat-message-row.is-pending .naro-chat-bubble{color:var(--muted,#64748b);font-style:italic}
+.naro-chat-error{padding:9px 11px;border:1px solid #f5c98b;border-radius:9px;background:#fffbeb;color:#92400e;font-size:11px;line-height:1.5}
+.naro-chat-delete-confirm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 11px;border:1px solid #fecaca;border-radius:9px;background:#fff7f7;color:#991b1b;font-size:11px}
+.naro-chat-delete-confirm>div{display:flex;gap:6px}
+#naro-chat-delete-confirm-button{background:#b91c1c;color:#fff;border:1px solid #b91c1c}
+.naro-chat-composer{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid var(--border,#dbe3ef);border-radius:12px;background:#fff}
+.naro-ai-input{flex:1;display:block;width:100%;min-height:42px;max-height:140px;resize:none;margin:0;padding:10px 11px;border:0!important;outline:none;box-shadow:none!important;background:transparent!important;font:inherit;font-size:13px;line-height:1.5}
+.naro-ai-input:focus{outline:none}
+.naro-chat-send{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:38px;padding:0 13px}
+.naro-chat-send span:last-child{font-size:17px;line-height:1}
+.naro-chat-privacy{margin:0;color:var(--muted,#64748b);font-size:10px;line-height:1.5}
+.naro-chat-panel button:disabled,.naro-chat-shell button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){
+  .naro-ai-panel{margin:12px 0;padding:10px}
+  .naro-chat-header{align-items:flex-start;flex-direction:column}
+  .naro-chat-header-actions{justify-content:flex-start;width:100%}
+  #naro-ai-status{flex:1 1 100%}
+  .naro-chat-tools{display:grid;grid-template-columns:1fr;width:100%}
+  .naro-chat-disclosure{width:100%}
+  .naro-chat-messages{min-height:250px;max-height:390px;padding:10px 8px}
+  .naro-chat-message-content{max-width:88%}
+  .naro-chat-bubble{padding:9px 10px;font-size:12px}
+  .naro-chat-composer{gap:5px;padding:6px}
+  .naro-chat-send{min-height:38px;padding:0 10px}
+  .naro-chat-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .naro-chat-quick-actions .btn{padding:8px 5px;font-size:10px;white-space:normal}
+}
