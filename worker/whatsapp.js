@@ -72,12 +72,13 @@ async function allowRate(env, sender) {
   return true;
 }
 
-async function firstContact(env, sender) {
+async function sendFirstContactNotice(env, sender) {
   const senderHash = await hashValue(sender);
   const key = "welcome:" + senderHash;
-  if (await env.NARO_WA_DEDUPE.get(key)) return false;
+  if (await env.NARO_WA_DEDUPE.get(key)) return;
+  const notice = "Hai! Aku NARO, tutor AI dari Pytago. Pesan yang kamu kirim ke nomor ini diproses oleh server Pytago dan Cloudflare Workers AI. Jangan kirim kata sandi, kode verifikasi, atau informasi pribadi.";
+  await sendWhatsAppText(env, sender, notice);
   await env.NARO_WA_DEDUPE.put(key, "1", { expirationTtl: 365 * 24 * 60 * 60 });
-  return true;
 }
 
 function textResponse(value) {
@@ -182,6 +183,9 @@ async function processInboundMessage(env, value, message) {
 
   if (!userMessage) return;
 
+  // Show the processing notice before sending the first message to the AI service.
+  await sendFirstContactNotice(env, sender);
+
   let answer;
   try {
     answer = await generateWhatsAppAnswer(env, userMessage);
@@ -190,11 +194,7 @@ async function processInboundMessage(env, value, message) {
     answer = "Maaf, NARO sedang mengalami kendala saat menyusun jawaban. Coba kirim pertanyaanmu lagi sebentar lagi.";
   }
 
-  const notice = await firstContact(env, sender)
-    ? "Hai! Aku NARO, tutor AI dari Pytago. Pesan yang kamu kirim ke nomor ini diproses oleh server Pytago dan Cloudflare Workers AI. Jangan kirim kata sandi, kode verifikasi, atau informasi pribadi.\n\n"
-    : "";
-
-  await sendWhatsAppText(env, sender, notice + answer);
+  await sendWhatsAppText(env, sender, answer);
 }
 
 async function processWebhookPayload(env, payload) {
