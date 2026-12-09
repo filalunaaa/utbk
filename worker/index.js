@@ -27,6 +27,61 @@ const FEEDS = [
     "&format=rss"
 ];
 
+
+const REPO_STATIC_TYPES = {
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".json": "application/json; charset=utf-8"
+};
+
+async function fetchRepoStaticAsset(pathname) {
+  const path = pathname.startsWith("/") ? pathname : "/" + pathname;
+  const dot = path.lastIndexOf(".");
+  const extension = dot >= 0 ? path.slice(dot).toLowerCase() : "";
+  const contentType = REPO_STATIC_TYPES[extension];
+  if (!contentType) return null;
+
+  const sources = [
+    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main" + path,
+    "https://raw.githubusercontent.com/filalunaaa/utbk/main" + path
+  ];
+
+  for (const source of sources) {
+    try {
+      const response = await fetch(source, {
+        headers: { "Accept": contentType, "User-Agent": "Nalarine-Static-Assets/1.0" },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!response.ok) continue;
+
+      const headers = new Headers(response.headers);
+      headers.delete("Content-Length");
+      headers.delete("Content-Encoding");
+      headers.delete("ETag");
+      headers.set("Content-Type", contentType);
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Cache-Control", "public, max-age=300, s-maxage=600");
+      return new Response(response.body, {
+        status: 200,
+        headers
+      });
+    } catch (error) {
+      console.error("Gagal mengambil aset statis:", path, source.includes("jsdelivr") ? "cdn" : "github");
+    }
+  }
+  return null;
+}
+
 function decodeXml(value) {
   return value
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -264,12 +319,24 @@ export default {
     if (url.pathname === "/" && request.method === "GET") {
       let page = null;
       try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/index.html", {
-          headers: { "Accept": "text/html" }
+        const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main/index.html", {
+          headers: { "Accept": "text/html", "User-Agent": "Nalarine-Static-Assets/1.0" },
+          signal: AbortSignal.timeout(12000)
         });
         if (remote.ok) page = remote;
       } catch (error) {
-        console.error("Gagal mengambil index.html terbaru dari GitHub:", error);
+        console.error("Gagal mengambil index.html dari CDN:", error);
+      }
+      if (!page) {
+        try {
+          const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/index.html", {
+            headers: { "Accept": "text/html" },
+            signal: AbortSignal.timeout(12000)
+          });
+          if (remote.ok) page = remote;
+        } catch (error) {
+          console.error("Gagal mengambil index.html dari GitHub:", error);
+        }
       }
       if (!page) page = await env.ASSETS.fetch(request);
       if (!page.ok) return page;
@@ -301,50 +368,15 @@ export default {
       });
     }
 
-    // Serve the latest Nalarine stylesheet so the new NARO chat layout is visible
-    // immediately after the Worker deployment, even before an asset-bundle refresh.
-    if (url.pathname === "/css/style.css" && request.method === "GET") {
-      try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/css/style.css", {
-          headers: { "Accept": "text/css" }
-        });
-        if (remote.ok) {
-          const headers = new Headers(remote.headers);
-          headers.delete("Content-Length");
-          headers.delete("Content-Encoding");
-          headers.delete("ETag");
-          headers.set("Content-Type", "text/css; charset=utf-8");
-          headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
-          return new Response(await remote.text(), { status: 200, headers });
-        }
-      } catch (error) {
-        console.error("Gagal mengambil style.css terbaru dari GitHub:", error);
-      }
-      return env.ASSETS.fetch(request);
+    // Serve local CSS, JS, images, fonts, and JSON through the repository CDN.
+    // This also covers paths that are not present in the deployed ASSETS manifest.
+    if (request.method === "GET" && REPO_STATIC_TYPES[
+      url.pathname.slice(url.pathname.lastIndexOf(".")).toLowerCase()
+    ]) {
+      const assetResponse = await fetchRepoStaticAsset(url.pathname);
+      if (assetResponse) return assetResponse;
+      return await env.ASSETS.fetch(request);
     }
-
-    // Serve critical AI client scripts from the pinned main branch revision
-    // source; no-store ensures the quota-aware NARO UI is not hidden by stale assets.
-    if ((url.pathname === "/js/app.js" || url.pathname === "/js/naro-ai.js") && request.method === "GET") {
-      try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main" + url.pathname, {
-          headers: { "Accept": "text/plain" }
-        });
-        if (remote.ok) {
-          const headers = new Headers(remote.headers);
-          headers.delete("Content-Length");
-          headers.delete("Content-Encoding");
-          headers.delete("ETag");
-          headers.set("Content-Type", "application/javascript; charset=utf-8");
-          headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
-          return new Response(await remote.text(), { status: 200, headers });
-        }
-      } catch (error) {
-        console.error("Gagal mengambil skrip aplikasi terbaru dari GitHub:", error);
-      }
-      return env.ASSETS.fetch(request);
-    }
-
 
     if (url.pathname === "/api/whatsapp/webhook") {
       return await handleWhatsAppWebhook(request, env, ctx);
