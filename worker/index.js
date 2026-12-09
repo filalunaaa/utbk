@@ -51,9 +51,10 @@ async function fetchRepoStaticAsset(pathname) {
   const contentType = REPO_STATIC_TYPES[extension];
   if (!contentType) return null;
 
+  // Prefer GitHub's raw origin from the Worker server; CDN is a secondary fallback.
   const sources = [
-    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main" + path,
-    "https://raw.githubusercontent.com/filalunaaa/utbk/main" + path
+    "https://raw.githubusercontent.com/filalunaaa/utbk/main" + path,
+    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main" + path
   ];
 
   for (const source of sources) {
@@ -319,7 +320,7 @@ export default {
     if (url.pathname === "/" && request.method === "GET") {
       let page = null;
       try {
-        const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main/index.html", {
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/index.html", {
           headers: { "Accept": "text/html", "User-Agent": "Nalarine-Static-Assets/1.0" },
           signal: AbortSignal.timeout(12000)
         });
@@ -329,7 +330,7 @@ export default {
       }
       if (!page) {
         try {
-          const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/index.html", {
+          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main/index.html", {
             headers: { "Accept": "text/html" },
             signal: AbortSignal.timeout(12000)
           });
