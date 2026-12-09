@@ -292,11 +292,11 @@ export default {
       });
     }
 
-    // Serve the latest application script from the main GitHub branch.
-    // This keeps the live app in sync while the static asset bundle is refreshed separately.
-    if (url.pathname === "/js/app.js" && request.method === "GET") {
+    // Serve critical AI client scripts from the pinned main branch revision
+    // source; no-store ensures the quota-aware NARO UI is not hidden by stale assets.
+    if ((url.pathname === "/js/app.js" || url.pathname === "/js/naro-ai.js") && request.method === "GET") {
       try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/js/app.js", {
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main" + url.pathname, {
           headers: { "Accept": "text/plain" }
         });
         if (remote.ok) {
@@ -309,7 +309,7 @@ export default {
           return new Response(await remote.text(), { status: 200, headers });
         }
       } catch (error) {
-        console.error("Gagal mengambil app.js terbaru dari GitHub:", error);
+        console.error("Gagal mengambil skrip aplikasi terbaru dari GitHub:", error);
       }
       return env.ASSETS.fetch(request);
     }
