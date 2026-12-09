@@ -25,6 +25,12 @@
       "persist": true
     }
   },
+  "kv_namespaces": [
+    {
+      "binding": "NARO_WA_DEDUPE",
+      "id": "64039678cf5e43e48122d108817424f5"
+    }
+  ],
   "ai": {
     "binding": "AI"
   },
