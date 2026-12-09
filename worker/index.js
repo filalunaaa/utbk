@@ -1,3 +1,5 @@
+import { handleWhatsAppWebhook } from "./whatsapp.js";
+
 const API_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -242,7 +244,7 @@ async function naroTutor(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // Social preview: both legacy .jpg and canonical .png URLs map to the JPEG asset.
@@ -320,6 +322,10 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+
+    if (url.pathname === "/api/whatsapp/webhook") {
+      return await handleWhatsAppWebhook(request, env, ctx);
+    }
 
     if (url.pathname === "/api/ai/tutor") {
       return await naroTutor(request, env);
