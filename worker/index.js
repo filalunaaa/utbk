@@ -134,7 +134,7 @@ async function naroTutor(request, env) {
   }
 
   const authorization = request.headers.get("Authorization") || "";
-  const tokenMatch = authorization.match(/^Bearer\\s+([^\\s]+)$/i);
+  const tokenMatch = authorization.match(/^Bearer\s+([^\s]+)$/i);
   if (!tokenMatch) return naroJson({ error: "Silakan masuk ke akun Pytago terlebih dahulu." }, 401, corsHeaders);
   if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
     return naroJson({ error: "Konfigurasi autentikasi NARO AI belum tersedia." }, 503, corsHeaders);
