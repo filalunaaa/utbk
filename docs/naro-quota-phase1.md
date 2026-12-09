@@ -48,7 +48,7 @@ If KV is unavailable or a counter is malformed, the endpoint fails closed with H
 
 ## Access control
 
-The existing `admin_users` check remains in place. A non-admin is admitted only when their Supabase Auth UUID is present in `NARO_QUOTA_TEST_USER_IDS`. This provides a controlled pilot switch without opening NARO to all students.
+The existing `admin_users` check remains in place. A non-admin is admitted by the Worker only when their Supabase Auth UUID is present in `NARO_QUOTA_TEST_USER_IDS`. The setting is deliberately empty in the current deployment, so only admins can call the tutor endpoint. The current frontend also keeps the panel hidden unless `ADMIN === true`; do not populate the test-user variable until the student-facing UI gate is deliberately updated in Phase 2. Phase 1 validates the quota helper with isolated tests and does not launch a student pilot.
 
 ## Files changed
 
