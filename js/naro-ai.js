@@ -84,6 +84,7 @@
     }
 
     const output = $("naro-ai-output");
+    let quotaStatus = "";
     try { window.MathJax?.typesetClear?.([output]); } catch {}
     output.classList.remove("is-error");
     output.classList.add("is-visible");
@@ -107,7 +108,19 @@
         body: JSON.stringify(buildPayload(mode, message))
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || ("Permintaan NARO gagal (HTTP " + response.status + ")."));
+      if (!response.ok) {
+        if (response.status === 429 && data.usage?.resetAt) {
+          const resetTime = new Intl.DateTimeFormat("id-ID", {
+            timeZone: "Asia/Jakarta",
+            hour: "2-digit",
+            minute: "2-digit"
+          }).format(new Date(data.usage.resetAt));
+          quotaStatus = data.usage.scope === "global"
+            ? "Batas penggunaan AI Pytago tercapai · reset " + resetTime + " WIB"
+            : "Kuota NARO harian habis · reset " + resetTime + " WIB";
+        }
+        throw new Error(data.error || ("Permintaan NARO gagal (HTTP " + response.status + ")."));
+      }
       if (typeof data.answer !== "string" || !data.answer.trim()) {
         throw new Error("NARO belum menghasilkan jawaban. Coba sekali lagi.");
       }
@@ -125,11 +138,17 @@
       history.push({ role: "assistant", content: answer });
       history = history.slice(-8);
       if (input.value.trim()) input.value = "";
-      setStatus("NARO aktif · Cloudflare Workers AI");
+      if (data.usage?.isAdmin) {
+        setStatus("NARO aktif · Admin (tanpa batas kuota akun)");
+      } else if (Number.isFinite(data.usage?.remaining) && Number.isFinite(data.usage?.limit)) {
+        setStatus("NARO aktif · Sisa kuota hari ini: " + data.usage.remaining + "/" + data.usage.limit);
+      } else {
+        setStatus("NARO aktif · Cloudflare Workers AI");
+      }
     } catch (error) {
       output.classList.add("is-error");
       output.textContent = error && error.message ? error.message : "NARO tidak dapat menyelesaikan permintaan.";
-      setStatus("NARO belum dapat menjawab. Periksa sesi akun atau coba lagi.", true);
+      setStatus(quotaStatus || "NARO belum dapat menjawab. Periksa sesi akun atau coba lagi.", true);
     } finally {
       setBusy(false);
     }
