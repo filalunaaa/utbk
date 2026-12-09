@@ -36,6 +36,7 @@
   },
   "vars": {
     "SUPABASE_URL": "https://umgmagvfbmtjpzprhdnj.supabase.co",
-    "SUPABASE_ANON_KEY": "sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p"
+    "SUPABASE_ANON_KEY": "sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p",
+    "NARO_ALLOWED_ORIGINS": "https://id.nalarine.workers.dev,http://localhost:8787,http://127.0.0.1:8787"
   }
 }
