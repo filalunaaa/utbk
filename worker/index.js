@@ -262,7 +262,16 @@ export default {
 
     // Ensure social crawlers receive current Open Graph metadata from the root document.
     if (url.pathname === "/" && request.method === "GET") {
-      const page = await env.ASSETS.fetch(request);
+      let page = null;
+      try {
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/index.html", {
+          headers: { "Accept": "text/html" }
+        });
+        if (remote.ok) page = remote;
+      } catch (error) {
+        console.error("Gagal mengambil index.html terbaru dari GitHub:", error);
+      }
+      if (!page) page = await env.ASSETS.fetch(request);
       if (!page.ok) return page;
       let html = await page.text();
       const imageUrl = "https://id.nalarine.workers.dev/og-image.png?v=4";
@@ -290,6 +299,28 @@ export default {
         statusText: page.statusText,
         headers
       });
+    }
+
+    // Serve the latest Nalarine stylesheet so the new NARO chat layout is visible
+    // immediately after the Worker deployment, even before an asset-bundle refresh.
+    if (url.pathname === "/css/style.css" && request.method === "GET") {
+      try {
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/css/style.css", {
+          headers: { "Accept": "text/css" }
+        });
+        if (remote.ok) {
+          const headers = new Headers(remote.headers);
+          headers.delete("Content-Length");
+          headers.delete("Content-Encoding");
+          headers.delete("ETag");
+          headers.set("Content-Type", "text/css; charset=utf-8");
+          headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+          return new Response(await remote.text(), { status: 200, headers });
+        }
+      } catch (error) {
+        console.error("Gagal mengambil style.css terbaru dari GitHub:", error);
+      }
+      return env.ASSETS.fetch(request);
     }
 
     // Serve critical AI client scripts from the pinned main branch revision
