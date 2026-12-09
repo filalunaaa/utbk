@@ -26,7 +26,6 @@
   let currentUserId = null;
   let initialisingPromise = null;
   let accountReady = false;
-  let deleteConfirmationOpen = false;
 
   function setStatus(message, isError = false) {
     const node = $("naro-ai-status");
@@ -344,9 +343,9 @@
     const rows = await rest(
       "naro_messages?select=id,role,content,created_at&conversation_id=eq." +
       encodeURIComponent(conversationId) +
-      "&order=created_at.asc&limit=" + MAX_HISTORY_MESSAGES
+      "&order=created_at.desc&limit=" + MAX_HISTORY_MESSAGES
     );
-    history = (Array.isArray(rows) ? rows : []).map((row) => ({
+    history = (Array.isArray(rows) ? rows.slice().reverse() : []).map((row) => ({
       id: row.id,
       role: row.role,
       content: row.content,
@@ -364,7 +363,6 @@
     $("naro-ai-delete-chat").disabled = false;
     $("naro-chat-history-details").open = false;
     $("naro-chat-delete-confirm").hidden = true;
-    deleteConfirmationOpen = false;
     renderConversationList();
     setError("");
     setStatus("NARO siap · Memori percakapan dimuat");
@@ -431,6 +429,10 @@
     const category = $("naro-memory-category").value || "preferensi_belajar";
     if (!content) {
       setError("Tulis catatan yang ingin NARO ingat terlebih dahulu.");
+      return;
+    }
+    if (memories.length >= MAX_MEMORY_NOTES) {
+      setError("Memori sudah mencapai " + MAX_MEMORY_NOTES + " catatan. Hapus satu catatan lama sebelum menambahkan yang baru.");
       return;
     }
     if (content.length > 400) {
@@ -647,7 +649,6 @@
 
   $("naro-ai-delete-chat")?.addEventListener("click", () => {
     if (!currentConversationId || busy) return;
-    deleteConfirmationOpen = true;
     $("naro-chat-delete-confirm").hidden = false;
     $("naro-chat-delete-confirm-button").focus();
   });
