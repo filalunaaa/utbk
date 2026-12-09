@@ -2,6 +2,7 @@ import {
   buildNaroTutorSystemPrompt,
   buildNaroTutorUserPrompt,
   extractNaroAnswer,
+  NARO_MODEL,
   naroCorsHeaders,
   naroText,
   runNaroModel,
@@ -205,7 +206,7 @@ async function naroTutor(request, env) {
       console.error("NARO AI returned an empty or unsupported response shape.");
       return naroJson({ error: "NARO AI belum menghasilkan jawaban. Coba lagi." }, 502, corsHeaders);
     }
-    return naroJson({ answer, model: "@cf/google/gemma-4-26b-a4b-it", mode }, 200, corsHeaders);
+    return naroJson({ answer, model: NARO_MODEL, mode }, 200, corsHeaders);
   } catch (error) {
     console.error("NARO AI request failed:", error?.name || "Error");
     return naroJson({ error: "NARO AI sedang mengalami kendala. Coba beberapa saat lagi." }, 502, corsHeaders);
