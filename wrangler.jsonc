@@ -11,7 +11,8 @@
       "/api/*",
       "/og-image.jpg",
       "/og-image.png",
-      "/js/app.js"
+      "/js/app.js",
+      "/js/naro-ai.js"
     ]
   },
   "observability": {
