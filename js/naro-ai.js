@@ -1,21 +1,66 @@
 (() => {
   "use strict";
 
-  const $ = id => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
   const panel = $("naro-ai-panel");
   if (!panel) return;
+
+  const MAX_HISTORY_MESSAGES = 80;
+  const HISTORY_CONTEXT_MESSAGES = 8;
+  const MAX_MEMORY_NOTES = 20;
+  const CATEGORY_LABELS = {
+    preferensi_belajar: "Cara belajar",
+    tujuan_belajar: "Target belajar",
+    materi: "Materi",
+    lainnya: "Catatan"
+  };
 
   let context = null;
   let questionKey = "";
   let busy = false;
   let selectedMode = "explain";
   let history = [];
+  let memories = [];
+  let conversations = [];
+  let currentConversationId = null;
+  let currentUserId = null;
+  let initialisingPromise = null;
+  let accountReady = false;
+  let deleteConfirmationOpen = false;
 
   function setStatus(message, isError = false) {
     const node = $("naro-ai-status");
     if (!node) return;
     node.textContent = message;
     node.classList.toggle("is-error", !!isError);
+  }
+
+  function setError(message) {
+    const node = $("naro-chat-error");
+    if (!node) return;
+    node.textContent = message || "";
+    node.hidden = !message;
+  }
+
+  function currentSessionUserId() {
+    try {
+      const session = JSON.parse(localStorage.getItem("utbk_sesi") || "null");
+      return session && typeof session.user_id === "string" ? session.user_id : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function ensureAuthReady() {
+    if (typeof tokenAktif !== "function" || typeof rest !== "function") {
+      throw new Error("Modul akun Pytago belum siap. Muat ulang halaman lalu coba lagi.");
+    }
+    const token = await tokenAktif();
+    const userId = currentSessionUserId();
+    if (!token || !userId) {
+      throw new Error("Sesi Pytago tidak ditemukan. Masuk kembali ke akunmu.");
+    }
+    return userId;
   }
 
   function htmlToText(value) {
@@ -27,8 +72,11 @@
   function jsonSafe(value, maxLength) {
     if (value == null) return "";
     let result = "";
-    try { result = typeof value === "string" ? value : JSON.stringify(value); }
-    catch { result = String(value); }
+    try {
+      result = typeof value === "string" ? value : JSON.stringify(value);
+    } catch {
+      result = String(value);
+    }
     return result.slice(0, maxLength);
   }
 
@@ -37,7 +85,7 @@
     const session = context.session;
     const jawaban = session && Array.isArray(session.jawab) ? session.jawab[session.i] : null;
     const opsi = Array.isArray(soal.opsi)
-      ? soal.opsi.map(option => htmlToText(
+      ? soal.opsi.map((option) => htmlToText(
           typeof option === "string" ? option :
           (option && (option.teks || option.isi || option.label)) || ""
         )).filter(Boolean).slice(0, 5)
@@ -56,48 +104,447 @@
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
-        riwayat: history.slice(-6).map(item =>
+        riwayat: history.slice(-HISTORY_CONTEXT_MESSAGES).map((item) =>
           (item.role === "assistant" ? "NARO: " : "Siswa: ") + item.content
-        ).join("\n\n").slice(-2200)
+        ).join("\n\n").slice(-2200),
+        memori: memories.slice(0, MAX_MEMORY_NOTES).map((item) =>
+          "[" + (CATEGORY_LABELS[item.category] || "Catatan") + "] " + item.content
+        ).join("\n").slice(0, 1200)
       }
     };
+  }
+
+  function formatTime(value) {
+    const date = value ? new Date(value) : new Date();
+    if (Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit"
+    }).format(date);
+  }
+
+  function formatShortDate(value) {
+    const date = value ? new Date(value) : new Date();
+    if (Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "short"
+    }).format(date);
+  }
+
+  function scrollMessagesToBottom() {
+    const area = $("naro-chat-messages");
+    if (area) area.scrollTop = area.scrollHeight;
+  }
+
+  function renderWelcome() {
+    const area = $("naro-chat-messages");
+    if (!area) return;
+    area.replaceChildren();
+
+    const welcome = document.createElement("div");
+    welcome.className = "naro-chat-welcome";
+
+    const avatar = document.createElement("span");
+    avatar.className = "naro-chat-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = "N";
+
+    const copy = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = "Halo! Aku NARO.";
+    const description = document.createElement("p");
+    description.textContent = "Tanyakan bagian soal yang belum kamu pahami. Kita bahas langkah demi langkah.";
+
+    copy.append(title, description);
+    welcome.append(avatar, copy);
+    area.append(welcome);
+  }
+
+  function appendMessage(message, options = {}) {
+    const area = $("naro-chat-messages");
+    if (!area) return null;
+    const welcome = $("naro-chat-welcome");
+    if (welcome && welcome.parentNode === area) welcome.remove();
+
+    const role = message.role === "assistant" ? "assistant" : "user";
+    const row = document.createElement("div");
+    row.className = "naro-chat-message-row is-" + role + (options.pending ? " is-pending" : "");
+    if (options.pending) row.dataset.pending = "true";
+
+    if (role === "assistant") {
+      const avatar = document.createElement("span");
+      avatar.className = "naro-chat-message-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = "N";
+      row.append(avatar);
+    }
+
+    const content = document.createElement("div");
+    content.className = "naro-chat-message-content";
+
+    const bubble = document.createElement("div");
+    bubble.className = "naro-chat-bubble";
+    bubble.textContent = String(message.content || "");
+    content.append(bubble);
+
+    const meta = document.createElement("span");
+    meta.className = "naro-chat-message-meta";
+    meta.textContent = options.pending ? "Sedang mengetik…" : formatTime(message.created_at);
+    content.append(meta);
+    row.append(content);
+    area.append(row);
+
+    if (!options.pending && window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+      window.MathJax.typesetPromise([bubble]).catch(() => {});
+    }
+    scrollMessagesToBottom();
+    return row;
+  }
+
+  function renderConversationList() {
+    const list = $("naro-chat-history");
+    const count = $("naro-chat-history-count");
+    if (!list) return;
+    if (count) count.textContent = String(conversations.length);
+    list.replaceChildren();
+
+    if (!conversations.length) {
+      const empty = document.createElement("p");
+      empty.className = "naro-chat-muted";
+      empty.textContent = "Belum ada percakapan tersimpan.";
+      list.append(empty);
+      return;
+    }
+
+    conversations.forEach((conversation) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "naro-chat-history-item" +
+        (conversation.id === currentConversationId ? " is-active" : "");
+      button.dataset.conversationId = conversation.id;
+
+      const title = document.createElement("span");
+      title.textContent = conversation.title || "Percakapan baru";
+      const date = document.createElement("small");
+      date.textContent = formatShortDate(conversation.last_message_at || conversation.updated_at);
+      button.append(title, date);
+      list.append(button);
+    });
+  }
+
+  function renderMemories() {
+    const list = $("naro-memory-list");
+    const count = $("naro-memory-count");
+    if (!list) return;
+    if (count) count.textContent = String(memories.length);
+    list.replaceChildren();
+
+    if (!memories.length) {
+      const empty = document.createElement("p");
+      empty.className = "naro-chat-muted";
+      empty.textContent = "Belum ada catatan. Tambahkan hal yang ingin NARO ingat untuk sesi belajar berikutnya.";
+      list.append(empty);
+      return;
+    }
+
+    memories.forEach((memory) => {
+      const item = document.createElement("div");
+      item.className = "naro-memory-item";
+
+      const copy = document.createElement("p");
+      const category = document.createElement("small");
+      category.textContent = CATEGORY_LABELS[memory.category] || "Catatan";
+      const text = document.createElement("span");
+      text.textContent = memory.content;
+      copy.append(category, text);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "naro-memory-delete";
+      remove.dataset.memoryId = memory.id;
+      remove.setAttribute("aria-label", "Hapus memori");
+      remove.title = "Hapus memori";
+      remove.textContent = "×";
+
+      item.append(copy, remove);
+      list.append(item);
+    });
+  }
+
+  async function refreshConversations() {
+    const rows = await rest(
+      "naro_conversations?select=id,title,updated_at,last_message_at&order=last_message_at.desc&limit=30"
+    );
+    conversations = Array.isArray(rows) ? rows : [];
+    renderConversationList();
+  }
+
+  async function refreshMemories() {
+    const rows = await rest(
+      "naro_memories?select=id,category,content,created_at&order=created_at.desc&limit=" + MAX_MEMORY_NOTES
+    );
+    memories = Array.isArray(rows) ? rows : [];
+    renderMemories();
+  }
+
+  async function initialiseForAccount() {
+    if (initialisingPromise) return initialisingPromise;
+
+    initialisingPromise = (async () => {
+      const userId = await ensureAuthReady();
+      if (accountReady && currentUserId === userId) return;
+
+      currentUserId = userId;
+      accountReady = false;
+      currentConversationId = null;
+      history = [];
+      conversations = [];
+      memories = [];
+      renderWelcome();
+      renderConversationList();
+      renderMemories();
+      setStatus("Memuat riwayat dan memori…");
+
+      const results = await Promise.allSettled([
+        refreshConversations(),
+        refreshMemories()
+      ]);
+
+      if (results[0].status === "rejected") {
+        throw new Error("Riwayat percakapan tidak dapat dimuat: " + results[0].reason.message);
+      }
+      if (results[1].status === "rejected") {
+        memories = [];
+        renderMemories();
+        setError("Memori belum dapat dimuat. Riwayat chat tetap bisa digunakan.");
+      } else {
+        setError("");
+      }
+
+      accountReady = true;
+      if (conversations.length) {
+        await openConversation(conversations[0].id);
+      } else {
+        startNewChat(false);
+      }
+      setStatus("NARO siap · Riwayat dan memori tersimpan");
+    })();
+
+    try {
+      await initialisingPromise;
+    } finally {
+      initialisingPromise = null;
+    }
+  }
+
+  async function openConversation(conversationId) {
+    if (!conversationId) return;
+    setStatus("Membuka percakapan…");
+    const rows = await rest(
+      "naro_messages?select=id,role,content,created_at&conversation_id=eq." +
+      encodeURIComponent(conversationId) +
+      "&order=created_at.asc&limit=" + MAX_HISTORY_MESSAGES
+    );
+    history = (Array.isArray(rows) ? rows : []).map((row) => ({
+      id: row.id,
+      role: row.role,
+      content: row.content,
+      created_at: row.created_at
+    }));
+    currentConversationId = conversationId;
+
+    const area = $("naro-chat-messages");
+    if (area) area.replaceChildren();
+    if (history.length) {
+      history.forEach((message) => appendMessage(message));
+    } else {
+      renderWelcome();
+    }
+    $("naro-ai-delete-chat").disabled = false;
+    $("naro-chat-history-details").open = false;
+    $("naro-chat-delete-confirm").hidden = true;
+    deleteConfirmationOpen = false;
+    renderConversationList();
+    setError("");
+    setStatus("NARO siap · Memori percakapan dimuat");
+  }
+
+  function startNewChat(focusInput = true) {
+    currentConversationId = null;
+    history = [];
+    renderWelcome();
+    $("naro-ai-delete-chat").disabled = true;
+    $("naro-chat-delete-confirm").hidden = true;
+    deleteConfirmationOpen = false;
+    renderConversationList();
+    setError("");
+    setStatus("Percakapan baru · NARO siap");
+    if (focusInput) $("naro-ai-input")?.focus();
+  }
+
+  function makeConversationTitle(message) {
+    const clean = String(message || "").replace(/\s+/g, " ").trim();
+    if (!clean) return "Percakapan baru";
+    return clean.length > 56 ? clean.slice(0, 53).trimEnd() + "…" : clean;
+  }
+
+  async function ensureConversation(message) {
+    if (currentConversationId) return currentConversationId;
+    const rows = await rest("naro_conversations?select=id,title,updated_at,last_message_at", {
+      method: "POST",
+      prefer: "return=representation",
+      body: { title: makeConversationTitle(message) }
+    });
+    if (!Array.isArray(rows) || !rows[0]?.id) {
+      throw new Error("Percakapan baru tidak dapat disimpan.");
+    }
+    currentConversationId = rows[0].id;
+    await refreshConversations();
+    $("naro-ai-delete-chat").disabled = false;
+    return currentConversationId;
+  }
+
+  async function saveMessage(role, content) {
+    if (!currentConversationId) throw new Error("Percakapan belum dibuat.");
+    await rest("naro_messages", {
+      method: "POST",
+      prefer: "return=minimal",
+      body: {
+        conversation_id: currentConversationId,
+        role,
+        content: String(content).slice(0, 6000)
+      }
+    });
+    const now = new Date().toISOString();
+    await rest("naro_conversations?id=eq." + encodeURIComponent(currentConversationId), {
+      method: "PATCH",
+      prefer: "return=minimal",
+      body: { updated_at: now, last_message_at: now }
+    });
+  }
+
+  async function saveMemory(event) {
+    event?.preventDefault();
+    const input = $("naro-memory-input");
+    const content = String(input?.value || "").trim();
+    const category = $("naro-memory-category").value || "preferensi_belajar";
+    if (!content) {
+      setError("Tulis catatan yang ingin NARO ingat terlebih dahulu.");
+      return;
+    }
+    if (content.length > 400) {
+      setError("Memori maksimal 400 karakter.");
+      return;
+    }
+
+    const button = $("naro-memory-save");
+    button.disabled = true;
+    try {
+      await ensureAuthReady();
+      await rest("naro_memories", {
+        method: "POST",
+        prefer: "return=minimal",
+        body: { category, content }
+      });
+      input.value = "";
+      await refreshMemories();
+      setError("");
+      setStatus("Memori belajar berhasil disimpan");
+    } catch (error) {
+      setError(error.message || "Memori tidak dapat disimpan.");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function deleteMemory(memoryId) {
+    if (!memoryId) return;
+    try {
+      await rest("naro_memories?id=eq." + encodeURIComponent(memoryId), {
+        method: "DELETE",
+        prefer: "return=minimal"
+      });
+      await refreshMemories();
+      setError("");
+      setStatus("Memori berhasil dihapus");
+    } catch (error) {
+      setError(error.message || "Memori tidak dapat dihapus.");
+    }
+  }
+
+  async function deleteCurrentConversation() {
+    if (!currentConversationId) return;
+    const id = currentConversationId;
+    $("naro-chat-delete-confirm-button").disabled = true;
+    try {
+      await rest("naro_conversations?id=eq." + encodeURIComponent(id), {
+        method: "DELETE",
+        prefer: "return=minimal"
+      });
+      currentConversationId = null;
+      history = [];
+      await refreshConversations();
+      renderWelcome();
+      $("naro-ai-delete-chat").disabled = true;
+      $("naro-chat-delete-confirm").hidden = true;
+      deleteConfirmationOpen = false;
+      setError("");
+      setStatus("Percakapan dihapus");
+    } catch (error) {
+      setError(error.message || "Percakapan tidak dapat dihapus.");
+    } finally {
+      $("naro-chat-delete-confirm-button").disabled = false;
+    }
   }
 
   function setBusy(value) {
     busy = !!value;
     const send = $("naro-ai-send");
     if (send) send.disabled = busy || !context;
-    panel.querySelectorAll("[data-naro-mode]").forEach(button => {
+    const input = $("naro-ai-input");
+    if (input) input.disabled = busy;
+    panel.querySelectorAll("[data-naro-mode]").forEach((button) => {
       button.disabled = busy;
     });
+    $("naro-ai-new-chat").disabled = busy;
   }
 
   async function sendToNaro(mode) {
     if (!context || busy) return;
+    setError("");
 
     const input = $("naro-ai-input");
-    let message = input.value.trim();
+    let message = String(input.value || "").trim();
     if (!message) {
       if (mode === "hint") message = "Berikan satu petunjuk awal untuk mulai menyelesaikan soal ini.";
       else if (mode === "check") message = "Periksa jawaban saya. Tunjukkan bagian yang benar dan bagian yang perlu diperbaiki.";
       else message = "Berikan pembahasan lengkap dan runtut sampai jawaban akhir serta verifikasi.";
     }
 
-    const output = $("naro-ai-output");
-    let quotaStatus = "";
-    try { window.MathJax?.typesetClear?.([output]); } catch {}
-    output.classList.remove("is-error");
-    output.classList.add("is-visible");
-    output.textContent = "NARO sedang menyusun jawaban melalui Cloudflare Workers AI…";
     setBusy(true);
-    setStatus("Mengirim pertanyaan ke NARO AI…");
-
+    setStatus("Menyimpan pesan…");
     try {
-      if (typeof tokenAktif !== "function") {
-        throw new Error("Modul autentikasi belum siap. Muat ulang halaman lalu coba lagi.");
-      }
+      await initialiseForAccount();
+      const payload = buildPayload(mode, message);
+      await ensureConversation(message);
+      await saveMessage("user", message);
+
+      const userMessage = { role: "user", content: message, created_at: new Date().toISOString() };
+      history.push(userMessage);
+      appendMessage(userMessage);
+      input.value = "";
+      input.style.height = "";
+      setStatus("NARO sedang berpikir…");
+
+      const pending = appendMessage({
+        role: "assistant",
+        content: "NARO sedang menyusun jawaban…",
+        created_at: new Date().toISOString()
+      }, { pending: true });
+
       const token = await tokenAktif();
-      if (!token) throw new Error("Sesi Pytago tidak ditemukan. Masuk kembali ke akunmu.");
+      if (!token) throw new Error("Sesi Pytago berakhir. Masuk kembali untuk melanjutkan chat.");
 
       const response = await fetch("/api/ai/tutor", {
         method: "POST",
@@ -105,10 +552,11 @@
           "Content-Type": "application/json",
           "Authorization": "Bearer " + token
         },
-        body: JSON.stringify(buildPayload(mode, message))
+        body: JSON.stringify(payload)
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
+        let quotaStatus = "";
         if (response.status === 429 && data.usage?.resetAt) {
           const resetTime = new Intl.DateTimeFormat("id-ID", {
             timeZone: "Asia/Jakarta",
@@ -119,25 +567,23 @@
             ? "Batas penggunaan AI Pytago tercapai · reset " + resetTime + " WIB"
             : "Kuota NARO harian habis · reset " + resetTime + " WIB";
         }
-        throw new Error(data.error || ("Permintaan NARO gagal (HTTP " + response.status + ")."));
+        throw new Error(data.error || quotaStatus || ("Permintaan NARO gagal (HTTP " + response.status + ")."));
       }
       if (typeof data.answer !== "string" || !data.answer.trim()) {
         throw new Error("NARO belum menghasilkan jawaban. Coba sekali lagi.");
       }
 
       const answer = data.answer.trim();
-      output.textContent = answer;
-      output.scrollTop = output.scrollHeight;
+      pending?.remove();
+      const assistantMessage = { role: "assistant", content: answer, created_at: new Date().toISOString() };
+      history.push(assistantMessage);
       try {
-        if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-          await window.MathJax.typesetPromise([output]);
-        }
-      } catch {}
+        await saveMessage("assistant", answer);
+      } catch (saveError) {
+        setError("Jawaban sudah diterima, tetapi riwayat balasannya gagal disimpan: " + (saveError.message || "coba lagi nanti."));
+      }
+      appendMessage(assistantMessage);
 
-      history.push({ role: "user", content: message });
-      history.push({ role: "assistant", content: answer });
-      history = history.slice(-8);
-      if (input.value.trim()) input.value = "";
       if (data.usage?.isAdmin) {
         setStatus("NARO aktif · Admin (tanpa batas kuota akun)");
       } else if (Number.isFinite(data.usage?.remaining) && Number.isFinite(data.usage?.limit)) {
@@ -145,28 +591,73 @@
       } else {
         setStatus("NARO aktif · Cloudflare Workers AI");
       }
+      refreshConversations().catch(() => {});
     } catch (error) {
-      output.classList.add("is-error");
-      output.textContent = error && error.message ? error.message : "NARO tidak dapat menyelesaikan permintaan.";
-      setStatus(quotaStatus || "NARO belum dapat menjawab. Periksa sesi akun atau coba lagi.", true);
+      panel.querySelectorAll('[data-pending="true"]').forEach((node) => node.remove());
+      setError(error && error.message ? error.message : "NARO tidak dapat menyelesaikan permintaan.");
+      setStatus("NARO belum dapat menjawab. Periksa sesi akun atau coba lagi.", true);
     } finally {
       setBusy(false);
+      if (!input.value.trim()) input.focus();
     }
   }
 
-  panel.querySelectorAll("[data-naro-mode]").forEach(button => {
+  panel.querySelectorAll("[data-naro-mode]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedMode = button.dataset.naroMode || "explain";
       sendToNaro(selectedMode);
     });
   });
-  $("naro-ai-send")?.addEventListener("click", () => sendToNaro(selectedMode));
-  $("naro-ai-input")?.addEventListener("keydown", event => {
-    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+
+  $("naro-chat-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendToNaro(selectedMode);
+  });
+
+  $("naro-ai-input")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       sendToNaro(selectedMode);
     }
   });
+
+  $("naro-ai-input")?.addEventListener("input", (event) => {
+    const node = event.target;
+    node.style.height = "auto";
+    node.style.height = Math.min(node.scrollHeight, 140) + "px";
+  });
+
+  $("naro-ai-new-chat")?.addEventListener("click", () => startNewChat());
+  $("naro-memory-form")?.addEventListener("submit", saveMemory);
+
+  $("naro-chat-history")?.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-conversation-id]");
+    if (!button || busy) return;
+    try {
+      await openConversation(button.dataset.conversationId);
+    } catch (error) {
+      setError(error.message || "Percakapan tidak dapat dibuka.");
+    }
+  });
+
+  $("naro-memory-list")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-memory-id]");
+    if (button) deleteMemory(button.dataset.memoryId);
+  });
+
+  $("naro-ai-delete-chat")?.addEventListener("click", () => {
+    if (!currentConversationId || busy) return;
+    deleteConfirmationOpen = true;
+    $("naro-chat-delete-confirm").hidden = false;
+    $("naro-chat-delete-confirm-button").focus();
+  });
+
+  $("naro-chat-delete-cancel")?.addEventListener("click", () => {
+    deleteConfirmationOpen = false;
+    $("naro-chat-delete-confirm").hidden = true;
+  });
+
+  $("naro-chat-delete-confirm-button")?.addEventListener("click", deleteCurrentConversation);
 
   function setContext(soal, mode, session) {
     const isAdmin = typeof ADMIN !== "undefined" && ADMIN === true;
@@ -174,27 +665,26 @@
     if (!isAdmin || !isPractice || !soal) {
       panel.hidden = true;
       context = null;
-      history = [];
       questionKey = "";
       return;
     }
 
     panel.hidden = false;
-    const nextKey = String(session.i) + ":" + String(soal.id || "");
-    if (nextKey !== questionKey) {
-      questionKey = nextKey;
-      history = [];
-      $("naro-ai-output").textContent = "";
-      $("naro-ai-output").classList.remove("is-visible", "is-error");
-      $("naro-ai-input").value = "";
-    }
+    questionKey = String(session.i) + ":" + String(soal.id || "");
     context = { soal, session };
-    $("naro-ai-tools").hidden = false;
     $("naro-ai-send").disabled = false;
-    setStatus("Siap membantu · Cloudflare Workers AI");
+    initialiseForAccount().catch((error) => {
+      setStatus("NARO belum siap", true);
+      setError(error.message || "Riwayat NARO tidak dapat dimuat.");
+    });
   }
 
-  window.NAROWorkerUI = { setContext };
+  window.NAROWorkerUI = {
+    setContext,
+    newChat: startNewChat,
+    reload: () => initialiseForAccount()
+  };
+
   try {
     if (typeof sesi !== "undefined" && sesi && Array.isArray(sesi.soal) && sesi.soal[sesi.i]) {
       setContext(sesi.soal[sesi.i], sesi.mode, sesi);
