@@ -9,6 +9,7 @@ import {
   sanitizeNaroTutorContext
 } from "./naro-core.js";
 import { handleWhatsAppWebhook } from "./whatsapp.js";
+import { reserveNaroUsage } from "./naro-usage.js";
 
 const API_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -169,7 +170,18 @@ async function naroTutor(request, env) {
       return naroJson({ error: "Status akses NARO AI tidak dapat diverifikasi." }, 503, corsHeaders);
     }
     const adminRows = await adminResponse.json();
-    if (!Array.isArray(adminRows) || adminRows.length === 0) {
+    const isAdmin = Array.isArray(adminRows) && adminRows.length > 0;
+    const quotaTestUserIds = new Set(
+      String(env.NARO_QUOTA_TEST_USER_IDS || "")
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean)
+    );
+    const isQuotaTestUser = quotaTestUserIds.has(user.id);
+
+    // Fase 1: tetap tertutup untuk siswa umum. Hanya admin dan akun uji yang
+    // secara eksplisit dimasukkan ke NARO_QUOTA_TEST_USER_IDS yang dapat masuk.
+    if (!isAdmin && !isQuotaTestUser) {
       return naroJson({ error: "NARO AI masih dalam tahap uji coba terbatas." }, 403, corsHeaders);
     }
 
@@ -191,6 +203,16 @@ async function naroTutor(request, env) {
 
     const context = sanitizeNaroTutorContext(body?.context);
     const mode = ["hint", "explain", "check"].includes(body?.mode) ? body.mode : "hint";
+
+    const reservation = await reserveNaroUsage(env, { userId: user.id, isAdmin });
+    if (!reservation.allowed) {
+      return naroJson(
+        { error: reservation.error, usage: reservation.usage || null },
+        reservation.status || 503,
+        corsHeaders
+      );
+    }
+
     const messages = [
       { role: "system", content: buildNaroTutorSystemPrompt() },
       { role: "user", content: buildNaroTutorUserPrompt({ mode, context, message }) }
@@ -206,7 +228,7 @@ async function naroTutor(request, env) {
       console.error("NARO AI returned an empty or unsupported response shape.");
       return naroJson({ error: "NARO AI belum menghasilkan jawaban. Coba lagi." }, 502, corsHeaders);
     }
-    return naroJson({ answer, model: NARO_MODEL, mode }, 200, corsHeaders);
+    return naroJson({ answer, model: NARO_MODEL, mode, usage: reservation.usage }, 200, corsHeaders);
   } catch (error) {
     console.error("NARO AI request failed:", error?.name || "Error");
     return naroJson({ error: "NARO AI sedang mengalami kendala. Coba beberapa saat lagi." }, 502, corsHeaders);
