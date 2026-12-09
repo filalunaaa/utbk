@@ -9,11 +9,17 @@
     "run_worker_first": [
       "/",
       "/api/*",
-      "/og-image.jpg",
-      "/og-image.png",
-      "/js/app.js",
-      "/js/naro-ai.js",
-      "/css/style.css"
+      "/css/*",
+      "/js/*",
+      "/assets/*",
+      "/*.png",
+      "/*.jpg",
+      "/*.jpeg",
+      "/*.webp",
+      "/*.svg",
+      "/*.ico",
+      "/*.woff",
+      "/*.woff2"
     ]
   },
   "observability": {
