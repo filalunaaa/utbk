@@ -379,6 +379,54 @@ export default {
       return await env.ASSETS.fetch(request);
     }
 
+    // Temporary public diagnostic: reports only static asset status and response headers.
+    if (url.pathname === "/api/debug/assets" && request.method === "GET") {
+      const assetPaths = [
+        "/css/style.css",
+        "/js/app.js",
+        "/js/naro-ai.js",
+        "/logo-nalarine.png",
+        "/assets/nalarin-math-bg.webp"
+      ];
+      const assets = await Promise.all(assetPaths.map(async (path) => {
+        try {
+          const response = await fetchRepoStaticAsset(path);
+          if (!response) return { path, result: "null-response" };
+          const headers = response.headers;
+          const contentType = headers.get("Content-Type");
+          const cacheControl = headers.get("Cache-Control");
+          const nosniff = headers.get("X-Content-Type-Options");
+          const bytes = await response.arrayBuffer();
+          return {
+            path,
+            status: response.status,
+            contentType,
+            cacheControl,
+            nosniff,
+            bytes: bytes.byteLength
+          };
+        } catch (error) {
+          return { path, error: error?.name || "Error" };
+        }
+      }));
+      let originHeaders = {};
+      try {
+        const origin = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/main/index.html", {
+          headers: { "Accept": "text/html" },
+          signal: AbortSignal.timeout(12000)
+        });
+        for (const name of ["content-type","content-security-policy","x-content-type-options","cache-control","cross-origin-resource-policy"]) {
+          originHeaders[name] = origin.headers.get(name);
+        }
+      } catch (error) {
+        originHeaders.error = error?.name || "Error";
+      }
+      return Response.json(
+        { assets, originHeaders, generatedAt: new Date().toISOString() },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     if (url.pathname === "/api/whatsapp/webhook") {
       return await handleWhatsAppWebhook(request, env, ctx);
     }
