@@ -263,8 +263,20 @@
       return;
     }
 
+    const search = String($("naro-chat-search")?.value || "").trim().toLocaleLowerCase("id-ID");
+    const visibleConversations = search
+      ? conversations.filter((conversation) => String(conversation.title || "").toLocaleLowerCase("id-ID").includes(search))
+      : conversations;
+    if (!visibleConversations.length) {
+      const empty = document.createElement("p");
+      empty.className = "naro-chat-muted";
+      empty.textContent = search ? "Tidak ada percakapan yang cocok." : "Belum ada percakapan.";
+      list.append(empty);
+      return;
+    }
+
     let previousGroup = "";
-    conversations.forEach((conversation) => {
+    visibleConversations.forEach((conversation) => {
       const group = conversationGroupLabel(conversation.last_message_at || conversation.updated_at);
       if (group !== previousGroup) {
         const heading = document.createElement("div");
@@ -696,6 +708,8 @@
 
   $("naro-ai-new-chat")?.addEventListener("click", () => startNewChat());
   $("naro-memory-form")?.addEventListener("submit", saveMemory);
+
+  $("naro-chat-search")?.addEventListener("input", renderConversationList);
 
   $("naro-chat-history")?.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-conversation-id]");
