@@ -6787,15 +6787,15 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
   .naro-ai-panel:not([hidden]) {
     position: sticky;
-    top: 16px;
+    top: 72px;
     align-self: start;
     display: block;
     width: 100%;
-    height: calc(100vh - 32px);
-    height: calc(100dvh - 32px);
-    min-height: 520px;
-    max-height: calc(100vh - 32px);
-    max-height: calc(100dvh - 32px);
+    height: calc(100vh - 88px);
+    height: calc(100dvh - 88px);
+    min-height: 480px;
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px);
     margin: 0;
     padding: 14px;
     overflow: hidden;
