@@ -32,6 +32,8 @@
   let sidebarWidth = 350;
   let resizePointer = null;
   let deleteConfirmationOpen = false;
+  let replyTarget = null;
+  let replyPressState = null;
 
   function setStatus(message, isError = false) {
     const node = $("naro-ai-status");
@@ -312,7 +314,7 @@
     return images;
   }
 
-  async function buildPayload(mode, message) {
+  async function buildPayload(mode, message, replyingTo = null) {
     const soal = context.soal;
     const gambar = await captureNaroVisualInputs();
     const session = context.session;
@@ -338,6 +340,12 @@
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
         gambar,
+        replyTo: replyingTo ? {
+          id: replyingTo.id,
+          bubbleIndex: replyingTo.bubbleIndex,
+          role: replyingTo.role,
+          content: replyingTo.content
+        } : null,
         riwayat: history.slice(-HISTORY_CONTEXT_MESSAGES).map((item) =>
           (item.role === "assistant" ? "NARO: " : "Siswa: ") + item.content
         ).join("\n\n").slice(-2200),
@@ -462,6 +470,130 @@
     flushList();
   }
 
+  function replyPreviewText(value, maxLength = 180) {
+    const clean = String(value || "")
+      .replace(/\[\[BUBBLE\]\]/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!clean) return "Pesan";
+    return clean.length > maxLength ? clean.slice(0, maxLength - 1).trimEnd() + "…" : clean;
+  }
+
+  function replySenderLabel(role) {
+    return role === "assistant" ? "NARO" : "Kamu";
+  }
+
+  function renderReplyComposerPreview() {
+    const preview = $("naro-reply-preview");
+    if (!preview) return;
+    preview.hidden = !replyTarget;
+    if (!replyTarget) return;
+
+    const sender = $("naro-reply-preview-sender");
+    const text = $("naro-reply-preview-text");
+    if (sender) sender.textContent = replySenderLabel(replyTarget.role);
+    if (text) text.textContent = replyPreviewText(replyTarget.content, 150);
+  }
+
+  function setReplyTarget(target) {
+    if (!target || !target.id || !["user", "assistant"].includes(target.role)) return;
+    replyTarget = {
+      id: String(target.id),
+      bubbleIndex: Math.max(0, Number(target.bubbleIndex) || 0),
+      role: target.role,
+      content: String(target.content || "").slice(0, 420),
+      created_at: target.created_at || null
+    };
+    renderReplyComposerPreview();
+    $("naro-ai-input")?.focus();
+    setStatus("Membalas pesan " + replySenderLabel(replyTarget.role));
+  }
+
+  function clearReplyTarget(focusInput = false) {
+    replyTarget = null;
+    renderReplyComposerPreview();
+    if (focusInput) $("naro-ai-input")?.focus();
+  }
+
+  function appendReplyQuote(bubble, target) {
+    if (!target) return;
+    const quote = document.createElement("button");
+    quote.type = "button";
+    quote.className = "naro-chat-quoted-message";
+    quote.setAttribute("aria-label", "Lihat pesan yang dibalas dari " + replySenderLabel(target.role));
+
+    const sender = document.createElement("span");
+    sender.className = "naro-chat-quoted-sender";
+    sender.textContent = replySenderLabel(target.role);
+
+    const excerpt = document.createElement("span");
+    excerpt.className = "naro-chat-quoted-text";
+    excerpt.textContent = replyPreviewText(target.content, 150);
+
+    quote.append(sender, excerpt);
+    quote.__naroJumpTarget = {
+      id: target.id || "",
+      bubbleIndex: Math.max(0, Number(target.bubbleIndex) || 0)
+    };
+    bubble.prepend(quote);
+  }
+
+  function scrollToRepliedBubble(target) {
+    if (!target?.id) return;
+    const area = $("naro-chat-messages");
+    if (!area) return;
+    const targetWrap = Array.from(area.querySelectorAll(".naro-chat-bubble-wrap")).find((node) =>
+      node.dataset.messageId === String(target.id) &&
+      Number(node.dataset.bubbleIndex || 0) === Number(target.bubbleIndex || 0)
+    );
+    if (!targetWrap) {
+      setStatus("Pesan yang dibalas tidak ada di bagian riwayat yang sedang dimuat.");
+      return;
+    }
+    targetWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    targetWrap.classList.add("is-jump-highlight");
+    window.setTimeout(() => targetWrap.classList.remove("is-jump-highlight"), 1500);
+  }
+
+  function handleMessageAreaClick(event) {
+    const replyButton = event.target.closest(".naro-chat-reply-button");
+    if (replyButton) {
+      setReplyTarget(replyButton.__naroReplyTarget);
+      return;
+    }
+    const quote = event.target.closest(".naro-chat-quoted-message");
+    if (quote) scrollToRepliedBubble(quote.__naroJumpTarget);
+  }
+
+  function startReplyLongPress(event) {
+    if (event.pointerType !== "touch") return;
+    if (event.target.closest(".naro-chat-reply-button, .naro-chat-quoted-message")) return;
+    const wrap = event.target.closest(".naro-chat-bubble-wrap");
+    const button = wrap?.querySelector(".naro-chat-reply-button");
+    if (!button || button.disabled) return;
+    cancelReplyLongPress();
+    const state = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, target: button.__naroReplyTarget };
+    state.timer = window.setTimeout(() => {
+      setReplyTarget(state.target);
+      replyPressState = null;
+    }, 520);
+    replyPressState = state;
+  }
+
+  function moveReplyLongPress(event) {
+    if (!replyPressState || event.pointerId !== replyPressState.pointerId) return;
+    if (Math.hypot(event.clientX - replyPressState.x, event.clientY - replyPressState.y) > 12) {
+      cancelReplyLongPress();
+    }
+  }
+
+  function cancelReplyLongPress(event) {
+    if (!replyPressState) return;
+    if (event && event.pointerId !== replyPressState.pointerId) return;
+    window.clearTimeout(replyPressState.timer);
+    replyPressState = null;
+  }
+
   function appendMessage(message, options = {}) {
     const area = $("naro-chat-messages");
     if (!area) return null;
@@ -477,20 +609,19 @@
     content.className = "naro-chat-message-content";
 
     const messageText = String(message.content || "");
+    const parts = role === "assistant" && !options.pending
+      ? (options.singleBubble ? [messageText] : splitNaroBubbles(messageText))
+      : [messageText];
     const bubbles = [];
-    if (role === "assistant" && !options.pending) {
-      // A blank line from the model marks a new conversational bubble.
-      // Live playback passes singleBubble so one typing cycle can only
-      // create one visible bubble. Historical messages keep the normal splitter.
-      const parts = options.singleBubble ? [messageText] : splitNaroBubbles(messageText);
-      (parts.length ? parts : [messageText]).forEach((part) => {
-        const bubble = document.createElement("div");
-        bubble.className = "naro-chat-bubble";
-        renderNaroMarkdown(bubble, part);
-        content.append(bubble);
-        bubbles.push(bubble);
-      });
-    } else {
+    (parts.length ? parts : [messageText]).forEach((part, index) => {
+      const wrap = document.createElement("div");
+      wrap.className = "naro-chat-bubble-wrap";
+      wrap.dataset.messageId = message.id ? String(message.id) : "";
+      const bubbleIndex = options.singleBubble
+        ? Math.max(0, Number(message.bubbleIndex) || 0)
+        : index;
+      wrap.dataset.bubbleIndex = String(bubbleIndex);
+
       const bubble = document.createElement("div");
       bubble.className = "naro-chat-bubble";
       if (options.pending) {
@@ -500,12 +631,35 @@
         dots.className = "naro-typing-dots";
         dots.innerHTML = "<i></i><i></i><i></i>";
         bubble.append(dots);
+      } else if (role === "assistant") {
+        renderNaroMarkdown(bubble, part);
+        if (message.replyTo && index === 0) appendReplyQuote(bubble, message.replyTo);
       } else {
-        bubble.textContent = messageText;
+        bubble.textContent = part;
+        if (message.replyTo && index === 0) appendReplyQuote(bubble, message.replyTo);
       }
-      content.append(bubble);
+
+      wrap.append(bubble);
+      if (!options.pending) {
+        const replyButton = document.createElement("button");
+        replyButton.type = "button";
+        replyButton.className = "naro-chat-reply-button";
+        replyButton.setAttribute("aria-label", "Balas pesan " + replySenderLabel(role));
+        replyButton.title = "Balas";
+        replyButton.disabled = !message.id;
+        replyButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h9a6 6 0 0 1 0 12h-2"></path></svg>';
+        replyButton.__naroReplyTarget = {
+          id: message.id || "",
+          bubbleIndex,
+          role,
+          content: part,
+          created_at: message.created_at || null
+        };
+        wrap.append(replyButton);
+      }
+      content.append(wrap);
       bubbles.push(bubble);
-    }
+    });
 
     const meta = document.createElement("span");
     meta.className = "naro-chat-message-meta";
@@ -514,8 +668,6 @@
     row.append(content);
     area.append(row);
 
-    // Keep a handle to MathJax so sequential bubble playback can wait until
-    // this bubble's formulas are fully typeset before starting the next one.
     row.mathTypesetPromise = Promise.resolve();
     if (!options.pending && window.MathJax && typeof window.MathJax.typesetPromise === "function") {
       row.mathTypesetPromise = window.MathJax.typesetPromise(bubbles).catch((error) => {
@@ -589,7 +741,7 @@
     return Math.max(1200, Math.min(9000, 850 + characters * 48 + words * 35 + pauses * 115));
   }
 
-  async function revealNaroBubbles(answer, conversationId) {
+  async function revealNaroBubbles(answer, conversationId, messageId = null) {
     const parts = splitNaroBubbles(answer);
     for (let index = 0; index < parts.length; index += 1) {
       if (currentConversationId !== conversationId) return;
@@ -615,8 +767,10 @@
 
       typingRow?.remove();
       const message = {
+        id: messageId,
         role: "assistant",
         content: part,
+        bubbleIndex: index,
         created_at: new Date().toISOString()
       };
       history.push(message);
@@ -980,7 +1134,7 @@
     if (!conversationId) return;
     setStatus("Membuka percakapan…");
     const rows = await rest(
-      "naro_messages?select=id,role,content,created_at&conversation_id=eq." +
+      "naro_messages?select=id,role,content,created_at,reply_to_id,reply_to_index,reply_to_role,reply_to_content&conversation_id=eq." +
       encodeURIComponent(conversationId) +
       "&order=created_at.desc&limit=" + MAX_HISTORY_MESSAGES
     );
@@ -988,7 +1142,13 @@
       id: row.id,
       role: row.role,
       content: row.content,
-      created_at: row.created_at
+      created_at: row.created_at,
+      replyTo: row.reply_to_id ? {
+        id: row.reply_to_id,
+        bubbleIndex: Number(row.reply_to_index) || 0,
+        role: row.reply_to_role,
+        content: row.reply_to_content || ""
+      } : null
     }));
     currentConversationId = conversationId;
     setHistoryDrawer(false);
@@ -1010,6 +1170,7 @@
     setHistoryDrawer(false);
     currentConversationId = null;
     history = [];
+    clearReplyTarget();
     renderWelcome();
     $("naro-chat-delete-confirm").hidden = true;
     deleteConfirmationOpen = false;
@@ -1042,23 +1203,32 @@
     return currentConversationId;
   }
 
-  async function saveMessage(role, content) {
+  async function saveMessage(role, content, replyingTo = null) {
     if (!currentConversationId) throw new Error("Percakapan belum dibuat.");
-    await rest("naro_messages", {
+    const body = {
+      conversation_id: currentConversationId,
+      role,
+      content: String(content).slice(0, 6000)
+    };
+    if (replyingTo?.id && ["user", "assistant"].includes(replyingTo.role)) {
+      body.reply_to_id = replyingTo.id;
+      body.reply_to_index = Math.max(0, Math.min(24, Number(replyingTo.bubbleIndex) || 0));
+      body.reply_to_role = replyingTo.role;
+      body.reply_to_content = replyPreviewText(replyingTo.content, 420);
+    }
+    const rows = await rest("naro_messages", {
       method: "POST",
-      prefer: "return=minimal",
-      body: {
-        conversation_id: currentConversationId,
-        role,
-        content: String(content).slice(0, 6000)
-      }
+      prefer: "return=representation",
+      body
     });
+    const savedMessage = Array.isArray(rows) ? rows[0] : null;
     const now = new Date().toISOString();
     await rest("naro_conversations?id=eq." + encodeURIComponent(currentConversationId), {
       method: "PATCH",
       prefer: "return=minimal",
       body: { updated_at: now, last_message_at: now }
     });
+    return savedMessage;
   }
 
   async function saveMemory(event) {
@@ -1169,13 +1339,21 @@
     setStatus("Menyimpan pesan…");
     try {
       await initialiseForAccount();
-      const payload = await buildPayload(mode, message);
+      const replyingTo = replyTarget ? { ...replyTarget } : null;
+      const payload = await buildPayload(mode, message, replyingTo);
       await ensureConversation(message);
-      await saveMessage("user", message);
+      const savedUserMessage = await saveMessage("user", message, replyingTo);
 
-      const userMessage = { role: "user", content: message, created_at: new Date().toISOString() };
+      const userMessage = {
+        id: savedUserMessage?.id || null,
+        role: "user",
+        content: message,
+        replyTo: replyingTo,
+        created_at: savedUserMessage?.created_at || new Date().toISOString()
+      };
       history.push(userMessage);
       appendMessage(userMessage);
+      clearReplyTarget();
       input.value = "";
       input.style.height = "";
       setStatus("NARO sedang berpikir…");
@@ -1218,12 +1396,13 @@
 
       const answer = data.answer.trim();
       pending?.remove();
+      let savedAssistantMessage = null;
       try {
-        await saveMessage("assistant", answer);
+        savedAssistantMessage = await saveMessage("assistant", answer);
       } catch (saveError) {
         setError("Jawaban sudah diterima, tetapi riwayat balasannya gagal disimpan: " + (saveError.message || "coba lagi nanti."));
       }
-      await revealNaroBubbles(answer, currentConversationId);
+      await revealNaroBubbles(answer, currentConversationId, savedAssistantMessage?.id || null);
 
       if (data.usage?.isAdmin) {
         setStatus("NARO aktif · Admin (tanpa batas kuota akun)");
@@ -1249,6 +1428,14 @@
       sendToNaro(selectedMode);
     });
   });
+
+  $("naro-chat-messages")?.addEventListener("click", handleMessageAreaClick);
+  $("naro-chat-messages")?.addEventListener("pointerdown", startReplyLongPress);
+  $("naro-chat-messages")?.addEventListener("pointermove", moveReplyLongPress);
+  $("naro-chat-messages")?.addEventListener("pointerup", cancelReplyLongPress);
+  $("naro-chat-messages")?.addEventListener("pointercancel", cancelReplyLongPress);
+  $("naro-chat-messages")?.addEventListener("lostpointercapture", cancelReplyLongPress);
+  $("naro-reply-cancel")?.addEventListener("click", () => clearReplyTarget(true));
 
   $("naro-chat-form")?.addEventListener("submit", (event) => {
     event.preventDefault();
