@@ -353,7 +353,9 @@
     const bubbles = [];
     if (role === "assistant" && !options.pending) {
       // A blank line from the model marks a new conversational bubble.
-      const parts = splitNaroBubbles(messageText);
+      // Live playback passes singleBubble so one typing cycle can only
+      // create one visible bubble. Historical messages keep the normal splitter.
+      const parts = options.singleBubble ? [messageText] : splitNaroBubbles(messageText);
       (parts.length ? parts : [messageText]).forEach((part) => {
         const bubble = document.createElement("div");
         bubble.className = "naro-chat-bubble";
@@ -491,7 +493,7 @@
         created_at: new Date().toISOString()
       };
       history.push(message);
-      const visibleRow = appendMessage(message);
+      const visibleRow = appendMessage(message, { singleBubble: true });
 
       // Do not start the next typing cycle until this bubble is fully visible,
       // including any asynchronous MathJax formula rendering.
