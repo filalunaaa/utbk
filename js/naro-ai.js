@@ -702,7 +702,8 @@
     }
     currentConversationId = rows[0].id;
     await refreshConversations();
-    $("naro-ai-delete-chat").disabled = false;
+    const legacyDeleteButton = $("naro-ai-delete-chat");
+    if (legacyDeleteButton) legacyDeleteButton.disabled = false;
     return currentConversationId;
   }
 
@@ -791,7 +792,8 @@
       history = [];
       await refreshConversations();
       renderWelcome();
-      $("naro-ai-delete-chat").disabled = true;
+      const legacyDeleteButton = $("naro-ai-delete-chat");
+      if (legacyDeleteButton) legacyDeleteButton.disabled = true;
       $("naro-chat-delete-confirm").hidden = true;
       deleteConfirmationOpen = false;
       setError("");
