@@ -336,6 +336,7 @@
         mataPelajaran: String(soal.mataPelajaran || ""),
         topik: String(soal.subtopik || soal.topik || ""),
         pertanyaan: htmlToText(soal.soal),
+        pembahasan: htmlToText(soal.pembahasan || ""),
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
