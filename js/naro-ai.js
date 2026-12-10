@@ -665,10 +665,12 @@
       bubbles.push(bubble);
     });
 
-    const meta = document.createElement("span");
-    meta.className = "naro-chat-message-meta";
-    meta.textContent = options.pending ? "Sedang mengetik…" : formatTime(message.created_at);
-    content.append(meta);
+    if (!options.pending) {
+      const meta = document.createElement("span");
+      meta.className = "naro-chat-message-meta";
+      meta.textContent = formatTime(message.created_at);
+      content.append(meta);
+    }
     row.append(content);
     area.append(row);
 
@@ -757,6 +759,9 @@
       }
 
       const part = parts[index];
+      const statusNode = $("naro-ai-status");
+      const previousStatus = statusNode?.textContent || "";
+      setStatus("Sedang mengetik…");
       const typingRow = appendMessage({
         role: "assistant",
         content: "",
@@ -764,6 +769,7 @@
       }, { pending: true });
 
       await new Promise((resolve) => setTimeout(resolve, naroTypingDuration(part)));
+      if (statusNode && statusNode.textContent === "Sedang mengetik…") setStatus(previousStatus);
       if (currentConversationId !== conversationId) {
         typingRow?.remove();
         return;
