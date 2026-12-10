@@ -255,6 +255,82 @@
     area.append(welcome);
   }
 
+
+  // Render a safe Markdown subset using DOM nodes; never inject model output as HTML.
+  function appendInlineFormatted(parent, text) {
+    const pattern = /(\\$\\$[\\s\\S]+?\\$\\$|\\$[^$\\n]+\\$|\\\\\\([\\s\\S]+?\\\\\\)|\\\\\\[[\\s\\S]+?\\\\\\]|\\*\\*[^*\\n]+\\*\\*|(?<!\\*)\\*[^*\\n]+\\*(?!\\*)|`[^`\\n]+`)/g;
+    let cursor = 0;
+    let match;
+    while ((match = pattern.exec(text))) {
+      if (match.index > cursor) parent.append(document.createTextNode(text.slice(cursor, match.index)));
+      const token = match[0];
+      if (token.startsWith("**") && token.endsWith("**")) {
+        const strong = document.createElement("strong");
+        strong.textContent = token.slice(2, -2);
+        parent.append(strong);
+      } else if (token.startsWith("*") && token.endsWith("*")) {
+        const em = document.createElement("em");
+        em.textContent = token.slice(1, -1);
+        parent.append(em);
+      } else if (token.startsWith("`") && token.endsWith("`")) {
+        const code = document.createElement("code");
+        code.textContent = token.slice(1, -1);
+        parent.append(code);
+      } else {
+        parent.append(document.createTextNode(token));
+      }
+      cursor = pattern.lastIndex;
+    }
+    if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+  }
+
+  function renderNaroMarkdown(container, rawText) {
+    container.replaceChildren();
+    const lines = String(rawText || "").replace(/\\r\\n?/g, "\\n").split("\\n");
+    let paragraph = [];
+    let list = null;
+    let listType = "";
+    const flushParagraph = () => {
+      if (!paragraph.length) return;
+      const p = document.createElement("p");
+      appendInlineFormatted(p, paragraph.join(" "));
+      container.append(p);
+      paragraph = [];
+    };
+    const flushList = () => {
+      if (!list) return;
+      container.append(list);
+      list = null;
+      listType = "";
+    };
+    for (const line of lines) {
+      const trimmed = line.trim();
+      const itemMatch = trimmed.match(/^([-*]|\\d+[.)])\\s+(.+)$/);
+      if (!trimmed) {
+        flushParagraph();
+        flushList();
+        continue;
+      }
+      if (itemMatch) {
+        flushParagraph();
+        const nextType = /^\\d/.test(itemMatch[1]) ? "ol" : "ul";
+        if (!list || listType !== nextType) {
+          flushList();
+          list = document.createElement(nextType);
+          listType = nextType;
+        }
+        const li = document.createElement("li");
+        appendInlineFormatted(li, itemMatch[2]);
+        list.append(li);
+        continue;
+      }
+      flushList();
+      paragraph.push(trimmed);
+    }
+    flushParagraph();
+    flushList();
+  }
+
   function appendMessage(message, options = {}) {
     const area = $("naro-chat-messages");
     if (!area) return null;
@@ -279,7 +355,12 @@
 
     const bubble = document.createElement("div");
     bubble.className = "naro-chat-bubble";
-    bubble.textContent = String(message.content || "");
+    const messageText = String(message.content || "");
+    if (role === "assistant" && !options.pending) {
+      renderNaroMarkdown(bubble, messageText);
+    } else {
+      bubble.textContent = messageText;
+    }
     content.append(bubble);
 
     const meta = document.createElement("span");
