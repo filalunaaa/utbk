@@ -1132,6 +1132,7 @@
 
   async function openConversation(conversationId) {
     if (!conversationId) return;
+    clearReplyTarget();
     setStatus("Membuka percakapan…");
     const rows = await rest(
       "naro_messages?select=id,role,content,created_at,reply_to_id,reply_to_index,reply_to_role,reply_to_content&conversation_id=eq." +
