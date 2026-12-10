@@ -174,8 +174,142 @@
     return result.slice(0, maxLength);
   }
 
-  function buildPayload(mode, message) {
+  const NARO_MAX_VISION_IMAGES = 4;
+  const NARO_MAX_VISION_EDGE = 1400;
+  const NARO_MAX_VISION_DATA_CHARS = 620000;
+
+  function createNaroImageCanvas(sourceWidth, sourceHeight) {
+    if (!Number.isFinite(sourceWidth) || !Number.isFinite(sourceHeight) || sourceWidth < 1 || sourceHeight < 1) {
+      return null;
+    }
+    const scale = Math.min(1, NARO_MAX_VISION_EDGE / Math.max(sourceWidth, sourceHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+    canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+    const draw = canvas.getContext("2d", { alpha: false });
+    if (!draw) return null;
+    draw.fillStyle = "#ffffff";
+    draw.fillRect(0, 0, canvas.width, canvas.height);
+    return { canvas, draw };
+  }
+
+  function encodeNaroImage(source, sourceWidth, sourceHeight) {
+    const target = createNaroImageCanvas(sourceWidth, sourceHeight);
+    if (!target) return "";
+    try {
+      target.draw.drawImage(source, 0, 0, target.canvas.width, target.canvas.height);
+      let dataUrl = target.canvas.toDataURL("image/jpeg", 0.9);
+      if (dataUrl.length > NARO_MAX_VISION_DATA_CHARS) {
+        dataUrl = target.canvas.toDataURL("image/jpeg", 0.78);
+      }
+      return dataUrl.length <= NARO_MAX_VISION_DATA_CHARS ? dataUrl : "";
+    } catch (error) {
+      console.warn("NARO tidak dapat mengambil salah satu visual soal:", error?.name || "Error");
+      return "";
+    }
+  }
+
+  async function captureNaroImageElement(image) {
+    if (!image.complete) {
+      await Promise.race([
+        new Promise((resolve) => {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        }),
+        new Promise((resolve) => setTimeout(resolve, 1800))
+      ]);
+    }
+    if (!image.naturalWidth || !image.naturalHeight) return "";
+    return encodeNaroImage(image, image.naturalWidth, image.naturalHeight);
+  }
+
+  async function captureNaroSvgElement(svg) {
+    const viewBox = svg.viewBox?.baseVal;
+    const rect = svg.getBoundingClientRect();
+    const width = Number(svg.getAttribute("width")) || Number(viewBox?.width) || rect.width;
+    const height = Number(svg.getAttribute("height")) || Number(viewBox?.height) || rect.height;
+    if (!width || !height) return "";
+
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", String(width));
+    clone.setAttribute("height", String(height));
+
+    // Inline computed CSS from graph-builder so SVG labels and lines survive rasterization.
+    const styleProperties = [
+      "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width",
+      "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "stroke-dashoffset",
+      "opacity", "color", "font-family", "font-size", "font-style", "font-weight",
+      "text-anchor", "dominant-baseline", "visibility", "display", "paint-order",
+      "shape-rendering", "clip-path", "marker-start", "marker-mid", "marker-end",
+      "stop-color", "stop-opacity"
+    ];
+    const originals = [svg, ...svg.querySelectorAll("*")];
+    const copies = [clone, ...clone.querySelectorAll("*")];
+    originals.forEach((original, index) => {
+      const copy = copies[index];
+      if (!copy?.style) return;
+      const computed = window.getComputedStyle(original);
+      styleProperties.forEach((property) => {
+        const value = computed.getPropertyValue(property);
+        if (value) copy.style.setProperty(property, value);
+      });
+    });
+
+    const objectUrl = URL.createObjectURL(new Blob(
+      [new XMLSerializer().serializeToString(clone)],
+      { type: "image/svg+xml;charset=utf-8" }
+    ));
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("SVG soal tidak dapat dirender"));
+        image.src = objectUrl;
+      });
+      return encodeNaroImage(image, width, height);
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  }
+
+  async function captureNaroVisualInputs() {
+    const roots = [$("teks-soal"), $("opsi-list")].filter(Boolean);
+    const seen = new Set();
+    const nodes = [];
+    roots.forEach((root) => {
+      root.querySelectorAll("img, .ng-visualisasi canvas, .ng-visualisasi svg").forEach((node) => {
+        if (seen.has(node) || node.closest("mjx-container")) return;
+        seen.add(node);
+        nodes.push(node);
+      });
+    });
+
+    // Prioritize graph/canvas renderings, then embedded question and answer images.
+    nodes.sort((a, b) => Number(a instanceof HTMLImageElement) - Number(b instanceof HTMLImageElement));
+    const images = [];
+    for (const node of nodes) {
+      if (images.length >= NARO_MAX_VISION_IMAGES) break;
+      try {
+        let dataUrl = "";
+        if (node instanceof HTMLImageElement) {
+          dataUrl = await captureNaroImageElement(node);
+        } else if (node instanceof HTMLCanvasElement) {
+          dataUrl = encodeNaroImage(node, node.width, node.height);
+        } else if (node instanceof SVGElement) {
+          dataUrl = await captureNaroSvgElement(node);
+        }
+        if (dataUrl) images.push(dataUrl);
+      } catch (error) {
+        console.warn("Visual soal dilewati saat menyiapkan konteks NARO:", error?.message || "Gagal mengambil gambar");
+      }
+    }
+    return images;
+  }
+
+  async function buildPayload(mode, message) {
     const soal = context.soal;
+    const gambar = await captureNaroVisualInputs();
     const session = context.session;
     const jawaban = session && Array.isArray(session.jawab) ? session.jawab[session.i] : null;
     const opsi = Array.isArray(soal.opsi)
@@ -198,6 +332,7 @@
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
+        gambar,
         riwayat: history.slice(-HISTORY_CONTEXT_MESSAGES).map((item) =>
           (item.role === "assistant" ? "NARO: " : "Siswa: ") + item.content
         ).join("\n\n").slice(-2200),
@@ -1029,7 +1164,7 @@
     setStatus("Menyimpan pesan…");
     try {
       await initialiseForAccount();
-      const payload = buildPayload(mode, message);
+      const payload = await buildPayload(mode, message);
       await ensureConversation(message);
       await saveMessage("user", message);
 
