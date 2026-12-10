@@ -8005,3 +8005,26 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .naro-chat-bubble-wrap{gap:3px}
   .naro-chat-reply-button{width:23px;height:23px;flex-basis:23px;margin-bottom:2px}
 }
+
+/* NARO chat composer: menyatu dengan latar, tanpa bingkai saat fokus. */
+.naro-chat-composer,
+.naro-chat-composer:focus,
+.naro-chat-composer:focus-within,
+.naro-chat-composer:active {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+.naro-chat-composer #naro-ai-input,
+.naro-chat-composer #naro-ai-input:hover,
+.naro-chat-composer #naro-ai-input:focus,
+.naro-chat-composer #naro-ai-input:focus-visible,
+.naro-chat-composer #naro-ai-input:active {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
