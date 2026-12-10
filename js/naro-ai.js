@@ -27,6 +27,8 @@
   let currentUserId = null;
   let initialisingPromise = null;
   let accountReady = false;
+  let sidebarOpen = true;
+  let deleteConfirmationOpen = false;
 
   function setStatus(message, isError = false) {
     const node = $("naro-ai-status");
@@ -40,6 +42,37 @@
     if (!node) return;
     node.textContent = message || "";
     node.hidden = !message;
+  }
+
+  function syncSidebarLayout() {
+    const toggle = $("naro-sidebar-toggle");
+    const hasContext = !!context;
+    const desktop = window.matchMedia && window.matchMedia("(min-width: 1280px)").matches;
+
+    if (!hasContext) {
+      panel.hidden = true;
+      panel.classList.remove("is-collapsed");
+      panel.setAttribute("aria-hidden", "true");
+      workspace?.classList.remove("has-naro");
+      document.body.classList.remove("naro-sidebar-open");
+      if (toggle) toggle.hidden = true;
+      return;
+    }
+
+    panel.hidden = false;
+    const collapsed = desktop && !sidebarOpen;
+    panel.classList.toggle("is-collapsed", collapsed);
+    panel.setAttribute("aria-hidden", String(collapsed));
+    workspace?.classList.toggle("has-naro", desktop && sidebarOpen);
+    document.body.classList.toggle("naro-sidebar-open", desktop && sidebarOpen);
+
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+      const label = toggle.querySelector("span");
+      if (label) label.textContent = collapsed ? "Buka NARO" : "Tutup NARO";
+      toggle.title = collapsed ? "Buka panel NARO" : "Tutup panel NARO";
+    }
   }
 
   function currentSessionUserId() {
@@ -653,6 +686,14 @@
     node.style.height = Math.min(node.scrollHeight, 140) + "px";
   });
 
+  $("naro-sidebar-toggle")?.addEventListener("click", () => {
+    if (!context) return;
+    sidebarOpen = !sidebarOpen;
+    syncSidebarLayout();
+  });
+
+  window.addEventListener("resize", syncSidebarLayout, { passive: true });
+
   $("naro-ai-new-chat")?.addEventListener("click", () => startNewChat());
   $("naro-memory-form")?.addEventListener("submit", saveMemory);
 
@@ -688,17 +729,15 @@
     const isAdmin = typeof ADMIN !== "undefined" && ADMIN === true;
     const isPractice = mode === "latihan" && session && !session.paketTryoutId;
     if (!isAdmin || !isPractice || !soal) {
-      panel.hidden = true;
-      workspace?.classList.remove("has-naro");
       context = null;
       questionKey = "";
+      syncSidebarLayout();
       return;
     }
 
-    panel.hidden = false;
-    workspace?.classList.add("has-naro");
     questionKey = String(session.i) + ":" + String(soal.id || "");
     context = { soal, session };
+    syncSidebarLayout();
     $("naro-ai-send").disabled = false;
     initialiseForAccount().catch((error) => {
       setStatus("NARO belum siap", true);
