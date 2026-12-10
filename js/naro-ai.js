@@ -349,15 +349,25 @@
     const content = document.createElement("div");
     content.className = "naro-chat-message-content";
 
-    const bubble = document.createElement("div");
-    bubble.className = "naro-chat-bubble";
     const messageText = String(message.content || "");
+    const bubbles = [];
     if (role === "assistant" && !options.pending) {
-      renderNaroMarkdown(bubble, messageText);
+      // A blank line from the model marks a new conversational bubble.
+      const parts = messageText.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      (parts.length ? parts : [messageText]).forEach((part) => {
+        const bubble = document.createElement("div");
+        bubble.className = "naro-chat-bubble";
+        renderNaroMarkdown(bubble, part);
+        content.append(bubble);
+        bubbles.push(bubble);
+      });
     } else {
+      const bubble = document.createElement("div");
+      bubble.className = "naro-chat-bubble";
       bubble.textContent = messageText;
+      content.append(bubble);
+      bubbles.push(bubble);
     }
-    content.append(bubble);
 
     const meta = document.createElement("span");
     meta.className = "naro-chat-message-meta";
@@ -367,7 +377,7 @@
     area.append(row);
 
     if (!options.pending && window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-      window.MathJax.typesetPromise([bubble]).catch(() => {});
+      window.MathJax.typesetPromise(bubbles).catch(() => {});
     }
     scrollMessagesToBottom();
     return row;
