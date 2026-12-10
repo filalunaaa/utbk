@@ -398,7 +398,7 @@
   }
 
   function naroTypingDuration(text) {
-    const plain = String(text || "").replace(/<[^>]*>/g, "").replace(/\\$\\$?[\\s\\S]*?\\$\\$?/g, "rumus").trim();
+    const plain = String(text || "").replace(/<[^>]*>/g, "").replace(/\$\$?[\s\S]*?\$\$?/g, "rumus").trim();
     // Roughly 30–38 characters per second, with natural pauses and sensible bounds.
     return Math.max(550, Math.min(3200, 420 + plain.length * 32));
   }
