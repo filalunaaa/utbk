@@ -9,6 +9,7 @@
   const MAX_HISTORY_MESSAGES = 80;
   const HISTORY_CONTEXT_MESSAGES = 8;
   const MAX_MEMORY_NOTES = 20;
+  const MAX_SESSION_QUESTION_CONTEXT = 5;
   const CATEGORY_LABELS = {
     preferensi_belajar: "Cara belajar",
     tujuan_belajar: "Target belajar",
@@ -18,6 +19,8 @@
 
   let context = null;
   let questionKey = "";
+  let sessionQuestionTrail = [];
+  let trailSessionRef = null;
   let busy = false;
   let selectedMode = "explain";
   let history = [];
@@ -341,6 +344,15 @@
         pembahasan: htmlToText(
           soal.pembahasan || $("feedback")?.querySelector(":scope > div")?.innerHTML || ""
         ),
+        soalSebelumnya: sessionQuestionTrail.slice(-MAX_SESSION_QUESTION_CONTEXT).map((item) => ({
+          nomor: item.nomor,
+          topik: item.topik,
+          pertanyaan: item.pertanyaan,
+          opsi: item.opsi,
+          jawabanSiswa: item.jawabanSiswa,
+          status: item.status,
+          pembahasan: item.pembahasan
+        })),
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
@@ -1521,18 +1533,62 @@
 
   $("naro-chat-delete-confirm-button")?.addEventListener("click", deleteCurrentConversation);
 
+  function snapshotSessionQuestion(previousContext) {
+    if (!previousContext?.soal || !previousContext?.session) return null;
+    const previousSoal = previousContext.soal;
+    const previousSession = previousContext.session;
+    const index = previousContext.questionIndex;
+    const feedback = $("feedback")?.querySelector(":scope > div")?.innerHTML || "";
+    const options = Array.isArray(previousSoal.opsi)
+      ? previousSoal.opsi.map((option) => htmlToText(
+          typeof option === "string" ? option :
+          (option && (option.teks || option.isi || option.label)) || ""
+        )).filter(Boolean).slice(0, 5)
+      : [];
+    const answer = Array.isArray(previousSession.jawab) ? previousSession.jawab[index] : null;
+    const evaluated = Array.isArray(previousSession.kunci) ? !!previousSession.kunci[index] : false;
+
+    return {
+      nomor: index + 1,
+      topik: String(previousSoal.subtopik || previousSoal.topik || ""),
+      pertanyaan: htmlToText(previousSoal.soal).slice(0, 1500),
+      opsi: options,
+      jawabanSiswa: answer == null ? "" : jsonSafe(answer, 500),
+      status: evaluated ? "Sudah diperiksa" : answer == null ? "Dilewati / belum dijawab" : "Sudah dijawab, belum diperiksa",
+      pembahasan: htmlToText(previousSoal.pembahasan || feedback).slice(0, 1800)
+    };
+  }
+
   function setContext(soal, mode, session) {
     const isAdmin = typeof ADMIN !== "undefined" && ADMIN === true;
     const isPractice = mode === "latihan" && session && !session.paketTryoutId;
     if (!isAdmin || !isPractice || !soal) {
       context = null;
       questionKey = "";
+      sessionQuestionTrail = [];
+      trailSessionRef = null;
       syncSidebarLayout();
       return;
     }
 
-    questionKey = String(session.i) + ":" + String(soal.id || "");
-    context = { soal, session };
+    if (trailSessionRef !== session) {
+      sessionQuestionTrail = [];
+      trailSessionRef = session;
+    }
+
+    const nextQuestionKey = String(session.i) + ":" + String(soal.id || "");
+    if (context && context.session === session && context.questionKey !== nextQuestionKey) {
+      const previous = snapshotSessionQuestion(context);
+      if (previous) {
+        sessionQuestionTrail = sessionQuestionTrail
+          .filter((item) => item.nomor !== previous.nomor)
+          .concat(previous)
+          .slice(-MAX_SESSION_QUESTION_CONTEXT);
+      }
+    }
+
+    questionKey = nextQuestionKey;
+    context = { soal, session, questionIndex: Number(session.i) || 0, questionKey };
     syncSidebarLayout();
     $("naro-ai-send").disabled = false;
     initialiseForAccount().catch((error) => {
