@@ -353,7 +353,7 @@
     const bubbles = [];
     if (role === "assistant" && !options.pending) {
       // A blank line from the model marks a new conversational bubble.
-      const parts = messageText.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      const parts = splitNaroBubbles(messageText);
       (parts.length ? parts : [messageText]).forEach((part) => {
         const bubble = document.createElement("div");
         bubble.className = "naro-chat-bubble";
@@ -393,14 +393,22 @@
   }
 
   function splitNaroBubbles(answer) {
-    const parts = String(answer || "").split(/\\n\\s*\\n/).map((part) => part.trim()).filter(Boolean);
-    return parts.length ? parts : [String(answer || "").trim()].filter(Boolean);
+    // Normalize line endings, then split on real blank lines (including lines with spaces).
+    const normalized = String(answer || "").replace(/\r\n?/g, "\n").trim();
+    const parts = normalized.split(/\n[ \t]*\n+/).map((part) => part.trim()).filter(Boolean);
+    return parts.length ? parts : [normalized].filter(Boolean);
   }
 
   function naroTypingDuration(text) {
-    const plain = String(text || "").replace(/<[^>]*>/g, "").replace(/\$\$?[\s\S]*?\$\$?/g, "rumus").trim();
-    // Roughly 30–38 characters per second, with natural pauses and sensible bounds.
-    return Math.max(550, Math.min(3200, 420 + plain.length * 32));
+    // Estimate how long a person would need to type this bubble.
+    // Longer text takes longer; punctuation adds a small natural pause.
+    const plain = String(text || "")
+      .replace(/\$\$?/g, "")
+      .replace(/[*_\x60#]/g, "")
+      .trim();
+    const characters = Array.from(plain).length;
+    const pauses = (plain.match(/[,.!?;:]/g) || []).length;
+    return Math.max(700, Math.min(7000, 520 + characters * 27 + pauses * 75));
   }
 
   async function revealNaroBubbles(answer, conversationId) {
