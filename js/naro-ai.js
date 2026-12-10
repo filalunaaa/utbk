@@ -277,7 +277,7 @@
   }
 
   async function captureNaroVisualInputs() {
-    const roots = [$("teks-soal"), $("opsi-list")].filter(Boolean);
+    const roots = [$("teks-soal"), $("opsi-list"), $("feedback")].filter(Boolean);
     const seen = new Set();
     const nodes = [];
     roots.forEach((root) => {
@@ -336,7 +336,11 @@
         mataPelajaran: String(soal.mataPelajaran || ""),
         topik: String(soal.subtopik || soal.topik || ""),
         pertanyaan: htmlToText(soal.soal),
-        pembahasan: htmlToText(soal.pembahasan || ""),
+        // Gunakan field soal sebagai sumber utama. Jika field tidak ikut terbawa
+        // pada objek sesi, ambil isi pembahasan yang benar-benar sedang dirender.
+        pembahasan: htmlToText(
+          soal.pembahasan || $("feedback")?.querySelector(":scope > div")?.innerHTML || ""
+        ),
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
