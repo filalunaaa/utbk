@@ -7842,3 +7842,15 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     height: 34px;
   }
 }
+
+
+/* NARO assistant Markdown typography */
+.naro-chat-message-row.is-assistant .naro-chat-bubble{white-space:normal}
+.naro-chat-bubble p{margin:0 0 8px}
+.naro-chat-bubble p:last-child{margin-bottom:0}
+.naro-chat-bubble strong{font-weight:750;color:inherit}
+.naro-chat-bubble em{font-style:italic}
+.naro-chat-bubble ul,.naro-chat-bubble ol{margin:6px 0 8px;padding-left:22px}
+.naro-chat-bubble li{margin:3px 0;padding-left:2px}
+.naro-chat-bubble code{padding:1px 5px;border-radius:5px;background:#eef2f7;color:#334155;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+.naro-chat-bubble mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
