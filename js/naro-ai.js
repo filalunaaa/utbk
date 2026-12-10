@@ -349,7 +349,7 @@
         riwayat: history.slice(-HISTORY_CONTEXT_MESSAGES).map((item) => {
           const quotedContext = item.replyTo
             ? "Membalas pesan " + replySenderLabel(item.replyTo.role) + ': «' +
-              replyPreviewText(item.replyTo.content, 180) + "»\\n"
+              replyPreviewText(item.replyTo.content, 180) + "»\n"
             : "";
           return quotedContext + (item.role === "assistant" ? "NARO: " : "Siswa: ") + item.content;
         }).join("\n\n").slice(-2200),
