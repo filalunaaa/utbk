@@ -967,24 +967,11 @@
 
   $("naro-chat-search")?.addEventListener("input", renderConversationList);
 
-  $("naro-chat-history")?.addEventListener("click", async (event) => {
-    const button = event.target.closest("[data-conversation-id]");
-    if (!button || busy) return;
-    try {
-      await openConversation(button.dataset.conversationId);
-    } catch (error) {
-      setError(error.message || "Percakapan tidak dapat dibuka.");
-    }
-  });
+  $("naro-chat-history")?.addEventListener("click", handleConversationListClick);
 
   $("naro-memory-list")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-memory-id]");
     if (button) deleteMemory(button.dataset.memoryId);
-  });
-
-    if (!currentConversationId || busy) return;
-    $("naro-chat-delete-confirm").hidden = false;
-    $("naro-chat-delete-confirm-button").focus();
   });
 
   $("naro-chat-delete-cancel")?.addEventListener("click", () => {
