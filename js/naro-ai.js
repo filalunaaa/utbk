@@ -239,11 +239,6 @@
     const welcome = document.createElement("div");
     welcome.className = "naro-chat-welcome";
 
-    const avatar = document.createElement("span");
-    avatar.className = "naro-chat-avatar";
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = "N";
-
     const copy = document.createElement("div");
     const title = document.createElement("strong");
     title.textContent = "Halo! Aku NARO.";
@@ -251,7 +246,7 @@
     description.textContent = "Tanyakan bagian soal yang belum kamu pahami. Kita bahas langkah demi langkah.";
 
     copy.append(title, description);
-    welcome.append(avatar, copy);
+    welcome.append(copy);
     area.append(welcome);
   }
 
@@ -337,14 +332,6 @@
     const row = document.createElement("div");
     row.className = "naro-chat-message-row is-" + role + (options.pending ? " is-pending" : "");
     if (options.pending) row.dataset.pending = "true";
-
-    if (role === "assistant") {
-      const avatar = document.createElement("span");
-      avatar.className = "naro-chat-message-avatar";
-      avatar.setAttribute("aria-hidden", "true");
-      avatar.textContent = "N";
-      row.append(avatar);
-    }
 
     const content = document.createElement("div");
     content.className = "naro-chat-message-content";
