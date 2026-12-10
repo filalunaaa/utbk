@@ -7248,3 +7248,110 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     pointer-events: auto;
   }
 }
+
+
+/* NARO sidebar refinement: compact history navigation and icon-only send control. */
+.naro-history-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0 0 7px;
+  padding: 0 10px;
+  border: 1px solid var(--border, #dbe3ef);
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #718096;
+}
+.naro-history-search svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.naro-history-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text, #243247);
+  font: inherit;
+  font-size: 12px;
+}
+.naro-history-search:focus-within {
+  border-color: var(--primary, #173b79);
+  box-shadow: 0 0 0 2px rgba(23,59,121,.09);
+}
+.naro-chat-history {
+  max-height: clamp(150px, 30vh, 280px);
+}
+.naro-chat-history-item {
+  position: relative;
+  min-height: 35px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.naro-chat-history-item.is-active {
+  border-left-width: 3px;
+  background: #edf3fb;
+}
+.naro-chat-send {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+.naro-chat-send svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.naro-chat-send svg path:first-child {
+  fill: currentColor;
+  stroke: currentColor;
+}
+.naro-chat-send svg path:last-child {
+  stroke: #fff;
+}
+.naro-chat-composer {
+  align-items: flex-end;
+}
+@media (min-width: 1280px) {
+  .naro-chat-history-section {
+    border-bottom: 0;
+    padding-bottom: 2px;
+  }
+  .naro-chat-history {
+    max-height: clamp(170px, 34vh, 320px);
+    background: transparent;
+  }
+  .naro-chat-history-item {
+    margin: 2px 0;
+    border: 1px solid transparent;
+  }
+  .naro-chat-history-item:hover {
+    background: #f1f5fa;
+  }
+  .naro-chat-history-item.is-active {
+    border-color: #dce6f3;
+    background: #eaf1fa;
+  }
+}
+@media (max-width: 1279px) {
+  .naro-chat-history {
+    max-height: 180px;
+  }
+}
