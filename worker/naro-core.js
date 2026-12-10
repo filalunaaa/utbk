@@ -43,7 +43,8 @@ export function sanitizeNaroTutorContext(rawContext) {
             : [],
           jawabanSiswa: naroText(item?.jawabanSiswa, 500),
           status: naroText(item?.status, 80),
-          pembahasan: naroText(item?.pembahasan, 1800)
+          pembahasan: naroText(item?.pembahasan, 1800),
+          visualisasi: naroText(item?.visualisasi, 1400)
         })).filter((item) => item.pertanyaan)
       : [],
     opsi: Array.isArray(source.opsi)
@@ -114,7 +115,8 @@ export function buildNaroTutorUserPrompt({ mode, context, message }) {
       "Pertanyaan: " + item.pertanyaan,
       item.opsi.length ? "Pilihan: " + item.opsi.map((value, index) => String.fromCharCode(65 + index) + ". " + value).join(" | ") : "",
       item.jawabanSiswa ? "Jawaban siswa: " + item.jawabanSiswa : "",
-      item.pembahasan ? "Pembahasan resmi: " + item.pembahasan : ""
+      item.pembahasan ? "Pembahasan resmi: " + item.pembahasan : "",
+      item.visualisasi ? "Data visualisasi: " + item.visualisasi : ""
     ].filter(Boolean).join("\n")).join("\n\n") + "\nGunakan riwayat ini jika siswa merujuk soal atau pembahasan sebelumnya. Jangan menganggap soal lama sebagai soal aktif jika siswa sedang bertanya tentang soal yang sekarang." : "",
     context.opsi.length ? "Pilihan jawaban:\n" + context.opsi.map((value, index) => String.fromCharCode(65 + index) + ". " + value).join("\n") : "",
     context.pekerjaanSiswa ? "Pekerjaan atau jawaban siswa:\n" + context.pekerjaanSiswa : "",
