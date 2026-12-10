@@ -784,14 +784,36 @@ async function rest(path, opts = {}) {
   if (opts.prefer) headers.Prefer = opts.prefer;
   if (opts.range) headers.Range = opts.range;
   if (opts.rangeUnit) headers['Range-Unit'] = opts.rangeUnit;
-  const r = await fetch(SB_URL + '/rest/v1/' + path, {
-    method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined
-  });
+
+  const method = String(opts.method || 'GET').toUpperCase();
+  // GET/PATCH/DELETE aman dicoba ulang saat Supabase mengembalikan HTTP 429.
+  // POST tidak diulang otomatis agar tidak membuat data duplikat.
+  const bolehCobaUlang = opts.retry429 !== false && ['GET', 'PATCH', 'DELETE'].includes(method);
+  const maxPercobaan = bolehCobaUlang ? 3 : 1;
+  let r;
+  for (let percobaan = 0; percobaan < maxPercobaan; percobaan++) {
+    r = await fetch(SB_URL + '/rest/v1/' + path, {
+      method, headers, body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    if (r.status !== 429 || percobaan >= maxPercobaan - 1) break;
+
+    const retryAfter = Number(r.headers.get('Retry-After'));
+    const jeda = Number.isFinite(retryAfter) && retryAfter > 0
+      ? Math.min(retryAfter * 1000, 5000)
+      : 900 * (percobaan + 1);
+    await new Promise((resolve) => setTimeout(resolve, jeda));
+  }
+
   const t = await r.text();
   if (!r.ok) {
     let msg = t;
-    try { msg = JSON.parse(t).message || t; } catch (e) {}
-    throw new Error(msg);
+    try { msg = JSON.parse(t).message || JSON.parse(t).error || t; } catch (e) {}
+    if (r.status === 429) {
+      msg = 'Supabase sedang membatasi sementara permintaan database (HTTP 429). Ini bukan kuota NARO AI. Perubahan belum dikonfirmasi tersimpan; tunggu sebentar lalu coba simpan kembali.';
+    }
+    const error = new Error(msg);
+    error.status = r.status;
+    throw error;
   }
   return t ? JSON.parse(t) : null;
 }
