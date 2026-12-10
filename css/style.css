@@ -3685,7 +3685,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   min-width: 0;
   margin: 0;
 }
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   #menu { grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr); }
   #menu > #kartu-hitung { grid-column: 1; grid-row: 2; }
   #menu > #kartu-ringkasan { grid-column: 2; grid-row: 2; }
@@ -3738,7 +3738,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 
 
 /* Dashboard desktop placement: put learning and news in the open right column. */
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   #menu {
     display: grid !important;
     grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr) !important;
@@ -3757,7 +3757,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   #menu > #kartu-perkuat { grid-area: reinforce !important; }
   #menu > #kartu-berita { grid-area: news !important; align-self: start !important; }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   #menu {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-areas: none !important;
@@ -3768,7 +3768,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 
 /* Final dashboard composition: a compact vertical right rail.
    Learning and education news are adjacent, aligned beside the progress chart. */
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   #menu {
     display: grid !important;
     grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr) !important;
@@ -3803,7 +3803,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
   #menu > #kartu-perkuat { grid-area: reinforce !important; }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   #menu { display: grid !important; grid-template-columns: minmax(0,1fr) !important; }
   #menu > .dash-rail {
     display: flex !important;
@@ -3817,7 +3817,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 
 
 /* Lift the entire right rail as one unit; both learning and news move together. */
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   #menu > .dash-rail {
     grid-column: 2 !important;
     grid-row: 3 !important;
@@ -3843,7 +3843,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 /* Dashboard correction: stack metrics, learning actions, and news in the right rail.
    The rail is anchored directly below the metric strip; it does not wait for the
    tall countdown card or the left progress chart to finish. */
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   #menu {
     display: grid !important;
     grid-template-columns: minmax(0, 1.4fr) minmax(310px, .85fr) !important;
@@ -3911,7 +3911,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 }
 
 /* Keep the original single-column reading order on tablet and mobile. */
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   #menu > .dash-summary-rail {
     display: contents !important;
   }
@@ -6768,7 +6768,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 
 
 /* NARO workspace: pinned tutor sidebar on desktop, stacked chat on mobile. */
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   #kuis {
     width: 100%;
     max-width: 1480px;
@@ -6876,7 +6876,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 11px;
+    font-size: 12px;
   }
   .naro-history-group-label {
     padding: 7px 8px 4px;
@@ -6929,7 +6929,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
   .naro-chat-bubble {
     padding: 8px 9px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
   }
   .naro-chat-composer {
@@ -6952,7 +6952,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     font-size: 9px;
   }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   .ex-workspace {
     display: flex;
     flex-direction: column;
@@ -6989,7 +6989,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     max-height: 390px;
   }
 }
-@media (min-width: 1100px) and (max-height: 700px) {
+@media (min-width: 1280px) and (max-height: 700px) {
   .naro-ai-panel:not([hidden]) {
     min-height: 0;
   }
