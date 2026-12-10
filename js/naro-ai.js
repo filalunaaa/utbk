@@ -309,6 +309,17 @@
     return "Sebelumnya";
   }
 
+  function getPinnedConversationIds() {
+    try {
+      const value = JSON.parse(localStorage.getItem("naro_pinned_conversations_v1") || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch { return []; }
+  }
+
+  function savePinnedConversationIds(ids) {
+    try { localStorage.setItem("naro_pinned_conversations_v1", JSON.stringify(ids)); } catch {}
+  }
+
   function renderConversationList() {
     const list = $("naro-chat-history");
     const count = $("naro-chat-history-count");
@@ -325,20 +336,27 @@
     }
 
     const search = String($("naro-chat-search")?.value || "").trim().toLocaleLowerCase("id-ID");
+    const pinnedIds = getPinnedConversationIds();
+    const sorted = conversations.slice().sort((a, b) => {
+      const pinDiff = Number(pinnedIds.includes(b.id)) - Number(pinnedIds.includes(a.id));
+      if (pinDiff) return pinDiff;
+      return new Date(b.last_message_at || b.updated_at || 0) - new Date(a.last_message_at || a.updated_at || 0);
+    });
     const visibleConversations = search
-      ? conversations.filter((conversation) => String(conversation.title || "").toLocaleLowerCase("id-ID").includes(search))
-      : conversations;
+      ? sorted.filter((conversation) => String(conversation.title || "").toLocaleLowerCase("id-ID").includes(search))
+      : sorted;
     if (!visibleConversations.length) {
       const empty = document.createElement("p");
       empty.className = "naro-chat-muted";
-      empty.textContent = search ? "Tidak ada percakapan yang cocok." : "Belum ada percakapan.";
+      empty.textContent = "Tidak ada percakapan yang cocok.";
       list.append(empty);
       return;
     }
 
     let previousGroup = "";
     visibleConversations.forEach((conversation) => {
-      const group = conversationGroupLabel(conversation.last_message_at || conversation.updated_at);
+      const isPinned = pinnedIds.includes(conversation.id);
+      const group = isPinned ? "Disematkan" : conversationGroupLabel(conversation.last_message_at || conversation.updated_at);
       if (group !== previousGroup) {
         const heading = document.createElement("div");
         heading.className = "naro-history-group-label";
@@ -347,20 +365,175 @@
         previousGroup = group;
       }
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "naro-chat-history-item" +
-        (conversation.id === currentConversationId ? " is-active" : "");
-      button.dataset.conversationId = conversation.id;
-      button.title = conversation.title || "Percakapan baru";
-      if (conversation.id === currentConversationId) button.setAttribute("aria-current", "true");
+      const row = document.createElement("div");
+      row.className = "naro-chat-history-row" + (conversation.id === currentConversationId ? " is-active" : "");
+      row.dataset.conversationId = conversation.id;
 
+      const titleButton = document.createElement("button");
+      titleButton.type = "button";
+      titleButton.className = "naro-chat-history-item" + (conversation.id === currentConversationId ? " is-active" : "");
+      titleButton.dataset.conversationId = conversation.id;
+      titleButton.title = conversation.title || "Percakapan baru";
+      if (conversation.id === currentConversationId) titleButton.setAttribute("aria-current", "true");
       const title = document.createElement("span");
       title.className = "naro-chat-history-title";
       title.textContent = conversation.title || "Percakapan baru";
-      button.append(title);
-      list.append(button);
+      titleButton.append(title);
+      if (isPinned) {
+        const pin = document.createElement("span");
+        pin.className = "naro-chat-history-pin";
+        pin.textContent = "•";
+        pin.title = "Disematkan";
+        titleButton.append(pin);
+      }
+
+      const menuToggle = document.createElement("button");
+      menuToggle.type = "button";
+      menuToggle.className = "naro-chat-history-menu-toggle";
+      menuToggle.dataset.historyMenuToggle = conversation.id;
+      menuToggle.setAttribute("aria-label", "Menu percakapan");
+      menuToggle.title = "Opsi percakapan";
+      menuToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>';
+
+      const menu = document.createElement("div");
+      menu.className = "naro-chat-history-menu";
+      menu.hidden = true;
+      menu.dataset.historyMenu = conversation.id;
+
+      const makeAction = (action, label) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.historyAction = action;
+        button.dataset.conversationId = conversation.id;
+        button.textContent = label;
+        return button;
+      };
+      menu.append(
+        makeAction("pin", isPinned ? "Lepas sematan" : "Sematkan"),
+        makeAction("rename", "Ganti nama"),
+        makeAction("delete", "Hapus")
+      );
+      row.append(titleButton, menuToggle, menu);
+      list.append(row);
     });
+  }
+
+  async function deleteConversationById(conversationId) {
+    if (!conversationId) return;
+    try {
+      await rest("naro_conversations?id=eq." + encodeURIComponent(conversationId), {
+        method: "DELETE",
+        prefer: "return=minimal"
+      });
+      const wasCurrent = currentConversationId === conversationId;
+      if (wasCurrent) {
+        currentConversationId = null;
+        history = [];
+        renderWelcome();
+      }
+      const pinned = getPinnedConversationIds().filter((id) => id !== conversationId);
+      savePinnedConversationIds(pinned);
+      await refreshConversations();
+      if (wasCurrent && conversations.length) await openConversation(conversations[0].id);
+      setError("");
+      setStatus("Percakapan dihapus");
+    } catch (error) {
+      setError(error.message || "Percakapan tidak dapat dihapus.");
+    }
+  }
+
+  async function renameConversation(conversationId, newTitle) {
+    const title = String(newTitle || "").replace(/\\s+/g, " ").trim().slice(0, 80);
+    if (!conversationId || !title) return;
+    try {
+      await rest("naro_conversations?id=eq." + encodeURIComponent(conversationId), {
+        method: "PATCH",
+        prefer: "return=minimal",
+        body: { title }
+      });
+      await refreshConversations();
+      setStatus("Nama percakapan diperbarui");
+    } catch (error) {
+      setError(error.message || "Nama percakapan gagal diperbarui.");
+    }
+  }
+
+  function handleConversationListClick(event) {
+    const target = event.target.closest("button");
+    if (!target) return;
+    const id = target.dataset.conversationId || target.dataset.historyMenuToggle;
+    if (!id) return;
+
+    if (target.dataset.historyMenuToggle) {
+      const menu = $("naro-chat-history").querySelector('[data-history-menu="' + CSS.escape(id) + '"]');
+      const willOpen = !!menu?.hidden;
+      $("naro-chat-history").querySelectorAll("[data-history-menu]").forEach((node) => { node.hidden = true; });
+      if (menu) menu.hidden = !willOpen;
+      event.stopPropagation();
+      return;
+    }
+
+    const action = target.dataset.historyAction;
+    if (action === "pin") {
+      const pinned = getPinnedConversationIds();
+      const next = pinned.includes(id) ? pinned.filter((value) => value !== id) : [id, ...pinned];
+      savePinnedConversationIds(next);
+      renderConversationList();
+      return;
+    }
+    if (action === "rename") {
+      const row = target.closest(".naro-chat-history-row");
+      const current = conversations.find((item) => item.id === id);
+      if (!row || !current) return;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 80;
+      input.value = current.title || "";
+      input.className = "naro-history-rename-input";
+      const save = document.createElement("button");
+      save.type = "button";
+      save.textContent = "Simpan";
+      save.className = "naro-history-inline-action";
+      save.addEventListener("click", () => renameConversation(id, input.value));
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.textContent = "Batal";
+      cancel.className = "naro-history-inline-action";
+      cancel.addEventListener("click", renderConversationList);
+      const editor = document.createElement("div");
+      editor.className = "naro-history-rename";
+      editor.append(input, save, cancel);
+      row.replaceChildren(editor);
+      input.focus();
+      input.select();
+      input.addEventListener("keydown", (keyEvent) => {
+        if (keyEvent.key === "Enter") { keyEvent.preventDefault(); renameConversation(id, input.value); }
+        if (keyEvent.key === "Escape") renderConversationList();
+      });
+      return;
+    }
+    if (action === "delete") {
+      const row = target.closest(".naro-chat-history-row");
+      if (!row) return;
+      const confirm = document.createElement("div");
+      confirm.className = "naro-history-delete-confirm";
+      const label = document.createElement("span");
+      label.textContent = "Hapus percakapan ini?";
+      const yes = document.createElement("button");
+      yes.type = "button";
+      yes.textContent = "Hapus";
+      yes.className = "naro-history-inline-action is-danger";
+      yes.addEventListener("click", () => deleteConversationById(id));
+      const no = document.createElement("button");
+      no.type = "button";
+      no.textContent = "Batal";
+      no.className = "naro-history-inline-action";
+      no.addEventListener("click", renderConversationList);
+      confirm.append(label, yes, no);
+      row.replaceChildren(confirm);
+      return;
+    }
+    if (target.dataset.conversationId && !action) openConversation(id);
   }
 
   function renderMemories() {
@@ -492,7 +665,6 @@
     } else {
       renderWelcome();
     }
-    $("naro-ai-delete-chat").disabled = false;
     $("naro-chat-delete-confirm").hidden = true;
     renderConversationList();
     setError("");
@@ -504,7 +676,6 @@
     currentConversationId = null;
     history = [];
     renderWelcome();
-    $("naro-ai-delete-chat").disabled = true;
     $("naro-chat-delete-confirm").hidden = true;
     deleteConfirmationOpen = false;
     renderConversationList();
@@ -641,7 +812,8 @@
     panel.querySelectorAll("[data-naro-mode]").forEach((button) => {
       button.disabled = busy;
     });
-    $("naro-ai-new-chat").disabled = busy;
+    const newChatButton = $("naro-ai-new-chat");
+    if (newChatButton) newChatButton.disabled = busy;
   }
 
   async function sendToNaro(mode) {
@@ -761,6 +933,7 @@
     node.style.height = Math.min(node.scrollHeight, 140) + "px";
   });
 
+  $("naro-chat-history")?.addEventListener("click", handleConversationListClick);
   $("naro-history-toggle")?.addEventListener("click", () => setHistoryDrawer(!historyDrawerOpen));
   $("naro-history-close")?.addEventListener("click", () => setHistoryDrawer(false));
   $("naro-history-backdrop")?.addEventListener("click", () => setHistoryDrawer(false));
@@ -809,7 +982,6 @@
     if (button) deleteMemory(button.dataset.memoryId);
   });
 
-  $("naro-ai-delete-chat")?.addEventListener("click", () => {
     if (!currentConversationId || busy) return;
     $("naro-chat-delete-confirm").hidden = false;
     $("naro-chat-delete-confirm-button").focus();
