@@ -241,10 +241,11 @@ async function naroTutor(request, env) {
       return naroJson({ error: "NARO AI masih dalam tahap uji coba terbatas." }, 403, corsHeaders);
     }
 
+    const maxRequestChars = 2000000;
     const declaredLength = Number(request.headers.get("Content-Length") || 0);
-    if (declaredLength > 18000) return naroJson({ error: "Permintaan terlalu besar." }, 413, corsHeaders);
+    if (declaredLength > maxRequestChars) return naroJson({ error: "Lampiran visual terlalu besar. Coba gunakan gambar yang lebih kecil." }, 413, corsHeaders);
     const rawBody = await request.text();
-    if (rawBody.length > 18000) return naroJson({ error: "Permintaan terlalu besar." }, 413, corsHeaders);
+    if (rawBody.length > maxRequestChars) return naroJson({ error: "Lampiran visual terlalu besar. Coba gunakan gambar yang lebih kecil." }, 413, corsHeaders);
 
     let body;
     try {
@@ -269,9 +270,21 @@ async function naroTutor(request, env) {
       );
     }
 
+    const userPrompt = buildNaroTutorUserPrompt({ mode, context, message });
+    const userContent = context.gambar.length
+      ? [
+          // Gemma 4 menerima konten multimodal; kirim gambar sebelum teks prompt.
+          ...context.gambar.map((url) => ({
+            type: "image_url",
+            image_url: { url }
+          })),
+          { type: "text", text: userPrompt }
+        ]
+      : userPrompt;
+
     const messages = [
       { role: "system", content: buildNaroTutorSystemPrompt() },
-      { role: "user", content: buildNaroTutorUserPrompt({ mode, context, message }) }
+      { role: "user", content: userContent }
     ];
 
     const result = await runNaroModel(env, messages, {
