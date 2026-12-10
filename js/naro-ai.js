@@ -346,9 +346,13 @@
           role: replyingTo.role,
           content: replyingTo.content
         } : null,
-        riwayat: history.slice(-HISTORY_CONTEXT_MESSAGES).map((item) =>
-          (item.role === "assistant" ? "NARO: " : "Siswa: ") + item.content
-        ).join("\n\n").slice(-2200),
+        riwayat: history.slice(-HISTORY_CONTEXT_MESSAGES).map((item) => {
+          const quotedContext = item.replyTo
+            ? "Membalas pesan " + replySenderLabel(item.replyTo.role) + ': «' +
+              replyPreviewText(item.replyTo.content, 180) + "»\\n"
+            : "";
+          return quotedContext + (item.role === "assistant" ? "NARO: " : "Siswa: ") + item.content;
+        }).join("\n\n").slice(-2200),
         memori: memories.slice(0, MAX_MEMORY_NOTES).map((item) =>
           "[" + (CATEGORY_LABELS[item.category] || "Catatan") + "] " + item.content
         ).join("\n").slice(0, 1200)
