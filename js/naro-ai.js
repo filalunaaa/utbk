@@ -393,38 +393,88 @@
   }
 
   function splitNaroBubbles(answer) {
-    // Normalize line endings, then split on real blank lines (including lines with spaces).
-    const normalized = String(answer || "").replace(/\r\n?/g, "\n").trim();
-    const parts = normalized.split(/\n[ \t]*\n+/).map((part) => part.trim()).filter(Boolean);
-    return parts.length ? parts : [normalized].filter(Boolean);
+    // Normalize both real line breaks and escaped line-break sequences.
+    const normalized = String(answer || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/\\n/g, "\n")
+      .replace(/\[\[BUBBLE\]\]/gi, "\n\n")
+      .trim();
+    if (!normalized) return [];
+
+    let parts = normalized.split(/\n[ \t]*\n+/).map((part) => part.trim()).filter(Boolean);
+
+    // If the model ignored blank-line separators, use line breaks as boundaries.
+    if (parts.length === 1) {
+      const lines = normalized.split(/\n+/).map((part) => part.trim()).filter(Boolean);
+      if (lines.length > 1) parts = lines;
+    }
+
+    // Last-resort fallback: separate distinct sentences so a one-paragraph answer
+    // cannot arrive as one giant bubble.
+    if (parts.length === 1) {
+      const sentences = parts[0]
+        .split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ0-9“"'(])/u)
+        .map((part) => part.trim())
+        .filter(Boolean);
+      if (sentences.length > 1) parts = sentences;
+    }
+
+    // Break unusually long unpunctuated text into readable chat-sized chunks.
+    if (parts.length === 1 && Array.from(parts[0]).length > 250) {
+      const words = parts[0].split(/\s+/);
+      const chunks = [];
+      let chunk = "";
+      for (const word of words) {
+        const next = chunk ? chunk + " " + word : word;
+        if (chunk && Array.from(next).length > 180) {
+          chunks.push(chunk);
+          chunk = word;
+        } else {
+          chunk = next;
+        }
+      }
+      if (chunk) chunks.push(chunk);
+      parts = chunks;
+    }
+
+    return parts;
   }
 
   function naroTypingDuration(text) {
-    // Estimate how long a person would need to type this bubble.
-    // Longer text takes longer; punctuation adds a small natural pause.
+    // Estimate typing time per bubble; longer text and punctuation add time.
     const plain = String(text || "")
       .replace(/\$\$?/g, "")
       .replace(/[*_\x60#]/g, "")
       .trim();
     const characters = Array.from(plain).length;
     const pauses = (plain.match(/[,.!?;:]/g) || []).length;
-    return Math.max(700, Math.min(7000, 520 + characters * 27 + pauses * 75));
+    return Math.max(750, Math.min(6500, 480 + characters * 30 + pauses * 85));
   }
 
   async function revealNaroBubbles(answer, conversationId) {
     const parts = splitNaroBubbles(answer);
-    for (const part of parts) {
+    for (let index = 0; index < parts.length; index += 1) {
       if (currentConversationId !== conversationId) return;
+
+      // A visible pause between the previous bubble and the next typing indicator.
+      if (index > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        if (currentConversationId !== conversationId) return;
+      }
+
+      const part = parts[index];
       const typingRow = appendMessage({
         role: "assistant",
         content: "",
         created_at: new Date().toISOString()
       }, { pending: true });
+
       await new Promise((resolve) => setTimeout(resolve, naroTypingDuration(part)));
       if (currentConversationId !== conversationId) {
         typingRow?.remove();
         return;
       }
+
       typingRow?.remove();
       const message = {
         role: "assistant",
