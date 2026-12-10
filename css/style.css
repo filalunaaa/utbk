@@ -8055,3 +8055,66 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   box-shadow: none !important;
   background: transparent !important;
 }
+
+
+/* NARO: hapus seluruh bingkai kontainer chat agar menyatu dengan latar. */
+.naro-ai-panel,
+.naro-chat-panel,
+.naro-chat-shell,
+.naro-chat-messages,
+.naro-chat-composer,
+.naro-chat-disclosure,
+.naro-chat-disclosure-body,
+.naro-chat-history-section,
+.naro-memory-section,
+.naro-memory-list,
+.naro-memory-item,
+.naro-ai-panel:focus,
+.naro-ai-panel:focus-within,
+.naro-chat-panel:focus,
+.naro-chat-panel:focus-within,
+.naro-chat-messages:focus,
+.naro-chat-messages:focus-within,
+.naro-chat-composer:focus,
+.naro-chat-composer:focus-within,
+.naro-chat-disclosure:focus,
+.naro-chat-disclosure:focus-within {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.naro-ai-panel,
+.naro-chat-panel,
+.naro-chat-messages,
+.naro-chat-composer,
+.naro-chat-disclosure,
+.naro-chat-disclosure-body,
+.naro-memory-item {
+  background: transparent !important;
+}
+.naro-chat-header {
+  border-bottom: 0 !important;
+}
+.naro-chat-composer,
+#naro-chat-form.naro-chat-composer,
+#naro-chat-form.naro-chat-composer:hover,
+#naro-chat-form.naro-chat-composer:focus,
+#naro-chat-form.naro-chat-composer:focus-within,
+#naro-chat-form.naro-chat-composer:active,
+#naro-chat-form.naro-chat-composer #naro-ai-input,
+#naro-chat-form.naro-chat-composer #naro-ai-input:hover,
+#naro-chat-form.naro-chat-composer #naro-ai-input:focus,
+#naro-chat-form.naro-chat-composer #naro-ai-input:focus-visible,
+#naro-chat-form.naro-chat-composer #naro-ai-input:active,
+#naro-ai-input,
+#naro-ai-input:hover,
+#naro-ai-input:focus,
+#naro-ai-input:focus-visible,
+#naro-ai-input:active {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
