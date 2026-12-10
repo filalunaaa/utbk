@@ -28,6 +28,9 @@
   let initialisingPromise = null;
   let accountReady = false;
   let sidebarOpen = true;
+  let historyDrawerOpen = false;
+  let sidebarWidth = 350;
+  let resizePointer = null;
   let deleteConfirmationOpen = false;
 
   function setStatus(message, isError = false) {
@@ -50,6 +53,7 @@
     const desktop = window.matchMedia && window.matchMedia("(min-width: 1280px)").matches;
 
     if (!hasContext) {
+      setHistoryDrawer(false);
       panel.hidden = true;
       panel.classList.remove("is-collapsed");
       panel.setAttribute("aria-hidden", "true");
@@ -60,6 +64,7 @@
     }
 
     panel.hidden = false;
+    applySidebarWidth();
     const collapsed = desktop && !sidebarOpen;
     panel.classList.toggle("is-collapsed", collapsed);
     panel.setAttribute("aria-hidden", String(collapsed));
@@ -73,6 +78,62 @@
       if (label) label.textContent = collapsed ? "Buka NARO" : "Tutup NARO";
       toggle.title = collapsed ? "Buka panel NARO" : "Tutup panel NARO";
     }
+  }
+
+  function applySidebarWidth() {
+    const maxWidth = Math.max(290, Math.min(620, Math.floor(window.innerWidth * 0.56)));
+    sidebarWidth = Math.max(290, Math.min(maxWidth, sidebarWidth));
+    document.documentElement.style.setProperty("--naro-sidebar-width", sidebarWidth + "px");
+    const handle = $("naro-sidebar-resize");
+    if (handle) handle.setAttribute("aria-valuenow", String(Math.round(sidebarWidth)));
+  }
+
+  function setHistoryDrawer(open) {
+    historyDrawerOpen = !!open;
+    const drawer = $("naro-history-drawer");
+    const toggle = $("naro-history-toggle");
+    const backdrop = $("naro-history-backdrop");
+    drawer?.classList.toggle("is-open", historyDrawerOpen);
+    drawer?.setAttribute("aria-hidden", String(!historyDrawerOpen));
+    toggle?.classList.toggle("is-active", historyDrawerOpen);
+    toggle?.setAttribute("aria-expanded", String(historyDrawerOpen));
+    toggle?.setAttribute("aria-label", historyDrawerOpen ? "Tutup riwayat percakapan" : "Buka riwayat percakapan");
+    if (backdrop) backdrop.hidden = !historyDrawerOpen;
+  }
+
+  function startSidebarResize(event) {
+    if (!window.matchMedia("(min-width: 1280px)").matches || !sidebarOpen) return;
+    const handle = $("naro-sidebar-resize");
+    if (!handle) return;
+    event.preventDefault();
+    resizePointer = { id: event.pointerId, x: event.clientX, width: sidebarWidth };
+    handle.setPointerCapture?.(event.pointerId);
+    document.body.classList.add("naro-is-resizing");
+  }
+
+  function moveSidebarResize(event) {
+    if (!resizePointer || event.pointerId !== resizePointer.id) return;
+    sidebarWidth = resizePointer.width + (event.clientX - resizePointer.x);
+    applySidebarWidth();
+  }
+
+  function stopSidebarResize(event) {
+    if (!resizePointer || (event && event.pointerId !== resizePointer.id)) return;
+    resizePointer = null;
+    document.body.classList.remove("naro-is-resizing");
+    try { localStorage.setItem("naro_sidebar_width_v1", String(Math.round(sidebarWidth))); } catch {}
+  }
+
+  function onSidebarResizeKey(event) {
+    if (!window.matchMedia("(min-width: 1280px)").matches) return;
+    const step = event.shiftKey ? 40 : 16;
+    if (event.key === "ArrowLeft") { event.preventDefault(); sidebarWidth -= step; }
+    else if (event.key === "ArrowRight") { event.preventDefault(); sidebarWidth += step; }
+    else if (event.key === "Home") { event.preventDefault(); sidebarWidth = 290; }
+    else if (event.key === "End") { event.preventDefault(); sidebarWidth = 620; }
+    else return;
+    applySidebarWidth();
+    try { localStorage.setItem("naro_sidebar_width_v1", String(Math.round(sidebarWidth))); } catch {}
   }
 
   function currentSessionUserId() {
@@ -422,6 +483,7 @@
       created_at: row.created_at
     }));
     currentConversationId = conversationId;
+    setHistoryDrawer(false);
 
     const area = $("naro-chat-messages");
     if (area) area.replaceChildren();
@@ -438,6 +500,7 @@
   }
 
   function startNewChat(focusInput = true) {
+    setHistoryDrawer(false);
     currentConversationId = null;
     history = [];
     renderWelcome();
@@ -698,13 +761,33 @@
     node.style.height = Math.min(node.scrollHeight, 140) + "px";
   });
 
+  $("naro-history-toggle")?.addEventListener("click", () => setHistoryDrawer(!historyDrawerOpen));
+  $("naro-history-close")?.addEventListener("click", () => setHistoryDrawer(false));
+  $("naro-history-backdrop")?.addEventListener("click", () => setHistoryDrawer(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && historyDrawerOpen) setHistoryDrawer(false);
+  });
+
+  $("naro-sidebar-resize")?.addEventListener("pointerdown", startSidebarResize);
+  $("naro-sidebar-resize")?.addEventListener("pointermove", moveSidebarResize);
+  $("naro-sidebar-resize")?.addEventListener("pointerup", stopSidebarResize);
+  $("naro-sidebar-resize")?.addEventListener("pointercancel", stopSidebarResize);
+  $("naro-sidebar-resize")?.addEventListener("lostpointercapture", stopSidebarResize);
+  $("naro-sidebar-resize")?.addEventListener("keydown", onSidebarResizeKey);
+
+  try {
+    const savedWidth = Number(localStorage.getItem("naro_sidebar_width_v1"));
+    if (Number.isFinite(savedWidth) && savedWidth >= 290 && savedWidth <= 620) sidebarWidth = savedWidth;
+  } catch {}
+  applySidebarWidth();
+
   $("naro-sidebar-toggle")?.addEventListener("click", () => {
     if (!context) return;
     sidebarOpen = !sidebarOpen;
     syncSidebarLayout();
   });
 
-  window.addEventListener("resize", syncSidebarLayout, { passive: true });
+  window.addEventListener("resize", () => { applySidebarWidth(); syncSidebarLayout(); }, { passive: true });
 
   $("naro-ai-new-chat")?.addEventListener("click", () => startNewChat());
   $("naro-memory-form")?.addEventListener("submit", saveMemory);
