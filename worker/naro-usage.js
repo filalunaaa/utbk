@@ -33,6 +33,26 @@ async function readCounter(kv, key) {
 }
 
 export async function reserveNaroUsage(env, { userId, isAdmin = false, now = Date.now() } = {}) {
+  // Admin sudah diverifikasi oleh Worker melalui tabel admin_users.
+  // Jangan kenakan kuota akun maupun kuota global kepada admin.
+  // Kuota global tetap melindungi penggunaan akun non-admin.
+  if (isAdmin === true) {
+    return {
+      allowed: true,
+      usage: {
+        scope: "admin",
+        isAdmin: true,
+        limit: null,
+        used: null,
+        remaining: null,
+        globalLimit: null,
+        globalUsed: null,
+        globalRemaining: null,
+        resetAt: null
+      }
+    };
+  }
+
   const kv = env?.NARO_WA_DEDUPE;
   if (!kv || typeof kv.get !== "function" || typeof kv.put !== "function") {
     return {
