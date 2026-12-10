@@ -766,8 +766,25 @@ async function tokenAktif() {
           simpanSesiDariRespon(j, sesiTerkini.email);
           return j.access_token;
         } catch (error) {
-          const sesiTersimpan = AkunApp.sesi();
+          let sesiTersimpan = AkunApp.sesi();
+          // Android WebView/browser tertentu tidak selalu menyediakan Web Locks.
+          // Beri waktu singkat agar tab/konteks lain selesai menyimpan hasil rotasi.
+          const refreshDitolak = /invalid refresh token|refresh token not found|refresh token.*(invalid|revoked)/i
+            .test(String(error && error.message || error));
+          if (refreshDitolak) {
+            for (let percobaan = 0; percobaan < 4; percobaan++) {
+              sesiTersimpan = AkunApp.sesi();
+              if (sesiTersimpan &&
+                  sesiTersimpan.refresh_token !== sesiTerkini.refresh_token &&
+                  Date.now() < Number(sesiTersimpan.expires_at || 0)) {
+                return sesiTersimpan.access_token;
+              }
+              await new Promise((resolve) => setTimeout(resolve, 180));
+            }
+          }
+
           // Bila tab lain sudah menyimpan hasil rotasi, pakai token terbarunya.
+          sesiTersimpan = AkunApp.sesi();
           if (sesiTersimpan &&
               sesiTersimpan.refresh_token !== sesiTerkini.refresh_token &&
               Date.now() < Number(sesiTersimpan.expires_at || 0)) {
@@ -777,6 +794,9 @@ async function tokenAktif() {
           if (sesiTersimpan && Date.now() < Number(sesiTersimpan.expires_at || 0)) {
             console.warn('Refresh token gagal; memakai access token yang masih berlaku:', error);
             return sesiTersimpan.access_token;
+          }
+          if (refreshDitolak) {
+            throw new Error('Sesi login sudah tidak valid atau refresh token sudah dipakai. Keluar dari akun Pytago di perangkat ini, lalu masuk kembali.');
           }
           throw error;
         }
