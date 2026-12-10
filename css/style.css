@@ -7854,3 +7854,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .naro-chat-bubble li{margin:3px 0;padding-left:2px}
 .naro-chat-bubble code{padding:1px 5px;border-radius:5px;background:#eef2f7;color:#334155;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
 .naro-chat-bubble mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+
+/* NARO conversational multi-bubble rhythm */
+.naro-chat-message-content{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.naro-chat-message-row.is-assistant .naro-chat-bubble + .naro-chat-bubble{margin-top:0}
+.naro-chat-message-row.is-assistant .naro-chat-bubble{max-width:100%}
