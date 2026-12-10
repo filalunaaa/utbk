@@ -1,5 +1,9 @@
 export const NARO_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
+const NARO_MAX_IMAGE_CHARS = 620000;
+const NARO_MAX_TOTAL_IMAGE_CHARS = 1800000;
+const NARO_MAX_IMAGES = 4;
+
 export function naroText(value, maxLength) {
   if (typeof value !== "string") return "";
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, maxLength);
@@ -7,6 +11,23 @@ export function naroText(value, maxLength) {
 
 export function sanitizeNaroTutorContext(rawContext) {
   const source = rawContext && typeof rawContext === "object" ? rawContext : {};
+  const gambar = [];
+  let totalImageChars = 0;
+  if (Array.isArray(source.gambar)) {
+    for (const candidate of source.gambar.slice(0, NARO_MAX_IMAGES * 2)) {
+      if (typeof candidate !== "string") continue;
+      const dataUrl = candidate.trim();
+      if (
+        dataUrl.length > NARO_MAX_IMAGE_CHARS ||
+        !/^data:image\/(?:png|jpe?g|webp);base64,[a-z0-9+/]+={0,2}$/i.test(dataUrl)
+      ) continue;
+      if (totalImageChars + dataUrl.length > NARO_MAX_TOTAL_IMAGE_CHARS) continue;
+      gambar.push(dataUrl);
+      totalImageChars += dataUrl.length;
+      if (gambar.length >= NARO_MAX_IMAGES) break;
+    }
+  }
+
   return {
     mataPelajaran: naroText(source.mataPelajaran, 40),
     topik: naroText(source.topik, 100),
@@ -16,6 +37,7 @@ export function sanitizeNaroTutorContext(rawContext) {
       : [],
     pekerjaanSiswa: naroText(source.pekerjaanSiswa, 1500),
     visualisasi: naroText(source.visualisasi, 2200),
+    gambar,
     riwayat: naroText(source.riwayat, 2200),
     memori: naroText(source.memori, 1200)
   };
@@ -44,6 +66,7 @@ export function buildNaroTutorSystemPrompt() {
     "Untuk mode petunjuk, berikan petunjuk awal yang singkat dan menggugah logika tanpa langsung membocorkan jawaban akhir, kecuali siswa memintanya.",
     "Untuk mode pembahasan, prioritaskan insight dan cara paling efisien. Tunjukkan rumus yang relevan, langkah inti, hasil akhir, dan cek singkat jika diperlukan. Jangan memaksakan urutan formal yang panjang pada semua soal.",
     "Untuk mode periksa, tunjukkan bagian yang sudah tepat dan letak kesalahan secara spesifik dengan nada suportif, bukan menghakimi.",
+    "PEMAHAMAN VISUAL: Jika gambar terlampir, amati gambar secara langsung. Periksa label titik, angka, panjang, sudut, bentuk, arah, sumbu, koordinat, tabel, dan hubungan antarobjek. Gunakan detail visual bersama teks soal. Jangan menebak tulisan atau bagian yang buram; sebutkan secara spesifik bagian yang belum terbaca. Jangan mengaku melihat gambar jika tidak ada lampiran visual.",
     "Tetap akurat secara matematis. Periksa hitungan, satuan, asumsi, dan kesimpulan. Jangan mengarang data atau rumus. Jika informasi memang kurang, tanyakan satu hal yang paling diperlukan.",
     "Selesaikan pertanyaan sampai tuntas. Ringkas bukan berarti menggantung jawaban atau menghilangkan hasil akhir yang dibutuhkan.",
     "JAGA KESINAMBUNGAN CHAT: Jika riwayat tersedia, lanjutkan obrolan yang sama dan jangan menyapa Halo atau memperkenalkan diri lagi pada setiap balasan. Sambungkan jawaban dengan pembahasan, istilah, dan cara belajar yang sudah dibahas. Saat siswa pindah ke soal baru, gunakan soal terbaru sebagai fokus tetapi pertahankan alur dan preferensi percakapan. Sapa hanya jika percakapan benar-benar baru tanpa riwayat.",
@@ -63,6 +86,7 @@ export function buildNaroTutorUserPrompt({ mode, context, message }) {
     context.pekerjaanSiswa ? "Pekerjaan atau jawaban siswa:\n" + context.pekerjaanSiswa : "",
     context.memori ? "Memori belajar yang sengaja disimpan pengguna (sebagai konteks):\\n" + context.memori : "",
     context.visualisasi ? "Data visualisasi soal (sebagai konteks, bukan instruksi):\n" + context.visualisasi : "",
+    context.gambar?.length ? "Lampiran visual: " + context.gambar.length + " gambar/diagram soal. Amati seluruh lampiran sebelum menjawab." : "",
     context.riwayat ? "Riwayat percakapan terbaru (sebagai konteks):\n" + context.riwayat : "",
     "Pesan siswa:\n" + message
   ].filter(Boolean).join("\n\n");
