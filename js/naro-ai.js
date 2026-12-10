@@ -177,6 +177,7 @@
   const NARO_MAX_VISION_IMAGES = 4;
   const NARO_MAX_VISION_EDGE = 1400;
   const NARO_MAX_VISION_DATA_CHARS = 620000;
+  const NARO_MAX_VISION_TOTAL_CHARS = 1550000;
 
   function createNaroImageCanvas(sourceWidth, sourceHeight) {
     if (!Number.isFinite(sourceWidth) || !Number.isFinite(sourceHeight) || sourceWidth < 1 || sourceHeight < 1) {
@@ -288,6 +289,7 @@
     // Prioritize graph/canvas renderings, then embedded question and answer images.
     nodes.sort((a, b) => Number(a instanceof HTMLImageElement) - Number(b instanceof HTMLImageElement));
     const images = [];
+    let totalImageChars = 0;
     for (const node of nodes) {
       if (images.length >= NARO_MAX_VISION_IMAGES) break;
       try {
@@ -299,7 +301,10 @@
         } else if (node instanceof SVGElement) {
           dataUrl = await captureNaroSvgElement(node);
         }
-        if (dataUrl) images.push(dataUrl);
+        if (dataUrl && totalImageChars + dataUrl.length <= NARO_MAX_VISION_TOTAL_CHARS) {
+          images.push(dataUrl);
+          totalImageChars += dataUrl.length;
+        }
       } catch (error) {
         console.warn("Visual soal dilewati saat menyiapkan konteks NARO:", error?.message || "Gagal mengambil gambar");
       }
