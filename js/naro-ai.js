@@ -1461,7 +1461,9 @@
   $("naro-history-close")?.addEventListener("click", () => setHistoryDrawer(false));
   $("naro-history-backdrop")?.addEventListener("click", () => setHistoryDrawer(false));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && historyDrawerOpen) setHistoryDrawer(false);
+    if (event.key !== "Escape") return;
+    if (historyDrawerOpen) setHistoryDrawer(false);
+    else if (replyTarget) clearReplyTarget();
   });
 
   $("naro-sidebar-resize")?.addEventListener("pointerdown", startSidebarResize);
