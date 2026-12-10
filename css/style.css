@@ -7954,3 +7954,54 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     max-width: min(68vw, 320px);
   }
 }
+
+
+/* NARO WhatsApp-inspired per-bubble reply interaction. */
+.naro-chat-composer{flex-wrap:wrap}
+.naro-reply-preview{
+  display:flex;align-items:stretch;gap:9px;flex:1 0 100%;min-width:0;
+  padding:8px 9px;border:1px solid #dbe5f4;border-radius:9px;
+  background:#f4f7fc;color:#263b5c
+}
+.naro-reply-preview[hidden]{display:none}
+.naro-reply-preview-accent{width:3px;flex:0 0 3px;border-radius:4px;background:#4777c8}
+.naro-reply-preview-copy{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+.naro-reply-preview-copy strong{font-size:11px;color:#315b9e;font-weight:750}
+.naro-reply-preview-copy span{overflow:hidden;color:#52627b;font-size:11px;line-height:1.45;text-overflow:ellipsis;white-space:nowrap}
+.naro-reply-preview-close{
+  display:grid;place-items:center;align-self:center;flex:0 0 26px;width:26px;height:26px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:#64748b;cursor:pointer
+}
+.naro-reply-preview-close:hover{background:#e7edf7;color:#263b5c}
+.naro-reply-preview-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.naro-chat-bubble-wrap{position:relative;display:flex;align-items:flex-end;gap:5px;max-width:100%;min-width:0}
+.naro-chat-message-row.is-user .naro-chat-bubble-wrap{flex-direction:row-reverse}
+.naro-chat-bubble-wrap>.naro-chat-bubble{min-width:0;max-width:100%}
+.naro-chat-reply-button{
+  display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;margin-bottom:3px;
+  padding:0;border:1px solid #dce4ef;border-radius:50%;background:#fff;color:#59708f;
+  opacity:0;visibility:hidden;cursor:pointer;transition:opacity .14s ease,background .14s ease
+}
+.naro-chat-reply-button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.naro-chat-bubble-wrap:hover .naro-chat-reply-button,
+.naro-chat-bubble-wrap:focus-within .naro-chat-reply-button{opacity:1;visibility:visible}
+.naro-chat-reply-button:disabled{display:none}
+.naro-chat-reply-button:hover{background:#edf3ff;color:#315fae}
+.naro-chat-quoted-message{
+  display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 8px;padding:6px 8px;
+  border:0;border-left:3px solid #5d83c2;border-radius:4px 7px 7px 4px;
+  background:#f1f5fb;color:#3e5577;text-align:left;cursor:pointer
+}
+.naro-chat-message-row.is-user .naro-chat-quoted-message{border-left-color:#4777c8;background:#fff;color:#38547f}
+.naro-chat-quoted-sender{font-size:10px;font-weight:800;color:#315b9e}
+.naro-chat-quoted-text{display:-webkit-box;overflow:hidden;font-size:10px;line-height:1.4;text-overflow:ellipsis;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.naro-chat-quoted-message:hover{filter:brightness(.98)}
+.naro-chat-bubble-wrap.is-jump-highlight>.naro-chat-bubble{outline:2px solid #79a6eb;outline-offset:2px}
+@media(hover:none){
+  .naro-chat-reply-button{opacity:.76;visibility:visible}
+}
+@media(max-width:600px){
+  .naro-reply-preview{padding:7px 8px}
+  .naro-chat-bubble-wrap{gap:3px}
+  .naro-chat-reply-button{width:23px;height:23px;flex-basis:23px;margin-bottom:2px}
+}
