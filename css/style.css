@@ -6765,3 +6765,273 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .naro-chat-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
   .naro-chat-quick-actions .btn{padding:8px 5px;font-size:10px;white-space:normal}
 }
+
+
+/* NARO workspace: pinned tutor sidebar on desktop, stacked chat on mobile. */
+@media (min-width: 1100px) {
+  #kuis {
+    width: 100%;
+    max-width: 1480px;
+  }
+  .ex-workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, 360px) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+  }
+  .ex-workspace:not(.has-naro) {
+    display: block;
+  }
+  .ex-question-main {
+    min-width: 0;
+  }
+  .naro-ai-panel:not([hidden]) {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    display: block;
+    width: 100%;
+    height: calc(100vh - 32px);
+    height: calc(100dvh - 32px);
+    min-height: 520px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: 0;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid #dce3eb;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(25, 42, 66, .06);
+  }
+  .naro-chat-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .naro-chat-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding-bottom: 10px;
+  }
+  .naro-chat-header-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  #naro-ai-status {
+    flex: 1 1 100%;
+  }
+  .naro-chat-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-height: 0;
+  }
+  .naro-chat-history-section {
+    min-width: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border, #dbe3ef);
+  }
+  .naro-chat-history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: var(--text, #172b4d);
+    font-size: 12px;
+  }
+  .naro-chat-history {
+    max-height: 158px;
+    padding: 3px;
+    overflow-y: auto;
+    border-radius: 7px;
+    background: #f7f9fc;
+  }
+  .naro-chat-history-item {
+    display: block;
+    width: 100%;
+    padding: 8px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    text-align: left;
+  }
+  .naro-chat-history-item:hover {
+    background: #edf2f8;
+  }
+  .naro-chat-history-item.is-active {
+    border-color: #d8e2ef;
+    border-left: 3px solid var(--primary, #315b9a);
+    background: #eaf0f8;
+    color: var(--primary, #315b9a);
+  }
+  .naro-chat-history-item .naro-chat-history-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .naro-history-group-label {
+    padding: 7px 8px 4px;
+    color: var(--muted, #64748b);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .02em;
+  }
+  .naro-chat-disclosure {
+    flex: 0 0 auto;
+    width: 100%;
+    border-radius: 6px;
+  }
+  .naro-chat-disclosure > summary {
+    min-height: 34px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .naro-chat-disclosure-body {
+    max-height: 190px;
+    overflow-y: auto;
+  }
+  .naro-chat-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .naro-chat-quick-actions .btn {
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 4px;
+    font-size: 10px;
+    white-space: normal;
+  }
+  .naro-chat-messages {
+    flex: 1 1 auto;
+    min-height: 120px;
+    max-height: none;
+    padding: 10px 7px;
+    border: 1px solid var(--border, #dbe3ef);
+    border-radius: 7px;
+    background: #fbfcfe;
+  }
+  .naro-chat-welcome {
+    max-width: 100%;
+    padding: 9px;
+  }
+  .naro-chat-message-content {
+    max-width: 90%;
+  }
+  .naro-chat-bubble {
+    padding: 8px 9px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .naro-chat-composer {
+    flex: 0 0 auto;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 7px;
+  }
+  .naro-ai-input {
+    min-height: 38px;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .naro-chat-send {
+    min-height: 36px;
+    padding: 0 9px;
+  }
+  .naro-chat-privacy {
+    flex: 0 0 auto;
+    font-size: 9px;
+  }
+}
+@media (max-width: 1099px) {
+  .ex-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ex-question-main {
+    order: 1;
+    width: 100%;
+    min-width: 0;
+  }
+  .naro-ai-panel:not([hidden]) {
+    order: 2;
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 12px 0 0;
+    padding: 12px;
+    overflow: visible;
+  }
+  .naro-chat-shell {
+    height: auto;
+  }
+  .naro-chat-tools {
+    display: flex;
+    flex-direction: column;
+  }
+  .naro-chat-history {
+    max-height: 190px;
+  }
+  .naro-chat-messages {
+    min-height: 250px;
+    max-height: 390px;
+  }
+}
+@media (min-width: 1100px) and (max-height: 700px) {
+  .naro-ai-panel:not([hidden]) {
+    min-height: 0;
+  }
+  .naro-chat-history {
+    max-height: 105px;
+  }
+  .naro-chat-messages {
+    min-height: 90px;
+  }
+}
+@media (max-width: 600px) {
+  .naro-chat-history-section {
+    width: 100%;
+  }
+  .naro-chat-history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .naro-chat-history {
+    max-height: 180px;
+    padding: 3px;
+    background: #f7f9fc;
+    border-radius: 7px;
+  }
+  .naro-history-group-label {
+    padding: 7px 8px 4px;
+    color: var(--muted, #64748b);
+    font-size: 10px;
+    font-weight: 750;
+  }
+  .naro-chat-history-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  .naro-chat-history-item .naro-chat-history-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
