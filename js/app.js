@@ -732,43 +732,65 @@ async function tokenAktif() {
   if (!sesiAwal) return null;
   if (Date.now() < Number(sesiAwal.expires_at || 0) - 60000) return sesiAwal.access_token;
 
-  // Tab/perangkat lain mungkin sudah menyimpan token hasil rotasi.
-  const sesiTerbaru = AkunApp.sesi();
-  if (sesiTerbaru && sesiTerbaru.refresh_token !== sesiAwal.refresh_token &&
-      Date.now() < Number(sesiTerbaru.expires_at || 0)) return sesiTerbaru.access_token;
-
   if (!refreshTokenAktifPromise) {
     refreshTokenAktifPromise = (async () => {
-      const sesiSebelumRefresh = AkunApp.sesi();
-      if (!sesiSebelumRefresh) return null;
-      if (sesiSebelumRefresh.refresh_token !== sesiAwal.refresh_token &&
-          Date.now() < Number(sesiSebelumRefresh.expires_at || 0)) return sesiSebelumRefresh.access_token;
-      try {
-        const j = await authReq('token?grant_type=refresh_token', {
-          refresh_token: sesiSebelumRefresh.refresh_token
-        });
-        // Jangan menimpa sesi yang lebih baru jika tab lain lebih dahulu
-        // menyelesaikan rotasi token.
-        const setelahRefresh = AkunApp.sesi();
-        if (setelahRefresh &&
-            setelahRefresh.refresh_token !== sesiSebelumRefresh.refresh_token &&
-            Date.now() < Number(setelahRefresh.expires_at || 0)) {
-          return setelahRefresh.access_token;
+      // Refresh token Supabase hanya boleh dipakai sekali. Kunci Web Locks
+      // menyerialisasi refresh dari beberapa tab pada browser/perangkat yang sama.
+      const refreshDiDalamKunci = async () => {
+        // Baca ulang setelah memperoleh kunci. Tab lain mungkin sudah lebih dulu
+        // memutar refresh token dan menyimpan pasangan token yang baru.
+        const sesiTerkini = AkunApp.sesi();
+        if (!sesiTerkini) return null;
+        if (Date.now() < Number(sesiTerkini.expires_at || 0) - 60000) {
+          return sesiTerkini.access_token;
         }
-        simpanSesiDariRespon(j, sesiSebelumRefresh.email);
-        return j.access_token;
-      } catch (error) {
-        // Access token tetap dapat dipakai sampai waktu kedaluwarsanya.
-        // Jangan memutus tampilan akun/admin hanya karena refresh gagal terlalu awal.
-        const sesiTersimpan = AkunApp.sesi();
-        if (sesiTersimpan && Date.now() < Number(sesiTersimpan.expires_at || 0)) {
-          console.warn('Refresh token gagal; memakai access token yang masih berlaku:', error);
-          return sesiTersimpan.access_token;
+        if (!sesiTerkini.refresh_token) {
+          throw new Error('Sesi login tidak memiliki refresh token. Silakan masuk kembali.');
         }
-        throw error;
+
+        try {
+          const j = await authReq('token?grant_type=refresh_token', {
+            refresh_token: sesiTerkini.refresh_token
+          });
+          if (!j || !j.access_token || !j.refresh_token) {
+            throw new Error('Supabase tidak mengembalikan pasangan token yang lengkap.');
+          }
+
+          // Jangan menimpa token lebih baru yang disimpan oleh proses lain.
+          const setelahRefresh = AkunApp.sesi();
+          if (setelahRefresh &&
+              setelahRefresh.refresh_token !== sesiTerkini.refresh_token &&
+              Date.now() < Number(setelahRefresh.expires_at || 0)) {
+            return setelahRefresh.access_token;
+          }
+          simpanSesiDariRespon(j, sesiTerkini.email);
+          return j.access_token;
+        } catch (error) {
+          const sesiTersimpan = AkunApp.sesi();
+          // Bila tab lain sudah menyimpan hasil rotasi, pakai token terbarunya.
+          if (sesiTersimpan &&
+              sesiTersimpan.refresh_token !== sesiTerkini.refresh_token &&
+              Date.now() < Number(sesiTersimpan.expires_at || 0)) {
+            return sesiTersimpan.access_token;
+          }
+          // Access token yang belum kedaluwarsa masih sah dipakai sementara.
+          if (sesiTersimpan && Date.now() < Number(sesiTersimpan.expires_at || 0)) {
+            console.warn('Refresh token gagal; memakai access token yang masih berlaku:', error);
+            return sesiTersimpan.access_token;
+          }
+          throw error;
+        }
+      };
+
+      const locks = typeof navigator !== 'undefined' ? navigator.locks : null;
+      if (locks && typeof locks.request === 'function') {
+        return locks.request('utbk-supabase-auth-refresh:' + SB_URL, { mode: 'exclusive' }, refreshDiDalamKunci);
       }
+      // Fallback untuk browser lama yang belum mendukung Web Locks.
+      return refreshDiDalamKunci();
     })();
   }
+
   try {
     return await refreshTokenAktifPromise;
   } finally {
@@ -2758,8 +2780,19 @@ async function simpanEditorSoalLive(e) {
     }
   } catch (err) {
     console.error('Gagal menyimpan soal ke database:', err);
-    pesan.textContent = 'Gagal menyimpan ke database: ' +
-      (err && err.message ? err.message : 'Periksa koneksi dan izin admin.');
+    const detail = err && err.message ? err.message : 'Periksa koneksi dan izin admin.';
+    const status = Number(err && err.status);
+    const masalahSesi = status === 401 ||
+      /invalid jwt|jwt expired|invalid refresh token|refresh token not found|sesi.*(berakhir|tidak valid)/i.test(detail);
+    if (masalahSesi) {
+      pesan.textContent = 'Sesi login sudah tidak valid. Muat ulang halaman dan masuk kembali sebagai admin. Perubahan soal belum tersimpan.';
+    } else if (status === 403 || /permission denied|row-level security|42501/i.test(detail)) {
+      pesan.textContent = 'Akun ini tidak memiliki izin untuk mengubah soal. Pastikan sesi admin masih aktif.';
+    } else if (status === 429) {
+      pesan.textContent = 'Database sedang membatasi permintaan penyimpanan (HTTP 429). Ini bukan limit NARO AI. Coba simpan kembali sebentar lagi.';
+    } else {
+      pesan.textContent = 'Gagal menyimpan ke database: ' + detail;
+    }
     tombol.disabled = false;
     return;
   }
