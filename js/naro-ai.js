@@ -385,8 +385,13 @@
     row.append(content);
     area.append(row);
 
+    // Keep a handle to MathJax so sequential bubble playback can wait until
+    // this bubble's formulas are fully typeset before starting the next one.
+    row.mathTypesetPromise = Promise.resolve();
     if (!options.pending && window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-      window.MathJax.typesetPromise(bubbles).catch(() => {});
+      row.mathTypesetPromise = window.MathJax.typesetPromise(bubbles).catch((error) => {
+        console.warn("NARO MathJax typesetting failed:", error);
+      });
     }
     scrollMessagesToBottom();
     return row;
@@ -441,14 +446,18 @@
   }
 
   function naroTypingDuration(text) {
-    // Estimate typing time per bubble; longer text and punctuation add time.
+    // Estimate visible typing effort. Keep LaTeX source characters in the count:
+    // commands, fractions, roots and grouped expressions should not feel instant.
     const plain = String(text || "")
       .replace(/\$\$?/g, "")
+      .replace(/\\\(|\\\)|\\\[|\\\]/g, "")
       .replace(/[*_\x60#]/g, "")
       .trim();
     const characters = Array.from(plain).length;
+    const words = (plain.match(/\S+/g) || []).length;
     const pauses = (plain.match(/[,.!?;:]/g) || []).length;
-    return Math.max(750, Math.min(6500, 480 + characters * 30 + pauses * 85));
+    // A deliberate, slower cadence; even short bubbles get enough typing time.
+    return Math.max(1200, Math.min(9000, 850 + characters * 48 + words * 35 + pauses * 115));
   }
 
   async function revealNaroBubbles(answer, conversationId) {
@@ -482,7 +491,14 @@
         created_at: new Date().toISOString()
       };
       history.push(message);
-      appendMessage(message);
+      const visibleRow = appendMessage(message);
+
+      // Do not start the next typing cycle until this bubble is fully visible,
+      // including any asynchronous MathJax formula rendering.
+      if (visibleRow?.mathTypesetPromise) {
+        await visibleRow.mathTypesetPromise;
+      }
+      if (currentConversationId !== conversationId) return;
     }
   }
 
