@@ -351,7 +351,8 @@
           opsi: item.opsi,
           jawabanSiswa: item.jawabanSiswa,
           status: item.status,
-          pembahasan: item.pembahasan
+          pembahasan: item.pembahasan,
+          visualisasi: item.visualisasi
         })),
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
@@ -1555,7 +1556,11 @@
       opsi: options,
       jawabanSiswa: answer == null ? "" : jsonSafe(answer, 500),
       status: evaluated ? "Sudah diperiksa" : answer == null ? "Dilewati / belum dijawab" : "Sudah dijawab, belum diperiksa",
-      pembahasan: htmlToText(previousSoal.pembahasan || feedback).slice(0, 1800)
+      pembahasan: htmlToText(previousSoal.pembahasan || feedback).slice(0, 1800),
+      visualisasi: jsonSafe({
+        grafik: previousSoal.grafik || null,
+        visual: previousSoal.visual || null
+      }, 1400)
     };
   }
 
@@ -1581,7 +1586,7 @@
       const previous = snapshotSessionQuestion(context);
       if (previous) {
         sessionQuestionTrail = sessionQuestionTrail
-          .filter((item) => item.nomor !== previous.nomor)
+          .filter((item) => item.nomor !== previous.nomor && item.nomor !== Number(session.i) + 1)
           .concat(previous)
           .slice(-MAX_SESSION_QUESTION_CONTEXT);
       }
