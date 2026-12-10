@@ -4,6 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const panel = $("naro-ai-panel");
   if (!panel) return;
+  const workspace = panel.closest(".ex-workspace");
 
   const MAX_HISTORY_MESSAGES = 80;
   const HISTORY_CONTEXT_MESSAGES = 8;
@@ -201,6 +202,19 @@
     return row;
   }
 
+  function conversationGroupLabel(value) {
+    const date = new Date(value || 0);
+    if (Number.isNaN(date.getTime())) return "Sebelumnya";
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const daysAgo = Math.floor((today.getTime() - day.getTime()) / 86400000);
+    if (daysAgo <= 0) return "Hari ini";
+    if (daysAgo === 1) return "Kemarin";
+    if (daysAgo < 7) return "7 hari terakhir";
+    return "Sebelumnya";
+  }
+
   function renderConversationList() {
     const list = $("naro-chat-history");
     const count = $("naro-chat-history-count");
@@ -211,23 +225,34 @@
     if (!conversations.length) {
       const empty = document.createElement("p");
       empty.className = "naro-chat-muted";
-      empty.textContent = "Belum ada percakapan tersimpan.";
+      empty.textContent = "Belum ada percakapan. Mulai chat baru untuk menyimpan obrolanmu.";
       list.append(empty);
       return;
     }
 
+    let previousGroup = "";
     conversations.forEach((conversation) => {
+      const group = conversationGroupLabel(conversation.last_message_at || conversation.updated_at);
+      if (group !== previousGroup) {
+        const heading = document.createElement("div");
+        heading.className = "naro-history-group-label";
+        heading.textContent = group;
+        list.append(heading);
+        previousGroup = group;
+      }
+
       const button = document.createElement("button");
       button.type = "button";
       button.className = "naro-chat-history-item" +
         (conversation.id === currentConversationId ? " is-active" : "");
       button.dataset.conversationId = conversation.id;
+      button.title = conversation.title || "Percakapan baru";
+      if (conversation.id === currentConversationId) button.setAttribute("aria-current", "true");
 
       const title = document.createElement("span");
+      title.className = "naro-chat-history-title";
       title.textContent = conversation.title || "Percakapan baru";
-      const date = document.createElement("small");
-      date.textContent = formatShortDate(conversation.last_message_at || conversation.updated_at);
-      button.append(title, date);
+      button.append(title);
       list.append(button);
     });
   }
@@ -361,7 +386,6 @@
       renderWelcome();
     }
     $("naro-ai-delete-chat").disabled = false;
-    $("naro-chat-history-details").open = false;
     $("naro-chat-delete-confirm").hidden = true;
     renderConversationList();
     setError("");
@@ -665,12 +689,14 @@
     const isPractice = mode === "latihan" && session && !session.paketTryoutId;
     if (!isAdmin || !isPractice || !soal) {
       panel.hidden = true;
+      workspace?.classList.remove("has-naro");
       context = null;
       questionKey = "";
       return;
     }
 
     panel.hidden = false;
+    workspace?.classList.add("has-naro");
     questionKey = String(session.i) + ":" + String(soal.id || "");
     context = { soal, session };
     $("naro-ai-send").disabled = false;
