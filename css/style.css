@@ -7860,3 +7860,13 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .naro-chat-message-content{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
 .naro-chat-message-row.is-assistant .naro-chat-bubble + .naro-chat-bubble{margin-top:0}
 .naro-chat-message-row.is-assistant .naro-chat-bubble{max-width:100%}
+
+
+/* NARO typing indicator and sequential chat rhythm */
+.naro-typing-bubble{min-width:54px;min-height:34px;display:flex;align-items:center;justify-content:center;padding:9px 13px !important}
+.naro-typing-dots{display:inline-flex;align-items:center;gap:4px;height:12px}
+.naro-typing-dots i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;animation:naroTypingPulse 1.05s infinite ease-in-out}
+.naro-typing-dots i:nth-child(2){animation-delay:.14s}
+.naro-typing-dots i:nth-child(3){animation-delay:.28s}
+@keyframes naroTypingPulse{0%,60%,100%{transform:translateY(0);opacity:.38}30%{transform:translateY(-3px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.naro-typing-dots i{animation:none;opacity:.8}}
