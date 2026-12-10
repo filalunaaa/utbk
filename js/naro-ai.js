@@ -364,7 +364,16 @@
     } else {
       const bubble = document.createElement("div");
       bubble.className = "naro-chat-bubble";
-      bubble.textContent = messageText;
+      if (options.pending) {
+        bubble.classList.add("naro-typing-bubble");
+        bubble.setAttribute("aria-label", "NARO sedang mengetik");
+        const dots = document.createElement("span");
+        dots.className = "naro-typing-dots";
+        dots.innerHTML = "<i></i><i></i><i></i>";
+        bubble.append(dots);
+      } else {
+        bubble.textContent = messageText;
+      }
       content.append(bubble);
       bubbles.push(bubble);
     }
@@ -381,6 +390,42 @@
     }
     scrollMessagesToBottom();
     return row;
+  }
+
+  function splitNaroBubbles(answer) {
+    const parts = String(answer || "").split(/\\n\\s*\\n/).map((part) => part.trim()).filter(Boolean);
+    return parts.length ? parts : [String(answer || "").trim()].filter(Boolean);
+  }
+
+  function naroTypingDuration(text) {
+    const plain = String(text || "").replace(/<[^>]*>/g, "").replace(/\\$\\$?[\\s\\S]*?\\$\\$?/g, "rumus").trim();
+    // Roughly 30–38 characters per second, with natural pauses and sensible bounds.
+    return Math.max(550, Math.min(3200, 420 + plain.length * 32));
+  }
+
+  async function revealNaroBubbles(answer, conversationId) {
+    const parts = splitNaroBubbles(answer);
+    for (const part of parts) {
+      if (currentConversationId !== conversationId) return;
+      const typingRow = appendMessage({
+        role: "assistant",
+        content: "",
+        created_at: new Date().toISOString()
+      }, { pending: true });
+      await new Promise((resolve) => setTimeout(resolve, naroTypingDuration(part)));
+      if (currentConversationId !== conversationId) {
+        typingRow?.remove();
+        return;
+      }
+      typingRow?.remove();
+      const message = {
+        role: "assistant",
+        content: part,
+        created_at: new Date().toISOString()
+      };
+      history.push(message);
+      appendMessage(message);
+    }
   }
 
   function conversationGroupLabel(value) {
@@ -970,14 +1015,12 @@
 
       const answer = data.answer.trim();
       pending?.remove();
-      const assistantMessage = { role: "assistant", content: answer, created_at: new Date().toISOString() };
-      history.push(assistantMessage);
       try {
         await saveMessage("assistant", answer);
       } catch (saveError) {
         setError("Jawaban sudah diterima, tetapi riwayat balasannya gagal disimpan: " + (saveError.message || "coba lagi nanti."));
       }
-      appendMessage(assistantMessage);
+      await revealNaroBubbles(answer, currentConversationId);
 
       if (data.usage?.isAdmin) {
         setStatus("NARO aktif · Admin (tanpa batas kuota akun)");
