@@ -258,7 +258,7 @@
 
   // Render a safe Markdown subset using DOM nodes; never inject model output as HTML.
   function appendInlineFormatted(parent, text) {
-    const pattern = /(\\$\\$[\\s\\S]+?\\$\\$|\\$[^$\\n]+\\$|\\\\\\([\\s\\S]+?\\\\\\)|\\\\\\[[\\s\\S]+?\\\\\\]|\\*\\*[^*\\n]+\\*\\*|(?<!\\*)\\*[^*\\n]+\\*(?!\\*)|`[^`\\n]+`)/g;
+    const pattern = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\*\*[^*\n]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*))/g;
     let cursor = 0;
     let match;
     while ((match = pattern.exec(text))) {
@@ -272,10 +272,6 @@
         const em = document.createElement("em");
         em.textContent = token.slice(1, -1);
         parent.append(em);
-      } else if (token.startsWith("`") && token.endsWith("`")) {
-        const code = document.createElement("code");
-        code.textContent = token.slice(1, -1);
-        parent.append(code);
       } else {
         parent.append(document.createTextNode(token));
       }
@@ -286,7 +282,7 @@
 
   function renderNaroMarkdown(container, rawText) {
     container.replaceChildren();
-    const lines = String(rawText || "").replace(/\\r\\n?/g, "\\n").split("\\n");
+    const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
     let paragraph = [];
     let list = null;
     let listType = "";
@@ -305,7 +301,7 @@
     };
     for (const line of lines) {
       const trimmed = line.trim();
-      const itemMatch = trimmed.match(/^([-*]|\\d+[.)])\\s+(.+)$/);
+      const itemMatch = trimmed.match(/^([-*]|\d+[.)])\s+(.+)$/);
       if (!trimmed) {
         flushParagraph();
         flushList();
@@ -313,7 +309,7 @@
       }
       if (itemMatch) {
         flushParagraph();
-        const nextType = /^\\d/.test(itemMatch[1]) ? "ol" : "ul";
+        const nextType = /^\d/.test(itemMatch[1]) ? "ol" : "ul";
         if (!list || listType !== nextType) {
           flushList();
           list = document.createElement(nextType);
