@@ -1554,7 +1554,7 @@
   let naroFabDragged = false;
   let naroFabPointer = null;
   const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v1";
-  const NARO_FAB_SIZE = 76;
+  const NARO_FAB_SIZE = 82;
   const naroFabButton = $("naro-sidebar-toggle");
 
   function clampNaroFabPosition(x, y) {
