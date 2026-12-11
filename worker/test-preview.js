@@ -1,0 +1,166 @@
+import app from "./index.js";
+
+const PREVIEW_HTML = `<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NARO — Preview Tester</title>
+<style>
+:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7f9;color:#172033}
+*{box-sizing:border-box}body{margin:0;padding:28px 16px}.shell{max-width:860px;margin:0 auto}.card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin:14px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:#526078;text-transform:uppercase}h1{font-size:26px;margin:8px 0}p{line-height:1.5;color:#526078}.note{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;font-size:13px}label{display:block;font-size:13px;font-weight:650;margin:14px 0 6px}input,textarea,select{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:#172033}textarea{min-height:120px;resize:vertical}button{border:0;border-radius:10px;padding:11px 16px;background:#1f2937;color:white;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#e5e7eb;color:#172033}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}.check input{width:auto}pre{white-space:pre-wrap;word-break:break-word;background:#0b1220;color:#e5e7eb;padding:16px;border-radius:12px;min-height:80px;overflow:auto}.status{font-size:13px;color:#475569}.hidden{display:none}@media(max-width:600px){body{padding:14px 10px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="card">
+    <div class="eyebrow">Nalarine internal test environment</div>
+    <h1>NARO — Preview Tester</h1>
+    <p>Tempat menguji verifikasi jawaban matematika dan membandingkan mode thinking tanpa mengubah Worker produksi.</p>
+    <div class="note">Login dilakukan langsung ke Supabase Auth. Kata sandi dikirim ke Supabase untuk autentikasi, tidak dikirim ke endpoint NARO, dan token sesi hanya disimpan sementara di memori halaman ini. Hanya akun admin Pytago yang dapat menjalankan uji tutor.</div>
+    <p id="health" class="status">Memeriksa status preview…</p>
+  </div>
+
+  <section class="card" id="loginCard">
+    <h2>Login admin</h2>
+    <label for="email">Email akun Pytago</label>
+    <input id="email" type="email" autocomplete="username" placeholder="admin@email.com">
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi akun">
+    <div class="row" style="margin-top:14px"><button id="login">Masuk ke preview</button></div>
+    <p id="loginStatus" class="status"></p>
+  </section>
+
+  <section class="card hidden" id="testCard">
+    <div class="row"><div><h2>Uji NARO</h2><p id="account" class="status"></p></div><button id="logout" class="secondary" style="flex:0 0 auto">Keluar</button></div>
+    <label for="question">Soal atau instruksi untuk NARO</label>
+    <textarea id="question">Selesaikan persamaan 3(x - 2) = 2x + 5. Tunjukkan langkah dan periksa jawaban dengan substitusi.</textarea>
+    <div class="row">
+      <div><label for="mode">Mode jawaban</label><select id="mode"><option value="explain">Pembahasan lengkap</option><option value="hint">Petunjuk</option><option value="check">Periksa jawaban saya</option></select></div>
+      <div><label for="topic">Topik</label><input id="topic" value="Persamaan Linear"></div>
+    </div>
+    <label class="check"><input id="compare" type="checkbox"> Bandingkan thinking aktif vs nonaktif (2 inferensi)</label>
+    <p class="status">Mode biasa akan menghasilkan jawaban lalu menjalankan pemeriksa matematika jika soal terdeteksi sebagai soal matematika. Mode perbandingan hanya membandingkan dua jawaban model dan tidak menjalankan pemeriksa tahap kedua.</p>
+    <div class="row"><button id="run">Jalankan pengujian</button></div>
+    <p id="runStatus" class="status"></p>
+    <label for="output">Hasil pengujian</label>
+    <pre id="output">Belum ada pengujian dijalankan.</pre>
+  </section>
+</div>
+<script>
+(() => {
+  const SUPABASE_URL = "https://umgmagvfbmtjpzprhdnj.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p";
+  let accessToken = "";
+  let userEmail = "";
+  const $ = (id) => document.getElementById(id);
+  const setText = (id, value) => { $(id).textContent = String(value || ""); };
+
+  fetch("/api/health").then(r => r.json()).then(data => {
+    setText("health", "Preview aktif · " + data.worker + " · " + data.model + " · verifier " + (data.mathVerification ? "aktif" : "nonaktif"));
+  }).catch(() => setText("health", "Status preview belum bisa dibaca."));
+
+  $("login").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if (!email || !password) { setText("loginStatus", "Masukkan email dan kata sandi."); return; }
+    $("login").disabled = true;
+    setText("loginStatus", "Mengautentikasi melalui Supabase…");
+    try {
+      const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const result = await response.json();
+      $("password").value = "";
+      if (!response.ok || !result.access_token) throw new Error(result.msg || result.message || result.error_description || "Login Supabase gagal.");
+      accessToken = result.access_token;
+      userEmail = result.user?.email || email;
+      $("loginCard").classList.add("hidden");
+      $("testCard").classList.remove("hidden");
+      setText("account", "Login sebagai " + userEmail + " · token hanya disimpan sementara di halaman ini.");
+      setText("loginStatus", "");
+    } catch (error) {
+      setText("loginStatus", error.message || "Tidak dapat login.");
+    } finally {
+      $("login").disabled = false;
+    }
+  });
+
+  $("logout").addEventListener("click", () => {
+    accessToken = "";
+    userEmail = "";
+    $("testCard").classList.add("hidden");
+    $("loginCard").classList.remove("hidden");
+    $("email").value = "";
+    $("password").value = "";
+    setText("account", "");
+    setText("runStatus", "");
+    setText("output", "Sesi preview telah dihapus dari memori halaman.");
+  });
+
+  $("run").addEventListener("click", async () => {
+    if (!accessToken) { setText("runStatus", "Login admin terlebih dahulu."); return; }
+    const message = $("question").value.trim();
+    if (message.length < 2) { setText("runStatus", "Isi pertanyaan minimal 2 karakter."); return; }
+    const compareThinking = $("compare").checked;
+    $("run").disabled = true;
+    setText("runStatus", compareThinking ? "Menjalankan dua varian Gemma…" : "Menjalankan jawaban dan pemeriksa matematika…");
+    setText("output", "Sedang memproses…");
+    try {
+      const response = await fetch("/api/ai/tutor", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          mode: $("mode").value,
+          context: {
+            mataPelajaran: "Pengetahuan Kuantitatif",
+            topik: $("topic").value.trim(),
+            pertanyaan: message
+          },
+          ...(compareThinking ? { compareThinking: true } : {})
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Request NARO gagal dengan HTTP " + response.status);
+      setText("output", JSON.stringify(result, null, 2));
+      setText("runStatus", "Selesai · HTTP " + response.status);
+    } catch (error) {
+      setText("output", error.message || "Pengujian gagal.");
+      setText("runStatus", "Pengujian gagal.");
+    } finally {
+      $("run").disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>`;
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(PREVIEW_HTML, {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+          "Content-Security-Policy": "default-src 'self' https://*.supabase.co https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://*.supabase.co; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co"
+        }
+      });
+    }
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      return Response.json({
+        ok: true,
+        worker: "naro-test",
+        model: "@cf/google/gemma-4-26b-a4b-it",
+        mathVerification: env.NARO_MATH_VERIFY_ENABLED !== "false",
+        environment: "preview"
+      }, { headers: { "Cache-Control": "no-store" } });
+    }
+    return app.fetch(request, env, ctx);
+  }
+};
