@@ -10,7 +10,7 @@ import {
 } from "./naro-core.js";
 
 test("sanitizes text and enforces maximum length", () => {
-  assert.equal(naroText("  Halo\\u0000 NARO  ", 20), "Halo NARO");
+  assert.equal(naroText("  Halo\u0000 NARO  ", 20), "Halo NARO");
   assert.equal(naroText("abcdef", 3), "abc");
 });
 
