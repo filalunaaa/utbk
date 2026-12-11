@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const root = new URL('../', import.meta.url);
 const helperSource = readFileSync(new URL('../js/naro-fab-position.js', import.meta.url), 'utf8');
 const appSource = readFileSync(new URL('../js/naro-ai.js', import.meta.url), 'utf8');
 const htmlSource = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -42,7 +41,7 @@ test('hidden launcher rectangles are never eligible to overwrite the saved posit
 
 test('position migration uses a new storage key and preserves only safe legacy coordinates', () => {
   assert.match(appSource, /naro_mobile_fab_position_v2/);
-  assert.match(appSource, /NaroFabPosition\\.isUsableLegacyPosition\\(legacy, 8\\)/);
+  assert.match(appSource, /NaroFabPosition\.isUsableLegacyPosition\(legacy, 8\)/);
 });
 
 test('mobile launcher is reparented to body so header flex bounds cannot clip it', () => {
