@@ -8348,7 +8348,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     touch-action: none;
   }
 
-  #naro-sidebar-toggle:not([hidden]) > span {
+  #naro-sidebar-toggle:not([hidden]) > span:not(.naro-fab-logo) {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;
@@ -8523,7 +8523,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     height: 44px !important;
     max-width: 44px !important;
     max-height: 44px !important;
-    background-image: url("/assets/nalarine-fab-logo.webp?v=20261211-naro-fab-transform-05") !important;
+    background-image: url("/assets/nalarine-fab-logo.webp?v=20261211-naro-fab-transform-06") !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: contain !important;
