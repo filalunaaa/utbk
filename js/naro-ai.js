@@ -1558,8 +1558,9 @@
 
   let naroFabDragged = false;
   let naroFabPointer = null;
-  const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v2";
-  const NARO_FAB_LEGACY_POSITION_KEY = "naro_mobile_fab_position_v1";
+  let naroFabPortal = null;
+  const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v3";
+  const NARO_FAB_LEGACY_KEYS = ["naro_mobile_fab_position_v2", "naro_mobile_fab_position_v1"];
   const NARO_FAB_SIZE = 56;
   const naroFabButton = $("naro-sidebar-toggle");
   const naroFabPlaceholder = document.createComment("NARO floating button home");
@@ -1569,33 +1570,62 @@
     return !window.matchMedia("(min-width: 1280px)").matches;
   }
 
+  // Floating launcher lives in an isolated viewport layer, outside the exam layout
+  // and every horizontally scrolling/clipping container.
+  function ensureNaroFabPortal() {
+    if (naroFabPortal?.isConnected) return naroFabPortal;
+    naroFabPortal = document.getElementById("naro-fab-portal");
+    if (!naroFabPortal) {
+      naroFabPortal = document.createElement("div");
+      naroFabPortal.id = "naro-fab-portal";
+      naroFabPortal.setAttribute("aria-hidden", "false");
+      document.documentElement.appendChild(naroFabPortal);
+    }
+    return naroFabPortal;
+  }
+
   function mountNaroFab() {
     if (!naroFabButton) return;
     if (isNaroMobileViewport()) {
-      if (naroFabButton.parentNode !== document.body) {
-        document.body.appendChild(naroFabButton);
-      }
+      const portal = ensureNaroFabPortal();
+      if (naroFabButton.parentNode !== portal) portal.appendChild(naroFabButton);
       return;
     }
 
     if (naroFabPlaceholder.parentNode && naroFabButton.parentNode !== naroFabPlaceholder.parentNode) {
       naroFabPlaceholder.parentNode.insertBefore(naroFabButton, naroFabPlaceholder.nextSibling);
     }
+    if (naroFabPortal?.isConnected) naroFabPortal.remove();
+    naroFabPortal = null;
+    naroFabButton.style.position = "";
     naroFabButton.style.left = "";
     naroFabButton.style.top = "";
     naroFabButton.style.right = "";
     naroFabButton.style.bottom = "";
   }
 
+  function currentNaroFabSize() {
+    const rect = naroFabButton?.getBoundingClientRect();
+    return {
+      width: rect?.width > 0 ? rect.width : NARO_FAB_SIZE,
+      height: rect?.height > 0 ? rect.height : NARO_FAB_SIZE
+    };
+  }
+
   function clampNaroFabPosition(x, y) {
+    const viewportWidth = window.visualViewport?.width || window.innerWidth;
+    const viewportHeight = window.visualViewport?.height || window.innerHeight;
+    const size = currentNaroFabSize();
     return NaroFabPosition.clampPosition(
-      x, y, window.innerWidth, window.innerHeight, NARO_FAB_SIZE, 8
+      x, y, viewportWidth, viewportHeight,
+      Math.max(size.width, size.height), 10
     );
   }
 
   function applyNaroFabPosition(x, y) {
     if (!naroFabButton) return null;
     const position = clampNaroFabPosition(x, y);
+    naroFabButton.style.position = "absolute";
     naroFabButton.style.left = Math.round(position.left) + "px";
     naroFabButton.style.top = Math.round(position.top) + "px";
     naroFabButton.style.right = "auto";
@@ -1618,13 +1648,18 @@
     try {
       let saved = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_POSITION_KEY));
       if (!saved) {
-        const legacy = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_LEGACY_POSITION_KEY));
-        if (NaroFabPosition.isUsableLegacyPosition(legacy, 8)) {
-          saved = legacy;
-          localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(legacy));
+        for (const key of NARO_FAB_LEGACY_KEYS) {
+          const legacy = NaroFabPosition.parseStoredPosition(localStorage.getItem(key));
+          if (NaroFabPosition.isUsableLegacyPosition(legacy, 8)) {
+            saved = legacy;
+            break;
+          }
         }
       }
-      if (saved) applyNaroFabPosition(saved.left, saved.top);
+      if (saved) {
+        const position = applyNaroFabPosition(saved.left, saved.top);
+        if (position) localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(position));
+      }
     } catch {}
   }
 
@@ -1682,8 +1717,8 @@
     const left = Number.parseFloat(naroFabButton.style.left);
     const top = Number.parseFloat(naroFabButton.style.top);
     if (Number.isFinite(left) && Number.isFinite(top)) {
-      const position = saveNaroFabPosition(left, top);
-      if (position) return;
+      saveNaroFabPosition(left, top);
+      return;
     }
     restoreNaroFabPosition();
   }
@@ -1700,6 +1735,7 @@
     naroFabButton.addEventListener("lostpointercapture", finishNaroFabDrag);
     window.addEventListener("resize", handleNaroFabViewportChange, { passive: true });
     window.visualViewport?.addEventListener("resize", handleNaroFabViewportChange, { passive: true });
+    window.visualViewport?.addEventListener("scroll", handleNaroFabViewportChange, { passive: true });
   }
 
   naroFabButton?.addEventListener("click", (event) => {
