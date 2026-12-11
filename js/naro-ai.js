@@ -1558,7 +1558,8 @@
 
   let naroFabDragged = false;
   let naroFabPointer = null;
-  const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v1";
+  const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v2";
+  const NARO_FAB_LEGACY_POSITION_KEY = "naro_mobile_fab_position_v1";
   const NARO_FAB_SIZE = 56;
   const naroFabButton = $("naro-sidebar-toggle");
   const naroFabPlaceholder = document.createComment("NARO floating button home");
@@ -1615,7 +1616,14 @@
   function restoreNaroFabPosition() {
     if (!naroFabButton || !isNaroMobileViewport()) return;
     try {
-      const saved = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_POSITION_KEY));
+      let saved = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_POSITION_KEY));
+      if (!saved) {
+        const legacy = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_LEGACY_POSITION_KEY));
+        if (NaroFabPosition.isUsableLegacyPosition(legacy, 8)) {
+          saved = legacy;
+          localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(legacy));
+        }
+      }
       if (saved) applyNaroFabPosition(saved.left, saved.top);
     } catch {}
   }

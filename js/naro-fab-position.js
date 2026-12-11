@@ -24,5 +24,12 @@
     return !!rect && Number(rect.width) > 0 && Number(rect.height) > 0;
   }
 
-  root.NaroFabPosition = Object.freeze({ clampPosition, parseStoredPosition, hasVisibleRect });
+  function isUsableLegacyPosition(position, gap = 8) {
+    return !!position
+      && Number.isFinite(position.left)
+      && Number.isFinite(position.top)
+      && !(position.left <= gap && position.top <= gap);
+  }
+
+  root.NaroFabPosition = Object.freeze({ clampPosition, parseStoredPosition, hasVisibleRect, isUsableLegacyPosition });
 })(globalThis);

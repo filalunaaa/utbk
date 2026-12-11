@@ -9,7 +9,7 @@ const appSource = readFileSync(new URL('../js/naro-ai.js', import.meta.url), 'ut
 const htmlSource = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const sandbox = {};
 vm.runInNewContext(helperSource, sandbox);
-const { clampPosition, parseStoredPosition, hasVisibleRect } = sandbox.NaroFabPosition;
+const { clampPosition, parseStoredPosition, hasVisibleRect, isUsableLegacyPosition } = sandbox.NaroFabPosition;
 
 test('clampPosition keeps the smaller floating logo fully inside the horizontal viewport', () => {
   assert.deepEqual(
@@ -40,6 +40,11 @@ test('hidden launcher rectangles are never eligible to overwrite the saved posit
   assert.equal(hasVisibleRect(null), false);
 });
 
+test('position migration uses a new storage key and preserves only safe legacy coordinates', () => {
+  assert.match(appSource, /naro_mobile_fab_position_v2/);
+  assert.match(appSource, /NaroFabPosition\\.isUsableLegacyPosition\\(legacy, 8\\)/);
+});
+
 test('mobile launcher is reparented to body so header flex bounds cannot clip it', () => {
   assert.match(appSource, /document\.body\.appendChild\(naroFabButton\)/);
   assert.match(appSource, /naroFabPlaceholder\.parentNode\.insertBefore\(naroFabButton/);
@@ -54,4 +59,9 @@ test('floating logo uses a 56px transparent touch target', () => {
   assert.match(htmlSource, /width: 56px !important;[\s\S]*?height: 56px !important;/);
   assert.match(htmlSource, /background: transparent !important;/);
   assert.match(htmlSource, /\/js\/naro-fab-position\.js\?v=/);
+});
+
+test('legacy top-left coordinates from the hidden-element bug are rejected during migration', () => {
+  assert.equal(isUsableLegacyPosition({ left: 8, top: 8 }, 8), false);
+  assert.equal(isUsableLegacyPosition({ left: 126, top: 438 }, 8), true);
 });
