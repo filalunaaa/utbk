@@ -1,140 +1,90 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as verification from "./naro-verification.js";
+import {
+  buildNaroTutorSystemPrompt,
+  buildNaroTutorUserPrompt,
+  extractNaroAnswer,
+  naroText,
+  runNaroModel,
+  sanitizeNaroTutorContext
+} from "./naro-core.js";
 
-test("detects math subject contexts for verification", () => {
-  assert.equal(verification.shouldVerifyNaroMath({ mataPelajaran: "Pengetahuan Kuantitatif" }, ""), true);
-  assert.equal(verification.shouldVerifyNaroMath({ mataPelajaran: "Penalaran Matematika" }, ""), true);
+test("sanitizes text and enforces maximum length", () => {
+  assert.equal(naroText("  Halo\\u0000 NARO  ", 20), "Halo NARO");
+  assert.equal(naroText("abcdef", 3), "abc");
 });
 
-test("detects explicit calculation prompts without subject metadata", () => {
-  assert.equal(verification.shouldVerifyNaroMath({}, "Tentukan 15% dari 240."), true);
+test("preserves subject and topic context", () => {
+  const context = sanitizeNaroTutorContext({ mataPelajaran: "PK", topik: "Aljabar" });
+  assert.equal(context.mataPelajaran, "PK");
+  assert.equal(context.topik, "Aljabar");
 });
 
-test("does not run math verification for unrelated casual chat", () => {
-  assert.equal(verification.shouldVerifyNaroMath({}, "Halo NARO, kamu lagi apa?"), false);
+test("rejects non-data-url images and accepts valid image data", () => {
+  const context = sanitizeNaroTutorContext({
+    gambar: ["https://example.com/a.png", "data:image/png;base64,AAAA"]
+  });
+  assert.deepEqual(context.gambar, ["data:image/png;base64,AAAA"]);
 });
 
-test("builds a verification prompt with original question, draft, and image context", () => {
-  const messages = verification.buildNaroVerificationMessages({
+test("keeps only the five most recent previous questions", () => {
+  const context = sanitizeNaroTutorContext({
+    soalSebelumnya: Array.from({ length: 7 }, (_, i) => ({ nomor: i + 1, pertanyaan: "Soal " + (i + 1) }))
+  });
+  assert.equal(context.soalSebelumnya.length, 5);
+  assert.equal(context.soalSebelumnya[0].nomor, 3);
+});
+
+test("system prompt requires arithmetic checks within the same answer", () => {
+  const prompt = buildNaroTutorSystemPrompt();
+  assert.match(prompt, /CEK HITUNGAN DALAM SATU JAWABAN/);
+  assert.match(prompt, /jangan menjalankan inference atau proses verifikasi AI kedua/);
+});
+
+test("user prompt contains mode, question context, and student message", () => {
+  const context = sanitizeNaroTutorContext({
+    mataPelajaran: "PK",
+    topik: "Aljabar",
+    pertanyaan: "2x + 3 = 7"
+  });
+  const prompt = buildNaroTutorUserPrompt({
     mode: "explain",
-    message: "Hitung luas segitiga.",
-    context: {
-      mataPelajaran: "Pengetahuan Kuantitatif",
-      topik: "Geometri",
-      pertanyaan: "Alas 10 cm dan tinggi 8 cm.",
-      gambar: ["data:image/png;base64,AAAA"]
-    },
-    draftAnswer: "Luasnya 80 cm2."
+    context,
+    message: "Tolong selesaikan."
   });
-
-  assert.equal(messages.length, 2);
-  assert.equal(messages[0].role, "system");
-  assert.equal(messages[1].role, "user");
-  assert.ok(Array.isArray(messages[1].content));
-  assert.equal(messages[1].content[0].type, "image_url");
-  assert.match(messages[1].content[1].text, /Alas 10 cm dan tinggi 8 cm/);
-  assert.match(messages[1].content[1].text, /Luasnya 80 cm2/);
+  assert.match(prompt, /Mode bantuan: explain/);
+  assert.match(prompt, /2x \+ 3 = 7/);
+  assert.match(prompt, /Tolong selesaikan\./);
 });
 
-test("verification uses thinking mode and requires an explicit completion marker", async () => {
-  let captured;
-  const runModel = async (env, messages, options) => {
-    captured = { messages, options };
-    return { response: "VERIFIED_OK\n\n[[NARO_VERIFY_END]]" };
-  };
-
-  const result = await verification.verifyNaroAnswer(runModel, {
-    env: {},
-    mode: "explain",
-    context: { mataPelajaran: "PK", pertanyaan: "2 + 2 = ?" },
-    message: "Tolong jelaskan.",
-    draftAnswer: "Draft."
-  });
-
-  assert.equal(captured.options.chat_template_kwargs.enable_thinking, true);
-  assert.equal(captured.options.max_completion_tokens, 1000);
-  assert.equal(result.answer, "Draft.");
-  assert.equal(result.status, "verified");
+test("sanitizes valid multimodal image context", () => {
+  const context = sanitizeNaroTutorContext({ gambar: ["data:image/png;base64,AAAA"] });
+  assert.equal(context.gambar.length, 1);
+  assert.match(context.gambar[0], /^data:image\/png;base64,/);
 });
 
-test("verification uses an explicitly corrected answer when a definite error is found", async () => {
-  const runModel = async () => ({ response: "CORRECTED:\nJawaban benar adalah 42.\n\n[[NARO_VERIFY_END]]" });
-  const result = await verification.verifyNaroAnswer(runModel, {
-    env: {},
-    mode: "explain",
-    context: {},
-    message: "Hitung 6 x 7.",
-    draftAnswer: "Jawabannya 41."
-  });
-
-  assert.deepEqual(result, { answer: "Jawaban benar adalah 42.", status: "corrected" });
-});
-
-test("verification keeps the draft when the review returns no usable answer", async () => {
-  const runModel = async () => ({ response: "" });
-  const result = await verification.verifyNaroAnswer(runModel, {
-    env: {},
-    mode: "explain",
-    context: {},
-    message: "Hitung 2 + 2.",
-    draftAnswer: "Draft asli."
-  });
-
-  assert.deepEqual(result, { answer: "Draft asli.", status: "unverified" });
-});
-
-test("does not apply a correction when the verifier response is truncated", async () => {
-  const runModel = async () => ({
-    response: "CORRECTED: Jawaban yang belum lengkap",
-    choices: [{ finish_reason: "length" }]
-  });
-  const result = await verification.verifyNaroAnswer(runModel, {
-    env: {},
-    mode: "explain",
-    context: {},
-    message: "Selesaikan persamaan.",
-    draftAnswer: "Draft awal."
-  });
-
-  assert.deepEqual(result, { answer: "Draft awal.", status: "unverified" });
-});
-
-test("thinking comparison uses identical prompts and toggles only thinking", async () => {
-  const calls = [];
-  const runModel = async (env, messages, options) => {
-    calls.push({ messages, options });
-    const enabled = options.chat_template_kwargs.enable_thinking;
-    return {
-      response: enabled ? "Jawaban thinking aktif." : "Jawaban thinking nonaktif.",
-      usage: { neurons: enabled ? 20 : 10 },
-      choices: [{ finish_reason: "stop" }]
-    };
-  };
-  const messages = [
-    { role: "system", content: "Tutor matematika." },
-    { role: "user", content: "Hitung 2 + 2." }
-  ];
-
-  const result = await verification.compareNaroThinking(runModel, {
-    env: {},
-    messages,
-    options: {
-      temperature: 0.25,
-      max_completion_tokens: 500
+test("runNaroModel performs exactly one call to Workers AI", async () => {
+  let calls = 0;
+  const env = {
+    AI: {
+      run: async (model, options) => {
+        calls++;
+        assert.equal(model, "@cf/google/gemma-4-26b-a4b-it");
+        assert.equal(options.chat_template_kwargs.enable_thinking, false);
+        return { response: "4" };
+      }
     }
+  };
+  const result = await runNaroModel(env, [{ role: "user", content: "2 + 2" }], {
+    chat_template_kwargs: { enable_thinking: false }
   });
+  assert.equal(calls, 1);
+  assert.equal(result.response, "4");
+});
 
-  assert.equal(calls.length, 2);
-  assert.deepEqual(
-    calls.map((call) => call.options.chat_template_kwargs.enable_thinking).sort(),
-    [false, true]
-  );
-  assert.deepEqual(calls[0].messages, messages);
-  assert.deepEqual(calls[1].messages, messages);
-  assert.equal(result.thinkingOff.answer, "Jawaban thinking nonaktif.");
-  assert.equal(result.thinkingOn.answer, "Jawaban thinking aktif.");
-  assert.ok(result.thinkingOff.elapsedMs >= 0);
-  assert.ok(result.thinkingOn.elapsedMs >= 0);
-  assert.equal(result.thinkingOn.usage.neurons, 20);
+test("extracts answers from Workers AI response shapes", () => {
+  assert.equal(extractNaroAnswer({ response: "Jawaban." }), "Jawaban.");
+  assert.equal(extractNaroAnswer({
+    choices: [{ message: { content: "Jawaban kedua." } }]
+  }), "Jawaban kedua.");
 });
