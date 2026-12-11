@@ -48,6 +48,7 @@
     "NARO_ALLOWED_ORIGINS": "https://id.nalarine.workers.dev,http://localhost:8787,http://127.0.0.1:8787",
     "NARO_USER_DAILY_LIMIT": "10",
     "NARO_GLOBAL_DAILY_LIMIT": "200",
+    "NARO_MATH_VERIFY_ENABLED": "true",
     "NARO_QUOTA_TEST_USER_IDS": ""
   }
 }
