@@ -4597,7 +4597,7 @@ function validasiSoal(daftar) {
       if (tipe === 'kompleks') {
         if (!Array.isArray(s.jawaban) || !s.jawaban.length) err.push('Kunci kompleks kosong');
         else if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k >= opsiAudit.length)) err.push('Kunci PG kompleks harus menunjuk pernyataan yang tersedia.');
-        if (new Set(s.jawaban).size !== s.jawaban.length) err.push('Kunci kompleks ada yang dobel');
+        if (Array.isArray(s.jawaban) && new Set(s.jawaban).size !== s.jawaban.length) err.push('Kunci kompleks ada yang dobel');
       } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban >= opsiAudit.length) {
         err.push('Kunci jawaban harus menunjuk opsi yang tersedia.');
       }
@@ -4789,7 +4789,7 @@ function bacaForm() {
     if (!/^\d{1,12}$/.test(v)) return { error: 'Kunci jawaban harus bilangan cacah: angka 0, 1, 2, dan seterusnya, tanpa koma atau tanda minus.' };
     jawaban = Number(v);
   } else if (tipe === 'kompleks') {
-    jawaban = [...document.querySelectorAll('input[name="f-jawaban-ganda"]:checked')].map((c) => Number(c.value)).sort();
+    jawaban = [...document.querySelectorAll('input[name="f-jawaban-ganda"]:checked')].map((c) => Number(c.value)).sort((a, b) => a - b);
     if (!jawaban.length) return { error: 'Centang minimal satu kunci jawaban.' };
   } else {
     jawaban = Number(nilai('f-jawaban'));
@@ -5458,7 +5458,7 @@ function dataPratinjau() {
   const tipe = nilai('f-tipe'), baca = (k) => sanitize(getArea(k).innerHTML);
   let jawaban;
   if (tipe === 'isian') jawaban = $('f-isian').value.trim();
-  else if (tipe === 'kompleks') jawaban = [...document.querySelectorAll('input[name="f-jawaban-ganda"]:checked')].map((c) => Number(c.value)).sort();
+  else if (tipe === 'kompleks') jawaban = [...document.querySelectorAll('input[name="f-jawaban-ganda"]:checked')].map((c) => Number(c.value)).sort((a, b) => a - b);
   else jawaban = Number(nilai('f-jawaban'));
   return { tipe, jawaban, soal: baca('soal'), pembahasan: baca('pembahasan'),
     opsi: tipe === 'isian' ? [] : (() => { const a = Array.from({ length: tipe === 'kompleks' ? jumlahOpsiForm : 5 }, (_, k) => baca('opsi' + k)); let n = a.length; while (n > 0 && !a[n - 1]) n--; return a.slice(0, n); })(),
