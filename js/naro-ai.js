@@ -33,6 +33,7 @@
   let sidebarOpen = true;
   let historyDrawerOpen = false;
   let sidebarWidth = 350;
+  let mobileChatOpen = false;
   let resizePointer = null;
   let deleteConfirmationOpen = false;
   let replyTarget = null;
@@ -56,32 +57,39 @@
     const toggle = $("naro-sidebar-toggle");
     const hasContext = !!context;
     const desktop = window.matchMedia && window.matchMedia("(min-width: 1280px)").matches;
+    const mobile = !desktop;
 
     if (!hasContext) {
       setHistoryDrawer(false);
+      mobileChatOpen = false;
       panel.hidden = true;
-      panel.classList.remove("is-collapsed");
+      panel.classList.remove("is-collapsed", "is-mobile-open");
       panel.setAttribute("aria-hidden", "true");
       workspace?.classList.remove("has-naro");
-      document.body.classList.remove("naro-sidebar-open");
+      document.body.classList.remove("naro-sidebar-open", "naro-mobile-chat-open");
       if (toggle) toggle.hidden = true;
       return;
     }
 
     panel.hidden = false;
     applySidebarWidth();
+    if (desktop) mobileChatOpen = false;
     const collapsed = desktop && !sidebarOpen;
+    const mobileOpen = mobile && mobileChatOpen;
+    const panelUnavailable = collapsed || (mobile && !mobileOpen);
     panel.classList.toggle("is-collapsed", collapsed);
-    panel.setAttribute("aria-hidden", String(collapsed));
+    panel.classList.toggle("is-mobile-open", mobileOpen);
+    panel.setAttribute("aria-hidden", String(panelUnavailable));
     workspace?.classList.toggle("has-naro", desktop && sidebarOpen);
     document.body.classList.toggle("naro-sidebar-open", desktop && sidebarOpen);
+    document.body.classList.toggle("naro-mobile-chat-open", mobileOpen);
 
     if (toggle) {
       toggle.hidden = false;
-      toggle.setAttribute("aria-expanded", String(!collapsed));
+      toggle.setAttribute("aria-expanded", String(!panelUnavailable));
       const label = toggle.querySelector("span");
-      if (label) label.textContent = collapsed ? "Buka NARO" : "Tutup NARO";
-      toggle.title = collapsed ? "Buka panel NARO" : "Tutup panel NARO";
+      if (label) label.textContent = panelUnavailable ? "Buka NARO" : "Tutup NARO";
+      toggle.title = panelUnavailable ? "Buka chat NARO" : "Kembali ke soal";
     }
   }
 
@@ -105,6 +113,37 @@
     toggle?.setAttribute("aria-label", historyDrawerOpen ? "Tutup riwayat percakapan" : "Buka riwayat percakapan");
     if (backdrop) backdrop.hidden = !historyDrawerOpen;
   }
+
+  function ensureMobileCloseButton() {
+    const header = panel.querySelector(".naro-chat-header");
+    if (!header || $("naro-mobile-chat-close")) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "naro-mobile-chat-close";
+    button.className = "naro-icon-button naro-mobile-chat-close";
+    button.setAttribute("aria-label", "Kembali ke soal");
+    button.title = "Kembali ke soal";
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+    button.addEventListener("click", () => {
+      mobileChatOpen = false;
+      setHistoryDrawer(false);
+      syncSidebarLayout();
+      $("naro-sidebar-toggle")?.focus({ preventScroll: true });
+    });
+    header.append(button);
+  }
+
+  ensureMobileCloseButton();
+
+  function syncNaroMobileViewport() {
+    const height = window.visualViewport?.height || window.innerHeight;
+    if (Number.isFinite(height) && height > 0) {
+      document.documentElement.style.setProperty("--naro-mobile-viewport-height", Math.round(height) + "px");
+    }
+  }
+
+  syncNaroMobileViewport();
 
   function startSidebarResize(event) {
     if (!window.matchMedia("(min-width: 1280px)").matches || !sidebarOpen) return;
@@ -1491,7 +1530,11 @@
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     if (historyDrawerOpen) setHistoryDrawer(false);
-    else if (replyTarget) clearReplyTarget();
+    else if (mobileChatOpen && !window.matchMedia("(min-width: 1280px)").matches) {
+      mobileChatOpen = false;
+      syncSidebarLayout();
+      $("naro-sidebar-toggle")?.focus({ preventScroll: true });
+    } else if (replyTarget) clearReplyTarget();
   });
 
   $("naro-sidebar-resize")?.addEventListener("pointerdown", startSidebarResize);
@@ -1509,11 +1552,21 @@
 
   $("naro-sidebar-toggle")?.addEventListener("click", () => {
     if (!context) return;
-    sidebarOpen = !sidebarOpen;
+    if (window.matchMedia("(min-width: 1280px)").matches) {
+      sidebarOpen = !sidebarOpen;
+    } else {
+      mobileChatOpen = !mobileChatOpen;
+      if (mobileChatOpen) setHistoryDrawer(false);
+    }
     syncSidebarLayout();
   });
 
-  window.addEventListener("resize", () => { applySidebarWidth(); syncSidebarLayout(); }, { passive: true });
+  window.addEventListener("resize", () => {
+    applySidebarWidth();
+    syncNaroMobileViewport();
+    syncSidebarLayout();
+  }, { passive: true });
+  window.visualViewport?.addEventListener("resize", syncNaroMobileViewport, { passive: true });
 
   $("naro-ai-new-chat")?.addEventListener("click", () => startNewChat());
   $("naro-memory-form")?.addEventListener("submit", saveMemory);

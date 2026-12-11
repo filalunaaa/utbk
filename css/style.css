@@ -8118,3 +8118,202 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   -webkit-appearance: none !important;
   appearance: none !important;
 }
+
+
+/* NARO Android/mobile: tampilkan chat sebagai layar penuh, bukan panel di bawah soal. */
+@media (max-width: 1279px) {
+  .naro-ai-panel:not(.is-mobile-open) {
+    display: none !important;
+  }
+
+  .naro-ai-panel:not([hidden]).is-mobile-open {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 12000 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: var(--naro-mobile-viewport-height, 100dvh) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  body.naro-mobile-chat-open {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+
+  body.naro-mobile-chat-open .naro-sidebar-toggle {
+    display: none !important;
+  }
+
+  .naro-sidebar-toggle[hidden] {
+    display: none !important;
+  }
+
+  .naro-sidebar-toggle:not([hidden]) {
+    position: fixed !important;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 11000;
+    min-height: 46px;
+    padding: 0 17px;
+    border-radius: 999px;
+    box-shadow: 0 7px 24px rgba(24, 55, 103, .22);
+  }
+
+  .naro-chat-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100%;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100%;
+    overflow: hidden !important;
+  }
+
+  .naro-chat-header-compact {
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 52px !important;
+    height: auto !important;
+    padding: 2px 0 10px !important;
+    border-bottom: 1px solid #e8edf4 !important;
+  }
+
+  .naro-chat-header-compact .naro-chat-brand-copy strong {
+    font-size: 15px;
+  }
+
+  .naro-chat-header-compact .naro-chat-avatar {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .naro-mobile-chat-close {
+    display: inline-flex !important;
+    flex: 0 0 38px;
+    width: 38px !important;
+    height: 38px !important;
+    margin-left: auto;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+  }
+
+  .naro-chat-messages {
+    display: flex;
+    flex: 1 1 0%;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100%;
+    padding: 16px 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .naro-chat-message-content {
+    max-width: min(92%, 820px) !important;
+  }
+
+  .naro-chat-bubble {
+    padding: 11px 13px !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+
+  .naro-chat-welcome {
+    max-width: 100%;
+    padding: 13px 14px;
+  }
+
+  .naro-chat-welcome strong {
+    font-size: 15px;
+  }
+
+  .naro-chat-welcome p {
+    font-size: 14px;
+  }
+
+  #naro-chat-error,
+  #naro-chat-delete-confirm {
+    flex: 0 0 auto;
+    max-height: 22vh;
+    overflow: auto;
+  }
+
+  #naro-chat-form.naro-chat-composer {
+    display: flex !important;
+    flex: 0 0 auto;
+    align-items: flex-end !important;
+    gap: 9px !important;
+    margin: 0;
+    padding: 10px 0 2px !important;
+    border-top: 1px solid #e8edf4 !important;
+    background: #fff !important;
+  }
+
+  #naro-chat-form #naro-ai-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px !important;
+    max-height: 160px !important;
+    padding: 12px 4px !important;
+    font-size: 16px !important;
+    line-height: 1.5;
+    overflow-y: auto;
+  }
+
+  #naro-chat-form .naro-chat-send {
+    flex: 0 0 46px;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    border-radius: 12px !important;
+  }
+
+  .naro-history-drawer {
+    inset: 0 auto 0 0;
+    width: min(360px, calc(100% - 28px));
+    height: 100%;
+    max-height: none;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .naro-history-backdrop {
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .naro-ai-panel:not([hidden]).is-mobile-open {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
+
+  .naro-chat-messages {
+    padding-right: 2px !important;
+    padding-left: 2px !important;
+  }
+}
