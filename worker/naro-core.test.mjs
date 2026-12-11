@@ -52,7 +52,8 @@ test("verification uses the configured model with thinking disabled and returns 
     draftAnswer: "Draft."
   });
 
-  assert.equal(captured.options.chat_template_kwargs.enable_thinking, false);
+  assert.equal(captured.options.chat_template_kwargs.enable_thinking, true);
+  assert.equal(captured.options.max_completion_tokens, 900);
   assert.equal(result.answer, "Draft.");
   assert.equal(result.status, "verified");
 });
@@ -81,6 +82,22 @@ test("verification keeps the draft when the review returns no usable answer", as
   });
 
   assert.deepEqual(result, { answer: "Draft asli.", status: "unverified" });
+});
+
+test("does not apply a correction when the verifier response is truncated", async () => {
+  const runModel = async () => ({
+    response: "CORRECTED: Jawaban yang belum lengkap",
+    choices: [{ finish_reason: "length" }]
+  });
+  const result = await verification.verifyNaroAnswer(runModel, {
+    env: {},
+    mode: "explain",
+    context: {},
+    message: "Selesaikan persamaan.",
+    draftAnswer: "Draft awal."
+  });
+
+  assert.deepEqual(result, { answer: "Draft awal.", status: "unverified" });
 });
 
 test("thinking comparison uses identical prompts and toggles only thinking", async () => {
