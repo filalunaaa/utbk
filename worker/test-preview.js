@@ -29,6 +29,12 @@ const PREVIEW_HTML = `<!doctype html>
 
   <section class="card" id="loginCard">
     <h2>Login admin</h2>
+    <p>Gunakan metode login yang sama dengan aplikasi utama Nalarine.</p>
+    <div class="row" style="margin-top:12px"><button id="loginGoogle" type="button">Lanjutkan dengan Google</button></div>
+    <p class="status">Untuk akun yang biasanya masuk lewat Google, gunakan tombol di atas. Form email dan kata sandi hanya untuk akun yang memang memiliki kata sandi Supabase.</p>
+    <div class="note">Google OAuth akan kembali ke alamat preview ini. Jika Supabase menolak redirect, tambahkan URL preview ini ke daftar Redirect URLs di Authentication → URL Configuration.</div>
+    <hr style="border:0;border-top:1px solid #e5e7eb;margin:18px 0">
+    <h3>Atau masuk dengan email dan kata sandi Supabase</h3>
     <label for="email">Email akun Pytago</label>
     <input id="email" type="email" autocomplete="username" placeholder="admin@email.com">
     <label for="password">Kata sandi</label>
@@ -61,6 +67,50 @@ const PREVIEW_HTML = `<!doctype html>
   let userEmail = "";
   const $ = (id) => document.getElementById(id);
   const setText = (id, value) => { $(id).textContent = String(value || ""); };
+
+  function showLoggedIn(email, token) {
+    accessToken = token;
+    userEmail = email || "akun Pytago";
+    $("loginCard").classList.add("hidden");
+    $("testCard").classList.remove("hidden");
+    setText("account", "Login sebagai " + userEmail + " · token hanya disimpan sementara di halaman ini.");
+  }
+
+  async function handleOAuthCallback() {
+    const hash = window.location.hash;
+    if (!hash || !/(?:access_token|error_description)=/.test(hash)) return;
+    const params = new URLSearchParams(hash.slice(1));
+    history.replaceState(null, "", location.pathname + location.search);
+    if (params.get("error_description")) {
+      setText("loginStatus", "Login Google gagal: " + params.get("error_description"));
+      return;
+    }
+    const token = params.get("access_token");
+    if (!token) {
+      setText("loginStatus", "Google tidak mengembalikan sesi Supabase. Silakan coba lagi.");
+      return;
+    }
+    setText("loginStatus", "Memeriksa sesi Google melalui Supabase…");
+    try {
+      const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token }
+      });
+      const user = await response.json();
+      if (!response.ok || !user?.id) throw new Error(user.message || "Sesi Google tidak dapat diverifikasi.");
+      showLoggedIn(user.email, token);
+      setText("loginStatus", "");
+    } catch (error) {
+      setText("loginStatus", error.message || "Sesi Google tidak valid.");
+    }
+  }
+
+  $("loginGoogle").addEventListener("click", () => {
+    const redirectTo = location.origin + "/";
+    const url = SUPABASE_URL + "/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=" + encodeURIComponent(redirectTo);
+    window.location.assign(url);
+  });
+
+  handleOAuthCallback();
 
   fetch("/api/health").then(r => r.json()).then(data => {
     setText("health", "Preview aktif · " + data.worker + " · " + data.model + " · verifier " + (data.mathVerification ? "aktif" : "nonaktif"));
