@@ -8542,3 +8542,36 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     scale: none !important;
   }
 }
+
+/* Long mathematical answer choices must stay inside their option card.
+   Inline MathJax SVG is otherwise an unbreakable, intrinsically wide element. */
+.opsi-list,
+.opsi {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.opsi-isi {
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.opsi-isi mjx-container:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+.opsi-isi mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
