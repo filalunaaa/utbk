@@ -53,7 +53,10 @@
   }
   function typeFromGraph(g) {
     if (!g) return 'bar';
-    if (g.jenis === 'fungsi') return 'fungsi-' + (g.subjenis || 'lainnya');
+    if (g.jenis === 'fungsi') {
+      var functionSubtype = String(g.subjenis || 'lainnya');
+      return 'fungsi-' + (['linear', 'kuadrat', 'eksponen', 'lainnya', 'gabungan'].indexOf(functionSubtype) >= 0 ? functionSubtype : 'lainnya');
+    }
     if (g.jenis === 'bangun_ruang') return 'bangun-ruang';
     if (g.jenis === 'geometry_scene') return 'geometry-2d';
     if (g.jenis === 'bangun_datar') return 'bangun-datar';
@@ -3189,8 +3192,11 @@
       g.titik = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="titik"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), x: (r.querySelector('[data-ng-key="x"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="x"]').value)), y: (r.querySelector('[data-ng-key="y"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="y"]').value)) }; });
       var check = editorRoot.querySelector('[data-ng-field="hubungkan"]'); g.hubungkan = !!(check && check.checked);
       
+    } else if (type === 'pertidaksamaan') {
+      g.jenis = 'pertidaksamaan'; g.pertidaksamaan = val('pertidaksamaan');
     } else {
-      g.jenis = 'pertidaksamaan'; g.pertidaksamaan = val('pertidaksamaan'); 
+      // Do not silently reinterpret an unknown/empty editor type as an inequality.
+      g.jenis = '__jenis_visualisasi_tidak_dikenal__';
     }
     return g;
   }
@@ -3318,7 +3324,7 @@
     if (!editorRoot) return;
     editorRoot.innerHTML = '<div class="ng-head"><div><h3>Grafik &amp; Visualisasi</h3><p class="muted">Tambahkan visual yang akan muncul bersama teks soal.</p></div><label class="ng-field ng-mode-field"><span>Visualisasi soal</span><select class="input" data-ng-mode><option value="off">Tanpa grafik</option><option value="on">Tambahkan grafik</option></select></label></div>'
       + '<div class="ng-actions"><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="enable">+ Tambah grafik</button><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="delete">Hapus grafik</button><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="reset">Reset grafik</button></div>'
-      + '<div data-ng-config hidden><label class="ng-field"><span>Jenis visualisasi</span><select class="input" data-ng-type><option value="bar">Grafik batang</option><option value="line">Grafik garis</option><option value="pie">Diagram lingkaran</option><option value="fungsi-linear">Grafik fungsi linear</option><option value="fungsi-kuadrat">Grafik fungsi kuadrat</option><option value="fungsi-eksponen">Grafik fungsi eksponen</option><option value="fungsi-lainnya">Grafik fungsi lainnya</option><option value="koordinat">Grafik koordinat Kartesius</option><option value="pertidaksamaan">Grafik pertidaksamaan</option><option value="bangun-datar">Bangun datar parametrik 2D</option><option value="geometry-2d">Kanvas geometri 2D bebas</option><option value="bangun-ruang">Bangun ruang 3D</option></select></label>'
+      + '<div data-ng-config hidden><label class="ng-field"><span>Jenis visualisasi</span><select class="input" data-ng-type><option value="bar">Grafik batang</option><option value="line">Grafik garis</option><option value="pie">Diagram lingkaran</option><option value="fungsi-linear">Grafik fungsi linear</option><option value="fungsi-kuadrat">Grafik fungsi kuadrat</option><option value="fungsi-eksponen">Grafik fungsi eksponen</option><option value="fungsi-lainnya">Grafik fungsi lainnya</option><option value="fungsi-gabungan">Grafik fungsi gabungan (beberapa kurva)</option><option value="koordinat">Grafik koordinat Kartesius</option><option value="pertidaksamaan">Grafik pertidaksamaan</option><option value="bangun-datar">Bangun datar parametrik 2D</option><option value="geometry-2d">Kanvas geometri 2D bebas</option><option value="bangun-ruang">Bangun ruang 3D</option></select></label>'
       + '<div class="ng-editor-layout"><div class="ng-editor-fields" id="ng-controls"></div><div class="ng-preview-wrap"><div class="ng-preview-heading">Pratinjau siswa</div><div id="ng-preview" class="ng-preview"><p class="ng-empty">Belum ada grafik.</p></div></div></div></div>';
     editorMode = 'off'; draft = null;
     editorRoot.addEventListener('change', function (e) {
