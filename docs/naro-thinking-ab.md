@@ -42,3 +42,16 @@ Use a fixed question set covering arithmetic, algebra, geometry, word problems, 
 5. latency and Neurons consumed.
 
 Thinking-on is an experiment, not the production default. Keep thinking disabled unless a larger, repeatable benchmark demonstrates enough accuracy gain to justify added latency and usage.
+
+
+## Isolated Cloudflare preview
+
+The branch includes `worker/test-preview.js`, deployed as a separate Worker named `naro-test`:
+
+- Preview UI: https://naro-test.nalarine.workers.dev/
+- Runtime self-tests: https://naro-test.nalarine.workers.dev/api/self-test
+- Health: https://naro-test.nalarine.workers.dev/api/health
+
+The preview uses a separate KV namespace (`naro-test-isolated-usage`) and its own Worker bindings. It does not share the production Worker's KV namespace or modify the production Worker named `id`.
+
+The preview page signs in directly with Supabase Auth and holds the access token only in page memory. Only accounts present in `admin_users` can call the tutor route. Do not paste account credentials or access tokens into chat. The self-test endpoint uses stubbed model calls to exercise verifier logic; the UI's tutor test performs real Workers AI calls.
