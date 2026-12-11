@@ -57,3 +57,10 @@ The existing `admin_users` check remains in place. A non-admin is admitted by th
 - `wrangler.jsonc`: daily limits and empty pilot allowlist.
 - `js/naro-ai.js`: quota status and reset display.
 - `index.html`: cache-bust for the updated NARO script.
+
+
+## Math response checking
+
+NARO uses one Workers AI inference per student message. Thinking is disabled. The primary system prompt asks Gemma to check arithmetic, signs, algebraic steps, substitutions, units, and whether the conclusion answers the question during the same response generation.
+
+There is no second AI verification pass and no comparison mode. This reduces latency and Neurons usage, but the self-check is not independent or formally proven. The model can still make mistakes; do not label an answer as independently verified. A separate deterministic symbolic-math checker would be needed for stronger verification without another AI inference.

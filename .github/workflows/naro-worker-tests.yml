@@ -1,0 +1,26 @@
+name: NARO Worker Tests
+
+on:
+  push:
+    paths:
+      - "worker/**"
+      - ".github/workflows/naro-worker-tests.yml"
+  pull_request:
+    paths:
+      - "worker/**"
+      - ".github/workflows/naro-worker-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check verifier syntax
+        run: node --check worker/naro-verification.js
+      - name: Run NARO tests
+        run: npm test --prefix worker

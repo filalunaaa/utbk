@@ -292,12 +292,20 @@ async function naroTutor(request, env) {
       temperature: 0.25,
       chat_template_kwargs: { enable_thinking: false }
     });
-    const answer = extractNaroAnswer(result);
-    if (!answer) {
+    const draftAnswer = extractNaroAnswer(result);
+    if (!draftAnswer) {
       console.error("NARO AI returned an empty or unsupported response shape.");
       return naroJson({ error: "NARO AI belum menghasilkan jawaban. Coba lagi." }, 502, corsHeaders);
     }
-    return naroJson({ answer, model: NARO_MODEL, mode, usage: reservation.usage }, 200, corsHeaders);
+
+    // One student message triggers exactly one Workers AI inference.
+    // Arithmetic and step checks are requested in the same answer prompt.
+    return naroJson({
+      answer: draftAnswer,
+      model: NARO_MODEL,
+      mode,
+      usage: reservation.usage
+    }, 200, corsHeaders);
   } catch (error) {
     console.error("NARO AI request failed:", error?.name || "Error");
     return naroJson({ error: "NARO AI sedang mengalami kendala. Coba beberapa saat lagi." }, 502, corsHeaders);
