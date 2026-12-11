@@ -8,11 +8,6 @@ import {
   runNaroModel,
   sanitizeNaroTutorContext
 } from "./naro-core.js";
-import {
-  compareNaroThinking,
-  shouldVerifyNaroMath,
-  verifyNaroAnswer
-} from "./naro-verification.js";
 import { handleWhatsAppWebhook } from "./whatsapp.js";
 import { reserveNaroUsage } from "./naro-usage.js";
 
@@ -266,10 +261,6 @@ async function naroTutor(request, env) {
     const context = sanitizeNaroTutorContext(body?.context);
     const mode = ["hint", "explain", "check"].includes(body?.mode) ? body.mode : "hint";
 
-    if (body.compareThinking === true && !isAdmin) {
-      return naroJson({ error: "Perbandingan thinking hanya tersedia untuk admin." }, 403, corsHeaders);
-    }
-
     const reservation = await reserveNaroUsage(env, { userId: user.id, isAdmin });
     if (!reservation.allowed) {
       return naroJson(
@@ -296,24 +287,6 @@ async function naroTutor(request, env) {
       { role: "user", content: userContent }
     ];
 
-    if (body.compareThinking === true) {
-      const comparison = await compareNaroThinking(runNaroModel, {
-        env,
-        messages,
-        options: {
-          max_completion_tokens: 1800,
-          temperature: 0.25,
-          seed: 20261211
-        }
-      });
-      return naroJson({
-        comparison: true,
-        model: NARO_MODEL,
-        mode,
-        variants: comparison
-      }, 200, corsHeaders);
-    }
-
     const result = await runNaroModel(env, messages, {
       max_completion_tokens: 1800,
       temperature: 0.25,
@@ -325,31 +298,13 @@ async function naroTutor(request, env) {
       return naroJson({ error: "NARO AI belum menghasilkan jawaban. Coba lagi." }, 502, corsHeaders);
     }
 
-    let answer = draftAnswer;
-    let verificationStatus = "not_needed";
-    if (env.NARO_MATH_VERIFY_ENABLED !== "false" && shouldVerifyNaroMath(context, message)) {
-      try {
-        const verification = await verifyNaroAnswer(runNaroModel, {
-          env,
-          mode,
-          context,
-          message,
-          draftAnswer
-        });
-        answer = verification.answer || draftAnswer;
-        verificationStatus = verification.status;
-      } catch (error) {
-        verificationStatus = "unverified";
-        console.error("NARO math verification failed:", error?.name || "Error");
-      }
-    }
-
+    // One student message triggers exactly one Workers AI inference.
+    // Arithmetic and step checks are requested in the same answer prompt.
     return naroJson({
-      answer,
+      answer: draftAnswer,
       model: NARO_MODEL,
       mode,
-      usage: reservation.usage,
-      verification: verificationStatus
+      usage: reservation.usage
     }, 200, corsHeaders);
   } catch (error) {
     console.error("NARO AI request failed:", error?.name || "Error");
