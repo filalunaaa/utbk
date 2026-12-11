@@ -2,8 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as verification from "./naro-verification.js";
 
-const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-
 test("detects math subject contexts for verification", () => {
   assert.equal(verification.shouldVerifyNaroMath({ mataPelajaran: "Pengetahuan Kuantitatif" }, ""), true);
   assert.equal(verification.shouldVerifyNaroMath({ mataPelajaran: "Penalaran Matematika" }, ""), true);
@@ -48,7 +46,6 @@ test("verification uses the configured model with thinking disabled and returns 
 
   const result = await verification.verifyNaroAnswer(runModel, {
     env: {},
-    model: MODEL,
     mode: "explain",
     context: { mataPelajaran: "PK", pertanyaan: "2 + 2 = ?" },
     message: "Tolong jelaskan.",
@@ -58,6 +55,19 @@ test("verification uses the configured model with thinking disabled and returns 
   assert.equal(captured.options.chat_template_kwargs.enable_thinking, false);
   assert.equal(result.answer, "Draft.");
   assert.equal(result.status, "verified");
+});
+
+test("verification uses an explicitly corrected answer when a definite error is found", async () => {
+  const runModel = async () => ({ response: "CORRECTED:\\nJawaban benar adalah 42." });
+  const result = await verification.verifyNaroAnswer(runModel, {
+    env: {},
+    mode: "explain",
+    context: {},
+    message: "Hitung 6 x 7.",
+    draftAnswer: "Jawabannya 41."
+  });
+
+  assert.deepEqual(result, { answer: "Jawaban benar adalah 42.", status: "corrected" });
 });
 
 test("verification keeps the draft when the review returns no usable answer", async () => {
@@ -71,7 +81,7 @@ test("verification keeps the draft when the review returns no usable answer", as
     draftAnswer: "Draft asli."
   });
 
-  assert.deepEqual(result, { answer: "Draft asli.", status: "unavailable" });
+  assert.deepEqual(result, { answer: "Draft asli.", status: "unverified" });
 });
 
 test("thinking comparison uses identical prompts and toggles only thinking", async () => {
