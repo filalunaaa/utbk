@@ -183,17 +183,30 @@
     }
     if (g.jenis === 'bangun_ruang') {
       var bentuk = String(g.bentuk || '');
-      var bentukValid = ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas','tabung','kerucut','bola'];
+      var bentukValid = ['kubus','balok','prisma_segitiga','prisma_segi_lima','prisma_segi_enam','prisma_segi_tujuh','prisma_segi_delapan','prisma_segi_sepuluh','prisma_segi_duabelas','limas_segitiga','limas_segiempat','limas_segi_lima','limas_segi_enam','limas_segi_tujuh','limas_segi_delapan','limas_segi_sepuluh','limas_segi_duabelas','tabung','kerucut','bola','komposit'];
       if (bentukValid.indexOf(bentuk) < 0) return 'Pilih jenis bangun ruang yang tersedia.';
-      var keys = bentuk === 'kubus' ? ['sisi'] :
-        bentuk === 'balok' ? ['panjang', 'lebar', 'tinggi'] :
-        bentuk === 'prisma_segitiga' ? ['alas', 'tinggiAlas', 'panjangPrisma'] :
-        bentuk === 'limas_segiempat' ? ['panjangAlas', 'lebarAlas', 'tinggi'] :
-        bentuk === 'limas_segitiga' ? ['jariJari','tinggi'] :
-        (bentuk === 'tabung' || bentuk === 'kerucut') ? ['jariJari', 'tinggi'] :
-        bentuk.indexOf('prisma_segi_')===0 ? ['jariJari','tinggi','panjangPrisma'] :
-        bentuk.indexOf('limas_segi_')===0 && bentuk!=='limas_segiempat' ? ['jariJari','tinggi'] : ['jariJari'];
-      if (keys.some(function (key) { return !Number.isFinite(Number(g[key])) || Number(g[key]) <= 0 || Number(g[key]) > 10000; })) return 'Semua ukuran bangun ruang harus berupa angka lebih dari 0 dan maksimal 10.000.';
+      if (bentuk === 'komposit') {
+        if (!Array.isArray(g.komponen3D) || !g.komponen3D.length || g.komponen3D.length > 40) return 'Model gabungan membutuhkan 1–40 komponen 3D.';
+        var allowedParts = ['bola','tabung','kerucut','balok'];
+        for (var ci=0; ci<g.komponen3D.length; ci++) {
+          var part=g.komponen3D[ci];
+          if (!part || allowedParts.indexOf(part.bentuk)<0) return 'Setiap komponen harus berupa bola, tabung, kerucut, atau balok.';
+          if (!Array.isArray(part.posisi)||part.posisi.length!==3||!part.posisi.every(function(v){return Number.isFinite(Number(v))&&Math.abs(Number(v))<=10000;})) return 'Posisi komponen harus memiliki koordinat X, Y, Z yang valid.';
+          if (!Array.isArray(part.skala)||part.skala.length!==3||!part.skala.every(function(v){return Number.isFinite(Number(v))&&Number(v)>0&&Number(v)<=1000;})) return 'Skala X, Y, Z setiap komponen harus lebih dari 0 dan maksimal 1.000.';
+          if (part.rotasi!=null&&(!Array.isArray(part.rotasi)||part.rotasi.length!==3||!part.rotasi.every(function(v){return Number.isFinite(Number(v))&&Math.abs(Number(v))<=3600;}))) return 'Rotasi komponen harus berupa tiga sudut yang valid.';
+          if (part.warna!=null&&!validSolidColor(part.warna)) return 'Warna komponen tidak valid.';
+        }
+      } else {
+        var keys = bentuk === 'kubus' ? ['sisi'] :
+          bentuk === 'balok' ? ['panjang', 'lebar', 'tinggi'] :
+          bentuk === 'prisma_segitiga' ? ['alas', 'tinggiAlas', 'panjangPrisma'] :
+          bentuk === 'limas_segiempat' ? ['panjangAlas', 'lebarAlas', 'tinggi'] :
+          bentuk === 'limas_segitiga' ? ['jariJari','tinggi'] :
+          (bentuk === 'tabung' || bentuk === 'kerucut') ? ['jariJari', 'tinggi'] :
+          bentuk.indexOf('prisma_segi_')===0 ? ['jariJari','tinggi','panjangPrisma'] :
+          bentuk.indexOf('limas_segi_')===0 && bentuk!=='limas_segiempat' ? ['jariJari','tinggi'] : ['jariJari'];
+        if (keys.some(function (key) { return !Number.isFinite(Number(g[key])) || Number(g[key]) <= 0 || Number(g[key]) > 10000; })) return 'Semua ukuran bangun ruang harus berupa angka lebih dari 0 dan maksimal 10.000.';
+      }
       if(g.warnaRusuk&&Object.keys(g.warnaRusuk).some(function(key){return !/^\d+$/.test(key)||!validSolidColor(g.warnaRusuk[key]);}))return 'Warna rusuk tidak valid.';
       if(g.warnaSisi&&Object.keys(g.warnaSisi).some(function(key){return !/^\d+$/.test(key)||!validSolidColor(g.warnaSisi[key]);}))return 'Warna bidang tidak valid.';
       if(g.opasitasSisi&&Object.keys(g.opasitasSisi).some(function(key){return !/^\d+$/.test(key)||!validSolidOpacity(g.opasitasSisi[key]);}))return 'Opasitas bidang harus antara 0% dan 100%.';
@@ -247,7 +260,26 @@
   function solidGeometry(g) {
     var v=[],edges=[],faces=[],i,n=40,b=g.bentuk;
     function edge(a,c){edges.push([a,c]);}
-    if(b==='kubus'||b==='balok'){
+    if(b==='komposit'){
+      var faceColors=[],edgeColors=[],parts=Array.isArray(g.komponen3D)?g.komponen3D:[];
+      parts.forEach(function(part){
+        var child={bentuk:part.bentuk,isCompositePart:true,sisi:1,panjang:1,lebar:1,tinggi:1,jariJari:1};
+        var shape=solidGeometry(child),offset=v.length,position=part.posisi||[0,0,0],scale=part.skala||[1,1,1],rotation=part.rotasi||[0,0,0];
+        var rx=Number(rotation[0]||0)*Math.PI/180,ry=Number(rotation[1]||0)*Math.PI/180,rz=Number(rotation[2]||0)*Math.PI/180;
+        var cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);
+        function transform(point){
+          var x=point[0]*Number(scale[0]),y=point[1]*Number(scale[1]),z=point[2]*Number(scale[2]);
+          var y1=y*cx-z*sx,z1=y*sx+z*cx;
+          var x2=x*cy+z1*sy,z2=-x*sy+z1*cy;
+          var x3=x2*cz-y1*sz,y3=x2*sz+y1*cz;
+          return [x3+Number(position[0]),y3+Number(position[1]),z2+Number(position[2])];
+        }
+        shape.vertices.forEach(function(point){v.push(transform(point));});
+        shape.edges.forEach(function(item){edges.push([item[0]+offset,item[1]+offset]);edgeColors.push(part.warna||'#6b6258');});
+        shape.faces.forEach(function(face){faces.push(face.map(function(index){return index+offset;}));faceColors.push(part.warna||'#a59a8a');});
+      });
+      return {vertices:v,edges:edges,faces:faces,faceColors:faceColors,edgeColors:edgeColors};
+    }else if(b==='kubus'||b==='balok'){
       var p=b==='kubus'?Number(g.sisi):Number(g.panjang),l=b==='kubus'?Number(g.sisi):Number(g.lebar),t=b==='kubus'?Number(g.sisi):Number(g.tinggi);
       v=[[-p/2,-l/2,0],[p/2,-l/2,0],[p/2,l/2,0],[-p/2,l/2,0],[-p/2,-l/2,t],[p/2,-l/2,t],[p/2,l/2,t],[-p/2,l/2,t]];
       [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(e){edge(e[0],e[1]);});
@@ -290,8 +322,11 @@
       for(var il=0;il<=lat;il++){var phi=-Math.PI/2+Math.PI*il/lat;for(var jl=0;jl<lon;jl++){var theta=2*Math.PI*jl/lon;v.push([rb*Math.cos(phi)*Math.cos(theta),rb*Math.cos(phi)*Math.sin(theta),rb*Math.sin(phi)]);}}
       for(var row=0;row<=lat;row++)for(var col=0;col<lon;col++){
         var idx=row*lon+col,next=row*lon+(col+1)%lon;
-        if(row<lat){edge(idx,(row+1)*lon+col);if(col%4===0)faces.push([idx,next,(row+1)*lon+(col+1)%lon,(row+1)*lon+col]);}
-        if(row>0)edge(idx,next);
+        if(row<lat){
+          if(!g.isCompositePart||col%4===0)edge(idx,(row+1)*lon+col);
+          if(g.isCompositePart||col%4===0)faces.push([idx,next,(row+1)*lon+(col+1)%lon,(row+1)*lon+col]);
+        }
+        if(row>0&&(!g.isCompositePart||row%3===0))edge(idx,next);
       }
     }
     return {vertices:v,edges:edges,faces:faces};
@@ -380,10 +415,12 @@
     return rounded.toLocaleString('id-ID',{maximumFractionDigits:2});
   }
   function solidEdgeLabel(g, edge, index, names){
+    if(g.bentuk==='komposit')return 'Rusuk komponen '+(index+1);
     if(['tabung','kerucut','bola'].indexOf(g.bentuk)>=0)return 'Garis lengkung '+(index+1);
     return String(names[edge[0]]||('?'+edge[0]))+String(names[edge[1]]||('?'+edge[1]));
   }
   function solidFaceLabel(g, face, index, names){
+    if(g.bentuk==='komposit')return 'Bidang komponen '+(index+1);
     if(g.bentuk==='bola')return 'Bagian permukaan '+(index+1);
     if(g.bentuk==='tabung')return index===40?'Alas bawah':index===41?'Alas atas':'Bidang lengkung '+(index+1);
     if(g.bentuk==='kerucut')return index===40?'Alas lingkaran':'Bidang lengkung '+(index+1);
@@ -407,6 +444,7 @@
   }
   function solidCaption(g){
     var labels={kubus:'Kubus',balok:'Balok',prisma_segitiga:'Prisma segitiga',prisma_segi_lima:'Prisma segi lima',prisma_segi_enam:'Prisma segi enam',prisma_segi_tujuh:'Prisma segi tujuh',prisma_segi_delapan:'Prisma segi delapan',prisma_segi_sepuluh:'Prisma segi sepuluh',prisma_segi_duabelas:'Prisma segi dua belas',limas_segitiga:'Limas segitiga',limas_segiempat:'Limas segiempat',limas_segi_lima:'Limas segi lima',limas_segi_enam:'Limas segi enam',limas_segi_tujuh:'Limas segi tujuh',limas_segi_delapan:'Limas segi delapan',limas_segi_sepuluh:'Limas segi sepuluh',limas_segi_duabelas:'Limas segi dua belas',tabung:'Tabung',kerucut:'Kerucut',bola:'Bola'},b=g.bentuk,d=[];
+    if(b==='komposit')return (g.labelModel||'Model 3D gabungan')+' · '+(Array.isArray(g.komponen3D)?g.komponen3D.length:0)+' komponen geometri';
     if(b==='kubus')d.push('s = '+g.sisi);
     if(b==='balok')d.push('p = '+g.panjang,'l = '+g.lebar,'t = '+g.tinggi);
     if(b==='prisma_segitiga')d.push('alas = '+g.alas,'tinggi segitiga = '+g.tinggiAlas,'panjang = '+g.panjangPrisma);
@@ -518,6 +556,7 @@
     }
     function netShapeData(){
       var data={polygons:[],circles:[],parents:[],message:'',unfoldable:true},b=g.bentuk;
+      if(b==='komposit'){data.unfoldable=false;data.message='Model gabungan terdiri dari beberapa bangun ruang; jaring-jaring tunggal tidak berlaku. Gunakan tampilan 3D atau proyeksi.';return data;}
       function addPolygon(points,kind,faceIndex,vertexIndices,parentInfo){
         var sourceFace=vertexIndices&&faceIndex!=null&&faceIndex>=0?(viewGeo.faceSourceIndices[faceIndex]==null?faceIndex:viewGeo.faceSourceIndices[faceIndex]):-1;
         data.polygons.push({points:points,kind:kind||'side',faceIndex:faceIndex==null?-1:faceIndex,sourceFaceIndex:sourceFace,vertexIndices:vertexIndices||null,parentInfo:parentInfo||null});
@@ -644,14 +683,14 @@
         if(item.points.length<3||(item.source>=0&&hidden.indexOf(item.source)>=0))return;
         ctx.beginPath();ctx.moveTo(item.points[0].x,item.points[0].y);for(var i=1;i<item.points.length;i++)ctx.lineTo(item.points[i].x,item.points[i].y);ctx.closePath();
         var cutColor=g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b';
-        var fill=item.source<0?cutColor:(g.warnaSisi&&validSolidColor(g.warnaSisi[item.source])?g.warnaSisi[item.source]:'#bfdbfe');
-        var opacity=item.source<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.source])?Number(g.opasitasSisi[item.source]):34);
+        var fill=item.source<0?cutColor:(g.warnaSisi&&validSolidColor(g.warnaSisi[item.source])?g.warnaSisi[item.source]:(geo.faceColors&&validSolidColor(geo.faceColors[item.source])?geo.faceColors[item.source]:'#bfdbfe'));
+        var opacity=item.source<0?100:(g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.source])?Number(g.opasitasSisi[item.source]):(geo.faceColors&&geo.faceColors[item.source]?100:34));
         ctx.fillStyle=solidColorWithOpacity(fill,opacity);ctx.fill();
         if(item.source<0||item.source===netViewState.selectedSourceFace){ctx.strokeStyle=item.source<0?cutColor:'#f59e0b';ctx.lineWidth=item.source<0?2:2.5;ctx.stroke();}
       });
       viewGeo.edges.forEach(function(edge,index){
         var a=pt(edge[0]),b=pt(edge[1]),source=viewGeo.edgeSourceIndices[index];
-        ctx.beginPath();ctx.strokeStyle=source<0?(g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b'):(g.warnaRusuk&&validSolidColor(g.warnaRusuk[source])?g.warnaRusuk[source]:'#2456a6');
+        ctx.beginPath();ctx.strokeStyle=source<0?(g.potongan&&validSolidColor(g.potongan.warna)?g.potongan.warna:'#f59e0b'):(g.warnaRusuk&&validSolidColor(g.warnaRusuk[source])?g.warnaRusuk[source]:(geo.edgeColors&&validSolidColor(geo.edgeColors[source])?geo.edgeColors[source]:'#2456a6'));
         var edgeSelected=source>=0&&source===netViewState.selectedSourceEdge;
         ctx.strokeStyle=edgeSelected?'#f59e0b':ctx.strokeStyle;ctx.lineWidth=edgeSelected?2.8:(source<0?2:1.7);
         ctx.setLineDash((a.d+b.d)/2<0?[5,4]:[]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
@@ -1226,7 +1265,7 @@
       faceItems.sort(function(a,b){return a.depth-b.depth;}).forEach(function(item,index){
         var poly=item.points;if(poly.length<3)return;
         ctx.beginPath();ctx.moveTo(poly[0].x,poly[0].y);for(var q=1;q<poly.length;q++)ctx.lineTo(poly[q].x,poly[q].y);ctx.closePath();
-        var customColor=item.faceIndex>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[item.faceIndex])?g.warnaSisi[item.faceIndex]:null;
+        var customColor=item.faceIndex>=0&&g.warnaSisi&&validSolidColor(g.warnaSisi[item.faceIndex])?g.warnaSisi[item.faceIndex]:(item.faceIndex>=0&&geo.faceColors&&validSolidColor(geo.faceColors[item.faceIndex])?geo.faceColors[item.faceIndex]:null);
         var customOpacity=item.faceIndex>=0&&g.opasitasSisi&&validSolidOpacity(g.opasitasSisi[item.faceIndex])?Number(g.opasitasSisi[item.faceIndex]):100;
         ctx.fillStyle=item.faceIndex<0?cutColor:(customColor?solidColorWithOpacity(customColor,customOpacity):(g.bentuk==='bola'?'rgba(59,130,246,0.07)':'rgba(37,99,235,'+(.055+(index%3)*.025)+')'));
         ctx.fill();
@@ -1247,7 +1286,7 @@
         var originalA=geo.vertices[edge[0]],originalB=geo.vertices[edge[1]],clipped=clipEdge(originalA,originalB);
         if(!clipped)return;
         var a=projectLocal(clipped[0]),b=projectLocal(clipped[1]),depth=(a.z+b.z)/2;
-        ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:'#2456a6';
+        ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:(geo.edgeColors&&validSolidColor(geo.edgeColors[edgeIndex])?geo.edgeColors[edgeIndex]:'#2456a6');
         ctx.lineWidth=1.8;ctx.setLineDash(depth<0?[6,5]:[]);
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
       });
