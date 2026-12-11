@@ -8160,7 +8160,8 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     display: none !important;
   }
 
-  .naro-sidebar-toggle:not([hidden]) {
+  #naro-sidebar-toggle:not([hidden]) {
+    display: inline-flex !important;
     position: fixed !important;
     right: 16px;
     bottom: max(16px, env(safe-area-inset-bottom));
