@@ -67,6 +67,7 @@
       panel.setAttribute("aria-hidden", "true");
       workspace?.classList.remove("has-naro");
       document.body.classList.remove("naro-sidebar-open", "naro-mobile-chat-open");
+      document.documentElement.classList.remove("naro-sidebar-open", "naro-mobile-chat-open");
       if (toggle) toggle.hidden = true;
       return;
     }
@@ -83,6 +84,7 @@
     workspace?.classList.toggle("has-naro", desktop && sidebarOpen);
     document.body.classList.toggle("naro-sidebar-open", desktop && sidebarOpen);
     document.body.classList.toggle("naro-mobile-chat-open", mobileOpen);
+    document.documentElement.classList.toggle("naro-mobile-chat-open", mobileOpen);
 
     if (toggle) {
       toggle.hidden = false;
@@ -1656,10 +1658,12 @@
           }
         }
       }
-      if (saved) {
-        const position = applyNaroFabPosition(saved.left, saved.top);
-        if (position) localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(position));
-      }
+      const defaultLeft = Math.max(10, window.innerWidth - NARO_FAB_SIZE - 18);
+      const defaultTop = Math.max(10, window.innerHeight - NARO_FAB_SIZE - 18);
+      const position = saved
+        ? applyNaroFabPosition(saved.left, saved.top)
+        : applyNaroFabPosition(defaultLeft, defaultTop);
+      if (position && saved) localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(position));
     } catch {}
   }
 
