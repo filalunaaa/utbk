@@ -11,69 +11,168 @@ const PREVIEW_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NARO — Preview Tester</title>
+<meta name="theme-color" content="#ffffff">
+<title>NARO — Tutor Belajar</title>
 <style>
-:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7f9;color:#172033}
-*{box-sizing:border-box}body{margin:0;padding:28px 16px}.shell{max-width:860px;margin:0 auto}.card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin:14px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:#526078;text-transform:uppercase}h1{font-size:26px;margin:8px 0}p{line-height:1.5;color:#526078}.note{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;font-size:13px}label{display:block;font-size:13px;font-weight:650;margin:14px 0 6px}input,textarea,select{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:#172033}textarea{min-height:120px;resize:vertical}button{border:0;border-radius:10px;padding:11px 16px;background:#1f2937;color:white;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#e5e7eb;color:#172033}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}.check input{width:auto}pre{white-space:pre-wrap;word-break:break-word;background:#0b1220;color:#e5e7eb;padding:16px;border-radius:12px;min-height:80px;overflow:auto}.status{font-size:13px;color:#475569}.hidden{display:none}@media(max-width:600px){body{padding:14px 10px}.card{padding:16px}}
+:root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:#172033}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f8fafc}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.shell{min-height:100vh;max-width:900px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8ebf0;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px}
+.brandmark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#fef3c7;color:#92400e;font-size:20px}
+.brandname{font-weight:750;font-size:17px;letter-spacing:-.02em}
+.branddesc{color:#788397;font-size:12px;margin-top:2px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.pill{font-size:11px;font-weight:650;color:#64748b;background:#f1f5f9;border-radius:999px;padding:6px 10px}
+.text-button{border:0;background:transparent;color:#64748b;padding:8px 10px;border-radius:9px;font-size:13px}
+.text-button:hover{background:#f1f5f9;color:#172033}
+.main{flex:1;display:flex;flex-direction:column;min-height:0}
+.login-wrap{width:100%;max-width:430px;margin:auto;padding:24px 0}
+.login-card{background:#fff;border:1px solid #e7eaf0;border-radius:18px;padding:26px;box-shadow:0 8px 32px rgba(15,23,42,.04)}
+.login-card h1{font-size:23px;letter-spacing:-.03em;margin:0 0 8px}
+.login-card p{font-size:14px;color:#738096;line-height:1.55;margin:0 0 20px}
+.google-button{width:100%;border:1px solid #d9dee7;background:white;color:#263247;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px}
+.google-button:hover{background:#f8fafc}
+.google-g{font-size:17px;font-weight:800;color:#4285f4}
+.login-divider{display:flex;align-items:center;gap:10px;color:#9aa4b2;font-size:12px;margin:18px 0}
+.login-divider:before,.login-divider:after{content:"";height:1px;background:#edf0f4;flex:1}
+.login-card details summary{font-size:13px;color:#64748b;cursor:pointer;text-align:center;list-style:none}
+.login-card details summary::-webkit-details-marker{display:none}
+.field{width:100%;border:1px solid #dbe1e9;border-radius:10px;padding:11px 12px;margin-top:10px;background:white;color:#172033;font-size:14px;outline:none}
+.field:focus,.composer:focus{border-color:#9aa8bd;box-shadow:0 0 0 3px rgba(148,163,184,.16)}
+.login-submit{width:100%;margin-top:10px;background:#1f2937;color:white;border:0;border-radius:10px;padding:11px;font-size:14px;font-weight:650}
+.status{font-size:12px;color:#64748b;line-height:1.5;margin:12px 0 0;min-height:18px}
+.chat{flex:1;display:flex;flex-direction:column;min-height:0}
+.messages{flex:1;overflow:auto;padding:28px 4px 20px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+.message{display:flex;gap:10px;max-width:88%;align-items:flex-start}
+.message.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;flex:0 0 31px;font-size:16px;background:#fef3c7;color:#92400e}
+.message.user .avatar{background:#e8edf5;color:#43516a;font-size:12px;font-weight:700}
+.bubble{padding:12px 15px;border-radius:15px;background:#fff;border:1px solid #e9edf2;font-size:14px;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;color:#253148}
+.message.user .bubble{background:#eaf0f8;border-color:#eaf0f8;border-top-right-radius:5px}
+.message.assistant .bubble{border-top-left-radius:5px}
+.message-meta{font-size:11px;color:#94a0b1;margin:5px 2px 0}
+.message.user .message-content{display:flex;flex-direction:column;align-items:flex-end}
+.message.assistant .message-content{min-width:0}
+.welcome{color:#7b8798;font-size:12px;padding:0 2px 6px}
+.composer-wrap{padding:12px 0 18px;background:#f8fafc;flex-shrink:0}
+.composer-box{display:flex;align-items:flex-end;gap:10px;border:1px solid #dfe4eb;border-radius:18px;background:white;padding:9px 10px 9px 14px;box-shadow:0 4px 18px rgba(15,23,42,.035)}
+.composer{border:0;outline:0;box-shadow:none!important;resize:none;max-height:130px;min-height:28px;flex:1;padding:4px 0;background:transparent;color:#172033;font-size:14px;line-height:1.5}
+.composer::placeholder{color:#a0a9b7}
+.send{width:36px;height:36px;flex:0 0 36px;border:0;border-radius:12px;background:#1f2937;color:white;display:grid;place-items:center}
+.send:disabled{opacity:.4;cursor:not-allowed}
+.send svg{width:17px;height:17px}
+.composer-hint{font-size:11px;color:#a0a9b7;text-align:center;margin:8px 0 0}
+.typing{display:inline-flex;align-items:center;gap:4px;padding:5px 0}
+.typing i{width:5px;height:5px;border-radius:50%;background:#9aa5b4;animation:pulse 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:600px){.shell{padding:0 12px}.topbar{height:60px}.messages{padding-top:20px}.message{max-width:95%}.bubble{font-size:14px;padding:11px 13px}.login-card{padding:22px}.composer-wrap{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <div class="card">
-    <div class="eyebrow">Nalarine internal test environment</div>
-    <h1>NARO — Preview Tester</h1>
-    <p>Tempat menguji verifikasi jawaban matematika dan membandingkan mode thinking tanpa mengubah Worker produksi.</p>
-    <div class="note">Login dilakukan langsung ke Supabase Auth. Kata sandi dikirim ke Supabase untuk autentikasi, tidak dikirim ke endpoint NARO, dan token sesi hanya disimpan sementara di memori halaman ini. Hanya akun admin Pytago yang dapat menjalankan uji tutor.</div>
-    <p id="health" class="status">Memeriksa status preview…</p>
-  </div>
-
-  <section class="card" id="loginCard">
-    <h2>Login admin</h2>
-    <p>Gunakan metode login yang sama dengan aplikasi utama Nalarine.</p>
-    <div class="row" style="margin-top:12px"><button id="loginGoogle" type="button">Lanjutkan dengan Google</button></div>
-    <p class="status">Untuk akun yang biasanya masuk lewat Google, gunakan tombol di atas. Form email dan kata sandi hanya untuk akun yang memang memiliki kata sandi Supabase.</p>
-    <div class="note">Google OAuth akan kembali ke alamat preview ini. Jika Supabase menolak redirect, tambahkan URL preview ini ke daftar Redirect URLs di Authentication → URL Configuration.</div>
-    <hr style="border:0;border-top:1px solid #e5e7eb;margin:18px 0">
-    <h3>Atau masuk dengan email dan kata sandi Supabase</h3>
-    <label for="email">Email akun Pytago</label>
-    <input id="email" type="email" autocomplete="username" placeholder="admin@email.com">
-    <label for="password">Kata sandi</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi akun">
-    <div class="row" style="margin-top:14px"><button id="login">Masuk ke preview</button></div>
-    <p id="loginStatus" class="status"></p>
-  </section>
-
-  <section class="card hidden" id="testCard">
-    <div class="row"><div><h2>Uji NARO</h2><p id="account" class="status"></p></div><button id="logout" class="secondary" style="flex:0 0 auto">Keluar</button></div>
-    <label for="question">Soal atau instruksi untuk NARO</label>
-    <textarea id="question">Selesaikan persamaan 3(x - 2) = 2x + 5. Tunjukkan langkah dan periksa jawaban dengan substitusi.</textarea>
-    <div class="row">
-      <div><label for="mode">Mode jawaban</label><select id="mode"><option value="explain">Pembahasan lengkap</option><option value="hint">Petunjuk</option><option value="check">Periksa jawaban saya</option></select></div>
-      <div><label for="topic">Topik</label><input id="topic" value="Persamaan Linear"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark">✦</div>
+      <div><div class="brandname">NARO</div><div class="branddesc">Teman belajar Nalarine</div></div>
     </div>
-    <label class="check"><input id="compare" type="checkbox"> Bandingkan thinking aktif vs nonaktif (2 inferensi)</label>
-    <p class="status">Mode biasa akan menghasilkan jawaban lalu menjalankan pemeriksa matematika jika soal terdeteksi sebagai soal matematika. Mode perbandingan hanya membandingkan dua jawaban model dan tidak menjalankan pemeriksa tahap kedua.</p>
-    <div class="row"><button id="run">Jalankan pengujian</button></div>
-    <p id="runStatus" class="status"></p>
-    <label for="output">Hasil pengujian</label>
-    <pre id="output">Belum ada pengujian dijalankan.</pre>
-  </section>
+    <div class="header-actions">
+      <span id="adminPill" class="pill hidden">Preview admin</span>
+      <button id="logout" class="text-button hidden" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="loginView" class="login-wrap">
+      <div class="login-card">
+        <h1>Masuk ke NARO</h1>
+        <p>Gunakan akun admin Nalarine untuk mencoba tutor AI di lingkungan preview.</p>
+        <button id="loginGoogle" class="google-button" type="button"><span class="google-g">G</span> Lanjutkan dengan Google</button>
+        <div class="login-divider">atau email dan password</div>
+        <details>
+          <summary>Masuk dengan password Supabase</summary>
+          <input id="email" class="field" type="email" autocomplete="username" placeholder="Email akun">
+          <input id="password" class="field" type="password" autocomplete="current-password" placeholder="Password Supabase">
+          <button id="login" class="login-submit" type="button">Masuk</button>
+        </details>
+        <p id="loginStatus" class="status"></p>
+      </div>
+    </section>
+
+    <section id="chatView" class="chat hidden">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message assistant">
+          <div class="avatar">✦</div>
+          <div class="message-content">
+            <div class="bubble">Hai! Aku NARO. Ada soal atau materi yang ingin kamu bahas hari ini?</div>
+          </div>
+        </div>
+      </div>
+      <div class="composer-wrap">
+        <form id="chatForm" class="composer-box">
+          <textarea id="question" class="composer" rows="1" placeholder="Tanyakan sesuatu ke NARO…" aria-label="Pesan untuk NARO"></textarea>
+          <button id="send" class="send" type="submit" aria-label="Kirim pesan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </form>
+        <div class="composer-hint">Enter untuk mengirim · Shift + Enter untuk baris baru</div>
+      </div>
+    </section>
+  </main>
 </div>
+
 <script>
 (() => {
   const SUPABASE_URL = "https://umgmagvfbmtjpzprhdnj.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p";
   let accessToken = "";
   let userEmail = "";
+  let busy = false;
   const $ = (id) => document.getElementById(id);
   const setText = (id, value) => { $(id).textContent = String(value || ""); };
 
   function showLoggedIn(email, token) {
     accessToken = token;
     userEmail = email || "akun Pytago";
-    $("loginCard").classList.add("hidden");
-    $("testCard").classList.remove("hidden");
-    setText("account", "Login sebagai " + userEmail + " · token hanya disimpan sementara di halaman ini.");
+    $("loginView").classList.add("hidden");
+    $("chatView").classList.remove("hidden");
+    $("logout").classList.remove("hidden");
+    $("adminPill").classList.remove("hidden");
+  }
+
+  function showMessage(role, text, meta = "") {
+    const row = document.createElement("div");
+    row.className = "message " + role;
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "assistant" ? "✦" : "K";
+    const content = document.createElement("div");
+    content.className = "message-content";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+    content.appendChild(bubble);
+    if (meta) {
+      const footer = document.createElement("div");
+      footer.className = "message-meta";
+      footer.textContent = meta;
+      content.appendChild(footer);
+    }
+    row.append(avatar, content);
+    $("messages").appendChild(row);
+    $("messages").scrollTop = $("messages").scrollHeight;
+    return {row, bubble, content};
+  }
+
+  function showTyping() {
+    const item = showMessage("assistant", "");
+    item.bubble.innerHTML = '<span class="typing" aria-label="NARO sedang mengetik"><i></i><i></i><i></i></span>';
+    return item.row;
   }
 
   async function handleOAuthCallback() {
@@ -90,15 +189,14 @@ const PREVIEW_HTML = `<!doctype html>
       setText("loginStatus", "Google tidak mengembalikan sesi Supabase. Silakan coba lagi.");
       return;
     }
-    setText("loginStatus", "Memeriksa sesi Google melalui Supabase…");
+    setText("loginStatus", "Memeriksa sesi…");
     try {
       const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
-        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token }
+        headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + token}
       });
       const user = await response.json();
       if (!response.ok || !user?.id) throw new Error(user.message || "Sesi Google tidak dapat diverifikasi.");
       showLoggedIn(user.email, token);
-      setText("loginStatus", "");
     } catch (error) {
       setText("loginStatus", error.message || "Sesi Google tidak valid.");
     }
@@ -110,33 +208,22 @@ const PREVIEW_HTML = `<!doctype html>
     window.location.assign(url);
   });
 
-  handleOAuthCallback();
-
-  fetch("/api/health").then(r => r.json()).then(data => {
-    setText("health", "Preview aktif · " + data.worker + " · " + data.model + " · verifier " + (data.mathVerification ? "aktif" : "nonaktif"));
-  }).catch(() => setText("health", "Status preview belum bisa dibaca."));
-
   $("login").addEventListener("click", async () => {
     const email = $("email").value.trim();
     const password = $("password").value;
-    if (!email || !password) { setText("loginStatus", "Masukkan email dan kata sandi."); return; }
+    if (!email || !password) { setText("loginStatus", "Masukkan email dan password."); return; }
     $("login").disabled = true;
-    setText("loginStatus", "Mengautentikasi melalui Supabase…");
+    setText("loginStatus", "Memeriksa akun…");
     try {
       const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
         method: "POST",
-        headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
+        headers: {"apikey": SUPABASE_KEY, "Content-Type": "application/json"},
+        body: JSON.stringify({email, password})
       });
       const result = await response.json();
       $("password").value = "";
-      if (!response.ok || !result.access_token) throw new Error(result.msg || result.message || result.error_description || "Login Supabase gagal.");
-      accessToken = result.access_token;
-      userEmail = result.user?.email || email;
-      $("loginCard").classList.add("hidden");
-      $("testCard").classList.remove("hidden");
-      setText("account", "Login sebagai " + userEmail + " · token hanya disimpan sementara di halaman ini.");
-      setText("loginStatus", "");
+      if (!response.ok || !result.access_token) throw new Error(result.msg || result.message || result.error_description || "Login gagal.");
+      showLoggedIn(result.user?.email || email, result.access_token);
     } catch (error) {
       setText("loginStatus", error.message || "Tidak dapat login.");
     } finally {
@@ -147,53 +234,76 @@ const PREVIEW_HTML = `<!doctype html>
   $("logout").addEventListener("click", () => {
     accessToken = "";
     userEmail = "";
-    $("testCard").classList.add("hidden");
-    $("loginCard").classList.remove("hidden");
-    $("email").value = "";
-    $("password").value = "";
-    setText("account", "");
-    setText("runStatus", "");
-    setText("output", "Sesi preview telah dihapus dari memori halaman.");
+    $("chatView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    $("logout").classList.add("hidden");
+    $("adminPill").classList.add("hidden");
+    setText("loginStatus", "");
   });
 
-  $("run").addEventListener("click", async () => {
-    if (!accessToken) { setText("runStatus", "Login admin terlebih dahulu."); return; }
-    const message = $("question").value.trim();
-    if (message.length < 2) { setText("runStatus", "Isi pertanyaan minimal 2 karakter."); return; }
-    const compareThinking = $("compare").checked;
-    $("run").disabled = true;
-    setText("runStatus", compareThinking ? "Menjalankan dua varian Gemma…" : "Menjalankan jawaban dan pemeriksa matematika…");
-    setText("output", "Sedang memproses…");
+  async function sendMessage(text) {
+    if (busy || !accessToken || !text.trim()) return;
+    const message = text.trim();
+    busy = true;
+    $("send").disabled = true;
+    showMessage("user", message);
+    $("question").value = "";
+    $("question").style.height = "auto";
+    const typing = showTyping();
     try {
       const response = await fetch("/api/ai/tutor", {
         method: "POST",
-        headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+        headers: {"Authorization": "Bearer " + accessToken, "Content-Type": "application/json"},
         body: JSON.stringify({
           message,
-          mode: $("mode").value,
+          mode: "explain",
           context: {
             mataPelajaran: "Pengetahuan Kuantitatif",
-            topik: $("topic").value.trim(),
+            topik: "Latihan matematika",
             pertanyaan: message
-          },
-          ...(compareThinking ? { compareThinking: true } : {})
+          }
         })
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Request NARO gagal dengan HTTP " + response.status);
-      setText("output", JSON.stringify(result, null, 2));
-      setText("runStatus", "Selesai · HTTP " + response.status);
+      typing.remove();
+      if (!response.ok) throw new Error(result.error || "NARO belum bisa menjawab. Coba lagi.");
+      const answer = typeof result.answer === "string" ? result.answer : "Maaf, NARO belum menghasilkan jawaban.";
+      const verification = result.verification === "corrected" ? "Jawaban diperiksa dan diperbaiki" :
+        result.verification === "verified" ? "Langkah matematika sudah diperiksa" :
+        result.verification === "unverified" ? "Pemeriksaan tambahan belum dapat memastikan hasil" : "";
+      showMessage("assistant", answer, verification);
     } catch (error) {
-      setText("output", error.message || "Pengujian gagal.");
-      setText("runStatus", "Pengujian gagal.");
+      typing.remove();
+      showMessage("assistant", error.message || "NARO sedang mengalami kendala. Coba lagi sebentar.");
     } finally {
-      $("run").disabled = false;
+      busy = false;
+      $("send").disabled = false;
+      $("question").focus();
+    }
+  }
+
+  $("chatForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendMessage($("question").value);
+  });
+
+  $("question").addEventListener("input", () => {
+    $("question").style.height = "auto";
+    $("question").style.height = Math.min($("question").scrollHeight, 130) + "px";
+  });
+
+  $("question").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      $("chatForm").requestSubmit();
     }
   });
+
+  handleOAuthCallback();
 })();
 </script>
 </body>
-</html>`;
+</html>`
 
 export default {
   async fetch(request, env, ctx) {
