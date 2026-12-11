@@ -1723,6 +1723,11 @@ function tampil(id) {
   })[id] || 'menu';
   document.querySelectorAll('.halaman').forEach((h) => (h.hidden = h.id !== id));
   document.body.dataset.hal = id;
+  // NARO's floating launcher is outside the page DOM; clear its question context
+  // as soon as navigation leaves the quiz screen.
+  if (id !== 'kuis' && window.NAROWorkerUI?.setContext) {
+    window.NAROWorkerUI.setContext(null, null, null);
+  }
   if (id === 'tryout') renderDaftarTryout();
   const tombolProfil = $('btn-profil');
   if (tombolProfil) tombolProfil.hidden = id === 'kuis';
