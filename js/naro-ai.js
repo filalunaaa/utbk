@@ -1551,23 +1551,49 @@
   } catch {}
   applySidebarWidth();
 
+  const NaroFabPosition = window.NaroFabPosition;
+  if (!NaroFabPosition) {
+    console.error("NARO launcher geometry helper belum dimuat.");
+  }
+
   let naroFabDragged = false;
   let naroFabPointer = null;
   const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v1";
-  const NARO_FAB_SIZE = 82;
+  const NARO_FAB_SIZE = 56;
   const naroFabButton = $("naro-sidebar-toggle");
+  const naroFabPlaceholder = document.createComment("NARO floating button home");
+  naroFabButton?.parentNode?.insertBefore(naroFabPlaceholder, naroFabButton);
+
+  function isNaroMobileViewport() {
+    return !window.matchMedia("(min-width: 1280px)").matches;
+  }
+
+  function mountNaroFab() {
+    if (!naroFabButton) return;
+    if (isNaroMobileViewport()) {
+      if (naroFabButton.parentNode !== document.body) {
+        document.body.appendChild(naroFabButton);
+      }
+      return;
+    }
+
+    if (naroFabPlaceholder.parentNode && naroFabButton.parentNode !== naroFabPlaceholder.parentNode) {
+      naroFabPlaceholder.parentNode.insertBefore(naroFabButton, naroFabPlaceholder.nextSibling);
+    }
+    naroFabButton.style.left = "";
+    naroFabButton.style.top = "";
+    naroFabButton.style.right = "";
+    naroFabButton.style.bottom = "";
+  }
 
   function clampNaroFabPosition(x, y) {
-    const size = naroFabButton?.getBoundingClientRect().width || NARO_FAB_SIZE;
-    const viewportWidth = window.visualViewport?.width || window.innerWidth;
-    const viewportHeight = window.visualViewport?.height || window.innerHeight;
-    const left = Math.max(8, Math.min(viewportWidth - size - 8, x));
-    const top = Math.max(8, Math.min(viewportHeight - size - 8, y));
-    return { left, top };
+    return NaroFabPosition.clampPosition(
+      x, y, window.innerWidth, window.innerHeight, NARO_FAB_SIZE, 8
+    );
   }
 
   function applyNaroFabPosition(x, y) {
-    if (!naroFabButton) return;
+    if (!naroFabButton) return null;
     const position = clampNaroFabPosition(x, y);
     naroFabButton.style.left = Math.round(position.left) + "px";
     naroFabButton.style.top = Math.round(position.top) + "px";
@@ -1580,25 +1606,27 @@
     try {
       const position = applyNaroFabPosition(x, y);
       if (position) localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(position));
-    } catch {}
+      return position;
+    } catch {
+      return null;
+    }
   }
 
   function restoreNaroFabPosition() {
-    if (!naroFabButton || window.matchMedia("(min-width: 1280px)").matches) return;
+    if (!naroFabButton || !isNaroMobileViewport()) return;
     try {
-      const saved = JSON.parse(localStorage.getItem(NARO_FAB_POSITION_KEY) || "null");
-      if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
-        applyNaroFabPosition(saved.left, saved.top);
-      }
+      const saved = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_POSITION_KEY));
+      if (saved) applyNaroFabPosition(saved.left, saved.top);
     } catch {}
   }
 
   function beginNaroFabDrag(event) {
-    if (!naroFabButton || window.matchMedia("(min-width: 1280px)").matches) return;
+    if (!naroFabButton || !isNaroMobileViewport()) return;
     if (event.button !== undefined && event.button !== 0) return;
     if (!event.isPrimary) return;
 
     const rect = naroFabButton.getBoundingClientRect();
+    if (!NaroFabPosition.hasVisibleRect(rect)) return;
     naroFabPointer = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -1627,41 +1655,43 @@
   function finishNaroFabDrag(event) {
     if (!naroFabPointer || (event && event.pointerId !== naroFabPointer.pointerId)) return;
     if (naroFabPointer.moved) {
-      const rect = naroFabButton.getBoundingClientRect();
-      saveNaroFabPosition(rect.left, rect.top);
+      const left = Number.parseFloat(naroFabButton.style.left);
+      const top = Number.parseFloat(naroFabButton.style.top);
+      if (Number.isFinite(left) && Number.isFinite(top)) saveNaroFabPosition(left, top);
     }
     naroFabButton.classList.remove("is-dragging");
     naroFabPointer = null;
   }
 
+  function handleNaroFabViewportChange() {
+    if (!naroFabButton) return;
+    mountNaroFab();
+    if (!isNaroMobileViewport()) return;
+
+    const rect = naroFabButton.getBoundingClientRect();
+    if (!NaroFabPosition.hasVisibleRect(rect)) return;
+
+    const left = Number.parseFloat(naroFabButton.style.left);
+    const top = Number.parseFloat(naroFabButton.style.top);
+    if (Number.isFinite(left) && Number.isFinite(top)) {
+      const position = saveNaroFabPosition(left, top);
+      if (position) return;
+    }
+    restoreNaroFabPosition();
+  }
+
   if (naroFabButton) {
     naroFabButton.setAttribute("aria-label", "Buka chat NARO. Tekan dan tahan untuk memindahkan tombol.");
     naroFabButton.title = "Tekan dan tahan, lalu geser untuk memindahkan tombol NARO";
+    mountNaroFab();
     restoreNaroFabPosition();
     naroFabButton.addEventListener("pointerdown", beginNaroFabDrag);
     naroFabButton.addEventListener("pointermove", moveNaroFabDrag);
     naroFabButton.addEventListener("pointerup", finishNaroFabDrag);
     naroFabButton.addEventListener("pointercancel", finishNaroFabDrag);
     naroFabButton.addEventListener("lostpointercapture", finishNaroFabDrag);
-    window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 1280px)").matches) {
-        naroFabButton.style.left = "";
-        naroFabButton.style.top = "";
-        naroFabButton.style.right = "";
-        naroFabButton.style.bottom = "";
-      } else if (naroFabButton.style.left && naroFabButton.style.top) {
-        const rect = naroFabButton.getBoundingClientRect();
-        saveNaroFabPosition(rect.left, rect.top);
-      } else {
-        restoreNaroFabPosition();
-      }
-    }, { passive: true });
-    window.visualViewport?.addEventListener("resize", () => {
-      if (!window.matchMedia("(min-width: 1280px)").matches && naroFabButton.style.left && naroFabButton.style.top) {
-        const rect = naroFabButton.getBoundingClientRect();
-        saveNaroFabPosition(rect.left, rect.top);
-      }
-    }, { passive: true });
+    window.addEventListener("resize", handleNaroFabViewportChange, { passive: true });
+    window.visualViewport?.addEventListener("resize", handleNaroFabViewportChange, { passive: true });
   }
 
   naroFabButton?.addEventListener("click", (event) => {
