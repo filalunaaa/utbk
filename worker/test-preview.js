@@ -210,7 +210,7 @@ export default {
         let captured;
         const runModel = async (_env, _messages, options) => {
           captured = options;
-          return { response: "VERIFIED_OK\\n\\n[[NARO_VERIFY_END]]" };
+          return { response: "VERIFIED_OK\n\n[[NARO_VERIFY_END]]" };
         };
         const result = await verifyNaroAnswer(runModel, {
           env, mode: "explain", context: { mataPelajaran: "PK" },
@@ -221,7 +221,7 @@ export default {
         assert(result.status === "verified" && result.answer === "Draft benar.", "Verdict benar tidak diterapkan dengan tepat");
       });
       await check("koreksi diterapkan hanya pada verdict koreksi lengkap", async () => {
-        const runModel = async () => ({ response: "CORRECTED:\\nJawaban benar adalah 42.\\n\\n[[NARO_VERIFY_END]]" });
+        const runModel = async () => ({ response: "CORRECTED:\nJawaban benar adalah 42.\n\n[[NARO_VERIFY_END]]" });
         const result = await verifyNaroAnswer(runModel, {
           env, mode: "explain", context: {},
           message: "Hitung 6 x 7.", draftAnswer: "Jawabannya 41."
