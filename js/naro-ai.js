@@ -1551,7 +1551,126 @@
   } catch {}
   applySidebarWidth();
 
-  $("naro-sidebar-toggle")?.addEventListener("click", () => {
+  let naroFabDragged = false;
+  let naroFabPointer = null;
+  const NARO_FAB_POSITION_KEY = "naro_mobile_fab_position_v1";
+  const NARO_FAB_SIZE = 54;
+  const naroFabButton = $("naro-sidebar-toggle");
+
+  function clampNaroFabPosition(x, y) {
+    const size = naroFabButton?.getBoundingClientRect().width || NARO_FAB_SIZE;
+    const viewportWidth = window.visualViewport?.width || window.innerWidth;
+    const viewportHeight = window.visualViewport?.height || window.innerHeight;
+    const left = Math.max(8, Math.min(viewportWidth - size - 8, x));
+    const top = Math.max(8, Math.min(viewportHeight - size - 8, y));
+    return { left, top };
+  }
+
+  function applyNaroFabPosition(x, y) {
+    if (!naroFabButton) return;
+    const position = clampNaroFabPosition(x, y);
+    naroFabButton.style.left = Math.round(position.left) + "px";
+    naroFabButton.style.top = Math.round(position.top) + "px";
+    naroFabButton.style.right = "auto";
+    naroFabButton.style.bottom = "auto";
+    return position;
+  }
+
+  function saveNaroFabPosition(x, y) {
+    try {
+      const position = applyNaroFabPosition(x, y);
+      if (position) localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(position));
+    } catch {}
+  }
+
+  function restoreNaroFabPosition() {
+    if (!naroFabButton || window.matchMedia("(min-width: 1280px)").matches) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(NARO_FAB_POSITION_KEY) || "null");
+      if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+        applyNaroFabPosition(saved.left, saved.top);
+      }
+    } catch {}
+  }
+
+  function beginNaroFabDrag(event) {
+    if (!naroFabButton || window.matchMedia("(min-width: 1280px)").matches) return;
+    if (event.button !== undefined && event.button !== 0) return;
+    if (!event.isPrimary) return;
+
+    const rect = naroFabButton.getBoundingClientRect();
+    naroFabPointer = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      left: rect.left,
+      top: rect.top,
+      moved: false
+    };
+    naroFabDragged = false;
+    try { naroFabButton.setPointerCapture(event.pointerId); } catch {}
+  }
+
+  function moveNaroFabDrag(event) {
+    if (!naroFabPointer || event.pointerId !== naroFabPointer.pointerId) return;
+    const dx = event.clientX - naroFabPointer.startX;
+    const dy = event.clientY - naroFabPointer.startY;
+    if (!naroFabPointer.moved && Math.hypot(dx, dy) < 6) return;
+
+    naroFabPointer.moved = true;
+    naroFabDragged = true;
+    naroFabButton.classList.add("is-dragging");
+    event.preventDefault();
+    applyNaroFabPosition(naroFabPointer.left + dx, naroFabPointer.top + dy);
+  }
+
+  function finishNaroFabDrag(event) {
+    if (!naroFabPointer || (event && event.pointerId !== naroFabPointer.pointerId)) return;
+    if (naroFabPointer.moved) {
+      const rect = naroFabButton.getBoundingClientRect();
+      saveNaroFabPosition(rect.left, rect.top);
+    }
+    naroFabButton.classList.remove("is-dragging");
+    naroFabPointer = null;
+  }
+
+  if (naroFabButton) {
+    naroFabButton.setAttribute("aria-label", "Buka chat NARO. Tekan dan tahan untuk memindahkan tombol.");
+    naroFabButton.title = "Tekan dan tahan, lalu geser untuk memindahkan tombol NARO";
+    restoreNaroFabPosition();
+    naroFabButton.addEventListener("pointerdown", beginNaroFabDrag);
+    naroFabButton.addEventListener("pointermove", moveNaroFabDrag);
+    naroFabButton.addEventListener("pointerup", finishNaroFabDrag);
+    naroFabButton.addEventListener("pointercancel", finishNaroFabDrag);
+    naroFabButton.addEventListener("lostpointercapture", finishNaroFabDrag);
+    window.addEventListener("resize", () => {
+      if (window.matchMedia("(min-width: 1280px)").matches) {
+        naroFabButton.style.left = "";
+        naroFabButton.style.top = "";
+        naroFabButton.style.right = "";
+        naroFabButton.style.bottom = "";
+      } else if (naroFabButton.style.left && naroFabButton.style.top) {
+        const rect = naroFabButton.getBoundingClientRect();
+        saveNaroFabPosition(rect.left, rect.top);
+      } else {
+        restoreNaroFabPosition();
+      }
+    }, { passive: true });
+    window.visualViewport?.addEventListener("resize", () => {
+      if (!window.matchMedia("(min-width: 1280px)").matches && naroFabButton.style.left && naroFabButton.style.top) {
+        const rect = naroFabButton.getBoundingClientRect();
+        saveNaroFabPosition(rect.left, rect.top);
+      }
+    }, { passive: true });
+  }
+
+  naroFabButton?.addEventListener("click", (event) => {
+    if (naroFabDragged) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      naroFabDragged = false;
+      return;
+    }
     if (!context) return;
     if (window.matchMedia("(min-width: 1280px)").matches) {
       sidebarOpen = !sidebarOpen;
