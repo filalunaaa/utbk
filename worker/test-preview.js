@@ -341,7 +341,7 @@ export default {
       const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
       await check("teks input dibersihkan dan dibatasi", () => {
-        assert(naroText("  Halo\\u0000 NARO  ", 20) === "Halo NARO", "Sanitasi teks gagal");
+        assert(naroText("  Halo\u0000 NARO  ", 20) === "Halo NARO", "Sanitasi teks gagal");
         assert(naroText("abcdef", 3) === "abc", "Batas panjang teks gagal");
       });
       await check("konteks topik dan mata pelajaran dipertahankan", () => {
