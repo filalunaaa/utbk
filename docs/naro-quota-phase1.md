@@ -59,14 +59,8 @@ The existing `admin_users` check remains in place. A non-admin is admitted by th
 - `index.html`: cache-bust for the updated NARO script.
 
 
-## Math answer verification
+## Math response checking
 
-When `NARO_MATH_VERIFY_ENABLED` is not `false` (default: enabled), math-context tutor requests run a second, short Workers AI review after the first draft. The verifier rechecks arithmetic, signs, algebraic steps, substitutions, units, and whether the conclusion answers the question.
+NARO uses one Workers AI inference per student message. Thinking is disabled. The primary system prompt asks Gemma to check arithmetic, signs, algebraic steps, substitutions, units, and whether the conclusion answers the question during the same response generation.
 
-- `VERIFIED_OK`: keep the original draft unchanged.
-- `CORRECTED:`: replace the draft only when the verifier finds a definite error.
-- `UNVERIFIED` or an inference failure: keep the original draft and return a non-verified status.
-
-This is a second pass by the same Gemma model, not a formal computer-algebra proof. It can catch mistakes but can also share the model's blind spots. A symbolic calculator/CAS integration would be required for stronger deterministic verification.
-
-The second pass runs Gemma with thinking enabled and a 1,000-token completion ceiling. It requires an explicit `[[NARO_VERIFY_END]]` marker; a missing marker or a length-truncated result is treated as `UNVERIFIED`, and the original draft is kept. Live spot checks corrected an intentionally wrong linear-algebra answer and a wrong quadratic root, and accepted a correct linear solution; this is encouraging but not a proof of general reliability. The second pass means a math question normally triggers two model inferences. The current daily quota still counts one accepted student question, not each internal model call; Cloudflare AI usage reflects both inferences. Set `NARO_MATH_VERIFY_ENABLED` to `false` in Worker variables to turn the second pass off without changing the frontend.
+There is no second AI verification pass and no comparison mode. This reduces latency and Neurons usage, but the self-check is not independent or formally proven. The model can still make mistakes; do not label an answer as independently verified. A separate deterministic symbolic-math checker would be needed for stronger verification without another AI inference.
