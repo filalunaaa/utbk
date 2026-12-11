@@ -1627,11 +1627,14 @@
   function applyNaroFabPosition(x, y) {
     if (!naroFabButton) return null;
     const position = clampNaroFabPosition(x, y);
+    // Keep the launcher at the portal origin and move it on the compositor layer.
     naroFabButton.style.position = "absolute";
-    naroFabButton.style.left = Math.round(position.left) + "px";
-    naroFabButton.style.top = Math.round(position.top) + "px";
+    naroFabButton.style.left = "0px";
+    naroFabButton.style.top = "0px";
     naroFabButton.style.right = "auto";
     naroFabButton.style.bottom = "auto";
+    naroFabButton.style.setProperty("--naro-fab-x", Math.round(position.left) + "px");
+    naroFabButton.style.setProperty("--naro-fab-y", Math.round(position.top) + "px");
     return position;
   }
 
@@ -1696,14 +1699,16 @@
     naroFabDragged = true;
     naroFabButton.classList.add("is-dragging");
     event.preventDefault();
+    naroFabPointer.lastDx = dx;
+    naroFabPointer.lastDy = dy;
     applyNaroFabPosition(naroFabPointer.left + dx, naroFabPointer.top + dy);
   }
 
   function finishNaroFabDrag(event) {
     if (!naroFabPointer || (event && event.pointerId !== naroFabPointer.pointerId)) return;
     if (naroFabPointer.moved) {
-      const left = Number.parseFloat(naroFabButton.style.left);
-      const top = Number.parseFloat(naroFabButton.style.top);
+      const left = naroFabPointer.left + (naroFabPointer.lastDx || 0);
+      const top = naroFabPointer.top + (naroFabPointer.lastDy || 0);
       if (Number.isFinite(left) && Number.isFinite(top)) saveNaroFabPosition(left, top);
     }
     naroFabButton.classList.remove("is-dragging");
@@ -1718,10 +1723,11 @@
     const rect = naroFabButton.getBoundingClientRect();
     if (!NaroFabPosition.hasVisibleRect(rect)) return;
 
-    const left = Number.parseFloat(naroFabButton.style.left);
-    const top = Number.parseFloat(naroFabButton.style.top);
-    if (Number.isFinite(left) && Number.isFinite(top)) {
-      saveNaroFabPosition(left, top);
+    const position = NaroFabPosition.parseStoredPosition(localStorage.getItem(NARO_FAB_POSITION_KEY));
+    if (position) {
+      const adjusted = clampNaroFabPosition(position.left, position.top);
+      applyNaroFabPosition(adjusted.left, adjusted.top);
+      localStorage.setItem(NARO_FAB_POSITION_KEY, JSON.stringify(adjusted));
       return;
     }
     restoreNaroFabPosition();
