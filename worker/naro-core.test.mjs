@@ -58,7 +58,7 @@ test("verification uses the configured model with thinking disabled and returns 
 });
 
 test("verification uses an explicitly corrected answer when a definite error is found", async () => {
-  const runModel = async () => ({ response: "CORRECTED:\\nJawaban benar adalah 42." });
+  const runModel = async () => ({ response: "CORRECTED:\nJawaban benar adalah 42." });
   const result = await verification.verifyNaroAnswer(runModel, {
     env: {},
     mode: "explain",
@@ -74,7 +74,6 @@ test("verification keeps the draft when the review returns no usable answer", as
   const runModel = async () => ({ response: "" });
   const result = await verification.verifyNaroAnswer(runModel, {
     env: {},
-    model: MODEL,
     mode: "explain",
     context: {},
     message: "Hitung 2 + 2.",
@@ -102,7 +101,6 @@ test("thinking comparison uses identical prompts and toggles only thinking", asy
 
   const result = await verification.compareNaroThinking(runModel, {
     env: {},
-    model: MODEL,
     messages,
     options: {
       temperature: 0.25,
