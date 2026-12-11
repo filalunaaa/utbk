@@ -1,4 +1,10 @@
 import app from "./index.js";
+import {
+  buildNaroVerificationMessages,
+  compareNaroThinking,
+  shouldVerifyNaroMath,
+  verifyNaroAnswer
+} from "./naro-verification.js";
 
 const PREVIEW_HTML = `<!doctype html>
 <html lang="id">
@@ -161,6 +167,116 @@ export default {
         environment: "preview"
       }, { headers: { "Cache-Control": "no-store" } });
     }
+    if (url.pathname === "/api/self-test" && request.method === "GET") {
+      const results = [];
+      const check = async (name, fn) => {
+        try {
+          await fn();
+          results.push({ name, passed: true });
+        } catch (error) {
+          results.push({ name, passed: false, error: error?.message || String(error) });
+        }
+      };
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+
+      await check("deteksi konteks PK/PM", () => {
+        assert(shouldVerifyNaroMath({ mataPelajaran: "Pengetahuan Kuantitatif" }, ""), "PK tidak terdeteksi");
+        assert(shouldVerifyNaroMath({ mataPelajaran: "Penalaran Matematika" }, ""), "PM tidak terdeteksi");
+      });
+      await check("deteksi pertanyaan hitung", () => {
+        assert(shouldVerifyNaroMath({}, "Tentukan 15% dari 240."), "Pertanyaan hitung tidak terdeteksi");
+      });
+      await check("obrolan biasa tidak perlu diverifikasi", () => {
+        assert(!shouldVerifyNaroMath({}, "Halo NARO, apa kabar?"), "Obrolan biasa salah ditandai sebagai matematika");
+      });
+      await check("konteks soal dan gambar diteruskan ke pemeriksa", () => {
+        const messages = buildNaroVerificationMessages({
+          mode: "explain",
+          message: "Hitung luas segitiga.",
+          context: {
+            mataPelajaran: "PK",
+            topik: "Geometri",
+            pertanyaan: "Alas 10 cm dan tinggi 8 cm.",
+            gambar: ["data:image/png;base64,AAAA"]
+          },
+          draftAnswer: "Luas 40 cm2."
+        });
+        assert(Array.isArray(messages[1].content), "Konten multimodal tidak diteruskan");
+        assert(messages[1].content[0].type === "image_url", "Gambar tidak disertakan");
+        assert(messages[1].content[1].text.includes("Alas 10 cm"), "Pertanyaan asal tidak disertakan");
+        assert(messages[1].content[1].text.includes("Luas 40 cm2"), "Draft tidak disertakan");
+      });
+      await check("pemeriksa memakai thinking dan menerima verdict lengkap", async () => {
+        let captured;
+        const runModel = async (_env, _messages, options) => {
+          captured = options;
+          return { response: "VERIFIED_OK\\n\\n[[NARO_VERIFY_END]]" };
+        };
+        const result = await verifyNaroAnswer(runModel, {
+          env, mode: "explain", context: { mataPelajaran: "PK" },
+          message: "Periksa.", draftAnswer: "Draft benar."
+        });
+        assert(captured.chat_template_kwargs.enable_thinking === true, "Thinking tidak aktif pada verifier");
+        assert(captured.max_completion_tokens === 1000, "Batas token verifier berubah");
+        assert(result.status === "verified" && result.answer === "Draft benar.", "Verdict benar tidak diterapkan dengan tepat");
+      });
+      await check("koreksi diterapkan hanya pada verdict koreksi lengkap", async () => {
+        const runModel = async () => ({ response: "CORRECTED:\\nJawaban benar adalah 42.\\n\\n[[NARO_VERIFY_END]]" });
+        const result = await verifyNaroAnswer(runModel, {
+          env, mode: "explain", context: {},
+          message: "Hitung 6 x 7.", draftAnswer: "Jawabannya 41."
+        });
+        assert(result.status === "corrected" && result.answer === "Jawaban benar adalah 42.", "Koreksi tidak diterapkan");
+      });
+      await check("verdict tanpa penanda akhir ditolak dengan aman", async () => {
+        const runModel = async () => ({ response: "CORRECTED: jawaban belum lengkap" });
+        const result = await verifyNaroAnswer(runModel, {
+          env, mode: "explain", context: {},
+          message: "Hitung.", draftAnswer: "Draft awal."
+        });
+        assert(result.status === "unverified" && result.answer === "Draft awal.", "Draft terpotong menggantikan jawaban awal");
+      });
+      await check("verdict terpotong ditolak dengan aman", async () => {
+        const runModel = async () => ({
+          response: "CORRECTED: jawaban belum lengkap",
+          choices: [{ finish_reason: "length" }]
+        });
+        const result = await verifyNaroAnswer(runModel, {
+          env, mode: "explain", context: {},
+          message: "Hitung.", draftAnswer: "Draft awal."
+        });
+        assert(result.status === "unverified" && result.answer === "Draft awal.", "Hasil terpotong dianggap selesai");
+      });
+      await check("pembanding memakai prompt identik dan membalik flag thinking", async () => {
+        const messages = [{ role: "user", content: "Hitung 2 + 2." }];
+        const calls = [];
+        const runModel = async (_env, receivedMessages, options) => {
+          calls.push({ messages: receivedMessages, options });
+          return {
+            response: options.chat_template_kwargs.enable_thinking ? "aktif" : "nonaktif",
+            usage: { neurons: options.chat_template_kwargs.enable_thinking ? 20 : 10 },
+            choices: [{ finish_reason: "stop" }]
+          };
+        };
+        const result = await compareNaroThinking(runModel, { env, messages, options: { temperature: 0.25 } });
+        assert(calls.length === 2, "Jumlah pemanggilan bukan dua");
+        assert(calls.every(call => call.messages === messages), "Prompt tidak identik");
+        assert(calls[0].options.chat_template_kwargs.enable_thinking !== calls[1].options.chat_template_kwargs.enable_thinking, "Flag thinking tidak dibedakan");
+        assert(result.thinkingOff.answer === "nonaktif" && result.thinkingOn.answer === "aktif", "Hasil perbandingan salah");
+      });
+
+      const failed = results.filter(item => !item.passed);
+      return Response.json({
+        ok: failed.length === 0,
+        passed: results.length - failed.length,
+        total: results.length,
+        results
+      }, {
+        status: failed.length ? 500 : 200,
+        headers: { "Cache-Control": "no-store" }
+      });
+    }
+
     return app.fetch(request, env, ctx);
   }
 };
