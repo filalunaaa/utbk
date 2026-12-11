@@ -55,7 +55,7 @@
 
   function syncSidebarLayout() {
     const toggle = $("naro-sidebar-toggle");
-    const hasContext = !!context;
+    const hasContext = !!context && document.body.dataset.hal === "kuis";
     const desktop = window.matchMedia && window.matchMedia("(min-width: 1280px)").matches;
     const mobile = !desktop;
 
@@ -1867,6 +1867,24 @@
       setError(error.message || "Riwayat NARO tidak dapat dimuat.");
     });
   }
+
+  // The launcher is portaled outside the exam page, so explicitly clear it
+  // whenever the app navigates away from the question screen.
+  function clearNaroContextOutsideQuiz() {
+    if (document.body.dataset.hal === "kuis" || !context) return;
+    context = null;
+    questionKey = "";
+    sessionQuestionTrail = [];
+    trailSessionRef = null;
+    syncSidebarLayout();
+  }
+
+  const naroPageObserver = new MutationObserver(clearNaroContextOutsideQuiz);
+  naroPageObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["data-hal"]
+  });
+  clearNaroContextOutsideQuiz();
 
   window.NAROWorkerUI = {
     setContext,
