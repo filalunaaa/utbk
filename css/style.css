@@ -8392,3 +8392,62 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     scale: 1 !important;
   }
 }
+
+
+/* NARO floating portal: keep launcher outside all exam clipping contexts. */
+@media (max-width: 1279px) {
+  #naro-fab-portal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    contain: none !important;
+    clip-path: none !important;
+    transform: none !important;
+    pointer-events: none !important;
+    z-index: 11000 !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle:not([hidden]) {
+    position: absolute !important;
+    left: 10px !important;
+    top: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    contain: none !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    touch-action: none !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle:not([hidden]) .naro-fab-logo {
+    display: block !important;
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle.is-dragging {
+    scale: 1 !important;
+    transition: none !important;
+  }
+  body.naro-mobile-chat-open #naro-fab-portal {
+    display: none !important;
+  }
+}
