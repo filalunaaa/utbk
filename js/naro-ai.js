@@ -90,6 +90,7 @@
       const label = toggle.querySelector("span");
       if (label) label.textContent = panelUnavailable ? "Buka NARO" : "Tutup NARO";
       toggle.title = panelUnavailable ? "Buka chat NARO" : "Kembali ke soal";
+      toggle.setAttribute("aria-label", panelUnavailable ? "Buka chat NARO" : "Tutup chat NARO dan kembali ke soal");
     }
   }
 
