@@ -57,3 +57,16 @@ The existing `admin_users` check remains in place. A non-admin is admitted by th
 - `wrangler.jsonc`: daily limits and empty pilot allowlist.
 - `js/naro-ai.js`: quota status and reset display.
 - `index.html`: cache-bust for the updated NARO script.
+
+
+## Math answer verification
+
+When `NARO_MATH_VERIFY_ENABLED` is not `false` (default: enabled), math-context tutor requests run a second, short Workers AI review after the first draft. The verifier rechecks arithmetic, signs, algebraic steps, substitutions, units, and whether the conclusion answers the question.
+
+- `VERIFIED_OK`: keep the original draft unchanged.
+- `CORRECTED:`: replace the draft only when the verifier finds a definite error.
+- `UNVERIFIED` or an inference failure: keep the original draft and return a non-verified status.
+
+This is a second pass by the same Gemma model, not a formal computer-algebra proof. It can catch mistakes but can also share the model's blind spots. A symbolic calculator/CAS integration would be required for stronger deterministic verification.
+
+The second pass means a math question normally triggers two model inferences. The current daily quota still counts one accepted student question, not each internal model call; Cloudflare AI usage reflects both inferences. Set `NARO_MATH_VERIFY_ENABLED` to `false` in Worker variables to turn the second pass off without changing the frontend.
