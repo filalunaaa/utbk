@@ -8338,9 +8338,9 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     justify-content: center !important;
     border: 0 !important;
     border-radius: 50% !important;
-    background: #1068f8 !important;
+    background: #173B79 !important;
     color: #fff !important;
-    box-shadow: 0 8px 22px rgba(16, 104, 248, .28), 0 2px 5px rgba(13, 39, 79, .12) !important;
+    box-shadow: 0 4px 12px rgba(15, 39, 75, .16) !important;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -8360,23 +8360,20 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     border: 0 !important;
   }
 
-  #naro-sidebar-toggle:not([hidden])::before {
-    content: "N";
-    display: grid;
-    place-items: center;
+  #naro-sidebar-toggle:not([hidden]) .naro-fab-mark {
+    display: block;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    overflow: visible;
     color: #fff;
-    font-family: "IBM Plex Sans", Arial, sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -.055em;
     pointer-events: none;
   }
 
   #naro-sidebar-toggle.is-dragging {
     cursor: grabbing;
     transition: none !important;
-    box-shadow: 0 12px 30px rgba(16, 104, 248, .34), 0 4px 10px rgba(13, 39, 79, .16) !important;
+    box-shadow: 0 6px 16px rgba(15, 39, 75, .2) !important;
     scale: 1.04;
   }
 
