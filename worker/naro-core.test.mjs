@@ -1,22 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as core from "./naro-core.js";
+import * as verification from "./naro-verification.js";
+
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 test("detects math subject contexts for verification", () => {
-  assert.equal(core.shouldVerifyNaroMath({ mataPelajaran: "Pengetahuan Kuantitatif" }, ""), true);
-  assert.equal(core.shouldVerifyNaroMath({ mataPelajaran: "Penalaran Matematika" }, ""), true);
+  assert.equal(verification.shouldVerifyNaroMath({ mataPelajaran: "Pengetahuan Kuantitatif" }, ""), true);
+  assert.equal(verification.shouldVerifyNaroMath({ mataPelajaran: "Penalaran Matematika" }, ""), true);
 });
 
 test("detects explicit calculation prompts without subject metadata", () => {
-  assert.equal(core.shouldVerifyNaroMath({}, "Tentukan 15% dari 240."), true);
+  assert.equal(verification.shouldVerifyNaroMath({}, "Tentukan 15% dari 240."), true);
 });
 
 test("does not run math verification for unrelated casual chat", () => {
-  assert.equal(core.shouldVerifyNaroMath({}, "Halo NARO, kamu lagi apa?"), false);
+  assert.equal(verification.shouldVerifyNaroMath({}, "Halo NARO, kamu lagi apa?"), false);
 });
 
 test("builds a verification prompt with original question, draft, and image context", () => {
-  const messages = core.buildNaroVerificationMessages({
+  const messages = verification.buildNaroVerificationMessages({
     mode: "explain",
     message: "Hitung luas segitiga.",
     context: {
@@ -37,33 +39,32 @@ test("builds a verification prompt with original question, draft, and image cont
   assert.match(messages[1].content[1].text, /Luasnya 80 cm2/);
 });
 
-test("verification uses the same model with thinking disabled and returns the review", async () => {
+test("verification uses the configured model with thinking disabled and returns the review", async () => {
   let captured;
-  const env = {
-    AI: {
-      async run(model, options) {
-        captured = { model, options };
-        return { response: "Jawaban yang sudah diperiksa." };
-      }
-    }
+  const runModel = async (env, messages, options) => {
+    captured = { messages, options };
+    return { response: "Jawaban yang sudah diperiksa." };
   };
 
-  const result = await core.verifyNaroAnswer(env, {
+  const result = await verification.verifyNaroAnswer(runModel, {
+    env: {},
+    model: MODEL,
     mode: "explain",
     context: { mataPelajaran: "PK", pertanyaan: "2 + 2 = ?" },
     message: "Tolong jelaskan.",
     draftAnswer: "Draft."
   });
 
-  assert.equal(captured.model, core.NARO_MODEL);
   assert.equal(captured.options.chat_template_kwargs.enable_thinking, false);
   assert.equal(result.answer, "Jawaban yang sudah diperiksa.");
   assert.equal(result.status, "checked");
 });
 
 test("verification keeps the draft when the review returns no usable answer", async () => {
-  const env = { AI: { async run() { return { response: "" }; } } };
-  const result = await core.verifyNaroAnswer(env, {
+  const runModel = async () => ({ response: "" });
+  const result = await verification.verifyNaroAnswer(runModel, {
+    env: {},
+    model: MODEL,
     mode: "explain",
     context: {},
     message: "Hitung 2 + 2.",
@@ -75,38 +76,37 @@ test("verification keeps the draft when the review returns no usable answer", as
 
 test("thinking comparison uses identical prompts and toggles only thinking", async () => {
   const calls = [];
-  const env = {
-    AI: {
-      async run(model, options) {
-        calls.push({ model, options });
-        const enabled = options.chat_template_kwargs.enable_thinking;
-        return {
-          response: enabled ? "Jawaban thinking aktif." : "Jawaban thinking nonaktif.",
-          usage: { neurons: enabled ? 20 : 10 },
-          choices: [{ finish_reason: "stop" }]
-        };
-      }
-    }
+  const runModel = async (env, messages, options) => {
+    calls.push({ messages, options });
+    const enabled = options.chat_template_kwargs.enable_thinking;
+    return {
+      response: enabled ? "Jawaban thinking aktif." : "Jawaban thinking nonaktif.",
+      usage: { neurons: enabled ? 20 : 10 },
+      choices: [{ finish_reason: "stop" }]
+    };
   };
   const messages = [
     { role: "system", content: "Tutor matematika." },
     { role: "user", content: "Hitung 2 + 2." }
   ];
 
-  const result = await core.compareNaroThinking(env, messages, {
-    temperature: 0.25,
-    max_completion_tokens: 500
+  const result = await verification.compareNaroThinking(runModel, {
+    env: {},
+    model: MODEL,
+    messages,
+    options: {
+      temperature: 0.25,
+      max_completion_tokens: 500
+    }
   });
 
   assert.equal(calls.length, 2);
-  assert.equal(calls[0].model, core.NARO_MODEL);
-  assert.equal(calls[1].model, core.NARO_MODEL);
   assert.deepEqual(
     calls.map((call) => call.options.chat_template_kwargs.enable_thinking).sort(),
     [false, true]
   );
-  assert.deepEqual(calls[0].options.messages, messages);
-  assert.deepEqual(calls[1].options.messages, messages);
+  assert.deepEqual(calls[0].messages, messages);
+  assert.deepEqual(calls[1].messages, messages);
   assert.equal(result.thinkingOff.answer, "Jawaban thinking nonaktif.");
   assert.equal(result.thinkingOn.answer, "Jawaban thinking aktif.");
   assert.ok(result.thinkingOff.elapsedMs >= 0);
