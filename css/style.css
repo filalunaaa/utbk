@@ -8451,3 +8451,47 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     display: none !important;
   }
 }
+
+
+/* NARO: disable native image dragging and compositor effects that can leave visual trails. */
+@media (max-width: 1279px) {
+  #naro-fab-portal,
+  #naro-fab-portal * {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle,
+  #naro-fab-portal > #naro-sidebar-toggle * {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle:not([hidden]) {
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    will-change: auto !important;
+    backface-visibility: visible !important;
+    contain: none !important;
+    isolation: auto !important;
+    opacity: 1 !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle:not([hidden]) .naro-fab-logo {
+    pointer-events: none !important;
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  #naro-fab-portal > #naro-sidebar-toggle.is-dragging {
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    box-shadow: none !important;
+  }
+}
