@@ -8319,18 +8319,15 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   }
 }
 
-/* NARO mobile floating launcher: compact N mark with a gentle idle motion. */
-@keyframes naro-mobile-fab-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -7px; }
-}
-
+/* NARO mobile launcher: draggable floating button. */
 @media (max-width: 1279px) {
   #naro-sidebar-toggle:not([hidden]) {
     display: inline-flex !important;
     position: fixed !important;
     right: max(16px, env(safe-area-inset-right));
     bottom: max(18px, env(safe-area-inset-bottom));
+    left: auto;
+    top: auto;
     z-index: 11000;
     width: 54px !important;
     min-width: 54px !important;
@@ -8344,9 +8341,11 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     background: #1068f8 !important;
     color: #fff !important;
     box-shadow: 0 8px 22px rgba(16, 104, 248, .28), 0 2px 5px rgba(13, 39, 79, .12) !important;
-    animation: naro-mobile-fab-float 3.2s ease-in-out infinite;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
+    touch-action: none;
   }
 
   #naro-sidebar-toggle:not([hidden]) > span {
@@ -8371,6 +8370,14 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     font-weight: 800;
     line-height: 1;
     letter-spacing: -.055em;
+    pointer-events: none;
+  }
+
+  #naro-sidebar-toggle.is-dragging {
+    cursor: grabbing;
+    transition: none !important;
+    box-shadow: 0 12px 30px rgba(16, 104, 248, .34), 0 4px 10px rgba(13, 39, 79, .16) !important;
+    scale: 1.04;
   }
 
   #naro-sidebar-toggle:not([hidden]):focus-visible {
@@ -8378,21 +8385,13 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
     outline-offset: 4px;
   }
 
-  #naro-sidebar-toggle:not([hidden]):active {
-    animation-play-state: paused;
-    translate: 0 0;
-    scale: .95;
-  }
-
   body.naro-mobile-chat-open #naro-sidebar-toggle {
     display: none !important;
-    animation: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #naro-sidebar-toggle:not([hidden]) {
-    animation: none !important;
-    translate: none !important;
+  #naro-sidebar-toggle.is-dragging {
+    scale: 1 !important;
   }
 }
