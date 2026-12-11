@@ -1062,6 +1062,12 @@ function jumlahDipilih(n) {
   return Math.min(n, j);
 }
 const HURUF = ['A', 'B', 'C', 'D', 'E'];
+function labelOpsi(index) {
+  let n = Math.max(0, Math.floor(Number(index) || 0)) + 1;
+  let hasil = '';
+  while (n > 0) { n--; hasil = String.fromCharCode(65 + (n % 26)) + hasil; n = Math.floor(n / 26); }
+  return hasil;
+}
 // Nilai internal tetap PK/PM (agar data lama dan data akun tidak rusak); hanya tampilannya memakai nama lengkap
 const NAMA_MAPEL = { PK: 'Pengetahuan Kuantitatif', PM: 'Penalaran Matematika' };
 const namaMapel = (v) => NAMA_MAPEL[v] || v;
@@ -1070,7 +1076,7 @@ const namaMapel = (v) => NAMA_MAPEL[v] || v;
 const tipeSoal = (s) => (s.tipe === 'isian' ? 'isian' : Array.isArray(s.jawaban) ? 'kompleks' : 'pg');
 const adaIsian = (s) => tipeSoal(s) === 'isian';
 const adaGanda = (s) => tipeSoal(s) === 'kompleks';
-const kunciHuruf = (s) => (adaIsian(s) ? String(s.jawaban) : adaGanda(s) ? s.jawaban.map((k) => HURUF[k]).join(', ') : HURUF[s.jawaban]);
+const kunciHuruf = (s) => (adaIsian(s) ? String(s.jawaban) : adaGanda(s) ? s.jawaban.map((k) => labelOpsi(k)).join(', ') : labelOpsi(s.jawaban));
 // Kunci dari sumber lama/Supabase kadang tersimpan sebagai string (mis. "2"),
 // sedangkan indeks pilihan dari antarmuka berupa number. Samakan tipenya sebelum dibandingkan.
 const indeksAngka = (v) => v !== null && v !== undefined && String(v).trim() !== '' && Number.isInteger(Number(v)) ? Number(v) : NaN;
@@ -1103,7 +1109,7 @@ function migrasiPresisiSkor() {
 }
 migrasiPresisiSkor();
 const teksJawabanmu = (s, j) => (j === null || j === undefined || (Array.isArray(j) && !j.length) ? 'Tidak dijawab'
-  : adaIsian(s) ? String(j) : Array.isArray(j) ? j.map((k) => HURUF[k]).join(', ') : HURUF[j]);
+  : adaIsian(s) ? String(j) : Array.isArray(j) ? j.map((k) => labelOpsi(k)).join(', ') : labelOpsi(j));
 // Tampilan pilihan (atau kotak jawaban untuk soal isian) yang dipakai di review, riwayat, dan bank soal.
 // j = jawaban pengguna; kalau tidak diberikan (undefined) hanya kunci yang ditandai.
 function opsiReviewHTML(s, j) {
@@ -1118,7 +1124,7 @@ function opsiReviewHTML(s, j) {
     let kelas = 'opsi';
     if (kunciOpsi(s, x)) kelas += ' benar';
     else if (dipilih(s, j, x)) kelas += ' salah';
-    return `<div class="${kelas}">${adaGanda(s) ? '<span class="cek"></span>' : ''}<span class="huruf">${HURUF[x]}</span>${isiOpsi(o)}</div>`;
+    return `<div class="${kelas}">${adaGanda(s) ? '<span class="cek"></span>' : ''}<span class="huruf">${labelOpsi(x)}</span>${isiOpsi(o)}</div>`;
   }).join('');
 }
 const $ = (id) => document.getElementById(id);
@@ -2187,7 +2193,7 @@ function renderKoleksiSoal(){
  const subs=[];dt.forEach(x=>subtopikKoleksi(x.soal||{}).forEach(sb=>{if(!subs.some(y=>y.id===sb.id))subs.push(sb)}));
  if(!subs.some(x=>x.id===FILTER_KOLEKSI.subtopik))FILTER_KOLEKSI.subtopik='';
  const tampil=d.filter(x=>{const s=x.soal||{};return(!FILTER_KOLEKSI.mapel||s.mataPelajaran===FILTER_KOLEKSI.mapel)&&(!FILTER_KOLEKSI.topik||namaTopikResmi(s)===FILTER_KOLEKSI.topik)&&(!FILTER_KOLEKSI.subtopik||idSub(s).includes(FILTER_KOLEKSI.subtopik));});
- const cards=tampil.map(x=>{const s=x.soal||{},st=x.status||'belum';return `<article class="card koleksi-item"><div class="koleksi-meta"><span class="pill-mapel">${esc(s.mataPelajaran||'Soal')}</span><span class="muted">${esc(namaTopikResmi(s)||'Tanpa topik')}</span>${subtopikKoleksi(s).map(sb=>`<span class="muted koleksi-subtopik">${esc(sb.nama)}</span>`).join('')}</div><div class="koleksi-teks">${konten(s.soal||'Konten soal tidak tersedia.',s.gambarSoal,'Gambar soal',s.grafik)}</div><div class="koleksi-kunci"><b>Kunci jawaban: ${esc(kunciHuruf(s))}</b>${!adaIsian(s)&&Array.isArray(s.opsi)?`<div class="koleksi-kunci-isi">${(adaGanda(s)?s.jawaban:[s.jawaban]).map(k=>{const n=indeksAngka(k);return Number.isInteger(n)&&s.opsi[n]!==undefined?`<div class="koleksi-opsi"><b>${HURUF[n]}.&#x20;</b><span class="koleksi-opsi-isi">${sanitize(s.opsi[n])}</span></div>`:''}).join('')}</div>`:''}</div><details class="koleksi-pembahasan"><summary>Lihat pembahasan</summary><div class="feedback">${konten(s.pembahasan||'Pembahasan belum tersedia.',s.gambarPembahasan,'Gambar pembahasan',s.grafikPembahasan)}</div></details><div class="koleksi-actions"><label>Status<select class="input" data-koleksi-status="${esc(x.id)}"><option value="belum" ${st==='belum'?'selected':''}>Belum dipelajari</option><option value="proses" ${st==='proses'?'selected':''}>Sedang dipelajari</option><option value="kuasai" ${st==='kuasai'?'selected':''}>Dikuasai</option></select></label><button
+ const cards=tampil.map(x=>{const s=x.soal||{},st=x.status||'belum';return `<article class="card koleksi-item"><div class="koleksi-meta"><span class="pill-mapel">${esc(s.mataPelajaran||'Soal')}</span><span class="muted">${esc(namaTopikResmi(s)||'Tanpa topik')}</span>${subtopikKoleksi(s).map(sb=>`<span class="muted koleksi-subtopik">${esc(sb.nama)}</span>`).join('')}</div><div class="koleksi-teks">${konten(s.soal||'Konten soal tidak tersedia.',s.gambarSoal,'Gambar soal',s.grafik)}</div><div class="koleksi-kunci"><b>Kunci jawaban: ${esc(kunciHuruf(s))}</b>${!adaIsian(s)&&Array.isArray(s.opsi)?`<div class="koleksi-kunci-isi">${(adaGanda(s)?s.jawaban:[s.jawaban]).map(k=>{const n=indeksAngka(k);return Number.isInteger(n)&&s.opsi[n]!==undefined?`<div class="koleksi-opsi"><b>${labelOpsi(n)}.&#x20;</b><span class="koleksi-opsi-isi">${sanitize(s.opsi[n])}</span></div>`:''}).join('')}</div>`:''}</div><details class="koleksi-pembahasan"><summary>Lihat pembahasan</summary><div class="feedback">${konten(s.pembahasan||'Pembahasan belum tersedia.',s.gambarPembahasan,'Gambar pembahasan',s.grafikPembahasan)}</div></details><div class="koleksi-actions"><label>Status<select class="input" data-koleksi-status="${esc(x.id)}"><option value="belum" ${st==='belum'?'selected':''}>Belum dipelajari</option><option value="proses" ${st==='proses'?'selected':''}>Sedang dipelajari</option><option value="kuasai" ${st==='kuasai'?'selected':''}>Dikuasai</option></select></label><button
   class="btn btn-secondary btn-kecil koleksi-hapus-icon"
   type="button"
   data-koleksi-hapus="${esc(x.id)}"
@@ -2264,7 +2270,7 @@ function renderSoal() {
           kelas += skorAkhir > 0 && skorAkhir < 1 && dipilih(s, jawab[i], k) ? ' parsial' : ' benar';
         } else if (dipilih(s, jawab[i], k)) kelas += ' salah';
       } else if (dipilih(s, jawab[i], k)) kelas += ' terpilih';
-      return `<div class="${kelas}" data-k="${k}">${adaGanda(s) ? '<span class="cek"></span>' : ''}<span class="huruf">${HURUF[k]}</span>${isiOpsi(o)}</div>`;
+      return `<div class="${kelas}" data-k="${k}">${adaGanda(s) ? '<span class="cek"></span>' : ''}<span class="huruf">${labelOpsi(k)}</span>${isiOpsi(o)}</div>`;
     }).join('');
   }
 
@@ -2479,6 +2485,28 @@ function buatEditorSoalLive() {
     '<footer class="esl-actions"><button type="button" class="btn btn-secondary" data-esl-batal>Batal</button><button type="submit" class="btn btn-primary" id="esl-simpan">Simpan untuk semua pengguna</button></footer></form></section>';
   document.body.appendChild(el);
   el.addEventListener('click', (e) => {
+    const actionButton = e.target.closest('[data-esl-opsi-action]');
+    if (actionButton) {
+      const s = soalPaketTarget ? soalPaketTarget.soal : (soalLaporanTarget || soalEditorTarget ||
+        (sesi && sesi.aktif ? sesi.soal[sesi.i] : null));
+      const wrap = $('esl-opsi-wrap');
+      if (!s || tipeSoal(s) !== 'kompleks' || !wrap) return;
+      const jumlah = Number(wrap.dataset.jumlah) || 2;
+      const kunci = bacaKunciEditorSoalLive();
+      if (actionButton.getAttribute('data-esl-opsi-action') === 'add') {
+        tambahBarisOpsiEditorSoalLive(jumlah, '');
+        wrap.dataset.jumlah = String(jumlah + 1);
+        renderKunciEditorSoalLive(s, jumlah + 1, kunci);
+      } else if (actionButton.getAttribute('data-esl-opsi-action') === 'remove' && jumlah > 2) {
+        const last = $('esl-opsi-' + (jumlah - 1));
+        if (last && last.parentElement) last.parentElement.remove();
+        wrap.dataset.jumlah = String(jumlah - 1);
+        renderKunciEditorSoalLive(s, jumlah - 1, kunci.filter((k) => k < jumlah - 1));
+        const remove = wrap.querySelector('[data-esl-opsi-action="remove"]');
+        if (remove) remove.disabled = jumlah - 1 <= 2;
+      }
+      return;
+    }
     if (e.target === el || e.target.closest('[data-esl-tutup],[data-esl-batal]')) tutupEditorSoalLive();
   });
   // Delegasi input pada wadah permanen agar tetap bekerja meski buatEditor()
@@ -2634,6 +2662,67 @@ function bukaEditorSoalDariLaporan(id) {
   bukaEditorSoalLive();
 }
 
+function bacaOpsiEditorSoalLive() {
+  const wrap = $('esl-opsi-wrap');
+  const jumlah = Math.max(0, Number(wrap && wrap.dataset.jumlah) || 0);
+  return Array.from({ length: jumlah }, (_, i) => {
+    const node = $('esl-opsi-' + i);
+    const area = node && node.querySelector('.editor-area');
+    return area ? area.innerHTML.trim() : '';
+  });
+}
+function bacaKunciEditorSoalLive() {
+  return Array.from(document.querySelectorAll('[data-esl-kunci]:checked'))
+    .map((el) => Number(el.value));
+}
+function tambahBarisOpsiEditorSoalLive(index, isi) {
+  const wrap = $('esl-opsi-wrap');
+  const actions = wrap.querySelector('[data-esl-option-actions]');
+  const row = document.createElement('div');
+  row.className = 'esl-option-item';
+  row.innerHTML = '<label class="esl-label">Opsi ' + labelOpsi(index) + '</label><div class="esl-opsi-editor" id="esl-opsi-' + index + '"></div>';
+  wrap.insertBefore(row, actions);
+  buatEditor('esl-opsi-' + index, 'Tulis opsi ' + labelOpsi(index) + '...', true);
+  $('esl-opsi-' + index).querySelector('.editor-area').innerHTML = isi || '';
+}
+function renderKunciEditorSoalLive(s, jumlah, terpilih) {
+  const wrap = $('esl-kunci-wrap');
+  const tipe = tipeSoal(s);
+  if (tipe === 'pg') {
+    wrap.innerHTML = '<label class="esl-label" for="esl-kunci-pg">Kunci jawaban</label><select class="input" id="esl-kunci-pg">' +
+      Array.from({ length: jumlah }, (_, i) => '<option value="' + i + '" ' +
+        (Number(s.jawaban) === i ? 'selected' : '') + '>' + labelOpsi(i) + '</option>').join('') + '</select>';
+  } else if (tipe === 'kompleks') {
+    const aktif = Array.isArray(terpilih) ? terpilih : [];
+    wrap.innerHTML = '<fieldset class="esl-fieldset"><legend class="esl-label">Kunci jawaban — pilih semua yang benar</legend><div class="esl-kunci-grid">' +
+      Array.from({ length: jumlah }, (_, i) =>
+        '<label><input type="checkbox" data-esl-kunci value="' + i + '"' + (aktif.includes(i) ? ' checked' : '') + '> ' + labelOpsi(i) + '</label>'
+      ).join('') + '</div></fieldset>';
+  } else {
+    wrap.innerHTML = '<label class="esl-label" for="esl-kunci-isian">Kunci jawaban (bilangan cacah)</label>' +
+      '<input class="input" id="esl-kunci-isian" type="number" min="0" step="1" value="' + Number(s.jawaban) + '">';
+  }
+}
+function renderOpsiEditorSoalLive(s) {
+  const tipe = tipeSoal(s);
+  const jumlah = tipe === 'kompleks'
+    ? Math.max(2, Array.isArray(s.opsi) && s.opsi.length ? s.opsi.length : 4)
+    : tipe === 'isian' ? 0 : Math.max(3, Array.isArray(s.opsi) ? s.opsi.length : 5);
+  const wrap = $('esl-opsi-wrap');
+  wrap.dataset.jumlah = String(jumlah);
+  if (tipe === 'isian') {
+    wrap.innerHTML = '<p class="esl-hint">Soal isian bilangan cacah tidak menggunakan opsi.</p>';
+  } else {
+    wrap.innerHTML = '<div class="esl-label">Pilihan jawaban</div>';
+    for (let i = 0; i < jumlah; i++) tambahBarisOpsiEditorSoalLive(i, (s.opsi || [])[i] || '');
+    if (tipe === 'kompleks') {
+      wrap.insertAdjacentHTML('beforeend',
+        '<div class="esl-option-actions" data-esl-option-actions><button type="button" class="btn btn-secondary btn-kecil" data-esl-opsi-action="add">+ Tambah pernyataan</button>' +
+        '<button type="button" class="btn btn-secondary btn-kecil" data-esl-opsi-action="remove" ' + (jumlah <= 2 ? 'disabled' : '') + '>− Hapus pernyataan terakhir</button></div>');
+    }
+  }
+  renderKunciEditorSoalLive(s, jumlah, Array.isArray(s.jawaban) ? s.jawaban : []);
+}
 function bukaEditorSoalLive() {
   if (!ADMIN) return;
 
@@ -2667,45 +2756,7 @@ function bukaEditorSoalLive() {
   }
   renderEditorSoalLivePreview();
 
-  const tipe = tipeSoal(s);
-  const jumlahOpsi = tipe === 'kompleks' ? 4 : 5;
-
-  $('esl-opsi-wrap').dataset.jumlah = String(jumlahOpsi);
-
-  $('esl-opsi-wrap').innerHTML = tipe === 'isian'
-    ? '<p class="esl-hint">Soal isian bilangan cacah tidak menggunakan opsi.</p>'
-    : '<div class="esl-label">Pilihan jawaban</div>' +
-      Array.from({ length: jumlahOpsi }, (_, i) =>
-        '<label class="esl-label">Opsi ' + HURUF[i] + '</label><div class="esl-opsi-editor" id="esl-opsi-' + i + '"></div>'
-      ).join('');
-
-  if (tipe !== 'isian') {
-    Array.from({length: jumlahOpsi}, (_, i) => {
-      const id = 'esl-opsi-' + i;
-      buatEditor(id, 'Tulis opsi ' + HURUF[i] + '...', true);
-      $(id).querySelector('.editor-area').innerHTML = (s.opsi || [])[i] || '';
-    });
-  }
-
-  if (tipe === 'pg') {
-    $('esl-kunci-wrap').innerHTML =
-      '<label class="esl-label" for="esl-kunci-pg">Kunci jawaban</label><select class="input" id="esl-kunci-pg">' +
-      HURUF.map((h, i) =>
-        '<option value="' + i + '" ' + (Number(s.jawaban) === i ? 'selected' : '') + '>' + h + '</option>'
-      ).join('') + '</select>';
-  } else if (tipe === 'kompleks') {
-    $('esl-kunci-wrap').innerHTML =
-      '<fieldset class="esl-fieldset"><legend class="esl-label">Kunci jawaban — pilih semua yang benar</legend><div class="esl-kunci-grid">' +
-      HURUF.slice(0, jumlahOpsi).map((h, i) =>
-        '<label><input type="checkbox" data-esl-kunci value="' + i + '" ' +
-        ((Array.isArray(s.jawaban) && s.jawaban.includes(i)) ? 'checked' : '') + '> ' + h + '</label>'
-      ).join('') + '</div></fieldset>';
-  } else {
-    $('esl-kunci-wrap').innerHTML =
-      '<label class="esl-label" for="esl-kunci-isian">Kunci jawaban (bilangan cacah)</label>' +
-      '<input class="input" id="esl-kunci-isian" type="number" min="0" step="1" value="' +
-      Number(s.jawaban) + '">';
-  }
+  renderOpsiEditorSoalLive(s);
 
   $('esl-pesan').textContent = '';
   $('esl-simpan').disabled = false;
@@ -2751,7 +2802,7 @@ async function simpanEditorSoalLive(e) {
     return;
   }
 
-  const jumlahOpsi = tipe === 'kompleks' ? 4 : Number($('esl-opsi-wrap').dataset.jumlah || 5);
+  const jumlahOpsi = Number($('esl-opsi-wrap').dataset.jumlah || 0);
   const opsi = tipe === 'isian' ? [] : Array.from(
     { length: jumlahOpsi },
     (_, i) => $('esl-opsi-' + i).querySelector('.editor-area').innerHTML.trim()
@@ -2770,6 +2821,10 @@ async function simpanEditorSoalLive(e) {
 
   if (tipe === 'kompleks' && !jawaban.length) {
     pesan.textContent = 'Pilih minimal satu opsi yang benar.';
+    return;
+  }
+  if (tipe === 'kompleks' && jawaban.some((k) => !Number.isInteger(k) || k < 0 || k >= opsi.length)) {
+    pesan.textContent = 'Kunci harus menunjuk pernyataan yang masih tersedia.';
     return;
   }
   if (tipe === 'isian' && (!Number.isSafeInteger(jawaban) || jawaban < 0)) {
@@ -3139,7 +3194,7 @@ function renderReviewIsi() {
   const daftar = soal
     .map((s, k) => ({ s, k, st: status[k] }))
     .filter((x) => filterReview === 'semua' || x.st === filterReview);
-  const jawabanKamu = (s, j) => (j === null || j === undefined ? 'Tidak dijawab' : adaIsian(s) ? esc(j) : (s.opsi.map((o, x) => (dipilih(s, j, x) ? HURUF[x] : null)).filter(Boolean).join(', ') || '-'));
+  const jawabanKamu = (s, j) => (j === null || j === undefined ? 'Tidak dijawab' : adaIsian(s) ? esc(j) : (s.opsi.map((o, x) => (dipilih(s, j, x) ? labelOpsi(x) : null)).filter(Boolean).join(', ') || '-'));
   const slide = daftar.map(({ s, k, st }) => {
     const [kelasBadge, teksBadge] = st === 'benar' ? ['benar', 'Benar'] : st === 'parsial' ? ['parsial', 'Kurang lengkap'] : st === 'salah' ? ['salah', 'Salah'] : ['kosong', 'Kosong'];
     const opsi = opsiReviewHTML(s, jawab[k]);
@@ -3794,9 +3849,71 @@ const LIST_STYLE = { disc: 'disc', dash: '"– "', decimal: 'decimal', 'lower-al
 
 // Peta id wadah editor untuk setiap bagian soal
 const EDITOR_IDS = {
-  soal: 'ed-soal', pembahasan: 'ed-pembahasan',
-  opsi0: 'ed-opsi0', opsi1: 'ed-opsi1', opsi2: 'ed-opsi2', opsi3: 'ed-opsi3', opsi4: 'ed-opsi4'
+  soal: 'ed-soal', pembahasan: 'ed-pembahasan'
 };
+let jumlahOpsiForm = 0;
+function buatBarisOpsiForm(index, isi) {
+  const list = $('ed-opsi-list');
+  const id = 'ed-opsi' + index;
+  const key = 'opsi' + index;
+  const row = document.createElement('div');
+  row.className = 'baris-opsi-ed';
+  row.dataset.opsiIndex = String(index);
+  row.innerHTML = '<span class="huruf">' + labelOpsi(index) + '</span><div class="editor-wrap" id="' + id + '"></div>';
+  list.appendChild(row);
+  EDITOR_IDS[key] = id;
+  buatEditor(id, 'Tulis pilihan ' + labelOpsi(index) + ' (teks atau gambar)...', true);
+  getArea(key).innerHTML = isi || '';
+}
+function renderKunciKompleksForm(terpilih) {
+  const wrap = $('kunci-kompleks');
+  if (!wrap) return;
+  const aktif = Array.isArray(terpilih) ? terpilih : [];
+  wrap.innerHTML = Array.from({ length: jumlahOpsiForm }, (_, i) =>
+    '<label class="chip"><input type="checkbox" name="f-jawaban-ganda" value="' + i + '"' +
+    (aktif.includes(i) ? ' checked' : '') + '><span>' + labelOpsi(i) + '</span></label>'
+  ).join('');
+}
+function setJumlahOpsiForm(jumlah, isi, terpilih) {
+  const target = Math.max(2, Math.floor(Number(jumlah) || 5));
+  const nilaiLama = Array.isArray(isi) ? isi : [];
+  const list = $('ed-opsi-list');
+  if (!list) return;
+  while (jumlahOpsiForm < target) {
+    const i = jumlahOpsiForm;
+    buatBarisOpsiForm(i, nilaiLama[i] || '');
+    jumlahOpsiForm++;
+  }
+  while (jumlahOpsiForm > target) {
+    const i = jumlahOpsiForm - 1;
+    const row = list.querySelector('[data-opsi-index="' + i + '"]');
+    if (row) row.remove();
+    delete EDITOR_IDS['opsi' + i];
+    jumlahOpsiForm--;
+  }
+  for (let i = 0; i < Math.min(target, nilaiLama.length); i++) {
+    const area = $('ed-opsi' + i);
+    if (area) area.querySelector('.editor-area').innerHTML = nilaiLama[i] || '';
+  }
+  renderKunciKompleksForm(terpilih || []);
+  const actions = $('ed-opsi-actions');
+  if (actions) {
+    actions.hidden = nilai('f-tipe') !== 'kompleks';
+    const remove = actions.querySelector('[data-ed-opsi-action="remove"]');
+    if (remove) remove.disabled = target <= 2;
+  }
+}
+function bacaOpsiFormSaatIni() {
+  return Array.from({ length: jumlahOpsiForm }, (_, i) => {
+    const node = $('ed-opsi' + i);
+    const area = node && node.querySelector('.editor-area');
+    return area ? area.innerHTML : '';
+  });
+}
+function bacaKunciKompleksFormSaatIni() {
+  return Array.from(document.querySelectorAll('input[name="f-jawaban-ganda"]:checked'))
+    .map((el) => Number(el.value));
+}
 function getArea(key) { return $(EDITOR_IDS[key]).querySelector('.editor-area'); }
 function semuaArea() { return Object.keys(EDITOR_IDS).map(getArea); }
 
@@ -4459,27 +4576,27 @@ function validasiSoal(daftar) {
       if (tipe === 'pg') {
         while (opsiAudit.length && kosong(opsiAudit[opsiAudit.length - 1])) opsiAudit.pop();
       }
-      const minOpsi = tipe === 'kompleks' ? 4 : 3;
-      const maxOpsi = tipe === 'kompleks' ? 4 : 5;
+      const minOpsi = tipe === 'kompleks' ? 2 : 3;
+      const maxOpsi = tipe === 'kompleks' ? Infinity : 5;
       if (opsiAudit.length < minOpsi || opsiAudit.length > maxOpsi) {
-        err.push(tipe === 'kompleks' ? 'PG kompleks harus memiliki tepat 4 pernyataan.' : 'Soal PG wajib memiliki pilihan A, B, dan C; D dan E opsional.');
+        err.push(tipe === 'kompleks' ? 'PG kompleks harus memiliki minimal 2 pernyataan.' : 'Soal PG wajib memiliki pilihan A, B, dan C; D dan E opsional.');
       } else {
         const lihat = new Map();
         opsiAudit.forEach((o, k) => {
-          if (kosong(o)) err.push('Pilihan ' + HURUF[k] + ' kosong');
+          if (kosong(o)) err.push('Pilihan ' + labelOpsi(k) + ' kosong');
           else {
             const kunci = norm(o);
-            if (lihat.has(kunci)) err.push('Pilihan ' + HURUF[k] + ' sama dengan pilihan ' + HURUF[lihat.get(kunci)]);
+            if (lihat.has(kunci)) err.push('Pilihan ' + labelOpsi(k) + ' sama dengan pilihan ' + labelOpsi(lihat.get(kunci)));
             else lihat.set(kunci, k);
             const teksOpsi = teksDari(o).textContent;
-            if (adaRumusTanpaTanda(teksOpsi)) per.push('Pilihan ' + HURUF[k] + ' punya rumus tanpa tanda $');
-            if ((teksOpsi.split('$').length - 1) % 2) per.push('Pilihan ' + HURUF[k] + ' punya jumlah tanda $ ganjil');
+            if (adaRumusTanpaTanda(teksOpsi)) per.push('Pilihan ' + labelOpsi(k) + ' punya rumus tanpa tanda $');
+            if ((teksOpsi.split('$').length - 1) % 2) per.push('Pilihan ' + labelOpsi(k) + ' punya jumlah tanda $ ganjil');
           }
         });
       }
       if (tipe === 'kompleks') {
-        if (!s.jawaban.length) err.push('Kunci kompleks kosong');
-        if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k > 3)) err.push('Kunci PG kompleks harus berada pada pernyataan A-D');
+        if (!Array.isArray(s.jawaban) || !s.jawaban.length) err.push('Kunci kompleks kosong');
+        else if (s.jawaban.some((k) => !Number.isInteger(k) || k < 0 || k >= opsiAudit.length)) err.push('Kunci PG kompleks harus menunjuk pernyataan yang tersedia.');
         if (new Set(s.jawaban).size !== s.jawaban.length) err.push('Kunci kompleks ada yang dobel');
       } else if (!Number.isInteger(s.jawaban) || s.jawaban < 0 || s.jawaban >= opsiAudit.length) {
         err.push('Kunci jawaban harus menunjuk opsi yang tersedia.');
@@ -4594,17 +4711,37 @@ function buatDatalist() {
 // Tampilkan bagian form sesuai tipe soal
 function ubahTipeForm() {
   const tipe = nilai('f-tipe');
+  const opsiSaatIni = bacaOpsiFormSaatIni();
+  const kunciSaatIni = bacaKunciKompleksFormSaatIni();
   $('blok-opsi').hidden = tipe === 'isian';
-  // PG kompleks berisi empat pernyataan yang dicentang, bukan opsi A-E.
-  $('baris-opsi-e').hidden = tipe === 'kompleks' || tipe === 'isian';
-  $('kunci-kompleks-e').hidden = tipe === 'kompleks';
   $('kunci-pg').hidden = tipe !== 'pg';
   $('kunci-kompleks').hidden = tipe !== 'kompleks';
   $('kunci-isian').hidden = tipe !== 'isian';
+  setJumlahOpsiForm(tipe === 'kompleks' ? Math.max(2, jumlahOpsiForm) : 5, opsiSaatIni, kunciSaatIni);
   $('label-kunci').textContent = tipe === 'kompleks' ? 'Kunci jawaban (centang semua yang benar)'
     : tipe === 'isian' ? 'Kunci jawaban (bilangan cacah)' : 'Kunci jawaban';
 }
 $('pilih-tipe').addEventListener('change', ubahTipeForm);
+$('ed-opsi-actions').addEventListener('click', (e) => {
+  const button = e.target.closest('[data-ed-opsi-action]');
+  if (!button || nilai('f-tipe') !== 'kompleks') return;
+  const action = button.getAttribute('data-ed-opsi-action');
+  const keys = bacaKunciKompleksFormSaatIni();
+  if (action === 'add') {
+    buatBarisOpsiForm(jumlahOpsiForm, '');
+    jumlahOpsiForm++;
+    renderKunciKompleksForm(keys);
+  } else if (action === 'remove' && jumlahOpsiForm > 2) {
+    const index = jumlahOpsiForm - 1;
+    const row = $('ed-opsi-list').querySelector('[data-opsi-index="' + index + '"]');
+    if (row) row.remove();
+    delete EDITOR_IDS['opsi' + index];
+    jumlahOpsiForm--;
+    renderKunciKompleksForm(keys.filter((k) => k < jumlahOpsiForm));
+  }
+  const remove = $('ed-opsi-actions').querySelector('[data-ed-opsi-action="remove"]');
+  if (remove) remove.disabled = jumlahOpsiForm <= 2;
+});
 document.querySelectorAll('input[name="f-mapel"]').forEach((i) => i.addEventListener('change', () => { renderCascade({}); toggleMetaPM(); }));
 $('f-rumpun').addEventListener('change', () => { renderTopikForm($('f-rumpun').value, ''); renderSubForm(''); });
 $('f-topiktax').addEventListener('change', () => renderSubForm(''));
@@ -4627,20 +4764,21 @@ function bacaForm() {
   if (adaRumusTanpaTanda(getArea('soal').textContent)) return { error: 'Teks soal punya rumus tanpa tanda $. Blok rumusnya lalu klik ikon fx.' };
   const opsiTerisi = [];
   if (tipe !== 'isian') {
-    const jumlahOpsiForm = tipe === 'kompleks' ? 4 : 5;
-    for (let k = 0; k < jumlahOpsiForm; k++) {
+    const jumlahOpsiAktif = tipe === 'kompleks' ? jumlahOpsiForm : 5;
+    for (let k = 0; k < jumlahOpsiAktif; k++) {
       const kosong = kosongEditor(getArea('opsi' + k));
       if (tipe === 'pg' && k >= 3 && kosong) {
         const opsiLanjutanTerisi = [k + 1, k + 2, k + 3, k + 4]
           .filter((i) => i < 5)
           .some((i) => !kosongEditor(getArea('opsi' + i)));
-        if (opsiLanjutanTerisi) return { error: `Pilihan ${HURUF[k]} harus diisi sebelum pilihan setelahnya.` };
+        if (opsiLanjutanTerisi) return { error: `Pilihan ${labelOpsi(k)} harus diisi sebelum pilihan setelahnya.` };
         break;
       }
-      if (kosong) return { error: `Pilihan ${HURUF[k]} belum diisi (teks atau gambar).` };
-      if (adaRumusTanpaTanda(getArea('opsi' + k).textContent)) return { error: `Pilihan ${HURUF[k]} punya rumus tanpa tanda $. Blok rumusnya lalu klik ikon fx.` };
+      if (kosong) return { error: `Pilihan ${labelOpsi(k)} belum diisi (teks atau gambar).` };
+      if (adaRumusTanpaTanda(getArea('opsi' + k).textContent)) return { error: `Pilihan ${labelOpsi(k)} punya rumus tanpa tanda $. Blok rumusnya lalu klik ikon fx.` };
       opsiTerisi.push(sanitize(getArea('opsi' + k).innerHTML));
     }
+    if (tipe === 'kompleks' && opsiTerisi.length < 2) return { error: 'PG kompleks wajib memiliki minimal dua pernyataan.' };
     if (tipe === 'pg' && opsiTerisi.length < 3) return { error: 'Soal PG wajib memiliki minimal pilihan A, B, dan C.' };
   }
   if (kosongEditor(getArea('pembahasan'))) return { error: 'Pembahasan belum diisi.' };
@@ -4706,10 +4844,14 @@ function isiForm(s) {
   document.querySelector(`input[name="f-level"][value="${s.tingkatKesulitan}"]`).checked = true;
   const tipe = tipeSoal(s);
   document.querySelector(`input[name="f-tipe"][value="${tipe}"]`).checked = true;
-  document.querySelectorAll('input[name="f-jawaban-ganda"]').forEach((c) => (c.checked = tipe === 'kompleks' && s.jawaban.includes(Number(c.value))));
+  const jumlahOpsiAwal = tipe === 'kompleks'
+    ? Math.max(2, Array.isArray(s.opsi) && s.opsi.length ? s.opsi.length : 4) : 5;
+  setJumlahOpsiForm(jumlahOpsiAwal, [], []);
   $('f-isian').value = tipe === 'isian' ? String(s.jawaban) : '';
   document.querySelector(`input[name="f-jawaban"][value="${tipe === 'pg' ? s.jawaban : 0}"]`).checked = true;
   ubahTipeForm();
+  document.querySelectorAll('input[name="f-jawaban-ganda"]').forEach((c) =>
+    (c.checked = tipe === 'kompleks' && Array.isArray(s.jawaban) && s.jawaban.includes(Number(c.value))));
   renderOpsiFolder(s.folderId || '');
   // Gambar dari format lama ikut dimasukkan ke editor agar bisa diatur posisinya
   const gambarLama = (g) => (Array.isArray(g) ? g : [g])
@@ -4718,7 +4860,7 @@ function isiForm(s) {
     .join('');
   getArea('soal').innerHTML = sanitize(s.soal) + gambarLama(s.gambarSoal);
   getArea('pembahasan').innerHTML = sanitize(s.pembahasan) + gambarLama(s.gambarPembahasan);
-  [0, 1, 2, 3, 4].forEach((k) => (getArea('opsi' + k).innerHTML = s.opsi[k] ? sanitize(s.opsi[k]) : ''));
+  (s.opsi || []).forEach((html, k) => { if (EDITOR_IDS['opsi' + k]) getArea('opsi' + k).innerHTML = html ? sanitize(html) : ''; });
   if (window.NalarineGraph) window.NalarineGraph.setEditorValue(s.grafik || null);
   pilihGambar(null);
 }
@@ -5066,7 +5208,7 @@ function cetakPDF() {
       <div style="margin-top:6px">${adaIsian(s)
         ? '<p style="margin-top:10px">Jawaban (bilangan cacah): ____________________</p>'
         : (adaGanda(s) ? '<p class="muted">Pilih semua jawaban yang benar.</p>' : '') +
-          s.opsi.map((o, k) => `<div class="opsi-cetak">${adaGanda(s) ? '&#9744; ' : ''}<strong>${HURUF[k]}.</strong> ${sanitize(o)}</div>`).join('')}</div>
+          s.opsi.map((o, k) => `<div class="opsi-cetak">${adaGanda(s) ? '&#9744; ' : ''}<strong>${labelOpsi(k)}.</strong> ${sanitize(o)}</div>`).join('')}</div>
     </div>`; }).join('')}`).join('');
 
   let nomorKunci = 0;
@@ -5319,7 +5461,7 @@ function dataPratinjau() {
   else if (tipe === 'kompleks') jawaban = [...document.querySelectorAll('input[name="f-jawaban-ganda"]:checked')].map((c) => Number(c.value)).sort();
   else jawaban = Number(nilai('f-jawaban'));
   return { tipe, jawaban, soal: baca('soal'), pembahasan: baca('pembahasan'),
-    opsi: tipe === 'isian' ? [] : (() => { const a = [0, 1, 2, 3, 4].map((k) => baca('opsi' + k)); let n = a.length; while (n > 0 && !a[n - 1]) n--; return a.slice(0, n); })(),
+    opsi: tipe === 'isian' ? [] : (() => { const a = Array.from({ length: tipe === 'kompleks' ? jumlahOpsiForm : 5 }, (_, k) => baca('opsi' + k)); let n = a.length; while (n > 0 && !a[n - 1]) n--; return a.slice(0, n); })(),
     grafik: window.NalarineGraph ? window.NalarineGraph.getEditorValue() : null,
     mapel: nilai('f-mapel'), topik: (topikTaxById($('f-topiktax').value) || { topik: { nama: '' } }).topik.nama, level: nilai('f-level') };
 }
@@ -5339,7 +5481,7 @@ function renderPratinjau() {
   const kunci = isian ? esc(s.jawaban || '(belum diisi)') : kunciHuruf(s);
   const badan = isian
     ? '<div class="isian"><input class="input isian-input" disabled ></div>'
-    : `<div class="opsi-list">${s.opsi.map((o, k) => `<div class="opsi${kunciEditor && kunciOpsi(s, k) ? ' benar' : ''}">${s.tipe === 'kompleks' ? '<span class="cek"></span>' : ''}<span class="huruf">${HURUF[k]}</span>${isiOpsi(o)}</div>`).join('')}</div>`;
+    : `<div class="opsi-list">${s.opsi.map((o, k) => `<div class="opsi${kunciEditor && kunciOpsi(s, k) ? ' benar' : ''}">${s.tipe === 'kompleks' ? '<span class="cek"></span>' : ''}<span class="huruf">${labelOpsi(k)}</span>${isiOpsi(o)}</div>`).join('')}</div>`;
   const cek = bacaForm();
   kotak.innerHTML = `<div class="pratinjau-judul"><strong>Pratinjau</strong><span class="muted">Tampilan siswa: kunci dan pembahasan disembunyikan.</span></div>
     <p class="muted">${namaMapel(s.mapel)}, ${esc(s.topik || 'topik belum diisi')}, ${s.level}, ${nama}</p>
@@ -5389,7 +5531,7 @@ function renderPv() {
     : s.opsi.map((o, k) => {
       const dipil = adaGanda(s) ? Array.isArray(p) && p.includes(k) : p === k;
       const kelas = pv.kunci && kunciOpsi(s, k) ? ' benar' : dipil ? ' terpilih' : '';
-      return `<div class="opsi${kelas}" data-k="${k}">${adaGanda(s) ? '<span class="cek"></span>' : ''}<span class="huruf">${HURUF[k]}</span>${isiOpsi(o)}</div>`;
+      return `<div class="opsi${kelas}" data-k="${k}">${adaGanda(s) ? '<span class="cek"></span>' : ''}<span class="huruf">${labelOpsi(k)}</span>${isiOpsi(o)}</div>`;
     }).join('');
   const fb = $('pv-fb');
   fb.hidden = !pv.kunci;
@@ -5511,7 +5653,7 @@ else tampil('menu');
 buatEditor('ed-soal', 'Tulis teks soal di sini...', false);
 buatEditor('ed-pembahasan', 'Tulis pembahasan di sini...', false);
 if (window.NalarineGraph) window.NalarineGraph.initEditor($('ng-graph-editor'));
-['A', 'B', 'C', 'D', 'E'].forEach((h, k) => buatEditor('ed-opsi' + k, `Tulis pilihan ${h} (teks atau gambar)...`, true));
+setJumlahOpsiForm(5, ['', '', '', '', ''], []);
 // ---------- Beranda: hitung mundur, ringkasan, dan topik yang perlu diperkuat ----------
 var JADWAL_UTBK_BAWAAN=[{tahun:2026,mulai:'2026-04-21',selesai:'2026-04-30',status:'resmi'},{tahun:2027,mulai:'2027-04-21',selesai:'2027-04-30',status:'perkiraan'}];
 var jadwalUtbk=JADWAL_UTBK_BAWAAN.slice();
