@@ -1728,6 +1728,15 @@
   }
 
   if (naroFabButton) {
+    // Prevent the browser's native image drag ghost; movement is handled only by Pointer Events.
+    naroFabButton.draggable = false;
+    const naroFabLogo = naroFabButton.querySelector(".naro-fab-logo");
+    if (naroFabLogo) {
+      naroFabLogo.draggable = false;
+      naroFabLogo.setAttribute("draggable", "false");
+    }
+    naroFabButton.addEventListener("dragstart", (event) => event.preventDefault());
+    naroFabButton.addEventListener("drag", (event) => event.preventDefault());
     naroFabButton.setAttribute("aria-label", "Buka chat NARO. Tekan dan tahan untuk memindahkan tombol.");
     naroFabButton.title = "Tekan dan tahan, lalu geser untuk memindahkan tombol NARO";
     mountNaroFab();
