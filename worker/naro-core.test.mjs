@@ -43,7 +43,7 @@ test("verification uses the configured model with thinking disabled and returns 
   let captured;
   const runModel = async (env, messages, options) => {
     captured = { messages, options };
-    return { response: "Jawaban yang sudah diperiksa." };
+    return { response: "VERIFIED_OK" };
   };
 
   const result = await verification.verifyNaroAnswer(runModel, {
@@ -56,8 +56,8 @@ test("verification uses the configured model with thinking disabled and returns 
   });
 
   assert.equal(captured.options.chat_template_kwargs.enable_thinking, false);
-  assert.equal(result.answer, "Jawaban yang sudah diperiksa.");
-  assert.equal(result.status, "checked");
+  assert.equal(result.answer, "Draft.");
+  assert.equal(result.status, "verified");
 });
 
 test("verification keeps the draft when the review returns no usable answer", async () => {
