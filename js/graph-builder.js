@@ -1336,7 +1336,10 @@
         else if(g.bentuk==='prisma_segitiga')dim=[[0,1,g.alas],[0,3,g.panjangPrisma]];
         else if(g.bentuk==='limas_segiempat')dim=[[0,1,g.panjangAlas],[1,2,g.lebarAlas],[0,4,g.tinggi]];
         else if(g.bentuk==='tabung'||g.bentuk==='kerucut'||g.bentuk==='limas_segitiga')dim=[];
-        else if(g.bentuk==='bola')dim=[];
+        else if(g.bentuk==='bola'||g.bentuk==='komposit')dim=[];
+        // Model komposit menyusun beberapa primitive dengan ukuran dan koordinat
+        // masing-masing. Jangan jatuhkan model gabungan ke label generik r/t,
+        // karena jariJari/tinggi tidak didefinisikan pada level induknya.
         else dim=[[0,1,'r '+g.jariJari],[0,Math.max(1,geo.vertices.length-1),'t '+g.tinggi]];
         dim.forEach(function(d){labelPadaSisi(pts[d[0]],pts[d[1]],d[2],geo.vertices[d[0]],geo.vertices[d[1]]);});
         if(g.bentuk==='limas_segitiga'){
