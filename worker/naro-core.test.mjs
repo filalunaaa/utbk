@@ -37,11 +37,11 @@ test("builds a verification prompt with original question, draft, and image cont
   assert.match(messages[1].content[1].text, /Luasnya 80 cm2/);
 });
 
-test("verification uses the configured model with thinking disabled and returns the review", async () => {
+test("verification uses thinking mode and requires an explicit completion marker", async () => {
   let captured;
   const runModel = async (env, messages, options) => {
     captured = { messages, options };
-    return { response: "VERIFIED_OK" };
+    return { response: "VERIFIED_OK\n\n[[NARO_VERIFY_END]]" };
   };
 
   const result = await verification.verifyNaroAnswer(runModel, {
@@ -53,13 +53,13 @@ test("verification uses the configured model with thinking disabled and returns 
   });
 
   assert.equal(captured.options.chat_template_kwargs.enable_thinking, true);
-  assert.equal(captured.options.max_completion_tokens, 900);
+  assert.equal(captured.options.max_completion_tokens, 1000);
   assert.equal(result.answer, "Draft.");
   assert.equal(result.status, "verified");
 });
 
 test("verification uses an explicitly corrected answer when a definite error is found", async () => {
-  const runModel = async () => ({ response: "CORRECTED:\nJawaban benar adalah 42." });
+  const runModel = async () => ({ response: "CORRECTED:\nJawaban benar adalah 42.\n\n[[NARO_VERIFY_END]]" });
   const result = await verification.verifyNaroAnswer(runModel, {
     env: {},
     mode: "explain",
