@@ -158,7 +158,194 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <script src="/js/graph-builder.js?v=20261214-fullscreen-free-ink-01"></script>
 
 
-<link rel="stylesheet" href="/css/welcome-editorial-20261214-05.css?v=20261214-editorial-entry-01">\n</head>
+<style id="nalarine-welcome-playful-v2">
+/* Nalarine welcome — Playful Mathematics Studio */
+#welcome {
+  --nw-ink:#17263f; --nw-blue:#174fce; --nw-blue-deep:#103da8;
+  --nw-paper:#f6f4ed; --nw-white:#fffefa; --nw-yellow:#f4d24f;
+  --nw-line:#d8d5ca;
+  position:fixed; inset:0; z-index:9999; overflow:auto;
+  background:var(--nw-paper)!important; color:var(--nw-ink)!important;
+  font-family:"Instrument Sans",Arial,sans-serif; color-scheme:light;
+}
+#welcome * { box-sizing:border-box; }
+#welcome .wl-wrap {
+  width:100%; min-height:100%; padding:0 clamp(16px,4.2vw,64px) 28px;
+  background:var(--nw-paper)!important; overflow:hidden;
+}
+#welcome .wl-topbar {
+  width:100%; min-height:78px; display:flex; align-items:center; justify-content:space-between;
+  border:0!important; border-bottom:1px solid var(--nw-line)!important;
+}
+#welcome .wl-logo { width:auto; max-width:174px; max-height:34px; object-fit:contain; }
+#welcome .wl-top-login { display:flex; align-items:center; gap:10px; color:#59657a; font-size:13px; }
+#welcome .wl-top-login>span { display:inline!important; visibility:visible!important; }
+#welcome .wl-top-login .wl-link {
+  min-height:38px; padding:0 17px; border:1.5px solid var(--nw-ink); border-radius:999px;
+  color:var(--nw-ink)!important; background:transparent; font-size:13px; font-weight:700;
+}
+#welcome .wl-hero {
+  display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:stretch; gap:clamp(18px,2.4vw,34px);
+  min-height:calc(100dvh - 112px); padding:clamp(24px,4vh,42px) 0 12px;
+}
+#welcome .wl-copy {
+  position:relative; isolation:isolate; overflow:hidden; align-self:stretch;
+  display:flex; flex-direction:column; justify-content:center;
+  max-width:none; min-height:520px; padding:clamp(30px,4.4vw,66px);
+  border-radius:18px; background:var(--nw-blue)!important; color:white!important;
+}
+#welcome .wl-copy::before {
+  content:""; position:absolute; z-index:-1; width:360px; height:360px; right:-140px; bottom:-155px;
+  border:1px solid rgba(255,255,255,.28); border-radius:50%;
+  box-shadow:0 0 0 28px rgba(255,255,255,.055),0 0 0 58px rgba(255,255,255,.04);
+}
+#welcome .wl-copy::after {
+  content:"PK  ×  PM"; position:absolute; right:26px; top:26px;
+  padding:8px 12px; border:1px solid rgba(255,255,255,.45); border-radius:999px;
+  color:#fff; font:600 10px/1 "IBM Plex Mono",monospace; letter-spacing:.08em;
+}
+#welcome .wl-eyebrow {
+  display:flex; align-items:center; gap:9px; margin:0 0 24px;
+  color:#e4edff!important; font:500 11px/1.4 "IBM Plex Mono",monospace;
+  letter-spacing:.12em; text-transform:uppercase;
+}
+#welcome .wl-eyebrow::before { content:""; width:22px; height:2px; flex:0 0 22px; background:var(--nw-yellow); }
+#welcome .wl-judul {
+  max-width:610px; margin:0; color:#fff!important;
+  font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
+  font-size:clamp(48px,5.8vw,82px); font-weight:700; line-height:.99;
+  letter-spacing:-.055em; text-wrap:balance;
+}
+#welcome .wl-judul span { display:block; margin-top:7px; color:var(--nw-yellow)!important; }
+#welcome .wl-sub {
+  max-width:390px; margin:22px 0 0; color:#e8efff!important;
+  font:400 16px/1.65 "Instrument Sans",Arial,sans-serif;
+}
+#welcome .wl-aksi { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-top:32px; }
+#welcome .wl-cta {
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  width:min(100%,320px); min-height:54px; padding:0 18px;
+  border:1.5px solid var(--nw-yellow); border-radius:9px;
+  background:var(--nw-yellow)!important; color:var(--nw-ink)!important;
+  box-shadow:4px 4px 0 rgba(13,35,88,.4); transform:translate(0,0);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+#welcome .wl-cta-label { color:var(--nw-ink)!important; font-size:15px; font-weight:700; }
+#welcome .wl-cta-arrow { width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.8; }
+#welcome .wl-cta::after,#welcome .wl-cta-mark { display:none!important; content:none!important; }
+#welcome .wl-cta:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 rgba(13,35,88,.4); background:#ffe477!important; }
+#welcome .wl-lokal {
+  min-height:40px; padding:0 2px; color:#fff!important; font-size:14px; font-weight:600;
+  text-decoration:underline; text-decoration-color:rgba(255,255,255,.55); text-underline-offset:4px;
+}
+#welcome .wl-lokal svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.8; }
+#welcome .wl-preview {
+  position:relative; align-self:center; justify-self:stretch; width:100%; max-width:none; min-width:0;
+  overflow:visible; padding:clamp(22px,3.2vw,44px);
+  border:1.5px solid var(--nw-ink)!important; border-radius:18px!important;
+  background:var(--nw-white)!important; color:var(--nw-ink)!important;
+  box-shadow:9px 9px 0 var(--nw-yellow)!important;
+}
+#welcome .wl-preview::before {
+  content:"COBA SATU SOAL"; position:relative; top:auto; left:auto; display:inline-flex;
+  width:auto; height:auto; margin:0 0 23px; padding:8px 11px;
+  border-radius:5px; background:var(--nw-ink); color:white;
+  font:600 10px/1 "IBM Plex Mono",monospace; letter-spacing:.09em;
+}
+#welcome .wl-preview::after {
+  content:""; position:absolute; top:-12px; right:28px; width:22px; height:22px;
+  border:1.5px solid var(--nw-ink); border-radius:50%; background:var(--nw-yellow);
+}
+#welcome .wl-preview-context {
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px 10px;
+  margin:0 0 20px; color:#67738a; font:500 11px/1.4 "IBM Plex Mono",monospace;
+}
+#welcome .wl-preview-topic { color:var(--nw-blue)!important; font-weight:700; }
+#welcome .wl-preview-context-sep { width:4px; height:4px; border-radius:50%; background:#b5b8c0; }
+#welcome .wl-preview-question {
+  max-width:760px; max-height:none!important; overflow:visible!important;
+  color:var(--nw-ink)!important; font:400 clamp(16px,1.45vw,19px)/1.65 "Instrument Sans",Arial,sans-serif;
+}
+#welcome .wl-preview-question p { margin:0 0 12px; }
+#welcome .wl-preview-options {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;
+  margin-top:22px; border:0;
+}
+#welcome #wl-preview-options>button.wl-preview-option {
+  display:flex; align-items:center; gap:10px; min-width:0; min-height:48px; padding:10px 12px;
+  border:1px solid #d8dce4!important; border-radius:8px!important;
+  background:#f4f5f7!important; color:var(--nw-ink)!important; box-shadow:none!important;
+  text-align:left; transition:border-color .15s ease,background .15s ease;
+}
+#welcome #wl-preview-options>button.wl-preview-option:hover:not(:disabled) { border-color:var(--nw-blue)!important; background:#edf2ff!important; }
+#welcome #wl-preview-options>button.wl-preview-option.is-selected,
+#welcome #wl-preview-options>button.wl-preview-option[aria-pressed="true"] {
+  border:1.5px solid var(--nw-blue)!important; background:#e9efff!important; color:var(--nw-blue-deep)!important;
+}
+#welcome .wl-preview-option-letter {
+  display:grid; place-items:center; flex:0 0 25px; width:25px; height:25px;
+  border:1px solid #c9cfda; border-radius:6px; background:white;
+  color:var(--nw-ink); font:600 11px/1 "IBM Plex Mono",monospace;
+}
+#welcome .wl-preview-option-text,#welcome .wl-preview-option-text * { color:inherit!important; }
+#welcome .wl-preview-controls { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+#welcome .wl-preview-check,#welcome .wl-preview-next {
+  min-height:42px; padding:9px 15px; border:1px solid var(--nw-blue); border-radius:8px;
+  background:var(--nw-blue); color:#fff; font:600 13px/1.2 "Instrument Sans",Arial,sans-serif;
+}
+#welcome .wl-preview-next { background:transparent; color:var(--nw-blue); }
+#welcome .wl-preview-explanation { margin-top:20px; padding-top:18px; border-top:1px solid #d8dce4; }
+#welcome .wl-preview-explanation-title { color:var(--nw-blue-deep); }
+#welcome .wl-preview-explanation-content { color:#45536a; }
+#welcome .wl-preview-question table,#welcome .wl-preview-explanation-content table { width:auto; max-width:100%; color:var(--nw-ink); }
+#welcome .wl-preview-question th,#welcome .wl-preview-question td,
+#welcome .wl-preview-explanation-content th,#welcome .wl-preview-explanation-content td { border-color:#d8dce4; }
+#welcome .wl-preview-question th,#welcome .wl-preview-explanation-content th { background:#eef2fb; color:var(--nw-ink); }
+#welcome :is(button,.wl-link):focus-visible { outline:3px solid #f1a340!important; outline-offset:3px; }
+@media(max-width:900px) {
+  #welcome .wl-hero { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:16px; }
+  #welcome .wl-copy { padding:30px; min-height:480px; }
+  #welcome .wl-judul { font-size:clamp(44px,6vw,62px); }
+  #welcome .wl-preview { padding:24px; }
+}
+@media(max-width:700px) {
+  #welcome .wl-wrap { padding:0 14px 20px; }
+  #welcome .wl-topbar { min-height:66px; }
+  #welcome .wl-logo { max-width:136px; max-height:28px; }
+  #welcome .wl-top-login { gap:7px; font-size:11px; }
+  #welcome .wl-top-login .wl-link { min-height:36px; padding:0 13px; font-size:12px; }
+  #welcome .wl-hero { display:flex; flex-direction:column; gap:18px; min-height:0; padding:18px 0 8px; }
+  #welcome .wl-copy { min-height:0; padding:28px 23px 26px; border-radius:14px; }
+  #welcome .wl-copy::after { top:17px; right:17px; font-size:9px; }
+  #welcome .wl-eyebrow { max-width:72%; margin-bottom:19px; font-size:9px; }
+  #welcome .wl-judul { max-width:540px; font-size:clamp(44px,11vw,62px); line-height:.99; }
+  #welcome .wl-sub { max-width:440px; margin-top:14px; font-size:14px; line-height:1.55; }
+  #welcome .wl-aksi { flex-direction:row; flex-wrap:wrap; align-items:center; gap:9px 17px; margin-top:22px; }
+  #welcome .wl-cta { width:min(100%,280px); min-height:48px; padding:0 14px; }
+  #welcome .wl-cta-label { font-size:14px; }
+  #welcome .wl-lokal { min-height:42px; font-size:12px; }
+  #welcome .wl-preview { padding:21px 18px 19px; border-radius:14px!important; box-shadow:5px 5px 0 var(--nw-yellow)!important; }
+  #welcome .wl-preview::before { margin-bottom:17px; }
+  #welcome .wl-preview-context { margin-bottom:14px; font-size:10px; }
+  #welcome .wl-preview-question { font-size:15px; line-height:1.58; }
+  #welcome .wl-preview-options { grid-template-columns:minmax(0,1fr); gap:7px; margin-top:17px; }
+  #welcome #wl-preview-options>button.wl-preview-option { min-height:43px; padding:8px 10px; font-size:13px; }
+  #welcome .wl-preview-controls { margin-top:14px; }
+  #welcome .wl-preview-question table,#welcome .wl-preview-explanation-content table { min-width:0; max-width:100%; display:block; overflow-x:auto; }
+}
+@media(max-width:360px) {
+  #welcome .wl-wrap { padding-inline:10px; }
+  #welcome .wl-copy { padding:24px 18px 22px; }
+  #welcome .wl-judul { font-size:42px; }
+  #welcome .wl-copy::after { top:13px; right:12px; padding:7px 9px; }
+  #welcome .wl-preview { padding-inline:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #welcome *,#welcome *::before,#welcome *::after { transition:none!important; animation:none!important; }
+}
+</style>
+</head>
 <body>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wl-judul" aria-describedby="wl-sub">
   <div class="wl-wrap">
@@ -174,7 +361,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
       <section class="wl-copy" aria-label="Masuk ke Nalarine">
         <p class="wl-eyebrow">Latihan matematika untuk UTBK</p>
         <h1 class="wl-judul" id="wl-judul">Angka mengatur <span>alam semesta.</span></h1>
-        <p class="wl-sub" id="wl-sub">Rekam seluruh perkembangan belajarmu disini.</p>
+        <p class="wl-sub" id="wl-sub">Latihan yang terasa masuk akal. Progres yang benar-benar kelihatan.</p>
         <div class="wl-aksi">
           <button type="button" class="wl-cta" id="wl-mulai"><span class="wl-cta-label">Buat akun gratis</span><svg class="wl-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button>
           <button type="button" class="wl-link wl-lokal" id="wl-lokal">
