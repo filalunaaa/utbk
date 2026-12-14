@@ -97,7 +97,7 @@ Use IBM Plex Sans for interface text and IBM Plex Mono for timers, large score v
 - Settings and navigation: simple list rows with subtle dividers.
 - Tryout catalogue: package metadata and action hierarchy should be legible without decorative cards.
 - Dialogs: restrained square-corner panels with clear title, body, and actions.
-- Welcome/login: a compact editorial entry with no mascot and no decorative illustration. Keep the full page background pure white (#FFFFFF). Use a real, concise question preview from Nalarine as the product visual on desktop; place it after the actions on mobile. Keep the headline and access actions immediately visible. Onboarding remains a separate flow and must not inherit the welcome mascot automatically.
+- Welcome/login: use the approved tagline “Selalu ada yang menarik untuk dipikirkan.” as the hero headline. Keep the full page background pure white (#FFFFFF), the existing navy-and-blue brand palette, and the page mascot-free. Give the entry a curious, lively character through an asymmetric composition, one purposeful blue underline, and a real mathematical question preview built in the interface. Keep the primary action clear, login quiet in the top bar, and the guest path secondary. On mobile, stack the copy and actions before a simplified question preview. Onboarding remains a separate flow and must not inherit the welcome mascot automatically.
 
 ## Shape and elevation
 
