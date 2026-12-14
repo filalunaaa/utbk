@@ -143,7 +143,7 @@
     }
     checked = true;
     optionsNode.querySelectorAll("button").forEach((button) => { button.disabled = true; });
-    const input = controlsNode.querySelector("input");
+    const input = optionsNode.querySelector("input");
     if (input) input.disabled = true;
     resultNode.textContent = result ? "Tepat. Jawabanmu benar." : "Belum tepat. Cek kembali langkah penyelesaiannya.";
     resultNode.className = "wl-preview-result " + (result ? "is-correct" : "is-wrong");
