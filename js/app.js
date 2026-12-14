@@ -2564,7 +2564,9 @@ function renderEditorSoalLivePreview() {
     }
 
     const visualLama = (soalPaketTarget && soalPaketTarget.soal.visual) || (soalLaporanTarget && soalLaporanTarget.visual) || (soalEditorTarget && soalEditorTarget.visual) || null;
-    if (soal) soal.innerHTML = konten(areaSoal.innerHTML, null, 'Gambar soal', window.NalarineGraph ? window.NalarineGraph.getEditorValue() : null, visualLama, editorVisualBlocks);
+    const grafikLama = (soalPaketTarget && soalPaketTarget.soal.grafik) || (soalLaporanTarget && soalLaporanTarget.grafik) || (soalEditorTarget && soalEditorTarget.grafik) || null;
+    const grafikPreview = editorVisualBlocks.length ? grafikLama : (window.NalarineGraph ? window.NalarineGraph.getEditorValue() : grafikLama);
+    if (soal) soal.innerHTML = konten(areaSoal.innerHTML, null, 'Gambar soal', grafikPreview, visualLama, editorVisualBlocks);
     if (pembahasan) pembahasan.innerHTML = konten(areaPembahasan.innerHTML);
 
     const root = $('editor-soal-live');
@@ -2863,7 +2865,7 @@ async function simpanEditorSoalLive(e) {
     opsi: opsi.map(sanitize),
     jawaban,
     pembahasan: sanitize(pembahasan),
-    grafik: window.NalarineGraph ? window.NalarineGraph.getEditorValue() : (lama.grafik || null),
+    grafik: editorVisualBlocks.length ? (lama.grafik || null) : (window.NalarineGraph ? window.NalarineGraph.getEditorValue() : (lama.grafik || null)),
     visualBlocks: editorVisualBlocks
   };
 
