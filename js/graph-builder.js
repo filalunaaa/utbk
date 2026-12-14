@@ -2357,6 +2357,20 @@
       var output = document.createElement('canvas');
       output.width = Math.max(1, Math.round(hostWidth * ratio));
       output.height = Math.max(1, Math.round(hostHeight * ratio));
+      var sourceWidth = 0, sourceHeight = 0;
+      if (source instanceof HTMLCanvasElement) {
+        sourceWidth = source.width;
+        sourceHeight = source.height;
+      } else if (source instanceof SVGElement) {
+        var viewBox = source.viewBox && source.viewBox.baseVal;
+        sourceWidth = Number(source.getAttribute('width')) || Number(viewBox && viewBox.width) || source.getBoundingClientRect().width;
+        sourceHeight = Number(source.getAttribute('height')) || Number(viewBox && viewBox.height) || source.getBoundingClientRect().height;
+      } else if (source instanceof HTMLImageElement) {
+        sourceWidth = source.naturalWidth;
+        sourceHeight = source.naturalHeight;
+      }
+      if (!sourceWidth || !sourceHeight) return null;
+
       var sourceRect = source.getBoundingClientRect();
       var drawX = (sourceRect.left - hostRect.left) * ratio;
       var drawY = (sourceRect.top - hostRect.top) * ratio;
