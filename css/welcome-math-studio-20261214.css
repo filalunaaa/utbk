@@ -1,0 +1,607 @@
+/* Nalarine welcome — Math Studio
+ * Direction: sharp, curious, lightly playful.
+ * World: a student's mathematics working sheet.
+ * Signature: the therefore mark (∴), used as the entry point to practice.
+ * Adapted from unslop by Damir Sokolovsky (CC BY 4.0):
+ * https://github.com/heydamir/unslop
+ */
+
+#welcome,
+:root[data-theme="dark"] #welcome {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff !important;
+  color: #18283d !important;
+  color-scheme: light;
+  font-family: "Instrument Sans", Arial, sans-serif;
+}
+html.welcome-on #welcome { display: block; }
+html.welcome-on body { overflow: hidden; }
+
+#welcome,
+#welcome * { box-sizing: border-box; }
+
+#welcome .wl-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0 clamp(20px, 5.2vw, 76px);
+  background: #fff !important;
+}
+
+#welcome .wl-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 84px;
+  margin: 0 auto;
+  border-bottom: 1px solid #e6ebf1;
+}
+
+#welcome .wl-logo {
+  display: block;
+  flex: 0 1 auto;
+  width: auto !important;
+  max-width: min(48vw, 210px);
+  max-height: 34px;
+  object-fit: contain;
+  object-position: left center;
+  pointer-events: none;
+}
+
+#welcome .wl-top-login {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: max-content;
+  color: #68778a;
+  font: 400 14px/22px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #0a2c6e;
+  font: 600 14px/22px "Instrument Sans", Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+#welcome .wl-link:hover {
+  color: #145cc5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+#welcome .wl-top-login .wl-link { padding: 6px 0 6px 2px; }
+
+#welcome .wl-hero {
+  display: grid;
+  grid-template-columns: minmax(330px, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(40px, 5.2vw, 78px);
+  width: 100%;
+  max-width: 1440px;
+  flex: 1;
+  min-height: calc(100dvh - 84px);
+  margin: 0 auto;
+  padding: clamp(36px, 6vh, 68px) 0 clamp(40px, 6vh, 68px);
+}
+
+#welcome .wl-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 590px;
+  padding: 0 0 8px;
+}
+
+#welcome .wl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: #53647a;
+  font: 500 12px/18px "IBM Plex Mono", monospace;
+  letter-spacing: 0;
+}
+
+#welcome .wl-eyebrow::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  flex: 0 0 28px;
+  background: #145cc5;
+}
+
+#welcome .wl-judul {
+  max-width: 600px;
+  margin: 0;
+  color: #0a2c6e !important;
+  font-family: "Bricolage Grotesque", "Instrument Sans", sans-serif;
+  font-size: clamp(60px, 6.1vw, 84px);
+  font-weight: 600;
+  line-height: .99;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+#welcome .wl-judul span {
+  display: block;
+  margin-top: 5px;
+  color: #145cc5 !important;
+  background: none !important;
+}
+
+#welcome .wl-sub {
+  max-width: 470px;
+  margin: 25px 0 0;
+  color: #46566b !important;
+  font: 400 17px/1.66 "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-aksi {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+/* A mathematical entry point, not a numbered SaaS-style button. */
+#welcome .wl-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 372px);
+  min-width: 0;
+  min-height: 68px;
+  padding: 10px 18px 10px 10px;
+  overflow: hidden;
+  border: 1px solid #0a2c6e;
+  border-radius: 3px 3px 3px 12px;
+  background: #0a2c6e;
+  color: #fff;
+  font: 600 16px/1.2 "Instrument Sans", Arial, sans-serif;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+#welcome .wl-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 12px solid #fff;
+  border-left: 12px solid transparent;
+}
+
+#welcome .wl-cta-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #145cc5;
+  color: #fff;
+  font: 500 26px/1 "Bricolage Grotesque", sans-serif;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+#welcome .wl-cta-label {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+#welcome .wl-cta-arrow {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .16s ease;
+  pointer-events: none;
+}
+
+#welcome .wl-cta:hover {
+  border-color: #145cc5;
+  background: #145cc5;
+  transform: translateY(-1px);
+}
+
+#welcome .wl-cta:hover .wl-cta-mark {
+  background: #fff;
+  color: #0a2c6e;
+}
+
+#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px); }
+#welcome .wl-cta:active { transform: scale(.985); }
+
+#welcome .wl-lokal {
+  min-height: 44px;
+  margin-top: 8px;
+  color: #0a2c6e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#welcome .wl-lokal svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .16s ease;
+}
+
+#welcome .wl-lokal:hover svg { transform: translateX(3px); }
+
+#welcome .wl-cta:focus-visible,
+#welcome .wl-link:focus-visible {
+  outline: 2px solid #145cc5;
+  outline-offset: 4px;
+}
+
+/* The question is the visual: one large, legible Nalarine exercise. */
+#welcome .wl-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 860px;
+  justify-self: end;
+  align-self: center;
+  padding: clamp(28px, 3.4vw, 44px);
+  border: 0;
+  border-radius: 4px 4px 4px 18px;
+  background: #0a2c6e !important;
+  color: #f7faff !important;
+  box-shadow: 0 10px 28px rgba(10, 28, 55, .12) !important;
+}
+
+#welcome .wl-preview::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 88px;
+  height: 4px;
+  background: #8fb8ff;
+}
+
+#welcome .wl-preview::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border-top: 1px solid rgba(255,255,255,.16);
+  border-left: 1px solid rgba(255,255,255,.16);
+}
+
+#welcome .wl-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  color: #f7faff;
+  font: 500 12px/18px "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-meta {
+  color: #c6d8f3;
+  font: 400 11px/18px "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-question {
+  max-width: 690px;
+  margin: 0;
+  color: #fff !important;
+  font: 500 clamp(18px, 1.6vw, 21px)/1.48 "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-pattern {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(8px, 1.25vw, 18px);
+  width: 100%;
+  max-width: 740px;
+  margin: 34px auto 16px;
+}
+
+#welcome .wl-pattern-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+#welcome .wl-dot-triangle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  width: 100%;
+  height: 146px;
+}
+
+#welcome .wl-dot-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 12px;
+}
+
+#welcome .wl-dot {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border-radius: 50%;
+  background: #f7faff !important;
+}
+
+#welcome .wl-pattern-step:not(.wl-pattern-next) .wl-dot-row:last-child .wl-dot {
+  background: #8fb8ff !important;
+}
+
+#welcome .wl-pattern-value {
+  color: #e2edfc !important;
+  font: 500 13px/18px "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#welcome .wl-pattern-next .wl-dot-triangle,
+#welcome .wl-pattern-next { min-height: 146px; }
+
+#welcome .wl-pattern-next-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 27px;
+  border: 1px dashed rgba(223,237,255,.72);
+  border-radius: 3px;
+  background: rgba(143,184,255,.1);
+  color: #fff;
+  font: 500 27px/1 "Instrument Sans", sans-serif;
+}
+
+#welcome .wl-pattern-logic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  max-width: 740px;
+  margin: 0 auto 22px;
+  color: #c6d8f3;
+  font: 500 12px/18px "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#welcome .wl-pattern-logic i {
+  display: block;
+  width: clamp(10px, 2vw, 28px);
+  height: 1px;
+  background: rgba(255,255,255,.3);
+}
+
+#welcome .wl-logic-label {
+  margin-right: auto;
+  color: #d5e2f3;
+  font: 400 12px/18px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255,255,255,.24);
+  border-bottom: 1px solid rgba(255,255,255,.24);
+}
+
+#welcome .wl-preview-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-left: 1px solid rgba(255,255,255,.2);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: 500 15px/20px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-option:first-child { border-left: 0; }
+
+#welcome .wl-preview-option span {
+  color: #c6d8f3;
+  font: 400 12px/1 "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-option strong { font-weight: 600; }
+
+:root[data-theme="dark"] #welcome,
+:root[data-theme="dark"] #welcome .wl-wrap {
+  background: #fff !important;
+  color: #18283d !important;
+}
+
+:root[data-theme="dark"] #welcome .wl-judul { color: #0a2c6e !important; }
+:root[data-theme="dark"] #welcome .wl-judul span { color: #145cc5 !important; }
+:root[data-theme="dark"] #welcome .wl-sub { color: #46566b !important; }
+:root[data-theme="dark"] #welcome .wl-preview-question,
+:root[data-theme="dark"] #welcome .wl-preview-option { color: #fff !important; }
+:root[data-theme="dark"] #welcome .wl-preview-head,
+:root[data-theme="dark"] #welcome .wl-pattern-value,
+:root[data-theme="dark"] #welcome .wl-preview-meta { color: #e2edfc !important; }
+:root[data-theme="dark"] #welcome .wl-dot { background: #f7faff !important; }
+
+@media (max-width: 1080px) {
+  #welcome .wl-hero {
+    grid-template-columns: minmax(290px, .86fr) minmax(0, 1.14fr);
+    gap: 36px;
+  }
+  #welcome .wl-judul { font-size: clamp(54px, 6.2vw, 70px); }
+  #welcome .wl-preview { padding: 28px; }
+  #welcome .wl-dot { width: 9px; height: 9px; flex-basis: 9px; }
+  #welcome .wl-dot-row { height: 9px; gap: 4px; }
+  #welcome .wl-preview-option { gap: 8px; padding: 0 10px; }
+}
+
+@media (max-width: 780px) {
+  #welcome .wl-wrap { padding: 0 24px 36px; }
+  #welcome .wl-topbar { min-height: 76px; }
+  #welcome .wl-logo { max-width: min(52vw, 190px); max-height: 31px; }
+  #welcome .wl-top-login { gap: 7px; font-size: 13px; }
+  #welcome .wl-top-login > span { display: none; }
+  #welcome .wl-top-login .wl-link { padding: 8px 0 8px 8px; }
+  #welcome .wl-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 34px;
+    min-height: 0;
+    padding: 34px 0 28px;
+  }
+  #welcome .wl-copy { max-width: 650px; padding: 0; }
+  #welcome .wl-eyebrow { margin-bottom: 18px; }
+  #welcome .wl-judul { max-width: 650px; font-size: clamp(50px, 8vw, 66px); }
+  #welcome .wl-sub { max-width: 580px; margin-top: 20px; font-size: 16px; line-height: 1.62; }
+  #welcome .wl-aksi { gap: 16px; margin-top: 28px; }
+  #welcome .wl-cta { min-height: 64px; }
+  #welcome .wl-preview { justify-self: stretch; max-width: none; padding: 28px; }
+  #welcome .wl-preview-question { font-size: 18px; }
+  #welcome .wl-pattern { gap: 8px; margin: 26px auto 14px; }
+  #welcome .wl-dot-triangle,
+  #welcome .wl-pattern-next .wl-dot-triangle { height: 124px; min-height: 124px; }
+  #welcome .wl-dot { width: 8px; height: 8px; flex-basis: 8px; }
+  #welcome .wl-dot-row { height: 8px; gap: 3px; }
+  #welcome .wl-pattern-next-mark { width: 46px; height: 46px; margin-bottom: 25px; }
+  #welcome .wl-preview-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #welcome .wl-preview-option { min-height: 48px; padding: 0 9px; gap: 7px; }
+}
+
+@media (max-width: 520px) {
+  #welcome .wl-wrap { padding: 0 18px 28px; }
+  #welcome .wl-topbar { min-height: 70px; }
+  #welcome .wl-logo { max-width: 158px; max-height: 28px; }
+  #welcome .wl-hero { gap: 28px; padding-top: 28px; }
+  #welcome .wl-eyebrow { font-size: 11px; margin-bottom: 16px; }
+  #welcome .wl-judul {
+    font-size: clamp(42px, 10.4vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+  }
+  #welcome .wl-judul span { margin-top: 2px; }
+  #welcome .wl-sub { margin-top: 16px; font-size: 15px; line-height: 1.6; }
+  #welcome .wl-aksi {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 22px;
+  }
+  #welcome .wl-cta { width: 100%; max-width: 372px; min-width: 0; min-height: 60px; }
+  #welcome .wl-lokal { align-self: flex-start; min-height: 44px; margin-top: 0; }
+  #welcome .wl-preview { padding: 20px 16px 18px; border-radius: 3px 3px 3px 12px; }
+  #welcome .wl-preview-head { gap: 8px; margin-bottom: 16px; padding-bottom: 12px; font-size: 11px; }
+  #welcome .wl-preview-meta { font-size: 11px; }
+  #welcome .wl-preview-question { font-size: 15px; line-height: 1.52; }
+  #welcome .wl-pattern { gap: 3px; margin: 20px auto 10px; }
+  #welcome .wl-dot-triangle,
+  #welcome .wl-pattern-next .wl-dot-triangle { height: 94px; min-height: 94px; gap: 4px; }
+  #welcome .wl-dot { width: 7px; height: 7px; flex-basis: 7px; }
+  #welcome .wl-dot-row { height: 7px; gap: 2px; }
+  #welcome .wl-pattern-step { gap: 8px; }
+  #welcome .wl-pattern-value { font-size: 11px; }
+  #welcome .wl-pattern-next-mark { width: 34px; height: 34px; margin-bottom: 21px; font-size: 20px; }
+  #welcome .wl-pattern-logic { gap: 6px; margin-bottom: 14px; font-size: 11px; }
+  #welcome .wl-logic-label { font-size: 11px; }
+  #welcome .wl-pattern-logic i { width: 8px; }
+  #welcome .wl-preview-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #welcome .wl-preview-option { min-height: 42px; padding: 0 12px; gap: 10px; font-size: 14px; }
+  #welcome .wl-preview-option:nth-child(3) { border-left: 0; }
+  #welcome .wl-preview-option:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.2); }
+}
+
+@media (max-width: 360px) {
+  #welcome .wl-preview { padding-right: 13px; padding-left: 13px; }
+  #welcome .wl-pattern-logic { gap: 5px; }
+  #welcome .wl-logic-label { font-size: 10px; }
+  #welcome .wl-pattern-logic i { width: 6px; }
+  #welcome .wl-preview-option { padding: 0 9px; gap: 8px; }
+}
+
+@media (max-height: 760px) and (min-width: 781px) {
+  #welcome .wl-topbar { min-height: 72px; }
+  #welcome .wl-hero {
+    min-height: calc(100dvh - 72px);
+    padding-top: 22px;
+    padding-bottom: 24px;
+  }
+  #welcome .wl-judul { font-size: clamp(52px, 5.4vw, 70px); }
+  #welcome .wl-preview { padding-top: 26px; padding-bottom: 26px; }
+  #welcome .wl-dot-triangle,
+  #welcome .wl-pattern-next .wl-dot-triangle { height: 112px; min-height: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome .wl-cta,
+  #welcome .wl-cta-mark,
+  #welcome .wl-cta-arrow,
+  #welcome .wl-lokal svg { transition: none; }
+}
