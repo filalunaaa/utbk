@@ -17,6 +17,7 @@
   color: #17243a !important;
   color-scheme: light;
   font-family: "Instrument Sans", Arial, sans-serif;
+  font-weight: 600;
   -webkit-overflow-scrolling: touch;
 }
 html.welcome-on #welcome { display: block; }
@@ -24,10 +25,10 @@ html.welcome-on body { overflow: hidden; }
 #welcome, #welcome * { box-sizing: border-box; }
 
 #welcome .wl-wrap {
-  width: min(100% - 72px, 1440px);
+  width: min(100% - 64px, 1320px);
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 0 0 40px;
+  padding: 0 0 24px;
   background: #fff !important;
 }
 #welcome .wl-topbar {
@@ -35,7 +36,7 @@ html.welcome-on body { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 72px;
+  min-height: 64px;
   border: 0 !important;
 }
 #welcome .wl-logo {
@@ -52,6 +53,7 @@ html.welcome-on body { overflow: hidden; }
   gap: 12px;
   color: #667085;
   font-size: 13px;
+  font-weight: 700;
 }
 #welcome .wl-top-login > span { display: inline !important; visibility: visible !important; }
 #welcome .wl-top-login .wl-link {
@@ -73,12 +75,12 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
-  align-items: end;
-  column-gap: clamp(28px, 5vw, 76px);
-  row-gap: 34px;
-  min-height: 0;
-  padding: clamp(52px, 8vh, 88px) 0 40px;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: center;
+  column-gap: clamp(32px, 4vw, 56px);
+  row-gap: 24px;
+  min-height: calc(100dvh - 64px);
+  padding: clamp(28px, 5vh, 48px) 0 28px;
 }
 #welcome .wl-copy {
   display: flex;
@@ -86,14 +88,14 @@ html.welcome-on body { overflow: hidden; }
   align-items: flex-start;
   grid-column: 1;
   min-width: 0;
-  max-width: 760px;
+  max-width: 640px;
   padding: 0;
 }
 #welcome .wl-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   color: #173f9a !important;
   font: 600 12px/18px "IBM Plex Mono", monospace;
   letter-spacing: 0;
@@ -113,10 +115,10 @@ html.welcome-on body { overflow: hidden; }
   margin: 0;
   color: #102b67 !important;
   font-family: "Bricolage Grotesque", "Instrument Sans", sans-serif;
-  font-size: clamp(58px, 7.1vw, 98px);
-  font-weight: 600;
-  line-height: .99;
-  letter-spacing: -.045em;
+  font-size: clamp(54px, 6.2vw, 84px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 #welcome .wl-judul span {
@@ -128,45 +130,34 @@ html.welcome-on body { overflow: hidden; }
   background: none !important;
   z-index: 0;
 }
-#welcome .wl-judul span::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 1px;
-  right: 0;
-  bottom: 2px;
-  height: 13px;
-  border-radius: 3px 8px 2px 5px;
-  background: #ffd84d;
-  transform: rotate(-1.4deg);
-}
+#welcome .wl-judul span::after { content: none; }
 #welcome .wl-sub {
   max-width: 440px;
-  margin: 22px 0 0;
+  margin: 16px 0 0;
   color: #4c5b70 !important;
-  font: 400 17px/1.6 "Instrument Sans", Arial, sans-serif;
+  font: 600 16px/1.55 "Instrument Sans", Arial, sans-serif;
 }
 #welcome .wl-aksi {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 20px;
-  margin: 26px 0 0;
+  gap: 12px 16px;
+  margin: 20px 0 0;
 }
 #welcome .wl-cta {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-width: 222px;
-  min-height: 50px;
-  padding: 0 17px;
+  min-width: 210px;
+  min-height: 48px;
+  padding: 0 16px;
   border: 1px solid #173f9a;
   border-radius: 10px 10px 10px 4px;
   background: #245bd5 !important;
   color: #fff !important;
   box-shadow: none !important;
-  font: 600 14px/20px "Instrument Sans", Arial, sans-serif;
+  font: 700 14px/20px "Instrument Sans", Arial, sans-serif;
   cursor: pointer;
   transition: background-color 150ms ease, transform 150ms ease;
 }
@@ -193,7 +184,7 @@ html.welcome-on body { overflow: hidden; }
   border: 0;
   background: transparent;
   color: #173f9a !important;
-  font: 600 13px/20px "Instrument Sans", Arial, sans-serif;
+  font: 700 13px/20px "Instrument Sans", Arial, sans-serif;
   text-decoration: none;
 }
 #welcome .wl-lokal svg {
@@ -213,37 +204,22 @@ html.welcome-on body { overflow: hidden; }
   grid-column: 2;
   grid-row: 1;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 16px;
+  row-gap: 12px;
   align-self: center;
   position: relative;
   width: 100%;
-  max-width: 540px;
+  max-width: none;
   min-width: 0;
   margin: 0;
-  padding: 24px;
+  padding: 20px;
   overflow: visible;
-  border: 1px solid #f0d56d !important;
-  border-radius: 18px 18px 18px 5px !important;
-  background: #fff4c8 !important;
+  border: 1px solid #dce2eb !important;
+  border-radius: 16px !important;
+  background: #f7f8fb !important;
   color: #17243a !important;
-  box-shadow: 5px 6px 0 #f5d75f !important;
+  box-shadow: 0 8px 24px rgba(16, 43, 103, .07) !important;
 }
-#welcome .wl-preview::before {
-  content: "COBA SATU SOAL";
-  position: absolute;
-  top: -13px;
-  right: 22px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 0 10px;
-  border: 1px solid #173f9a;
-  border-radius: 5px 5px 5px 2px;
-  background: #245bd5;
-  color: #fff;
-  font: 500 10px/16px "IBM Plex Mono", monospace;
-  letter-spacing: 0;
-}
+#welcome .wl-preview::before { content: none; display: none; }
 #welcome .wl-preview::after { content: none !important; }
 #welcome .wl-preview-context {
   grid-column: 1;
@@ -253,7 +229,7 @@ html.welcome-on body { overflow: hidden; }
   gap: 6px 9px;
   margin: 0;
   color: #5b6270;
-  font: 500 11px/18px "IBM Plex Mono", monospace;
+  font: 600 11px/18px "IBM Plex Mono", monospace;
 }
 #welcome .wl-preview-topic { color: #173f9a !important; font-weight: 600; }
 #welcome .wl-preview-context-sep {
@@ -270,7 +246,7 @@ html.welcome-on body { overflow: hidden; }
   margin: 0;
   overflow: visible !important;
   color: #17243a !important;
-  font: 500 16px/1.58 "Instrument Sans", Arial, sans-serif;
+  font: 600 15px/1.55 "Instrument Sans", Arial, sans-serif;
   overflow-wrap: anywhere;
 }
 #welcome .wl-preview-question p { margin: 0 0 10px; }
@@ -282,6 +258,7 @@ html.welcome-on body { overflow: hidden; }
   border-collapse: collapse;
   color: #26384f;
   font-size: 12px;
+  font-weight: 600;
 }
 #welcome .wl-preview-question th,
 #welcome .wl-preview-question td {
@@ -304,7 +281,7 @@ html.welcome-on body { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -315,14 +292,14 @@ html.welcome-on body { overflow: hidden; }
   align-items: flex-start;
   gap: 9px;
   min-width: 0;
-  min-height: 48px;
-  padding: 9px 10px;
+  min-height: 44px;
+  padding: 8px 10px;
   border: 1px solid #d9dce4 !important;
   border-radius: 9px 9px 9px 4px !important;
   background: #fff !important;
   color: #25344b !important;
   box-shadow: none !important;
-  font: 500 13px/1.45 "Instrument Sans", Arial, sans-serif;
+  font: 600 13px/1.45 "Instrument Sans", Arial, sans-serif;
   text-align: left;
   opacity: 1 !important;
   cursor: pointer;
@@ -350,7 +327,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 6px 6px 6px 2px;
   background: #ffd84d;
   color: #382d09;
-  font: 600 11px/1 "IBM Plex Mono", monospace;
+  font: 700 11px/1 "IBM Plex Mono", monospace;
 }
 #welcome #wl-preview-options > button:nth-child(4n + 2) .wl-preview-option-letter { background: #ffb6a7; color: #65291d; }
 #welcome #wl-preview-options > button:nth-child(4n + 3) .wl-preview-option-letter { background: #bfe8a6; color: #24451a; }
@@ -385,11 +362,11 @@ html.welcome-on body { overflow: hidden; }
   grid-column: 1;
   margin: 4px 0 0;
   padding: 14px 0 0;
-  border-top: 1px solid #e7d78f;
+  border-top: 1px solid #dce2eb;
 }
 #welcome .wl-preview-result { margin: 0 0 10px; font-size: 13px; }
 #welcome .wl-preview-explanation-title { margin: 0 0 8px; color: #173f9a; font-size: 14px; }
-#welcome .wl-preview-explanation-content { color: #46566b; font-size: 13px; line-height: 1.65; }
+#welcome .wl-preview-explanation-content { color: #46566b; font-size: 13px; line-height: 1.6; font-weight: 600; }
 #welcome .wl-preview-explanation-content p { margin: 0 0 8px; }
 #welcome .wl-preview-explanation-content p:last-child { margin-bottom: 0; }
 #welcome .wl-preview-explanation-content mjx-container { max-width: 100%; overflow-x: auto; }
@@ -399,19 +376,19 @@ html.welcome-on body { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
-  #welcome .wl-wrap { width: min(100% - 48px, 760px); }
+  #welcome .wl-wrap { width: min(100% - 40px, 760px); }
   #welcome .wl-hero {
     grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr);
     column-gap: 24px;
-    padding-top: 58px;
+    padding-top: 36px;
   }
-  #welcome .wl-judul { font-size: clamp(54px, 7.4vw, 72px); }
-  #welcome .wl-sub { font-size: 15px; }
-  #welcome .wl-preview { padding: 20px; }
+  #welcome .wl-judul { font-size: clamp(48px, 6.8vw, 68px); }
+  #welcome .wl-sub { font-size: 15px; font-weight: 600; }
+  #welcome .wl-preview { padding: 18px; }
   #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  #welcome .wl-wrap { width: calc(100% - 36px); padding-bottom: 28px; }
+  #welcome .wl-wrap { width: calc(100% - 32px); padding-bottom: 20px; }
   #welcome .wl-topbar { min-height: 64px; }
   #welcome .wl-logo { max-width: 148px; max-height: 28px; }
   #welcome .wl-top-login { gap: 8px; font-size: 12px; }
@@ -421,41 +398,42 @@ html.welcome-on body { overflow: hidden; }
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 28px;
+    gap: 20px;
     min-height: 0;
-    padding: 44px 0 28px;
+    padding: 28px 0 20px;
   }
   #welcome .wl-copy { max-width: none; }
-  #welcome .wl-eyebrow { margin-bottom: 17px; font-size: 11px; }
+  #welcome .wl-eyebrow { margin-bottom: 12px; font-size: 11px; font-weight: 700; }
   #welcome .wl-judul {
     max-width: 540px;
-    font-size: clamp(46px, 11.5vw, 62px);
-    line-height: 1.01;
-    letter-spacing: -.038em;
+    font-size: clamp(42px, 10.8vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -.03em;
   }
-  #welcome .wl-judul span::after { height: 8px; bottom: 1px; }
-  #welcome .wl-sub { max-width: 440px; margin-top: 15px; font-size: 15px; line-height: 1.55; }
-  #welcome .wl-aksi { gap: 8px 16px; margin-top: 19px; }
-  #welcome .wl-cta { min-width: 210px; min-height: 46px; }
+  #welcome .wl-judul span::after { content: none; }
+  #welcome .wl-sub { max-width: 440px; margin-top: 12px; font-size: 14px; line-height: 1.5; font-weight: 600; }
+  #welcome .wl-aksi { gap: 8px 12px; margin-top: 16px; }
+  #welcome .wl-cta { min-width: 200px; min-height: 44px; }
   #welcome .wl-preview {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 14px;
     max-width: none;
-    padding: 21px 16px 16px;
-    border-radius: 15px 15px 15px 4px !important;
-    box-shadow: 4px 5px 0 #f5d75f !important;
+    padding: 16px;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(16, 43, 103, .06) !important;
   }
-  #welcome .wl-preview::before { right: 14px; top: -12px; min-height: 24px; }
-  #welcome .wl-preview-context { grid-column: 1; font-size: 10px; }
-  #welcome .wl-preview-question { grid-column: 1; font-size: 14px; line-height: 1.58; }
+  #welcome .wl-preview::before { content: none; display: none; }
+  #welcome .wl-preview-context { grid-column: 1; font-size: 10px; font-weight: 600; }
+  #welcome .wl-preview-question { grid-column: 1; font-size: 14px; line-height: 1.5; font-weight: 600; }
   #welcome .wl-preview-options {
     grid-column: 1;
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
   }
-  #welcome #wl-preview-options > button.wl-preview-option { min-height: 44px; padding: 8px; font-size: 13px; }
+  #welcome #wl-preview-options > button.wl-preview-option { min-height: 42px; padding: 8px; font-size: 13px; font-weight: 600; }
   #welcome .wl-preview-controls { grid-column: 1; }
   #welcome .wl-preview-question table { display: block; overflow-x: auto; }
+  #welcome .wl-math-background { opacity: .18; }
 }
 @media (max-width: 380px) {
   #welcome .wl-wrap { width: calc(100% - 28px); }
