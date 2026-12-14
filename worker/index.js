@@ -44,8 +44,15 @@ const REPO_STATIC_TYPES = {
   ".json": "application/json; charset=utf-8"
 };
 
-async function fetchRepoStaticAsset(pathname) {
+async function fetchRepoStaticAsset(pathname, search = "") {
   const path = pathname.startsWith("/") ? pathname : "/" + pathname;
+  // Teruskan token versi (?v=...) ke origin agar cache edge/browser tidak
+  // menghidangkan bundle lama setelah HTML meminta aset frontend terbaru.
+  let versionQuery = "";
+  try {
+    const version = new URLSearchParams(search).get("v");
+    if (version) versionQuery = "?v=" + encodeURIComponent(version.slice(0, 100));
+  } catch {}
   const dot = path.lastIndexOf(".");
   const extension = dot >= 0 ? path.slice(dot).toLowerCase() : "";
   const contentType = REPO_STATIC_TYPES[extension];
@@ -53,8 +60,8 @@ async function fetchRepoStaticAsset(pathname) {
 
   // Prefer GitHub's raw origin from the Worker server; CDN is a secondary fallback.
   const sources = [
-    "https://raw.githubusercontent.com/filalunaaa/utbk/main" + path,
-    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main" + path
+    "https://raw.githubusercontent.com/filalunaaa/utbk/main" + path + versionQuery,
+    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main" + path + versionQuery
   ];
 
   for (const source of sources) {
@@ -392,7 +399,7 @@ export default {
     if (request.method === "GET" && REPO_STATIC_TYPES[
       url.pathname.slice(url.pathname.lastIndexOf(".")).toLowerCase()
     ]) {
-      const assetResponse = await fetchRepoStaticAsset(url.pathname);
+      const assetResponse = await fetchRepoStaticAsset(url.pathname, url.search);
       if (assetResponse) return assetResponse;
       return await env.ASSETS.fetch(request);
     }
