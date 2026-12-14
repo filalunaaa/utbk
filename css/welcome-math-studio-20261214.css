@@ -146,7 +146,7 @@ html.welcome-on body { overflow: hidden; }
   margin: 0;
   color: #0a2c6e !important;
   font-family: "Bricolage Grotesque", "Instrument Sans", sans-serif;
-  font-size: clamp(60px, 6.1vw, 84px);
+  font-size: clamp(56px, 4.6vw, 68px);
   font-weight: 600;
   line-height: .99;
   letter-spacing: -.04em;
