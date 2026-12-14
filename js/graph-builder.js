@@ -1732,6 +1732,7 @@
     zoomInstances.forEach(function (zoom) {
       if (!zoom.frame.isConnected) {
         if (zoom.observer) zoom.observer.disconnect();
+        if (zoom.cleanup) zoom.cleanup();
         zoomInstances.delete(zoom);
       }
     });
@@ -2295,15 +2296,100 @@
       updateControls();
     }
 
-    fullscreen.addEventListener('click', function () {
-      var request = frame.requestFullscreen || frame.webkitRequestFullscreen;
-      if (request) { try { var result = request.call(frame); if (result && result.catch) result.catch(function () {}); } catch (e) {} }
-      else frame.classList.toggle('ng-fullscreen-fallback');
-    });
-    frame.addEventListener('fullscreenchange', function () {
+    var wasFullscreen = false;
+    function nativeFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || null;
+    }
+    function isFullscreenActive() {
+      return nativeFullscreenElement() === frame || frame.classList.contains('ng-fullscreen-fallback');
+    }
+    function refreshAfterFullscreenChange() {
       if (!frame.isConnected) return;
-      window.requestAnimationFrame(function () { if (scale === 1) measureBase(); else setScale(1); chartInstances.forEach(function (chart) { if (chart.canvas && frame.contains(chart.canvas)) { try { chart.resize(); } catch (e) {} } }); });
-    });
+      window.requestAnimationFrame(function () {
+        if (!frame.isConnected) return;
+        if (scale === 1) measureBase();
+        else setScale(1);
+        chartInstances.forEach(function (chart) {
+          if (chart.canvas && frame.contains(chart.canvas)) {
+            try { chart.resize(); } catch (e) {}
+          }
+        });
+      });
+    }
+    function syncFullscreenState() {
+      var active = isFullscreenActive();
+      fullscreen.textContent = active ? '×' : '⛶';
+      fullscreen.setAttribute('aria-label', active ? 'Tutup layar penuh' : 'Buka visualisasi layar penuh');
+      fullscreen.title = active ? 'Tutup layar penuh' : 'Buka visualisasi layar penuh';
+      fullscreen.classList.toggle('is-active', active);
+      if (active !== wasFullscreen) {
+        wasFullscreen = active;
+        refreshAfterFullscreenChange();
+      }
+    }
+    function enterFullscreen() {
+      var request = frame.requestFullscreen || frame.webkitRequestFullscreen || frame.mozRequestFullScreen || frame.msRequestFullscreen;
+      if (!request) {
+        frame.classList.add('ng-fullscreen-fallback');
+        syncFullscreenState();
+        return;
+      }
+      try {
+        var result = request.call(frame);
+        if (result && typeof result.then === 'function') {
+          result.then(syncFullscreenState).catch(function () {
+            if (nativeFullscreenElement() !== frame) frame.classList.add('ng-fullscreen-fallback');
+            syncFullscreenState();
+          });
+        } else {
+          window.setTimeout(syncFullscreenState, 0);
+        }
+      } catch (e) {
+        if (nativeFullscreenElement() !== frame) frame.classList.add('ng-fullscreen-fallback');
+        syncFullscreenState();
+      }
+    }
+    function exitFullscreen() {
+      if (frame.classList.contains('ng-fullscreen-fallback')) {
+        frame.classList.remove('ng-fullscreen-fallback');
+        syncFullscreenState();
+        return;
+      }
+      var exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      if (exit) {
+        try {
+          var result = exit.call(document);
+          if (result && typeof result.catch === 'function') result.catch(function () {
+            frame.classList.remove('ng-fullscreen-fallback');
+            syncFullscreenState();
+          });
+        } catch (e) {
+          frame.classList.remove('ng-fullscreen-fallback');
+          syncFullscreenState();
+        }
+      } else {
+        frame.classList.remove('ng-fullscreen-fallback');
+        syncFullscreenState();
+      }
+    }
+    function toggleFullscreen() {
+      if (isFullscreenActive()) exitFullscreen();
+      else enterFullscreen();
+    }
+    function onFullscreenChange() {
+      syncFullscreenState();
+    }
+    function onFullscreenKeydown(event) {
+      if (event.key === 'Escape' && frame.classList.contains('ng-fullscreen-fallback')) {
+        frame.classList.remove('ng-fullscreen-fallback');
+        syncFullscreenState();
+      }
+    }
+    fullscreen.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    document.addEventListener('mozfullscreenchange', onFullscreenChange);
+    document.addEventListener('keydown', onFullscreenKeydown);
     minus.addEventListener('click', function () { setScale(scale - 0.25); });
     plus.addEventListener('click', function () { setScale(scale + 0.25); });
     reset.addEventListener('click', function () { setScale(1); });
@@ -2459,7 +2545,17 @@
       });
       observer.observe(viewport);
     }
-    zoomInstances.add({ frame: frame, observer: observer });
+    zoomInstances.add({
+      frame: frame,
+      observer: observer,
+      cleanup: function () {
+        document.removeEventListener('fullscreenchange', onFullscreenChange);
+        document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
+        document.removeEventListener('mozfullscreenchange', onFullscreenChange);
+        document.removeEventListener('keydown', onFullscreenKeydown);
+      }
+    });
+    syncFullscreenState();
   }
 
   function attachFunctionViewport(target) {
