@@ -28,6 +28,9 @@ const FEEDS = [
 ];
 
 
+const FRONTEND_COMMIT = "f0a164fe95dbed37fc9c697d6dff076aa453d889";
+const FRONTEND_BUILD = "pixel-art-20261214-03";
+
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
@@ -60,8 +63,8 @@ async function fetchRepoStaticAsset(pathname, search = "") {
 
   // Prefer GitHub's raw origin from the Worker server; CDN is a secondary fallback.
   const sources = [
-    "https://raw.githubusercontent.com/filalunaaa/utbk/main" + path + versionQuery,
-    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@main" + path + versionQuery
+    "https://raw.githubusercontent.com/filalunaaa/utbk/" + FRONTEND_COMMIT + path + versionQuery,
+    "https://cdn.jsdelivr.net/gh/filalunaaa/utbk@" + FRONTEND_COMMIT + path + versionQuery
   ];
 
   for (const source of sources) {
@@ -78,7 +81,9 @@ async function fetchRepoStaticAsset(pathname, search = "") {
       headers.delete("ETag");
       headers.set("Content-Type", contentType);
       headers.set("X-Content-Type-Options", "nosniff");
-      headers.set("Cache-Control", "public, max-age=300, s-maxage=600");
+      headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+      headers.set("X-Nalarine-Build", FRONTEND_BUILD);
+      headers.set("X-Nalarine-Asset-Source", source.includes("raw.githubusercontent.com") ? "github-raw" : "jsdelivr");
       return new Response(response.body, {
         status: 200,
         headers
@@ -324,6 +329,7 @@ export default {
         headers: request.headers
       });
       const assetResponse = await fetchRepoStaticAsset("/og-image.png", assetUrl.search);
+      if (!assetResponse) return new Response("Aset pratinjau belum tersedia.", { status: 503, headers: { "Cache-Control": "no-store" } });
       if (!assetResponse.ok) return assetResponse;
       const headers = new Headers(assetResponse.headers);
       headers.set("Content-Type", "image/jpeg");
@@ -340,7 +346,7 @@ export default {
     if (url.pathname === "/" && request.method === "GET") {
       let page = null;
       try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/a0451eef878bc13171678429380c8b403a00c25f/index.html", {
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/f0a164fe95dbed37fc9c697d6dff076aa453d889/index.html", {
           headers: { "Accept": "text/html", "User-Agent": "Nalarine-Static-Assets/1.0" },
           signal: AbortSignal.timeout(12000)
         });
@@ -350,7 +356,7 @@ export default {
       }
       if (!page) {
         try {
-          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@a0451eef878bc13171678429380c8b403a00c25f/index.html", {
+          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@f0a164fe95dbed37fc9c697d6dff076aa453d889/index.html", {
             headers: { "Accept": "text/html" },
             signal: AbortSignal.timeout(12000)
           });
@@ -387,6 +393,7 @@ export default {
       headers.delete("ETag");
       headers.set("Content-Type", "text/html; charset=utf-8");
       headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+      headers.set("X-Nalarine-Build", FRONTEND_BUILD);
       return new Response(html, {
         status: page.status,
         statusText: page.statusText,
@@ -401,7 +408,10 @@ export default {
     ]) {
       const assetResponse = await fetchRepoStaticAsset(url.pathname, url.search);
       if (assetResponse) return assetResponse;
-      return await env.ASSETS.fetch(request);
+      return new Response("Aset frontend tidak ditemukan pada versi build aktif: " + FRONTEND_BUILD, {
+        status: 503,
+        headers: { "Cache-Control": "no-store", "X-Nalarine-Build": FRONTEND_BUILD }
+      });
     }
 
     if (url.pathname === "/api/whatsapp/webhook") {
