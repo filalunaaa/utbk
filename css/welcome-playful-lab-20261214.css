@@ -1,156 +1,150 @@
-/* Nalarine welcome — Buzzer-inspired question-led entry
- * Product: UTBK mathematics practice for students preparing PK and PM.
- * Character: bold, curious, playful.
- * World: a lively study table where a real question is the main event.
- * Moments: the live question board and its answer choices.
- * Signature: the coral exercise number against a cobalt-and-yellow question board.
+/* Nalarine welcome — Buzzer-led redesign
+ * Product: UTBK mathematics practice for Indonesian learners.
+ * Character: spirited, direct, curious.
+ * World: a lively quiz room built around a real mathematics question.
+ * Moments: the question number and answer board carry the visual energy.
+ * Signature: a cobalt question rail with a warm yellow number tab.
  * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0): https://github.com/heydamir/unslop
  */
 #welcome{position:fixed;inset:0;z-index:9999;display:none;overflow-x:hidden;overflow-y:auto;background:#fff!important;color:#10244d!important;color-scheme:light;font-family:"Instrument Sans",Arial,sans-serif;-webkit-overflow-scrolling:touch}
 html.welcome-on #welcome{display:block}
 html.welcome-on body{overflow:hidden}
 #welcome,#welcome *{box-sizing:border-box}
-#welcome .wl-wrap{display:flex;flex-direction:column;width:min(100% - 56px,1320px);min-height:100dvh;margin:0 auto;padding:0 0 24px;background:#fff!important}
-#welcome .wl-topbar{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid #e1e7f3}
+#welcome .wl-wrap{width:min(100% - 64px,1440px);min-height:100dvh;margin:0 auto;padding:0 0 28px;display:flex;flex-direction:column;background:#fff!important}
+#welcome .wl-topbar{height:76px;min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6eaf0}
 #welcome .wl-brand{display:inline-flex;align-items:center;text-decoration:none}
 #welcome .wl-logo{display:block;width:auto!important;max-width:184px;max-height:36px;object-fit:contain;object-position:left center}
-#welcome .wl-top-login{display:flex;align-items:center;gap:12px;color:#43536f;font-size:13px;font-weight:500}
-#welcome .wl-login-link{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 4px;border:0;border-bottom:2px solid #1068f8;border-radius:0;background:transparent;color:#10244d;font:600 14px/1 "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:color 150ms ease,border-color 150ms ease}
-#welcome .wl-login-link:hover{color:#1068f8;border-color:#ff715b}
-#welcome .wl-main{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(32px,5vw,72px);flex:1;padding:32px 0 42px}
-#welcome .wl-intro{display:flex;flex-direction:column;align-items:flex-start;gap:28px;min-width:0;padding:0}
+#welcome .wl-top-login{display:flex;align-items:center;gap:14px;color:#667085;font-size:13px;font-weight:500}
+#welcome .wl-login-link{min-height:40px;padding:0 2px;border:0;border-bottom:2px solid #245bd5;border-radius:0;background:transparent;color:#10244d;font:600 14px/1 "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:color 150ms ease,border-color 150ms ease}
+#welcome .wl-login-link:hover{color:#245bd5;border-color:#ff715b}
+#welcome .wl-main{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,5vw,76px);flex:1;padding:clamp(38px,6vh,76px) 0 48px}
+#welcome .wl-intro{display:flex;flex-direction:column;align-items:flex-start;gap:32px;min-width:0;padding:0 0 18px}
 #welcome .wl-intro-title{min-width:0}
-#welcome .wl-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:#245bd5;font:600 13px/18px "Instrument Sans",Arial,sans-serif;letter-spacing:0}
-#welcome .wl-eyebrow:before{content:"";width:22px;height:5px;flex:0 0 22px;border-radius:2px;background:#ff715b}
-#welcome .wl-judul{max-width:590px;margin:0;color:#10244d!important;font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;font-size:clamp(56px,6.1vw,80px);font-weight:600;line-height:.99;letter-spacing:-.04em;text-wrap:balance}
-#welcome .wl-judul span{color:#245bd5!important}
-#welcome .wl-intro-action{max-width:470px;justify-self:auto;padding:0}
-#welcome .wl-sub{max-width:440px;margin:0;color:#43536f!important;font:400 17px/1.65 "Instrument Sans",Arial,sans-serif}
-#welcome .wl-aksi{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:22px 0 0}
-#welcome .wl-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-width:190px;min-height:52px;padding:0 18px;border:2px solid #10244d;border-radius:11px 11px 11px 4px;background:#245bd5!important;color:#fff!important;font:600 14px/20px "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,transform 150ms ease}
+#welcome .wl-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:#245bd5;font:600 13px/18px "Instrument Sans",Arial,sans-serif;letter-spacing:0}
+#welcome .wl-eyebrow:before{content:"";width:26px;height:4px;flex:0 0 26px;background:#ff715b}
+#welcome .wl-judul{max-width:560px;margin:0;color:#10244d!important;font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;font-size:clamp(58px,6.2vw,88px);font-weight:600;line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+#welcome .wl-judul span{color:#245bd5!important;position:relative;display:inline}
+#welcome .wl-intro-action{max-width:460px;justify-self:auto;padding:0}
+#welcome .wl-sub{max-width:420px;margin:0;color:#526078!important;font:400 17px/1.65 "Instrument Sans",Arial,sans-serif}
+#welcome .wl-aksi{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:24px 0 0}
+#welcome .wl-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-width:196px;min-height:52px;padding:0 18px;border:1px solid #10244d;border-radius:7px 7px 7px 2px;background:#245bd5!important;color:#fff!important;font:600 14px/20px "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease}
 #welcome .wl-cta:hover{background:#10244d!important;border-color:#10244d}
-#welcome .wl-cta:active{transform:scale(.98)}
+#welcome .wl-cta:active{transform:translateY(1px)}
 #welcome .wl-cta-label{color:inherit!important}
 #welcome .wl-cta-arrow{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #welcome .wl-guest-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;color:#10244d;font:600 13px/20px "Instrument Sans",Arial,sans-serif;cursor:pointer}
 #welcome .wl-guest-link span{color:#245bd5;font-size:17px;transition:transform 150ms ease}
 #welcome .wl-guest-link:hover span{transform:translate(2px,-2px)}
-#welcome button:focus-visible{outline:3px solid #ff715b!important;outline-offset:3px}
-#welcome .wl-playground{width:100%;min-width:0;overflow:hidden;border:2px solid #10244d;border-radius:17px 17px 17px 4px;background:#ffd84d}
-#welcome .wl-playground-head{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:88px;padding:18px 22px;border-bottom:2px solid #10244d;background:#10244d;color:#fff}
-#welcome .wl-playground-heading{display:flex;align-items:center;gap:13px;min-width:190px}
-#welcome .wl-playground-index{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border:2px solid #10244d;border-radius:10px 10px 10px 3px;background:#ff715b;color:#10244d;font:600 15px/1 "IBM Plex Mono",monospace}
-#welcome .wl-playground-kicker{margin:0 0 3px;color:#ffd84d;font:500 12px/16px "Instrument Sans",Arial,sans-serif}
-#welcome .wl-playground-heading h2{margin:0;color:#fff;font:600 19px/23px "Bricolage Grotesque","Instrument Sans",sans-serif;letter-spacing:-.015em}
-#welcome .wl-preview-context{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 10px;color:#e8edf8;font:500 11px/18px "IBM Plex Mono",monospace}
+#welcome button:focus-visible{outline:2px solid #245bd5!important;outline-offset:3px}
+#welcome .wl-playground{position:relative;width:100%;min-width:0;overflow:hidden;border:0;border-radius:12px 12px 12px 3px;background:#f5f7fb;box-shadow:0 14px 38px rgba(16,36,77,.10)}
+#welcome .wl-playground:before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:#245bd5;z-index:1}
+#welcome .wl-playground-head{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:104px;padding:22px 24px 22px 30px;background:#10244d;color:#fff}
+#welcome .wl-playground-heading{display:flex;align-items:center;gap:15px;min-width:190px}
+#welcome .wl-playground-index{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border:0;border-radius:8px 8px 8px 2px;background:#ffd84d;color:#10244d;font:600 16px/1 "IBM Plex Mono",monospace;transform:rotate(-3deg)}
+#welcome .wl-playground-kicker{margin:0 0 4px;color:#ffd84d;font:500 12px/16px "Instrument Sans",Arial,sans-serif}
+#welcome .wl-playground-heading h2{margin:0;color:#fff;font:600 21px/25px "Bricolage Grotesque","Instrument Sans",sans-serif;letter-spacing:-.02em}
+#welcome .wl-preview-context{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 10px;color:#e3e9f4;font:500 11px/18px "IBM Plex Mono",monospace}
 #welcome .wl-preview-topic{color:#ffd84d;font-weight:600}
-#welcome .wl-preview-context-sep{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#ff715b}
-#welcome .wl-preview-random{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-left:5px;padding:0 10px;border:1px solid rgba(255,255,255,.55);border-radius:7px 7px 7px 3px;background:transparent;color:#fff;font:600 12px/16px "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease}
+#welcome .wl-preview-context-sep{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#ff8b78}
+#welcome .wl-preview-random{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-left:5px;padding:0 10px;border:1px solid rgba(255,255,255,.38);border-radius:5px;background:transparent;color:#fff;font:600 12px/16px "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease}
 #welcome .wl-preview-random:hover:not(:disabled){border-color:#ffd84d;background:#ffd84d;color:#10244d}
 #welcome .wl-preview-random:disabled{opacity:.45;cursor:not-allowed}
 #welcome .wl-preview-random svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#welcome .wl-preview-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;background:#ffd84d}
-#welcome .wl-question-column{min-width:0;padding:28px 26px 30px}
-#welcome .wl-answer-column{min-width:0;padding:28px 24px 26px;border-left:2px solid rgba(16,36,77,.58);background:transparent}
+#welcome .wl-preview-body{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(280px,.96fr);align-items:stretch;background:#f5f7fb}
+#welcome .wl-question-column{min-width:0;padding:30px 30px 32px 34px;background:#f5f7fb}
+#welcome .wl-answer-column{min-width:0;padding:30px 26px 28px;border-left:1px solid #d8dfeb;background:#fff}
 #welcome .wl-column-label{margin:0;color:#10244d;font:600 12px/17px "Instrument Sans",Arial,sans-serif}
-#welcome .wl-preview-question{margin:14px 0 0;color:#10244d!important;font:500 16px/1.7 "Instrument Sans",Arial,sans-serif;overflow-wrap:anywhere}
+#welcome .wl-preview-question{margin:16px 0 0;color:#10244d!important;font:500 16px/1.75 "Instrument Sans",Arial,sans-serif;overflow-wrap:anywhere}
 #welcome .wl-preview-question p{margin:0 0 12px}
 #welcome .wl-preview-question p:last-child{margin-bottom:0}
 #welcome .wl-preview-question table{width:100%;max-width:100%;border-collapse:collapse;color:#10244d;font-size:13px}
-#welcome .wl-preview-question th,#welcome .wl-preview-question td{padding:8px 9px;border:1px solid rgba(16,36,77,.55);text-align:left}
-#welcome .wl-preview-question th{background:rgba(255,255,255,.42);font-weight:600}
+#welcome .wl-preview-question th,#welcome .wl-preview-question td{padding:8px 9px;border:1px solid #cbd4e2;text-align:left}
+#welcome .wl-preview-question th{background:#e9eef7;font-weight:600}
 #welcome .wl-preview-question img,#welcome .wl-preview-question svg,#welcome .wl-preview-question canvas{max-width:100%;max-height:190px;height:auto;object-fit:contain}
 #welcome .wl-preview-question mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 #welcome .wl-preview-table-wrap{max-width:100%;overflow-x:auto}
-#welcome .wl-answer-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-#welcome .wl-answer-note{color:#4d4b3d;font:400 11px/16px "Instrument Sans",Arial,sans-serif}
-#welcome .wl-preview-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;margin:0}
-#welcome #wl-preview-options>button.wl-preview-option{display:flex;align-items:flex-start;gap:10px;min-width:0;min-height:50px;padding:10px 11px;border:2px solid #10244d!important;border-radius:9px 9px 9px 3px!important;background:#fff!important;color:#10244d!important;box-shadow:none!important;font:500 13px/1.5 "Instrument Sans",Arial,sans-serif;text-align:left;cursor:pointer;transition:border-color 140ms ease,background-color 140ms ease,transform 140ms ease}
-#welcome #wl-preview-options>button.wl-preview-option:hover:not(:disabled){border-color:#245bd5!important;background:#f8fbff!important}
-#welcome #wl-preview-options>button.wl-preview-option:active:not(:disabled){transform:scale(.99)}
-#welcome #wl-preview-options>button.wl-preview-option.is-selected,#welcome #wl-preview-options>button.wl-preview-option[aria-pressed="true"]{border-color:#245bd5!important;background:#e8efff!important;color:#10244d!important}
-#welcome .wl-preview-option-letter{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:6px 6px 6px 2px;background:#ffb6a7;color:#65291d;font:600 11px/1 "IBM Plex Mono",monospace}
-#welcome #wl-preview-options>button:nth-child(4n+2) .wl-preview-option-letter{background:#bfe8a6;color:#24451a}
-#welcome #wl-preview-options>button:nth-child(4n+3) .wl-preview-option-letter{background:#b9d3ff;color:#173f9a}
-#welcome #wl-preview-options>button:nth-child(4n+4) .wl-preview-option-letter{background:#fff0a6;color:#5a4810}
+#welcome .wl-answer-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#welcome .wl-answer-note{color:#778196;font:400 11px/16px "Instrument Sans",Arial,sans-serif}
+#welcome .wl-preview-options{display:grid;grid-template-columns:1fr;gap:0;width:100%;margin:0;border-top:1px solid #d8dfeb}
+#welcome #wl-preview-options>button.wl-preview-option{display:flex;align-items:flex-start;gap:11px;min-width:0;min-height:52px;padding:11px 8px;border:0!important;border-bottom:1px solid #d8dfeb!important;border-radius:0!important;background:transparent!important;color:#10244d!important;box-shadow:none!important;font:500 13px/1.55 "Instrument Sans",Arial,sans-serif;text-align:left;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}
+#welcome #wl-preview-options>button.wl-preview-option:hover:not(:disabled){background:#f2f5fb!important}
+#welcome #wl-preview-options>button.wl-preview-option:active:not(:disabled){background:#e7edf8!important}
+#welcome #wl-preview-options>button.wl-preview-option.is-selected,#welcome #wl-preview-options>button.wl-preview-option[aria-pressed="true"]{background:#eaf0ff!important;color:#10244d!important}
+#welcome .wl-preview-option-letter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;border:1px solid #c7d4ef;border-radius:5px;background:#fff;color:#245bd5;font:600 11px/1 "IBM Plex Mono",monospace}
 #welcome .wl-preview-option-text,#welcome .wl-preview-option-text *{color:inherit!important}
 #welcome .wl-preview-option-text{min-width:0;overflow-wrap:anywhere}
 #welcome .wl-preview-option-text p{margin:0}
 #welcome .wl-preview-option-text mjx-container{max-width:100%}
 #welcome .wl-preview-answer{display:grid;gap:8px;width:100%;min-width:0;padding:0;border:0;border-radius:0;background:transparent}
 #welcome .wl-preview-answer-label{color:#10244d;font:600 13px/18px "Instrument Sans",Arial,sans-serif}
-#welcome .wl-preview-answer-control{display:flex;align-items:stretch;gap:8px;min-height:52px;padding:5px;border:2px solid #10244d;border-radius:9px 9px 9px 3px;background:#fff;transition:border-color 150ms ease,background-color 150ms ease}
+#welcome .wl-preview-answer-control{display:flex;align-items:stretch;gap:8px;min-height:52px;padding:5px;border:1px solid #aebbd0;border-radius:6px;background:#fff;transition:border-color 150ms ease,background-color 150ms ease}
 #welcome .wl-preview-answer-control:focus-within{border-color:#245bd5;background:#fff}
-#welcome .wl-preview-answer-prefix{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:0 10px;border-right:1px solid #e1e7f3;border-radius:5px;background:#e8efff;color:#173f9a;font:600 15px/1 "IBM Plex Mono",monospace}
-#welcome .wl-preview-input{display:block;flex:1 1 auto;width:100%;min-width:0;min-height:40px;padding:6px 10px;border:0!important;border-radius:6px;outline:0;background:transparent!important;color:#10244d!important;box-shadow:none!important;font:600 19px/1.2 "Instrument Sans",Arial,sans-serif;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+#welcome .wl-preview-answer-prefix{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:0 10px;border-right:1px solid #e1e7f3;border-radius:4px;background:#eef2f8;color:#245bd5;font:600 15px/1 "IBM Plex Mono",monospace}
+#welcome .wl-preview-input{display:block;flex:1 1 auto;width:100%;min-width:0;min-height:40px;padding:6px 10px;border:0!important;border-radius:4px;outline:0;background:transparent!important;color:#10244d!important;box-shadow:none!important;font:600 19px/1.2 "Instrument Sans",Arial,sans-serif;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
 #welcome .wl-preview-input::-webkit-inner-spin-button,#welcome .wl-preview-input::-webkit-outer-spin-button{margin:0;appearance:none;-webkit-appearance:none}
 #welcome .wl-preview-input::placeholder{color:#7d8797;opacity:1}
-#welcome .wl-preview-answer-hint{margin:0;color:#4d4b3d;font:400 12px/17px "Instrument Sans",Arial,sans-serif}
-#welcome .wl-preview-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin:16px 0 0}
-#welcome .wl-preview-check,#welcome .wl-preview-next{min-width:132px;min-height:44px;padding:10px 14px;border:2px solid #10244d;border-radius:9px 9px 9px 3px;background:#10244d;color:#fff;font:600 12px/18px "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:background-color 140ms ease,color 140ms ease,transform 140ms ease}
-#welcome .wl-preview-check:hover,#welcome .wl-preview-next:hover{background:#245bd5;border-color:#245bd5}
-#welcome .wl-preview-check:active,#welcome .wl-preview-next:active{transform:scale(.98)}
+#welcome .wl-preview-answer-hint{margin:0;color:#667085;font:400 12px/17px "Instrument Sans",Arial,sans-serif}
+#welcome .wl-preview-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin:18px 0 0}
+#welcome .wl-preview-check,#welcome .wl-preview-next{min-width:132px;min-height:44px;padding:10px 14px;border:1px solid #10244d;border-radius:6px 6px 6px 2px;background:#245bd5;color:#fff;font:600 12px/18px "Instrument Sans",Arial,sans-serif;cursor:pointer;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
+#welcome .wl-preview-check:hover,#welcome .wl-preview-next:hover{background:#10244d;border-color:#10244d}
 #welcome .wl-preview-next{background:#fff;color:#10244d}
-#welcome .wl-preview-explanation{margin:18px 0 0;padding:16px 0 0;border-top:2px solid rgba(16,36,77,.58)}
-#welcome .wl-preview-result{margin:0 0 10px;color:#43536f;font:600 13px/18px "Instrument Sans",Arial,sans-serif}
+#welcome .wl-preview-explanation{margin:18px 0 0;padding:16px 0 0;border-top:1px solid #d8dfeb}
+#welcome .wl-preview-result{margin:0 0 10px;color:#526078;font:600 13px/18px "Instrument Sans",Arial,sans-serif}
 #welcome .wl-preview-result.is-correct{color:#176b35}
 #welcome .wl-preview-result.is-wrong{color:#9b2632}
 #welcome .wl-preview-result.is-prompt{color:#725300}
 #welcome .wl-preview-explanation-title{margin:0 0 8px;color:#10244d;font:600 15px/20px "Instrument Sans",Arial,sans-serif}
-#welcome .wl-preview-explanation-content{color:#263b60;font:400 13px/1.65 "Instrument Sans",Arial,sans-serif}
+#welcome .wl-preview-explanation-content{color:#263b60;font:400 13px/1.7 "Instrument Sans",Arial,sans-serif}
 #welcome .wl-preview-explanation-content p{margin:0 0 8px}
 #welcome .wl-preview-explanation-content p:last-child{margin-bottom:0}
 #welcome .wl-preview-explanation-content mjx-container{max-width:100%;overflow-x:auto}
-#welcome .wl-preview-message{display:flex;align-items:center;min-height:96px;margin:14px 0 0;padding:16px;border:2px dashed rgba(16,36,77,.55);border-radius:10px 10px 10px 3px;color:#10244d;font:500 14px/1.6 "Instrument Sans",Arial,sans-serif}
-#welcome .wl-footnote{margin:10px 0 0;color:#43536f;font:400 11px/17px "Instrument Sans",Arial,sans-serif;text-align:left}
-@media(max-width:980px){
- #welcome .wl-wrap{width:min(100% - 40px,760px)}
- #welcome .wl-main{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 0 38px}
- #welcome .wl-intro{gap:20px}
- #welcome .wl-intro-action{max-width:640px}
- #welcome .wl-judul{max-width:700px;font-size:clamp(52px,8vw,70px)}
- #welcome .wl-preview-body{grid-template-columns:minmax(0,1fr)}
- #welcome .wl-question-column{padding:24px 24px 22px}
- #welcome .wl-answer-column{padding:22px 24px 24px;border-top:2px solid rgba(16,36,77,.58);border-left:0}
+#welcome .wl-preview-message{display:flex;align-items:center;min-height:96px;margin:14px 0 0;padding:16px;border:1px dashed #aebbd0;border-radius:6px;color:#526078;font:500 14px/1.6 "Instrument Sans",Arial,sans-serif}
+#welcome .wl-footnote{margin:12px 0 0 34px;color:#778196;font:400 11px/17px "Instrument Sans",Arial,sans-serif;text-align:left}
+@media(max-width:1040px){
+ #welcome .wl-wrap{width:min(100% - 48px,820px)}
+ #welcome .wl-main{grid-template-columns:minmax(0,1fr);gap:34px;padding:42px 0 36px}
+ #welcome .wl-intro{gap:22px;padding:0}
+ #welcome .wl-judul{max-width:720px;font-size:clamp(54px,8vw,76px)}
+ #welcome .wl-intro-action{max-width:680px}
 }
-@media(max-width:600px){
- #welcome .wl-wrap{width:calc(100% - 32px);padding-bottom:18px}
- #welcome .wl-topbar{min-height:64px}
+@media(max-width:720px){
+ #welcome .wl-wrap{width:calc(100% - 32px);padding-bottom:20px}
+ #welcome .wl-topbar{height:64px;min-height:64px}
  #welcome .wl-logo{max-width:148px;max-height:31px}
  #welcome .wl-top-login{gap:9px;font-size:12px}
- #welcome .wl-top-login>span{display:inline!important}
  #welcome .wl-login-link{min-height:38px;font-size:13px}
- #welcome .wl-main{gap:24px;padding:26px 0 30px}
- #welcome .wl-intro{gap:17px}
- #welcome .wl-eyebrow{margin-bottom:13px;font-size:12px}
- #welcome .wl-judul{font-size:clamp(43px,11.5vw,56px);line-height:1.02;letter-spacing:-.035em}
- #welcome .wl-sub{font-size:15px;line-height:1.6}
- #welcome .wl-aksi{gap:8px 14px;margin-top:16px}
- #welcome .wl-cta{min-width:174px;min-height:48px;padding:0 14px}
+ #welcome .wl-main{gap:28px;padding:30px 0 28px}
+ #welcome .wl-intro{gap:19px}
+ #welcome .wl-eyebrow{margin-bottom:15px;font-size:12px}
+ #welcome .wl-judul{font-size:clamp(42px,11vw,58px);line-height:1.02;letter-spacing:-.04em}
+ #welcome .wl-sub{font-size:15px;line-height:1.65}
+ #welcome .wl-aksi{gap:8px 14px;margin-top:18px}
+ #welcome .wl-cta{min-width:178px;min-height:48px;padding:0 14px}
  #welcome .wl-guest-link{min-height:44px;font-size:12px}
- #welcome .wl-playground{border-radius:14px 14px 14px 4px}
- #welcome .wl-playground-head{align-items:flex-start;flex-direction:column;gap:13px;padding:16px}
- #welcome .wl-playground-heading{gap:10px}
- #welcome .wl-playground-index{width:40px;height:40px;flex-basis:40px;font-size:13px}
- #welcome .wl-playground-heading h2{font-size:17px}
+ #welcome .wl-playground{border-radius:9px 9px 9px 2px}
+ #welcome .wl-playground:before{width:5px}
+ #welcome .wl-playground-head{align-items:flex-start;flex-direction:column;gap:13px;min-height:0;padding:17px 16px 17px 22px}
+ #welcome .wl-playground-heading{gap:11px}
+ #welcome .wl-playground-index{width:42px;height:42px;flex-basis:42px;font-size:13px}
+ #welcome .wl-playground-heading h2{font-size:18px}
  #welcome .wl-preview-context{justify-content:flex-start;gap:6px 8px;font-size:10px}
  #welcome .wl-preview-random{min-height:34px;margin-left:0}
- #welcome .wl-question-column{padding:20px 17px 18px}
- #welcome .wl-preview-question{margin-top:11px;font-size:15px;line-height:1.65}
- #welcome .wl-answer-column{padding:18px 17px 20px}
+ #welcome .wl-preview-body{grid-template-columns:minmax(0,1fr)}
+ #welcome .wl-question-column{padding:22px 18px 24px 22px}
+ #welcome .wl-preview-question{margin-top:12px;font-size:15px;line-height:1.7}
+ #welcome .wl-answer-column{padding:20px 18px 22px 22px;border-top:1px solid #d8dfeb;border-left:0}
  #welcome .wl-answer-heading{margin-bottom:12px}
- #welcome .wl-preview-options{grid-template-columns:minmax(0,1fr);gap:8px}
- #welcome #wl-preview-options>button.wl-preview-option{min-height:46px;padding:9px 10px;font-size:13px}
- #welcome .wl-preview-controls{margin-top:13px}
+ #welcome #wl-preview-options>button.wl-preview-option{min-height:48px;padding:9px 6px;font-size:13px}
+ #welcome .wl-preview-controls{margin-top:14px}
  #welcome .wl-preview-check,#welcome .wl-preview-next{width:100%;min-height:46px}
  #welcome .wl-preview-question table{display:block;overflow-x:auto}
- #welcome .wl-footnote{font-size:11px}
+ #welcome .wl-footnote{margin-left:22px;font-size:11px}
 }
 @media(max-width:370px){
  #welcome .wl-wrap{width:calc(100% - 24px)}
  #welcome .wl-top-login>span{display:none!important}
- #welcome .wl-judul{font-size:42px}
- #welcome .wl-cta{min-width:165px}
+ #welcome .wl-judul{font-size:40px}
+ #welcome .wl-cta{min-width:164px}
  #welcome .wl-preview-context{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
