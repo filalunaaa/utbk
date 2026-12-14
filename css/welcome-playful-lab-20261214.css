@@ -1,0 +1,468 @@
+/* Nalarine welcome — Playful Learning Lab
+ * Direction: playful, curious, confident.
+ * World: a lively study desk where real mathematics is the main material.
+ * Moments: one real interactive question sheet, with answer choices carrying distinct color.
+ * Signature: a marker-like yellow underline that turns the headline into a learning cue.
+ * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0): https://github.com/heydamir/unslop
+ */
+
+#welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff !important;
+  color: #17243a !important;
+  color-scheme: light;
+  font-family: "Instrument Sans", Arial, sans-serif;
+  -webkit-overflow-scrolling: touch;
+}
+html.welcome-on #welcome { display: block; }
+html.welcome-on body { overflow: hidden; }
+#welcome, #welcome * { box-sizing: border-box; }
+
+#welcome .wl-wrap {
+  width: min(100% - 72px, 1440px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  background: #fff !important;
+}
+#welcome .wl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+  border: 0 !important;
+}
+#welcome .wl-logo {
+  display: block;
+  width: auto !important;
+  max-width: 184px;
+  max-height: 32px;
+  object-fit: contain;
+  object-position: left center;
+}
+#welcome .wl-top-login {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #667085;
+  font-size: 13px;
+}
+#welcome .wl-top-login > span { display: inline !important; visibility: visible !important; }
+#welcome .wl-top-login .wl-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid #173f9a;
+  border-radius: 9px;
+  background: #fff;
+  color: #173f9a !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+#welcome .wl-top-login .wl-link:hover { background: #edf2ff; }
+
+#welcome .wl-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: end;
+  column-gap: clamp(28px, 5vw, 76px);
+  row-gap: 34px;
+  min-height: 0;
+  padding: clamp(52px, 8vh, 88px) 0 40px;
+}
+#welcome .wl-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  grid-column: 1;
+  min-width: 0;
+  max-width: 760px;
+  padding: 0;
+}
+#welcome .wl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  color: #173f9a !important;
+  font: 600 12px/18px "IBM Plex Mono", monospace;
+  letter-spacing: 0;
+}
+#welcome .wl-eyebrow::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 3px;
+  background: #ff715b;
+  transform: rotate(-8deg);
+}
+#welcome .wl-judul {
+  max-width: 760px;
+  margin: 0;
+  color: #102b67 !important;
+  font-family: "Bricolage Grotesque", "Instrument Sans", sans-serif;
+  font-size: clamp(58px, 7.1vw, 98px);
+  font-weight: 600;
+  line-height: .99;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+#welcome .wl-judul span {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  margin-top: 2px;
+  color: #245bd5 !important;
+  background: none !important;
+  z-index: 0;
+}
+#welcome .wl-judul span::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 1px;
+  right: 0;
+  bottom: 2px;
+  height: 13px;
+  border-radius: 3px 8px 2px 5px;
+  background: #ffd84d;
+  transform: rotate(-1.4deg);
+}
+#welcome .wl-sub {
+  max-width: 440px;
+  margin: 22px 0 0;
+  color: #4c5b70 !important;
+  font: 400 17px/1.6 "Instrument Sans", Arial, sans-serif;
+}
+#welcome .wl-aksi {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 26px 0 0;
+}
+#welcome .wl-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 222px;
+  min-height: 50px;
+  padding: 0 17px;
+  border: 1px solid #173f9a;
+  border-radius: 10px 10px 10px 4px;
+  background: #245bd5 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font: 600 14px/20px "Instrument Sans", Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+#welcome .wl-cta-label { color: inherit !important; }
+#welcome .wl-cta-arrow {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#welcome .wl-cta:hover { background: #173f9a !important; transform: translateY(-1px); }
+#welcome .wl-cta:active { transform: scale(.98); }
+#welcome .wl-lokal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #173f9a !important;
+  font: 600 13px/20px "Instrument Sans", Arial, sans-serif;
+  text-decoration: none;
+}
+#welcome .wl-lokal svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 150ms ease;
+}
+#welcome .wl-lokal:hover svg { transform: translateX(3px); }
+
+#welcome .wl-preview {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 16px;
+  align-self: center;
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  overflow: visible;
+  border: 1px solid #f0d56d !important;
+  border-radius: 18px 18px 18px 5px !important;
+  background: #fff4c8 !important;
+  color: #17243a !important;
+  box-shadow: 5px 6px 0 #f5d75f !important;
+}
+#welcome .wl-preview::before {
+  content: "COBA SATU SOAL";
+  position: absolute;
+  top: -13px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid #173f9a;
+  border-radius: 5px 5px 5px 2px;
+  background: #245bd5;
+  color: #fff;
+  font: 500 10px/16px "IBM Plex Mono", monospace;
+  letter-spacing: 0;
+}
+#welcome .wl-preview::after { content: none !important; }
+#welcome .wl-preview-context {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin: 0;
+  color: #5b6270;
+  font: 500 11px/18px "IBM Plex Mono", monospace;
+}
+#welcome .wl-preview-topic { color: #173f9a !important; font-weight: 600; }
+#welcome .wl-preview-context-sep {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: #f0785f;
+}
+#welcome .wl-preview-question {
+  grid-column: 1;
+  max-width: none;
+  max-height: none !important;
+  margin: 0;
+  overflow: visible !important;
+  color: #17243a !important;
+  font: 500 16px/1.58 "Instrument Sans", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+#welcome .wl-preview-question p { margin: 0 0 10px; }
+#welcome .wl-preview-question p:last-child { margin-bottom: 0; }
+#welcome .wl-preview-question table {
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  border-collapse: collapse;
+  color: #26384f;
+  font-size: 12px;
+}
+#welcome .wl-preview-question th,
+#welcome .wl-preview-question td {
+  padding: 8px 10px;
+  border: 1px solid #dfd6b5;
+  text-align: left;
+}
+#welcome .wl-preview-question th { background: #ffedaa; font-weight: 600; }
+#welcome .wl-preview-question img,
+#welcome .wl-preview-question svg,
+#welcome .wl-preview-question canvas {
+  max-width: 100%;
+  max-height: 180px;
+  height: auto;
+  object-fit: contain;
+}
+#welcome .wl-preview-question mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+#welcome .wl-preview-options {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#welcome #wl-preview-options > button.wl-preview-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 10px;
+  border: 1px solid #d9dce4 !important;
+  border-radius: 9px 9px 9px 4px !important;
+  background: #fff !important;
+  color: #25344b !important;
+  box-shadow: none !important;
+  font: 500 13px/1.45 "Instrument Sans", Arial, sans-serif;
+  text-align: left;
+  opacity: 1 !important;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
+  border-color: #245bd5 !important;
+  background: #f5f8ff !important;
+  transform: translateY(-1px);
+}
+#welcome #wl-preview-options > button.wl-preview-option.is-selected,
+#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+  border-color: #245bd5 !important;
+  background: #e6edff !important;
+  color: #173f9a !important;
+}
+#welcome .wl-preview-option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  border: 0;
+  border-radius: 6px 6px 6px 2px;
+  background: #ffd84d;
+  color: #382d09;
+  font: 600 11px/1 "IBM Plex Mono", monospace;
+}
+#welcome #wl-preview-options > button:nth-child(4n + 2) .wl-preview-option-letter { background: #ffb6a7; color: #65291d; }
+#welcome #wl-preview-options > button:nth-child(4n + 3) .wl-preview-option-letter { background: #bfe8a6; color: #24451a; }
+#welcome #wl-preview-options > button:nth-child(4n + 4) .wl-preview-option-letter { background: #b9d3ff; color: #173f9a; }
+#welcome .wl-preview-option-text,
+#welcome .wl-preview-option-text * { color: inherit !important; }
+#welcome .wl-preview-option-text { min-width: 0; overflow-wrap: anywhere; }
+#welcome .wl-preview-option-text p { margin: 0; }
+#welcome .wl-preview-option-text mjx-container { max-width: 100%; }
+#welcome .wl-preview-controls {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+#welcome .wl-preview-check,
+#welcome .wl-preview-next {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #173f9a;
+  border-radius: 8px 8px 8px 3px;
+  background: #245bd5;
+  color: #fff;
+  font: 600 13px/20px "Instrument Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+#welcome .wl-preview-next { background: #fff; color: #173f9a; }
+#welcome .wl-preview-explanation {
+  grid-column: 1;
+  margin: 4px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #e7d78f;
+}
+#welcome .wl-preview-result { margin: 0 0 10px; font-size: 13px; }
+#welcome .wl-preview-explanation-title { margin: 0 0 8px; color: #173f9a; font-size: 14px; }
+#welcome .wl-preview-explanation-content { color: #46566b; font-size: 13px; line-height: 1.65; }
+#welcome .wl-preview-explanation-content p { margin: 0 0 8px; }
+#welcome .wl-preview-explanation-content p:last-child { margin-bottom: 0; }
+#welcome .wl-preview-explanation-content mjx-container { max-width: 100%; overflow-x: auto; }
+#welcome :is(button, .wl-link):focus-visible {
+  outline: 2px solid #245bd5 !important;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  #welcome .wl-wrap { width: min(100% - 48px, 760px); }
+  #welcome .wl-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr);
+    column-gap: 24px;
+    padding-top: 58px;
+  }
+  #welcome .wl-judul { font-size: clamp(54px, 7.4vw, 72px); }
+  #welcome .wl-sub { font-size: 15px; }
+  #welcome .wl-preview { padding: 20px; }
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  #welcome .wl-wrap { width: calc(100% - 36px); padding-bottom: 28px; }
+  #welcome .wl-topbar { min-height: 64px; }
+  #welcome .wl-logo { max-width: 148px; max-height: 28px; }
+  #welcome .wl-top-login { gap: 8px; font-size: 12px; }
+  #welcome .wl-top-login > span { display: none !important; }
+  #welcome .wl-top-login .wl-link { min-height: 36px; padding: 0 12px; }
+  #welcome .wl-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    min-height: 0;
+    padding: 44px 0 28px;
+  }
+  #welcome .wl-copy { max-width: none; }
+  #welcome .wl-eyebrow { margin-bottom: 17px; font-size: 11px; }
+  #welcome .wl-judul {
+    max-width: 540px;
+    font-size: clamp(46px, 11.5vw, 62px);
+    line-height: 1.01;
+    letter-spacing: -.038em;
+  }
+  #welcome .wl-judul span::after { height: 8px; bottom: 1px; }
+  #welcome .wl-sub { max-width: 440px; margin-top: 15px; font-size: 15px; line-height: 1.55; }
+  #welcome .wl-aksi { gap: 8px 16px; margin-top: 19px; }
+  #welcome .wl-cta { min-width: 210px; min-height: 46px; }
+  #welcome .wl-preview {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    max-width: none;
+    padding: 21px 16px 16px;
+    border-radius: 15px 15px 15px 4px !important;
+    box-shadow: 4px 5px 0 #f5d75f !important;
+  }
+  #welcome .wl-preview::before { right: 14px; top: -12px; min-height: 24px; }
+  #welcome .wl-preview-context { grid-column: 1; font-size: 10px; }
+  #welcome .wl-preview-question { grid-column: 1; font-size: 14px; line-height: 1.58; }
+  #welcome .wl-preview-options {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  #welcome #wl-preview-options > button.wl-preview-option { min-height: 44px; padding: 8px; font-size: 13px; }
+  #welcome .wl-preview-controls { grid-column: 1; }
+  #welcome .wl-preview-question table { display: block; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  #welcome .wl-wrap { width: calc(100% - 28px); }
+  #welcome .wl-judul { font-size: 43px; }
+  #welcome .wl-aksi { align-items: flex-start; flex-direction: column; }
+  #welcome .wl-cta { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #welcome *, #welcome *::before, #welcome *::after { transition: none !important; animation: none !important; }
+}
