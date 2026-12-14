@@ -158,9 +158,12 @@
     }
   } catch (_) {}
 
-  window.addEventListener("nalarine:default-bank-updated", () => {
+  window.addEventListener("nalarine:default-bank-updated", (event) => {
     try {
-      if (Array.isArray(SOAL)) renderFromBank(SOAL);
+      const loadedBank = event && event.detail && Array.isArray(event.detail.soal)
+        ? event.detail.soal
+        : [];
+      if (loadedBank.length) renderFromBank(loadedBank);
     } catch (_) {
       setMessage("Soal PK belum dapat dimuat. Coba muat ulang halaman.", "error");
     }
