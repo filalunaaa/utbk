@@ -2,7 +2,7 @@
  * Direction: playful, curious, confident.
  * World: a lively study desk where real mathematics is the main material.
  * Moments: one real interactive question sheet, with answer choices carrying distinct color.
- * Signature: a marker-like yellow underline that turns the headline into a learning cue.
+ * Signature: plotted mathematics and a purpose-built answer field.
  * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0): https://github.com/heydamir/unslop
  */
 
@@ -75,9 +75,9 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-hero {
   display: grid;
-  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
   align-items: center;
-  column-gap: clamp(32px, 4vw, 56px);
+  column-gap: clamp(28px, 3.5vw, 48px);
   row-gap: 24px;
   min-height: calc(100dvh - 64px);
   padding: clamp(28px, 5vh, 48px) 0 28px;
@@ -88,7 +88,7 @@ html.welcome-on body { overflow: hidden; }
   align-items: flex-start;
   grid-column: 1;
   min-width: 0;
-  max-width: 640px;
+  max-width: 600px;
   padding: 0;
 }
 #welcome .wl-eyebrow {
@@ -208,10 +208,11 @@ html.welcome-on body { overflow: hidden; }
   align-self: center;
   position: relative;
   width: 100%;
-  max-width: none;
+  max-width: 620px;
   min-width: 0;
+  justify-self: end;
   margin: 0;
-  padding: 20px;
+  padding: 22px;
   overflow: visible;
   border: 1px solid #dce2eb !important;
   border-radius: 16px !important;
@@ -461,42 +462,42 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-math-background {
   position: absolute;
   z-index: 0;
-  top: 66px;
-  right: -22px;
-  width: min(62vw, 790px);
+  top: 58px;
+  right: -40px;
+  width: min(66vw, 860px);
   height: auto;
   overflow: visible;
   pointer-events: none;
-  opacity: .9;
+  opacity: 1;
 }
 #welcome .wl-math-background .plot-grid {
-  stroke: #dce4ee;
+  stroke: #e5eaf1;
   stroke-width: 1;
   fill: none;
 }
 #welcome .wl-math-background .axis {
-  stroke: #6e7e95;
-  stroke-width: 1.6;
+  stroke: #8b98aa;
+  stroke-width: 1.5;
   fill: none;
 }
 #welcome .wl-math-background .curve {
   stroke: #245bd5;
-  stroke-width: 4;
+  stroke-width: 4.5;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease;
 }
 #welcome .wl-math-background .construction {
-  stroke: #ff715b;
-  stroke-width: 2;
-  stroke-dasharray: 5 7;
+  stroke: #e77d68;
+  stroke-width: 2.2;
+  stroke-dasharray: 4 7;
   fill: none;
 }
 #welcome .wl-math-background .plot-point {
   fill: #ff715b;
   stroke: #fff;
-  stroke-width: 4;
+  stroke-width: 3;
 }
 #welcome .wl-wrap:has(.wl-preview:hover) .wl-math-background .curve {
   stroke: #ff715b;
@@ -570,4 +571,98 @@ html.welcome-on body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   #welcome .wl-math-background .curve { transition: none !important; }
+}
+
+
+/* Purpose-built numeric response: tactile paper-and-ink control, not a browser default. */
+#welcome .wl-preview-answer {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 12px;
+  background: #fff;
+}
+#welcome .wl-preview-answer-label {
+  color: #26384f;
+  font: 700 13px/18px "Instrument Sans", Arial, sans-serif;
+}
+#welcome .wl-preview-answer-control {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 54px;
+  padding: 6px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f7f8fb;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+#welcome .wl-preview-answer-control:focus-within {
+  border-color: #245bd5;
+  background: #fff;
+}
+#welcome .wl-preview-answer-prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 0 10px;
+  border-right: 1px solid #dce2eb;
+  border-radius: 5px;
+  background: #edf1f7;
+  color: #173f70;
+  font: 700 16px/1 "IBM Plex Mono", monospace;
+}
+#welcome .wl-preview-input {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0 !important;
+  border-radius: 6px;
+  outline: 0;
+  background: transparent !important;
+  color: #17243a !important;
+  box-shadow: none !important;
+  font: 700 20px/1.2 "Instrument Sans", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+#welcome .wl-preview-input::-webkit-inner-spin-button,
+#welcome .wl-preview-input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+#welcome .wl-preview-input::placeholder {
+  color: #9aa6b7;
+  opacity: 1;
+}
+#welcome .wl-preview-answer-hint {
+  margin: 0;
+  color: #66758a;
+  font: 600 12px/18px "Instrument Sans", Arial, sans-serif;
+}
+#welcome .wl-preview-answer-control:focus-within .wl-preview-answer-prefix {
+  background: #e7edfa;
+  color: #173f9a;
+}
+@media (max-width: 900px) {
+  #welcome .wl-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  }
+  #welcome .wl-preview { padding: 18px; }
+}
+@media (max-width: 680px) {
+  #welcome .wl-hero { display: flex; flex-direction: column; }
+  #welcome .wl-preview { width: 100%; max-width: none; justify-self: stretch; }
+  #welcome .wl-preview-answer { padding: 12px; }
+  #welcome .wl-preview-answer-control { min-height: 52px; }
 }
