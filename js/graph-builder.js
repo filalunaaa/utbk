@@ -2370,7 +2370,10 @@
       function pointerDown(event) {
         if (event.pointerType === 'mouse') {
           if (event.button !== 0 || isEditorObjectDrag(event)) return;
-          beginPan(event, 'mouse');
+          var canPan = scale > 1.001
+            || viewport.scrollWidth > viewport.clientWidth + 1
+            || viewport.scrollHeight > viewport.clientHeight + 1;
+          if (canPan) beginPan(event, 'mouse');
           return;
         }
         if (event.pointerType !== 'touch') return;
