@@ -169,12 +169,11 @@
     const levelLabel = ({ mudah: "Mudah", sedang: "Sedang", sulit: "Sulit" })[level] || "";
     if (topicNode) topicNode.textContent = topic;
     if (levelNode) levelNode.textContent = levelLabel;
-    if (answerInstructionNode) answerInstructionNode.textContent = type === "pgk" ? "Pilih semua pernyataan yang benar" : type === "isian" ? "Masukkan bilangan cacah" : "Pilih satu jawaban";
-    if (typeNode) typeNode.textContent = normalizeType(question) === "pgk"
-      ? "Pilihan ganda kompleks"
-      : normalizeType(question) === "isian" ? "Isian bilangan cacah" : "Pilihan ganda";
-
     const type = normalizeType(question);
+    if (answerInstructionNode) answerInstructionNode.textContent = type === "pgk" ? "Pilih semua pernyataan yang benar" : type === "isian" ? "Masukkan bilangan cacah" : "Pilih satu jawaban";
+    if (typeNode) typeNode.textContent = type === "pgk"
+      ? "Pilihan ganda kompleks"
+      : type === "isian" ? "Isian bilangan cacah" : "Pilihan ganda";
     const choices = Array.isArray(question.opsi) ? question.opsi : [];
     optionsNode.replaceChildren();
     controlsNode.replaceChildren();
