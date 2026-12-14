@@ -1584,7 +1584,7 @@ function pratinjauSoalPaket(row) {
   const isian = adaIsian(s);
   $('pspv-konten').innerHTML = `
     <div class="rev-body">
-      <div><p class="rev-sub">Pertanyaan</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual)}</div></div>
+      <div><p class="rev-sub">Pertanyaan</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div></div>
       <div><p class="rev-sub">${isian ? 'Kunci jawaban' : 'Pilihan jawaban'}</p>${isian ? '<div class="isian-review"><div class="kunci"><span class="muted">Kunci bilangan cacah</span><strong>' + esc(s.jawaban) + '</strong></div></div>' : '<div class="opsi-list">' + opsiReviewHTML(s, undefined) + '</div>'}<p class="rev-ket"><span>Jawaban benar: <b>${esc(kunciHuruf(s))}</b></span></p></div>
       <div class="feedback rev-pembahasan"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
     </div>`;
@@ -2198,7 +2198,7 @@ function renderKoleksiSoal(){
  const subs=[];dt.forEach(x=>subtopikKoleksi(x.soal||{}).forEach(sb=>{if(!subs.some(y=>y.id===sb.id))subs.push(sb)}));
  if(!subs.some(x=>x.id===FILTER_KOLEKSI.subtopik))FILTER_KOLEKSI.subtopik='';
  const tampil=d.filter(x=>{const s=x.soal||{};return(!FILTER_KOLEKSI.mapel||s.mataPelajaran===FILTER_KOLEKSI.mapel)&&(!FILTER_KOLEKSI.topik||namaTopikResmi(s)===FILTER_KOLEKSI.topik)&&(!FILTER_KOLEKSI.subtopik||idSub(s).includes(FILTER_KOLEKSI.subtopik));});
- const cards=tampil.map(x=>{const s=x.soal||{},st=x.status||'belum';return `<article class="card koleksi-item"><div class="koleksi-meta"><span class="pill-mapel">${esc(s.mataPelajaran||'Soal')}</span><span class="muted">${esc(namaTopikResmi(s)||'Tanpa topik')}</span>${subtopikKoleksi(s).map(sb=>`<span class="muted koleksi-subtopik">${esc(sb.nama)}</span>`).join('')}</div><div class="koleksi-teks">${konten(s.soal||'Konten soal tidak tersedia.',s.gambarSoal,'Gambar soal',s.grafik)}</div><div class="koleksi-kunci"><b>Kunci jawaban: ${esc(kunciHuruf(s))}</b>${!adaIsian(s)&&Array.isArray(s.opsi)?`<div class="koleksi-kunci-isi">${(adaGanda(s)?s.jawaban:[s.jawaban]).map(k=>{const n=indeksAngka(k);return Number.isInteger(n)&&s.opsi[n]!==undefined?`<div class="koleksi-opsi"><b>${labelOpsi(n)}.&#x20;</b><span class="koleksi-opsi-isi">${sanitize(s.opsi[n])}</span></div>`:''}).join('')}</div>`:''}</div><details class="koleksi-pembahasan"><summary>Lihat pembahasan</summary><div class="feedback">${konten(s.pembahasan||'Pembahasan belum tersedia.',s.gambarPembahasan,'Gambar pembahasan',s.grafikPembahasan)}</div></details><div class="koleksi-actions"><label>Status<select class="input" data-koleksi-status="${esc(x.id)}"><option value="belum" ${st==='belum'?'selected':''}>Belum dipelajari</option><option value="proses" ${st==='proses'?'selected':''}>Sedang dipelajari</option><option value="kuasai" ${st==='kuasai'?'selected':''}>Dikuasai</option></select></label><button
+ const cards=tampil.map(x=>{const s=x.soal||{},st=x.status||'belum';return `<article class="card koleksi-item"><div class="koleksi-meta"><span class="pill-mapel">${esc(s.mataPelajaran||'Soal')}</span><span class="muted">${esc(namaTopikResmi(s)||'Tanpa topik')}</span>${subtopikKoleksi(s).map(sb=>`<span class="muted koleksi-subtopik">${esc(sb.nama)}</span>`).join('')}</div><div class="koleksi-teks">${konten(s.soal||'Konten soal tidak tersedia.',s.gambarSoal,'Gambar soal',s.grafik,s.visual,s.visualBlocks)}</div><div class="koleksi-kunci"><b>Kunci jawaban: ${esc(kunciHuruf(s))}</b>${!adaIsian(s)&&Array.isArray(s.opsi)?`<div class="koleksi-kunci-isi">${(adaGanda(s)?s.jawaban:[s.jawaban]).map(k=>{const n=indeksAngka(k);return Number.isInteger(n)&&s.opsi[n]!==undefined?`<div class="koleksi-opsi"><b>${labelOpsi(n)}.&#x20;</b><span class="koleksi-opsi-isi">${sanitize(s.opsi[n])}</span></div>`:''}).join('')}</div>`:''}</div><details class="koleksi-pembahasan"><summary>Lihat pembahasan</summary><div class="feedback">${konten(s.pembahasan||'Pembahasan belum tersedia.',s.gambarPembahasan,'Gambar pembahasan',s.grafikPembahasan)}</div></details><div class="koleksi-actions"><label>Status<select class="input" data-koleksi-status="${esc(x.id)}"><option value="belum" ${st==='belum'?'selected':''}>Belum dipelajari</option><option value="proses" ${st==='proses'?'selected':''}>Sedang dipelajari</option><option value="kuasai" ${st==='kuasai'?'selected':''}>Dikuasai</option></select></label><button
   class="btn btn-secondary btn-kecil koleksi-hapus-icon"
   type="button"
   data-koleksi-hapus="${esc(x.id)}"
@@ -2664,7 +2664,7 @@ function bukaPratinjauSoalDariLaporan(id) {
     : `<div class="opsi-list">${opsiReviewHTML(s, undefined)}</div>`;
   $('pls-konten').innerHTML = `
     <div class="rev-body">
-      <div><p class="rev-sub">Pertanyaan</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik)}</div></div>
+      <div><p class="rev-sub">Pertanyaan</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div></div>
       <div><p class="rev-sub">${isian ? 'Format jawaban' : 'Pilihan jawaban'}</p>${pilihan}<p class="rev-ket"><span>${isian ? 'Kunci jawaban (bilangan cacah)' : 'Kunci jawaban'}: <b>${esc(kunciHuruf(s))}</b></span></p></div>
       <div class="feedback rev-pembahasan"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
     </div>`;
@@ -3229,7 +3229,7 @@ function renderReviewIsi() {
       <div class="card" style="margin-bottom:0">
         <div class="rev-meta"><span class="badge ${kelasBadge}">${teksBadge}</span><span class="no">Soal ${k + 1}</span><span class="pill-mapel" title="${esc(namaMapel(s.mataPelajaran || ''))}">${esc(s.mataPelajaran || 'Soal')}</span><span class="muted">${esc(s.topik || 'Topik belum diatur')}</span>${['mudah','sedang','sulit'].includes(String(s.tingkatKesulitan || '').toLowerCase()) ? `<span class="badge kosong tk-${esc(String(s.tingkatKesulitan).toLowerCase())}">${esc(String(s.tingkatKesulitan).toLowerCase())}</span>` : ''}</div>
         <div class="rev-body">
-          <div><p class="rev-sub">Soal</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik)}</div></div>
+          <div><p class="rev-sub">Soal</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div></div>
           <div><p class="rev-sub">Jawaban</p>
             <p class="rev-ket"><span>Jawabanmu: <b>${jawabanKamu(s, jawab[k])}</b></span><span>Jawaban benar: <b>${esc(kunciHuruf(s))}</b></span></p>
             <div class="opsi-list">${opsi}</div></div>
@@ -3498,7 +3498,7 @@ function renderDetailSesi() {
     return `<details class="sx ${s0}" id="sx-${i}">
       <summary><span class="sx-no">${i + 1}</span><span class="sx-prev">${esc(previewTeks(s.soal))}</span><span class="badge ${s0}" style="margin:0">${lb}</span></summary>
       <div class="sx-isi">
-        <div class="teks-soal" style="margin-top:4px">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik)}</div>
+        <div class="teks-soal" style="margin-top:4px">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>
         ${s.topik ? `<span class="pill-topik">${esc(s.topik)}</span>` : ''}
         <p class="rev-sub" style="margin-top:14px">Pilihan jawaban</p>
         <div class="opsi-list">${opsiReviewHTML(s, kosongJ(r.j) ? null : r.j)}</div>
@@ -3778,7 +3778,7 @@ function riwayatTopikHTML(topik, batas) {
         <span class="muted" style="flex-shrink:0;font-size:.8rem">${tglPendek}</span></summary>
       <div class="isi-kartu">
         <p class="muted" style="margin-top:8px">${tglPenuh} &middot; Jawaban Anda: <strong>${jawabanmu}</strong> &middot; Kunci: <strong>${kunciHuruf(s)}</strong></p>
-        <div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik)}</div>
+        <div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>
         <div class="opsi-list">${opsi}</div>
         <div class="feedback"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
       </div>
@@ -4952,7 +4952,7 @@ function itemSoalHTML(s, nomor) {
     <summary><span class="badge kosong tk-${esc(s.tingkatKesulitan)}">${esc(namaMapel(s.mataPelajaran))} · ${esc(s.topik)} · ${esc(s.tingkatKesulitan)}</span>${namaSub(subDari(s)) ? `<span class="sub-tag">${esc(namaSub(subDari(s)))}</span>` : ''}
       <span class="pratinjau-soal">${nomor}. ${esc(previewTeks(s.soal))}</span></summary>
     <div class="isi-kartu">
-      <div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik)}</div>
+      <div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>
       <p class="muted" style="margin-bottom:8px">${{ pg: 'Pilihan ganda', kompleks: 'PG kompleks (centang semua yang benar)', isian: 'Isian bilangan cacah' }[tipeSoal(s)]}</p>
       <div class="opsi-list">${opsiReviewHTML(s)}</div>
       <div class="feedback"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
@@ -5231,7 +5231,7 @@ function cetakPDF() {
     ${g.items.map((s) => { nomor++; return `
     <div class="soal-cetak">
       <p><strong>${nomor}.</strong> <span class="muted">(${esc(namaMapel(s.mataPelajaran))}, ${esc(s.topik)}, ${esc(s.tingkatKesulitan)})</span></p>
-      <div>${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik)}</div>
+      <div>${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>
       <div style="margin-top:6px">${adaIsian(s)
         ? '<p style="margin-top:10px">Jawaban (bilangan cacah): ____________________</p>'
         : (adaGanda(s) ? '<p class="muted">Pilih semua jawaban yang benar.</p>' : '') +
@@ -5512,7 +5512,7 @@ function renderPratinjau() {
   const cek = bacaForm();
   kotak.innerHTML = `<div class="pratinjau-judul"><strong>Pratinjau</strong><span class="muted">Tampilan siswa: kunci dan pembahasan disembunyikan.</span></div>
     <p class="muted">${namaMapel(s.mapel)}, ${esc(s.topik || 'topik belum diisi')}, ${s.level}, ${nama}</p>
-    <div class="teks-soal">${konten(s.soal, null, 'Gambar soal', s.grafik)}</div>${badan}
+    <div class="teks-soal">${konten(s.soal, null, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>${badan}
     ${kunciEditor ? `<div class="feedback"><strong>Kunci jawaban: ${kunci}</strong><div>${konten(s.pembahasan)}</div></div>` : ''}
     <div style="margin-top:12px"><button class="btn btn-secondary btn-kecil" type="button" id="btn-pv-kunci">${kunciEditor ? 'Sembunyikan kunci' : 'Tampilkan kunci dan pembahasan'}</button></div>
     ${cek.error ? `<p class="muted" style="margin-top:10px">Sebelum disimpan: ${esc(cek.error)}</p>` : ''}`;
@@ -5552,7 +5552,7 @@ function renderPv() {
   const s = pv.daftar[pv.i], n = pv.daftar.length, p = pv.pilih[pv.i];
   $('pv-bar').style.width = ((pv.i + 1) / n) * 100 + '%';
   $('pv-info').textContent = `Soal ${pv.i + 1} dari ${n} (${namaMapel(s.mataPelajaran)}, ${s.topik})${adaGanda(s) ? ', centang semua yang benar' : adaIsian(s) ? ', isian bilangan cacah' : ''}`;
-  $('pv-soal').innerHTML = konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik);
+  $('pv-soal').innerHTML = konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks);
   $('pv-opsi').innerHTML = adaIsian(s)
     ? `<div class="isian"><input id="pv-isian" aria-label="Jawaban Anda (bilangan cacah)" class="input isian-input" type="text" inputmode="numeric" autocomplete="off" maxlength="12"  value="${p === null ? '' : esc(p)}"></div>`
     : s.opsi.map((o, k) => {
