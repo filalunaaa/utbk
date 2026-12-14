@@ -1,0 +1,645 @@
+/* Nalarine welcome: live PK question preview and unboxed CTA arrow */
+#welcome .wl-preview {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 820px;
+  justify-self: end;
+  align-self: center;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid #dfe7f1 !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  color: #172840 !important;
+  box-shadow: 0 12px 32px rgba(10, 44, 110, .07) !important;
+}
+
+#welcome .wl-preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 56px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: #145cc5;
+}
+
+#welcome .wl-preview::after { content: none !important; }
+
+#welcome .wl-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #e9eef5;
+  color: #18375f !important;
+  font: 500 13px/20px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-bank {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: #18375f;
+}
+
+#welcome .wl-preview-bank svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: #145cc5;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#welcome .wl-preview-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #68778d;
+  font: 400 12px/18px "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+#welcome .wl-preview-source::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #145cc5;
+}
+
+#welcome .wl-preview-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 16px;
+  color: #64748b;
+  font: 400 12px/18px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-topic {
+  color: #244c7e;
+  font-weight: 600;
+}
+
+#welcome .wl-preview-context-sep {
+  width: 3px;
+  height: 3px;
+  flex: 0 0 3px;
+  border-radius: 50%;
+  background: #aab8c9;
+}
+
+#welcome .wl-preview-question {
+  max-width: none;
+  max-height: 236px;
+  overflow: hidden;
+  margin: 0;
+  color: #192b43 !important;
+  font: 500 clamp(16px, 1.4vw, 19px)/1.58 "Instrument Sans", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-question p {
+  margin: 0 0 9px;
+}
+
+#welcome .wl-preview-question p:last-child { margin-bottom: 0; }
+
+#welcome .wl-preview-question ul,
+#welcome .wl-preview-question ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+#welcome .wl-preview-question img,
+#welcome .wl-preview-question svg,
+#welcome .wl-preview-question canvas {
+  max-width: 100%;
+  max-height: 156px;
+  height: auto;
+  object-fit: contain;
+}
+
+#welcome .wl-preview-question table {
+  max-width: 100%;
+  font-size: 12px;
+}
+
+#welcome .wl-preview-question mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#welcome .wl-preview-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+#welcome .wl-preview-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #e7edf5;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #35465e !important;
+  font: 400 13px/1.48 "Instrument Sans", Arial, sans-serif;
+  text-align: left;
+}
+
+#welcome .wl-preview-option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  border: 1px solid #d8e5f5;
+  border-radius: 6px;
+  background: #edf4fd;
+  color: #164b8b;
+  font: 500 11px/1 "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-option-text {
+  display: block;
+  min-width: 0;
+  max-height: 40px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-option-text p { margin: 0; }
+#welcome .wl-preview-option-text mjx-container { max-width: 100%; }
+
+#welcome .wl-preview-answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 260px);
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 8px 12px;
+  border: 1px solid #dfe7f1;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: #718096;
+  font: 400 13px/20px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-answer::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 1px;
+  margin-left: auto;
+  background: #b9c8da;
+}
+
+#welcome .wl-preview-message {
+  margin: 0;
+  color: #62738b;
+  font: 400 14px/1.6 "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #e9eef5;
+  color: #718096;
+  font: 400 11px/17px "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-footer-mark {
+  color: #244c7e;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Keep the signup action unchanged; only replace the arrow treatment. */
+#welcome .wl-cta {
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 16px;
+}
+
+#welcome .wl-cta-arrow {
+  display: block;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: currentColor !important;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .16s ease;
+}
+
+#welcome .wl-cta:hover .wl-cta-arrow {
+  background: transparent !important;
+  color: currentColor !important;
+  transform: translateX(3px);
+}
+
+@media (max-width: 1080px) {
+  #welcome .wl-preview { padding: 28px; }
+}
+
+@media (max-width: 780px) {
+  #welcome .wl-preview {
+    justify-self: stretch;
+    max-width: none;
+    padding: 24px;
+  }
+  #welcome .wl-preview-question { font-size: 17px; }
+}
+
+@media (max-width: 520px) {
+  #welcome .wl-preview {
+    padding: 20px 18px 18px;
+    border-radius: 14px !important;
+  }
+  #welcome .wl-preview-head {
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+  #welcome .wl-preview-bank { gap: 7px; font-size: 12px; }
+  #welcome .wl-preview-source { gap: 6px; font-size: 10px; }
+  #welcome .wl-preview-context { margin-bottom: 12px; font-size: 11px; }
+  #welcome .wl-preview-question {
+    max-height: 210px;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  #welcome .wl-preview-options {
+    gap: 7px;
+    margin-top: 16px;
+  }
+  #welcome .wl-preview-option {
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px;
+    font-size: 12px;
+  }
+  #welcome .wl-preview-option-letter {
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
+    font-size: 10px;
+  }
+  #welcome .wl-preview-answer { margin-top: 16px; }
+  #welcome .wl-preview-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 10px;
+  }
+  #welcome .wl-cta { grid-template-columns: minmax(0, 1fr) 24px; }
+}
+
+@media (max-width: 360px) {
+  #welcome .wl-preview-source { font-size: 9px; }
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
+  #welcome .wl-preview-option { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome .wl-cta-arrow { transition: none; }
+}
+
+/* Interactive question preview: readable tables, answer states and explanations. */
+#welcome .wl-preview-footer { display: none !important; }
+
+#welcome .wl-preview-question {
+  max-height: none !important;
+  overflow: visible !important;
+  font-weight: 400;
+}
+
+#welcome .wl-preview-question table,
+#welcome .wl-preview-explanation-content table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 12px 0;
+  color: #26384f;
+  font: 400 12px/1.5 "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid #e0e7f0;
+  border-radius: 8px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+#welcome .wl-preview-table-wrap table { margin: 0; }
+
+#welcome .wl-preview-question th,
+#welcome .wl-preview-question td,
+#welcome .wl-preview-explanation-content th,
+#welcome .wl-preview-explanation-content td {
+  padding: 9px 10px;
+  border: 1px solid #e5ebf3;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+#welcome .wl-preview-question th,
+#welcome .wl-preview-explanation-content th {
+  background: #f2f6fb;
+  color: #243b59;
+  font-weight: 600;
+}
+
+#welcome .wl-preview-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  margin-top: 18px;
+}
+
+#welcome .wl-preview-option {
+  width: 100%;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease;
+}
+
+#welcome .wl-preview-option:hover:not(:disabled) {
+  border-color: #9bb9df;
+  background: #f1f6fd;
+}
+
+#welcome .wl-preview-option.is-selected {
+  border-color: #2866b2;
+  background: #edf4fd;
+  color: #173f70 !important;
+}
+
+#welcome .wl-preview-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+#welcome .wl-preview-input {
+  width: min(100%, 280px);
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d9e2ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #172840;
+  font: 400 14px/20px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-input:focus {
+  outline: 2px solid rgba(35, 99, 177, .2);
+  border-color: #2866b2;
+}
+
+#welcome .wl-preview-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+#welcome .wl-preview-check,
+#welcome .wl-preview-next {
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #174f91;
+  border-radius: 8px;
+  background: #174f91;
+  color: #fff;
+  font: 500 13px/20px "Instrument Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+#welcome .wl-preview-next {
+  border-color: #d8e2ef;
+  background: #fff;
+  color: #244c7e;
+}
+
+#welcome .wl-preview-check:hover { background: #103f77; }
+
+#welcome .wl-preview-explanation {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e7edf5;
+}
+
+#welcome .wl-preview-result {
+  margin: 0 0 12px;
+  color: #34465e;
+  font: 500 13px/1.5 "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-result.is-correct { color: #176b48; }
+#welcome .wl-preview-result.is-wrong { color: #a13e36; }
+#welcome .wl-preview-result.is-prompt { color: #6b7280; }
+
+#welcome .wl-preview-explanation-title {
+  margin: 0 0 8px;
+  color: #1d385b;
+  font: 600 14px/20px "Instrument Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-explanation-content {
+  color: #35465e;
+  font: 400 13px/1.65 "Instrument Sans", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-explanation-content p { margin: 0 0 9px; }
+#welcome .wl-preview-explanation-content p:last-child { margin-bottom: 0; }
+#welcome .wl-preview-explanation-content mjx-container { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 520px) {
+  #welcome .wl-preview-question { font-size: 15px; }
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
+  #welcome .wl-preview-question table,
+  #welcome .wl-preview-explanation-content table { min-width: 380px; }
+  #welcome .wl-preview-question th,
+  #welcome .wl-preview-question td,
+  #welcome .wl-preview-explanation-content th,
+  #welcome .wl-preview-explanation-content td { padding: 8px; }
+  #welcome .wl-preview-check,
+  #welcome .wl-preview-next { min-height: 42px; }
+}
+
+
+/* Final polish: no redundant card heading, solid answer surfaces, centered CTA arrow. */
+#welcome .wl-preview-head { display: none !important; }
+
+#welcome .wl-preview-option {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  background-color: #f1f4f8 !important;
+  border: 1px solid #d8e0eb !important;
+  border-radius: 8px;
+  color: #26384f !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+#welcome .wl-preview-option:hover:not(:disabled) {
+  background-color: #eaf1fa !important;
+  border-color: #b9cbe1 !important;
+}
+
+#welcome .wl-preview-option.is-selected {
+  background-color: #e3edf9 !important;
+  border-color: #2866b2 !important;
+  color: #173f70 !important;
+}
+
+#welcome .wl-preview-option-letter {
+  background: #e3ebf6 !important;
+  border-color: #c9d8ea !important;
+  color: #174b87 !important;
+}
+
+#welcome .wl-cta {
+  align-items: center !important;
+}
+
+#welcome .wl-cta-arrow {
+  display: block !important;
+  flex: 0 0 24px !important;
+  align-self: center !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  margin: 1px 20px 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: currentColor !important;
+  vertical-align: middle;
+  transform: translateY(1px);
+}
+
+#welcome .wl-cta:hover .wl-cta-arrow {
+  background: transparent !important;
+  transform: translate(3px, 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome .wl-cta-arrow { transform: translateY(1px); }
+  #welcome .wl-cta:hover .wl-cta-arrow { transform: translateY(1px); }
+}
+
+
+/* High-specificity option surface: distinct from the white card canvas. */
+#welcome #wl-preview-options > button.wl-preview-option {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: #eaf0f7 !important;
+  background-color: #eaf0f7 !important;
+  border: 1px solid #cbd7e6 !important;
+  color: #22364f !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.42) !important;
+  opacity: 1 !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
+  background: #e2ebf6 !important;
+  background-color: #e2ebf6 !important;
+  border-color: #b4c6dd !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option.is-selected {
+  background: #dce9f8 !important;
+  background-color: #dce9f8 !important;
+  border-color: #2866b2 !important;
+  color: #173f70 !important;
+  box-shadow: inset 0 0 0 1px rgba(40,102,178,.08) !important;
+}
+
+
+/* Opaque answer surfaces: paint a dedicated layer inside each choice button.
+   This keeps the option visible even if a generic button reset clears its own background. */
+#welcome #wl-preview-options > button.wl-preview-option {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: #eaf0f7 !important;
+  background-color: #eaf0f7 !important;
+  background-image: none !important;
+  border: 1px solid #cbd7e6 !important;
+  border-radius: 8px !important;
+  color: #22364f !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  border-radius: inherit !important;
+  background: #eaf0f7 !important;
+  pointer-events: none !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option > span {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled),
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled)::before {
+  background: #e2ebf6 !important;
+  background-color: #e2ebf6 !important;
+  border-color: #b4c6dd !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option.is-selected,
+#welcome #wl-preview-options > button.wl-preview-option.is-selected::before {
+  background: #dce9f8 !important;
+  background-color: #dce9f8 !important;
+  border-color: #2866b2 !important;
+  color: #173f70 !important;
+}
