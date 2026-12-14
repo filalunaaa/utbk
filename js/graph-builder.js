@@ -3299,7 +3299,7 @@
       draft=g;renderEditor();return;
     }
     if (type === 'bar' || type === 'pie') {
-      if (action === 'add-kategori') g.kategori.push({ nama: 'Kategori ' + (g.kategori.length + 1), nilai: 1 });
+      if (action === 'add-kategori') g.kategori.push({ nama: 'Kategori ' + (g.kategori.length + 1), nilai: 1, warna: type === 'bar' ? paletteColor(g.kategori.length) : undefined });
       if (action === 'remove-' + type) g.kategori.splice(index, 1);
     } else if (type === 'line') {
       if (action === 'add-category') {
