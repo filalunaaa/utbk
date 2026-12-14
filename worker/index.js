@@ -323,7 +323,7 @@ export default {
         method: request.method,
         headers: request.headers
       });
-      const assetResponse = await env.ASSETS.fetch(assetRequest);
+      const assetResponse = await fetchRepoStaticAsset("/og-image.png", assetUrl.search);
       if (!assetResponse.ok) return assetResponse;
       const headers = new Headers(assetResponse.headers);
       headers.set("Content-Type", "image/jpeg");
@@ -359,7 +359,7 @@ export default {
           console.error("Gagal mengambil index.html dari GitHub:", error);
         }
       }
-      if (!page) page = await env.ASSETS.fetch(request);
+      if (!page) return new Response("Halaman sedang tidak dapat dimuat. Coba beberapa saat lagi.", { status: 503, headers: { "Cache-Control": "no-store" } });
       if (!page.ok) return page;
       let html = await page.text();
       const imageUrl = "https://id.nalarine.workers.dev/og-image.png?v=4";
