@@ -484,6 +484,7 @@ const DefaultSoal = {
 
     this.dimuatPada = Date.now();
     this.simpanCache();
+    window.dispatchEvent(new Event('nalarine:default-bank-updated'));
   },
 
   // Kirim perubahan (tambah/ubah/hapus) ke server, satu per satu agar berurutan
@@ -526,7 +527,11 @@ async function segarkanSoalBawaan(paksa = false) {
   const sedangLogin = /access_token=/.test(location.hash) || sessionStorage.getItem('pytago_google_login_pending') === '1';
   if (modeAdmin || (!paksa && (AkunApp.sesi() || sedangLogin))) return;
   try { await DefaultSoal.muat(); }
-  catch (e) { console.warn('Soal bawaan dari server tidak terambil, memakai cache/cadangan:', e); return; }
+  catch (e) {
+    console.warn('Soal bawaan dari server tidak terambil, memakai cache/cadangan:', e);
+    window.dispatchEvent(new Event('nalarine:default-bank-error'));
+    return;
+  }
   buatDatalist();
   renderPilihSumber();
   renderBeranda();
