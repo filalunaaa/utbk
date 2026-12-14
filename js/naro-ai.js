@@ -353,6 +353,7 @@
     roots.forEach((root) => {
       root.querySelectorAll("img, .ng-visualisasi canvas, .ng-visualisasi svg").forEach((node) => {
         if (seen.has(node) || node.closest("mjx-container")) return;
+        if (annotatedContainers.has(node)) return;
         const visualContainer = node.closest(".ng-canvas-wrap");
         if (visualContainer && annotatedContainers.has(visualContainer)) return;
         if (node.classList?.contains("ng-ink-layer")) return;
