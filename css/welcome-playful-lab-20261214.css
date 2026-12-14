@@ -466,3 +466,130 @@ html.welcome-on body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #welcome *, #welcome *::before, #welcome *::after { transition: none !important; animation: none !important; }
 }
+
+
+/* Nalarine welcome — mathematical print layer and independent answer controls.
+   The page remains white; the background detail is a plotted mathematical object,
+   not a generic gradient, glow, or floating decoration. */
+#welcome .wl-wrap {
+  position: relative;
+  isolation: isolate;
+}
+#welcome .wl-topbar,
+#welcome .wl-hero {
+  position: relative;
+  z-index: 1;
+}
+#welcome .wl-math-background {
+  position: absolute;
+  z-index: 0;
+  top: 66px;
+  right: -22px;
+  width: min(62vw, 790px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  opacity: .9;
+}
+#welcome .wl-math-background .plot-grid {
+  stroke: #dce4ee;
+  stroke-width: 1;
+  fill: none;
+}
+#welcome .wl-math-background .axis {
+  stroke: #6e7e95;
+  stroke-width: 1.6;
+  fill: none;
+}
+#welcome .wl-math-background .curve {
+  stroke: #245bd5;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 180ms ease;
+}
+#welcome .wl-math-background .construction {
+  stroke: #ff715b;
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  fill: none;
+}
+#welcome .wl-math-background .plot-point {
+  fill: #ff715b;
+  stroke: #fff;
+  stroke-width: 4;
+}
+#welcome .wl-wrap:has(.wl-preview:hover) .wl-math-background .curve {
+  stroke: #ff715b;
+}
+#welcome #wl-preview-options > button.wl-preview-option {
+  background: #fff !important;
+  border: 1px solid #d9dce4 !important;
+  border-radius: 9px 9px 9px 4px !important;
+  color: #25344b !important;
+  box-shadow: none !important;
+}
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
+  background: #fffaf0 !important;
+  border-color: #d7a92b !important;
+  transform: translateY(-1px);
+}
+#welcome #wl-preview-options > button.wl-preview-option.is-selected,
+#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+  background: #fff1c5 !important;
+  border-color: #245bd5 !important;
+  color: #173f70 !important;
+}
+#welcome .wl-preview-option-letter {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+  border-radius: 6px 6px 6px 2px;
+}
+#welcome #wl-preview-options > button:nth-child(4n + 1) .wl-preview-option-letter {
+  background: #ffd84d;
+  color: #382d09;
+}
+#welcome #wl-preview-options > button:nth-child(4n + 2) .wl-preview-option-letter {
+  background: #ffb6a7;
+  color: #65291d;
+}
+#welcome #wl-preview-options > button:nth-child(4n + 3) .wl-preview-option-letter {
+  background: #bfe8a6;
+  color: #24451a;
+}
+#welcome #wl-preview-options > button:nth-child(4n + 4) .wl-preview-option-letter {
+  background: #b9d3ff;
+  color: #173f9a;
+}
+#welcome .wl-preview-option-text,
+#welcome .wl-preview-option-text * {
+  color: inherit !important;
+}
+#welcome .wl-preview-option-text mjx-container {
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  #welcome .wl-math-background {
+    top: 78px;
+    right: -70px;
+    width: 72vw;
+    opacity: .55;
+  }
+}
+@media (max-width: 680px) {
+  #welcome .wl-math-background {
+    top: 70px;
+    right: -82px;
+    width: 112vw;
+    opacity: .32;
+  }
+  #welcome .wl-preview {
+    position: relative;
+    z-index: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #welcome .wl-math-background .curve { transition: none !important; }
+}
