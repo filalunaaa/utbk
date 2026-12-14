@@ -6101,7 +6101,11 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .ng-zoom-viewport{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-x pan-y;border-radius:4px}
 .ng-zoom-stage{position:relative;width:max-content;max-width:none;margin:0 auto;min-width:0;min-height:1px}
 .ng-zoom-stage>img{display:block;max-width:none;height:auto;margin:0;border-radius:4px}
-.ng-zoom-stage>.ng-canvas-wrap{margin:0;max-width:none;min-width:0}
+.ng-zoom-stage>.ng-canvas-wrap{margin:0;max-width:none;min-width:0;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
+.ng-zoom-stage .ng-geometry-box,
+.ng-zoom-stage .ng-geometry-box canvas{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.ng-zoom-stage .ng-geometry-scene{display:block;max-width:100%;margin:0 auto}
+.ng-zoom-stage .ng-canvas-wrap canvas:not(.ng-solid-canvas){border:0!important;border-radius:0!important;box-shadow:none!important}
 .ng-zoomable-image .ng-zoom-viewport{padding:4px;border:1px solid var(--border);background:var(--card)}
 .ng-zoomable-graph .ng-zoom-viewport{border:1px solid var(--border);background:var(--card)}
 .ng-zoom-stage .ng-plot{max-height:none}
@@ -6555,13 +6559,18 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 
 
 /* Kanvas geometri 2D bebas pada editor soal dan tampilan siswa. */
+/* Renderer tidak membuat kartu kedua. Bingkai konsisten disediakan
+   oleh satu .ng-zoom-viewport di luar seluruh jenis visual. */
 .ng-geometry-box{
+  display:block;
   width:100%;
   min-width:0;
-  overflow:hidden;
-  border:1px solid var(--border,#dce4ee);
-  border-radius:8px;
-  background:#fff;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
 }
 .ng-geometry-scene{
   display:block;
@@ -6608,7 +6617,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
   .ng-geometry-scene{max-height:420px}
   .ng-geometry-tools{gap:6px}
   .ng-geometry-tools .btn{flex:1 1 calc(50% - 6px);min-width:0}
-  .ng-geometry-box{border-radius:5px}
+  .ng-geometry-box{border:0;border-radius:0;background:transparent}
 }
 
 
