@@ -1633,7 +1633,7 @@
   }
 
   function drawPlanarGeometry(box,g){
-    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=900;c.height=520;c.style.cssText='display:block;width:100%;height:auto;max-height:440px;background:#fff;border:1px solid #e1e7f3;border-radius:10px';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
+    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=900;c.height=520;c.style.cssText='display:block;width:100%;height:auto;max-height:440px;background:transparent;border:0;border-radius:0;box-shadow:none';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
     var cx=450,cy=250,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
     function poly(v){p=v;for(var i=0;i<v.length;i++)e.push([i,(i+1)%v.length]);}function cm(v){return Number(v).toLocaleString('id-ID')+' cm';}
     if(b==='persegi'){var a=Number(g.sisi)*S/2;poly([[-a,-a],[a,-a],[a,a],[-a,a]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)],[2,cm(g.sisi)],[3,cm(g.sisi)]];m=[0,1,2,3];}
