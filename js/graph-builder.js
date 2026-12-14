@@ -2310,8 +2310,32 @@
       if (!frame.isConnected) return;
       window.requestAnimationFrame(function () {
         if (!frame.isConnected) return;
-        if (scale === 1) measureBase();
-        else setScale(1);
+        var active = isFullscreenActive();
+
+        // Jangan ukur ulang dari viewport fullscreen. Tinggi viewport HP bisa
+        // 2-3 kali tinggi grafik normal dan akan membuat diagram meregang.
+        // Saat masuk fullscreen, pertahankan dimensi normal yang sudah direkam.
+        scale = 1;
+        target.style.transform = '';
+        target.style.transformOrigin = '';
+        if (active) {
+          target.style.width = baseWidth + 'px';
+          target.style.height = baseHeight + 'px';
+          stage.style.width = baseWidth + 'px';
+          stage.style.height = baseHeight + 'px';
+        } else {
+          // Saat kembali ke halaman soal, lepaskan ukuran inline fullscreen
+          // lalu ukur ulang dari aturan layout normal (mobile/desktop).
+          target.style.width = '';
+          target.style.height = '';
+          stage.style.width = '';
+          stage.style.height = '';
+          measureBase();
+        }
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+        updateControls();
+
         chartInstances.forEach(function (chart) {
           if (chart.canvas && frame.contains(chart.canvas)) {
             try { chart.resize(); } catch (e) {}
