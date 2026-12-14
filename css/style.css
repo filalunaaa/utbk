@@ -8855,7 +8855,7 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
   background:transparent;color:#fff;font:500 15px/20px "Instrument Sans",Arial,sans-serif;
 }
 .wl-preview-option:first-child{border-left:0}
-.wl-preview-option span{color:#B7C8E2;font:400 11px/1 "IBM Plex Mono",monospace}
+.wl-preview-option .wl-preview-option-letter{color:#174b87;font:400 11px/1 "IBM Plex Mono",monospace}
 .wl-preview-option strong{font-weight:600}
 @media(max-width:1080px){
   .wl-hero{grid-template-columns:minmax(290px,.88fr) minmax(0,1.12fr);gap:38px}
