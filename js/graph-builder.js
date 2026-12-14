@@ -2647,10 +2647,13 @@
     var minus = makeButton('−', 'Perkecil skala grafik');
     var plus = makeButton('+', 'Perbesar skala grafik');
     var reset = makeButton('Reset', 'Kembalikan tampilan awal grafik');
+    var fullscreen = makeButton('⛶', 'Buka grafik layar penuh');
+    fullscreen.classList.add('ng-zoom-fullscreen');
     toolbar.appendChild(minus);
     toolbar.appendChild(level);
     toolbar.appendChild(plus);
     toolbar.appendChild(reset);
+    toolbar.appendChild(fullscreen);
 
     var viewport = document.createElement('div');
     viewport.className = 'ng-zoom-viewport ng-function-viewport';
@@ -2682,6 +2685,7 @@
       return current;
     }
 
+    var inkTools = null;
     function renderPlot() {
       target.innerHTML = plotSvg(cloneForView());
       target.style.width = '100%';
@@ -2690,6 +2694,7 @@
       if (svg && isFunctionGraph) attachFunctionReadout(svg, graph.fungsi, { x: view.x, y: view.y });
       typesetGraphMath(target);
       updateControls();
+      if (inkTools) inkTools.sync();
     }
 
     function updateControls() {
@@ -2892,8 +2897,95 @@
       }
     });
 
+    var wasFullscreen = false;
+    function nativeFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || null;
+    }
+    function fullscreenActive() {
+      return nativeFullscreenElement() === frame || frame.classList.contains('ng-fullscreen-fallback');
+    }
+    function syncFunctionFullscreen() {
+      var active = fullscreenActive();
+      fullscreen.textContent = active ? '×' : '⛶';
+      fullscreen.setAttribute('aria-label', active ? 'Tutup layar penuh' : 'Buka grafik layar penuh');
+      fullscreen.title = active ? 'Tutup layar penuh' : 'Buka grafik layar penuh';
+      fullscreen.classList.toggle('is-active', active);
+      if (inkTools) inkTools.setFullscreen(active);
+      if (active !== wasFullscreen) {
+        wasFullscreen = active;
+        window.requestAnimationFrame(function () {
+          if (inkTools) inkTools.sync();
+          renderPlot();
+        });
+      }
+    }
+    function enterFunctionFullscreen() {
+      var request = frame.requestFullscreen || frame.webkitRequestFullscreen || frame.mozRequestFullScreen || frame.msRequestFullscreen;
+      if (!request) {
+        frame.classList.add('ng-fullscreen-fallback');
+        syncFunctionFullscreen();
+        return;
+      }
+      try {
+        var result = request.call(frame);
+        if (result && typeof result.then === 'function') {
+          result.then(syncFunctionFullscreen).catch(function () {
+            if (nativeFullscreenElement() !== frame) frame.classList.add('ng-fullscreen-fallback');
+            syncFunctionFullscreen();
+          });
+        } else window.setTimeout(syncFunctionFullscreen, 0);
+      } catch (e) {
+        if (nativeFullscreenElement() !== frame) frame.classList.add('ng-fullscreen-fallback');
+        syncFunctionFullscreen();
+      }
+    }
+    function exitFunctionFullscreen() {
+      if (frame.classList.contains('ng-fullscreen-fallback')) {
+        frame.classList.remove('ng-fullscreen-fallback');
+        syncFunctionFullscreen();
+        return;
+      }
+      var exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      if (exit) {
+        try {
+          var result = exit.call(document);
+          if (result && typeof result.catch === 'function') result.catch(syncFunctionFullscreen);
+        } catch (e) { syncFunctionFullscreen(); }
+      }
+    }
+    fullscreen.addEventListener('click', function () {
+      if (fullscreenActive()) exitFunctionFullscreen();
+      else enterFunctionFullscreen();
+    });
+    function onFunctionFullscreenChange() { syncFunctionFullscreen(); }
+    function onFunctionFullscreenKeydown(event) {
+      if (event.key === 'Escape' && frame.classList.contains('ng-fullscreen-fallback')) {
+        frame.classList.remove('ng-fullscreen-fallback');
+        syncFunctionFullscreen();
+      }
+    }
+    document.addEventListener('fullscreenchange', onFunctionFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFunctionFullscreenChange);
+    document.addEventListener('mozfullscreenchange', onFunctionFullscreenChange);
+    document.addEventListener('keydown', onFunctionFullscreenKeydown);
+
     renderPlot();
+    inkTools = createInkTools(frame, stage, target);
+    syncFunctionFullscreen();
     target.dataset.ngFunctionViewport = '1';
+    zoomInstances.add({
+      frame: frame,
+      visualRoot: target,
+      inkTools: inkTools,
+      observer: null,
+      cleanup: function () {
+        document.removeEventListener('fullscreenchange', onFunctionFullscreenChange);
+        document.removeEventListener('webkitfullscreenchange', onFunctionFullscreenChange);
+        document.removeEventListener('mozfullscreenchange', onFunctionFullscreenChange);
+        document.removeEventListener('keydown', onFunctionFullscreenKeydown);
+        if (inkTools) inkTools.destroy();
+      }
+    });
   }
 
   function enhanceZoom(root) {
