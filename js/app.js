@@ -1313,14 +1313,19 @@ function sanitize(html) {
   return div.innerHTML;
 }
 // Konten soal/pembahasan yang sudah dibersihkan, plus gambar lama dan grafik opsional.
-function konten(html, gambarLama, alt, grafik, visual) {
+function konten(html, gambarLama, alt, grafik, visual, visualBlocks) {
   // Field gambar lama menerima satu data URI atau beberapa gambar dalam array.
   const daftarGambar = (Array.isArray(gambarLama) ? gambarLama : [gambarLama])
     .filter((src) => typeof src === 'string' && src.startsWith('data:image/'));
   const htmlGambar = daftarGambar.map((src, i) =>
     `<img class="gambar-soal" src="${src}" alt="${esc(daftarGambar.length > 1 ? (alt || 'Gambar') + ' ' + (i + 1) : (alt || 'Gambar'))}">`
   ).join('');
-  return `<div class="konten">${sanitize(html)}${htmlGambar}${visualHTML(visual, grafik)}</div>`;
+  let isi = sanitize(html);
+  if (Array.isArray(visualBlocks) && visualBlocks.length) {
+    const byId = new Map(visualBlocks.filter(x => x && x.id && x.grafik).map(x => [String(x.id), x.grafik]));
+    isi = isi.replace(/\\[\\[visual:([a-zA-Z0-9_-]+)\\]\\]/g, (marker, id) => byId.has(id) ? grafikHTML(byId.get(id)) : marker);
+  }
+  return `<div class="konten">${isi}${htmlGambar}${visualHTML(visual, grafik)}</div>`;
 }
 function grafikHTML(g) {
   return window.NalarineGraph && g ? window.NalarineGraph.graphHTML(g) : '';
@@ -2252,7 +2257,7 @@ function renderSoal() {
   $('info-nomor').textContent = `Soal ${i + 1} dari ${soal.length} (${namaMapel(s.mataPelajaran)}, ${s.topik || (sesi.paketTryoutId ? 'Paket Tryout' : 'Tanpa topik')})${adaGanda(s) ? ' · centang semua yang benar' : adaIsian(s) ? ' · isian bilangan cacah' : ''}`;
   renderTombolEditSoal(s);
   const evaluasiAktif = mode === 'latihan' && kunci[i];
-  $('teks-soal').innerHTML = konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual);
+  $('teks-soal').innerHTML = konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks);
   window.NAROWorkerUI?.setContext(s, mode, sesi);
   if (adaIsian(s)) {
     const j = jawab[i];
