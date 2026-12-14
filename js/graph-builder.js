@@ -2215,7 +2215,10 @@
         baseWidth = Math.max(1, available);
         target.style.width = baseWidth + 'px';
         var rectGraph = target.getBoundingClientRect();
-        baseHeight = Math.max(180, rectGraph.height, target.scrollHeight || 0);
+        // Gunakan tinggi layout induk yang sebenarnya, bukan scrollHeight anak.
+        // Chart.js dapat mempertahankan tinggi canvas fullscreen sesaat setelah keluar,
+        // sehingga scrollHeight akan membuat kontainer terkunci pada tinggi layar penuh.
+        baseHeight = Math.max(180, rectGraph.height);
         target.style.height = baseHeight + 'px';
         var plot = target.querySelector('.ng-plot');
         if (plot) plot.style.maxHeight = 'none';
