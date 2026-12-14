@@ -179,15 +179,42 @@
     explanationContent.replaceChildren();
 
     if (type === "isian") {
+      const answer = document.createElement("div");
+      answer.className = "wl-preview-answer";
+
+      const label = document.createElement("label");
+      label.className = "wl-preview-answer-label";
+      label.htmlFor = "wl-preview-answer-field";
+      label.textContent = "Jawabanmu";
+
+      const control = document.createElement("div");
+      control.className = "wl-preview-answer-control";
+
+      const prefix = document.createElement("span");
+      prefix.className = "wl-preview-answer-prefix";
+      prefix.setAttribute("aria-hidden", "true");
+      prefix.textContent = "n =";
+
       const input = document.createElement("input");
       input.className = "wl-preview-input";
+      input.id = "wl-preview-answer-field";
       input.type = "number";
       input.min = "0";
       input.step = "1";
       input.inputMode = "numeric";
-      input.placeholder = "Masukkan bilangan cacah";
+      input.autocomplete = "off";
+      input.placeholder = "0";
       input.setAttribute("aria-label", "Jawaban bilangan cacah");
-      optionsNode.appendChild(input);
+      input.setAttribute("aria-describedby", "wl-preview-answer-help");
+
+      const hint = document.createElement("p");
+      hint.className = "wl-preview-answer-hint";
+      hint.id = "wl-preview-answer-help";
+      hint.textContent = "Bilangan cacah: 0, 1, 2, 3, dan seterusnya.";
+
+      control.append(prefix, input);
+      answer.append(label, control, hint);
+      optionsNode.appendChild(answer);
       input.addEventListener("keydown", (event) => {
         if (event.key === "Enter") checkAnswer();
       });
