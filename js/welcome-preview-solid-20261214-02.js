@@ -8,6 +8,8 @@
   const topicNode = document.getElementById("wl-preview-topic");
   const levelNode = document.getElementById("wl-preview-level");
   const typeNode = document.getElementById("wl-preview-type");
+  const answerInstructionNode = document.getElementById("wl-preview-answer-instruction");
+  const randomQuestionButton = document.getElementById("wl-preview-random");
   const controlsNode = document.getElementById("wl-preview-controls");
   const explanationNode = document.getElementById("wl-preview-explanation");
   const resultNode = document.getElementById("wl-preview-result");
@@ -74,6 +76,7 @@
     if (topicNode) topicNode.textContent = "";
     if (levelNode) levelNode.textContent = "";
     if (typeNode) typeNode.textContent = "";
+    if (randomQuestionButton) randomQuestionButton.disabled = true;
   }
 
   function normalizeType(question) {
@@ -166,6 +169,7 @@
     const levelLabel = ({ mudah: "Mudah", sedang: "Sedang", sulit: "Sulit" })[level] || "";
     if (topicNode) topicNode.textContent = topic;
     if (levelNode) levelNode.textContent = levelLabel;
+    if (answerInstructionNode) answerInstructionNode.textContent = type === "pgk" ? "Pilih semua pernyataan yang benar" : type === "isian" ? "Masukkan bilangan cacah" : "Pilih satu jawaban";
     if (typeNode) typeNode.textContent = normalizeType(question) === "pgk"
       ? "Pilihan ganda kompleks"
       : normalizeType(question) === "isian" ? "Isian bilangan cacah" : "Pilihan ganda";
@@ -287,11 +291,19 @@
       }
     } catch (_) {}
 
+    if (randomQuestionButton) randomQuestionButton.disabled = bank.length < 2;
     const selected = candidates[Math.floor(Math.random() * candidates.length)];
     try {
       sessionStorage.setItem("nalarine_welcome_pk_preview_id", String(selected.id));
     } catch (_) {}
     renderQuestion(selected);
+  }
+
+  if (randomQuestionButton) {
+    randomQuestionButton.addEventListener("click", () => {
+      const bank = window.__nalarineWelcomePKBank;
+      if (Array.isArray(bank) && bank.length > 1) renderFromBank(bank, true);
+    });
   }
 
   try {
