@@ -46,8 +46,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/css/style.css?v=20261214-welcome-playful-editorial-01">
-<link rel="stylesheet" href="/css/welcome-math-studio-20261214-03.css">
+<link rel="stylesheet" href="/css/style.css?v=20261214-option-text-contrast-01">
+<link rel="stylesheet" href="/css/welcome-math-studio-20261214-03.css?v=20261214-option-text-contrast-01">
 <link rel="stylesheet" href="/css/welcome-question-preview-20261214-03.css">
 
 <style id="nalarine-welcome-option-surface">
@@ -80,6 +80,16 @@
   }
   #welcome #wl-preview-options button:disabled {
     opacity: 1 !important;
+  }
+
+  /* The old broad span selector made answer text and MathJax inherit a pale label color. */
+  #welcome #wl-preview-options > button.wl-preview-option > .wl-preview-option-text,
+  #welcome #wl-preview-options > button.wl-preview-option > .wl-preview-option-text * {
+    color: #22364f !important;
+  }
+  #welcome #wl-preview-options > button.wl-preview-option.is-selected > .wl-preview-option-text,
+  #welcome #wl-preview-options > button.wl-preview-option.is-selected > .wl-preview-option-text * {
+    color: #173f70 !important;
   }
 </style>
 <style id="naro-mobile-fab-logo-04">
