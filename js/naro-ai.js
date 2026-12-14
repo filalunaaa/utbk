@@ -323,20 +323,46 @@
 
   async function captureNaroVisualInputs() {
     const roots = [$("teks-soal"), $("opsi-list"), $("feedback")].filter(Boolean);
+    const annotatedSnapshots = window.NalarineGraph?.captureAnnotatedVisuals
+      ? await window.NalarineGraph.captureAnnotatedVisuals($("teks-soal"))
+      : [];
+    const annotatedContainers = new Set();
+    const images = [];
+    const annotations = [];
+    let totalImageChars = 0;
+
+    // Coretan dikirim sebagai satu gambar komposit: visual asli + tinta siswa.
+    // Hindari mengirim kanvas dasar dan lapisan tinta secara terpisah karena
+    // model dapat kehilangan hubungan posisi antar-keduanya.
+    for (const snapshot of annotatedSnapshots) {
+      if (!snapshot?.dataUrl || images.length >= NARO_MAX_VISION_IMAGES) continue;
+      const dataUrl = String(snapshot.dataUrl);
+      if (
+        dataUrl.length > NARO_MAX_VISION_DATA_CHARS ||
+        !/^data:image\/(?:png|jpe?g|webp);base64,/i.test(dataUrl) ||
+        totalImageChars + dataUrl.length > NARO_MAX_VISION_TOTAL_CHARS
+      ) continue;
+      images.push(dataUrl);
+      totalImageChars += dataUrl.length;
+      if (snapshot.container) annotatedContainers.add(snapshot.container);
+      annotations.push(snapshot.label || "Visualisasi dengan coretan siswa");
+    }
+
     const seen = new Set();
     const nodes = [];
     roots.forEach((root) => {
       root.querySelectorAll("img, .ng-visualisasi canvas, .ng-visualisasi svg").forEach((node) => {
         if (seen.has(node) || node.closest("mjx-container")) return;
+        const visualContainer = node.closest(".ng-canvas-wrap");
+        if (visualContainer && annotatedContainers.has(visualContainer)) return;
+        if (node.classList?.contains("ng-ink-layer")) return;
         seen.add(node);
         nodes.push(node);
       });
     });
 
-    // Prioritize graph/canvas renderings, then embedded question and answer images.
+    // Prioritaskan grafik/kanvas, lalu gambar soal dan gambar pembahasan.
     nodes.sort((a, b) => Number(a instanceof HTMLImageElement) - Number(b instanceof HTMLImageElement));
-    const images = [];
-    let totalImageChars = 0;
     for (const node of nodes) {
       if (images.length >= NARO_MAX_VISION_IMAGES) break;
       try {
@@ -348,7 +374,11 @@
         } else if (node instanceof SVGElement) {
           dataUrl = await captureNaroSvgElement(node);
         }
-        if (dataUrl && totalImageChars + dataUrl.length <= NARO_MAX_VISION_TOTAL_CHARS) {
+        if (
+          dataUrl &&
+          dataUrl.length <= NARO_MAX_VISION_DATA_CHARS &&
+          totalImageChars + dataUrl.length <= NARO_MAX_VISION_TOTAL_CHARS
+        ) {
           images.push(dataUrl);
           totalImageChars += dataUrl.length;
         }
@@ -356,12 +386,19 @@
         console.warn("Visual soal dilewati saat menyiapkan konteks NARO:", error?.message || "Gagal mengambil gambar");
       }
     }
-    return images;
+    return {
+      gambar: images,
+      coretan: annotations.length
+        ? "Siswa membuat coretan digital pada visual berikut: " + annotations.join("; ") +
+          ". Baca coretan bersama visual aslinya. Identifikasi tanda, angka, garis bantu, perhitungan, dan urutan langkah yang terlihat. Koreksi bagian yang keliru secara spesifik. Jika tulisan atau simbol tidak terbaca, nyatakan bagian itu; jangan menebak."
+        : ""
+    };
   }
 
   async function buildPayload(mode, message, replyingTo = null) {
     const soal = context.soal;
-    const gambar = await captureNaroVisualInputs();
+    const visualInput = await captureNaroVisualInputs();
+    const gambar = visualInput.gambar;
     const session = context.session;
     const jawaban = session && Array.isArray(session.jawab) ? session.jawab[session.i] : null;
     const opsi = Array.isArray(soal.opsi)
@@ -373,6 +410,11 @@
     const visualisasi = [];
     if (soal.grafik) visualisasi.push({ grafik: soal.grafik });
     if (soal.visual) visualisasi.push({ visual: soal.visual });
+    if (Array.isArray(soal.visualBlocks)) {
+      soal.visualBlocks.forEach((block) => {
+        if (block?.grafik) visualisasi.push({ id: block.id || "", grafik: block.grafik });
+      });
+    }
 
     return {
       mode,
@@ -399,6 +441,7 @@
         opsi,
         pekerjaanSiswa: mode === "check" ? jsonSafe(jawaban, 1500) : "",
         visualisasi: jsonSafe(visualisasi, 2200),
+        coretan: visualInput.coretan,
         gambar,
         replyTo: replyingTo ? {
           id: replyingTo.id,
