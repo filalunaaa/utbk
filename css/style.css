@@ -8590,9 +8590,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .ng-zoomable:fullscreen,.ng-zoomable.ng-fullscreen-fallback{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:12px!important;background:var(--card)!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
 .ng-zoomable:fullscreen .ng-zoom-viewport,.ng-zoomable.ng-fullscreen-fallback .ng-zoom-viewport{flex:1 1 auto!important;height:auto!important;max-height:none!important;border:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .ng-zoomable:fullscreen .ng-zoom-stage,.ng-zoomable.ng-fullscreen-fallback .ng-zoom-stage{max-width:100%!important;margin:auto!important}
-/* Kanvas tetap memakai tinggi layout normal. Fullscreen hanya memperluas wadah,
-   bukan memaksa grafik menjadi setinggi portrait viewport. */
-.ng-zoomable:fullscreen .ng-canvas-wrap,.ng-zoomable.ng-fullscreen-fallback .ng-canvas-wrap{height:var(--ng-visual-base-height, 300px)!important;min-height:0!important;max-height:none!important}
+/* Tinggi kanvas fullscreen mengikuti ukuran inline yang direkam sebelum fullscreen. */
 .ng-zoomable:fullscreen .ng-zoom-toolbar,.ng-zoomable.ng-fullscreen-fallback .ng-zoom-toolbar{flex:0 0 auto!important}
 .ng-bar-row{grid-template-columns:minmax(0,1fr) minmax(70px,.65fr) 76px auto!important;align-items:end}
 .ng-bar-color input[type=color]{height:38px;padding:3px}
