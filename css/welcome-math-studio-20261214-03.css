@@ -469,10 +469,16 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-preview-option:first-child { border-left: 0; }
 
-#welcome .wl-preview-option span {
-  color: #c6d8f3;
-  font: 400 12px/1 "IBM Plex Mono", monospace;
+#welcome .wl-preview-option .wl-preview-option-letter {
+  color: #174b87;
+  font: 400 11px/1 "IBM Plex Mono", monospace;
 }
+
+#welcome .wl-preview-option .wl-preview-option-text,
+#welcome .wl-preview-option .wl-preview-option-text * {
+  color: #22364f !important;
+}
+
 
 #welcome .wl-preview-option strong { font-weight: 600; }
 
