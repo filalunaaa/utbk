@@ -1323,7 +1323,7 @@ function konten(html, gambarLama, alt, grafik, visual, visualBlocks) {
   let isi = sanitize(html);
   if (Array.isArray(visualBlocks) && visualBlocks.length) {
     const byId = new Map(visualBlocks.filter(x => x && x.id && x.grafik).map(x => [String(x.id), x.grafik]));
-    isi = isi.replace(/\\[\\[visual:([a-zA-Z0-9_-]+)\\]\\]/g, (marker, id) => byId.has(id) ? grafikHTML(byId.get(id)) : marker);
+    isi = isi.replace(/\[\[visual:([a-zA-Z0-9_-]+)\]\]/g, (marker, id) => byId.has(id) ? grafikHTML(byId.get(id)) : marker);
   }
   return `<div class="konten">${isi}${htmlGambar}${visualHTML(visual, grafik)}</div>`;
 }
@@ -2469,6 +2469,8 @@ $('btn-koleksi-soal').addEventListener('click', () => { if(sesi&&sesi.aktif) Kol
 // ---------- Edit soal langsung saat latihan (admin) ----------
 
 let editorSoalLiveFokus = null;
+let editorVisualBlocks = [];
+let editorVisualBlockCounter = 0;
 let soalLaporanTarget = null;
 let soalEditorTarget = null;
 function buatEditorSoalLive() {
@@ -2479,7 +2481,7 @@ function buatEditorSoalLive() {
   el.hidden = true;
   el.innerHTML = '<section class="editor-soal-live-panel" role="dialog" aria-modal="true" aria-labelledby="esl-judul">' +
     '<header class="esl-head"><div><span class="esl-eyebrow">PANEL ADMIN</span><h2 id="esl-judul">Edit soal aktif</h2><p id="esl-meta" class="muted"></p></div><button type="button" class="btn btn-secondary btn-kecil" data-esl-tutup aria-label="Tutup editor">Tutup</button></header>' +
-    '<form id="esl-form" novalidate><label class="esl-label">Pertanyaan</label><div id="esl-soal-editor"></div>' +
+    '<form id="esl-form" novalidate><label class="esl-label">Pertanyaan</label><div class="esl-visual-insert"><button type="button" class="btn btn-secondary btn-kecil" data-esl-insert-visual>Sisipkan visual di posisi kursor</button><span class="muted">Atur visual di editor bawah, lalu sisipkan di bagian teks yang dipilih.</span></div><div id="esl-soal-editor"></div>' +
     '<div class="esl-live-preview"><div class="esl-label">Pratinjau pertanyaan</div><div id="esl-soal-preview" class="teks-soal"></div></div>' +
     '<div id="esl-grafik-editor"></div>' +
     '<div id="esl-opsi-wrap"></div><div id="esl-kunci-wrap"></div>' +
@@ -2489,7 +2491,23 @@ function buatEditorSoalLive() {
     '<p id="esl-pesan" class="esl-pesan" role="status" aria-live="polite"></p>' +
     '<footer class="esl-actions"><button type="button" class="btn btn-secondary" data-esl-batal>Batal</button><button type="submit" class="btn btn-primary" id="esl-simpan">Simpan untuk semua pengguna</button></footer></form></section>';
   document.body.appendChild(el);
+  el.addEventListener('mousedown', (e) => { if (e.target.closest('[data-esl-insert-visual]')) e.preventDefault(); });
   el.addEventListener('click', (e) => {
+    const insertVisualButton = e.target.closest('[data-esl-insert-visual]');
+    if (insertVisualButton) {
+      const config = window.NalarineGraph ? window.NalarineGraph.getEditorValue() : null;
+      const error = config && window.NalarineGraph ? window.NalarineGraph.validate(config) : 'Buat dan aktifkan visualisasi terlebih dahulu.';
+      if (error) { $('esl-pesan').textContent = error; return; }
+      const area = $('esl-soal-editor')?.querySelector('.editor-area');
+      if (!area) return;
+      const id = 'visual-' + Date.now() + '-' + (++editorVisualBlockCounter);
+      editorVisualBlocks.push({ id, grafik: config });
+      area.focus();
+      document.execCommand('insertText', false, '[[visual:' + id + ']]');
+      renderEditorSoalLivePreview();
+      $('esl-pesan').textContent = 'Visual disisipkan di posisi kursor. Kamu bisa mengubah posisinya dengan memindahkan penanda visual di teks soal.';
+      return;
+    }
     const actionButton = e.target.closest('[data-esl-opsi-action]');
     if (actionButton) {
       const s = soalPaketTarget ? soalPaketTarget.soal : (soalLaporanTarget || soalEditorTarget ||
@@ -2546,7 +2564,7 @@ function renderEditorSoalLivePreview() {
     }
 
     const visualLama = (soalPaketTarget && soalPaketTarget.soal.visual) || (soalLaporanTarget && soalLaporanTarget.visual) || (soalEditorTarget && soalEditorTarget.visual) || null;
-    if (soal) soal.innerHTML = konten(areaSoal.innerHTML, null, 'Gambar soal', window.NalarineGraph ? window.NalarineGraph.getEditorValue() : null, visualLama);
+    if (soal) soal.innerHTML = konten(areaSoal.innerHTML, null, 'Gambar soal', window.NalarineGraph ? window.NalarineGraph.getEditorValue() : null, visualLama, editorVisualBlocks);
     if (pembahasan) pembahasan.innerHTML = konten(areaPembahasan.innerHTML);
 
     const root = $('editor-soal-live');
@@ -2755,6 +2773,7 @@ function bukaEditorSoalLive() {
   areaPembahasanLive.addEventListener('input', renderEditorSoalLivePreview);
   areaSoalLive.innerHTML = s.soal || '';
   areaPembahasanLive.innerHTML = s.pembahasan || '';
+  editorVisualBlocks = Array.isArray(s.visualBlocks) ? JSON.parse(JSON.stringify(s.visualBlocks)) : [];
   if (window.NalarineGraph) {
     window.NalarineGraph.initEditor($('esl-grafik-editor'));
     window.NalarineGraph.setEditorValue(s.grafik || null);
@@ -2844,7 +2863,8 @@ async function simpanEditorSoalLive(e) {
     opsi: opsi.map(sanitize),
     jawaban,
     pembahasan: sanitize(pembahasan),
-    grafik: window.NalarineGraph ? window.NalarineGraph.getEditorValue() : (lama.grafik || null)
+    grafik: window.NalarineGraph ? window.NalarineGraph.getEditorValue() : (lama.grafik || null),
+    visualBlocks: editorVisualBlocks
   };
 
   tombol.disabled = true;
