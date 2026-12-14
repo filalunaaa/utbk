@@ -1732,6 +1732,7 @@
     zoomInstances.forEach(function (zoom) {
       if (!zoom.frame.isConnected) {
         if (zoom.observer) zoom.observer.disconnect();
+        if (zoom.inkTools) zoom.inkTools.destroy();
         if (zoom.cleanup) zoom.cleanup();
         zoomInstances.delete(zoom);
       }
@@ -2119,6 +2120,316 @@
   function zoomMidpoint(touches) {
     return { x: (touches[0].clientX + touches[1].clientX) / 2, y: (touches[0].clientY + touches[1].clientY) / 2 };
   }
+  function createInkTools(frame, host, visualRoot) {
+    if (!frame || !host || !visualRoot) return null;
+    host.style.position = host.style.position || 'relative';
+
+    var strokes = [];
+    var activeStroke = null;
+    var activePointerId = null;
+    var drawingEnabled = false;
+    var selectedTool = 'pen';
+    var selectedColor = '#2456a6';
+    var canvas = document.createElement('canvas');
+    canvas.className = 'ng-ink-layer';
+    canvas.setAttribute('aria-label', 'Lapisan coretan siswa');
+    canvas.setAttribute('role', 'img');
+    canvas.style.pointerEvents = 'none';
+    host.appendChild(canvas);
+
+    var toolbar = document.createElement('div');
+    toolbar.className = 'ng-ink-toolbar';
+    toolbar.hidden = true;
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', 'Alat coretan pengerjaan soal');
+
+    function toolButton(label, title) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ng-ink-tool';
+      button.textContent = label;
+      button.title = title;
+      button.setAttribute('aria-label', title);
+      toolbar.appendChild(button);
+      return button;
+    }
+
+    var penButton = toolButton('✎ Coret', 'Aktifkan atau nonaktifkan pena');
+    var eraserButton = toolButton('⌫ Penghapus', 'Hapus bagian yang digores');
+    var undoButton = toolButton('↶ Urungkan', 'Urungkan coretan terakhir');
+    var clearButton = toolButton('Bersihkan', 'Hapus semua coretan pada visual ini');
+    var colorSelect = document.createElement('select');
+    colorSelect.className = 'ng-ink-color';
+    colorSelect.setAttribute('aria-label', 'Warna pena');
+    [
+      ['#2456a6', 'Biru'],
+      ['#dc3545', 'Merah'],
+      ['#16845b', 'Hijau'],
+      ['#111827', 'Hitam'],
+      ['#d97706', 'Oranye']
+    ].forEach(function (option) {
+      var item = document.createElement('option');
+      item.value = option[0];
+      item.textContent = option[1];
+      colorSelect.appendChild(item);
+    });
+    colorSelect.value = selectedColor;
+    toolbar.appendChild(colorSelect);
+    var hint = document.createElement('span');
+    hint.className = 'ng-ink-hint';
+    hint.textContent = 'Coretan tetap terlihat setelah layar penuh ditutup.';
+    toolbar.appendChild(hint);
+    var viewport = frame.querySelector('.ng-zoom-viewport');
+    if (viewport) frame.insertBefore(toolbar, viewport);
+    else frame.appendChild(toolbar);
+
+    var resizeObserver = null;
+    function updateToolButtons() {
+      penButton.classList.toggle('is-active', drawingEnabled && selectedTool === 'pen');
+      eraserButton.classList.toggle('is-active', drawingEnabled && selectedTool === 'eraser');
+      penButton.setAttribute('aria-pressed', String(drawingEnabled && selectedTool === 'pen'));
+      eraserButton.setAttribute('aria-pressed', String(drawingEnabled && selectedTool === 'eraser'));
+      canvas.style.pointerEvents = drawingEnabled ? 'auto' : 'none';
+      canvas.style.cursor = drawingEnabled ? (selectedTool === 'eraser' ? 'cell' : 'crosshair') : 'default';
+      frame.classList.toggle('is-drawing', drawingEnabled);
+    }
+
+    function redraw() {
+      var width = Math.max(1, host.clientWidth || 1);
+      var height = Math.max(1, host.clientHeight || 1);
+      var ratio = Math.min(2.5, Math.max(1, Number(window.devicePixelRatio) || 1));
+      var pixelWidth = Math.max(1, Math.round(width * ratio));
+      var pixelHeight = Math.max(1, Math.round(height * ratio));
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      var context = canvas.getContext('2d');
+      if (!context) return;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      strokes.forEach(function (stroke) {
+        if (!stroke.points.length) return;
+        context.save();
+        context.globalCompositeOperation = stroke.tool === 'eraser' ? 'destination-out' : 'source-over';
+        context.strokeStyle = stroke.color;
+        context.fillStyle = stroke.color;
+        context.lineWidth = stroke.tool === 'eraser' ? 18 : stroke.width;
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.beginPath();
+        var first = stroke.points[0];
+        context.moveTo(first.x * width, first.y * height);
+        if (stroke.points.length === 1) {
+          context.lineTo(first.x * width + 0.01, first.y * height + 0.01);
+        } else {
+          for (var i = 1; i < stroke.points.length; i++) {
+            var point = stroke.points[i];
+            context.lineTo(point.x * width, point.y * height);
+          }
+        }
+        context.stroke();
+        context.restore();
+      });
+    }
+
+    function setDrawing(enabled, tool) {
+      if (tool) selectedTool = tool;
+      drawingEnabled = !!enabled;
+      if (!drawingEnabled) {
+        activeStroke = null;
+        activePointerId = null;
+      }
+      updateToolButtons();
+    }
+
+    function pointFromEvent(event) {
+      var rect = canvas.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width))),
+        y: Math.max(0, Math.min(1, (event.clientY - rect.top) / Math.max(1, rect.height)))
+      };
+    }
+
+    function stopEvent(event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    canvas.addEventListener('pointerdown', function (event) {
+      if (!drawingEnabled || activePointerId !== null) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      stopEvent(event);
+      activePointerId = event.pointerId;
+      activeStroke = {
+        tool: selectedTool,
+        color: selectedColor,
+        width: 3,
+        points: [pointFromEvent(event)]
+      };
+      strokes.push(activeStroke);
+      try { canvas.setPointerCapture(event.pointerId); } catch (e) {}
+      redraw();
+    });
+    canvas.addEventListener('pointermove', function (event) {
+      if (!drawingEnabled || activePointerId !== event.pointerId || !activeStroke) return;
+      stopEvent(event);
+      var point = pointFromEvent(event);
+      var last = activeStroke.points[activeStroke.points.length - 1];
+      if (!last || Math.hypot(point.x - last.x, point.y - last.y) > 0.0007) {
+        activeStroke.points.push(point);
+        redraw();
+      }
+    });
+    function finishStroke(event) {
+      if (activePointerId !== event.pointerId) return;
+      stopEvent(event);
+      activePointerId = null;
+      activeStroke = null;
+      redraw();
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+    canvas.addEventListener('lostpointercapture', function (event) {
+      if (activePointerId === event.pointerId) {
+        activePointerId = null;
+        activeStroke = null;
+        redraw();
+      }
+    });
+
+    penButton.addEventListener('click', function () {
+      if (drawingEnabled && selectedTool === 'pen') setDrawing(false);
+      else setDrawing(true, 'pen');
+    });
+    eraserButton.addEventListener('click', function () {
+      if (drawingEnabled && selectedTool === 'eraser') setDrawing(false);
+      else setDrawing(true, 'eraser');
+    });
+    undoButton.addEventListener('click', function () {
+      strokes.pop();
+      redraw();
+    });
+    clearButton.addEventListener('click', function () {
+      strokes = [];
+      activeStroke = null;
+      activePointerId = null;
+      redraw();
+    });
+    colorSelect.addEventListener('change', function () {
+      selectedColor = colorSelect.value;
+      if (selectedTool === 'pen') redraw();
+    });
+
+    function sync() { redraw(); }
+    function setFullscreen(open) {
+      toolbar.hidden = !open;
+      if (!open) setDrawing(false);
+      sync();
+    }
+    function destroy() {
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener('resize', sync);
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(sync);
+      resizeObserver.observe(host);
+    }
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+    updateToolButtons();
+
+    async function captureSnapshot() {
+      if (!strokes.length || !canvas.width || !canvas.height) return null;
+      var source = visualRoot.matches && visualRoot.matches('canvas, svg, img')
+        ? visualRoot
+        : visualRoot.querySelector('canvas:not(.ng-ink-layer), svg, img');
+      if (!source) return null;
+
+      var sourceWidth = 0, sourceHeight = 0;
+      if (source instanceof HTMLCanvasElement) {
+        sourceWidth = source.width;
+        sourceHeight = source.height;
+      } else if (source instanceof SVGElement) {
+        var viewBox = source.viewBox && source.viewBox.baseVal;
+        var sourceRect = source.getBoundingClientRect();
+        sourceWidth = Number(source.getAttribute('width')) || Number(viewBox && viewBox.width) || sourceRect.width;
+        sourceHeight = Number(source.getAttribute('height')) || Number(viewBox && viewBox.height) || sourceRect.height;
+      } else if (source instanceof HTMLImageElement) {
+        sourceWidth = source.naturalWidth;
+        sourceHeight = source.naturalHeight;
+      }
+      if (!sourceWidth || !sourceHeight) return null;
+
+      var ratio = Math.min(1, 1400 / Math.max(sourceWidth, sourceHeight));
+      var output = document.createElement('canvas');
+      output.width = Math.max(1, Math.round(sourceWidth * ratio));
+      output.height = Math.max(1, Math.round(sourceHeight * ratio));
+      var context = output.getContext('2d', { alpha: false });
+      if (!context) return null;
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, output.width, output.height);
+
+      var drawable = source;
+      var objectUrl = '';
+      if (source instanceof SVGElement) {
+        var clone = source.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clone.setAttribute('width', String(sourceWidth));
+        clone.setAttribute('height', String(sourceHeight));
+        var originalNodes = [source].concat(Array.prototype.slice.call(source.querySelectorAll('*')));
+        var cloneNodes = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll('*')));
+        var properties = ['fill','fill-opacity','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','opacity','color','font-family','font-size','font-weight','text-anchor','dominant-baseline','visibility','display','paint-order','clip-path','marker-start','marker-mid','marker-end'];
+        originalNodes.forEach(function (original, index) {
+          var copy = cloneNodes[index];
+          if (!copy || !copy.style) return;
+          var computed = window.getComputedStyle(original);
+          properties.forEach(function (property) {
+            var value = computed.getPropertyValue(property);
+            if (value) copy.style.setProperty(property, value);
+          });
+        });
+        objectUrl = URL.createObjectURL(new Blob(
+          [new XMLSerializer().serializeToString(clone)],
+          { type: 'image/svg+xml;charset=utf-8' }
+        ));
+        drawable = new Image();
+        await new Promise(function (resolve, reject) {
+          drawable.onload = resolve;
+          drawable.onerror = function () { reject(new Error('Visual SVG gagal dirender untuk NARO.')); };
+          drawable.src = objectUrl;
+        });
+      }
+      try {
+        context.drawImage(drawable, 0, 0, output.width, output.height);
+        context.drawImage(canvas, 0, 0, output.width, output.height);
+        var dataUrl = output.toDataURL('image/jpeg', 0.86);
+        if (dataUrl.length > 620000) dataUrl = output.toDataURL('image/jpeg', 0.72);
+        if (dataUrl.length > 620000) return null;
+        var wrapper = visualRoot.closest('.ng-visualisasi');
+        var titleNode = wrapper && wrapper.querySelector('.ng-visual-title');
+        return {
+          dataUrl: dataUrl,
+          label: titleNode && titleNode.textContent ? titleNode.textContent.trim() : 'Visualisasi dengan coretan siswa'
+        };
+      } finally {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    return {
+      toolbar: toolbar,
+      canvas: canvas,
+      hasStrokes: function () { return strokes.length > 0; },
+      setFullscreen: setFullscreen,
+      sync: sync,
+      destroy: destroy,
+      capture: captureSnapshot
+    };
+  }
+
   function attachZoom(target, kind) {
     if (!target || target.dataset.ngZoomAttached === '1') return;
     if (kind === 'image' && (!target.complete || !target.naturalWidth)) {
@@ -2189,6 +2500,11 @@
     stage.appendChild(target);
     target.dataset.ngZoomAttached = '1';
 
+    var inkHost = kind === 'image'
+      ? stage
+      : (target.querySelector('.ng-solid-wrap') || target);
+    var inkTools = createInkTools(frame, inkHost, target);
+
     var scale = 1;
     var minScale = 0.65;
     var maxScale = 3;
@@ -2234,6 +2550,7 @@
       stage.style.width = baseWidth + 'px';
       stage.style.height = baseHeight + 'px';
       lastViewportWidth = available;
+      if (inkTools) inkTools.sync();
     }
 
     function updateControls() {
@@ -2357,6 +2674,7 @@
       fullscreen.setAttribute('aria-label', active ? 'Tutup layar penuh' : 'Buka visualisasi layar penuh');
       fullscreen.title = active ? 'Tutup layar penuh' : 'Buka visualisasi layar penuh';
       fullscreen.classList.toggle('is-active', active);
+      if (inkTools) inkTools.setFullscreen(active);
       if (active !== wasFullscreen) {
         wasFullscreen = active;
         refreshAfterFullscreenChange();
@@ -2460,8 +2778,9 @@
         return [activeTouchPoints[ids[0]], activeTouchPoints[ids[1]]];
       }
       function isEditorObjectDrag(event) {
-        return !!(editorRoot && editorRoot.contains(target) && event.target
-          && event.target.closest && event.target.closest('[data-geo-index]'));
+        return !!(event.target && event.target.closest &&
+          ((editorRoot && editorRoot.contains(target) && event.target.closest('[data-geo-index]')) ||
+           event.target.closest('.ng-solid-canvas')));
       }
       function beginPan(event, pointerType) {
         var start = {
@@ -2596,6 +2915,8 @@
     zoomInstances.add({
       frame: frame,
       observer: observer,
+      inkTools: inkTools,
+      visualRoot: target,
       cleanup: function () {
         document.removeEventListener('fullscreenchange', onFullscreenChange);
         document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
@@ -2999,7 +3320,6 @@
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
-      if (area.querySelector('.ng-solid-wrap')) return;
       if (area.__ngInteractiveGraph) attachFunctionViewport(area);
       else if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
     });
