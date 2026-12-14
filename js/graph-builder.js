@@ -3727,9 +3727,31 @@
     return validation(getEditorValue());
   }
 
+  async function captureAnnotatedVisuals(root) {
+    var records = [];
+    for (const item of zoomInstances) {
+      if (!item || !item.inkTools || !item.inkTools.hasStrokes() || !item.visualRoot) continue;
+      if (root && root !== item.visualRoot && !root.contains(item.visualRoot)) continue;
+      try {
+        var snapshot = await item.inkTools.capture();
+        if (snapshot && snapshot.dataUrl) {
+          records.push({
+            container: item.visualRoot,
+            dataUrl: snapshot.dataUrl,
+            label: snapshot.label || 'Visualisasi dengan coretan siswa'
+          });
+        }
+      } catch (error) {
+        console.warn('Coretan visual tidak dapat disiapkan untuk NARO:', error && error.message || 'Gagal mengambil snapshot');
+      }
+    }
+    return records;
+  }
+
   window.NalarineGraph = {
     graphHTML: graphHTML,
     renderAll: renderAll,
+    captureAnnotatedVisuals: captureAnnotatedVisuals,
     initEditor: initEditor,
     setEditorValue: setEditorValue,
     getEditorValue: getEditorValue,
