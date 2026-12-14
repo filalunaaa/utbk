@@ -113,7 +113,7 @@
   function answerIsCorrect(question) {
     const type = normalizeType(question);
     if (type === "isian") {
-      const input = controlsNode.querySelector("input");
+      const input = optionsNode.querySelector("input");
       const raw = input ? input.value.trim().replace(/,/g, ".") : "";
       if (!raw || !Number.isFinite(Number(raw)) || !Number.isInteger(Number(raw)) || Number(raw) < 0) {
         return null;
