@@ -2348,25 +2348,20 @@
         : visualRoot.querySelector('canvas:not(.ng-ink-layer), svg, img');
       if (!source) return null;
 
-      var sourceWidth = 0, sourceHeight = 0;
-      if (source instanceof HTMLCanvasElement) {
-        sourceWidth = source.width;
-        sourceHeight = source.height;
-      } else if (source instanceof SVGElement) {
-        var viewBox = source.viewBox && source.viewBox.baseVal;
-        var sourceRect = source.getBoundingClientRect();
-        sourceWidth = Number(source.getAttribute('width')) || Number(viewBox && viewBox.width) || sourceRect.width;
-        sourceHeight = Number(source.getAttribute('height')) || Number(viewBox && viewBox.height) || sourceRect.height;
-      } else if (source instanceof HTMLImageElement) {
-        sourceWidth = source.naturalWidth;
-        sourceHeight = source.naturalHeight;
-      }
-      if (!sourceWidth || !sourceHeight) return null;
-
-      var ratio = Math.min(1, 1400 / Math.max(sourceWidth, sourceHeight));
+      // Snapshot memakai ukuran seluruh viewport agar posisi coretan di ruang
+      // kosong tetap sinkron dengan posisi visual yang tampak di layar.
+      var hostRect = host.getBoundingClientRect();
+      var hostWidth = Math.max(1, hostRect.width);
+      var hostHeight = Math.max(1, hostRect.height);
+      var ratio = Math.min(1, 1400 / Math.max(hostWidth, hostHeight));
       var output = document.createElement('canvas');
-      output.width = Math.max(1, Math.round(sourceWidth * ratio));
-      output.height = Math.max(1, Math.round(sourceHeight * ratio));
+      output.width = Math.max(1, Math.round(hostWidth * ratio));
+      output.height = Math.max(1, Math.round(hostHeight * ratio));
+      var sourceRect = source.getBoundingClientRect();
+      var drawX = (sourceRect.left - hostRect.left) * ratio;
+      var drawY = (sourceRect.top - hostRect.top) * ratio;
+      var drawWidth = sourceRect.width * ratio;
+      var drawHeight = sourceRect.height * ratio;
       var context = output.getContext('2d', { alpha: false });
       if (!context) return null;
       context.fillStyle = '#fff';
@@ -2403,7 +2398,7 @@
         });
       }
       try {
-        context.drawImage(drawable, 0, 0, output.width, output.height);
+        context.drawImage(drawable, drawX, drawY, drawWidth, drawHeight);
         context.drawImage(canvas, 0, 0, output.width, output.height);
         var dataUrl = output.toDataURL('image/jpeg', 0.86);
         if (dataUrl.length > 620000) dataUrl = output.toDataURL('image/jpeg', 0.72);
@@ -2500,10 +2495,9 @@
     stage.appendChild(target);
     target.dataset.ngZoomAttached = '1';
 
-    var inkHost = kind === 'image'
-      ? stage
-      : (target.querySelector('.ng-solid-wrap') || target);
-    var inkTools = createInkTools(frame, inkHost, target);
+    // Coretan menutupi seluruh viewport, bukan hanya batas elemen diagram.
+    // Saat fullscreen, pengguna bebas menulis di ruang kosong di sekeliling visual.
+    var inkTools = createInkTools(frame, viewport, target);
 
     var scale = 1;
     var minScale = 0.65;
@@ -3291,7 +3285,9 @@
     document.addEventListener('keydown', onFunctionFullscreenKeydown);
 
     renderPlot();
-    inkTools = createInkTools(frame, stage, target);
+    // Gunakan viewport yang sama dengan diagram umum agar area coret memenuhi
+    // seluruh ruang kerja fullscreen, bukan terkurung ukuran plot SVG.
+    inkTools = createInkTools(frame, viewport, target);
     syncFunctionFullscreen();
     target.dataset.ngFunctionViewport = '1';
     zoomInstances.add({
