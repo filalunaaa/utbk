@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/css/style.css?v=20261214-welcome-curiosity-02">
+<link rel="stylesheet" href="/css/style.css?v=20261214-navy-question-sheet-01">
 <style id="naro-mobile-fab-logo-04">
 @media (max-width: 1279px) {
   #naro-sidebar-toggle:not([hidden]) {
@@ -141,35 +141,59 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 
       <aside class="wl-preview" aria-label="Contoh soal pola bilangan">
         <div class="wl-preview-head">
-          <span>Contoh soal</span>
-          <span>Pola bilangan</span>
+          <span>Penalaran Kuantitatif</span>
+          <span class="wl-preview-meta">Pola bilangan · 01</span>
         </div>
-        <p class="wl-preview-question">Perhatikan susunan titik berikut. Berapa jumlah titik pada susunan kelima?</p>
-        <svg class="wl-pattern" viewBox="0 0 480 96" role="img" aria-label="Empat susunan titik membentuk pola 1, 3, 6, dan 10, diikuti tanda tanya">
-          <g fill="#145CC5">
-            <circle cx="46" cy="18" r="5.5"/>
-            <circle cx="135" cy="10" r="5.5"/><circle cx="122" cy="25" r="5.5"/><circle cx="148" cy="25" r="5.5"/>
-            <circle cx="228" cy="7" r="5.5"/><circle cx="215" cy="22" r="5.5"/><circle cx="241" cy="22" r="5.5"/><circle cx="202" cy="37" r="5.5"/><circle cx="228" cy="37" r="5.5"/><circle cx="254" cy="37" r="5.5"/>
-            <circle cx="327" cy="4" r="5.5"/><circle cx="314" cy="19" r="5.5"/><circle cx="340" cy="19" r="5.5"/><circle cx="301" cy="34" r="5.5"/><circle cx="327" cy="34" r="5.5"/><circle cx="353" cy="34" r="5.5"/><circle cx="288" cy="49" r="5.5"/><circle cx="314" cy="49" r="5.5"/><circle cx="340" cy="49" r="5.5"/><circle cx="366" cy="49" r="5.5"/>
-          </g>
-          <g fill="#647184" font-family="'IBM Plex Mono', monospace" font-size="13" text-anchor="middle">
-            <text x="46" y="82">1</text><text x="135" y="82">3</text><text x="228" y="82">6</text><text x="327" y="82">10</text>
-          </g>
-          <text x="430" y="38" fill="#0A2C6E" font-family="'IBM Plex Sans', sans-serif" font-size="34" font-weight="500" text-anchor="middle">?</text>
-          <path d="M407 58h46" fill="none" stroke="#145CC5" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+        <p class="wl-preview-question">Susunan titik berikut membentuk pola tertentu. Berapa banyak titik pada susunan kelima?</p>
+
+        <div class="wl-pattern" role="img" aria-label="Empat susunan segitiga berisi 1, 3, 6, dan 10 titik, diikuti susunan kelima yang belum diketahui">
+          <div class="wl-pattern-step">
+            <div class="wl-dot-triangle" aria-hidden="true">
+              <span class="wl-dot-row"><i class="wl-dot"></i></span>
+            </div>
+            <span class="wl-pattern-value">1</span>
+          </div>
+
+          <div class="wl-pattern-step">
+            <div class="wl-dot-triangle" aria-hidden="true">
+              <span class="wl-dot-row"><i class="wl-dot"></i></span>
+              <span class="wl-dot-row"><i class="wl-dot"></i><i class="wl-dot"></i></span>
+            </div>
+            <span class="wl-pattern-value">3</span>
+          </div>
+
+          <div class="wl-pattern-step">
+            <div class="wl-dot-triangle" aria-hidden="true">
+              <span class="wl-dot-row"><i class="wl-dot"></i></span>
+              <span class="wl-dot-row"><i class="wl-dot"></i><i class="wl-dot"></i></span>
+              <span class="wl-dot-row"><i class="wl-dot"></i><i class="wl-dot"></i><i class="wl-dot"></i></span>
+            </div>
+            <span class="wl-pattern-value">6</span>
+          </div>
+
+          <div class="wl-pattern-step">
+            <div class="wl-dot-triangle" aria-hidden="true">
+              <span class="wl-dot-row"><i class="wl-dot"></i></span>
+              <span class="wl-dot-row"><i class="wl-dot"></i><i class="wl-dot"></i></span>
+              <span class="wl-dot-row"><i class="wl-dot"></i><i class="wl-dot"></i><i class="wl-dot"></i></span>
+              <span class="wl-dot-row"><i class="wl-dot"></i><i class="wl-dot"></i><i class="wl-dot"></i><i class="wl-dot"></i></span>
+            </div>
+            <span class="wl-pattern-value">10</span>
+          </div>
+
+          <div class="wl-pattern-step wl-pattern-next">
+            <span class="wl-pattern-next-mark" aria-hidden="true">?</span>
+            <span class="wl-pattern-value">?</span>
+          </div>
+        </div>
+
         <div class="wl-preview-options" aria-label="Contoh pilihan jawaban">
           <div class="wl-preview-option"><span>A</span><strong>12</strong></div>
           <div class="wl-preview-option"><span>B</span><strong>14</strong></div>
           <div class="wl-preview-option"><span>C</span><strong>15</strong></div>
           <div class="wl-preview-option"><span>D</span><strong>16</strong></div>
         </div>
-        <div class="wl-preview-foot">
-          <span>Coba pecahkan dulu</span>
-          <span>Contoh latihan</span>
-        </div>
-      </aside>
-    </main>
+      </aside>   </main>
   </div>
 </div>
 <div id="onboarding" role="dialog" aria-modal="true" aria-labelledby="ob-judul"></div>
