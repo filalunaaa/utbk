@@ -6132,6 +6132,7 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 
 /* Interaksi langsung pada grafik fungsi: kursor dan pembacaan koordinat. */
 .ng-zoomable-graph .ng-zoom-viewport{touch-action:pan-x pan-y;cursor:grab}
+.ng-zoomable.is-zoomed .ng-zoom-viewport{touch-action:none}
 .ng-zoomable-pan-enabled .ng-zoom-viewport{touch-action:none;cursor:grab;overscroll-behavior:contain}
 .ng-zoomable-pan-enabled.is-panning .ng-zoom-viewport{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .ng-zoomable-pan-enabled .ng-zoom-stage>.ng-canvas-wrap{overflow:visible}
