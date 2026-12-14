@@ -49,6 +49,39 @@
 <link rel="stylesheet" href="/css/style.css?v=20261214-welcome-playful-editorial-01">
 <link rel="stylesheet" href="/css/welcome-math-studio-20261214-03.css">
 <link rel="stylesheet" href="/css/welcome-question-preview-20261214-03.css">
+
+<style id="nalarine-welcome-option-surface">
+  /* Pilihan jawaban adalah kontrol interaktif, bukan teks transparan di atas kartu. */
+  #welcome #wl-preview-options button,
+  #welcome #wl-preview-options button.wl-preview-option {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-sizing: border-box !important;
+    background: #dfe6ef !important;
+    background-color: #dfe6ef !important;
+    background-image: none !important;
+    border: 1px solid #b9c7d8 !important;
+    border-radius: 9px !important;
+    color: #24364d !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+  #welcome #wl-preview-options button:hover:not(:disabled) {
+    background: #d4dfec !important;
+    background-color: #d4dfec !important;
+    border-color: #a9bad0 !important;
+  }
+  #welcome #wl-preview-options button.is-selected,
+  #welcome #wl-preview-options button[aria-pressed="true"] {
+    background: #cbdcf1 !important;
+    background-color: #cbdcf1 !important;
+    border-color: #2866b2 !important;
+    color: #173f70 !important;
+  }
+  #welcome #wl-preview-options button:disabled {
+    opacity: 1 !important;
+  }
+</style>
 <style id="naro-mobile-fab-logo-04">
 @media (max-width: 1279px) {
   #naro-sidebar-toggle:not([hidden]) {
