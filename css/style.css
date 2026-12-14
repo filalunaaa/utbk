@@ -8607,4 +8607,82 @@ dialog.admin-muat-dialog::backdrop{background:rgba(7,22,47,.58);backdrop-filter:
 .ng-bar-color input[type=color]{height:38px;padding:3px}
 @media(max-width:600px){.ng-canvas-wrap{height:clamp(240px,65vw,340px)}.ng-zoomable:fullscreen,.ng-zoomable.ng-fullscreen-fallback{padding:8px!important}.ng-zoomable:fullscreen .ng-zoom-fullscreen,.ng-zoomable.ng-fullscreen-fallback .ng-zoom-fullscreen{min-width:52px;width:52px;height:52px;flex-basis:52px;font-size:2rem;border-radius:13px}.ng-zoomable:fullscreen .ng-zoom-toolbar,.ng-zoomable.ng-fullscreen-fallback .ng-zoom-toolbar{min-height:56px;gap:8px}.ng-bar-row{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) 62px!important}.ng-bar-row .btn{grid-column:1/-1;justify-self:start}.ng-bar-color input[type=color]{width:100%}}
 
+/* Lapisan coretan siswa pada visualisasi: tetap melekat saat fullscreen dibuka/ditutup. */
+.ng-ink-layer{
+  position:absolute!important;
+  inset:0 auto auto 0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  z-index:30;
+  pointer-events:none;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ng-zoomable.is-drawing .ng-ink-layer{
+  pointer-events:auto;
+  cursor:crosshair;
+  touch-action:none;
+}
+.ng-zoomable.is-drawing .ng-zoom-viewport{user-select:none;-webkit-user-select:none}
+.ng-ink-toolbar{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+  width:100%;
+  min-width:0;
+  margin:0 0 7px;
+  padding:7px;
+  border:1px solid var(--border,#dbe3ef);
+  border-radius:9px;
+  background:var(--surface,#f8fafc);
+  color:var(--text,#172b4d);
+}
+.ng-ink-toolbar[hidden]{display:none!important}
+.ng-ink-tool{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:7px 11px;
+  border:1px solid var(--border,#dbe3ef);
+  border-radius:8px;
+  background:var(--card,#fff);
+  color:var(--text,#172b4d);
+  font:600 .78rem "IBM Plex Sans",Arial,sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.ng-ink-tool.is-active{
+  border-color:var(--primary,#2456a6);
+  background:var(--primary-soft,#eaf1ff);
+  color:var(--primary,#2456a6);
+}
+.ng-ink-color{
+  min-height:38px;
+  min-width:88px;
+  padding:5px 8px;
+  border:1px solid var(--border,#dbe3ef);
+  border-radius:8px;
+  background:var(--card,#fff);
+  color:var(--text,#172b4d);
+  font:600 .78rem "IBM Plex Sans",Arial,sans-serif;
+}
+.ng-ink-hint{margin-left:auto;color:var(--muted,#64748b);font-size:.7rem}
+@media(max-width:600px){
+  .ng-ink-toolbar{gap:6px;padding:6px}
+  .ng-ink-tool{flex:1 1 calc(50% - 6px);min-height:42px;padding:8px 6px;font-size:.75rem}
+  .ng-ink-color{flex:1 1 100%;min-height:42px}
+  .ng-ink-hint{display:none}
+}
 .esl-visual-insert{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 9px}.esl-visual-insert .muted{font-size:.78rem}
