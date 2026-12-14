@@ -106,8 +106,6 @@
 
   function renderExplanation(question) {
     explanationNode.hidden = false;
-    resultNode.textContent = "";
-    resultNode.className = "wl-preview-result";
     appendRich(explanationContent, question.pembahasan);
     typeset([explanationContent]);
   }
