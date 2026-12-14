@@ -1766,7 +1766,7 @@
     if (g.jenis === 'bar') {
       type = 'bar';
       labels = g.kategori.map(function (x) { return x.nama; });
-      datasets = [{ label: g.namaDataset || 'Dataset 1', data: g.kategori.map(function (x) { return Number(x.nilai); }), backgroundColor: paletteColor(0), borderRadius: 5, maxBarThickness: 56 }];
+      datasets = [{ label: g.namaDataset || 'Dataset 1', data: g.kategori.map(function (x) { return Number(x.nilai); }), backgroundColor: g.kategori.map(function (x, i) { return /^#[0-9a-f]{6}$/i.test(x.warna || '') ? x.warna : paletteColor(i); }), borderRadius: 5, maxBarThickness: 56 }];
     } else if (g.jenis === 'line') {
       type = 'line';
       labels = g.kategori;
@@ -2159,10 +2159,13 @@
     var minus = makeButton('−', 'Perkecil ' + (kind === 'image' ? 'gambar' : 'grafik'));
     var plus = makeButton('+', 'Perbesar ' + (kind === 'image' ? 'gambar' : 'grafik'));
     var reset = makeButton('Reset', 'Kembalikan ukuran semula');
+    var fullscreen = makeButton('⛶', 'Buka visualisasi layar penuh');
+    fullscreen.classList.add('ng-zoom-fullscreen');
     toolbar.appendChild(minus);
     toolbar.appendChild(level);
     toolbar.appendChild(plus);
     toolbar.appendChild(reset);
+    toolbar.appendChild(fullscreen);
 
     var viewport = document.createElement('div');
     viewport.className = 'ng-zoom-viewport';
@@ -2288,6 +2291,15 @@
       updateControls();
     }
 
+    fullscreen.addEventListener('click', function () {
+      var request = frame.requestFullscreen || frame.webkitRequestFullscreen;
+      if (request) { try { var result = request.call(frame); if (result && result.catch) result.catch(function () {}); } catch (e) {} }
+      else frame.classList.toggle('ng-fullscreen-fallback');
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (!frame.isConnected) return;
+      window.requestAnimationFrame(function () { if (scale === 1) measureBase(); else setScale(1); chartInstances.forEach(function (chart) { if (chart.canvas && frame.contains(chart.canvas)) { try { chart.resize(); } catch (e) {} } }); });
+    });
     minus.addEventListener('click', function () { setScale(scale - 0.25); });
     plus.addEventListener('click', function () { setScale(scale + 0.25); });
     reset.addEventListener('click', function () { setScale(1); });
@@ -2867,7 +2879,7 @@
   function drawGraph(node, g) {
     var title = g.judul ? '<div class="ng-visual-title">' + esc(g.judul) + '</div>' : '';
     node.classList.add('ng-visualisasi');
-    node.innerHTML = '<div class="ng-visual-card">' + title + '<div class="ng-canvas-wrap"></div></div>';
+    node.innerHTML = title + '<div class="ng-canvas-wrap"></div>';
     var box = node.querySelector('.ng-canvas-wrap');
     if (g.jenis === 'bangun_ruang') {
       drawSolidGeometry(box, g, !!(editorRoot&&node.closest&&node.closest('#ng-preview')));
@@ -2914,7 +2926,8 @@
   }
   function rowInputs(rows, kind) {
     return rows.map(function (r, i) {
-      if (kind === 'bar' || kind === 'pie') return '<div class="ng-data-row" data-ng-row="' + kind + '" data-index="' + i + '"><label><span>Nama kategori</span><input class="input" data-ng-key="nama" value="' + esc(r.nama) + '"></label><label><span>Nilai</span><input class="input" type="number" step="any" data-ng-key="nilai" value="' + esc(r.nilai) + '"></label>' + rowButton('remove-' + kind, i, 'Hapus') + '</div>';
+      if (kind === 'bar') return '<div class="ng-data-row ng-bar-row" data-ng-row="bar" data-index="' + i + '"><label><span>Nama kategori</span><input class="input" data-ng-key="nama" value="' + esc(r.nama) + '"></label><label><span>Nilai</span><input class="input" type="number" step="any" data-ng-key="nilai" value="' + esc(r.nilai) + '"></label><label class="ng-bar-color"><span>Warna batang</span><input class="input ng-color-input" type="color" data-ng-key="warna" value="' + esc(/^#[0-9a-f]{6}$/i.test(r.warna || '') ? r.warna : paletteColor(i)) + '"></label>' + rowButton('remove-bar', i, 'Hapus') + '</div>';
+      if (kind === 'pie') return '<div class="ng-data-row" data-ng-row="pie" data-index="' + i + '"><label><span>Nama kategori</span><input class="input" data-ng-key="nama" value="' + esc(r.nama) + '"></label><label><span>Nilai</span><input class="input" type="number" step="any" data-ng-key="nilai" value="' + esc(r.nilai) + '"></label>' + rowButton('remove-pie', i, 'Hapus') + '</div>';
       if (kind === 'line-category') return '<div class="ng-data-row ng-category-row" data-ng-row="' + kind + '" data-index="' + i + '"><label><span>Kategori / titik X</span><input class="input" data-ng-key="nama" value="' + esc(r) + '"></label>' + rowButton('remove-category', i, 'Hapus') + '</div>';
       if (kind === 'line-dataset') return '<div class="ng-data-row ng-dataset-row" data-ng-row="' + kind + '" data-index="' + i + '"><label><span>Nama dataset</span><input class="input" data-ng-key="nama" value="' + esc(r.nama) + '"></label><label><span>Nilai (urut sesuai kategori, pisahkan dengan koma)</span><input class="input" data-ng-key="nilaiText" value="' + esc(r.nilai.join(', ')) + '"></label>' + rowButton('remove-dataset', i, 'Hapus') + '</div>';
       if (kind === 'fungsi') return '<div class="ng-data-row ng-function-row" data-ng-row="' + kind + '" data-index="' + i + '"><label><span>Nama kurva</span><input class="input" data-ng-key="nama" value="' + esc(r.nama) + '"></label><label><span>Persamaan y =</span><input class="input" data-ng-key="persamaan" value="' + esc(r.persamaan) + '" placeholder="2*x + 3"></label>' + rowButton('remove-fungsi', i, 'Hapus') + '</div>';
@@ -3173,7 +3186,7 @@
       };
     } else if (type === 'bar') {
       g.jenis = 'bar'; g.sumbuX = val('sumbuX'); g.sumbuY = val('sumbuY'); g.namaDataset = val('namaDataset');
-      g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="bar"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)) }; });
+      g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="bar"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)), warna: (r.querySelector('[data-ng-key="warna"]') || {}).value || '' }; });
     } else if (type === 'pie') {
       g.jenis = 'pie';
       g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="pie"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)) }; });
