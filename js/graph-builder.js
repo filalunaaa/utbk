@@ -2135,7 +2135,7 @@
     if (!parent) return;
 
     var frame = document.createElement('div');
-    frame.className = 'ng-zoomable ng-zoomable-' + kind;
+    frame.className = 'ng-zoomable ng-zoomable-' + kind + (kind === 'graph' ? ' ng-zoomable-pan-enabled' : '');
     frame.dataset.ngZoomAttached = '1';
 
     var toolbar = document.createElement('div');
@@ -2178,7 +2178,7 @@
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-label', kind === 'image'
       ? 'Area gambar soal. Gunakan tombol zoom, seret untuk menggeser, atau cubit layar.'
-      : 'Area visualisasi. Gunakan tombol zoom, seret untuk menggeser saat diperbesar, cubit dua jari, atau roda mouse.');
+      : 'Area visualisasi. Seret untuk menggeser pada ukuran normal maupun diperbesar; cubit dua jari atau gunakan tombol zoom untuk memperbesar.');
 
     var stage = document.createElement('div');
     stage.className = 'ng-zoom-stage';
@@ -2195,12 +2195,18 @@
     var baseWidth = 0;
     var baseHeight = 0;
     var lastViewportWidth = 0;
+    var panX = 0;
+    var panY = 0;
     var pinchStartDistance = 0;
     var pinchStartScale = 1;
     var observer = null;
 
     function measureBase() {
       var available = viewport.clientWidth || frame.clientWidth || 1;
+      panX = 0;
+      panY = 0;
+      target.style.transform = '';
+      target.style.transformOrigin = '';
       if (kind === 'image') {
         var rect = target.getBoundingClientRect();
         var naturalWidth = target.naturalWidth || rect.width || available;
@@ -2258,8 +2264,8 @@
       var rect = viewport.getBoundingClientRect();
       var focusX = focalPoint ? focalPoint.x - rect.left : viewport.clientWidth / 2;
       var focusY = focalPoint ? focalPoint.y - rect.top : viewport.clientHeight / 2;
-      var logicalX = (viewport.scrollLeft + focusX) / old;
-      var logicalY = (viewport.scrollTop + focusY) / old;
+      var logicalX = (viewport.scrollLeft + focusX - (kind === 'graph' ? panX : 0)) / old;
+      var logicalY = (viewport.scrollTop + focusY - (kind === 'graph' ? panY : 0)) / old;
       scale = next;
 
       var width = baseWidth * scale;
@@ -2275,8 +2281,10 @@
         // menghasilkan ruang kosong panjang di bawah gambar.
         target.style.width = baseWidth + 'px';
         target.style.height = baseHeight + 'px';
+        panX = focusX - logicalX * scale;
+        panY = focusY - logicalY * scale;
         target.style.transformOrigin = 'top left';
-        target.style.transform = 'scale(' + scale + ')';
+        target.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + scale + ')';
       } else {
         target.style.transform = '';
         target.style.width = width + 'px';
@@ -2462,6 +2470,8 @@
           y: event.clientY,
           scrollLeft: viewport.scrollLeft,
           scrollTop: viewport.scrollTop,
+          panX: panX,
+          panY: panY,
           moved: false
         };
         if (pointerType === 'touch') touchPan = start;
@@ -2475,18 +2485,24 @@
         if (!start.moved && Math.hypot(dx, dy) < 3) return false;
         start.moved = true;
         frame.classList.add('is-panning');
-        viewport.scrollLeft = start.scrollLeft - dx;
-        viewport.scrollTop = start.scrollTop - dy;
+        if (kind === 'graph') {
+          panX = start.panX + dx;
+          panY = start.panY + dy;
+          target.style.transformOrigin = 'top left';
+          target.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + scale + ')';
+        } else {
+          viewport.scrollLeft = start.scrollLeft - dx;
+          viewport.scrollTop = start.scrollTop - dy;
+        }
         event.preventDefault();
         return true;
       }
       function pointerDown(event) {
         if (event.pointerType === 'mouse') {
           if (event.button !== 0 || isEditorObjectDrag(event)) return;
-          var canPan = scale > 1.001
+          if (kind === 'graph' || scale > 1.001
             || viewport.scrollWidth > viewport.clientWidth + 1
-            || viewport.scrollHeight > viewport.clientHeight + 1;
-          if (canPan) beginPan(event, 'mouse');
+            || viewport.scrollHeight > viewport.clientHeight + 1) beginPan(event, 'mouse');
           return;
         }
         if (event.pointerType !== 'touch') return;
@@ -2501,7 +2517,10 @@
           event.preventDefault();
           return;
         }
-        if (scale > 1.001 && !isEditorObjectDrag(event)) beginPan(event, 'touch');
+        if (!isEditorObjectDrag(event) && (kind === 'graph' || scale > 1.001)) {
+          beginPan(event, 'touch');
+          if (kind === 'graph') event.preventDefault();
+        }
       }
       function pointerMove(event) {
         if (event.pointerType === 'mouse') {
@@ -2516,7 +2535,7 @@
           setScale(pinchStartScale * zoomDistance(pair) / pinchStartDistance, zoomMidpoint(pair));
           return;
         }
-        if (scale > 1.001) movePan(event, touchPan);
+        if (kind === 'graph' || scale > 1.001) movePan(event, touchPan);
       }
       function pointerEnd(event) {
         if (mousePan && mousePan.pointerId === event.pointerId) mousePan = null;
@@ -2525,7 +2544,7 @@
         }
         var ids = Object.keys(activeTouchPoints);
         if (ids.length < 2) pinchStartDistance = 0;
-        if (ids.length === 1 && scale > 1.001) {
+        if (ids.length === 1 && (kind === 'graph' || scale > 1.001)) {
           var remainingId = ids[0], remaining = activeTouchPoints[remainingId];
           touchPan = {
             pointerId: Number(remainingId),
@@ -2533,6 +2552,8 @@
             y: remaining.clientY,
             scrollLeft: viewport.scrollLeft,
             scrollTop: viewport.scrollTop,
+            panX: panX,
+            panY: panY,
             moved: false
           };
         } else if (!ids.length) touchPan = null;
