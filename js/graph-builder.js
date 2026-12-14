@@ -2165,6 +2165,10 @@
     toolbar.appendChild(level);
     toolbar.appendChild(plus);
     toolbar.appendChild(reset);
+    var panHint = document.createElement('span');
+    panHint.className = 'ng-pan-hint';
+    panHint.textContent = kind === 'image' ? 'Seret untuk menggeser' : 'Seret untuk menggeser · Zoom untuk detail';
+    toolbar.appendChild(panHint);
     toolbar.appendChild(fullscreen);
 
     var viewport = document.createElement('div');
@@ -2172,8 +2176,8 @@
     viewport.tabIndex = 0;
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-label', kind === 'image'
-      ? 'Area gambar soal. Gunakan tombol zoom atau cubit layar.'
-      : 'Area grafik. Gunakan tombol zoom, cubit dua jari, atau roda mouse. Klik kurva untuk koordinat.');
+      ? 'Area gambar soal. Gunakan tombol zoom, seret untuk menggeser, atau cubit layar.'
+      : 'Area visualisasi. Gunakan tombol zoom, seret untuk menggeser saat diperbesar, cubit dua jari, atau roda mouse.');
 
     var stage = document.createElement('div');
     stage.className = 'ng-zoom-stage';
@@ -2324,42 +2328,107 @@
       setScale(scale * factor, { x: event.clientX, y: event.clientY });
     }, { passive: false });
     if (typeof window.PointerEvent === 'function') {
-      /* Pointer Events menangani pinch dua jari pada browser modern. */
+      /* Satu jari/mouse menggeser bidang saat konten diperbesar; dua jari tetap pinch-zoom.
+         Pada skala normal, satu jari dibiarkan menggulir halaman agar UX mobile tidak terkunci. */
       var activeTouchPoints = Object.create(null);
+      var mousePan = null;
+      var touchPan = null;
       function pointerPair() {
         var ids = Object.keys(activeTouchPoints);
         if (ids.length !== 2) return null;
         return [activeTouchPoints[ids[0]], activeTouchPoints[ids[1]]];
       }
-      function pointerDown(event) {
-        if (event.pointerType !== 'touch') return;
-        activeTouchPoints[event.pointerId] = { clientX: event.clientX, clientY: event.clientY };
-        var pair = pointerPair();
-        if (!pair) return;
-        pinchStartDistance = zoomDistance(pair);
-        pinchStartScale = scale;
+      function isEditorObjectDrag(event) {
+        return !!(editorRoot && editorRoot.contains(target) && event.target
+          && event.target.closest && event.target.closest('[data-geo-index]'));
+      }
+      function beginPan(event, pointerType) {
+        var start = {
+          pointerId: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+          scrollLeft: viewport.scrollLeft,
+          scrollTop: viewport.scrollTop,
+          moved: false
+        };
+        if (pointerType === 'touch') touchPan = start;
+        else mousePan = start;
         try { viewport.setPointerCapture(event.pointerId); } catch (e) {}
       }
+      function movePan(event, start) {
+        if (!start || start.pointerId !== event.pointerId) return false;
+        var dx = event.clientX - start.x;
+        var dy = event.clientY - start.y;
+        if (!start.moved && Math.hypot(dx, dy) < 3) return false;
+        start.moved = true;
+        frame.classList.add('is-panning');
+        viewport.scrollLeft = start.scrollLeft - dx;
+        viewport.scrollTop = start.scrollTop - dy;
+        event.preventDefault();
+        return true;
+      }
+      function pointerDown(event) {
+        if (event.pointerType === 'mouse') {
+          if (event.button !== 0 || isEditorObjectDrag(event)) return;
+          beginPan(event, 'mouse');
+          return;
+        }
+        if (event.pointerType !== 'touch') return;
+        activeTouchPoints[event.pointerId] = { clientX: event.clientX, clientY: event.clientY };
+        var ids = Object.keys(activeTouchPoints);
+        var pair = pointerPair();
+        if (pair) {
+          touchPan = null;
+          pinchStartDistance = zoomDistance(pair);
+          pinchStartScale = scale;
+          ids.forEach(function (id) { try { viewport.setPointerCapture(Number(id)); } catch (e) {} });
+          event.preventDefault();
+          return;
+        }
+        if (scale > 1.001 && !isEditorObjectDrag(event)) beginPan(event, 'touch');
+      }
       function pointerMove(event) {
+        if (event.pointerType === 'mouse') {
+          movePan(event, mousePan);
+          return;
+        }
         if (event.pointerType !== 'touch' || !Object.prototype.hasOwnProperty.call(activeTouchPoints, event.pointerId)) return;
         activeTouchPoints[event.pointerId] = { clientX: event.clientX, clientY: event.clientY };
         var pair = pointerPair();
-        if (!pair || !pinchStartDistance) return;
-        event.preventDefault();
-        setScale(pinchStartScale * zoomDistance(pair) / pinchStartDistance, zoomMidpoint(pair));
+        if (pair && pinchStartDistance) {
+          event.preventDefault();
+          setScale(pinchStartScale * zoomDistance(pair) / pinchStartDistance, zoomMidpoint(pair));
+          return;
+        }
+        if (scale > 1.001) movePan(event, touchPan);
       }
       function pointerEnd(event) {
+        if (mousePan && mousePan.pointerId === event.pointerId) mousePan = null;
         if (Object.prototype.hasOwnProperty.call(activeTouchPoints, event.pointerId)) {
           delete activeTouchPoints[event.pointerId];
         }
-        if (!pointerPair()) pinchStartDistance = 0;
+        var ids = Object.keys(activeTouchPoints);
+        if (ids.length < 2) pinchStartDistance = 0;
+        if (ids.length === 1 && scale > 1.001) {
+          var remainingId = ids[0], remaining = activeTouchPoints[remainingId];
+          touchPan = {
+            pointerId: Number(remainingId),
+            x: remaining.clientX,
+            y: remaining.clientY,
+            scrollLeft: viewport.scrollLeft,
+            scrollTop: viewport.scrollTop,
+            moved: false
+          };
+        } else if (!ids.length) touchPan = null;
+        if (!mousePan && !touchPan) frame.classList.remove('is-panning');
       }
-      viewport.addEventListener('pointerdown', pointerDown, { passive: true });
+      viewport.addEventListener('pointerdown', pointerDown, { passive: false });
       viewport.addEventListener('pointermove', pointerMove, { passive: false });
       viewport.addEventListener('pointerup', pointerEnd, { passive: true });
       viewport.addEventListener('pointercancel', pointerEnd, { passive: true });
-      } else {
-      /* Fallback untuk browser lama yang belum mendukung Pointer Events. */
+      viewport.addEventListener('lostpointercapture', pointerEnd, { passive: true });
+    } else {
+      /* Fallback browser lama: native scroll satu jari, pinch custom dua jari. */
       viewport.addEventListener('touchstart', function (event) {
         if (event.touches.length === 2) {
           pinchStartDistance = zoomDistance(event.touches);
