@@ -2296,7 +2296,7 @@
       if (request) { try { var result = request.call(frame); if (result && result.catch) result.catch(function () {}); } catch (e) {} }
       else frame.classList.toggle('ng-fullscreen-fallback');
     });
-    document.addEventListener('fullscreenchange', function () {
+    frame.addEventListener('fullscreenchange', function () {
       if (!frame.isConnected) return;
       window.requestAnimationFrame(function () { if (scale === 1) measureBase(); else setScale(1); chartInstances.forEach(function (chart) { if (chart.canvas && frame.contains(chart.canvas)) { try { chart.resize(); } catch (e) {} } }); });
     });
