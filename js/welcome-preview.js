@@ -203,11 +203,24 @@
             selectedOptions = new Set([index]);
           }
           optionsNode.querySelectorAll(".wl-preview-option").forEach((node, i) => {
-            node.classList.toggle("is-selected", selectedOptions.has(i));
-            node.setAttribute("aria-pressed", selectedOptions.has(i) ? "true" : "false");
+            const active = selectedOptions.has(i);
+            node.classList.toggle("is-selected", active);
+            node.setAttribute("aria-pressed", active ? "true" : "false");
+            node.style.setProperty("background-color", active ? "#dce9f8" : "#eaf0f7", "important");
+            node.style.setProperty("border", active ? "1px solid #2866b2" : "1px solid #cbd7e6", "important");
+            node.style.setProperty("color", active ? "#173f70" : "#22364f", "important");
           });
         });
         option.setAttribute("aria-pressed", "false");
+        // Set the surface inline with !important so broad site button resets
+        // cannot turn the answer choices transparent.
+        option.style.setProperty("appearance", "none", "important");
+        option.style.setProperty("background-color", "#eaf0f7", "important");
+        option.style.setProperty("border", "1px solid #cbd7e6", "important");
+        option.style.setProperty("border-radius", "8px", "important");
+        option.style.setProperty("color", "#22364f", "important");
+        option.style.setProperty("box-shadow", "inset 0 0 0 1px rgba(255,255,255,.42)", "important");
+        option.style.setProperty("opacity", "1", "important");
         const letter = document.createElement("span");
         letter.className = "wl-preview-option-letter";
         letter.textContent = String.fromCharCode(65 + (index % 26));
