@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: "Pytago"
+name: "Nalarine"
 description: "Platform latihan UTBK dengan bahasa visual editorial-akademik: tenang, terstruktur, dan berorientasi pada konten."
 colors:
   primary: "#0A2C6E"
@@ -39,13 +39,13 @@ components:
     active-indicator: "2px left rule"
 ---
 
-# Pytago Design System
+# Nalarine Design System
 
 ## Creative direction
 
 ### North Star
 
-Pytago is an academic workspace for deliberate practice. Its visual language should feel closer to a well-designed assessment paper, a university research portal, or a data notebook than a generic SaaS dashboard. The information itself should create the hierarchy. The interface should not decorate every piece of information as a floating card.
+Nalarine is an academic workspace for deliberate practice. Its visual language should feel closer to a well-designed assessment paper, a university research portal, or a data notebook than a generic SaaS dashboard. The information itself should create the hierarchy. The interface should not decorate every piece of information as a floating card.
 
 ### Product context
 
@@ -97,7 +97,7 @@ Use IBM Plex Sans for interface text and IBM Plex Mono for timers, large score v
 - Settings and navigation: simple list rows with subtle dividers.
 - Tryout catalogue: package metadata and action hierarchy should be legible without decorative cards.
 - Dialogs: restrained square-corner panels with clear title, body, and actions.
-- Welcome/onboarding: a compact editorial form layout with a small character illustration, strong left-aligned question typography, a slim progress rule, quiet fields, and flat radio-choice rows separated by fine rules. Avoid boxed choice tiles, speech-bubble panels, centered card stacks, pill controls, and decorative motion.
+- Welcome/login: a compact editorial entry with no mascot and no decorative illustration. Keep the full page background pure white (#FFFFFF). Use a real, concise question preview from Nalarine as the product visual on desktop; place it after the actions on mobile. Keep the headline and access actions immediately visible. Onboarding remains a separate flow and must not inherit the welcome mascot automatically.
 
 ## Shape and elevation
 
@@ -112,7 +112,7 @@ Use 4px control radius and 2–4px compact geometry. Use 0 radius for editorial 
 - Navigation: quiet inactive labels and a narrow navy active indicator.
 - Hover: subtle surface or border change; never lift, scale, glow, or animate position.
 - Focus: visible 1px neutral-gray outline with offset; no glow, neon ring, or colored halo.
-- Onboarding: keep the mascot as a small supporting accent beside the question on desktop and above it on mobile. The form itself stays open and unboxed; choices use quiet rectangular rows with a restrained selected state.
+- Onboarding: use only illustrations that genuinely support a specific onboarding step. The welcome/login page is intentionally mascot-free. The form itself stays open and unboxed; choices use quiet rectangular rows with a restrained selected state.
 - Active/pressed: solid color change without transform.
 - Disabled and busy states retain their semantic and dimensional affordances.
 - Progress indicators: low-height rectangular tracks.

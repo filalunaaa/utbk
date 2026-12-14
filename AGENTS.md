@@ -20,6 +20,7 @@ This is a mandatory workflow for every frontend change, not an optional style su
 
 - Work on one page or one explicitly scoped component at a time. Do not redesign all pages when the request concerns one page.
 - Preserve Nalarine's identity, existing logo, product purpose, content, features, and information architecture unless the user explicitly asks to change them.
+- The welcome/login page is intentionally mascot-free. Do not reintroduce NARO or substitute another decorative illustration there. Use a real Nalarine question preview as the product visual, and keep the entire welcome background pure white (#FFFFFF).
 - Avoid generic AI-generated/SaaS-template aesthetics: no decorative gradients, neon glows, gradient text, glossy blobs, gratuitous shadows, emoji UI labels, arbitrary pill cards, or animation without a functional purpose.
 - Keep the visual language restrained and purposeful. Use the current Nalarine design tokens as the source of truth; prefer white and quiet neutral surfaces, deep navy as the primary identity color, and blue only as a purposeful accent. Do not invent a new palette or typography system without first checking the existing design tokens.
 - Prefer clear hierarchy, intentional whitespace, aligned typography, and a small number of meaningful containers. Do not nest cards or add decorative wrappers without a usability reason.
