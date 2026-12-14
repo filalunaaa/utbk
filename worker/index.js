@@ -44,7 +44,11 @@ const REPO_STATIC_TYPES = {
   ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".ttf": "font/ttf",
-  ".json": "application/json; charset=utf-8"
+  ".json": "application/json; charset=utf-8",
+  ".html": "text/html; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8"
 };
 
 async function fetchRepoStaticAsset(pathname, search = "") {
@@ -451,6 +455,6 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
   }
 };
