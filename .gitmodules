@@ -1,0 +1,3 @@
+[submodule ".agents/skills/unslop-source"]
+	path = .agents/skills/unslop-source
+	url = https://github.com/heydamir/unslop.git
