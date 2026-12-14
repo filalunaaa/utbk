@@ -484,7 +484,7 @@ const DefaultSoal = {
 
     this.dimuatPada = Date.now();
     this.simpanCache();
-    window.dispatchEvent(new Event('nalarine:default-bank-updated'));
+    window.dispatchEvent(new CustomEvent('nalarine:default-bank-updated', { detail: { soal: SOAL } }));
   },
 
   // Kirim perubahan (tambah/ubah/hapus) ke server, satu per satu agar berurutan
