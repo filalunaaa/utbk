@@ -117,7 +117,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <script src="/js/graph-builder.js?v=20261214-fullscreen-free-ink-01"></script>
 
 
-<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-reference-alignment-02">
+<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-axis-step-line-03">
 
 <style id="pytago-welcome-full-width-sheet-final">
 /* Full-width question sheet; responsive behavior lives in the welcome stylesheet. */
@@ -191,7 +191,14 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
                 <h2>Satu soal. Coba dulu.</h2>
             </div>
           </div>
-          <span class="wl-axis-track" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="wl-axis-track" aria-hidden="true">
+            <svg class="wl-axis-rule-art" viewBox="0 0 1200 82" preserveAspectRatio="none" focusable="false">
+              <path class="wl-axis-rule-path" d="M 88 80 H 420 L 444 58 H 1110"/>
+              <path class="wl-axis-rule-slash" d="M 1124 63 L 1142 34 H 1157 L 1139 63 Z"/>
+              <path class="wl-axis-rule-slash" d="M 1152 63 L 1170 34 H 1185 L 1167 63 Z"/>
+              <path class="wl-axis-rule-slash" d="M 1180 63 L 1198 34 H 1213 L 1195 63 Z"/>
+            </svg>
+          </span>
           <div class="wl-preview-context" aria-label="Informasi soal" hidden>
             <span class="wl-preview-topic" id="wl-preview-topic"></span>
             <span class="wl-preview-context-sep" aria-hidden="true"></span>
