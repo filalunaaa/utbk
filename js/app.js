@@ -6739,9 +6739,10 @@ segarkanSoalBawaan();
 (async () => {
   if (window.obMemuat) window.obMemuat();
   const baruMasuk = await tanganiRedirectOAuth();
-  if (AkunApp.sesi()) await mulaiSesi();
-  try { if (AkunApp.sesi() && localStorage.getItem('utbk_signup_in_progress') === '1') { localStorage.removeItem('utbk_signup_in_progress'); localStorage.removeItem('utbk_signup_provider_pending'); } } catch (e) {}
-  else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
+  if (AkunApp.sesi()) {
+    await mulaiSesi();
+    try { if (localStorage.getItem('utbk_signup_in_progress') === '1') { localStorage.removeItem('utbk_signup_in_progress'); localStorage.removeItem('utbk_signup_provider_pending'); } } catch (e) {}
+  } else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
   else if (window.tutupOnboarding) window.tutupOnboarding();
   // Pulihkan sesi latihan/try out setelah data dan tampilan akun selesai diinisialisasi.
   pulihkanSesiAktif();
@@ -7421,8 +7422,7 @@ segarkanSoalBawaan();
             try {
               if (googlePending) {
                 try { localStorage.setItem('utbk_signup_in_progress', '1'); sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
-                const mulaiGoogle = await masukGoogle();
-                if (!mulaiGoogle) { try { localStorage.removeItem('utbk_signup_in_progress'); sessionStorage.removeItem('pytago_google_login_pending'); } catch (e) {} return pesan('Pendaftaran dengan Google belum bisa dimulai. Coba lagi.'); }
+                masukGoogle();
                 return;
               }
               const j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
