@@ -8958,7 +8958,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 textarea:focus,select:focus,[contenteditable="true"]:focus{
  outline:2px solid transparent!important;
  border:2px solid var(--field-focus)!important;
- box-shadow:0 0 0 2px rgba(24,24,27,.12)!important;
+ box-shadow:none!important;
 }
 input::placeholder,textarea::placeholder{color:var(--field-muted);opacity:1}
 input:disabled,textarea:disabled,select:disabled{background:#F3F2EF;opacity:.7;cursor:not-allowed}
