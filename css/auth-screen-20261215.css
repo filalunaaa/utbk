@@ -1,0 +1,442 @@
+/* Login and registration screen for pytago.id.
+ * Character: calm, confident, human.
+ * World: a warm study desk, paper and ink.
+ * Moment: the authentication card and its clear, usable form.
+ * Signature: the small geometric Pytago mark beside the wordmark.
+ * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
+ * https://github.com/heydamir/unslop
+ */
+#welcome.auth-screen,
+:root[data-theme="dark"] #welcome.auth-screen {
+  --auth-canvas: #F9F8F6;
+  --auth-ink: #18181B;
+  --auth-muted: #575551;
+  --auth-hairline: #E4E2DD;
+  --auth-hover: #F2F0EC;
+  --auth-accent: #3B556E;
+  --auth-success: #3F624D;
+  --auth-error: #9A3B32;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+  color: var(--auth-ink);
+  color-scheme: light;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: #ffffff;
+  background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+html.welcome-on #welcome.auth-screen { display: flex; }
+html.welcome-on body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #ffffff !important;
+  background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
+  background-size: 20px 20px !important;
+  color: var(--text);
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#welcome.auth-screen,
+#welcome.auth-screen * { box-sizing: border-box; }
+#welcome.auth-screen,
+#welcome.auth-screen button,
+#welcome.auth-screen input,
+#welcome.auth-screen label,
+#welcome.auth-screen a,
+#welcome.auth-screen p,
+#welcome.auth-screen span {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+}
+#welcome.auth-screen [hidden] { display: none !important; }
+#welcome.auth-screen button,
+#welcome.auth-screen input { font: inherit; }
+#welcome.auth-screen button { -webkit-tap-highlight-color: transparent; }
+#welcome.auth-screen button:focus-visible,
+#welcome.auth-screen a:focus-visible,
+#welcome.auth-screen input:focus-visible {
+  outline: 2px solid rgba(59, 85, 110, .35);
+  outline-offset: 2px;
+}
+#welcome .auth-header {
+  width: min(100% - 40px, 960px);
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+#welcome .auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  color: var(--auth-ink);
+  text-decoration: none;
+}
+#welcome .auth-brand-mark {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  color: var(--auth-ink);
+}
+#welcome .auth-brand span {
+  font: 600 19px/1 "Fredoka", sans-serif;
+  letter-spacing: -.025em;
+}
+#welcome .auth-help {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--auth-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+#welcome .auth-help:hover { color: var(--auth-ink); background: var(--auth-hover); }
+#welcome .auth-main {
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 40px;
+}
+#welcome .auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border: 1px solid var(--auth-hairline);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: none;
+}
+#welcome .auth-heading { margin: 0 0 24px; }
+#welcome .auth-heading h1 {
+  margin: 0;
+  color: var(--auth-ink);
+  font: 600 30px/1.12 "Fredoka", sans-serif;
+  letter-spacing: -.035em;
+}
+#welcome .auth-heading h1 span { color: var(--auth-accent); }
+#welcome .auth-heading p {
+  margin: 7px 0 0;
+  color: var(--auth-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+#welcome .auth-feedback {
+  margin: 0 0 18px;
+  padding: 11px 13px;
+  border: 1px solid var(--auth-hairline);
+  border-radius: 11px;
+  color: var(--auth-ink);
+  background: var(--auth-hover);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#welcome .auth-feedback[data-tone="success"] {
+  color: var(--auth-success);
+  border-color: rgba(63, 98, 77, .24);
+  background: rgba(63, 98, 77, .07);
+}
+#welcome .auth-feedback[data-tone="error"] {
+  color: var(--auth-error);
+  border-color: rgba(154, 59, 50, .24);
+  background: rgba(154, 59, 50, .06);
+}
+#welcome .auth-feedback[data-tone="accent"] {
+  color: var(--auth-accent);
+  border-color: rgba(59, 85, 110, .22);
+  background: rgba(59, 85, 110, .07);
+}
+#welcome .auth-google {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--auth-hairline);
+  border-radius: 11px;
+  color: var(--auth-ink);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#welcome .auth-google:hover { background: var(--auth-hover); }
+#welcome .auth-google:focus-visible { border-color: var(--auth-accent); }
+#welcome .auth-google svg { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+#welcome .auth-google:disabled,
+#welcome .auth-submit:disabled { opacity: .58; cursor: wait; }
+#welcome .auth-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  color: var(--auth-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+#welcome .auth-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--auth-hairline);
+}
+#welcome .auth-divider span {
+  position: relative;
+  padding: 0 12px;
+  background: #fff;
+}
+#welcome .auth-form { display: grid; gap: 16px; }
+#welcome .auth-field { min-width: 0; }
+#welcome .auth-field > label,
+#welcome .auth-label-row > label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--auth-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+#welcome .auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+#welcome .auth-label-row > label { margin: 0; }
+#welcome .auth-forgot {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--auth-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+#welcome .auth-forgot:hover { color: var(--auth-accent); }
+#welcome .auth-field input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--auth-hairline);
+  border-radius: 11px;
+  color: var(--auth-ink);
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+#welcome .auth-field input::placeholder { color: rgba(87, 85, 81, .66); opacity: 1; }
+#welcome .auth-field input:focus {
+  outline: none;
+  border-color: var(--auth-accent);
+  box-shadow: 0 0 0 3px rgba(59, 85, 110, .12);
+}
+#welcome .auth-field input[aria-invalid="true"] { border-color: var(--auth-error); }
+#welcome .auth-password-wrap { position: relative; display: flex; align-items: center; }
+#welcome .auth-password-wrap input { padding-right: 44px; }
+#welcome .auth-toggle-password {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--auth-muted);
+  background: transparent;
+  cursor: pointer;
+}
+#welcome .auth-toggle-password:hover { color: var(--auth-ink); background: var(--auth-hover); }
+#welcome .auth-toggle-password svg { display: block; width: 16px; height: 16px; }
+#welcome .auth-toggle-password .auth-icon-hidden { display: none; }
+#welcome .auth-field-error {
+  margin: 5px 0 0;
+  color: var(--auth-error);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+#welcome .auth-submit {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 11px 16px;
+  border: 1px solid var(--auth-ink);
+  border-radius: 11px;
+  color: #fff;
+  background: var(--auth-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+#welcome .auth-submit:hover { background: #303036; border-color: #303036; }
+#welcome.auth-screen button.auth-submit {
+  font-family: "Fredoka", sans-serif;
+}
+#welcome .auth-switch {
+  margin: 23px 0 0;
+  color: var(--auth-muted);
+  text-align: center;
+  font-size: 12px;
+}
+#welcome .auth-switch button {
+  margin-left: 4px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  color: var(--auth-ink);
+  background: transparent;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+#welcome .auth-switch button:hover { color: var(--auth-accent); }
+#welcome .auth-footer {
+  width: min(100% - 40px, 960px);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 15px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  color: var(--auth-muted);
+  font-size: 11px;
+}
+#welcome .auth-footer button,
+#welcome .auth-footer a {
+  padding: 3px 0;
+  border: 0;
+  color: var(--auth-muted);
+  background: transparent;
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+#welcome .auth-footer button:hover,
+#welcome .auth-footer a:hover { color: var(--auth-ink); }
+#welcome .auth-footer-separator { color: #bdbab3; }
+@media (max-width: 520px) {
+  #welcome .auth-header,
+  #welcome .auth-footer { width: calc(100% - 32px); }
+  #welcome .auth-header { min-height: 64px; padding-top: 14px; }
+  #welcome .auth-main { padding: 28px 16px 32px; }
+  #welcome .auth-card { padding: 24px 20px; border-radius: 20px; }
+  #welcome .auth-heading h1 { font-size: 28px; }
+  #welcome .auth-footer { padding-bottom: max(18px, env(safe-area-inset-bottom)); gap: 10px; }
+  #welcome .auth-field input { min-height: 46px; font-size: 16px; }
+  #welcome .auth-submit,
+  #welcome .auth-google { min-height: 46px; }
+}
+@media (max-width: 360px) {
+  #welcome .auth-card { padding: 22px 16px; }
+  #welcome .auth-footer { gap: 7px; font-size: 10px; }
+}
+
+/* Final login-surface overrides.
+ * The global #welcome rule uses background shorthand with !important,
+ * and the dark-theme selector has a stronger font-family specificity.
+ * Keep the login canvas and its typography explicit on the active overlay.
+ */
+html.welcome-on #welcome.auth-screen,
+:root[data-theme="dark"] #welcome.auth-screen {
+  background-color: #ffffff !important;
+  background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
+  background-size: 20px 20px !important;
+  background-repeat: repeat !important;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+html.welcome-on #welcome.auth-screen *,
+:root[data-theme="dark"] #welcome.auth-screen * {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+html.welcome-on #welcome.auth-screen .auth-brand span,
+html.welcome-on #welcome.auth-screen .auth-heading h1,
+html.welcome-on #welcome.auth-screen button.auth-submit,
+:root[data-theme="dark"] #welcome.auth-screen .auth-brand span,
+:root[data-theme="dark"] #welcome.auth-screen .auth-heading h1,
+:root[data-theme="dark"] #welcome.auth-screen button.auth-submit {
+  font-family: "Fredoka", sans-serif !important;
+}
+
+
+/* Requested login title and subtitle typography.
+ * The real markup exposes these elements by ID, not by .auth-title/.auth-subtitle.
+ */
+html.welcome-on #welcome.auth-screen #auth-title,
+:root[data-theme="dark"] #welcome.auth-screen #auth-title {
+  font-family: "Fredoka", sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+html.welcome-on #welcome.auth-screen #auth-subtitle,
+:root[data-theme="dark"] #welcome.auth-screen #auth-subtitle {
+  font-family: "Fredoka", sans-serif !important;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome.auth-screen *,
+  #welcome.auth-screen *::before,
+  #welcome.auth-screen *::after { transition-duration: .01ms !important; }
+}
+
+
+/* Approved Pytago image wordmark in the login header. */
+#welcome .auth-brand-image {
+  display:block;
+  width:164px;
+  height:36px;
+  flex:0 0 164px;
+  object-fit:cover;
+  object-position:center;
+}
+@media(max-width:520px) {
+  #welcome .auth-brand-image { width:148px; height:34px; flex-basis:148px; }
+}

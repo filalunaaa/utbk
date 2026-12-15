@@ -1,0 +1,129 @@
+/*
+ * Pytago onboarding, aligned with the approved login screen.
+ * Existing profile fields and all twelve onboarding questions are preserved.
+ * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
+ * https://github.com/heydamir/unslop
+ */
+#onboarding,:root[data-theme="dark"] #onboarding{
+ --ob-ink:#18181B;--ob-muted:#575551;--ob-hairline:#E4E2DD;
+ --ob-hover:#F2F0EC;--ob-accent:#3B556E;--ob-error:#9A3B32;
+ position:fixed;inset:0;z-index:10001;display:none;overflow-x:hidden;overflow-y:auto;
+ -webkit-overflow-scrolling:touch;color:var(--ob-ink);color-scheme:light;
+ background-color:#fff!important;
+ background-image:radial-gradient(#d7e3f4 1.25px,transparent 1.25px)!important;
+ background-size:20px 20px!important;
+ font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+}
+html.ob-on #onboarding{display:block}
+html.ob-on body{overflow:hidden;background-color:#fff!important;background-image:radial-gradient(#d7e3f4 1.25px,transparent 1.25px)!important;background-size:20px 20px!important}
+#onboarding,#onboarding *{box-sizing:border-box}
+#onboarding *{font-family:"Fredoka",system-ui,-apple-system,sans-serif!important}
+#onboarding button,#onboarding input,#onboarding textarea{font:inherit}
+#onboarding button{-webkit-tap-highlight-color:transparent}
+#onboarding button:focus-visible,#onboarding input:focus-visible,#onboarding textarea:focus-visible{outline:2px solid rgba(59,85,110,.35);outline-offset:2px}
+#onboarding .ob-wrap{display:flex;flex-direction:column;width:100%;min-height:100vh;min-height:100dvh;max-width:none;margin:0;padding:0 20px 24px}
+#onboarding .ob-atas{width:min(100%,960px);min-height:76px;margin:0 auto;padding:18px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0}
+#onboarding .ob-logo-image{display:block;width:164px;height:36px;flex:0 0 164px;object-fit:cover;object-position:center}
+#onboarding .ob-step-pill{min-height:32px;padding:6px 12px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ob-hairline);border-radius:999px;color:var(--ob-ink);background:rgba(255,255,255,.96);font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#onboarding .ob-step-meter{display:block;width:72px;height:6px;overflow:hidden;border-radius:999px;background:var(--ob-hover)}
+#onboarding .ob-step-meter i{display:block;height:100%;border-radius:inherit;background:var(--ob-ink);transition:width 180ms ease}
+#onboarding .ob-panggung{flex:1 0 auto;width:100%;max-width:none;margin:24px auto 0;padding:0 0 24px;display:flex;align-items:flex-start;justify-content:center}
+#onboarding .ob-slide{width:min(100%,400px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch;animation:ob-auth-enter 180ms ease-out both}
+#onboarding .ob-slide[data-tahap="4"]{width:min(100%,740px)}
+@keyframes ob-auth-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#onboarding .ob-slide.mundur{animation-name:ob-auth-enter}
+#onboarding .ob-bubble{position:static;width:100%;max-width:none;margin:0 0 18px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left}
+#onboarding .ob-bubble::before{content:none;display:none}
+#onboarding .ob-bubble p:first-child{margin:0;color:var(--ob-ink);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+#onboarding .ob-bubble p+p{margin:7px 0 0;color:var(--ob-muted);font-size:13px;font-weight:400;line-height:1.55}
+#onboarding .ob-education-intro{max-width:660px;margin:0 auto 26px;text-align:center}
+#onboarding .ob-education-intro h1{margin:0;color:var(--ob-ink);font-size:clamp(28px,4.8vw,36px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+#onboarding .ob-education-intro h1 span{color:var(--ob-accent)}
+#onboarding .ob-kartu,#onboarding .ob-selesai{width:100%;max-width:none;margin:0;padding:28px!important;display:flex;flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--ob-hairline)!important;border-radius:20px!important;background:rgba(255,255,255,.97)!important;box-shadow:none!important}
+#onboarding .ob-f{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0 0 20px}
+#onboarding .ob-f>label,#onboarding .ob-f>.ob-lab,#onboarding .ob-lab{color:var(--ob-ink);font-size:12px;font-weight:600;line-height:1.45}
+#onboarding .ob-f small,#onboarding .ob-opt,#onboarding .ob-cekuser,#onboarding .ob-ctx{color:var(--ob-muted);font-size:11px;line-height:1.5}
+#onboarding .ob-input{width:100%;min-width:0;min-height:44px;padding:10px 13px;border:1px solid var(--ob-hairline);border-radius:11px;color:var(--ob-ink);background:#fff;font-size:13px;line-height:1.4}
+#onboarding textarea.ob-input{min-height:84px;resize:vertical}
+#onboarding .ob-input:focus{outline:none;border-color:var(--ob-accent);box-shadow:0 0 0 3px rgba(59,85,110,.12)}
+#onboarding .ob-input::placeholder{color:rgba(87,85,81,.66);opacity:1}
+#onboarding .ob-education-header{margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ob-ink);font-size:13px;font-weight:600}
+#onboarding .ob-required{color:var(--ob-error)}
+#onboarding .ob-education-summary{color:var(--ob-muted);font-size:12px;font-weight:500;text-align:right}
+#onboarding .ob-education-options{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#onboarding .ob-education-option{position:relative;min-height:52px;padding:12px 16px;display:flex;align-items:center;gap:12px;border:1px solid var(--ob-hairline);border-radius:14px;color:var(--ob-ink);background:rgba(255,255,255,.78);text-align:left;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+#onboarding .ob-education-option:hover{background:var(--ob-hover)}
+#onboarding .ob-education-option:has(input:checked){background:var(--ob-hover);border-color:#D8D4CC}
+#onboarding .ob-education-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#onboarding .ob-radio-ring{width:16px;height:16px;flex:0 0 16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #BDB9B0;border-radius:50%;background:#fff}
+#onboarding .ob-radio-core{width:7px;height:7px;border-radius:50%;background:transparent;transform:scale(.5);transition:transform 150ms ease,background-color 150ms ease}
+#onboarding .ob-education-option input:checked+.ob-radio-ring{border-color:var(--ob-ink);box-shadow:0 0 0 2px var(--ob-hover),0 0 0 3px var(--ob-ink)}
+#onboarding .ob-education-option input:checked+.ob-radio-ring .ob-radio-core{background:var(--ob-ink);transform:scale(1)}
+#onboarding .ob-education-option input:focus-visible+.ob-radio-ring{outline:2px solid rgba(59,85,110,.45);outline-offset:4px}
+#onboarding .ob-education-option-label{min-width:0;flex:1;font-size:14px;font-weight:500;line-height:1.35}
+#onboarding .ob-education-option input:checked~.ob-education-option-label{font-weight:600}
+#onboarding .ob-option-chevron{width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center;color:#8C8A84}
+#onboarding .ob-education-option input:checked~.ob-option-chevron{color:var(--ob-ink)}
+#onboarding .ob-option-chevron svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#onboarding .ob-education-detail{margin:16px 0 0;padding:16px 0 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-top:1px solid var(--ob-hairline)}
+#onboarding .ob-education-detail-copy{min-width:0;display:flex;align-items:flex-start;gap:10px}
+#onboarding .ob-detail-dot{width:6px;height:6px;flex:0 0 6px;margin-top:6px;border-radius:50%;background:var(--ob-accent)}
+#onboarding #detail-caption{margin:0;color:var(--ob-ink);font-size:12px;font-weight:500;line-height:1.45}
+#onboarding #detail-subnote{margin:3px 0 0;color:var(--ob-muted);font-size:11px;line-height:1.45}
+#onboarding .ob-education-tracks{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex:0 0 auto}
+#onboarding .ob-education-track{display:inline-flex;min-height:24px;align-items:center;padding:4px 9px;border:1px solid var(--ob-hairline);border-radius:999px;color:var(--ob-muted);background:#fff;font-size:10px;font-weight:500;white-space:nowrap}
+#onboarding .ob-education-status{min-height:18px;margin:12px 0 0;color:var(--ob-muted);font-size:11px;font-weight:500}
+#onboarding .ob-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#onboarding .ob-opsi{position:relative;display:block}
+#onboarding .ob-opsi input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#onboarding .ob-opsi span{min-height:44px;padding:10px 8px;display:flex;align-items:center;justify-content:flex-start;border:0;border-bottom:1px solid var(--ob-hairline);color:var(--ob-ink);background:transparent;text-align:left;font-size:13px;font-weight:500}
+#onboarding .ob-opsi:first-child{border-top:1px solid var(--ob-hairline)}
+#onboarding .ob-opsi input:checked+span{color:var(--ob-accent);font-weight:600}
+#onboarding .ob-opsi:has(input:checked){background:var(--ob-hover)}
+#onboarding .ob-switch{display:flex;align-items:flex-start;gap:12px;padding:12px 13px;border:1px solid var(--ob-hairline);border-radius:11px;background:#fff}
+#onboarding .ob-switch input{width:18px;height:18px;margin:2px 0 0;flex:0 0 18px;accent-color:var(--ob-accent)}
+#onboarding .ob-switch b{display:block;color:var(--ob-ink);font-size:13px;font-weight:600}
+#onboarding .ob-switch small{display:block;margin-top:3px;color:var(--ob-muted);font-size:11px;line-height:1.45}
+#onboarding .ob-catatan{margin:0;padding:10px 12px;border:1px solid var(--ob-hairline);border-radius:10px;color:var(--ob-muted);background:var(--ob-hover);font-size:11px;line-height:1.5}
+#onboarding .ob-av-baris{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#onboarding .ob-av-prev{background:var(--ob-hover);color:var(--ob-ink)}
+#onboarding .ob-av.aktif{border-color:var(--ob-accent);box-shadow:none}
+#onboarding .ob-aksi{margin:18px -28px -28px!important;padding:16px 28px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--ob-hairline)}
+#onboarding .ob-btn{min-height:44px;padding:10px 16px;border:1px solid var(--ob-hairline);border-radius:12px;color:var(--ob-ink);background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+#onboarding .ob-btn:hover{background:var(--ob-hover)}
+#onboarding .ob-btn.pri{min-width:112px;flex:0 0 auto;padding-inline:24px;border-color:var(--ob-ink);color:#fff;background:var(--ob-ink)}
+#onboarding .ob-btn.pri:hover{border-color:#303036;background:#303036}
+#onboarding .ob-btn:disabled{opacity:.58;cursor:wait}
+#onboarding .ob-btn.kecil{min-height:36px;padding:0 13px;font-size:11px}
+#onboarding .ob-pesan{min-height:18px;margin:4px 0 0;color:var(--ob-error);font-size:11px;font-weight:500}
+#onboarding .ob-lewati,#onboarding .ob-keluar{padding:6px 4px;border:0;color:var(--ob-muted);background:transparent;font-size:11px;font-weight:500;text-decoration:none;cursor:pointer}
+#onboarding .ob-muat{margin:0;color:var(--ob-muted);font-size:12px}
+#onboarding .ob-spin{width:16px;height:16px;border:2px solid var(--ob-hairline);border-top-color:var(--ob-accent);border-radius:50%;animation:ob-putar .8s linear infinite}
+#onboarding .ob-wrap>footer{width:min(100%,400px);margin:auto auto 0;text-align:right!important}
+@media(max-width:740px){#onboarding .ob-education-detail{flex-direction:column}#onboarding .ob-education-tracks{justify-content:flex-start}}
+@media(max-width:520px){
+ #onboarding .ob-wrap{padding:0 16px max(18px,env(safe-area-inset-bottom))}
+ #onboarding .ob-atas{width:100%;min-height:64px;padding:14px 0 10px}
+ #onboarding .ob-logo-image{width:148px;height:34px;flex-basis:148px}
+ #onboarding .ob-step-pill{gap:8px;padding:6px 10px}
+ #onboarding .ob-step-meter{width:54px}
+ #onboarding .ob-panggung{margin-top:24px}
+ #onboarding .ob-kartu,#onboarding .ob-selesai{padding:20px!important;border-radius:20px!important}
+ #onboarding .ob-education-intro{margin-bottom:22px}
+ #onboarding .ob-education-intro h1{font-size:28px}
+ #onboarding .ob-education-header{align-items:flex-start}
+ #onboarding .ob-education-option{min-height:52px;padding:12px 13px}
+ #onboarding .ob-education-option-label{font-size:13px}
+ #onboarding .ob-aksi{margin:16px -20px -20px!important;padding:14px 20px 0}
+ #onboarding .ob-btn,#onboarding .ob-input{min-height:46px}
+ #onboarding .ob-btn.pri{min-width:104px;padding-inline:22px}
+ #onboarding .ob-wrap>footer{width:100%}
+}
+@media(max-width:360px){
+ #onboarding .ob-step-meter{width:44px}
+ #onboarding .ob-kartu,#onboarding .ob-selesai{padding:16px!important}
+ #onboarding .ob-aksi{margin:14px -16px -16px!important;padding:12px 16px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #onboarding .ob-slide,#onboarding .ob-spin,#onboarding .ob-step-meter i{animation:none!important;transition:none!important}
+}
