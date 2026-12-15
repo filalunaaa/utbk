@@ -23,7 +23,7 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding button:focus-visible,#onboarding input:focus-visible,#onboarding textarea:focus-visible{outline:2px solid rgba(59,85,110,.35);outline-offset:2px}
 #onboarding .ob-wrap{display:flex;flex-direction:column;width:100%;min-height:100vh;min-height:100dvh;max-width:none;margin:0;padding:0 20px 24px}
 #onboarding .ob-atas{width:min(100%,960px);min-height:76px;margin:0 auto;padding:18px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0}
-#onboarding .ob-logo-image{display:block;width:164px;height:36px;flex:0 0 164px;object-fit:contain;object-position:center;mix-blend-mode:multiply;background:transparent}
+#onboarding .ob-logo-image{display:block;width:164px;height:36px;flex:0 0 164px;object-fit:cover;object-position:center;mix-blend-mode:multiply;background:transparent}
 #onboarding .ob-step-count{display:inline-flex;align-items:center;justify-content:flex-end;min-height:32px;padding:0;color:var(--ob-ink);font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #onboarding .ob-panggung{flex:1 0 auto;width:100%;max-width:none;margin:24px auto 0;padding:0 0 24px;display:flex;align-items:flex-start;justify-content:center}
 #onboarding .ob-slide{width:min(100%,400px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch;animation:ob-auth-enter 180ms ease-out both}
@@ -190,7 +190,7 @@ html.ob-loading-on body {
   justify-content:flex-start;
 }
 #onboarding .ob-loading-top .ob-logo-image {
-  width:164px;height:36px;flex:0 0 164px;object-fit:contain;
+  width:164px;height:36px;flex:0 0 164px;object-fit:cover;
   object-position:left center;mix-blend-mode:multiply;background:transparent;
 }
 #onboarding .ob-loading-card {
