@@ -603,63 +603,97 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-preview-option-text p { margin: 0; }
 
+/* Pytago answer rail: a ruled mathematics-workbook line, not a boxed input. */
 #welcome .wl-preview-answer {
+  position: relative;
   display: grid;
-  gap: 8px;
+  grid-column: 1 / -1;
+  grid-template-columns: 148px minmax(0, 1fr);
+  grid-template-rows: minmax(24px, auto) minmax(24px, auto);
+  grid-template-areas:
+    "label field"
+    "hint field";
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 2px;
   width: 100%;
   min-width: 0;
-  padding: 0;
+  min-height: 68px;
+  padding: 0 0 2px;
   border: 0;
-  border-radius: 0;
   background: transparent;
 }
 
 #welcome .wl-preview-answer-label {
-  color: var(--pytago-text);
-  font: 700 13px/19px "Nunito Sans", Arial, sans-serif;
+  grid-area: label;
+  align-self: end;
+  color: var(--pytago-ink);
+  font: 700 14px/19px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-answer-label::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 3px;
+  margin: 0 0 7px;
+  background: var(--pytago-blue);
 }
 
 #welcome .wl-preview-input {
+  grid-area: field;
+  align-self: stretch;
   box-sizing: border-box;
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 44px;
-  padding: 9px 12px 9px 10px;
-  border: 1px solid #a9c1e1 !important;
-  border-left: 3px solid var(--pytago-blue) !important;
-  border-radius: 4px;
-  outline: 0;
-  background: #f9fbff !important;
-  color: var(--pytago-text) !important;
+  min-height: 68px;
+  padding: 0 14px 0 18px;
+  border: 0 !important;
+  border-bottom: 2px solid #cbd7e5 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: var(--pytago-ink) !important;
   box-shadow: none !important;
-  font: 600 15px/1.3 "Nunito Sans", Arial, sans-serif;
+  font: 600 25px/1.2 "Fredoka", "Nunito Sans", sans-serif;
   font-variant-numeric: tabular-nums;
   appearance: textfield;
   -moz-appearance: textfield;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease;
 }
 
 #welcome .wl-preview-input:hover:not(:disabled) {
-  border-color: #789bc8 !important;
-  background: #f5f8fd !important;
+  border-bottom-color: #8ea6c5 !important;
 }
 
 #welcome .wl-preview-input:focus,
 #welcome .wl-preview-input:focus-visible {
-  border-color: var(--pytago-ink) !important;
-  border-left-color: var(--pytago-blue) !important;
-  outline: 1px solid var(--pytago-ink) !important;
-  outline-offset: 2px;
-  background: #fff !important;
+  border-bottom-color: var(--pytago-ink) !important;
+  outline: 0 !important;
   box-shadow: none !important;
 }
 
+#welcome .wl-preview-answer:focus-within::after {
+  width: 52px;
+}
+
+#welcome .wl-preview-answer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 172px;
+  width: 28px;
+  height: 3px;
+  background: var(--pytago-blue);
+  transition: width 140ms ease;
+  pointer-events: none;
+}
+
 #welcome .wl-preview-input:disabled {
-  border-color: #cbd2da !important;
-  border-left-color: #9eabc0 !important;
-  background: #f5f6f7 !important;
+  border-bottom-color: #dce2e9 !important;
   color: #667085 !important;
+  cursor: default;
 }
 
 #welcome .wl-preview-input::-webkit-inner-spin-button,
@@ -670,9 +704,43 @@ html.welcome-on body { overflow: hidden; }
 }
 
 #welcome .wl-preview-answer-hint {
+  grid-area: hint;
+  align-self: start;
+  max-width: 148px;
   margin: 0;
   color: var(--pytago-muted);
-  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
+  font: 600 11px/16px "Nunito Sans", Arial, sans-serif;
+}
+
+@media (max-width: 680px) {
+  #welcome .wl-preview-answer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(58px, auto) auto;
+    grid-template-areas:
+      "label"
+      "field"
+      "hint";
+    row-gap: 4px;
+    min-height: 0;
+    padding-bottom: 5px;
+  }
+
+  #welcome .wl-preview-answer-label::before {
+    margin-bottom: 5px;
+  }
+
+  #welcome .wl-preview-input {
+    min-height: 58px;
+    padding-left: 8px;
+  }
+
+  #welcome .wl-preview-answer::after {
+    left: 0;
+  }
+
+  #welcome .wl-preview-answer-hint {
+    max-width: none;
+  }
 }
 
 #welcome .wl-preview-controls {
