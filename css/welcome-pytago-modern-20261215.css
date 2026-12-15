@@ -1,12 +1,13 @@
-/* Pytago.id welcome — contemporary academic editorial
- * Product: a focused UTBK practice platform for Indonesian learners.
- * Character: assured, curious, precise.
- * World: an open mathematics worksheet, not a generic software dashboard.
+/* Pytago.id welcome — geometry-led academic practice
+ * Product: an UTBK practice platform for Indonesian learners.
+ * Character: confident, mathematical, bright.
+ * World: a modern mathematics worksheet with geometric construction marks.
  * Moment: a real question preview from the Pytago question bank.
- * Signature: one cobalt rule linking the headline to the practice sheet.
+ * Signature: π geometry, a navy chapter marker, and the cobalt axis track.
  * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
  * https://github.com/heydamir/unslop
  */
+
 
 #welcome,
 :root[data-theme="dark"] #welcome {
@@ -1080,116 +1081,219 @@ html.welcome-on body { overflow: hidden; }
 }
 
 
-/* Pytago Axis — a strong editorial rule derived from the geometry of the brand mark.
-   Use one bold section axis, chapter numbering, and quiet supporting rules.
-   No ambient decoration; the math and the actual question remain the visual focus. */
+/* Pytago Geometry — a math-led welcome composition.
+   π, coordinate dots and cut-corner geometry form the atmosphere; the question itself remains real UI. */
+
+#welcome,
+:root[data-theme="dark"] #welcome {
+  background: #f7f9fe !important;
+}
+
+#welcome .wl-wrap {
+  width: min(100% - 56px, 1480px);
+  background: transparent !important;
+}
 
 #welcome .wl-topbar {
   position: relative;
-  border-bottom: 0 !important;
+  z-index: 3;
+  min-height: 80px;
+  border-bottom: 1px solid #e6ebf3;
 }
 
-#welcome .wl-topbar::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: #dce3eb;
-}
-
+#welcome .wl-topbar::before,
 #welcome .wl-topbar::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  box-sizing: border-box;
-  width: 88px;
-  height: 6px;
-  border-right: 18px solid var(--pytago-blue);
-  background: var(--pytago-ink);
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  content: none !important;
 }
+
+#welcome .wl-main {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(34px, 4.6vh, 52px);
+  flex: 1;
+  padding: clamp(34px, 5vh, 54px) 0 38px;
+}
+
+#welcome .wl-hero-geometry {
+  position: absolute;
+  z-index: 0;
+  top: -80px;
+  left: -2.5%;
+  width: 105%;
+  height: min(580px, 58vw);
+  min-height: 430px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#welcome .wl-intro,
+#welcome .wl-playground {
+  position: relative;
+  z-index: 1;
+}
+
+#welcome .wl-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr);
+  align-items: center;
+  gap: clamp(42px, 6vw, 86px);
+  width: 100%;
+  max-width: none;
+  min-height: 330px;
+  padding: 0 6px;
+}
+
+#welcome .wl-intro-title { min-width: 0; }
+
+#welcome .wl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #e6efff;
+  color: var(--pytago-ink);
+  font: 700 14px/18px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-eyebrow::before {
+  content: "✣";
+  display: block;
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--pytago-blue);
+  font-size: 18px;
+  line-height: 1;
+}
+
+#welcome .wl-judul {
+  max-width: 840px;
+  margin: 0;
+  color: var(--pytago-ink) !important;
+  font: 700 clamp(62px, 6.35vw, 98px)/.96 "Fredoka", "Nunito Sans", sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+#welcome .wl-judul span { color: var(--pytago-blue) !important; }
 
 #welcome .wl-intro-title::after {
-  width: 68px;
-  height: 6px;
-  margin-top: 22px;
-  border-right: 14px solid var(--pytago-ink);
-  background: var(--pytago-blue);
-  clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
+  content: "";
+  display: block;
+  width: 170px;
+  height: 15px;
+  margin-top: 14px;
+  border-top: 7px solid var(--pytago-blue);
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+
+#welcome .wl-intro-action {
+  justify-self: end;
+  width: 100%;
+  max-width: 500px;
+  padding: 28px 30px 24px;
+  border: 1px solid #edf1f8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(10, 44, 110, .075);
+}
+
+#welcome .wl-sub {
+  max-width: 460px;
+  margin: 0;
+  color: #142c53 !important;
+  font: 600 19px/1.56 "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-aksi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 24px 0 0;
 }
 
 #welcome .wl-cta {
+  display: inline-flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 22px;
+  border: 1px solid var(--pytago-ink);
+  border-radius: 14px;
+  background: var(--pytago-ink) !important;
+  color: #fff !important;
+  font: 800 16px/1.2 "Nunito Sans", Arial, sans-serif;
+  box-shadow: none;
 }
 
 #welcome .wl-cta-arrow {
   display: block;
   align-self: center;
   position: static;
-  top: auto;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
   margin: 0;
   padding: 0;
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  transform: translateY(0);
   vertical-align: middle;
-  transform: translateY(2px);
-  transition: transform 160ms ease;
 }
 
-#welcome .wl-cta:hover .wl-cta-arrow {
-  transform: translate(3px, 2px);
+#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px); }
+
+#welcome .wl-guest-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 0;
+  color: var(--pytago-ink);
+  font: 700 14px/20px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-playground {
-  border-top: 0 !important;
-  border-bottom: 0 !important;
-  padding-top: 34px;
-  padding-bottom: 22px;
+  width: 100%;
+  max-width: none;
+  padding: 18px 28px 28px;
+  border: 1px solid #edf1f8 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  color: var(--pytago-text) !important;
+  box-shadow: 0 10px 28px rgba(10, 44, 110, .055) !important;
 }
 
-#welcome .wl-playground::before {
-  top: 0;
-  right: 0;
-  left: 0;
-  width: auto;
-  height: 2px;
-  background: #dce3eb;
-}
-
-#welcome .wl-playground::after {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 0;
-  box-sizing: border-box;
-  width: 142px;
-  height: 8px;
-  border-right: 28px solid var(--pytago-blue);
-  background: var(--pytago-ink);
-  clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
-  pointer-events: none;
-}
+#welcome .wl-playground::before,
+#welcome .wl-playground::after { content: none !important; }
 
 #welcome .wl-playground-head {
-  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(70px, 1fr) auto;
   align-items: center;
-  min-height: 76px;
-  border-bottom: 0;
-  padding: 8px 0 18px;
+  gap: 18px;
+  min-height: 70px;
+  padding: 0 0 18px;
+  border: 0;
+  background: transparent;
 }
 
 #welcome .wl-playground-heading {
+  display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
+  min-width: 0;
 }
 
 #welcome .wl-playground-index {
@@ -1197,124 +1301,356 @@ html.welcome-on body { overflow: hidden; }
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
+  width: 88px;
+  height: 62px;
+  min-width: 88px;
   padding: 0 0 2px;
   border: 0;
-  border-radius: 0;
+  border-radius: 13px 13px 13px 4px;
   background: var(--pytago-ink);
   color: #fff;
-  font: 700 18px/1 "Fredoka", "Nunito Sans", sans-serif;
-  clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%);
+  font: 700 27px/1 "Fredoka", "Nunito Sans", sans-serif;
+  clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
 }
 
 #welcome .wl-playground-heading h2 {
-  font-size: 25px;
+  margin: 0;
+  color: var(--pytago-ink);
+  font: 700 28px/1.15 "Fredoka", "Nunito Sans", sans-serif;
+  letter-spacing: -.02em;
 }
 
-#welcome .wl-playground-head::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: #e2e7ee;
+#welcome .wl-axis-track {
+  position: relative;
+  display: block;
+  align-self: center;
+  min-width: 42px;
+  height: 30px;
+  margin: 0 12px 0 4px;
+  border-bottom: 2px solid var(--pytago-blue);
 }
 
-#welcome .wl-playground-head::after {
+#welcome .wl-axis-track::before {
   content: "";
   position: absolute;
-  bottom: -1px;
+  bottom: -2px;
   left: 0;
-  box-sizing: border-box;
-  width: 70px;
-  height: 5px;
-  border-right: 12px solid var(--pytago-ink);
+  width: 22px;
+  height: 17px;
+  border-right: 2px solid var(--pytago-blue);
+  border-bottom: 2px solid var(--pytago-blue);
+  transform: skewX(-42deg);
+}
+
+#welcome .wl-axis-track i {
+  position: absolute;
+  bottom: -3px;
+  width: 11px;
+  height: 25px;
   background: var(--pytago-blue);
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  transform: skewX(-32deg);
+}
+
+#welcome .wl-axis-track i:nth-child(1) { right: 30px; }
+#welcome .wl-axis-track i:nth-child(2) { right: 15px; }
+#welcome .wl-axis-track i:nth-child(3) { right: 0; }
+
+#welcome .wl-preview-context {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  max-width: 260px;
+  padding: 0;
+  color: var(--pytago-muted);
+  font: 700 12px/17px "Nunito Sans", Arial, sans-serif;
+  text-align: right;
+}
+
+#welcome .wl-preview-topic { color: var(--pytago-ink); }
+#welcome .wl-preview-context-sep { background: #d3dce8; }
+
+#welcome .wl-preview-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+}
+
+#welcome .wl-question-column {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 22px 28px 16px !important;
+  background: transparent !important;
 }
 
 #welcome .wl-answer-column {
-  position: relative;
-  border-top: 0 !important;
-  padding-top: 26px;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 4px 28px 4px !important;
+  border: 0 !important;
+  background: transparent !important;
 }
 
-#welcome .wl-answer-column::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: #e2e7ee;
+#welcome .wl-column-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #e6efff;
+  color: var(--pytago-blue);
+  font: 800 14px/20px "Nunito Sans", Arial, sans-serif;
 }
 
-#welcome .wl-answer-column::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  box-sizing: border-box;
-  width: 58px;
-  height: 5px;
-  border-right: 10px solid var(--pytago-ink);
+#welcome .wl-preview-question {
+  max-width: 100%;
+  margin: 12px 0 0;
+  color: var(--pytago-ink) !important;
+  font: 600 21px/1.55 "Nunito Sans", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-question p { margin: 0 0 10px; }
+#welcome .wl-preview-question p:last-child { margin-bottom: 0; }
+#welcome .wl-answer-heading { display: none !important; }
+
+#welcome .wl-preview-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 32px;
+  width: 100%;
+  margin: 8px 0 0;
+  border: 0;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 7px 12px;
+  border: 1px solid #e4ebf5 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--pytago-ink) !important;
+  box-shadow: none !important;
+  font: 600 19px/1.4 "Nunito Sans", Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option::before { content: none !important; }
+
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
+  border-color: #b9cbe5 !important;
+  background: #f8faff !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option.is-selected,
+#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+  border-color: var(--pytago-blue) !important;
+  background: #f0f5ff !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:focus-visible {
+  outline: 2px solid #8793a5 !important;
+  outline-offset: 2px;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:disabled {
+  cursor: default;
+  opacity: .78;
+}
+
+#welcome .wl-preview-option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: var(--pytago-ink) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font: 700 19px/1 "Fredoka", "Nunito Sans", sans-serif;
+  text-align: center;
+}
+
+#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
+#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
+  background: var(--pytago-blue) !important;
+  color: #fff !important;
+}
+
+#welcome .wl-preview-option-text,
+#welcome .wl-preview-option-text * {
+  min-width: 0;
+  color: inherit !important;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-option-text p { margin: 0; }
+
+#welcome .wl-preview-answer {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  grid-template-areas: "label field";
+  align-items: center;
+  column-gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+#welcome .wl-preview-answer-label {
+  grid-area: label;
+  color: var(--pytago-ink);
+  font: 700 16px/20px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-input {
+  grid-area: field;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 10px;
+  border: 0 !important;
+  border-bottom: 2px solid #cbd7e5 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: var(--pytago-ink) !important;
+  box-shadow: none !important;
+  font: 700 25px/1.2 "Fredoka", "Nunito Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+#welcome .wl-preview-input:focus,
+#welcome .wl-preview-input:focus-visible {
+  border-bottom-color: var(--pytago-blue) !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#welcome .wl-preview-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: 18px 28px 0;
+}
+
+#welcome .wl-preview-check,
+#welcome .wl-preview-next {
+  min-width: 130px;
+  min-height: 46px;
+  padding: 9px 17px;
+  border: 1px solid var(--pytago-ink);
+  border-radius: 10px;
+  background: var(--pytago-ink);
+  color: #fff;
+  font: 800 13px/18px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-check:hover,
+#welcome .wl-preview-next:hover {
+  border-color: var(--pytago-blue);
   background: var(--pytago-blue);
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
 }
 
 #welcome .wl-preview-explanation {
-  position: relative;
-  border-top: 0;
-  padding-top: 20px;
+  margin: 18px 28px 0;
+  padding: 18px 0 0;
+  border-top: 1px solid #e4ebf5;
 }
 
-#welcome .wl-preview-explanation::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: #e2e7ee;
-}
-
-#welcome .wl-preview-explanation::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 34px;
-  height: 4px;
-  background: var(--pytago-blue);
-  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
-}
-
-@media (max-width: 860px) {
-  #welcome .wl-playground { padding-top: 30px; }
-  #welcome .wl-playground::after { width: 118px; height: 7px; }
-}
-
-@media (max-width: 680px) {
-  #welcome .wl-playground { padding-top: 26px; }
-  #welcome .wl-playground::after { width: 88px; height: 6px; }
-  #welcome .wl-playground-head {
+@media (max-width: 1040px) {
+  #welcome .wl-wrap { width: min(100% - 40px, 920px); }
+  #welcome .wl-main { gap: 34px; padding-top: 36px; }
+  #welcome .wl-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+    gap: 28px;
     min-height: 0;
-    padding: 4px 0 16px;
+  }
+  #welcome .wl-judul { font-size: clamp(54px, 7vw, 76px); }
+  #welcome .wl-intro-action { padding: 24px; }
+  #welcome .wl-sub { font-size: 16px; }
+  #welcome .wl-playground { padding: 16px 18px 22px; }
+  #welcome .wl-question-column { padding-right: 14px !important; padding-left: 14px !important; }
+  #welcome .wl-answer-column { padding-right: 14px !important; padding-left: 14px !important; }
+  #welcome .wl-axis-track { margin-right: 0; }
+}
+
+@media (max-width: 760px) {
+  #welcome .wl-wrap { width: min(100% - 32px, 600px); }
+  #welcome .wl-topbar { min-height: 68px; }
+  #welcome .wl-main { gap: 28px; padding: 28px 0 24px; }
+  #welcome .wl-hero-geometry { top: -20px; height: 380px; min-height: 0; opacity: .68; }
+  #welcome .wl-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    min-height: 0;
+    padding: 0;
+  }
+  #welcome .wl-judul { font-size: clamp(48px, 10vw, 68px); }
+  #welcome .wl-eyebrow { margin-bottom: 16px; }
+  #welcome .wl-intro-action {
+    justify-self: start;
+    max-width: 520px;
+    padding: 22px;
+  }
+  #welcome .wl-sub { font-size: 16px; }
+  #welcome .wl-playground { padding: 14px 14px 20px; border-radius: 18px !important; }
+  #welcome .wl-playground-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 16px;
   }
   #welcome .wl-playground-index {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    font-size: 16px;
+    width: 54px;
+    height: 48px;
+    min-width: 54px;
+    font-size: 21px;
   }
   #welcome .wl-playground-heading { gap: 10px; }
-  #welcome .wl-playground-heading h2 { font-size: 22px; }
-  #welcome .wl-answer-column { padding-top: 20px; }
+  #welcome .wl-playground-heading h2 { font-size: 21px; }
+  #welcome .wl-axis-track { display: none; }
+  #welcome .wl-preview-context {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    max-width: none;
+    padding-left: 64px;
+    text-align: left;
+  }
+  #welcome .wl-question-column { padding: 16px 8px 14px !important; }
+  #welcome .wl-preview-question { font-size: 17px; line-height: 1.55; }
+  #welcome .wl-answer-column { padding: 4px 8px !important; }
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  #welcome #wl-preview-options > button.wl-preview-option { min-height: 54px; font-size: 17px; }
+  #welcome .wl-preview-option-letter { flex-basis: 38px; width: 38px; min-width: 38px; height: 38px; }
+  #welcome .wl-preview-answer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "field"; row-gap: 6px; }
+  #welcome .wl-preview-controls { margin: 18px 8px 0; }
+}
+
+@media (max-width: 390px) {
+  #welcome .wl-wrap { width: min(100% - 24px, 360px); }
+  #welcome .wl-judul { font-size: 44px; }
+  #welcome .wl-intro-action { padding: 18px; }
+  #welcome .wl-preview-context { padding-left: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #welcome .wl-cta-arrow { transition: none !important; }
+  #welcome .wl-cta-arrow,
+  #welcome #wl-preview-options > button.wl-preview-option {
+    transition: none !important;
+  }
 }
