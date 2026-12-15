@@ -7013,6 +7013,33 @@ segarkanSoalBawaan();
         esc(name) + '</button>';
     }).join('');
   }
+  function formJurusanSekolah(p) {
+    const deskripsi = {
+      IPA: 'Matematika, fisika, kimia, dan biologi.',
+      IPS: 'Ekonomi, geografi, sejarah, dan sosiologi.',
+      Bahasa: 'Bahasa, sastra, dan kajian budaya.',
+      SMK: 'Bidang keahlian sesuai program kejuruan di sekolah.',
+      Lainnya: 'Pilih jika jurusanmu belum tercantum di atas.'
+    };
+    const terpilih = PROFIL_JURUSAN.find(([value]) => value && value === p.jurusan);
+    return `<div class="ob-school-major">
+      <div class="ob-education-header">
+        <span>Jurusan sekolah <span class="ob-required" aria-hidden="true">*</span></span>
+        <span id="school-major-summary" class="ob-education-summary">${esc(terpilih ? terpilih[1] : 'Belum dipilih')}</span>
+      </div>
+      <div class="ob-education-options" role="radiogroup" aria-label="Jurusan sekolah">
+        ${PROFIL_JURUSAN.filter(([value]) => value).map(([value, label]) => `<label class="ob-education-option ob-school-major-option">
+          <input type="radio" name="ob-jur" value="${esc(value)}" ${p.jurusan === value ? 'checked' : ''}>
+          <span class="ob-radio-ring" aria-hidden="true"><span class="ob-radio-core"></span></span>
+          <span class="ob-school-major-copy">
+            <span class="ob-education-option-label">${esc(label)}</span>
+            <small>${esc(deskripsi[value] || '')}</small>
+          </span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }
+
   function formJenjang(p) {
     const selected = EDUCATION_OPTIONS.find((x) => x.id === p.statusPendidikan) || null;
     return `<div class="ob-education-header">
@@ -7081,8 +7108,8 @@ segarkanSoalBawaan();
       case 6: return statusKuliah(p.statusPendidikan)
         ? { teks: bubble('Apa program studi yang sedang kamu tempuh saat ini?'), tombol: 'Lanjut',
             form: `<div class="ob-f">${lab('ob-prodi-kuliah', 'Program studi', true, false)}<input class="ob-input" id="ob-prodi-kuliah" maxlength="120" placeholder="Pilih program studi sesuai kampus" value="${esc(p.jurusan)}" list="ob-prodi-kuliah-list" autocomplete="off"><datalist id="ob-prodi-kuliah-list"></datalist></div>` }
-        : { teks: bubble('Apa jurusan atau bidang studimu saat ini?'), tombol: 'Lanjut',
-            form: `<div class="ob-f" role="radiogroup" aria-label="Jurusan"><span class="ob-lab">Jurusan <span style="color:var(--ob-err)">*</span></span><div class="ob-grid2">${radio('ob-jur', PROFIL_JURUSAN, p.jurusan)}</div></div>` };
+        : { teks: `<header class="ob-education-intro"><h1>Jurusan sekolahmu apa<span>?</span></h1></header>`, tombol: 'Lanjut',
+            form: formJurusanSekolah(p) };
       case 7: return { teks: bubble('Sudah punya kampus tujuan? Isi target PTN-mu di sini.'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Target PTN', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(draf.ptn)}" list="ob-ptn" autocomplete="off"><datalist id="ob-ptn"></datalist></div>` };
       case 8: return { teks: bubble('Kalau begitu, program studi apa yang ingin kamu perjuangkan?'), tombol: 'Lanjut',
@@ -7392,6 +7419,12 @@ segarkanSoalBawaan();
   }
   OB.addEventListener('change', async (e) => {
     if (tahap === 4 && e.target.name === 'ob-status') { perbaruiDetailJenjang(e.target.value); return; }
+    if (tahap === 6 && e.target.name === 'ob-jur') {
+      const summary = $('school-major-summary');
+      const selected = PROFIL_JURUSAN.find(([value]) => value === e.target.value);
+      if (summary && selected) summary.textContent = selected[1];
+      return;
+    }
     if (e.target.id === 'ob-kampus') {
       const kampus = await muatKampusProfil().catch(() => []);
       const k = kampus.find((x) => teksKampus(x) === e.target.value.trim());
