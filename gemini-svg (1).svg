@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 20" width="100%" height="20" role="img" aria-label="Divider langkah logika">
+  
+  <line x1="0" y1="10" x2="920" y2="10" stroke="#DBEAFE" stroke-width="1.5" />
+
+  
+  <line x1="0" y1="10" x2="96" y2="10" stroke="#145CC5" stroke-width="2.5" stroke-linecap="round" />
+
+  
+  <circle cx="104" cy="10" r="3.5" fill="#FFFFFF" stroke="#145CC5" stroke-width="2" />
+
+  
+  <line x1="110" y1="10" x2="156" y2="10" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" />
+</svg>
