@@ -2133,3 +2133,74 @@ html.welcome-on body { overflow: hidden; }
     justify-content: flex-end;
   }
 }
+
+
+/* Pytago answer choices — letterforms carry the identity, not dark tiles. */
+#welcome #wl-preview-options > button.wl-preview-option {
+  transform: translateX(0);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease-out,
+    background-color 160ms ease-out;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
+  transform: translateX(3px);
+  border-color: #c5d2e2 !important;
+  background: #f8faff !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:active:not(:disabled) {
+  transform: translateX(5px) scale(.985);
+}
+
+#welcome #wl-preview-options > button.wl-preview-option.is-selected,
+#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+  transform: translateX(4px);
+  border-color: #9fb4cf !important;
+  background: #eef4fc !important;
+  box-shadow: inset 3px 0 0 var(--pytago-blue) !important;
+}
+
+#welcome .wl-preview-option-letter {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--pytago-ink) !important;
+  box-shadow: none !important;
+  font: 800 18px/1.25 "Nunito Sans", Arial, sans-serif !important;
+  text-align: left;
+  transition: color 160ms ease-out;
+}
+
+#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
+#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
+  background: transparent !important;
+  color: var(--pytago-ink) !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:focus-visible {
+  outline: 2px solid #8793a5 !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome #wl-preview-options > button.wl-preview-option,
+  #welcome .wl-preview-option-letter {
+    transition: none !important;
+  }
+  #welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled),
+  #welcome #wl-preview-options > button.wl-preview-option:active:not(:disabled),
+  #welcome #wl-preview-options > button.wl-preview-option.is-selected,
+  #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+    transform: none !important;
+  }
+}
