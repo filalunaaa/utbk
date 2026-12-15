@@ -3,7 +3,7 @@
  * Character: confident, mathematical, bright.
  * World: a modern mathematics worksheet with geometric construction marks.
  * Moment: a real question preview from the Pytago question bank.
- * Signature: π geometry, a navy chapter marker, and the cobalt axis track.
+ * Signature: π geometry, a navy chapter marker, and the cobalt section-divider rule.
  * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
  * https://github.com/heydamir/unslop
  */
@@ -1907,9 +1907,9 @@ html.welcome-on body { overflow: hidden; }
   display: block;
   width: 100%;
   max-width: none;
-  height: 12px;
+  height: auto;
   margin: 0;
-  object-fit: fill;
+  object-fit: contain;
 }
 
 #welcome .wl-question-column {
@@ -1925,9 +1925,6 @@ html.welcome-on body { overflow: hidden; }
     padding-bottom: 8px !important;
   }
 
-  #welcome .wl-section-divider {
-    height: 12px;
-  }
 
   #welcome .wl-question-column {
     padding: 8px 8px 14px !important;
