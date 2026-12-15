@@ -8,9 +8,7 @@
  * https://github.com/heydamir/unslop
  */
 
-
-#welcome,
-:root[data-theme="dark"] #welcome {
+#welcome, :root[data-theme="dark"] #welcome {
   --pytago-ink: #0a2c6e;
   --pytago-blue: #145cc5;
   --pytago-text: #18283d;
@@ -33,11 +31,9 @@
 html.welcome-on #welcome { display: block; }
 html.welcome-on body { overflow: hidden; }
 
-#welcome,
-#welcome * { box-sizing: border-box; }
+#welcome, #welcome * { box-sizing: border-box; }
 
-#welcome button,
-#welcome input { font-family: inherit; }
+#welcome button, #welcome input { font-family: inherit; }
 
 #welcome .wl-wrap {
   display: flex;
@@ -308,27 +304,6 @@ html.welcome-on body { overflow: hidden; }
   color: var(--pytago-ink);
 }
 
-#welcome .wl-playground-heading {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  min-width: 0;
-}
-
-
-#welcome .wl-playground-kicker {
-  margin: 0 0 4px;
-  color: var(--pytago-muted);
-  font: 700 11px/17px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-playground-heading h2 {
-  margin: 0;
-  color: var(--pytago-ink);
-  font: 700 23px/1.2 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.025em;
-}
-
 #welcome .wl-preview-context {
   display: flex;
   align-items: center;
@@ -434,8 +409,7 @@ html.welcome-on body { overflow: hidden; }
   font: 600 13px/1.45 "Nunito Sans", Arial, sans-serif;
 }
 
-#welcome .wl-preview-question th,
-#welcome .wl-preview-question td {
+#welcome .wl-preview-question th, #welcome .wl-preview-question td {
   padding: 7px 9px;
   border: 1px solid var(--pytago-border);
   text-align: left;
@@ -447,18 +421,14 @@ html.welcome-on body { overflow: hidden; }
   font-weight: 700;
 }
 
-#welcome .wl-preview-question img,
-#welcome .wl-preview-question svg,
-#welcome .wl-preview-question canvas {
+#welcome .wl-preview-question img, #welcome .wl-preview-question svg, #welcome .wl-preview-question canvas {
   max-width: 100%;
   max-height: 190px;
   height: auto;
   object-fit: contain;
 }
 
-#welcome .wl-preview-question mjx-container,
-#welcome .wl-preview-option-text mjx-container,
-#welcome .wl-preview-explanation-content mjx-container {
+#welcome .wl-preview-question mjx-container, #welcome .wl-preview-option-text mjx-container, #welcome .wl-preview-explanation-content mjx-container {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -537,15 +507,13 @@ html.welcome-on body { overflow: hidden; }
   background: #fafbfc !important;
 }
 
-#welcome #wl-preview-options > button.wl-preview-option.is-selected,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+#welcome #wl-preview-options > button.wl-preview-option.is-selected, #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
   border-color: #9eafc3 !important;
   background: #f3f6fa !important;
   color: var(--pytago-ink) !important;
 }
 
-#welcome #wl-preview-options > button.wl-preview-option.is-selected::before,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"]::before {
+#welcome #wl-preview-options > button.wl-preview-option.is-selected::before, #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"]::before {
   background: var(--pytago-blue);
 }
 
@@ -575,13 +543,11 @@ html.welcome-on body { overflow: hidden; }
   text-align: left;
 }
 
-#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
-#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
+#welcome .wl-preview-option.is-selected .wl-preview-option-letter, #welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
   color: var(--pytago-ink);
 }
 
-#welcome .wl-preview-option-text,
-#welcome .wl-preview-option-text * {
+#welcome .wl-preview-option-text, #welcome .wl-preview-option-text * {
   min-width: 0;
   color: inherit !important;
   overflow-wrap: anywhere;
@@ -639,8 +605,7 @@ html.welcome-on body { overflow: hidden; }
   border-bottom-color: #8ea6c5 !important;
 }
 
-#welcome .wl-preview-input:focus,
-#welcome .wl-preview-input:focus-visible {
+#welcome .wl-preview-input:focus, #welcome .wl-preview-input:focus-visible {
   border-bottom-color: var(--pytago-ink) !important;
   outline: 0 !important;
   box-shadow: none !important;
@@ -669,8 +634,7 @@ html.welcome-on body { overflow: hidden; }
   cursor: default;
 }
 
-#welcome .wl-preview-input::-webkit-inner-spin-button,
-#welcome .wl-preview-input::-webkit-outer-spin-button {
+#welcome .wl-preview-input::-webkit-inner-spin-button, #welcome .wl-preview-input::-webkit-outer-spin-button {
   margin: 0;
   appearance: none;
   -webkit-appearance: none;
@@ -706,8 +670,7 @@ html.welcome-on body { overflow: hidden; }
   margin: 16px 0 0;
 }
 
-#welcome .wl-preview-check,
-#welcome .wl-preview-next {
+#welcome .wl-preview-check, #welcome .wl-preview-next {
   min-width: 116px;
   min-height: 40px;
   padding: 8px 13px;
@@ -720,8 +683,7 @@ html.welcome-on body { overflow: hidden; }
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-#welcome .wl-preview-check:hover,
-#welcome .wl-preview-next:hover {
+#welcome .wl-preview-check:hover, #welcome .wl-preview-next:hover {
   border-color: var(--pytago-blue);
   background: var(--pytago-blue);
 }
@@ -768,13 +730,7 @@ html.welcome-on body { overflow: hidden; }
   outline-offset: 3px;
 }
 
-:root[data-theme="dark"] #welcome,
-:root[data-theme="dark"] #welcome .wl-wrap,
-:root[data-theme="dark"] #welcome .wl-playground,
-:root[data-theme="dark"] #welcome .wl-playground-head,
-:root[data-theme="dark"] #welcome .wl-preview-body,
-:root[data-theme="dark"] #welcome .wl-question-column,
-:root[data-theme="dark"] #welcome .wl-answer-column {
+:root[data-theme="dark"] #welcome, :root[data-theme="dark"] #welcome .wl-wrap, :root[data-theme="dark"] #welcome .wl-playground, :root[data-theme="dark"] #welcome .wl-playground-head, :root[data-theme="dark"] #welcome .wl-preview-body, :root[data-theme="dark"] #welcome .wl-question-column, :root[data-theme="dark"] #welcome .wl-answer-column {
   background: #fff !important;
   color: var(--pytago-text) !important;
 }
@@ -854,21 +810,14 @@ html.welcome-on body { overflow: hidden; }
   #welcome .wl-cta { width: min(100%, 320px); }
   #welcome .wl-guest-link { align-self: flex-start; }
   #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
-  #welcome .wl-preview-check,
-  #welcome .wl-preview-next { min-width: 106px; }
+  #welcome .wl-preview-check, #welcome .wl-preview-next { min-width: 106px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #welcome .wl-cta,
-  #welcome .wl-cta-arrow,
-  #welcome .wl-login-link,
-  #welcome .wl-preview-option,
-  #welcome .wl-preview-check,
-  #welcome .wl-preview-next {
+  #welcome .wl-cta, #welcome .wl-cta-arrow, #welcome .wl-login-link, #welcome .wl-preview-option, #welcome .wl-preview-check, #welcome .wl-preview-next {
     transition: none !important;
   }
 }
-
 
 /* Composition refinement: editorial lead followed by a full-width exercise sheet.
    The hierarchy comes from the mathematics, not a stock split-hero template. */
@@ -982,7 +931,6 @@ html.welcome-on body { overflow: hidden; }
   }
 }
 
-
 /* The question prompt spans the sheet; answers follow beneath it. */
 #welcome .wl-preview-body {
   grid-template-columns: minmax(0, 1fr);
@@ -1013,7 +961,6 @@ html.welcome-on body { overflow: hidden; }
   #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
 }
 
-
 /* Playful, sturdy type system for the Pytago welcome screen.
    Fredoka gives display text a rounded voice; Nunito Sans keeps all UI copy
    friendly while retaining strong stroke weight at small sizes. */
@@ -1023,10 +970,7 @@ html.welcome-on body { overflow: hidden; }
   font-synthesis: none;
 }
 
-#welcome .wl-wordmark,
-#welcome .wl-judul,
-#welcome .wl-playground-heading h2,
-#welcome .wl-preview-explanation-title {
+#welcome .wl-wordmark, #welcome .wl-judul, #welcome .wl-preview-explanation-title {
   font-family: "Fredoka", "Nunito Sans", sans-serif;
   font-weight: 700;
 }
@@ -1035,26 +979,15 @@ html.welcome-on body { overflow: hidden; }
   letter-spacing: -.025em;
 }
 
-#welcome .wl-sub,
-#welcome .wl-preview-question,
-#welcome .wl-preview-option,
-#welcome .wl-preview-explanation-content {
+#welcome .wl-sub, #welcome .wl-preview-question, #welcome .wl-preview-option, #welcome .wl-preview-explanation-content {
   font-weight: 600;
 }
 
-#welcome .wl-cta,
-#welcome .wl-preview-check,
-#welcome .wl-preview-next,
-#welcome .wl-login-link {
+#welcome .wl-cta, #welcome .wl-preview-check, #welcome .wl-preview-next, #welcome .wl-login-link {
   font-weight: 800;
 }
 
-#welcome .wl-eyebrow,
-#welcome .wl-playground-kicker,
-#welcome .wl-column-label,
-#welcome .wl-preview-context,
-#welcome .wl-answer-note,
-#welcome .wl-footnote {
+#welcome .wl-eyebrow, #welcome .wl-column-label, #welcome .wl-preview-context, #welcome .wl-answer-note, #welcome .wl-footnote {
   font-family: "Nunito Sans", Arial, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
@@ -1065,12 +998,10 @@ html.welcome-on body { overflow: hidden; }
   font-weight: 800;
 }
 
-
 /* Pytago Geometry — a math-led welcome composition.
    π, coordinate dots and cut-corner geometry form the atmosphere; the question itself remains real UI. */
 
-#welcome,
-:root[data-theme="dark"] #welcome {
+#welcome, :root[data-theme="dark"] #welcome {
   background: #f7f9fe !important;
 }
 
@@ -1086,8 +1017,7 @@ html.welcome-on body { overflow: hidden; }
   border-bottom: 1px solid #e6ebf3;
 }
 
-#welcome .wl-topbar::before,
-#welcome .wl-topbar::after {
+#welcome .wl-topbar::before, #welcome .wl-topbar::after {
   content: none !important;
 }
 
@@ -1114,8 +1044,7 @@ html.welcome-on body { overflow: hidden; }
   pointer-events: none;
 }
 
-#welcome .wl-intro,
-#welcome .wl-playground {
+#welcome .wl-intro, #welcome .wl-playground {
   position: relative;
   z-index: 1;
 }
@@ -1260,8 +1189,7 @@ html.welcome-on body { overflow: hidden; }
   box-shadow: 0 10px 28px rgba(10, 44, 110, .055) !important;
 }
 
-#welcome .wl-playground::before,
-#welcome .wl-playground::after { content: none !important; }
+#welcome .wl-playground::before, #welcome .wl-playground::after { content: none !important; }
 
 #welcome .wl-playground-head {
   display: grid;
@@ -1273,56 +1201,6 @@ html.welcome-on body { overflow: hidden; }
   border: 0;
   background: transparent;
 }
-
-#welcome .wl-playground-heading {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 0;
-}
-
-
-#welcome .wl-playground-heading h2 {
-  margin: 0;
-  color: var(--pytago-ink);
-  font: 700 28px/1.15 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.02em;
-}
-
-#welcome .wl-axis-track {
-  position: relative;
-  display: block;
-  align-self: center;
-  min-width: 42px;
-  height: 30px;
-  margin: 0 12px 0 4px;
-  border-bottom: 2px solid var(--pytago-blue);
-}
-
-#welcome .wl-axis-track::before {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 22px;
-  height: 17px;
-  border-right: 2px solid var(--pytago-blue);
-  border-bottom: 2px solid var(--pytago-blue);
-  transform: skewX(-42deg);
-}
-
-#welcome .wl-axis-track i {
-  position: absolute;
-  bottom: -3px;
-  width: 11px;
-  height: 25px;
-  background: var(--pytago-blue);
-  transform: skewX(-32deg);
-}
-
-#welcome .wl-axis-track i:nth-child(1) { right: 30px; }
-#welcome .wl-axis-track i:nth-child(2) { right: 15px; }
-#welcome .wl-axis-track i:nth-child(3) { right: 0; }
 
 #welcome .wl-preview-context {
   display: flex;
@@ -1420,8 +1298,7 @@ html.welcome-on body { overflow: hidden; }
   background: #f8faff !important;
 }
 
-#welcome #wl-preview-options > button.wl-preview-option.is-selected,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+#welcome #wl-preview-options > button.wl-preview-option.is-selected, #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
   border-color: var(--pytago-blue) !important;
   background: #f0f5ff !important;
 }
@@ -1454,14 +1331,12 @@ html.welcome-on body { overflow: hidden; }
   text-align: center;
 }
 
-#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
-#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
+#welcome .wl-preview-option.is-selected .wl-preview-option-letter, #welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
   background: var(--pytago-blue) !important;
   color: #fff !important;
 }
 
-#welcome .wl-preview-option-text,
-#welcome .wl-preview-option-text * {
+#welcome .wl-preview-option-text, #welcome .wl-preview-option-text * {
   min-width: 0;
   color: inherit !important;
   overflow-wrap: anywhere;
@@ -1504,8 +1379,7 @@ html.welcome-on body { overflow: hidden; }
   -moz-appearance: textfield;
 }
 
-#welcome .wl-preview-input:focus,
-#welcome .wl-preview-input:focus-visible {
+#welcome .wl-preview-input:focus, #welcome .wl-preview-input:focus-visible {
   border-bottom-color: var(--pytago-blue) !important;
   outline: 0 !important;
   box-shadow: none !important;
@@ -1517,8 +1391,7 @@ html.welcome-on body { overflow: hidden; }
   margin: 18px 28px 0;
 }
 
-#welcome .wl-preview-check,
-#welcome .wl-preview-next {
+#welcome .wl-preview-check, #welcome .wl-preview-next {
   min-width: 130px;
   min-height: 46px;
   padding: 9px 17px;
@@ -1529,8 +1402,7 @@ html.welcome-on body { overflow: hidden; }
   font: 800 13px/18px "Nunito Sans", Arial, sans-serif;
 }
 
-#welcome .wl-preview-check:hover,
-#welcome .wl-preview-next:hover {
+#welcome .wl-preview-check:hover, #welcome .wl-preview-next:hover {
   border-color: var(--pytago-blue);
   background: var(--pytago-blue);
 }
@@ -1555,7 +1427,6 @@ html.welcome-on body { overflow: hidden; }
   #welcome .wl-playground { padding: 16px 18px 22px; }
   #welcome .wl-question-column { padding-right: 14px !important; padding-left: 14px !important; }
   #welcome .wl-answer-column { padding-right: 14px !important; padding-left: 14px !important; }
-  #welcome .wl-axis-track { margin-right: 0; }
 }
 
 @media (max-width: 760px) {
@@ -1584,9 +1455,6 @@ html.welcome-on body { overflow: hidden; }
     align-items: center;
     padding-bottom: 16px;
   }
-  #welcome .wl-playground-heading { gap: 10px; }
-  #welcome .wl-playground-heading h2 { font-size: 21px; }
-  #welcome .wl-axis-track { display: none; }
   #welcome .wl-preview-context {
     grid-column: 1 / -1;
     justify-content: flex-start;
@@ -1612,12 +1480,10 @@ html.welcome-on body { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #welcome .wl-cta-arrow,
-  #welcome #wl-preview-options > button.wl-preview-option {
+  #welcome .wl-cta-arrow, #welcome #wl-preview-options > button.wl-preview-option {
     transition: none !important;
   }
 }
-
 
 /* Reference alignment pass — restore the proportions and hierarchy of the supplied Pytago composition. */
 #welcome .wl-topbar {
@@ -1753,46 +1619,6 @@ html.welcome-on body { overflow: hidden; }
   padding: 0 0 8px;
 }
 
-#welcome .wl-playground-heading {
-  align-items: center;
-  gap: 24px;
-}
-
-
-#welcome .wl-playground-heading h2 {
-  font-size: 30px;
-  white-space: nowrap;
-}
-
-#welcome .wl-axis-track {
-  width: 100%;
-  min-width: 0;
-  height: 34px;
-  margin: 0;
-  border-bottom: 2px solid var(--pytago-blue);
-}
-
-#welcome .wl-axis-track::before {
-  bottom: -2px;
-  left: 0;
-  width: 28px;
-  height: 23px;
-  border-right: 2px solid var(--pytago-blue);
-  border-bottom: 2px solid var(--pytago-blue);
-  transform: skewX(-42deg);
-}
-
-#welcome .wl-axis-track i {
-  bottom: -3px;
-  width: 14px;
-  height: 31px;
-  transform: skewX(-34deg);
-}
-
-#welcome .wl-axis-track i:nth-child(1) { right: 36px; }
-#welcome .wl-axis-track i:nth-child(2) { right: 18px; }
-#welcome .wl-axis-track i:nth-child(3) { right: 0; }
-
 #welcome .wl-preview-context { display: none !important; }
 
 #welcome .wl-question-column {
@@ -1878,11 +1704,6 @@ html.welcome-on body { overflow: hidden; }
     transform: translateY(76px);
   }
   #welcome .wl-playground { padding: 6px 22px 24px; }
-  #welcome .wl-playground-heading { gap: 18px; }
-  #welcome .wl-playground-heading h2 {
-    font-size: 25px;
-    white-space: normal;
-  }
   #welcome .wl-question-column { padding-inline: 22px !important; }
   #welcome .wl-answer-column { padding-inline: 22px !important; }
   #welcome .wl-preview-controls { margin-inline: 22px; }
@@ -1914,9 +1735,6 @@ html.welcome-on body { overflow: hidden; }
     min-height: 0;
     padding-bottom: 16px;
   }
-  #welcome .wl-playground-heading { gap: 10px; }
-  #welcome .wl-playground-heading h2 { font-size: 21px; }
-  #welcome .wl-axis-track { display: none; }
   #welcome .wl-question-column { padding: 16px 8px 14px !important; }
   #welcome .wl-preview-question { font-size: 17px; line-height: 1.55; }
   #welcome .wl-preview-options {
@@ -1957,9 +1775,6 @@ html.welcome-on body { overflow: hidden; }
   #welcome .wl-intro-action { padding: 18px; }
 }
 
-
-
-/* Pytago divider — a quiet ruled line with one cobalt signature. */
 #welcome .wl-playground-head {
   position: relative;
   display: block;
@@ -1968,75 +1783,8 @@ html.welcome-on body { overflow: hidden; }
   border: 0 !important;
 }
 
-#welcome .wl-playground-heading {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  width: max-content;
-  max-width: 100%;
-  min-height: 70px;
-}
-
-#welcome .wl-axis-track {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 82px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  pointer-events: none;
-  overflow: visible;
-}
-
-#welcome .wl-axis-track::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 9px;
-  left: 0;
-  width: auto;
-  height: 1px;
-  border: 0;
-  border-radius: 0;
-  background: #DBEAFE;
-  transform: none;
-}
-
-#welcome .wl-axis-track::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  left: 0;
-  width: 64px;
-  height: 3px;
-  border: 0;
-  border-radius: 999px;
-  background: #145CC5;
-}
-
-#welcome .wl-axis-dot {
-  position: absolute;
-  bottom: 6px;
-  left: 64px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #145CC5;
-  transform: translateX(-50%);
-}
-
 @media (max-width: 1040px) and (min-width: 761px) {
   #welcome .wl-playground-head { min-height: 78px; }
-  #welcome .wl-playground-heading {
-    gap: 0;
-    min-height: 62px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -2046,26 +1794,8 @@ html.welcome-on body { overflow: hidden; }
     padding: 0 0 12px;
     border: 0 !important;
   }
-  #welcome .wl-playground-heading {
-    display: flex;
-    gap: 0;
-    width: auto;
-    min-height: 0;
-    max-width: none;
-  }
-  #welcome .wl-axis-track {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: 16px;
-    margin-top: 8px;
-  }
-  #welcome .wl-axis-track::before { bottom: 7px; }
-  #welcome .wl-axis-track::after { bottom: 6px; }
-  #welcome .wl-axis-dot { bottom: 4px; }
   #welcome .wl-question-head { justify-content: flex-end; }
 }
-
 
 /* Pytago answer choices — letterforms carry the identity, not dark tiles. */
 #welcome #wl-preview-options > button.wl-preview-option {
@@ -2086,8 +1816,7 @@ html.welcome-on body { overflow: hidden; }
   transform: translateX(5px) scale(.985);
 }
 
-#welcome #wl-preview-options > button.wl-preview-option.is-selected,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+#welcome #wl-preview-options > button.wl-preview-option.is-selected, #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
   transform: translateX(4px);
   border-color: #9fb4cf !important;
   background: #eef4fc !important;
@@ -2113,8 +1842,7 @@ html.welcome-on body { overflow: hidden; }
   transition: color 160ms ease-out;
 }
 
-#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
-#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
+#welcome .wl-preview-option.is-selected .wl-preview-option-letter, #welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
   background: transparent !important;
   color: var(--pytago-ink) !important;
 }
@@ -2125,19 +1853,14 @@ html.welcome-on body { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #welcome #wl-preview-options > button.wl-preview-option,
-  #welcome .wl-preview-option-letter {
+  #welcome #wl-preview-options > button.wl-preview-option, #welcome .wl-preview-option-letter {
     transition: none !important;
   }
-  #welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled),
-  #welcome #wl-preview-options > button.wl-preview-option:active:not(:disabled),
-  #welcome #wl-preview-options > button.wl-preview-option.is-selected,
-  #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+  #welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled), #welcome #wl-preview-options > button.wl-preview-option:active:not(:disabled), #welcome #wl-preview-options > button.wl-preview-option.is-selected, #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
     transform: none !important;
   }
 }
  
-
 
 /* The quote SVG is the sole hero headline on desktop and mobile. */
 #welcome .wl-judul-quote {
@@ -2163,4 +1886,50 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-judul-quote::after {
   display: none !important;
+}
+
+
+/* Section divider asset replaces the preview heading and legacy CSS axis. */
+#welcome .wl-playground {
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+#welcome .wl-playground-head {
+  display: block !important;
+  position: relative;
+  min-height: 0 !important;
+  padding: 0 0 12px !important;
+  border: 0 !important;
+}
+
+#welcome .wl-section-divider {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 12px;
+  margin: 0;
+  object-fit: fill;
+}
+
+#welcome .wl-question-column {
+  padding-top: 12px !important;
+}
+
+@media (max-width: 760px) {
+  #welcome .wl-playground {
+    padding: 12px 14px 20px;
+  }
+
+  #welcome .wl-playground-head {
+    padding-bottom: 8px !important;
+  }
+
+  #welcome .wl-section-divider {
+    height: 12px;
+  }
+
+  #welcome .wl-question-column {
+    padding: 8px 8px 14px !important;
+  }
 }
