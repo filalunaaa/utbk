@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "1a3b42f05c9fa656450830a2a77be5ee16c65973";
-const FRONTEND_BUILD = "auth-screen-dotgrid-1a3b42f-20261215";
+const FRONTEND_COMMIT = "16f229bffcb785955a36d37aac08bb83b20b612c";
+const FRONTEND_BUILD = "auth-screen-fredoka-nunito-16f229b-20261215";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
