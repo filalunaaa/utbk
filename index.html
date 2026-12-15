@@ -116,7 +116,34 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <script src="/js/graph-builder.js?v=20261214-fullscreen-free-ink-01"></script>
 
 
-<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-modern-03">
+<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-modern-04">
+
+<style id="pytago-welcome-full-width-sheet-final">
+/* Keep the welcome-page question as one open worksheet: prompt first, answers below. */
+#welcome .wl-preview-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+}
+#welcome .wl-question-column {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-right: 0 !important;
+}
+#welcome .wl-answer-column {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  border-left: 0 !important;
+  border-top: 1px solid #dce2e9 !important;
+}
+#welcome .wl-preview-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+@media (max-width: 390px) {
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr) !important; }
+}
+</style>
 </head>
 <body>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wl-judul" aria-describedby="wl-sub">
