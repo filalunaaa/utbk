@@ -7227,6 +7227,8 @@ segarkanSoalBawaan();
       el.textContent = t;
       const dot = $('ob-username-status-dot');
       if (dot) dot.className = 'ob-username-status-dot' + (kelas ? ' ' + kelas : '');
+      const previewDot = $('ob-username-preview-dot');
+      if (previewDot) previewDot.className = 'ob-username-preview-dot' + (kelas ? ' ' + kelas : '');
     };
     if (!u) return set('', 'Gunakan huruf kecil, angka, dan _ (3–20 karakter).');
     if (!/^[a-z0-9_]{3,20}$/.test(u)) return set('salah', 'Hanya huruf kecil, angka, dan _ (3–20 karakter).');
