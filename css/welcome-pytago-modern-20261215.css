@@ -1654,3 +1654,362 @@ html.welcome-on body { overflow: hidden; }
     transition: none !important;
   }
 }
+
+
+/* Reference alignment pass — restore the proportions and hierarchy of the supplied Pytago composition. */
+#welcome .wl-topbar {
+  min-height: 104px;
+  padding: 0 28px;
+  position: relative;
+  z-index: 10;
+  border-bottom: 0;
+}
+
+#welcome .wl-topbar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: #e5eaf2;
+  pointer-events: none;
+}
+
+#welcome .wl-topbar::after { content: none !important; }
+
+#welcome .wl-top-login {
+  position: relative;
+  z-index: 11;
+  flex: 0 0 auto;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+#welcome .wl-login-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 12;
+  min-width: 48px;
+  min-height: 40px;
+  padding: 4px 0 4px 4px;
+  color: var(--pytago-ink) !important;
+  white-space: nowrap;
+}
+
+#welcome .wl-main {
+  gap: clamp(112px, 11.6vh, 124px);
+  padding: 16px 0 38px;
+}
+
+#welcome .wl-hero-geometry {
+  top: -80px;
+  height: min(580px, 58vw);
+  min-height: 430px;
+  overflow: visible;
+}
+
+#welcome .wl-intro {
+  align-items: center;
+  min-height: 330px;
+}
+
+#welcome .wl-intro-action {
+  transform: translateY(76px);
+  max-width: 504px;
+}
+
+#welcome .wl-intro-title::after {
+  width: 170px;
+  height: 16px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--pytago-blue);
+  clip-path: polygon(0 74%, 10% 44%, 30% 21%, 58% 18%, 82% 39%, 100% 70%, 100% 82%, 82% 56%, 58% 35%, 30% 38%, 10% 58%, 0 100%);
+  transform: rotate(-2deg);
+}
+
+#welcome .wl-eyebrow::before {
+  content: "✦";
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#welcome .wl-cta {
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+#welcome .wl-cta-arrow {
+  display: block !important;
+  align-self: center !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+  transform: translateY(0) !important;
+  vertical-align: middle;
+}
+
+#welcome .wl-cta-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px) !important; }
+
+#welcome .wl-playground {
+  padding: 6px 28px 28px;
+}
+
+#welcome .wl-playground-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 78px;
+  padding: 0 0 8px;
+}
+
+#welcome .wl-playground-heading {
+  align-items: center;
+  gap: 24px;
+}
+
+#welcome .wl-playground-index {
+  width: 98px;
+  height: 70px;
+  min-width: 98px;
+  font-size: 30px;
+  border-radius: 14px 14px 14px 5px;
+}
+
+#welcome .wl-playground-heading h2 {
+  font-size: 30px;
+  white-space: nowrap;
+}
+
+#welcome .wl-axis-track {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  margin: 0;
+  border-bottom: 2px solid var(--pytago-blue);
+}
+
+#welcome .wl-axis-track::before {
+  bottom: -2px;
+  left: 0;
+  width: 28px;
+  height: 23px;
+  border-right: 2px solid var(--pytago-blue);
+  border-bottom: 2px solid var(--pytago-blue);
+  transform: skewX(-42deg);
+}
+
+#welcome .wl-axis-track i {
+  bottom: -3px;
+  width: 14px;
+  height: 31px;
+  transform: skewX(-34deg);
+}
+
+#welcome .wl-axis-track i:nth-child(1) { right: 36px; }
+#welcome .wl-axis-track i:nth-child(2) { right: 18px; }
+#welcome .wl-axis-track i:nth-child(3) { right: 0; }
+
+#welcome .wl-preview-context { display: none !important; }
+
+#welcome .wl-question-column {
+  padding: 18px 28px 16px !important;
+}
+
+#welcome .wl-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+
+#welcome .wl-preview-random {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 0;
+  color: var(--pytago-blue);
+  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-random:hover:not(:disabled) {
+  color: var(--pytago-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#welcome .wl-preview-question {
+  margin-top: 12px;
+  font-size: 22px;
+  line-height: 1.55;
+}
+
+#welcome .wl-preview-options {
+  gap: 10px 44px;
+  margin-top: 24px;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option {
+  min-height: 54px;
+  gap: 16px;
+  padding: 5px 12px;
+  font-size: 20px;
+}
+
+#welcome .wl-preview-option-letter {
+  flex-basis: 42px;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+}
+
+#welcome .wl-answer-column {
+  padding: 4px 28px !important;
+}
+
+#welcome .wl-preview-controls {
+  margin: 18px 28px 0;
+}
+
+#welcome .wl-preview-explanation {
+  margin: 18px 28px 0;
+}
+
+@media (max-width: 1040px) and (min-width: 761px) {
+  #welcome .wl-topbar { padding-inline: 24px; }
+  #welcome .wl-main {
+    gap: clamp(112px, 11.6vh, 124px);
+    padding: 16px 0 30px;
+  }
+  #welcome .wl-intro {
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+    gap: 28px;
+    min-height: 330px;
+  }
+  #welcome .wl-intro-action {
+    padding: 24px;
+    transform: translateY(76px);
+  }
+  #welcome .wl-playground { padding: 6px 22px 24px; }
+  #welcome .wl-playground-heading { gap: 18px; }
+  #welcome .wl-playground-index {
+    width: 84px;
+    height: 62px;
+    min-width: 84px;
+    font-size: 26px;
+  }
+  #welcome .wl-playground-heading h2 {
+    font-size: 25px;
+    white-space: normal;
+  }
+  #welcome .wl-question-column { padding-inline: 22px !important; }
+  #welcome .wl-answer-column { padding-inline: 22px !important; }
+  #welcome .wl-preview-controls { margin-inline: 22px; }
+  #welcome .wl-preview-explanation { margin-inline: 22px; }
+}
+
+@media (max-width: 760px) {
+  #welcome .wl-topbar {
+    min-height: 68px;
+    padding-inline: 12px;
+  }
+  #welcome .wl-top-login { gap: 8px; }
+  #welcome .wl-login-link { min-width: 44px; }
+  #welcome .wl-main {
+    gap: 28px;
+    padding: 28px 0 24px;
+  }
+  #welcome .wl-intro-action { transform: none; }
+  #welcome .wl-hero-geometry {
+    top: -20px;
+    height: 380px;
+    min-height: 0;
+    opacity: .68;
+  }
+  #welcome .wl-playground { padding: 14px 14px 20px; }
+  #welcome .wl-playground-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding-bottom: 16px;
+  }
+  #welcome .wl-playground-heading { gap: 10px; }
+  #welcome .wl-playground-index {
+    width: 54px;
+    height: 48px;
+    min-width: 54px;
+    font-size: 21px;
+  }
+  #welcome .wl-playground-heading h2 { font-size: 21px; }
+  #welcome .wl-axis-track { display: none; }
+  #welcome .wl-question-column { padding: 16px 8px 14px !important; }
+  #welcome .wl-preview-question { font-size: 17px; line-height: 1.55; }
+  #welcome .wl-preview-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    margin-top: 16px;
+  }
+  #welcome #wl-preview-options > button.wl-preview-option {
+    min-height: 54px;
+    font-size: 17px;
+  }
+  #welcome .wl-preview-option-letter {
+    flex-basis: 38px;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+  #welcome .wl-question-head {
+    align-items: center;
+    gap: 8px;
+  }
+  #welcome .wl-preview-random {
+    min-height: 34px;
+    font-size: 11px;
+  }
+  #welcome .wl-answer-column { padding: 4px 8px !important; }
+  #welcome .wl-preview-answer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "field";
+    row-gap: 6px;
+  }
+  #welcome .wl-preview-controls { margin: 18px 8px 0; }
+}
+
+@media (max-width: 390px) {
+  #welcome .wl-wrap { width: min(100% - 24px, 360px); }
+  #welcome .wl-judul { font-size: 44px; }
+  #welcome .wl-intro-action { padding: 18px; }
+}
+
