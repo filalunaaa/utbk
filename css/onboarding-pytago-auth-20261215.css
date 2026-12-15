@@ -140,5 +140,13 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,
 #onboarding textarea:focus,#onboarding select:focus{
  border:2px solid #18181B!important;outline:2px solid transparent!important;
- box-shadow:0 0 0 2px rgba(24,24,27,.12)!important;
+ box-shadow:none!important;
 }
+
+
+/* Final refinement: remove the grey focus halo and give navigation actions room below. */
+#onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,
+#onboarding textarea:focus,
+#onboarding select:focus{box-shadow:none!important;}
+#onboarding .ob-aksi{padding-bottom:8px!important;}
+@media(max-width:520px){#onboarding .ob-aksi{padding-bottom:8px!important;}}
