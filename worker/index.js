@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "9ae24e6e04c2ae56fe056f21472034730523f179";
-const FRONTEND_BUILD = "welcome-preview-axis-step-line-20261215-03";
+const FRONTEND_COMMIT = "938b7d7817088e326af7ed43e459d70c7597b57c";
+const FRONTEND_BUILD = "welcome-preview-axis-curve-flow-20261215-04";
 
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
