@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "bb03795dfd0d73e01537040dc7d46d59d469ce2f";
-const FRONTEND_BUILD = "auth-screen-bb03795-20261215";
+const FRONTEND_COMMIT = "67f2350d2ecaad35d3aac9057ab3ceb9d9b9c1af";
+const FRONTEND_BUILD = "auth-screen-67f2350-20261215";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
