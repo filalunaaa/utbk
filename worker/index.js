@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "01b73d317ef4c57dce22bc509a197a2ae8a0ec38";
-const FRONTEND_BUILD = "welcome-preview-clean-20261215-01";
+const FRONTEND_COMMIT = "f5a65222f6c805a8695c6dc167596340340d1a1d";
+const FRONTEND_BUILD = "welcome-preview-input-plain-20261215-01";
 
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
