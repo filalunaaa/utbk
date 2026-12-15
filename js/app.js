@@ -7119,25 +7119,27 @@ segarkanSoalBawaan();
     const brand = usernameStep
       ? '<a href="/" class="ob-username-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="160" height="40"></a>'
       : '<span class="ob-logo">Nalarine</span>';
-    const intro = usernameStep ? `<section class="ob-username-copy" aria-labelledby="ob-judul">
-      <div class="ob-username-progress">
-        <span class="ob-username-progress-count">${nomor} / ${jumlahPertanyaan}</span>
-        <span class="ob-username-progress-track" aria-hidden="true"><i style="width:${progres}%"></i></span>
+    const intro = usernameStep ? `<header class="onboarding-intro" aria-labelledby="ob-judul">
+      <div class="step-pill" aria-label="Langkah ${nomor} dari ${jumlahPertanyaan}">
+        <span class="step-text">${nomor} / ${jumlahPertanyaan}</span>
+        <span class="mini-progress" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${nomor}">
+          <span style="width:${((nomor / jumlahPertanyaan) * 100).toFixed(2)}%"></span>
+        </span>
       </div>
-      <h1 id="ob-judul">Pilih username<span aria-hidden="true">.</span></h1>
-      <p class="ob-username-subtitle">Identitas unikmu di pytago.id.</p>
+      <h1 id="ob-judul" class="onboarding-title">Pilih username<span class="accent-dot" aria-hidden="true">.</span></h1>
+      <p class="onboarding-subtitle">Identitas unikmu di pytago.id.</p>
       <div class="ob-username-preview" aria-live="polite">
         <div><span>Pratinjau profil</span><strong id="ob-username-preview">@${esc(p.username || 'username')}</strong></div>
         <span id="ob-username-preview-dot" aria-hidden="true"></span>
       </div>
-    </section>` : k.teks;
+    </header>` : k.teks;
     OB.innerHTML = `<div class="ob-wrap">
       <header class="ob-atas">${brand}<span class="ob-langkah">${label}</span></header>
       ${usernameStep ? '' : `<div class="ob-bar" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${akhir ? jumlahPertanyaan : nomor}"><i style="width:${progres}%"></i></div>`}
-      <main class="ob-panggung"><div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}" data-tahap="${tahap}">
+      <main class="ob-panggung${usernameStep ? ' onboarding-container' : ''}"><div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}" data-tahap="${tahap}">
         ${usernameStep ? '' : `<div class="ob-naro"><div class="ob-spr"><div class="ob-gerak g-${L.gerak}${L.flip ? ' flip' : ''}" data-pose="${L.n}">${gambar(L.n, L.flip)}${aksenSvg(L.aksen)}</div></div></div>`}
         ${intro}
-        <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'}${usernameStep ? ' ob-username-form' : ''}" id="ob-form" novalidate>
+        <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'}${usernameStep ? ' ob-username-form onboarding-card' : ''}" id="ob-form" novalidate>
           ${k.form}
           <p class="ob-pesan" id="ob-pesan" role="alert"></p>
           <div class="ob-aksi">${tahap > 0 && !akhir ? '<button type="button" class="ob-btn" data-ob-kembali>Kembali</button>' : ''}<button type="submit" class="ob-btn pri" id="ob-lanjut">${k.tombol}</button></div>
