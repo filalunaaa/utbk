@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "171d32bf10b3a878d120c370847bb478097609f5";
-const FRONTEND_BUILD = "pytago-auth-onboarding-match-login-20261215-01";
+const FRONTEND_COMMIT = "54ca8a557f3c4a000981613cf94f1f97d1af763a";
+const FRONTEND_BUILD = "pytago-auth-onboarding-match-login-20261215-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
