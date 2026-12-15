@@ -922,3 +922,34 @@ html.welcome-on body { overflow: hidden; }
     border-left: 0;
   }
 }
+
+
+/* The question prompt spans the sheet; answers follow beneath it. */
+#welcome .wl-preview-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#welcome .wl-question-column {
+  padding: 23px 0 20px;
+}
+
+#welcome .wl-answer-column {
+  padding: 18px 0 12px;
+  border-top: 1px solid var(--pytago-border);
+  border-left: 0;
+}
+
+#welcome .wl-answer-heading { margin-bottom: 14px; }
+
+#welcome .wl-preview-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+  #welcome .wl-question-column { padding: 18px 0 17px; }
+  #welcome .wl-answer-column { padding: 17px 0 10px; }
+}
+
+@media (max-width: 390px) {
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
+}
