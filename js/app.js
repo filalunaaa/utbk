@@ -6965,15 +6965,19 @@ segarkanSoalBawaan();
     String(p.sekolah || '').trim() && String(p.jurusan || '').trim() &&
     (!statusKuliah(p.statusPendidikan) || (String(p.perguruanTinggiNpsn || '').trim() && String(p.programStudiId || '').trim()))
   );
-  let tahap = 0, sibuk = false, terbuka = false, memuat = false, jedaMuat = null, timerUser = null;
+  let tahap = 0, sibuk = false, terbuka = false, memuat = false, jedaMuat = null, timerUser = null, timerMemuat = [];
   const root = document.documentElement;
   const ambilProfil = () => Object.assign({}, DEF, ProfilApp.ambil() || {});
   const hariIni = () => new Date().toISOString().slice(0, 10);
 
   function buka() { terbuka = true; root.classList.add('ob-on'); }
+  function bersihkanAnimasiMemuat() {
+    timerMemuat.forEach((id) => clearTimeout(id));
+    timerMemuat = [];
+  }
   function tutup() {
-    terbuka = false; memuat = false; clearTimeout(jedaMuat);
-    root.classList.remove('ob-on'); OB.innerHTML = '';
+    terbuka = false; memuat = false; clearTimeout(jedaMuat); bersihkanAnimasiMemuat();
+    root.classList.remove('ob-on', 'ob-loading-on'); OB.innerHTML = '';
   }
   // Menjaga fokus keyboard tetap di dalam onboarding selama terbuka
   document.addEventListener('focusin', (e) => {
@@ -7157,13 +7161,72 @@ segarkanSoalBawaan();
     }
   }
   function tampilMemuat() {
-    memuat = true; buka();
-    OB.innerHTML = `<div class="ob-wrap">
-      <header class="ob-atas"><img class="ob-logo-image" src="/image_25b4fa31.jpg?v=20261215-pytago-brand" alt="pytago.id"><span class="ob-step-pill">Menyiapkan akun</span></header>
-      <main class="ob-panggung"><div class="ob-slide">
-        <div class="ob-bubble"><p id="ob-judul">Menyiapkan akunmu</p><p>Sebentar, kami sedang memeriksa data akun.</p></div>
-        <div class="ob-muat"><span class="ob-spin" aria-hidden="true"></span>Memeriksa akun</div>
-      </div></main></div>`;
+    memuat = true; buka(); bersihkanAnimasiMemuat();
+    root.classList.add('ob-loading-on');
+    OB.innerHTML = `<div class="ob-wrap ob-loading-wrap">
+      <header class="ob-atas ob-loading-top">
+        <img class="ob-logo-image" src="/image_25b4fa31.jpg?v=20261215-pytago-brand" alt="pytago.id">
+      </header>
+      <main class="ob-loading-card" aria-live="polite">
+        <div class="ob-loading-heading">
+          <h1>Menyiapkan akunmu<span class="ob-loading-accent">.</span></h1>
+          <p>Sebentar ya, kami sedang menyesuaikan ruang belajarmu.</p>
+        </div>
+        <div class="ob-loading-track" role="progressbar" aria-label="Proses persiapan akun" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="ob-loading-fill"></span>
+        </div>
+        <div class="ob-loading-steps">
+          <div class="ob-loading-row" data-loading-step="0">
+            <span class="ob-loading-label">Menyimpan profil dan username</span>
+            <span class="ob-loading-indicator" aria-hidden="true">
+              <span class="ob-loading-idle"></span><span class="ob-loading-spinner"></span>
+              <span class="ob-loading-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+          <div class="ob-loading-row" data-loading-step="1">
+            <span class="ob-loading-label">Menyesuaikan jenjang pendidikan</span>
+            <span class="ob-loading-indicator" aria-hidden="true">
+              <span class="ob-loading-idle"></span><span class="ob-loading-spinner"></span>
+              <span class="ob-loading-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+          <div class="ob-loading-row" data-loading-step="2">
+            <span class="ob-loading-label">Menyiapkan latihan UTBK</span>
+            <span class="ob-loading-indicator" aria-hidden="true">
+              <span class="ob-loading-idle"></span><span class="ob-loading-spinner"></span>
+              <span class="ob-loading-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </div>
+        </div>
+      </main>
+    </div>`;
+    const rows = Array.from(OB.querySelectorAll('.ob-loading-row'));
+    const track = OB.querySelector('.ob-loading-track');
+    const fill = OB.querySelector('.ob-loading-fill');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setProgress = (value) => {
+      if (fill) fill.style.width = value + '%';
+      if (track) track.setAttribute('aria-valuenow', String(value));
+    };
+    if (reducedMotion) {
+      rows.forEach((row) => row.classList.add('is-visible', 'is-done'));
+      setProgress(100);
+    } else {
+      setProgress(0);
+      rows.forEach((row, index) => {
+        const startDelay = index * 1100 + 120;
+        const finishDelay = startDelay + 950;
+        timerMemuat.push(setTimeout(() => {
+          row.classList.add('is-visible', 'is-active');
+          setProgress(Math.round(((index + 0.45) / rows.length) * 100));
+        }, startDelay));
+        timerMemuat.push(setTimeout(() => {
+          row.classList.remove('is-active');
+          row.classList.add('is-done');
+          setProgress(Math.round(((index + 1) / rows.length) * 100));
+        }, finishDelay));
+      });
+    }
     clearTimeout(jedaMuat);
     jedaMuat = setTimeout(() => { if (memuat) window.cekOnboarding(); }, 12000);
   }
@@ -7402,7 +7465,7 @@ segarkanSoalBawaan();
   render();
 };
   window.cekOnboarding = async function () {
-    memuat = false; clearTimeout(jedaMuat);
+    memuat = false; clearTimeout(jedaMuat); bersihkanAnimasiMemuat();
     if (!AkunApp.sesi()) return tutup();
     const s = st.ambil(), p = ProfilApp.ambil();
     // Profil lengkap mengalahkan progres onboarding yang tertinggal/tidak sinkron.
