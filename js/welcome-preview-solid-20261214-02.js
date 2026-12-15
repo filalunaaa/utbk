@@ -195,14 +195,9 @@
       input.autocomplete = "off";
       input.value = "";
       input.setAttribute("aria-label", "Jawaban bilangan cacah");
-      input.setAttribute("aria-describedby", "wl-preview-answer-help");
 
-      const hint = document.createElement("p");
-      hint.className = "wl-preview-answer-hint";
-      hint.id = "wl-preview-answer-help";
-      hint.textContent = "Bilangan cacah: 0, 1, 2, 3, dan seterusnya.";
 
-      answer.append(label, input, hint);
+      answer.append(label, input);
       optionsNode.appendChild(answer);
       input.addEventListener("keydown", (event) => {
         if (event.key === "Enter") checkAnswer();
