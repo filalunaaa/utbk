@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "acf0c4d492a35136ee233cbc0b06d32170bb68a0";
-const FRONTEND_BUILD = "welcome-preview-pytago-axis-visual-20261215-02";
+const FRONTEND_COMMIT = "0b376751dfa27c4a6221126e52d47b62821268c2";
+const FRONTEND_BUILD = "welcome-preview-geometric-reference-20261215-01";
 
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
