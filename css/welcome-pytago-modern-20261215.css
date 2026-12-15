@@ -1807,30 +1807,94 @@ html.welcome-on body { overflow: hidden; }
 }
  
 
-/* The quote SVG is the sole hero headline on desktop and mobile. */
+/* Responsive hero quote — text wraps independently; accent strokes keep fixed CSS dimensions. */
+#welcome .wl-quote-frame {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  padding: 4px 0 4px 16px;
+  border-left: 2px solid #DBEAFE;
+}
+
+#welcome .wl-quote-accent {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  display: block;
+  width: 3px;
+  height: 44px;
+  border-radius: 999px;
+  background: #145CC5;
+  pointer-events: none;
+}
+
+#welcome .wl-quote-dot {
+  position: absolute;
+  top: 50px;
+  left: -3.5px;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #145CC5;
+  pointer-events: none;
+}
+
+#welcome .wl-quote-copy {
+  margin: 0;
+  padding: 0;
+}
+
 #welcome .wl-judul-quote {
-  display: block !important;
+  display: block;
   width: 100%;
   max-width: 720px;
   margin: 0;
   padding: 0;
-  font-size: 0;
-  line-height: 0;
+  color: #0B2C6F !important;
+  font: 700 16px/1.375 "Nunito Sans", Arial, sans-serif;
   letter-spacing: 0;
+  text-wrap: pretty;
 }
 
-#welcome .wl-judul-quote-svg {
-  display: block !important;
-  visibility: visible !important;
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  aspect-ratio: 720 / 148;
-  object-fit: contain;
+#welcome .wl-judul-quote span {
+  color: #145CC5 !important;
 }
 
-#welcome .wl-judul-quote::after {
-  display: none !important;
+#welcome .wl-quote-attribution {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#welcome .wl-quote-attribution-line {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: #145CC5;
+}
+
+#welcome .wl-quote-author {
+  color: #64748B;
+  font: 600 11px/1.5 "Nunito Sans", Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  #welcome .wl-quote-frame {
+    padding-left: 20px;
+  }
+
+  #welcome .wl-judul-quote {
+    font-size: 20px;
+  }
 }
 
 /* Section divider asset replaces the preview heading and legacy CSS axis. */
