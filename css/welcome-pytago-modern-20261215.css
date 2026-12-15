@@ -2015,8 +2015,7 @@ html.welcome-on body { overflow: hidden; }
 
 
 
-/* Pytago axis: the rule starts at the chapter badge, runs under the title,
-   rises through one diagonal step, then finishes in three parallel marks. */
+/* Pytago axis — a continuous, lifted curve with an ascending terminal cadence. */
 #welcome .wl-playground-head {
   position: relative;
   display: block;
@@ -2059,20 +2058,58 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-axis-rule-path {
   fill: none;
+  stroke: var(--pytago-ink);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#welcome .wl-axis-rule-curve {
+  fill: none;
   stroke: var(--pytago-blue);
-  stroke-width: 1.8;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#welcome .wl-axis-rule-node {
+  fill: var(--pytago-blue);
+  stroke: #fff;
+  stroke-width: 1.5;
 }
 
 #welcome .wl-axis-rule-slash {
   fill: var(--pytago-blue);
 }
 
+#welcome .wl-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 32px;
+  margin: 0;
+}
+
+#welcome .wl-preview-random {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 0;
+  color: var(--pytago-blue);
+  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-random:hover:not(:disabled) {
+  color: var(--pytago-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 1040px) and (min-width: 761px) {
-  #welcome .wl-playground-head {
-    min-height: 78px;
-  }
+  #welcome .wl-playground-head { min-height: 78px; }
   #welcome .wl-playground-heading {
     gap: 18px;
     min-height: 62px;
@@ -2092,4 +2129,7 @@ html.welcome-on body { overflow: hidden; }
     max-width: none;
   }
   #welcome .wl-axis-track { display: none; }
+  #welcome .wl-question-head {
+    justify-content: flex-end;
+  }
 }
