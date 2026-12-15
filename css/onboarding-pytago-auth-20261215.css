@@ -150,3 +150,7 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding select:focus{box-shadow:none!important;}
 #onboarding .ob-aksi{padding-bottom:8px!important;}
 @media(max-width:520px){#onboarding .ob-aksi{padding-bottom:8px!important;}}
+
+/* Onboarding fields: no grey focus halo; keep a clear gap below action buttons. */
+#onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,#onboarding textarea:focus,#onboarding select:focus{box-shadow:none!important;}
+#onboarding .ob-aksi{padding-bottom:8px!important;}
