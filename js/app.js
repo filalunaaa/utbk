@@ -6967,6 +6967,7 @@ segarkanSoalBawaan();
     (!statusKuliah(p.statusPendidikan) || (String(p.perguruanTinggiNpsn || '').trim() && String(p.programStudiId || '').trim()))
   );
   let tahap = 0, sibuk = false, terbuka = false, memuat = false, jedaMuat = null, timerUser = null;
+  let pemilihCleanup = [];
   const root = document.documentElement;
   const gambar = (k, flip) => `<img${flip ? ' class="flip"' : ''} src="data:image/webp;base64,${IMG[k]}" alt="" height="320">`;
   const ambilProfil = () => Object.assign({}, DEF, ProfilApp.ambil() || {});
@@ -7078,20 +7079,20 @@ segarkanSoalBawaan();
       case 3: return { teks: bubble('Sekarang ceritakan sedikit tentang dirimu. Apa yang sedang kamu perjuangkan?'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Deskripsi singkat', false, true)}<textarea class="ob-input" id="ob-in" maxlength="300" rows="4" >${esc(p.deskripsi)}</textarea><span class="ob-hit" id="ob-hit">${(p.deskripsi || '').length}/300</span></div>` };
       case 4: return { teks: bubble('Sekarang kamu sedang berada di jenjang pendidikan apa?'), tombol: 'Lanjut',
-        form: `<div class="ob-f" role="radiogroup" aria-label="Status pendidikan"><span class="ob-lab">Status pendidikan <span style="color:var(--ob-err)">*</span></span><div class="ob-grid2">${radio('ob-status', PROFIL_STATUS, p.statusPendidikan)}</div></div>` };
+        form: `<div class="ob-f ob-status-field" role="radiogroup" aria-label="Status pendidikan"><span class="ob-lab">Status pendidikan <span style="color:var(--ob-err)">*</span></span><div class="ob-choice-list">${radio('ob-status', PROFIL_STATUS, p.statusPendidikan)}</div></div>` };
       case 5: return { teks: bubble('Di mana kamu sedang menempuh pendidikan?'), tombol: 'Lanjut',
         form: statusKuliah(p.statusPendidikan)
-          ? `<div class="ob-f">${lab('ob-kampus', 'Perguruan tinggi', true, false)}<input class="ob-input" id="ob-kampus" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(p.sekolah)}" list="ob-kampus-list" autocomplete="off"><datalist id="ob-kampus-list"></datalist></div>`
+          ? `<div class="ob-f">${lab('ob-kampus', 'Perguruan tinggi', true, false)}<input class="ob-input" id="ob-kampus" maxlength="120" placeholder="Cari universitas atau institut" value="${esc(p.sekolah)}" list="ob-kampus-list" autocomplete="off" aria-autocomplete="list"><datalist id="ob-kampus-list"></datalist></div>`
           : teksIn('Sekolah', { wajib: true }, 'Contoh: SMA Negeri 1 Sildi', p.sekolah, 80, 'autocomplete="organization" ') };
       case 6: return statusKuliah(p.statusPendidikan)
         ? { teks: bubble('Apa program studi yang sedang kamu tempuh saat ini?'), tombol: 'Lanjut',
-            form: `<div class="ob-f">${lab('ob-prodi-kuliah', 'Program studi', true, false)}<input class="ob-input" id="ob-prodi-kuliah" maxlength="120" placeholder="Pilih program studi sesuai kampus" value="${esc(p.jurusan)}" list="ob-prodi-kuliah-list" autocomplete="off"><datalist id="ob-prodi-kuliah-list"></datalist></div>` }
+            form: `<div class="ob-f">${lab('ob-prodi-kuliah', 'Program studi', true, false)}<input class="ob-input" id="ob-prodi-kuliah" maxlength="120" placeholder="Cari program studi" value="${esc(p.jurusan)}" list="ob-prodi-kuliah-list" autocomplete="off"><datalist id="ob-prodi-kuliah-list"></datalist></div>` }
         : { teks: bubble('Apa jurusan atau bidang studimu saat ini?'), tombol: 'Lanjut',
-            form: `<div class="ob-f" role="radiogroup" aria-label="Jurusan"><span class="ob-lab">Jurusan <span style="color:var(--ob-err)">*</span></span><div class="ob-grid2">${radio('ob-jur', PROFIL_JURUSAN, p.jurusan)}</div></div>` };
+            form: `<div class="ob-f ob-major-field" role="radiogroup" aria-label="Jurusan"><span class="ob-lab">Jurusan <span style="color:var(--ob-err)">*</span></span><div class="ob-choice-list">${radio('ob-jur', PROFIL_JURUSAN, p.jurusan)}</div></div>` };
       case 7: return { teks: bubble('Sudah punya kampus impian? Aku penasaran dengan targetmu!'), tombol: 'Lanjut',
-        form: `<div class="ob-f">${lab('ob-in', 'Target PTN', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(draf.ptn)}" list="ob-ptn" autocomplete="off"><datalist id="ob-ptn"></datalist></div>` };
+        form: `<div class="ob-f">${lab('ob-in', 'Target PTN', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Cari universitas atau institut" value="${esc(draf.ptn)}" list="ob-ptn" autocomplete="off"><datalist id="ob-ptn"></datalist></div>` };
       case 8: return { teks: bubble('Kalau begitu, program studi apa yang ingin kamu perjuangkan?'), tombol: 'Lanjut',
-        form: (draf.ptn ? `<p class="ob-ctx">Target PTN: ${esc(draf.ptn)}</p>` : '') + `<div class="ob-f">${lab('ob-in', 'Program studi tujuan', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Pilih program studi dari daftar" value="${esc(draf.prodi)}" list="ob-prodi" autocomplete="off"><datalist id="ob-prodi"></datalist></div>` };
+        form: (draf.ptn ? `<p class="ob-ctx">Target PTN: ${esc(draf.ptn)}</p>` : '') + `<div class="ob-f">${lab('ob-in', 'Program studi tujuan', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Cari program studi" value="${esc(draf.prodi)}" list="ob-prodi" autocomplete="off"><datalist id="ob-prodi"></datalist></div>` };
       case 9: return { teks: bubble('Sekarang, boleh tahu tanggal lahirmu?'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Tanggal lahir', false, true)}<input class="ob-input" type="date" id="ob-in" max="${hariIni()}" value="${esc(p.tanggalLahir)}"></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` };
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
@@ -7103,6 +7104,181 @@ segarkanSoalBawaan();
         <p class="ob-catatan">Kedua pengaturan ini bisa kamu ubah kapan saja di halaman Profil.</p>` };
       default: return { teks: bubble('Yeay! Kita sudah kenalan!', 'Profilmu sudah siap. Sekarang saatnya mengasah kemampuan bernalar bersama Nalarine!'), form: '', tombol: 'Mulai Belajar', selesai: true };
     }
+  }
+
+  function bersihkanPemilih() {
+    pemilihCleanup.forEach((fn) => { try { fn(); } catch (e) {} });
+    pemilihCleanup = [];
+  }
+
+  function pasangPemilih(id, listId, jenis) {
+    const input = $(id), sumber = $(listId);
+    if (!input || !sumber || input.dataset.obPickerReady === '1') return;
+    input.dataset.obPickerReady = '1';
+    input.removeAttribute('list');
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ob-picker ob-picker-' + jenis;
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'ob-picker-toggle';
+    tombol.setAttribute('aria-label', 'Tampilkan pilihan');
+    tombol.setAttribute('aria-controls', id + '-options');
+    tombol.setAttribute('aria-expanded', 'false');
+    tombol.dataset.obPickerToggle = id;
+    tombol.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 7.5 4.5 4.5 4.5-4.5"/></svg>';
+
+    const panel = document.createElement('div');
+    panel.className = 'ob-picker-panel';
+    panel.id = id + '-options';
+    panel.setAttribute('role', 'listbox');
+    panel.setAttribute('aria-label', 'Daftar pilihan');
+    panel.hidden = true;
+    wrap.append(tombol, panel);
+    input.setAttribute('aria-controls', panel.id);
+
+    let aktif = -1;
+    let hasil = [];
+
+    const normal = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const ambilOpsi = () => Array.from(sumber.options || [])
+      .map((o) => ({ value: String(o.value || '').trim(), meta: String(o.dataset.meta || '').trim() }))
+      .filter((o, i, arr) => o.value && arr.findIndex((x) => x.value === o.value) === i);
+
+    const tutup = () => {
+      panel.hidden = true;
+      wrap.classList.remove('is-open');
+      input.setAttribute('aria-expanded', 'false');
+      tombol.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      aktif = -1;
+    };
+
+    const renderOpsi = () => {
+      const semua = ambilOpsi();
+      const query = normal(input.value);
+      hasil = query
+        ? semua.filter((o) => normal(o.value).includes(query) || normal(o.meta).includes(query))
+        : semua;
+      if (query) hasil.sort((a, b) => {
+        const aStart = normal(a.value).startsWith(query) ? 0 : 1;
+        const bStart = normal(b.value).startsWith(query) ? 0 : 1;
+        return aStart - bStart;
+      });
+
+      if (!semua.length) {
+        const state = sumber.dataset.state || 'loading';
+        const keterangan = state === 'error'
+          ? 'Daftar belum bisa dimuat. Periksa koneksi lalu coba lagi.'
+          : state === 'ready'
+            ? 'Belum ada pilihan yang tersedia.'
+            : 'Memuat daftar pilihan…';
+        panel.innerHTML = '<p class="ob-picker-empty">' + esc(keterangan) + '</p>';
+        aktif = -1;
+        return;
+      }
+      if (!hasil.length) {
+        panel.innerHTML = '<p class="ob-picker-empty">Tidak ada hasil yang cocok. Coba kata kunci lain.</p>';
+        aktif = -1;
+        return;
+      }
+
+      const tampil = hasil.slice(0, 8);
+      if (aktif >= tampil.length) aktif = tampil.length - 1;
+      if (aktif < -1) aktif = -1;
+      panel.innerHTML = '<div class="ob-picker-results">' + tampil.map((o, i) => {
+        const bagian = o.value.split(' — ');
+        const judul = jenis === 'prodi' && bagian.length > 1 ? bagian.slice(0, -1).join(' — ') : o.value;
+        const meta = o.meta || (jenis === 'prodi' && bagian.length > 1 ? bagian[bagian.length - 1] : '');
+        const selected = o.value === input.value.trim();
+        const active = i === aktif;
+        return '<button type="button" class="ob-picker-option' + (active ? ' is-active' : '') + (selected ? ' is-selected' : '') +
+          '" role="option" aria-selected="' + (selected ? 'true' : 'false') + '" id="' + panel.id + '-' + i +
+          '" data-ob-picker-option data-ob-picker-input="' + esc(id) + '" data-ob-picker-value="' + esc(o.value) + '">' +
+          '<span class="ob-picker-option-copy"><strong>' + esc(judul) + '</strong>' +
+          (meta ? '<small>' + esc(meta) + '</small>' : '') + '</span>' +
+          '<span class="ob-picker-option-mark" aria-hidden="true">' + (selected ? '✓' : '') + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="ob-picker-footer">' + (hasil.length > tampil.length
+        ? 'Menampilkan ' + tampil.length + ' dari ' + hasil.length + ' hasil'
+        : hasil.length + ' pilihan') + '</div>';
+      const activeButton = aktif >= 0 ? panel.querySelector('#' + panel.id + '-' + aktif) : null;
+      if (activeButton) input.setAttribute('aria-activedescendant', activeButton.id);
+      else input.removeAttribute('aria-activedescendant');
+    };
+
+    const buka = () => {
+      if (panel.hidden) {
+        panel.hidden = false;
+        wrap.classList.add('is-open');
+        input.setAttribute('aria-expanded', 'true');
+        tombol.setAttribute('aria-expanded', 'true');
+      }
+      renderOpsi();
+    };
+    const saatInput = () => { aktif = -1; buka(); };
+    const saatFokus = () => buka();
+    const saatTombol = () => panel.hidden ? (input.focus(), buka()) : tutup();
+    const saatKeyboard = (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (panel.hidden) buka();
+        if (hasil.length) {
+          aktif = e.key === 'ArrowDown'
+            ? Math.min(aktif + 1, Math.min(hasil.length, 8) - 1)
+            : (aktif < 0 ? Math.min(hasil.length, 8) - 1 : Math.max(aktif - 1, 0));
+          renderOpsi();
+        }
+      } else if (e.key === 'Enter' && !panel.hidden && aktif >= 0) {
+        const option = panel.querySelector('#' + panel.id + '-' + aktif);
+        if (option) { e.preventDefault(); option.click(); }
+      } else if (e.key === 'Escape' && !panel.hidden) {
+        e.preventDefault(); tutup();
+      }
+    };
+    const saatFokusKeluar = () => setTimeout(() => {
+      if (!wrap.contains(document.activeElement)) tutup();
+    }, 0);
+
+    input.addEventListener('input', saatInput);
+    input.addEventListener('focus', saatFokus);
+    input.addEventListener('keydown', saatKeyboard);
+    tombol.addEventListener('click', saatTombol);
+    wrap.addEventListener('focusout', saatFokusKeluar);
+
+    const observer = new MutationObserver(() => {
+      if (!panel.hidden) renderOpsi();
+    });
+    observer.observe(sumber, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
+
+    pemilihCleanup.push(() => {
+      observer.disconnect();
+      input.removeEventListener('input', saatInput);
+      input.removeEventListener('focus', saatFokus);
+      input.removeEventListener('keydown', saatKeyboard);
+      tombol.removeEventListener('click', saatTombol);
+      wrap.removeEventListener('focusout', saatFokusKeluar);
+      delete input._obPickerClose;
+      delete input._obPickerOpen;
+    });
+    input._obPickerClose = tutup;
+    input._obPickerOpen = buka;
+  }
+
+  function pilihOpsiPemilih(button) {
+    const input = $(button.dataset.obPickerInput);
+    if (!input) return;
+    input.value = button.dataset.obPickerValue || '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.focus({ preventScroll: true });
+    if (input._obPickerClose) input._obPickerClose();
   }
 
   function render(mundur) {
@@ -7137,6 +7313,7 @@ segarkanSoalBawaan();
       ${k.teks}
     </header>`;
 
+    bersihkanPemilih();
     OB.innerHTML = `<div class="ob-wrap">
       <header class="ob-atas">${brand}<span class="ob-langkah">${label}</span></header>
       <main class="ob-panggung onboarding-container">
@@ -7153,14 +7330,19 @@ segarkanSoalBawaan();
     </div>`;
     buka();
     OB.scrollTop = 0;
+    if (tahap === 5 && statusKuliah(p.statusPendidikan)) pasangPemilih('ob-kampus', 'ob-kampus-list', 'kampus');
+    if (tahap === 6 && statusKuliah(p.statusPendidikan)) pasangPemilih('ob-prodi-kuliah', 'ob-prodi-kuliah-list', 'prodi');
+    if (tahap === 7) pasangPemilih('ob-in', 'ob-ptn', 'kampus');
+    if (tahap === 8) pasangPemilih('ob-in', 'ob-prodi', 'prodi');
     if (usernameStep) perbaruiUsername(($('ob-in') && $('ob-in').value) || '');
     const f = OB.querySelector('#ob-in,[name="ob-status"]:checked,[name="ob-status"],[name="ob-jur"]:checked,[name="ob-jur"],#ob-publik') || $('ob-lanjut');
     if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (tahap === 5 && statusKuliah(ambilProfil().statusPendidikan)) {
       muatKampusProfil().then((kampus) => {
         const list = $('ob-kampus-list');
-        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}"></option>`).join('');
-      }).catch((e) => { console.error('Gagal memuat kampus onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
+        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}" data-meta="${esc([k.nm_bp, k.provinsi_pt].filter(Boolean).join(' · '))}"></option>`).join('');
+        list.dataset.state = 'ready';
+      }).catch((e) => { const list = $('ob-kampus-list'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat kampus onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
     }
     if (tahap === 6 && statusKuliah(ambilProfil().statusPendidikan)) {
       (async () => {
@@ -7170,15 +7352,17 @@ segarkanSoalBawaan();
           if (!k) { pesan('Pilih perguruan tinggi terlebih dahulu pada langkah sebelumnya.'); return; }
           const prodi = await muatProdiProfil(k.npsn);
           const list = $('ob-prodi-kuliah-list');
-          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}"></option>`).join('');
-        } catch (e) { console.error('Gagal memuat program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
+          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}" data-meta="${esc(p.nm_jenj_didik || 'Program studi')}"></option>`).join('');
+          list.dataset.state = 'ready';
+        } catch (e) { const list = $('ob-prodi-kuliah-list'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
       })();
     }
     if (tahap === 7) {
       muatKampusProfil().then((kampus) => {
         const list = $('ob-ptn');
-        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}"></option>`).join('');
-      }).catch((e) => { console.error('Gagal memuat daftar PTN onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
+        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}" data-meta="${esc([k.nm_bp, k.provinsi_pt].filter(Boolean).join(' · '))}"></option>`).join('');
+        list.dataset.state = 'ready';
+      }).catch((e) => { const list = $('ob-ptn'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat daftar PTN onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
     }
     if (tahap === 8) {
       (async () => {
@@ -7188,8 +7372,9 @@ segarkanSoalBawaan();
           if (!k) { pesan('Pilih kampus dari daftar pada langkah sebelumnya.'); return; }
           const prodi = await muatProdiProfil(k.npsn);
           const list = $('ob-prodi');
-          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}"></option>`).join('');
-        } catch (e) { console.error('Gagal memuat daftar program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
+          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}" data-meta="${esc(p.nm_jenj_didik || 'Program studi')}"></option>`).join('');
+          list.dataset.state = 'ready';
+        } catch (e) { const list = $('ob-prodi'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat daftar program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
       })();
     }
   }
@@ -7340,6 +7525,17 @@ segarkanSoalBawaan();
   OB.addEventListener('submit', (e) => { e.preventDefault(); lanjut(); });
   OB.addEventListener('click', async (e) => {
     const t = e.target;
+    const pilihanPemilih = t.closest('[data-ob-picker-option]');
+    if (pilihanPemilih) { pilihOpsiPemilih(pilihanPemilih); return; }
+    const togglePemilih = t.closest('[data-ob-picker-toggle]');
+    if (togglePemilih) {
+      const input = $(togglePemilih.dataset.obPickerToggle);
+      if (input && input._obPickerOpen) {
+        if (input.getAttribute('aria-expanded') === 'true') input._obPickerClose();
+        else input._obPickerOpen();
+      }
+      return;
+    }
     const saran = t.closest('[data-ob-user-suggestion]');
     if (saran && tahap === 1) {
       const input = $('ob-in');
