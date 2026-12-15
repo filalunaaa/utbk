@@ -339,7 +339,7 @@ html.ob-loading-on body {
 #onboarding .ob-calendar-weekdays,#onboarding .ob-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 #onboarding .ob-calendar-weekdays{margin-bottom:6px;color:var(--ob-muted);font-size:11px;font-weight:500}
 #onboarding .ob-calendar-weekdays span{padding:5px 0}
-#onboarding .ob-calendar-day{width:100%;aspect-ratio:1;min-width:0;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ob-ink);font:500 13px/1 inherit;cursor:pointer}
+#onboarding .ob-calendar-day{width:100%;aspect-ratio:1;min-width:0;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ob-ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer}
 #onboarding .ob-calendar-day:hover:not(:disabled){background:var(--ob-hover)}
 #onboarding .ob-calendar-day.is-selected{background:#18181B;color:#fff}
 #onboarding .ob-calendar-day:disabled{color:#c7c4bd;cursor:not-allowed}
