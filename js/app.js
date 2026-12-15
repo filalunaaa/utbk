@@ -7033,19 +7033,17 @@ segarkanSoalBawaan();
       </div>
       <div id="detail-track-selector" class="ob-education-tracks">${renderTrackPills(selected)}</div>
     </div>
-    <p id="action-status" aria-live="polite" class="ob-education-status">${selected ? 'Status pendidikan sudah dipilih.' : 'Pilih satu opsi untuk melanjutkan.'}</p>`;
+`;
   }
   function perbaruiDetailJenjang(status) {
     const selected = EDUCATION_OPTIONS.find((x) => x.id === status);
     if (!selected) return;
     const summary = $('selected-summary'), caption = $('detail-caption');
     const subnote = $('detail-subnote'), tracks = $('detail-track-selector');
-    const statusText = $('action-status');
     if (summary) summary.textContent = selected.label;
     if (caption) caption.textContent = selected.caption;
     if (subnote) subnote.textContent = selected.subnote;
     if (tracks) tracks.innerHTML = renderTrackPills(selected);
-    if (statusText) statusText.textContent = `Dipilih: ${selected.label}`;
   }
 
   function avatarHTML(p) {
@@ -7310,8 +7308,7 @@ segarkanSoalBawaan();
         selectedTrackByOption[status] = nama;
         const wadah = $('detail-track-selector');
         if (wadah) wadah.innerHTML = renderTrackPills(option);
-        const statusText = $('action-status');
-        if (statusText) statusText.textContent = 'Jalur dipilih: ' + nama;
+
       }
       return;
     }
