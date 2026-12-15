@@ -453,3 +453,6 @@ html.welcome-on #welcome.auth-screen #auth-subtitle,
  box-shadow:none!important;
 }
 #welcome .auth-field input[aria-invalid="true"]{border-color:var(--auth-error)!important}
+
+/* Login fields: no grey shadow behind the dark outline. */
+#welcome .auth-field input:focus{box-shadow:none!important;}
