@@ -511,3 +511,19 @@ html.welcome-on body { overflow: hidden; }
     animation: none !important;
   }
 }
+
+/* Welcome page: keep the brand and headline anchored to the left edge. */
+#welcome .wl-brand {
+  margin-inline-end: auto;
+  text-align: left;
+}
+
+#welcome .wl-intro-title {
+  justify-self: start;
+  width: 100%;
+  text-align: left;
+}
+
+#welcome .wl-judul {
+  text-align: left;
+}
