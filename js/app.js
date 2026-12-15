@@ -6987,6 +6987,7 @@ segarkanSoalBawaan();
   const lab = (id, t, wajib, opsional) => `<label for="${id}">${t}${wajib ? ' <span style="color:var(--ob-err)">*</span>' : ''}${opsional ? ' <em class="ob-opt">opsional</em>' : ''}</label>`;
   const radio = (nama, daftar, nilai) => daftar.filter((o) => o[0]).map(([v, l]) => `<label class="ob-opsi"><input type="radio" name="${nama}" value="${esc(v)}" ${nilai === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('');
   const teksIn = (p, id, ph, nilai, maks, extra) => `<div class="ob-f">${lab('ob-in', p, id.wajib, !id.wajib)}<input class="ob-input" id="ob-in" maxlength="${maks}" placeholder="${esc(ph)}" value="${esc(nilai)}" ${extra || ''}></div>`;
+  let selectedTrackByOption = { sma10: 'Kurikulum Merdeka' };
   const EDUCATION_OPTIONS = [
     {id:'smp',label:'SMP',caption:'Membangun dasar logika, aljabar, dan literasi bacaan sejak SMP.',subnote:'Cocok untuk penguatan konsep bertahap.',tracks:[]},
     {id:'sma10',label:'SMA/SMK kelas 10',caption:'Fokus fondasi konsep dan pengenalan pola soal UTBK sejak awal.',subnote:'Jalur belajar disesuaikan dengan ritme kelas 10.',tracks:['Kurikulum Merdeka','Kelas Internasional']},
@@ -6997,9 +6998,19 @@ segarkanSoalBawaan();
     {id:'alumni',label:'Alumni',caption:'Penyegaran materi dan latihan terarah untuk target ujian berikutnya.',subnote:'Akses latihan tanpa terikat ritme kelas reguler.',tracks:['Persiapan Ujian','Latihan Bebas']},
     {id:'lainnya',label:'Lainnya',caption:'Sesuaikan pengalaman belajar dengan jalur pendidikanmu saat ini.',subnote:'Informasi ini dapat diubah kapan saja melalui profil.',tracks:[]}
   ];
+  function renderTrackPills(option) {
+    if (!option || !option.tracks || !option.tracks.length) return '';
+    const active = selectedTrackByOption[option.id] || option.tracks[0];
+    selectedTrackByOption[option.id] = active;
+    return option.tracks.map((name) => {
+      const pressed = active === name ? 'true' : 'false';
+      return '<button type="button" class="ob-education-track" data-education-track="' +
+        esc(option.id) + '" data-track-name="' + esc(name) + '" aria-pressed="' + pressed + '">' +
+        esc(name) + '</button>';
+    }).join('');
+  }
   function formJenjang(p) {
     const selected = EDUCATION_OPTIONS.find((x) => x.id === p.statusPendidikan) || null;
-    const tracks = selected ? selected.tracks : [];
     return `<div class="ob-education-header">
       <span>Status pendidikan <span class="ob-required" aria-hidden="true">*</span></span>
       <span id="selected-summary" class="ob-education-summary">${esc(selected ? selected.label : 'Belum dipilih')}</span>
@@ -7020,7 +7031,7 @@ segarkanSoalBawaan();
           <p id="detail-subnote">${esc(selected ? selected.subnote : 'Pilihan ini membantu Pytago menyesuaikan beberapa langkah profil berikutnya.')}</p>
         </div>
       </div>
-      <div id="detail-track-selector" class="ob-education-tracks">${tracks.map((x) => `<span class="ob-education-track">${esc(x)}</span>`).join('')}</div>
+      <div id="detail-track-selector" class="ob-education-tracks">${renderTrackPills(selected)}</div>
     </div>
     <p id="action-status" aria-live="polite" class="ob-education-status">${selected ? 'Status pendidikan sudah dipilih.' : 'Pilih satu opsi untuk melanjutkan.'}</p>`;
   }
@@ -7033,7 +7044,7 @@ segarkanSoalBawaan();
     if (summary) summary.textContent = selected.label;
     if (caption) caption.textContent = selected.caption;
     if (subnote) subnote.textContent = selected.subnote;
-    if (tracks) tracks.innerHTML = selected.tracks.map((x) => `<span class="ob-education-track">${esc(x)}</span>`).join('');
+    if (tracks) tracks.innerHTML = renderTrackPills(selected);
     if (statusText) statusText.textContent = `Dipilih: ${selected.label}`;
   }
 
@@ -7290,6 +7301,20 @@ segarkanSoalBawaan();
   OB.addEventListener('submit', (e) => { e.preventDefault(); lanjut(); });
   OB.addEventListener('click', async (e) => {
     const t = e.target;
+    const jalur = t.closest('[data-education-track]');
+    if (jalur && tahap === 4) {
+      const status = jalur.dataset.educationTrack;
+      const nama = jalur.dataset.trackName;
+      const option = EDUCATION_OPTIONS.find((x) => x.id === status);
+      if (option && option.tracks.includes(nama)) {
+        selectedTrackByOption[status] = nama;
+        const wadah = $('detail-track-selector');
+        if (wadah) wadah.innerHTML = renderTrackPills(option);
+        const statusText = $('action-status');
+        if (statusText) statusText.textContent = 'Jalur dipilih: ' + nama;
+      }
+      return;
+    }
     if (t.closest('[data-ob-kembali]')) {
       if (tahap > 0) atur(tahap === 9 && statusKuliah(ambilProfil().statusPendidikan) ? 6 : tahap - 1, true);
       return;
