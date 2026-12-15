@@ -28,7 +28,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "530194f64cc985686543a3c0d4b182718f3e446b";
+const FRONTEND_COMMIT = "26e2d6cb7218b10ba8c7c8eb5380370ee219b6f8";
 const FRONTEND_BUILD = "pytago-page5-all-12-530194f6";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
