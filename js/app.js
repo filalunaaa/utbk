@@ -7117,7 +7117,7 @@ segarkanSoalBawaan();
     const progres = akhir ? 100 : Math.round((nomor / jumlahPertanyaan) * 100);
     OB.classList.toggle('ob-username-active', usernameStep);
     const brand = usernameStep
-      ? '<a href="/" class="ob-username-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="160" height="40"></a>'
+      ? '<a href="/" class="ob-username-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="168" height="40"></a>'
       : '<span class="ob-logo">Nalarine</span>';
     const intro = usernameStep ? `<header class="onboarding-intro" aria-labelledby="ob-judul">
       <div class="step-pill" aria-label="Langkah ${nomor} dari ${jumlahPertanyaan}">
