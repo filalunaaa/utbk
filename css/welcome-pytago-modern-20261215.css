@@ -1956,6 +1956,11 @@ html.welcome-on body { overflow: hidden; }
 }
 
 /* Welcome page refresh — adapted to the current quote and question-preview markup. */
+#welcome .wl-playground::before {
+  content: none !important;
+  display: none !important;
+}
+
 #welcome,
 :root[data-theme="dark"] #welcome {
   --pytago-ink: #0a2c6e;
