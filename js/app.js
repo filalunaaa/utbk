@@ -6802,7 +6802,7 @@ segarkanSoalBawaan();
   function updateMode() {
     const isLogin = mode === 'masuk';
     clearFeedback();
-    byId('auth-title').innerHTML = isLogin ? 'Masuk ke pytago.id<span>.</span>' : 'Buat akun pytago.id<span>.</span>';
+    byId('auth-title').textContent = isLogin ? 'Masuk ke pytago.id' : 'Buat akun pytago.id';
     byId('auth-subtitle').textContent = isLogin
       ? 'Lanjutkan latihan UTBK dan pantau perkembangan skormu.'
       : 'Mulai latihan soal terukur dan simpan riwayat tryoutmu.';
