@@ -6975,7 +6975,9 @@ segarkanSoalBawaan();
   function buka() { terbuka = true; root.classList.add('ob-on'); }
   function tutup() {
     terbuka = false; memuat = false; clearTimeout(jedaMuat);
-    root.classList.remove('ob-on'); OB.innerHTML = '';
+    root.classList.remove('ob-on');
+    OB.classList.remove('ob-username-active');
+    OB.innerHTML = '';
   }
   // Menjaga fokus keyboard tetap di dalam onboarding selama terbuka
   document.addEventListener('focusin', (e) => {
@@ -7015,6 +7017,28 @@ segarkanSoalBawaan();
   const datalist = (id, arr) => `<datalist id="${id}">${arr.map((x) => `<option value="${esc(x)}"></option>`).join('')}</datalist>`;
   const bubble = (...baris) => `<div class="ob-bubble" aria-live="polite"><p id="ob-judul">${esc(baris[0])}</p>${baris.slice(1).map((b) => `<p>${esc(b)}</p>`).join('')}</div>`;
   const lab = (id, t, wajib, opsional) => `<label for="${id}">${t}${wajib ? ' <span style="color:var(--ob-err)">*</span>' : ''}${opsional ? ' <em class="ob-opt">opsional</em>' : ''}</label>`;
+  function saranUsername(raw) {
+    const sumber = String(raw || ambilProfil().nama || 'pelajar');
+    const base = sumber.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 13) || 'pelajar';
+    return [`${base}_utbk`.slice(0, 20), `nalar_${base}`.slice(0, 20), `${base}26`.slice(0, 20)];
+  }
+  function perbaruiUsername(raw) {
+    const value = String(raw || '').trim().toLowerCase();
+    const input = $('ob-in');
+    const counter = $('ob-username-counter');
+    const preview = $('ob-username-preview');
+    const chips = OB.querySelectorAll('[data-ob-user-suggestion]');
+    if (counter) counter.textContent = `${input ? input.value.length : value.length}/20`;
+    if (preview) preview.textContent = `@${value || 'username'}`;
+    const daftar = saranUsername(value);
+    chips.forEach((chip, i) => {
+      const suggestion = daftar[i];
+      chip.dataset.obUserSuggestion = suggestion;
+      chip.textContent = `@${suggestion}`;
+      chip.classList.toggle('aktif', suggestion === value);
+    });
+    cekLangsung(value);
+  }
   const radio = (nama, daftar, nilai) => daftar.filter((o) => o[0]).map(([v, l]) => `<label class="ob-opsi"><input type="radio" name="${nama}" value="${esc(v)}" ${nilai === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('');
   const teksIn = (p, id, ph, nilai, maks, extra) => `<div class="ob-f">${lab('ob-in', p, id.wajib, !id.wajib)}<input class="ob-input" id="ob-in" maxlength="${maks}" placeholder="${esc(ph)}" value="${esc(nilai)}" ${extra || ''}></div>`;
 
@@ -7032,8 +7056,24 @@ segarkanSoalBawaan();
     switch (tahap) {
       case 0: return { teks: bubble('Hai! Aku NARO. Sebelum mulai belajar, aku ingin mengenalmu lebih dulu. Yuk, kita berkenalan!', 'Siapa nama lengkapmu?'), tombol: 'Lanjut',
         form: teksIn('Nama lengkap', { wajib: true }, 'Masukkan nama lengkapmu', p.nama, 50, 'autocomplete="name" ') };
-      case 1: return { teks: bubble('Selanjutnya, kita buat identitas unik untukmu di Nalarine!'), tombol: 'Lanjut',
-        form: `<div class="ob-f">${lab('ob-in', 'Username', true, false)}<input class="ob-input" id="ob-in" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Contoh: khabib_nurmagomedov" value="${esc(p.username)}"><small class="ob-cekuser" id="ob-cekuser">Username wajib diisi. Gunakan huruf kecil, angka, dan _ (3-20 karakter).</small></div>` };
+      case 1: return { teks: '', tombol: 'Lanjut',
+        form: `<div class="ob-f ob-username-field">
+          <div class="ob-username-label-row">
+            ${lab('ob-in', 'Username', true, false)}
+            <span id="ob-username-counter" class="ob-username-counter">${(p.username || '').length}/20</span>
+          </div>
+          <div class="ob-username-input-wrap">
+            <span class="ob-username-prefix" aria-hidden="true">@</span>
+            <input type="text" class="ob-input" id="ob-in" name="username" value="${esc(p.username)}" minlength="3" maxlength="20" required autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="username" aria-describedby="ob-username-status">
+          </div>
+          <div id="ob-username-status" class="ob-username-status" aria-live="polite">
+            <span id="ob-username-status-dot" class="ob-username-status-dot" aria-hidden="true"></span>
+            <span class="ob-cekuser" id="ob-cekuser">Gunakan huruf kecil, angka, dan _ (3–20 karakter).</span>
+          </div>
+        </div>
+        <div id="ob-username-suggestions" class="ob-username-suggestions" aria-label="Saran username">
+          ${saranUsername(p.username || p.nama).map((u) => `<button type="button" class="ob-username-chip" data-ob-user-suggestion="${esc(u)}">@${esc(u)}</button>`).join('')}
+        </div>` };
       case 2: return { teks: bubble('Yuk, pilih foto profil yang paling menggambarkan dirimu!'), tombol: 'Lanjut', form: avatarHTML(p) };
       case 3: return { teks: bubble('Sekarang ceritakan sedikit tentang dirimu. Apa yang sedang kamu perjuangkan?'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Deskripsi singkat', false, true)}<textarea class="ob-input" id="ob-in" maxlength="300" rows="4" >${esc(p.deskripsi)}</textarea><span class="ob-hit" id="ob-hit">${(p.deskripsi || '').length}/300</span></div>` };
@@ -7068,25 +7108,44 @@ segarkanSoalBawaan();
   function render(mundur) {
     const p = ambilProfil(), k = isiLangkah(p), L = LANGKAH[tahap] || LANGKAH[12];
     const akhir = tahap >= TOTAL;
+    const usernameStep = tahap === 1 && !akhir;
     const kuliah = statusKuliah(p.statusPendidikan);
     const jumlahPertanyaan = kuliah ? TOTAL - 2 : TOTAL;
     const tahapTampil = kuliah && tahap >= 7 && !akhir ? tahap - 2 : tahap;
     const nomor = Math.min(tahapTampil + 1, jumlahPertanyaan);
-    const label = akhir ? 'Selesai' : `Pertanyaan ${nomor} dari ${jumlahPertanyaan}`;
+    const label = akhir ? 'Selesai' : usernameStep ? `${nomor} dari ${jumlahPertanyaan}` : `Pertanyaan ${nomor} dari ${jumlahPertanyaan}`;
+    const progres = akhir ? 100 : Math.round((nomor / jumlahPertanyaan) * 100);
+    OB.classList.toggle('ob-username-active', usernameStep);
+    const brand = usernameStep
+      ? '<a href="/" class="ob-username-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="160" height="40"></a>'
+      : '<span class="ob-logo">Nalarine</span>';
+    const intro = usernameStep ? `<section class="ob-username-copy" aria-labelledby="ob-judul">
+      <div class="ob-username-progress">
+        <span class="ob-username-progress-count">${nomor} / ${jumlahPertanyaan}</span>
+        <span class="ob-username-progress-track" aria-hidden="true"><i style="width:${progres}%"></i></span>
+      </div>
+      <h1 id="ob-judul">Pilih username<span aria-hidden="true">.</span></h1>
+      <p class="ob-username-subtitle">Identitas unikmu di pytago.id.</p>
+      <div class="ob-username-preview" aria-live="polite">
+        <div><span>Pratinjau profil</span><strong id="ob-username-preview">@${esc(p.username || 'username')}</strong></div>
+        <span id="ob-username-preview-dot" aria-hidden="true"></span>
+      </div>
+    </section>` : k.teks;
     OB.innerHTML = `<div class="ob-wrap">
-      <header class="ob-atas"><span class="ob-logo">Nalarine</span><span class="ob-langkah">${label}</span></header>
-      <div class="ob-bar" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${akhir ? jumlahPertanyaan : nomor}"><i style="width:${akhir ? 100 : Math.round((nomor / jumlahPertanyaan) * 100)}%"></i></div>
-      <main class="ob-panggung"><div class="ob-slide${mundur ? ' mundur' : ''}" data-tahap="${tahap}">
-        <div class="ob-naro"><div class="ob-spr"><div class="ob-gerak g-${L.gerak}${L.flip ? ' flip' : ''}" data-pose="${L.n}">${gambar(L.n, L.flip)}${aksenSvg(L.aksen)}</div></div></div>
-        ${k.teks}
-        <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'}" id="ob-form" novalidate>
+      <header class="ob-atas">${brand}<span class="ob-langkah">${label}</span></header>
+      ${usernameStep ? '' : `<div class="ob-bar" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${akhir ? jumlahPertanyaan : nomor}"><i style="width:${progres}%"></i></div>`}
+      <main class="ob-panggung"><div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}" data-tahap="${tahap}">
+        ${usernameStep ? '' : `<div class="ob-naro"><div class="ob-spr"><div class="ob-gerak g-${L.gerak}${L.flip ? ' flip' : ''}" data-pose="${L.n}">${gambar(L.n, L.flip)}${aksenSvg(L.aksen)}</div></div></div>`}
+        ${intro}
+        <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'}${usernameStep ? ' ob-username-form' : ''}" id="ob-form" novalidate>
           ${k.form}
           <p class="ob-pesan" id="ob-pesan" role="alert"></p>
           <div class="ob-aksi">${tahap > 0 && !akhir ? '<button type="button" class="ob-btn" data-ob-kembali>Kembali</button>' : ''}<button type="submit" class="ob-btn pri" id="ob-lanjut">${k.tombol}</button></div>
         </form></div></main>
-      <footer style="text-align:center"><button type="button" class="ob-keluar" data-ob-keluar>Keluar akun</button></footer></div>`;
+      <footer><button type="button" class="ob-keluar" data-ob-keluar>Keluar akun</button></footer></div>`;
     buka();
     OB.scrollTop = 0;
+    if (usernameStep) perbaruiUsername(($('ob-in') && $('ob-in').value) || '');
     const f = OB.querySelector('#ob-in,[name="ob-status"]:checked,[name="ob-status"],[name="ob-jur"]:checked,[name="ob-jur"],#ob-publik') || $('ob-lanjut');
     if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (tahap === 5 && statusKuliah(ambilProfil().statusPendidikan)) {
@@ -7163,9 +7222,14 @@ segarkanSoalBawaan();
     const el = $('ob-cekuser');
     if (!el) return;
     clearTimeout(timerUser);
-    const set = (kelas, t) => { el.className = 'ob-cekuser' + (kelas ? ' ' + kelas : ''); el.textContent = t; };
-    if (!u) return set('salah', 'Username wajib diisi.');
-    if (!/^[a-z0-9_]{3,20}$/.test(u)) return set('salah', 'Hanya huruf kecil, angka, dan _ (3-20 karakter).');
+    const set = (kelas, t) => {
+      el.className = 'ob-cekuser' + (kelas ? ' ' + kelas : '');
+      el.textContent = t;
+      const dot = $('ob-username-status-dot');
+      if (dot) dot.className = 'ob-username-status-dot' + (kelas ? ' ' + kelas : '');
+    };
+    if (!u) return set('', 'Gunakan huruf kecil, angka, dan _ (3–20 karakter).');
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) return set('salah', 'Hanya huruf kecil, angka, dan _ (3–20 karakter).');
     if (u === (ambilProfil().username || '')) return set('ok', 'Username ini sudah milikmu.');
     set('', 'Memeriksa ketersediaan...');
     timerUser = setTimeout(async () => {
@@ -7266,6 +7330,16 @@ segarkanSoalBawaan();
   OB.addEventListener('submit', (e) => { e.preventDefault(); lanjut(); });
   OB.addEventListener('click', async (e) => {
     const t = e.target;
+    const saran = t.closest('[data-ob-user-suggestion]');
+    if (saran && tahap === 1) {
+      const input = $('ob-in');
+      if (input) {
+        input.value = saran.dataset.obUserSuggestion || '';
+        perbaruiUsername(input.value);
+        input.focus();
+      }
+      return;
+    }
     if (t.closest('[data-ob-kembali]')) {
       if (tahap > 0) atur(tahap === 9 && statusKuliah(ambilProfil().statusPendidikan) ? 6 : tahap - 1, true);
       return;
@@ -7314,7 +7388,7 @@ segarkanSoalBawaan();
   OB.addEventListener('input', (e) => {
     if (e.target.id !== 'ob-in') return;
     if (tahap === 3) $('ob-hit').textContent = e.target.value.length + '/300';
-    if (tahap === 1) cekLangsung(e.target.value.trim().toLowerCase());
+    if (tahap === 1) perbaruiUsername(e.target.value);
   });
 
   // Dipanggil di awal mulaiSesi: tahan tampilan dashboard sampai status onboarding jelas
