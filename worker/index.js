@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "fef816d8f536d16f3877a3e406ae1183ec9b0d15";
-const FRONTEND_BUILD = "auth-screen-fredoka-no-period-fef816-20261215";
+const FRONTEND_COMMIT = "c2aa03c95db9c36b2d905060d5f92ed384a5d2b9";
+const FRONTEND_BUILD = "pytago-auth-onboarding-match-login-20261215-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
