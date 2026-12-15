@@ -6602,7 +6602,8 @@ async function aksiAkun(aksi) {
     kataSandiPendaftaran = pass;
     if (fullnameInput && fullnameInput.value.trim()) ProfilApp.simpan({ ...(ProfilApp.ambil() || {}), nama: fullnameInput.value.trim() });
     if (window.tutupWelcome) window.tutupWelcome();
-    if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(true);
+    const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
+    if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(!lanjutkanDraft);
     return;
   }
   if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
@@ -6898,7 +6899,8 @@ segarkanSoalBawaan();
     if (mode === 'daftar') {
       try { localStorage.setItem('utbk_signup_provider_pending', 'google'); } catch (e) {}
       closeScreen();
-      if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(true);
+      const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
+    if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(!lanjutkanDraft);
       return;
     }
     try { sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
@@ -6931,7 +6933,8 @@ segarkanSoalBawaan();
     setFeedback('Gunakan email yang terdaftar atau pilih Lanjutkan dengan Google untuk masuk.', 'neutral');
   });
 
-  window.tampilWelcome = function () {
+  window.tampilWelcome = function (modeAwal) {
+    if (modeAwal === 'masuk' || modeAwal === 'daftar') mode = modeAwal;
     try { localStorage.removeItem('nalarine_welcome_seen'); localStorage.removeItem('Nalarine_welcome_seen'); }
     catch (e) {}
     root.classList.add('welcome-on');
@@ -7164,10 +7167,10 @@ segarkanSoalBawaan();
         form: `<div class="ob-f"><label for="ob-date-display">Tanggal lahir <em class="ob-opt">opsional</em></label><div class="ob-date-control"><input class="ob-input ob-date-display" id="ob-date-display" type="text" value="${esc(formatTanggalLokal(p.tanggalLahir))}" placeholder="Pilih tanggal lahir" readonly aria-haspopup="dialog" aria-controls="ob-calendar"><input id="ob-in" type="hidden" value="${esc(p.tanggalLahir)}"><button type="button" class="ob-date-trigger" data-ob-calendar-toggle aria-label="Buka kalender" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg></button></div><div class="ob-calendar" id="ob-calendar" role="dialog" aria-label="Pilih tanggal lahir" hidden>${isiKalender(p.tanggalLahir)}</div></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` }; }
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
         form: teksIn('Kota domisili', { wajib: false }, 'Contoh: Dagestan', p.kota, 40, 'autocomplete="address-level2" ') };
-      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })(); return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: googlePending ? 'Buat Akun dengan Google' : 'Buat Akun',
-        form: `${googlePending ? '<p class="ob-catatan">Setelah menekan tombol, kamu akan memilih akun Google untuk menyelesaikan pendaftaran.</p>' : `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div>`}<label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
+      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })(); const authFields = AkunApp.sesi() ? '' : googlePending ? '<p class="ob-catatan">Setelah menekan tombol, kamu akan memilih akun Google untuk menyelesaikan pendaftaran.</p>' : `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div>`; const tombolAkhir = AkunApp.sesi() ? 'Simpan dan selesai' : googlePending ? 'Buat Akun dengan Google' : 'Buat Akun'; return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: tombolAkhir,
+        form: `${authFields}<label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
         <div class="ob-f" id="ob-wadah-user" ${p.publik && !p.username ? '' : 'hidden'}><label for="ob-username2">Username untuk link publik</label><input class="ob-input" id="ob-username2" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="huruf kecil, angka, atau _ (3-20 karakter)" value="${esc(p.username)}"></div>
-        <label class="ob-switch"><input type="checkbox" id="ob-statistik" ${p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Akurasi dan topik latihanmu ikut terlihat, hanya jika profil publik aktif.</small></span></label><p class="ob-catatan">Akun baru hanya dibuat setelah kamu menekan tombol Buat Akun.</p>` }; }
+        <label class="ob-switch"><input type="checkbox" id="ob-statistik" ${p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Akurasi dan topik latihanmu ikut terlihat, hanya jika profil publik aktif.</small></span></label>${AkunApp.sesi() ? '' : '<p class="ob-catatan">Akun baru hanya dibuat setelah kamu menekan tombol Buat Akun.</p>'}` }; }
       default: return { teks: bubble('Profilmu sudah siap.', 'Sekarang saatnya mulai berlatih di Pytago.'), form: '', tombol: 'Mulai Belajar', selesai: true };
     }
   }
@@ -7435,7 +7438,7 @@ segarkanSoalBawaan();
               if (!j.access_token) {
                 try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); } catch (e) {}
                 tutup();
-                if (window.tampilWelcome) window.tampilWelcome();
+                if (window.tampilWelcome) window.tampilWelcome('masuk');
                 const emailMasuk = $('input-email'); if (emailMasuk) emailMasuk.value = emailDaftar;
                 if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Akun berhasil dibuat. Periksa email untuk konfirmasi, lalu masuk. Draf profilmu tetap tersimpan.', 'success');
                 return;
