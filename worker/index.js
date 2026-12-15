@@ -376,7 +376,7 @@ export default {
       // Hard guard: the preview is a single example question, not question 01.
       // Remove the old marker from any stale HTML response before it reaches the browser.
       html = html.replace(
-        /<span\\b(?=[^>]*\\bclass=["'][^"']*\\bwl-playground-index\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/span>/gi,
+        /<span\b(?=[^>]*\bclass=["'][^"']*\bwl-playground-index\b[^"']*["'])[^>]*>[\s\S]*?<\/span>/gi,
         ""
       );
       const noPreviewIndexStyle =
