@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "ed7b2c14f22421d7d414cc86072ca84ab4a83f9d";
-const FRONTEND_BUILD = "hero-quote-html-ed7b2c1-20261215";
+const FRONTEND_COMMIT = "92341fc42587c7560833431f5ee1b6ac8f91be77";
+const FRONTEND_BUILD = "hero-quote-divider-92341fc-20261215";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
