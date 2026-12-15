@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>pytago.id — Latihan Matematika UTBK</title>
+<title>Masuk ke pytago.id — Persiapan UTBK</title>
 <meta name="description" content="Latihan soal UTBK: Pengetahuan Kuantitatif dan Penalaran Matematika, dengan statistik dan rekomendasi belajar.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="pytago.id">
-<meta property="og:title" content="pytago.id — Latihan Matematika UTBK">
+<meta property="og:title" content="Masuk ke pytago.id — Persiapan UTBK">
 <meta property="og:description" content="Latihan soal matematika dengan riwayat statistik, Try Out, dan rekam seluruh perkembangan belajarmu.">
 <meta property="og:url" content="https://id.nalarine.workers.dev/">
 <meta property="og:image" content="https://id.nalarine.workers.dev/og-image.png?v=3">
@@ -45,8 +45,9 @@
 <script src="/js/theme.js?v=20261215-modern-03"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 
 <link rel="stylesheet" href="/css/style.css?v=20261215-divider-flat-02">
 
@@ -117,116 +118,90 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <script src="/js/graph-builder.js?v=20261214-fullscreen-free-ink-01"></script>
 
 
-<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-align-left-01">
+<link rel="stylesheet" href="/css/auth-screen-20261215.css?v=auth-screen-fredoka-all-01">
+<link rel="stylesheet" href="/css/onboarding-pytago-auth-20261215.css?v=20261215-match-login-jenjang-01">
 
-<style id="pytago-welcome-full-width-sheet-final">
-/* Full-width question sheet; responsive behavior lives in the welcome stylesheet. */
-#welcome .wl-preview-body {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  align-items: start !important;
-}
-#welcome .wl-question-column {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-#welcome .wl-answer-column {
-  width: 100% !important;
-  min-width: 0 !important;
-  border: 0 !important;
-}
-</style>
+
 </head>
 <body>
-<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wl-judul" aria-describedby="wl-sub">
-  <div class="wl-wrap">
-    <header class="wl-topbar">
-      <a class="wl-brand" href="/" aria-label="pytago.id">
-        <svg class="wl-brand-mark" viewBox="0 0 24 24" role="img" aria-label="Pytago geometric mark"><path d="M4 4v16h16L4 4Z" fill="none" stroke="#0A2C6E" stroke-width="2" stroke-linejoin="round"/><path d="M4 15h5v5" fill="none" stroke="#145CC5" stroke-width="2" stroke-linejoin="round"/></svg>
-        <span class="wl-wordmark">pytago.id</span>
-      </a>
-      <div class="wl-top-login">
-        <span>Sudah punya akun?</span>
-        <button type="button" class="wl-login-link" id="wl-masuk">Masuk</button>
+<div id="welcome" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-subtitle">
+  <header class="auth-header">
+    <a href="/" class="auth-brand" aria-label="pytago.id">
+      <img class="auth-brand-image" src="/image_25b4fa31.jpg?v=20261215-pytago-brand" alt="pytago.id">
+    </a>
+    <button type="button" id="btn-help" class="auth-help">Bantuan</button>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-label="Formulir autentikasi">
+      <div class="auth-heading">
+        <h1 id="auth-title">Masuk ke pytago.id</h1>
+        <p id="auth-subtitle">Lanjutkan latihan UTBK dan pantau perkembangan skormu.</p>
       </div>
-    </header>
 
-    <main class="wl-main">
-        <svg class="wl-hero-geometry" viewBox="0 0 1440 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <circle cx="238" cy="-82" r="198" fill="none" stroke="#e3ecff" stroke-width="34"/>
-          <g fill="#9db5dc" opacity=".78">
-            <circle cx="520" cy="54" r="3"/><circle cx="548" cy="54" r="3"/><circle cx="576" cy="54" r="3"/><circle cx="604" cy="54" r="3"/><circle cx="632" cy="54" r="3"/><circle cx="660" cy="54" r="3"/>
-            <circle cx="520" cy="80" r="3"/><circle cx="548" cy="80" r="3"/><circle cx="576" cy="80" r="3"/><circle cx="604" cy="80" r="3"/><circle cx="632" cy="80" r="3"/><circle cx="660" cy="80" r="3"/>
-            <circle cx="520" cy="106" r="3"/><circle cx="548" cy="106" r="3"/><circle cx="576" cy="106" r="3"/><circle cx="604" cy="106" r="3"/><circle cx="632" cy="106" r="3"/><circle cx="660" cy="106" r="3"/>
-            <circle cx="520" cy="132" r="3"/><circle cx="548" cy="132" r="3"/><circle cx="576" cy="132" r="3"/><circle cx="604" cy="132" r="3"/><circle cx="632" cy="132" r="3"/><circle cx="660" cy="132" r="3"/>
-          </g>
-          <text x="740" y="419" fill="#dce8ff" font-family="Fredoka, sans-serif" font-size="680" font-weight="700">π</text>
-          <polygon points="1280,95 1440,70 1440,215" fill="#0a2c6e"/>
-          <polygon points="1110,540 1440,540 1440,305 1296,368" fill="#dce9ff" opacity=".82"/>
-          <path d="M1448 365 A142 142 0 0 0 1307 507" fill="none" stroke="#e0eaff" stroke-width="28"/>
-          <path d="M1254 462 L1365 390 L1440 475 L1440 540 L1192 540 Z" fill="#e7efff" opacity=".9"/>
+      <div id="form-feedback" class="auth-feedback" role="status" aria-live="polite" hidden></div>
+
+      <button type="button" id="btn-google-auth" class="auth-google">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/>
         </svg>
-      <section class="wl-intro" aria-label="Pengenalan Nalarine">
-        <div class="wl-intro-title">
-          <p class="wl-eyebrow">Latihan matematika · UTBK</p>
-          <h1 class="wl-judul" id="wl-judul">Angka mengatur <span>alam semesta.</span></h1>
+        <span id="google-btn-label">Lanjutkan dengan Google</span>
+      </button>
+
+      <div class="auth-divider" aria-hidden="true"><span>atau</span></div>
+
+      <form id="pytago-auth-form" class="auth-form" novalidate>
+        <div id="register-name-group" class="auth-field" hidden>
+          <label for="input-fullname">Nama Lengkap</label>
+          <input type="text" id="input-fullname" name="fullname" autocomplete="name" placeholder="Nama panggilanmu">
+          <p id="error-fullname" class="auth-field-error" hidden></p>
         </div>
-        <div class="wl-intro-action">
-          <p class="wl-sub" id="wl-sub">Latihan Pengetahuan Kuantitatif dan Penalaran Matematika untuk persiapan UTBK. Coba satu soal, pilih jawaban, lalu lihat cara berpikirnya.</p>
-          <div class="wl-aksi">
-            <button type="button" class="wl-cta" id="wl-mulai">
-              <span class="wl-cta-label">Buat akun gratis</span>
-              <svg class="wl-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+
+        <div class="auth-field">
+          <label for="input-email">Email</label>
+          <input type="email" id="input-email" name="email" required autocomplete="email" placeholder="nama@email.com">
+          <p id="error-email" class="auth-field-error" hidden></p>
+        </div>
+
+        <div class="auth-field">
+          <div class="auth-label-row">
+            <label for="input-password">Kata Sandi</label>
+            <button type="button" id="btn-forgot-password" class="auth-forgot">Lupa sandi?</button>
+          </div>
+          <div class="auth-password-wrap">
+            <input type="password" id="input-password" name="password" required autocomplete="current-password" placeholder="Minimal 6 karakter">
+            <button type="button" id="btn-toggle-password" class="auth-toggle-password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+              <svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="icon-eye-closed" class="auth-icon-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
             </button>
-            <button type="button" class="wl-guest-link" id="wl-lokal">Jelajahi sebagai tamu <span aria-hidden="true">↗</span></button>
           </div>
-        </div>
-      </section>
-
-      <section class="wl-playground" id="wl-preview" aria-label="Coba soal matematika">
-        <div class="wl-playground-head">
-          <div class="wl-playground-heading">
-            <h2>Satu soal. Coba dulu.</h2>
-          </div>
-          <span class="wl-axis-track" aria-hidden="true">
-            <span class="wl-axis-dot"></span>
-          </span>
-          <div class="wl-preview-context" aria-label="Informasi soal" hidden>
-            <span class="wl-preview-topic" id="wl-preview-topic"></span>
-            <span class="wl-preview-context-sep" aria-hidden="true"></span>
-            <span id="wl-preview-level"></span>
-          </div>
+          <p id="error-password" class="auth-field-error" hidden></p>
         </div>
 
-        <div class="wl-preview-body">
-          <div class="wl-question-column">
-            <div class="wl-question-head">
-              <button type="button" class="wl-preview-random" id="wl-preview-random" disabled>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 4.5v4h-4M4.5 15.5v-4h4M15 8a5.5 5.5 0 0 0-9.4-2L4.5 7M5 12a5.5 5.5 0 0 0 9.4 2l1.1-1"/></svg>
-                Soal lain
-              </button>
-            </div>
-            <div class="wl-preview-question" id="wl-preview-question" aria-live="polite">
-              Mengambil soal acak dari bank PK…
-            </div>
-          </div>
-          <div class="wl-answer-column">
-            <div class="wl-answer-heading">
-              <p class="wl-column-label" id="wl-preview-answer-instruction">Pilih jawaban</p>
-              <span class="wl-answer-note">Jawab langsung di sini</span>
-            </div>
-            <div class="wl-preview-options" id="wl-preview-options" aria-label="Pilihan jawaban"></div>
-            <div class="wl-preview-controls" id="wl-preview-controls"></div>
-            <section class="wl-preview-explanation" id="wl-preview-explanation" hidden aria-live="polite">
-              <p class="wl-preview-result" id="wl-preview-result"></p>
-              <h3 class="wl-preview-explanation-title">Pembahasan</h3>
-              <div class="wl-preview-explanation-content" id="wl-preview-explanation-content"></div>
-            </section>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+        <button type="submit" id="btn-submit-auth" class="auth-submit">Masuk</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="toggle-prompt-text">Belum punya akun?</span>
+        <button type="button" id="btn-switch-mode">Buat akun baru</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>© 2026 pytago.id</span>
+    <span class="auth-footer-separator" aria-hidden="true">·</span>
+    <button type="button" id="btn-guest-mode">Coba mode tamu</button>
+    <span class="auth-footer-separator" aria-hidden="true">·</span>
+    <a href="privasi.html">Privasi</a>
+  </footer>
 </div>
 <div id="onboarding" role="dialog" aria-modal="true" aria-labelledby="ob-judul"></div>
 <aside class="sidebar" aria-label="Navigasi utama">
@@ -853,8 +828,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 /* Taksonomi materi: Subtes > Rumpun > Topik > Subtopik. Harus dimuat lebih dulu dari skrip utama. */
 var TAKSONOMI={"Pengetahuan Kuantitatif":{"nama":"Pengetahuan Kuantitatif","rumpun":[{"id":"pk.bilangan-dan-operasi","nama":"Bilangan dan Operasi","umum":[],"sembunyiKosong":false,"topik":[{"id":"pk.bilangan-dan-operasi.operasi-bilangan","nama":"Operasi Bilangan","legacy":[],"rel":"inti","desk":"Operasi hitung pada bilangan bulat, pecahan, dan desimal.","sub":[{"id":"pk.bilangan-dan-operasi.operasi-bilangan.bilangan-bulat","nama":"Bilangan bulat"},{"id":"pk.bilangan-dan-operasi.operasi-bilangan.pecahan","nama":"Pecahan"},{"id":"pk.bilangan-dan-operasi.operasi-bilangan.desimal","nama":"Desimal"},{"id":"pk.bilangan-dan-operasi.operasi-bilangan.operasi-campuran","nama":"Operasi campuran"}]},{"id":"pk.bilangan-dan-operasi.rasio-dan-perbandingan","nama":"Rasio dan Perbandingan","legacy":["Perbandingan"],"rel":"inti","desk":"Perbandingan senilai, berbalik nilai, rasio, dan proporsi.","sub":[{"id":"pk.bilangan-dan-operasi.rasio-dan-perbandingan.perbandingan-senilai","nama":"Perbandingan senilai"},{"id":"pk.bilangan-dan-operasi.rasio-dan-perbandingan.perbandingan-berbalik-nilai","nama":"Perbandingan berbalik nilai"},{"id":"pk.bilangan-dan-operasi.rasio-dan-perbandingan.rasio-dan-proporsi","nama":"Rasio dan proporsi"}]},{"id":"pk.bilangan-dan-operasi.persentase","nama":"Persentase","legacy":["Persen"],"rel":"inti","desk":"Persentase dan perubahannya.","sub":[{"id":"pk.bilangan-dan-operasi.persentase.persentase","nama":"Persentase"},{"id":"pk.bilangan-dan-operasi.persentase.perubahan-persentase","nama":"Perubahan persentase"}]},{"id":"pk.bilangan-dan-operasi.pangkat-dan-bentuk-akar","nama":"Pangkat dan Bentuk Akar","legacy":["Eksponen","Logaritma"],"rel":"pendukung","desk":"Sifat pangkat, bentuk akar, dan logaritma dasar.","sub":[]}]},{"id":"pk.aljabar","nama":"Aljabar","umum":["Aljabar"],"sembunyiKosong":false,"topik":[{"id":"pk.aljabar.bentuk-aljabar","nama":"Bentuk Aljabar","legacy":[],"rel":"inti","desk":"Operasi, pemfaktoran, dan identitas aljabar.","sub":[{"id":"pk.aljabar.bentuk-aljabar.operasi-bentuk-aljabar","nama":"Operasi bentuk aljabar"},{"id":"pk.aljabar.bentuk-aljabar.pemfaktoran","nama":"Pemfaktoran"},{"id":"pk.aljabar.bentuk-aljabar.identitas-aljabar","nama":"Identitas aljabar"}]},{"id":"pk.aljabar.persamaan-linear","nama":"Persamaan Linear","legacy":[],"rel":"inti","desk":"Persamaan linear satu variabel serta sistem persamaan linear tiga variabel.","sub":[{"id":"pk.aljabar.persamaan-linear.persamaan-linear-satu-variabel","nama":"Persamaan linear satu variabel"},{"id":"pk.aljabar.persamaan-linear.sistem-persamaan-linear-tiga-variabel","nama":"Sistem Persamaan Linear Tiga Variabel"}]},{"id":"pk.aljabar.pertidaksamaan","nama":"Pertidaksamaan","legacy":["Program Linear"],"rel":"inti","desk":"Pertidaksamaan linear dan penerapannya, termasuk program linear.","sub":[{"id":"pk.aljabar.pertidaksamaan.pertidaksamaan-linear","nama":"Pertidaksamaan linear"}]},{"id":"pk.aljabar.sistem-persamaan","nama":"Sistem Persamaan","legacy":["Sistem Persamaan Linear"],"rel":"inti","desk":"Sistem persamaan linear dua variabel.","sub":[{"id":"pk.aljabar.sistem-persamaan.sistem-persamaan-linear-dua-variabel","nama":"Sistem Persamaan Linear Dua Variabel"}]},{"id":"pk.aljabar.persamaan-kuadrat","nama":"Persamaan Kuadrat","legacy":["Persamaan Kuadrat"],"rel":"inti","desk":"Akar, diskriminan, dan hubungan akar dengan koefisien.","sub":[{"id":"pk.aljabar.persamaan-kuadrat.akar-persamaan-kuadrat","nama":"Akar persamaan kuadrat"},{"id":"pk.aljabar.persamaan-kuadrat.diskriminan","nama":"Diskriminan"},{"id":"pk.aljabar.persamaan-kuadrat.hubungan-akar-dan-koefisien","nama":"Hubungan akar dan koefisien"}]},{"id":"pk.aljabar.fungsi","nama":"Fungsi","legacy":["Fungsi"],"rel":"inti","desk":"Fungsi linear, kuadrat, grafik, komposisi, dan invers.","sub":[{"id":"pk.aljabar.fungsi.fungsi-linear","nama":"Fungsi linear"},{"id":"pk.aljabar.fungsi.fungsi-kuadrat","nama":"Fungsi kuadrat"},{"id":"pk.aljabar.fungsi.grafik-fungsi","nama":"Grafik fungsi"},{"id":"pk.aljabar.fungsi.fungsi-komposisi","nama":"Fungsi komposisi"},{"id":"pk.aljabar.fungsi.fungsi-invers","nama":"Fungsi invers"}]},{"id":"pk.aljabar.pola-barisan-dan-deret","nama":"Pola, Barisan, dan Deret","legacy":["Barisan dan Deret","Deret"],"rel":"inti","desk":"Pola bilangan, barisan, dan deret aritmetika serta geometri.","sub":[{"id":"pk.aljabar.pola-barisan-dan-deret.barisan-aritmetika","nama":"Barisan aritmetika"},{"id":"pk.aljabar.pola-barisan-dan-deret.barisan-geometri","nama":"Barisan geometri"},{"id":"pk.aljabar.pola-barisan-dan-deret.deret-aritmetika","nama":"Deret aritmetika"},{"id":"pk.aljabar.pola-barisan-dan-deret.deret-geometri","nama":"Deret geometri"},{"id":"pk.aljabar.pola-barisan-dan-deret.pola-bilangan","nama":"Pola bilangan"}]}]},{"id":"pk.geometri-dan-pengukuran","nama":"Geometri dan Pengukuran","umum":["Geometri"],"sembunyiKosong":false,"topik":[{"id":"pk.geometri-dan-pengukuran.bangun-datar","nama":"Bangun Datar","legacy":[],"rel":"inti","desk":"Segitiga, segiempat, poligon, lingkaran, keliling, dan luas.","sub":[{"id":"pk.geometri-dan-pengukuran.bangun-datar.segitiga","nama":"Segitiga"},{"id":"pk.geometri-dan-pengukuran.bangun-datar.segiempat","nama":"Segiempat"},{"id":"pk.geometri-dan-pengukuran.bangun-datar.poligon","nama":"Poligon"},{"id":"pk.geometri-dan-pengukuran.bangun-datar.lingkaran","nama":"Lingkaran"},{"id":"pk.geometri-dan-pengukuran.bangun-datar.keliling-dan-luas-bangun-datar","nama":"Keliling dan luas bangun datar"}]},{"id":"pk.geometri-dan-pengukuran.bangun-ruang","nama":"Bangun Ruang","legacy":["Bangun Ruang"],"rel":"inti","desk":"Kubus, balok, prisma, limas, tabung, kerucut, bola, volume, dan luas permukaan.","sub":[{"id":"pk.geometri-dan-pengukuran.bangun-ruang.kubus-dan-balok","nama":"Kubus dan balok"},{"id":"pk.geometri-dan-pengukuran.bangun-ruang.prisma-dan-limas","nama":"Prisma dan limas"},{"id":"pk.geometri-dan-pengukuran.bangun-ruang.tabung-kerucut-dan-bola","nama":"Tabung, kerucut, dan bola"},{"id":"pk.geometri-dan-pengukuran.bangun-ruang.volume","nama":"Volume"},{"id":"pk.geometri-dan-pengukuran.bangun-ruang.luas-permukaan","nama":"Luas permukaan"}]},{"id":"pk.geometri-dan-pengukuran.geometri-koordinat","nama":"Geometri Koordinat","legacy":["Transformasi Geometri"],"rel":"inti","desk":"Jarak antartitik, koordinat Kartesius, dan transformasi.","sub":[{"id":"pk.geometri-dan-pengukuran.geometri-koordinat.jarak-antar-titik","nama":"Jarak antar titik"},{"id":"pk.geometri-dan-pengukuran.geometri-koordinat.koordinat-kartesius","nama":"Koordinat Kartesius"}]},{"id":"pk.geometri-dan-pengukuran.kesebangunan-dan-kekongruenan","nama":"Kesebangunan dan Kekongruenan","legacy":[],"rel":"inti","desk":"Perbandingan sisi, kesebangunan, dan kekongruenan.","sub":[{"id":"pk.geometri-dan-pengukuran.kesebangunan-dan-kekongruenan.perbandingan-sisi","nama":"Perbandingan sisi"},{"id":"pk.geometri-dan-pengukuran.kesebangunan-dan-kekongruenan.kesebangunan","nama":"Kesebangunan"},{"id":"pk.geometri-dan-pengukuran.kesebangunan-dan-kekongruenan.kekongruenan","nama":"Kekongruenan"}]},{"id":"pk.geometri-dan-pengukuran.pengukuran","nama":"Pengukuran","legacy":[],"rel":"inti","desk":"Satuan panjang, luas, dan volume.","sub":[{"id":"pk.geometri-dan-pengukuran.pengukuran.satuan-panjang-luas-dan-volume","nama":"Satuan panjang, luas, dan volume"}]},{"id":"pk.geometri-dan-pengukuran.trigonometri","nama":"Trigonometri","legacy":["Trigonometri"],"rel":"pengayaan","desk":"Perbandingan trigonometri dasar.","sub":[]}]},{"id":"pk.analisis-data-dan-statistika","nama":"Analisis Data dan Statistika","umum":["Statistika"],"sembunyiKosong":false,"topik":[{"id":"pk.analisis-data-dan-statistika.penyajian-data","nama":"Penyajian Data","legacy":[],"rel":"inti","desk":"Tabel dan diagram batang, garis, serta lingkaran.","sub":[{"id":"pk.analisis-data-dan-statistika.penyajian-data.tabel","nama":"Tabel"},{"id":"pk.analisis-data-dan-statistika.penyajian-data.diagram-batang","nama":"Diagram batang"},{"id":"pk.analisis-data-dan-statistika.penyajian-data.diagram-garis","nama":"Diagram garis"},{"id":"pk.analisis-data-dan-statistika.penyajian-data.diagram-lingkaran","nama":"Diagram lingkaran"}]},{"id":"pk.analisis-data-dan-statistika.ukuran-pemusatan","nama":"Ukuran Pemusatan","legacy":[],"rel":"inti","desk":"Mean, median, dan modus.","sub":[{"id":"pk.analisis-data-dan-statistika.ukuran-pemusatan.mean","nama":"Mean"},{"id":"pk.analisis-data-dan-statistika.ukuran-pemusatan.median","nama":"Median"},{"id":"pk.analisis-data-dan-statistika.ukuran-pemusatan.modus","nama":"Modus"}]},{"id":"pk.analisis-data-dan-statistika.ukuran-penyebaran","nama":"Ukuran Penyebaran","legacy":[],"rel":"inti","desk":"Jangkauan dan kuartil.","sub":[{"id":"pk.analisis-data-dan-statistika.ukuran-penyebaran.jangkauan","nama":"Jangkauan"},{"id":"pk.analisis-data-dan-statistika.ukuran-penyebaran.kuartil","nama":"Kuartil"}]},{"id":"pk.analisis-data-dan-statistika.interpretasi-data","nama":"Interpretasi Data","legacy":[],"rel":"inti","desk":"Membaca grafik, membandingkan data, dan menarik kesimpulan.","sub":[{"id":"pk.analisis-data-dan-statistika.interpretasi-data.interpretasi-grafik","nama":"Interpretasi grafik"},{"id":"pk.analisis-data-dan-statistika.interpretasi-data.perbandingan-data","nama":"Perbandingan data"},{"id":"pk.analisis-data-dan-statistika.interpretasi-data.penarikan-kesimpulan","nama":"Penarikan kesimpulan"}]}]},{"id":"pk.peluang-dan-kombinatorika","nama":"Peluang dan Kombinatorika","umum":[],"sembunyiKosong":false,"topik":[{"id":"pk.peluang-dan-kombinatorika.dasar-peluang","nama":"Dasar Peluang","legacy":["Peluang"],"rel":"inti","desk":"Ruang sampel, kejadian, peluang sederhana, dan komplemen.","sub":[{"id":"pk.peluang-dan-kombinatorika.dasar-peluang.ruang-sampel","nama":"Ruang sampel"},{"id":"pk.peluang-dan-kombinatorika.dasar-peluang.titik-sampel","nama":"Titik sampel"},{"id":"pk.peluang-dan-kombinatorika.dasar-peluang.kejadian","nama":"Kejadian"},{"id":"pk.peluang-dan-kombinatorika.dasar-peluang.peluang-sederhana","nama":"Peluang sederhana"},{"id":"pk.peluang-dan-kombinatorika.dasar-peluang.peluang-komplemen","nama":"Peluang komplemen"}]},{"id":"pk.peluang-dan-kombinatorika.peluang-gabungan","nama":"Peluang Gabungan","legacy":[],"rel":"inti","desk":"Gabungan kejadian.","sub":[{"id":"pk.peluang-dan-kombinatorika.peluang-gabungan.gabungan-kejadian","nama":"Gabungan kejadian"}]},{"id":"pk.peluang-dan-kombinatorika.kaidah-pencacahan","nama":"Kaidah Pencacahan","legacy":["Kaidah Pencacahan"],"rel":"inti","desk":"Aturan penjumlahan, perkalian, permutasi, dan kombinasi.","sub":[{"id":"pk.peluang-dan-kombinatorika.kaidah-pencacahan.aturan-penjumlahan","nama":"Aturan penjumlahan"},{"id":"pk.peluang-dan-kombinatorika.kaidah-pencacahan.aturan-perkalian","nama":"Aturan perkalian"},{"id":"pk.peluang-dan-kombinatorika.kaidah-pencacahan.permutasi","nama":"Permutasi"},{"id":"pk.peluang-dan-kombinatorika.kaidah-pencacahan.kombinasi","nama":"Kombinasi"}]}]}]},"Penalaran Matematika":{"nama":"Penalaran Matematika","rumpun":[{"id":"pm.kuantitas-dan-aritmetika","nama":"Kuantitas dan Aritmetika","umum":[],"sembunyiKosong":false,"topik":[{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks","nama":"Bilangan dalam Konteks","legacy":["Persen","Perbandingan","Eksponen"],"rel":"inti","desk":"Bilangan, rasio, dan persentase dalam masalah sehari-hari.","sub":[{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.operasi-bilangan-dalam-konteks-nyata","nama":"Operasi bilangan dalam konteks nyata"},{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.rasio-dan-proporsi-kontekstual","nama":"Rasio dan proporsi kontekstual"},{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari","nama":"Persentase dalam permasalahan sehari-hari"},{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.perubahan-nilai","nama":"Perubahan nilai"},{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.perbandingan-beberapa-kondisi","nama":"Perbandingan beberapa kondisi"},{"id":"pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.satuan-dan-konversi","nama":"Satuan dan konversi"}]}]},{"id":"pm.aljabar-dan-pemodelan","nama":"Aljabar dan Pemodelan","umum":["Aljabar"],"sembunyiKosong":false,"topik":[{"id":"pm.aljabar-dan-pemodelan.pemodelan-aljabar","nama":"Pemodelan Aljabar","legacy":["Persamaan Kuadrat","Sistem Persamaan Linear","Program Linear"],"rel":"inti","desk":"Mengubah masalah cerita menjadi model matematika.","sub":[{"id":"pm.aljabar-dan-pemodelan.pemodelan-aljabar.mengubah-masalah-cerita-menjadi-persamaan","nama":"Mengubah masalah cerita menjadi persamaan"},{"id":"pm.aljabar-dan-pemodelan.pemodelan-aljabar.menentukan-variabel","nama":"Menentukan variabel"},{"id":"pm.aljabar-dan-pemodelan.pemodelan-aljabar.membuat-model-matematika","nama":"Membuat model matematika"},{"id":"pm.aljabar-dan-pemodelan.pemodelan-aljabar.persamaan-dalam-konteks-nyata","nama":"Persamaan dalam konteks nyata"},{"id":"pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan","nama":"Sistem persamaan"}]},{"id":"pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel","nama":"Fungsi dan Hubungan Variabel","legacy":["Fungsi","Barisan dan Deret","Deret","Logaritma"],"rel":"inti","desk":"Fungsi, grafik, dan pola hubungan antarvariabel.","sub":[{"id":"pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik","nama":"Interpretasi fungsi dan grafik"},{"id":"pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.pola-hubungan-antarvariabel","nama":"Pola hubungan antarvariabel"}]}]},{"id":"pm.geometri-dan-pengukuran","nama":"Geometri dan Pengukuran","umum":["Geometri"],"sembunyiKosong":false,"topik":[{"id":"pm.geometri-dan-pengukuran.pengukuran-dan-bentuk","nama":"Pengukuran dan Bentuk","legacy":["Bangun Ruang","Trigonometri","Transformasi Geometri"],"rel":"inti","desk":"Pengukuran dan analisis bentuk dalam konteks nyata.","sub":[{"id":"pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.pengukuran-dalam-konteks-nyata","nama":"Pengukuran dalam konteks nyata"},{"id":"pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.luas-dan-volume-dalam-penerapan","nama":"Luas dan volume dalam penerapan"},{"id":"pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.skala-denah-dan-peta","nama":"Skala denah dan peta"},{"id":"pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.jarak-dan-koordinat","nama":"Jarak dan koordinat"},{"id":"pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.analisis-bentuk-geometris","nama":"Analisis bentuk geometris"}]}]},{"id":"pm.analisis-data-dan-statistika","nama":"Analisis Data dan Statistika","umum":["Statistika"],"sembunyiKosong":false,"topik":[{"id":"pm.analisis-data-dan-statistika.data-dan-statistika","nama":"Data dan Statistika","legacy":[],"rel":"inti","desk":"Membaca, membandingkan, dan menafsirkan data.","sub":[{"id":"pm.analisis-data-dan-statistika.data-dan-statistika.membaca-tabel","nama":"Membaca tabel"},{"id":"pm.analisis-data-dan-statistika.data-dan-statistika.membaca-grafik","nama":"Membaca grafik"},{"id":"pm.analisis-data-dan-statistika.data-dan-statistika.membandingkan-data","nama":"Membandingkan data"},{"id":"pm.analisis-data-dan-statistika.data-dan-statistika.menghitung-nilai-statistik","nama":"Menghitung nilai statistik"},{"id":"pm.analisis-data-dan-statistika.data-dan-statistika.menginterpretasikan-perubahan","nama":"Menginterpretasikan perubahan"},{"id":"pm.analisis-data-dan-statistika.data-dan-statistika.menilai-kesimpulan-dari-data","nama":"Menilai kesimpulan dari data"}]}]},{"id":"pm.peluang-dan-pengambilan-keputusan","nama":"Peluang dan Pengambilan Keputusan","umum":[],"sembunyiKosong":false,"topik":[{"id":"pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan","nama":"Peluang dan Keputusan","legacy":["Peluang","Kaidah Pencacahan","Himpunan"],"rel":"inti","desk":"Kemungkinan kejadian dan keputusan berdasarkan peluang.","sub":[{"id":"pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.ruang-sampel-dalam-konteks-nyata","nama":"Ruang sampel dalam konteks nyata"},{"id":"pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.menghitung-kemungkinan-kejadian","nama":"Menghitung kemungkinan kejadian"},{"id":"pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.peluang-gabungan","nama":"Peluang gabungan"},{"id":"pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.analisis-beberapa-alternatif","nama":"Analisis beberapa alternatif"},{"id":"pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.pengambilan-keputusan-berdasarkan-peluang","nama":"Pengambilan keputusan berdasarkan peluang"}]}]},{"id":"pm.topik-lanjutan","nama":"Topik Lanjutan","umum":[],"sembunyiKosong":false,"topik":[{"id":"pm.topik-lanjutan.limit","nama":"Limit","legacy":["Limit"],"rel":"pengayaan","desk":"Limit fungsi: konsep dan perhitungannya. Pengayaan dari kurikulum SMA, di luar kisi-kisi resmi SNBT.","sub":[{"id":"pm.topik-lanjutan.limit.pengertian-limit-fungsi","nama":"Pengertian limit fungsi","desk":"Limit kiri, limit kanan, dan nilai limit di suatu titik."},{"id":"pm.topik-lanjutan.limit.limit-fungsi-aljabar","nama":"Limit fungsi aljabar","desk":"Menghitung limit dengan substitusi, pemfaktoran, dan perkalian sekawan."},{"id":"pm.topik-lanjutan.limit.limit-tak-hingga-dan-limit-di-tak-hingga","nama":"Limit tak hingga dan limit di tak hingga","desk":"Perilaku fungsi saat nilai x atau nilai fungsi membesar tanpa batas."},{"id":"pm.topik-lanjutan.limit.limit-fungsi-trigonometri","nama":"Limit fungsi trigonometri","desk":"Limit yang memuat sin, cos, dan tan, termasuk limit dasar sin x per x."}]},{"id":"pm.topik-lanjutan.turunan","nama":"Turunan","legacy":["Turunan"],"rel":"pengayaan","desk":"Turunan fungsi: konsep, aturan, dan penerapannya. Pengayaan dari kurikulum SMA, di luar kisi-kisi resmi SNBT.","sub":[{"id":"pm.topik-lanjutan.turunan.pengertian-turunan-dan-laju-perubahan","nama":"Pengertian turunan dan laju perubahan","desk":"Turunan sebagai limit perubahan nilai fungsi dan laju perubahan sesaat."},{"id":"pm.topik-lanjutan.turunan.aturan-turunan-fungsi-aljabar","nama":"Aturan turunan fungsi aljabar","desk":"Turunan konstanta, pangkat, penjumlahan, dan pengurangan fungsi."},{"id":"pm.topik-lanjutan.turunan.aturan-hasil-kali-dan-hasil-bagi","nama":"Aturan hasil kali dan hasil bagi","desk":"Turunan dari perkalian dan pembagian dua fungsi."},{"id":"pm.topik-lanjutan.turunan.turunan-fungsi-trigonometri","nama":"Turunan fungsi trigonometri","desk":"Turunan sin, cos, dan tan beserta bentuk gabungannya."},{"id":"pm.topik-lanjutan.turunan.aturan-rantai","nama":"Aturan rantai","desk":"Turunan fungsi komposisi."},{"id":"pm.topik-lanjutan.turunan.garis-singgung-kurva","nama":"Garis singgung kurva","desk":"Gradien dan persamaan garis singgung di suatu titik pada kurva."},{"id":"pm.topik-lanjutan.turunan.fungsi-naik-fungsi-turun-dan-nilai-ekstrem","nama":"Fungsi naik, fungsi turun, dan nilai ekstrem","desk":"Menentukan interval naik atau turun serta nilai maksimum dan minimum."}]},{"id":"pm.topik-lanjutan.integral","nama":"Integral","legacy":["Integral"],"rel":"pengayaan","desk":"Integral fungsi: konsep, teknik, dan penerapannya. Pengayaan dari kurikulum SMA, di luar kisi-kisi resmi SNBT.","sub":[{"id":"pm.topik-lanjutan.integral.integral-tak-tentu-fungsi-aljabar","nama":"Integral tak tentu fungsi aljabar","desk":"Anti turunan fungsi pangkat dan penjumlahannya."},{"id":"pm.topik-lanjutan.integral.integral-tak-tentu-fungsi-trigonometri","nama":"Integral tak tentu fungsi trigonometri","desk":"Anti turunan sin, cos, dan bentuk trigonometri sederhana."},{"id":"pm.topik-lanjutan.integral.integral-dengan-substitusi","nama":"Integral dengan substitusi","desk":"Mengubah variabel untuk menyederhanakan integral."},{"id":"pm.topik-lanjutan.integral.integral-tentu","nama":"Integral tentu","desk":"Menghitung integral dengan batas atas dan batas bawah."},{"id":"pm.topik-lanjutan.integral.luas-daerah-di-bawah-kurva","nama":"Luas daerah di bawah kurva","desk":"Menghitung luas daerah yang dibatasi kurva dan sumbu atau kurva lain."},{"id":"pm.topik-lanjutan.integral.volume-benda-putar","nama":"Volume benda putar","desk":"Menghitung volume benda hasil pemutaran daerah terhadap sumbu."}]}]}]}};
 </script>
-<script src="/js/app.js?v=20261215-divider-flat-02"></script>
-<script src="/js/welcome-preview-solid-20261214-02.js?v=20261215-no-number-hint-01"></script>
+<script src="/js/app.js?v=20261215-match-login-jenjang-01"></script>
 <script src="/js/naro-fab-position.js?v=20261211-naro-fab-transform-06"></script>
 <script src="/js/naro-ai.js?v=20261214-digital-ink-02"></script>
 <script src="/js/synthetic-examinee-engine.js?v=20261215-modern-03"></script>
