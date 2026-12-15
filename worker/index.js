@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "f5a65222f6c805a8695c6dc167596340340d1a1d";
-const FRONTEND_BUILD = "welcome-preview-input-plain-20261215-01";
+const FRONTEND_COMMIT = "9ce5c9469a34f690c83b81f91a11f0b0ce1411b7";
+const FRONTEND_BUILD = "welcome-preview-pytago-choice-rail-20261215-01";
 
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
