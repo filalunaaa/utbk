@@ -30,6 +30,7 @@ const FEEDS = [
 
 const FRONTEND_COMMIT = "098e22c5d57754ce285d0d8b378078d8a1368153";
 const FRONTEND_BUILD = "welcome-preview-option-motion-20261215-06";
+// Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
