@@ -6232,6 +6232,7 @@ function akunHTML(sesi) {
   }
   return `<div class="akun-box">
     <p class="label">Masuk</p>
+    <div class="akun-divider" aria-hidden="true"><span></span></div>
     <p class="muted">Masuk dengan akun Google supaya data tersimpan dan bisa dipakai di perangkat lain. Tanpa kata sandi.</p>
     <button class="btn-google" data-akun="google">${LOGO_GOOGLE}<span>Lanjutkan dengan Google</span></button>
     <details class="opsi-email">
