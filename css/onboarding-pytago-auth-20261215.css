@@ -154,3 +154,29 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 /* Onboarding fields: no grey focus halo; keep a clear gap below action buttons. */
 #onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,#onboarding textarea:focus,#onboarding select:focus{box-shadow:none!important;}
 #onboarding .ob-aksi{padding-bottom:8px!important;}
+
+
+/* Match onboarding step headings to the centered education step (step 5). */
+#onboarding .ob-bubble{
+  text-align:center!important;
+}
+#onboarding .ob-bubble p:first-child{
+  font-size:clamp(25px,4vw,30px)!important;
+  font-weight:700!important;
+  line-height:1.15!important;
+  letter-spacing:-.02em!important;
+  text-align:center!important;
+}
+#onboarding .ob-bubble p+p{
+  max-width:34rem;
+  margin:8px auto 0!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  line-height:1.55!important;
+  text-align:center!important;
+}
+@media(max-width:520px){
+  #onboarding .ob-bubble{margin-bottom:18px!important;}
+  #onboarding .ob-bubble p:first-child{font-size:26px!important;}
+  #onboarding .ob-bubble p+p{font-size:13px!important;}
+}
