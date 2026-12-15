@@ -7340,8 +7340,10 @@ segarkanSoalBawaan();
     if (tahap === 5 && statusKuliah(ambilProfil().statusPendidikan)) {
       muatKampusProfil().then((kampus) => {
         const list = $('ob-kampus-list');
-        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}" data-meta="${esc([k.nm_bp, k.provinsi_pt].filter(Boolean).join(' · '))}"></option>`).join('');
-        list.dataset.state = 'ready';
+        if (list) {
+          list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}" data-meta="${esc([k.nm_bp, k.provinsi_pt].filter(Boolean).join(' · '))}"></option>`).join('');
+          list.dataset.state = 'ready';
+        }
       }).catch((e) => { const list = $('ob-kampus-list'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat kampus onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
     }
     if (tahap === 6 && statusKuliah(ambilProfil().statusPendidikan)) {
@@ -7352,16 +7354,20 @@ segarkanSoalBawaan();
           if (!k) { pesan('Pilih perguruan tinggi terlebih dahulu pada langkah sebelumnya.'); return; }
           const prodi = await muatProdiProfil(k.npsn);
           const list = $('ob-prodi-kuliah-list');
-          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}" data-meta="${esc(p.nm_jenj_didik || 'Program studi')}"></option>`).join('');
-          list.dataset.state = 'ready';
+          if (list) {
+            list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}" data-meta="${esc(p.nm_jenj_didik || 'Program studi')}"></option>`).join('');
+            list.dataset.state = 'ready';
+          }
         } catch (e) { const list = $('ob-prodi-kuliah-list'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
       })();
     }
     if (tahap === 7) {
       muatKampusProfil().then((kampus) => {
         const list = $('ob-ptn');
-        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}" data-meta="${esc([k.nm_bp, k.provinsi_pt].filter(Boolean).join(' · '))}"></option>`).join('');
-        list.dataset.state = 'ready';
+        if (list) {
+          list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}" data-meta="${esc([k.nm_bp, k.provinsi_pt].filter(Boolean).join(' · '))}"></option>`).join('');
+          list.dataset.state = 'ready';
+        }
       }).catch((e) => { const list = $('ob-ptn'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat daftar PTN onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
     }
     if (tahap === 8) {
@@ -7372,8 +7378,10 @@ segarkanSoalBawaan();
           if (!k) { pesan('Pilih kampus dari daftar pada langkah sebelumnya.'); return; }
           const prodi = await muatProdiProfil(k.npsn);
           const list = $('ob-prodi');
-          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}" data-meta="${esc(p.nm_jenj_didik || 'Program studi')}"></option>`).join('');
-          list.dataset.state = 'ready';
+          if (list) {
+            list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}" data-meta="${esc(p.nm_jenj_didik || 'Program studi')}"></option>`).join('');
+            list.dataset.state = 'ready';
+          }
         } catch (e) { const list = $('ob-prodi'); if (list) list.dataset.state = 'error'; console.error('Gagal memuat daftar program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
       })();
     }
@@ -7527,15 +7535,6 @@ segarkanSoalBawaan();
     const t = e.target;
     const pilihanPemilih = t.closest('[data-ob-picker-option]');
     if (pilihanPemilih) { pilihOpsiPemilih(pilihanPemilih); return; }
-    const togglePemilih = t.closest('[data-ob-picker-toggle]');
-    if (togglePemilih) {
-      const input = $(togglePemilih.dataset.obPickerToggle);
-      if (input && input._obPickerOpen) {
-        if (input.getAttribute('aria-expanded') === 'true') input._obPickerClose();
-        else input._obPickerOpen();
-      }
-      return;
-    }
     const saran = t.closest('[data-ob-user-suggestion]');
     if (saran && tahap === 1) {
       const input = $('ob-in');
