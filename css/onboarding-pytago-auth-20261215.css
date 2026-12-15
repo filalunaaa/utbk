@@ -190,7 +190,8 @@ html.ob-loading-on body {
   justify-content:flex-start;
 }
 #onboarding .ob-loading-top .ob-logo-image {
-  width:164px;height:36px;flex:0 0 164px;object-fit:cover;
+  width:164px;height:36px;flex:0 0 164px;object-fit:contain;
+  object-position:left center;mix-blend-mode:multiply;background:transparent;
 }
 #onboarding .ob-loading-card {
   width:100%;padding:28px 26px;display:flex;flex-direction:column;gap:20px;
