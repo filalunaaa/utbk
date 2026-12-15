@@ -131,25 +131,6 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-intro-title { min-width: 0; }
 
-#welcome .wl-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 0 0 22px;
-  color: var(--pytago-muted);
-  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
-  letter-spacing: 0;
-}
-
-#welcome .wl-eyebrow::before {
-  content: "";
-  display: block;
-  width: 24px;
-  height: 2px;
-  flex: 0 0 24px;
-  background: var(--pytago-blue);
-}
-
 #welcome .wl-judul {
   max-width: 580px;
   margin: 0;
@@ -772,7 +753,6 @@ html.welcome-on body { overflow: hidden; }
   #welcome .wl-login-link { font-size: 13px; }
   #welcome .wl-main { gap: 28px; padding: 32px 0 22px; }
   #welcome .wl-intro { gap: 17px; }
-  #welcome .wl-eyebrow { margin-bottom: 16px; font-size: 10px; }
   #welcome .wl-judul {
     font-size: clamp(40px, 9.5vw, 54px);
     line-height: 1.04;
@@ -987,7 +967,7 @@ html.welcome-on body { overflow: hidden; }
   font-weight: 800;
 }
 
-#welcome .wl-eyebrow, #welcome .wl-column-label, #welcome .wl-preview-context, #welcome .wl-answer-note, #welcome .wl-footnote {
+#welcome .wl-column-label, #welcome .wl-preview-context, #welcome .wl-answer-note, #welcome .wl-footnote {
   font-family: "Nunito Sans", Arial, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
@@ -1061,31 +1041,6 @@ html.welcome-on body { overflow: hidden; }
 }
 
 #welcome .wl-intro-title { min-width: 0; }
-
-#welcome .wl-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: #e6efff;
-  color: var(--pytago-ink);
-  font: 700 14px/18px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-eyebrow::before {
-  content: "✣";
-  display: block;
-  width: auto;
-  height: auto;
-  flex: 0 0 auto;
-  background: transparent;
-  color: var(--pytago-blue);
-  font-size: 18px;
-  line-height: 1;
-}
 
 #welcome .wl-judul {
   max-width: 840px;
@@ -1441,7 +1396,6 @@ html.welcome-on body { overflow: hidden; }
     padding: 0;
   }
   #welcome .wl-judul { font-size: clamp(48px, 10vw, 68px); }
-  #welcome .wl-eyebrow { margin-bottom: 16px; }
   #welcome .wl-intro-action {
     justify-self: start;
     max-width: 520px;
@@ -1560,15 +1514,6 @@ html.welcome-on body { overflow: hidden; }
   background: var(--pytago-blue);
   clip-path: polygon(0 74%, 10% 44%, 30% 21%, 58% 18%, 82% 39%, 100% 70%, 100% 82%, 82% 56%, 58% 35%, 30% 38%, 10% 58%, 0 100%);
   transform: rotate(-2deg);
-}
-
-#welcome .wl-eyebrow::before {
-  content: "✦";
-  width: auto;
-  height: auto;
-  flex: 0 0 auto;
-  font-size: 18px;
-  line-height: 1;
 }
 
 #welcome .wl-cta {
@@ -1888,7 +1833,6 @@ html.welcome-on body { overflow: hidden; }
   display: none !important;
 }
 
-
 /* Section divider asset replaces the preview heading and legacy CSS axis. */
 #welcome .wl-playground {
   padding-top: 12px;
@@ -1925,8 +1869,24 @@ html.welcome-on body { overflow: hidden; }
     padding-bottom: 8px !important;
   }
 
-
   #welcome .wl-question-column {
     padding: 8px 8px 14px !important;
+  }
+}
+
+
+/* Hero eyebrow SVG — fixed native proportions, aligned with the hero copy. */
+#welcome .wl-hero-eyebrow-svg {
+  display: block;
+  width: 284px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 22px;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  #welcome .wl-hero-eyebrow-svg {
+    margin-bottom: 18px;
   }
 }
