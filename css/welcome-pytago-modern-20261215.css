@@ -2137,92 +2137,64 @@ html.welcome-on body { overflow: hidden; }
   }
 }
  
-/* Welcome quote: SVG on larger screens, readable text at phone widths. */
-#welcome .wl-quote-section {
-  grid-column: 1 / -1;
-  width: min(100%, 720px);
-  min-width: 0;
-  margin: 0 auto;
-  align-self: start;
-}
 
-/* Match the quote to the end of the preview without changing the hero rhythm. */
-@media (min-width: 761px) {
-  #welcome .wl-quote-section {
-    margin-top: calc(-1 * clamp(72px, 7vh, 84px));
-  }
-}
-
-#welcome .wl-quote-visual {
+/* Hero headline uses the existing quote artwork as the main message. */
+#welcome .wl-intro-title-quote {
   width: 100%;
-  margin: 0;
-  line-height: 0;
 }
 
-#welcome .wl-quote-svg {
+#welcome .wl-judul-quote {
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+  letter-spacing: 0;
+}
+
+#welcome .wl-judul-quote-svg {
   display: block;
   width: 100%;
   max-width: 720px;
   height: auto;
 }
 
-#welcome .wl-quote-mobile {
+#welcome .wl-judul-quote-mobile,
+#welcome .wl-judul-quote-author {
   display: none;
 }
 
-@media (max-width: 680px) {
-  #welcome .wl-quote-section {
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 4px;
-  }
+#welcome .wl-intro-title-quote::after {
+  display: none !important;
+}
 
-  #welcome .wl-quote-visual {
+@media (max-width: 680px) {
+  #welcome .wl-judul-quote-svg {
     display: none;
   }
 
-  #welcome .wl-quote-mobile {
-    position: relative;
+  #welcome .wl-judul-quote-mobile {
     display: block;
-    margin: 0;
-    padding: 2px 0 2px 17px;
-    border-left: 2px solid #DBEAFE;
-  }
-
-  #welcome .wl-quote-mobile::before {
-    position: absolute;
-    top: 3px;
-    left: -2px;
-    width: 3px;
-    height: 34px;
-    border-radius: 4px;
-    background: #145CC5;
-    content: "";
-  }
-
-  #welcome .wl-quote-mobile p {
-    max-width: 34em;
-    margin: 0;
     color: #0B2C6F;
-    font-family: "Nunito Sans", Arial, sans-serif;
-    font-size: clamp(16px, 4.6vw, 20px);
-    font-weight: 800;
-    line-height: 1.45;
-    letter-spacing: -.025em;
+    font-family: "Fredoka", "Nunito Sans", Arial, sans-serif;
+    font-size: clamp(32px, 8.8vw, 42px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: pretty;
   }
 
-  #welcome .wl-quote-mobile p span {
+  #welcome .wl-judul-quote-mobile span {
     color: #145CC5;
   }
 
-  #welcome .wl-quote-mobile cite {
+  #welcome .wl-judul-quote-author {
     display: block;
-    margin-top: 10px;
+    margin: 12px 0 0;
     color: #64748B;
-    font: 600 11px/1.5 "Nunito Sans", Arial, sans-serif;
+    font: 700 11px/1.5 "Nunito Sans", Arial, sans-serif;
     font-style: normal;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
 }
-
