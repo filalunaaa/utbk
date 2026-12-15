@@ -1,0 +1,811 @@
+/* Pytago.id welcome — contemporary academic editorial
+ * Product: a focused UTBK practice platform for Indonesian learners.
+ * Character: assured, curious, precise.
+ * World: an open mathematics worksheet, not a generic software dashboard.
+ * Moment: a real question preview from the Pytago question bank.
+ * Signature: one cobalt rule linking the headline to the practice sheet.
+ * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
+ * https://github.com/heydamir/unslop
+ */
+
+#welcome,
+:root[data-theme="dark"] #welcome {
+  --pytago-ink: #0a2c6e;
+  --pytago-blue: #145cc5;
+  --pytago-text: #18283d;
+  --pytago-muted: #53647a;
+  --pytago-border: #dce2e9;
+  --pytago-soft: #f4f6f8;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff !important;
+  color: var(--pytago-text) !important;
+  color-scheme: light;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+}
+
+html.welcome-on #welcome { display: block; }
+html.welcome-on body { overflow: hidden; }
+
+#welcome,
+#welcome * { box-sizing: border-box; }
+
+#welcome button,
+#welcome input { font-family: inherit; }
+
+#welcome .wl-wrap {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 64px, 1440px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 0 24px;
+  background: #fff !important;
+}
+
+#welcome .wl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--pytago-border);
+}
+
+#welcome .wl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--pytago-ink);
+  text-decoration: none;
+}
+
+#welcome .wl-brand-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  shape-rendering: geometricPrecision;
+}
+
+#welcome .wl-wordmark {
+  color: var(--pytago-ink);
+  font: 650 21px/1 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  letter-spacing: -.035em;
+}
+
+#welcome .wl-top-login {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  color: var(--pytago-muted);
+  font: 400 14px/20px "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-top-login > span {
+  display: inline !important;
+  visibility: visible !important;
+}
+
+#welcome .wl-login-link {
+  min-height: 40px;
+  padding: 4px 0 4px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pytago-ink);
+  font: 600 14px/20px "IBM Plex Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+#welcome .wl-login-link:hover {
+  color: var(--pytago-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+#welcome .wl-main {
+  display: grid;
+  grid-template-columns: minmax(290px, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(36px, 5.5vw, 84px);
+  flex: 1;
+  padding: clamp(48px, 7vh, 84px) 0 clamp(32px, 5vh, 56px);
+}
+
+#welcome .wl-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+  min-width: 0;
+  max-width: 570px;
+  padding: 0 0 8px;
+}
+
+#welcome .wl-intro-title { min-width: 0; }
+
+#welcome .wl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 22px;
+  color: var(--pytago-muted);
+  font: 500 12px/18px "IBM Plex Mono", monospace;
+  letter-spacing: 0;
+}
+
+#welcome .wl-eyebrow::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  flex: 0 0 24px;
+  background: var(--pytago-blue);
+}
+
+#welcome .wl-judul {
+  max-width: 580px;
+  margin: 0;
+  color: var(--pytago-ink) !important;
+  font: 600 clamp(54px, 5.3vw, 76px)/1.02 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+#welcome .wl-judul span {
+  display: inline;
+  color: var(--pytago-blue) !important;
+  background: none !important;
+}
+
+#welcome .wl-intro-title::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 26px;
+  background: var(--pytago-blue);
+}
+
+#welcome .wl-intro-action {
+  max-width: 470px;
+  padding: 0;
+}
+
+#welcome .wl-sub {
+  max-width: 440px;
+  margin: 0;
+  color: #46566b !important;
+  font: 400 17px/1.65 "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-aksi {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  margin: 28px 0 0;
+}
+
+#welcome .wl-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 214px;
+  min-height: 50px;
+  padding: 0 16px 0 18px;
+  border: 1px solid var(--pytago-ink);
+  border-radius: 4px;
+  background: var(--pytago-ink) !important;
+  color: #fff !important;
+  font: 600 14px/1.2 "IBM Plex Sans", Arial, sans-serif;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+#welcome .wl-cta:hover {
+  border-color: var(--pytago-blue);
+  background: var(--pytago-blue) !important;
+}
+
+#welcome .wl-cta:active { background: #08265e !important; }
+
+#welcome .wl-cta-label {
+  min-width: 0;
+  color: inherit !important;
+}
+
+#welcome .wl-cta-arrow {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms ease;
+}
+
+#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px); }
+
+#welcome .wl-guest-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pytago-ink);
+  font: 500 14px/20px "IBM Plex Sans", Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#welcome .wl-guest-link:hover {
+  color: var(--pytago-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#welcome .wl-guest-link span {
+  color: var(--pytago-blue);
+  font-size: 16px;
+}
+
+#welcome .wl-playground {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+  overflow: visible;
+  padding: 10px 0 14px clamp(26px, 3.2vw, 46px);
+  border: 0 !important;
+  border-left: 1px solid var(--pytago-border) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: var(--pytago-text) !important;
+  box-shadow: none !important;
+}
+
+#welcome .wl-playground::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(26px, 3.2vw, 46px);
+  width: 42px;
+  height: 3px;
+  background: var(--pytago-blue);
+}
+
+#welcome .wl-playground-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 82px;
+  padding: 14px 0 18px;
+  border: 0;
+  border-bottom: 1px solid var(--pytago-border);
+  background: #fff;
+  color: var(--pytago-ink);
+}
+
+#welcome .wl-playground-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+#welcome .wl-playground-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  padding-top: 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pytago-blue);
+  font: 500 12px/18px "IBM Plex Mono", monospace;
+  box-shadow: none;
+}
+
+#welcome .wl-playground-kicker {
+  margin: 0 0 4px;
+  color: var(--pytago-muted);
+  font: 500 11px/17px "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-playground-heading h2 {
+  margin: 0;
+  color: var(--pytago-ink);
+  font: 600 23px/1.2 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  letter-spacing: -.025em;
+}
+
+#welcome .wl-preview-context {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  padding-top: 3px;
+  color: var(--pytago-muted);
+  font: 400 11px/17px "IBM Plex Mono", monospace;
+  text-align: right;
+}
+
+#welcome .wl-preview-topic {
+  color: var(--pytago-ink);
+  font-weight: 500;
+}
+
+#welcome .wl-preview-context-sep {
+  width: 1px;
+  height: 12px;
+  flex: 0 0 1px;
+  background: #c7d0db;
+}
+
+#welcome .wl-preview-random {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-left: 2px;
+  padding: 2px 0 2px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pytago-blue);
+  font: 500 12px/18px "IBM Plex Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+#welcome .wl-preview-random:hover:not(:disabled) {
+  color: var(--pytago-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#welcome .wl-preview-random:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#welcome .wl-preview-random svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#welcome .wl-preview-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(250px, .92fr);
+  align-items: start;
+  background: #fff;
+}
+
+#welcome .wl-question-column {
+  min-width: 0;
+  padding: 23px 24px 14px 0;
+  background: #fff;
+}
+
+#welcome .wl-answer-column {
+  min-width: 0;
+  padding: 23px 0 14px 23px;
+  border-left: 1px solid var(--pytago-border);
+  background: #fff;
+}
+
+#welcome .wl-column-label {
+  margin: 0;
+  color: var(--pytago-muted);
+  font: 500 11px/17px "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-question {
+  max-width: 100%;
+  margin: 13px 0 0;
+  color: var(--pytago-text) !important;
+  font: 400 16px/1.62 "IBM Plex Sans", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-question p { margin: 0 0 10px; }
+#welcome .wl-preview-question p:last-child { margin-bottom: 0; }
+
+#welcome .wl-preview-question table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  color: var(--pytago-text);
+  font: 400 13px/1.45 "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-question th,
+#welcome .wl-preview-question td {
+  padding: 7px 9px;
+  border: 1px solid var(--pytago-border);
+  text-align: left;
+}
+
+#welcome .wl-preview-question th {
+  background: var(--pytago-soft);
+  color: var(--pytago-ink);
+  font-weight: 600;
+}
+
+#welcome .wl-preview-question img,
+#welcome .wl-preview-question svg,
+#welcome .wl-preview-question canvas {
+  max-width: 100%;
+  max-height: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+#welcome .wl-preview-question mjx-container,
+#welcome .wl-preview-option-text mjx-container,
+#welcome .wl-preview-explanation-content mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#welcome .wl-preview-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#welcome .wl-answer-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+#welcome .wl-answer-note {
+  color: #748196;
+  font: 400 11px/17px "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 9px;
+  border: 1px solid var(--pytago-border) !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  color: var(--pytago-text) !important;
+  box-shadow: none !important;
+  font: 400 13px/1.45 "IBM Plex Sans", Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
+  border-color: #aebdce !important;
+  background: #f8fafc !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option.is-selected,
+#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
+  border-color: var(--pytago-blue) !important;
+  background: #eef3fa !important;
+  color: var(--pytago-ink) !important;
+}
+
+#welcome .wl-preview-option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border: 1px solid #d3dce6;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--pytago-muted);
+  font: 500 10px/1 "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-option-text,
+#welcome .wl-preview-option-text * {
+  min-width: 0;
+  color: inherit !important;
+  overflow-wrap: anywhere;
+}
+
+#welcome .wl-preview-option-text p { margin: 0; }
+
+#welcome .wl-preview-answer {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#welcome .wl-preview-answer-label {
+  color: var(--pytago-text);
+  font: 500 13px/19px "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-answer-control {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 46px;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+}
+
+#welcome .wl-preview-answer-control:focus-within {
+  border-color: var(--pytago-blue);
+  outline: 2px solid rgba(20, 92, 197, .14);
+  outline-offset: 1px;
+}
+
+#welcome .wl-preview-answer-prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 0 9px;
+  border-right: 1px solid var(--pytago-border);
+  background: var(--pytago-soft);
+  color: var(--pytago-ink);
+  font: 500 13px/1 "IBM Plex Mono", monospace;
+}
+
+#welcome .wl-preview-input {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 0 !important;
+  border-radius: 0;
+  outline: 0;
+  background: transparent !important;
+  color: var(--pytago-text) !important;
+  box-shadow: none !important;
+  font: 500 15px/1.2 "IBM Plex Sans", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+#welcome .wl-preview-input::-webkit-inner-spin-button,
+#welcome .wl-preview-input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#welcome .wl-preview-input::placeholder { color: #7b8797; opacity: 1; }
+
+#welcome .wl-preview-answer-hint {
+  margin: 0;
+  color: var(--pytago-muted);
+  font: 400 11px/17px "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0 0;
+}
+
+#welcome .wl-preview-check,
+#welcome .wl-preview-next {
+  min-width: 116px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--pytago-ink);
+  border-radius: 4px;
+  background: var(--pytago-ink);
+  color: #fff;
+  font: 500 12px/18px "IBM Plex Sans", Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#welcome .wl-preview-check:hover,
+#welcome .wl-preview-next:hover {
+  border-color: var(--pytago-blue);
+  background: var(--pytago-blue);
+}
+
+#welcome .wl-preview-next {
+  border-color: var(--pytago-border);
+  background: #fff;
+  color: var(--pytago-ink);
+}
+
+#welcome .wl-preview-explanation {
+  margin: 18px 0 0;
+  padding: 15px 0 0;
+  border-top: 1px solid var(--pytago-border);
+  color: var(--pytago-text);
+}
+
+#welcome .wl-preview-result {
+  margin: 0 0 8px;
+  color: var(--pytago-ink);
+  font-weight: 600;
+}
+
+#welcome .wl-preview-explanation-title {
+  margin: 0 0 7px;
+  color: var(--pytago-ink);
+  font: 600 16px/1.3 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+}
+
+#welcome .wl-preview-explanation-content {
+  color: #46566b;
+  font: 400 13px/1.6 "IBM Plex Sans", Arial, sans-serif;
+}
+
+#welcome .wl-footnote {
+  margin: auto 0 0;
+  padding: 0 0 4px;
+  color: #778497;
+  font: 400 11px/17px "IBM Plex Mono", monospace;
+}
+
+#welcome button:focus-visible {
+  outline: 2px solid #8793a5 !important;
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] #welcome,
+:root[data-theme="dark"] #welcome .wl-wrap,
+:root[data-theme="dark"] #welcome .wl-playground,
+:root[data-theme="dark"] #welcome .wl-playground-head,
+:root[data-theme="dark"] #welcome .wl-preview-body,
+:root[data-theme="dark"] #welcome .wl-question-column,
+:root[data-theme="dark"] #welcome .wl-answer-column {
+  background: #fff !important;
+  color: var(--pytago-text) !important;
+}
+
+@media (max-width: 1040px) {
+  #welcome .wl-wrap { width: min(100% - 48px, 920px); }
+  #welcome .wl-main {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 36px;
+    padding: 42px 0 26px;
+  }
+  #welcome .wl-intro {
+    max-width: 760px;
+    gap: 20px;
+  }
+  #welcome .wl-judul {
+    max-width: 760px;
+    font-size: clamp(48px, 7.1vw, 68px);
+  }
+  #welcome .wl-intro-action { max-width: 580px; }
+  #welcome .wl-playground {
+    max-width: none;
+    padding: 20px 0 14px;
+    border-top: 1px solid var(--pytago-border) !important;
+    border-left: 0 !important;
+  }
+  #welcome .wl-playground::before {
+    top: -1px;
+    left: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  #welcome .wl-wrap { width: min(100% - 36px, 560px); padding-bottom: 20px; }
+  #welcome .wl-topbar { min-height: 66px; gap: 12px; }
+  #welcome .wl-wordmark { font-size: 19px; }
+  #welcome .wl-top-login { gap: 6px; font-size: 12px; }
+  #welcome .wl-login-link { font-size: 13px; }
+  #welcome .wl-main { gap: 28px; padding: 32px 0 22px; }
+  #welcome .wl-intro { gap: 17px; }
+  #welcome .wl-eyebrow { margin-bottom: 16px; font-size: 10px; }
+  #welcome .wl-judul {
+    font-size: clamp(40px, 9.5vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -.04em;
+  }
+  #welcome .wl-intro-title::after { width: 38px; margin-top: 19px; }
+  #welcome .wl-sub { max-width: 540px; font-size: 15px; line-height: 1.6; }
+  #welcome .wl-aksi { gap: 8px 18px; margin-top: 20px; }
+  #welcome .wl-cta { min-height: 46px; }
+  #welcome .wl-playground { padding-top: 18px; }
+  #welcome .wl-playground-head { min-height: 0; flex-direction: column; gap: 10px; padding: 9px 0 14px; }
+  #welcome .wl-preview-context { justify-content: flex-start; text-align: left; }
+  #welcome .wl-preview-body { grid-template-columns: minmax(0, 1fr); }
+  #welcome .wl-question-column { padding: 18px 0 17px; }
+  #welcome .wl-answer-column {
+    padding: 17px 0 10px;
+    border-top: 1px solid var(--pytago-border);
+    border-left: 0;
+  }
+  #welcome .wl-preview-question { font-size: 15px; }
+  #welcome .wl-preview-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #welcome .wl-preview-controls { justify-content: flex-start; }
+  #welcome .wl-footnote { font-size: 10px; }
+}
+
+@media (max-width: 390px) {
+  #welcome .wl-wrap { width: min(100% - 28px, 360px); }
+  #welcome .wl-topbar { min-height: 62px; }
+  #welcome .wl-brand { gap: 7px; }
+  #welcome .wl-brand-mark { width: 24px; height: 24px; flex-basis: 24px; }
+  #welcome .wl-wordmark { font-size: 18px; }
+  #welcome .wl-top-login > span { display: none !important; }
+  #welcome .wl-judul { font-size: 39px; }
+  #welcome .wl-aksi { align-items: stretch; flex-direction: column; gap: 4px; }
+  #welcome .wl-cta { width: min(100%, 320px); }
+  #welcome .wl-guest-link { align-self: flex-start; }
+  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
+  #welcome .wl-preview-check,
+  #welcome .wl-preview-next { min-width: 106px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome .wl-cta,
+  #welcome .wl-cta-arrow,
+  #welcome .wl-login-link,
+  #welcome .wl-preview-option,
+  #welcome .wl-preview-check,
+  #welcome .wl-preview-next {
+    transition: none !important;
+  }
+}
