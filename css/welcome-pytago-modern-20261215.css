@@ -537,17 +537,16 @@ html.welcome-on body { overflow: hidden; }
 }
 
 #welcome .wl-preview-option-letter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 21px;
-  height: 21px;
-  flex: 0 0 21px;
-  border: 1px solid #d3dce6;
-  border-radius: 3px;
-  background: #fff;
+  display: inline-block;
+  flex: 0 0 13px;
+  width: 13px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--pytago-muted);
-  font: 700 10px/1 "Nunito Sans", Arial, sans-serif;
+  font: 800 13px/1.45 "Nunito Sans", Arial, sans-serif;
+  text-align: left;
 }
 
 #welcome .wl-preview-option-text,
