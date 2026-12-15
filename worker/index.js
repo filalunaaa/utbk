@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "92d79857d172e37c16d68a762f76d03a23970e92";
-const FRONTEND_BUILD = "username-onboarding-cachefix-92d7985-20261215";
+const FRONTEND_COMMIT = "0832f576842fd0fe87a9af6980bf59556f590432";
+const FRONTEND_BUILD = "username-onboarding-stacked-0832f57-20261215";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
