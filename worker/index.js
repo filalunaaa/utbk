@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "3fdf2813bc25f2478bcedfa3fed970928fbe603c";
-const FRONTEND_BUILD = "auth-fredoka-logo-3fdf281-20261215";
+const FRONTEND_COMMIT = "2993a4bfda8fa6d392a47a38f8b1e020d2c2d8f7";
+const FRONTEND_BUILD = "username-onboarding-2993a4b-20261215";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
