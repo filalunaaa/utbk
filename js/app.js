@@ -6741,7 +6741,13 @@ segarkanSoalBawaan();
   const baruMasuk = await tanganiRedirectOAuth();
   if (AkunApp.sesi()) {
     await mulaiSesi();
-    try { if (localStorage.getItem('utbk_signup_in_progress') === '1') { localStorage.removeItem('utbk_signup_in_progress'); localStorage.removeItem('utbk_signup_provider_pending'); } } catch (e) {}
+    try {
+      if (localStorage.getItem('utbk_signup_in_progress') === '1') {
+        if (window.cekOnboarding) await window.cekOnboarding();
+        localStorage.removeItem('utbk_signup_in_progress');
+        localStorage.removeItem('utbk_signup_provider_pending');
+      }
+    } catch (e) {}
   } else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
   else if (window.tutupOnboarding) window.tutupOnboarding();
   // Pulihkan sesi latihan/try out setelah data dan tampilan akun selesai diinisialisasi.
@@ -7430,6 +7436,7 @@ segarkanSoalBawaan();
                 try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); } catch (e) {}
                 tutup();
                 if (window.tampilWelcome) window.tampilWelcome();
+                const emailMasuk = $('input-email'); if (emailMasuk) emailMasuk.value = emailDaftar;
                 if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Akun berhasil dibuat. Periksa email untuk konfirmasi, lalu masuk. Draf profilmu tetap tersimpan.', 'success');
                 return;
               }
@@ -7602,9 +7609,7 @@ segarkanSoalBawaan();
     }
     // Sementara: setiap browser reload saat onboarding belum selesai kembali ke pertanyaan pertama.
     // Hanya posisi tahap yang direset; data profil dan draf target tetap dipertahankan.
-    const navigasi = performance.getEntriesByType('navigation')[0];
-    const halamanDiReload = !!(navigasi && navigasi.type === 'reload');
-    draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(ambilProfil().target);
+      draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(ambilProfil().target);
     tahap = s && Number.isInteger(s.tahap) ? Math.min(Math.max(s.tahap, 0), TOTAL - 1) : 0;
     if (tahap === 0 && String(ambilProfil().nama).trim()) tahap = 1;
     if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
