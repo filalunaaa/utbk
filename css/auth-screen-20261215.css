@@ -450,6 +450,6 @@ html.welcome-on #welcome.auth-screen #auth-subtitle,
 #welcome .auth-field input:focus{
  border:2px solid #18181B!important;
  outline:2px solid transparent!important;
- box-shadow:0 0 0 2px rgba(24,24,27,.12)!important;
+ box-shadow:none!important;
 }
 #welcome .auth-field input[aria-invalid="true"]{border-color:var(--auth-error)!important}
