@@ -6852,7 +6852,7 @@ segarkanSoalBawaan();
     if (!email) {
       setFieldError(emailInput, byId('error-email'), 'Email wajib diisi.');
       valid = false;
-    } else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFieldError(emailInput, byId('error-email'), 'Format email belum valid.');
       valid = false;
     }
@@ -6889,7 +6889,7 @@ segarkanSoalBawaan();
       emailInput.focus();
       return;
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFieldError(emailInput, byId('error-email'), 'Format email belum valid.');
       emailInput.focus();
       return;
