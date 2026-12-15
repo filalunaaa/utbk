@@ -8940,3 +8940,26 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
   .wl-cta,.wl-cta-arrow,.wl-lokal svg{transition:none}
 }
 /* Unslop by Damir Sokolovsky (CC BY 4.0): https://github.com/heydamir/unslop */
+
+
+/* Nalarine form fields: clear ink borders, quiet surfaces, functional focus. */
+:root{--field-ink:#18181B;--field-muted:#6B6964;--field-paper:#FFFFFF;--field-focus:#18181B;}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]),
+textarea,select,
+[contenteditable="true"],.editor-area [contenteditable="true"]{
+ border:1.5px solid var(--field-ink)!important;
+ border-radius:8px!important;
+ background-color:var(--field-paper);
+ color:var(--text,var(--field-ink));
+ box-shadow:none!important;
+ transition:border-color .14s ease,background-color .14s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):focus,
+textarea:focus,select:focus,[contenteditable="true"]:focus{
+ outline:2px solid transparent!important;
+ border:2px solid var(--field-focus)!important;
+ box-shadow:0 0 0 2px rgba(24,24,27,.12)!important;
+}
+input::placeholder,textarea::placeholder{color:var(--field-muted);opacity:1}
+input:disabled,textarea:disabled,select:disabled{background:#F3F2EF;opacity:.7;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){input,textarea,select,[contenteditable="true"]{transition:none!important}}
