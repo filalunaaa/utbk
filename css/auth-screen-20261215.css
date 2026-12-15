@@ -29,7 +29,7 @@
   padding: 0;
   color: var(--auth-ink);
   color-scheme: light;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   background-color: #ffffff;
@@ -44,13 +44,22 @@ html.welcome-on body {
   background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
   background-size: 20px 20px !important;
   color: var(--text);
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 #welcome.auth-screen,
 #welcome.auth-screen * { box-sizing: border-box; }
+#welcome.auth-screen,
+#welcome.auth-screen button,
+#welcome.auth-screen input,
+#welcome.auth-screen label,
+#welcome.auth-screen a,
+#welcome.auth-screen p,
+#welcome.auth-screen span {
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+}
 #welcome.auth-screen [hidden] { display: none !important; }
 #welcome.auth-screen button,
 #welcome.auth-screen input { font: inherit; }
@@ -87,7 +96,7 @@ html.welcome-on body {
   color: var(--auth-ink);
 }
 #welcome .auth-brand span {
-  font: 700 19px/1 "Bricolage Grotesque", sans-serif;
+  font: 600 19px/1 "Fredoka", "Nunito Sans", sans-serif;
   letter-spacing: -.025em;
 }
 #welcome .auth-help {
@@ -117,14 +126,14 @@ html.welcome-on body {
   padding: 28px;
   border: 1px solid var(--auth-hairline);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   box-shadow: none;
 }
 #welcome .auth-heading { margin: 0 0 24px; }
 #welcome .auth-heading h1 {
   margin: 0;
   color: var(--auth-ink);
-  font: 800 30px/1.12 "Bricolage Grotesque", sans-serif;
+  font: 600 30px/1.12 "Fredoka", "Nunito Sans", sans-serif;
   letter-spacing: -.035em;
 }
 #welcome .auth-heading h1 span { color: var(--auth-accent); }
@@ -300,6 +309,9 @@ html.welcome-on body {
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 #welcome .auth-submit:hover { background: #303036; border-color: #303036; }
+#welcome.auth-screen button.auth-submit {
+  font-family: "Fredoka", "Nunito Sans", sans-serif;
+}
 #welcome .auth-switch {
   margin: 23px 0 0;
   color: var(--auth-muted);
