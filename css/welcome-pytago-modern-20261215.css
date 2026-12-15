@@ -1,22 +1,11 @@
-/* Pytago.id welcome — geometry-led academic practice
- * Product: an UTBK practice platform for Indonesian learners.
- * Character: confident, mathematical, bright.
- * World: a modern mathematics worksheet with geometric construction marks.
- * Moment: a real question preview from the Pytago question bank.
- * Signature: π geometry, a navy chapter marker, and the cobalt axis track.
- * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
- * https://github.com/heydamir/unslop
- */
-
-
 #welcome,
 :root[data-theme="dark"] #welcome {
   --pytago-ink: #0a2c6e;
   --pytago-blue: #145cc5;
   --pytago-text: #18283d;
   --pytago-muted: #53647a;
-  --pytago-border: #dce2e9;
-  --pytago-soft: #f4f6f8;
+  --pytago-border: #e2e8f0;
+  --pytago-soft: #f4f7fc;
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -24,10 +13,12 @@
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: #fff !important;
+  background: #ffffff !important;
   color: var(--pytago-text) !important;
   color-scheme: light;
   font-family: "Nunito Sans", Arial, sans-serif;
+  font-weight: 600;
+  font-synthesis: none;
 }
 
 html.welcome-on #welcome { display: block; }
@@ -42,20 +33,22 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-wrap {
   display: flex;
   flex-direction: column;
-  width: min(100% - 64px, 1440px);
+  width: min(100% - 48px, 1380px);
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 0 0 24px;
-  background: #fff !important;
+  padding: 0 0 32px;
+  background: #ffffff !important;
 }
 
 #welcome .wl-topbar {
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 76px;
+  min-height: 84px;
   border-bottom: 1px solid var(--pytago-border);
 }
 
@@ -63,7 +56,6 @@ html.welcome-on body { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
   color: var(--pytago-ink);
   text-decoration: none;
 }
@@ -73,1022 +65,38 @@ html.welcome-on body { overflow: hidden; }
   width: 28px;
   height: 28px;
   flex: 0 0 28px;
-  shape-rendering: geometricPrecision;
 }
 
 #welcome .wl-wordmark {
   color: var(--pytago-ink);
-  font: 700 21px/1 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.035em;
+  font: 700 22px/1 "Fredoka", "Nunito Sans", sans-serif;
+  letter-spacing: -0.025em;
 }
 
 #welcome .wl-top-login {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
+  gap: 10px;
   color: var(--pytago-muted);
-  font: 600 14px/20px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-top-login > span {
-  display: inline !important;
-  visibility: visible !important;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 #welcome .wl-login-link {
   min-height: 40px;
-  padding: 4px 0 4px 5px;
+  padding: 4px 6px;
   border: 0;
-  border-radius: 0;
+  border-radius: 6px;
   background: transparent;
   color: var(--pytago-ink);
-  font: 700 14px/20px "Nunito Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
 }
 
 #welcome .wl-login-link:hover {
-  color: var(--pytago-blue);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-#welcome .wl-main {
-  display: grid;
-  grid-template-columns: minmax(290px, .82fr) minmax(0, 1.18fr);
-  align-items: center;
-  gap: clamp(36px, 5.5vw, 84px);
-  flex: 1;
-  padding: clamp(48px, 7vh, 84px) 0 clamp(32px, 5vh, 56px);
-}
-
-#welcome .wl-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 25px;
-  min-width: 0;
-  max-width: 570px;
-  padding: 0 0 8px;
-}
-
-#welcome .wl-intro-title { min-width: 0; }
-
-#welcome .wl-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 0 0 22px;
-  color: var(--pytago-muted);
-  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
-  letter-spacing: 0;
-}
-
-#welcome .wl-eyebrow::before {
-  content: "";
-  display: block;
-  width: 24px;
-  height: 2px;
-  flex: 0 0 24px;
-  background: var(--pytago-blue);
-}
-
-#welcome .wl-judul {
-  max-width: 580px;
-  margin: 0;
-  color: var(--pytago-ink) !important;
-  font: 700 clamp(54px, 5.3vw, 76px)/1.02 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-
-#welcome .wl-judul span {
-  display: inline;
-  color: var(--pytago-blue) !important;
-  background: none !important;
-}
-
-#welcome .wl-intro-title::after {
-  content: "";
-  display: block;
-  width: 46px;
-  height: 3px;
-  margin-top: 26px;
-  background: var(--pytago-blue);
-}
-
-#welcome .wl-intro-action {
-  max-width: 470px;
-  padding: 0;
-}
-
-#welcome .wl-sub {
-  max-width: 440px;
-  margin: 0;
-  color: #46566b !important;
-  font: 600 17px/1.65 "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-aksi {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px 22px;
-  margin: 28px 0 0;
-}
-
-#welcome .wl-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-width: 214px;
-  min-height: 50px;
-  padding: 0 16px 0 18px;
-  border: 1px solid var(--pytago-ink);
-  border-radius: 4px;
-  background: var(--pytago-ink) !important;
-  color: #fff !important;
-  font: 700 14px/1.2 "Nunito Sans", Arial, sans-serif;
-  text-align: left;
-  box-shadow: none;
-  cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease;
-}
-
-#welcome .wl-cta:hover {
-  border-color: var(--pytago-blue);
-  background: var(--pytago-blue) !important;
-}
-
-#welcome .wl-cta:active { background: #08265e !important; }
-
-#welcome .wl-cta-label {
-  min-width: 0;
-  color: inherit !important;
-}
-
-#welcome .wl-cta-arrow {
-  display: block;
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 160ms ease;
-}
-
-#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px); }
-
-#welcome .wl-guest-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 4px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--pytago-ink);
-  font: 700 14px/20px "Nunito Sans", Arial, sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-#welcome .wl-guest-link:hover {
-  color: var(--pytago-blue);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-#welcome .wl-guest-link span {
-  color: var(--pytago-blue);
-  font-size: 16px;
-}
-
-#welcome .wl-playground {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  align-self: center;
-  overflow: visible;
-  padding: 10px 0 14px clamp(26px, 3.2vw, 46px);
-  border: 0 !important;
-  border-left: 1px solid var(--pytago-border) !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  color: var(--pytago-text) !important;
-  box-shadow: none !important;
-}
-
-#welcome .wl-playground::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: clamp(26px, 3.2vw, 46px);
-  width: 42px;
-  height: 3px;
-  background: var(--pytago-blue);
-}
-
-#welcome .wl-playground-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 82px;
-  padding: 14px 0 18px;
-  border: 0;
-  border-bottom: 1px solid var(--pytago-border);
-  background: #fff;
-  color: var(--pytago-ink);
-}
-
-#welcome .wl-playground-heading {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  min-width: 0;
-}
-
-
-#welcome .wl-playground-kicker {
-  margin: 0 0 4px;
-  color: var(--pytago-muted);
-  font: 700 11px/17px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-playground-heading h2 {
-  margin: 0;
-  color: var(--pytago-ink);
-  font: 700 23px/1.2 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.025em;
-}
-
-#welcome .wl-preview-context {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 6px 9px;
-  padding-top: 3px;
-  color: var(--pytago-muted);
-  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
-  text-align: right;
-}
-
-#welcome .wl-preview-topic {
-  color: var(--pytago-ink);
-  font-weight: 700;
-}
-
-#welcome .wl-preview-context-sep {
-  width: 1px;
-  height: 12px;
-  flex: 0 0 1px;
-  background: #c7d0db;
-}
-
-#welcome .wl-preview-random {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  margin-left: 2px;
-  padding: 2px 0 2px 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--pytago-blue);
-  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
-  cursor: pointer;
-}
-
-#welcome .wl-preview-random:hover:not(:disabled) {
-  color: var(--pytago-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-#welcome .wl-preview-random:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-#welcome .wl-preview-random svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#welcome .wl-preview-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(250px, .92fr);
-  align-items: start;
-  background: #fff;
-}
-
-#welcome .wl-question-column {
-  min-width: 0;
-  padding: 23px 24px 14px 0;
-  background: #fff;
-}
-
-#welcome .wl-answer-column {
-  min-width: 0;
-  padding: 23px 0 14px 23px;
-  border-left: 1px solid var(--pytago-border);
-  background: #fff;
-}
-
-#welcome .wl-column-label {
-  margin: 0;
-  color: var(--pytago-muted);
-  font: 700 11px/17px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-question {
-  max-width: 100%;
-  margin: 13px 0 0;
-  color: var(--pytago-text) !important;
-  font: 600 16px/1.62 "Nunito Sans", Arial, sans-serif;
-  overflow-wrap: anywhere;
-}
-
-#welcome .wl-preview-question p { margin: 0 0 10px; }
-#welcome .wl-preview-question p:last-child { margin-bottom: 0; }
-
-#welcome .wl-preview-question table {
-  width: 100%;
-  max-width: 100%;
-  border-collapse: collapse;
-  color: var(--pytago-text);
-  font: 600 13px/1.45 "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-question th,
-#welcome .wl-preview-question td {
-  padding: 7px 9px;
-  border: 1px solid var(--pytago-border);
-  text-align: left;
-}
-
-#welcome .wl-preview-question th {
   background: var(--pytago-soft);
-  color: var(--pytago-ink);
-  font-weight: 700;
-}
-
-#welcome .wl-preview-question img,
-#welcome .wl-preview-question svg,
-#welcome .wl-preview-question canvas {
-  max-width: 100%;
-  max-height: 190px;
-  height: auto;
-  object-fit: contain;
-}
-
-#welcome .wl-preview-question mjx-container,
-#welcome .wl-preview-option-text mjx-container,
-#welcome .wl-preview-explanation-content mjx-container {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-#welcome .wl-preview-table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-#welcome .wl-answer-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-
-#welcome .wl-answer-note {
-  color: #748196;
-  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  width: 100%;
-  margin: 0;
-  border: 0;
-}
-
-/* Pytago answer field — quiet worksheet frame with a geometric selection rail. */
-#welcome .wl-preview-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 12px;
-  width: 100%;
-  margin: 0;
-  border: 0;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  min-height: 52px;
-  padding: 11px 14px;
-  border: 1px solid #d9e0e8 !important;
-  border-radius: 7px !important;
-  background: #fff !important;
-  color: var(--pytago-text) !important;
-  box-shadow: none !important;
-  font: 600 14px/1.45 "Nunito Sans", Arial, sans-serif;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 0;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: transparent;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
-  border-color: #b8c4d1 !important;
-  background: #fafbfc !important;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option.is-selected,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
-  border-color: #9eafc3 !important;
-  background: #f3f6fa !important;
-  color: var(--pytago-ink) !important;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option.is-selected::before,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"]::before {
-  background: var(--pytago-blue);
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:focus-visible {
-  outline: 2px solid #758397 !important;
-  outline-offset: 2px;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:disabled {
-  cursor: default;
-  opacity: 0.76;
-}
-
-#welcome .wl-preview-option-letter {
-  display: inline-block;
-  flex: 0 0 16px;
-  width: 16px;
-  min-width: 16px;
-  height: auto;
-  padding: 0;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #66758a;
-  font: 700 15px/1.35 "Fredoka", "Nunito Sans", sans-serif;
-  text-align: left;
-}
-
-#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
-#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
-  color: var(--pytago-ink);
-}
-
-#welcome .wl-preview-option-text,
-#welcome .wl-preview-option-text * {
-  min-width: 0;
-  color: inherit !important;
-  overflow-wrap: anywhere;
-}
-
-#welcome .wl-preview-option-text p { margin: 0; }
-
-/* Pytago answer rail: a ruled mathematics-workbook line, not a boxed input. */
-/* Pytago answer rail: focused, open, and free from instructional clutter. */
-#welcome .wl-preview-answer {
-  position: relative;
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: 176px minmax(0, 1fr);
-  grid-template-areas: "label field";
-  align-items: center;
-  column-gap: 24px;
-  width: 100%;
-  min-width: 0;
-  min-height: 68px;
-  padding: 0 0 2px;
-  border: 0;
-  background: transparent;
-}
-
-#welcome .wl-preview-answer-label {
-  grid-area: label;
-  color: var(--pytago-ink);
-  font: 700 14px/19px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-input {
-  grid-area: field;
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 64px;
-  padding: 0 14px 0 12px;
-  border: 0 !important;
-  border-bottom: 1px solid #cbd7e5 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-  color: var(--pytago-ink) !important;
-  box-shadow: none !important;
-  font: 600 25px/1.2 "Fredoka", "Nunito Sans", sans-serif;
-  font-variant-numeric: tabular-nums;
-  appearance: textfield;
-  -moz-appearance: textfield;
-  transition: border-color 140ms ease;
-}
-
-#welcome .wl-preview-input:hover:not(:disabled) {
-  border-bottom-color: #8ea6c5 !important;
-}
-
-#welcome .wl-preview-input:focus,
-#welcome .wl-preview-input:focus-visible {
-  border-bottom-color: var(--pytago-ink) !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-
-#welcome .wl-preview-answer:focus-within::after {
-  width: 52px;
-}
-
-#welcome .wl-preview-answer::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 200px;
-  width: 32px;
-  height: 3px;
-  background: var(--pytago-blue);
-  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
-  transition: width 140ms ease;
-  pointer-events: none;
-}
-
-#welcome .wl-preview-input:disabled {
-  border-bottom-color: #dce2e9 !important;
-  color: #667085 !important;
-  cursor: default;
-}
-
-#welcome .wl-preview-input::-webkit-inner-spin-button,
-#welcome .wl-preview-input::-webkit-outer-spin-button {
-  margin: 0;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-@media (max-width: 680px) {
-  #welcome .wl-preview-answer {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "label"
-      "field";
-    row-gap: 4px;
-    min-height: 0;
-    padding-bottom: 5px;
-  }
-
-  #welcome .wl-preview-input {
-    min-height: 56px;
-    padding-left: 8px;
-  }
-
-  #welcome .wl-preview-answer::after {
-    left: 0;
-  }
-}
-
-#welcome .wl-preview-controls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 16px 0 0;
-}
-
-#welcome .wl-preview-check,
-#welcome .wl-preview-next {
-  min-width: 116px;
-  min-height: 40px;
-  padding: 8px 13px;
-  border: 1px solid var(--pytago-ink);
-  border-radius: 4px;
-  background: var(--pytago-ink);
-  color: #fff;
-  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
-}
-
-#welcome .wl-preview-check:hover,
-#welcome .wl-preview-next:hover {
-  border-color: var(--pytago-blue);
-  background: var(--pytago-blue);
-}
-
-#welcome .wl-preview-next {
-  border-color: var(--pytago-border);
-  background: #fff;
-  color: var(--pytago-ink);
-}
-
-#welcome .wl-preview-explanation {
-  margin: 18px 0 0;
-  padding: 15px 0 0;
-  border-top: 1px solid var(--pytago-border);
-  color: var(--pytago-text);
-}
-
-#welcome .wl-preview-result {
-  margin: 0 0 8px;
-  color: var(--pytago-ink);
-  font-weight: 700;
-}
-
-#welcome .wl-preview-explanation-title {
-  margin: 0 0 7px;
-  color: var(--pytago-ink);
-  font: 700 16px/1.3 "Fredoka", "Nunito Sans", sans-serif;
-}
-
-#welcome .wl-preview-explanation-content {
-  color: #46566b;
-  font: 600 13px/1.6 "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-footnote {
-  margin: auto 0 0;
-  padding: 0 0 4px;
-  color: #778497;
-  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome button:focus-visible {
-  outline: 2px solid #8793a5 !important;
-  outline-offset: 3px;
-}
-
-:root[data-theme="dark"] #welcome,
-:root[data-theme="dark"] #welcome .wl-wrap,
-:root[data-theme="dark"] #welcome .wl-playground,
-:root[data-theme="dark"] #welcome .wl-playground-head,
-:root[data-theme="dark"] #welcome .wl-preview-body,
-:root[data-theme="dark"] #welcome .wl-question-column,
-:root[data-theme="dark"] #welcome .wl-answer-column {
-  background: #fff !important;
-  color: var(--pytago-text) !important;
-}
-
-@media (max-width: 1040px) {
-  #welcome .wl-wrap { width: min(100% - 48px, 920px); }
-  #welcome .wl-main {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 36px;
-    padding: 42px 0 26px;
-  }
-  #welcome .wl-intro {
-    max-width: 760px;
-    gap: 20px;
-  }
-  #welcome .wl-judul {
-    max-width: 760px;
-    font-size: clamp(48px, 7.1vw, 68px);
-  }
-  #welcome .wl-intro-action { max-width: 580px; }
-  #welcome .wl-playground {
-    max-width: none;
-    padding: 20px 0 14px;
-    border-top: 1px solid var(--pytago-border) !important;
-    border-left: 0 !important;
-  }
-  #welcome .wl-playground::before {
-    top: -1px;
-    left: 0;
-  }
-}
-
-@media (max-width: 680px) {
-  #welcome .wl-wrap { width: min(100% - 36px, 560px); padding-bottom: 20px; }
-  #welcome .wl-topbar { min-height: 66px; gap: 12px; }
-  #welcome .wl-wordmark { font-size: 19px; }
-  #welcome .wl-top-login { gap: 6px; font-size: 12px; }
-  #welcome .wl-login-link { font-size: 13px; }
-  #welcome .wl-main { gap: 28px; padding: 32px 0 22px; }
-  #welcome .wl-intro { gap: 17px; }
-  #welcome .wl-eyebrow { margin-bottom: 16px; font-size: 10px; }
-  #welcome .wl-judul {
-    font-size: clamp(40px, 9.5vw, 54px);
-    line-height: 1.04;
-    letter-spacing: -.04em;
-  }
-  #welcome .wl-intro-title::after { width: 38px; margin-top: 19px; }
-  #welcome .wl-sub { max-width: 540px; font-size: 15px; line-height: 1.6; }
-  #welcome .wl-aksi { gap: 8px 18px; margin-top: 20px; }
-  #welcome .wl-cta { min-height: 46px; }
-  #welcome .wl-playground { padding-top: 18px; }
-  #welcome .wl-playground-head { min-height: 0; flex-direction: column; gap: 10px; padding: 9px 0 14px; }
-  #welcome .wl-preview-context { justify-content: flex-start; text-align: left; }
-  #welcome .wl-preview-body { grid-template-columns: minmax(0, 1fr); }
-  #welcome .wl-question-column { padding: 18px 0 17px; }
-  #welcome .wl-answer-column {
-    padding: 17px 0 10px;
-    border-top: 1px solid var(--pytago-border);
-    border-left: 0;
-  }
-  #welcome .wl-preview-question { font-size: 15px; }
-  #welcome .wl-preview-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #welcome .wl-preview-controls { justify-content: flex-start; }
-  #welcome .wl-footnote { font-size: 10px; }
-}
-
-@media (max-width: 390px) {
-  #welcome .wl-wrap { width: min(100% - 28px, 360px); }
-  #welcome .wl-topbar { min-height: 62px; }
-  #welcome .wl-brand { gap: 7px; }
-  #welcome .wl-brand-mark { width: 24px; height: 24px; flex-basis: 24px; }
-  #welcome .wl-wordmark { font-size: 18px; }
-  #welcome .wl-top-login > span { display: none !important; }
-  #welcome .wl-judul { font-size: 39px; }
-  #welcome .wl-aksi { align-items: stretch; flex-direction: column; gap: 4px; }
-  #welcome .wl-cta { width: min(100%, 320px); }
-  #welcome .wl-guest-link { align-self: flex-start; }
-  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
-  #welcome .wl-preview-check,
-  #welcome .wl-preview-next { min-width: 106px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #welcome .wl-cta,
-  #welcome .wl-cta-arrow,
-  #welcome .wl-login-link,
-  #welcome .wl-preview-option,
-  #welcome .wl-preview-check,
-  #welcome .wl-preview-next {
-    transition: none !important;
-  }
-}
-
-
-/* Composition refinement: editorial lead followed by a full-width exercise sheet.
-   The hierarchy comes from the mathematics, not a stock split-hero template. */
-#welcome .wl-main {
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  gap: clamp(30px, 4.5vh, 54px);
-  padding: clamp(44px, 6.5vh, 72px) 0 28px;
-}
-
-#welcome .wl-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
-  align-items: end;
-  gap: clamp(34px, 5.2vw, 78px);
-  width: 100%;
-  max-width: none;
-  padding: 0;
-}
-
-#welcome .wl-intro-title { min-width: 0; }
-
-#welcome .wl-judul {
-  max-width: 860px;
-  font-size: clamp(62px, 6.6vw, 88px);
-}
-
-#welcome .wl-intro-action {
-  justify-self: end;
-  width: 100%;
-  max-width: 420px;
-  padding: 0 0 5px;
-}
-
-#welcome .wl-sub { max-width: 420px; }
-
-#welcome .wl-playground {
-  max-width: none;
-  padding: 22px 0 20px;
-  border-top: 1px solid var(--pytago-border) !important;
-  border-bottom: 1px solid var(--pytago-border) !important;
-  border-left: 0 !important;
-}
-
-#welcome .wl-playground::before {
-  top: -1px;
-  left: 0;
-}
-
-#welcome .wl-playground-head {
-  min-height: 66px;
-  padding: 8px 0 16px;
-}
-
-#welcome .wl-preview-body {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-}
-
-#welcome .wl-question-column {
-  padding: 23px 36px 12px 0;
-}
-
-#welcome .wl-answer-column {
-  padding: 23px 0 12px 36px;
-  border-left: 1px solid var(--pytago-border);
-}
-
-@media (max-width: 860px) {
-  #welcome .wl-main {
-    align-content: start;
-    gap: 28px;
-    padding: 36px 0 24px;
-  }
-  #welcome .wl-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 17px;
-  }
-  #welcome .wl-intro-action {
-    justify-self: start;
-    max-width: 580px;
-    padding: 0;
-  }
-  #welcome .wl-judul {
-    max-width: 700px;
-    font-size: clamp(48px, 8.2vw, 66px);
-  }
-  #welcome .wl-playground {
-    padding-top: 18px;
-    padding-bottom: 16px;
-  }
-  #welcome .wl-question-column { padding-right: 24px; }
-  #welcome .wl-answer-column { padding-left: 24px; }
-}
-
-@media (max-width: 680px) {
-  #welcome .wl-main { gap: 24px; padding: 30px 0 20px; }
-  #welcome .wl-intro { gap: 16px; }
-  #welcome .wl-judul {
-    font-size: clamp(40px, 9.5vw, 54px);
-    line-height: 1.04;
-  }
-  #welcome .wl-intro-action { max-width: 540px; }
-  #welcome .wl-preview-body { grid-template-columns: minmax(0, 1fr); }
-  #welcome .wl-question-column { padding: 18px 0 17px; }
-  #welcome .wl-answer-column {
-    padding: 17px 0 10px;
-    border-top: 1px solid var(--pytago-border);
-    border-left: 0;
-  }
-}
-
-
-/* The question prompt spans the sheet; answers follow beneath it. */
-#welcome .wl-preview-body {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-#welcome .wl-question-column {
-  padding: 23px 0 20px;
-}
-
-#welcome .wl-answer-column {
-  padding: 18px 0 12px;
-  border-top: 1px solid var(--pytago-border);
-  border-left: 0;
-}
-
-#welcome .wl-answer-heading { margin-bottom: 14px; }
-
-#welcome .wl-preview-options {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (max-width: 680px) {
-  #welcome .wl-question-column { padding: 18px 0 17px; }
-  #welcome .wl-answer-column { padding: 17px 0 10px; }
-}
-
-@media (max-width: 390px) {
-  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
-}
-
-
-/* Playful, sturdy type system for the Pytago welcome screen.
-   Fredoka gives display text a rounded voice; Nunito Sans keeps all UI copy
-   friendly while retaining strong stroke weight at small sizes. */
-#welcome {
-  font-family: "Nunito Sans", Arial, sans-serif;
-  font-weight: 600;
-  font-synthesis: none;
-}
-
-#welcome .wl-wordmark,
-#welcome .wl-judul,
-#welcome .wl-playground-heading h2,
-#welcome .wl-preview-explanation-title {
-  font-family: "Fredoka", "Nunito Sans", sans-serif;
-  font-weight: 700;
-}
-
-#welcome .wl-judul {
-  letter-spacing: -.025em;
-}
-
-#welcome .wl-sub,
-#welcome .wl-preview-question,
-#welcome .wl-preview-option,
-#welcome .wl-preview-explanation-content {
-  font-weight: 600;
-}
-
-#welcome .wl-cta,
-#welcome .wl-preview-check,
-#welcome .wl-preview-next,
-#welcome .wl-login-link {
-  font-weight: 800;
-}
-
-#welcome .wl-eyebrow,
-#welcome .wl-playground-kicker,
-#welcome .wl-column-label,
-#welcome .wl-preview-context,
-#welcome .wl-answer-note,
-#welcome .wl-footnote {
-  font-family: "Nunito Sans", Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-#welcome .wl-preview-option-letter {
-  font-family: "Nunito Sans", Arial, sans-serif;
-  font-weight: 800;
-}
-
-
-/* Pytago Geometry — a math-led welcome composition.
-   π, coordinate dots and cut-corner geometry form the atmosphere; the question itself remains real UI. */
-
-#welcome,
-:root[data-theme="dark"] #welcome {
-  background: #f7f9fe !important;
-}
-
-#welcome .wl-wrap {
-  width: min(100% - 56px, 1480px);
-  background: transparent !important;
-}
-
-#welcome .wl-topbar {
-  position: relative;
-  z-index: 3;
-  min-height: 80px;
-  border-bottom: 1px solid #e6ebf3;
-}
-
-#welcome .wl-topbar::before,
-#welcome .wl-topbar::after {
-  content: none !important;
+  color: var(--pytago-blue);
 }
 
 #welcome .wl-main {
@@ -1096,22 +104,20 @@ html.welcome-on body { overflow: hidden; }
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: clamp(34px, 4.6vh, 52px);
+  gap: 44px;
   flex: 1;
-  padding: clamp(34px, 5vh, 54px) 0 38px;
+  padding: 42px 0 24px;
 }
 
 #welcome .wl-hero-geometry {
   position: absolute;
   z-index: 0;
-  top: -80px;
-  left: -2.5%;
-  width: 105%;
-  height: min(580px, 58vw);
-  min-height: 430px;
-  overflow: visible;
+  top: -40px;
+  right: -24px;
+  width: min(760px, 68vw);
+  height: 440px;
   pointer-events: none;
+  opacity: 0.75;
 }
 
 #welcome .wl-intro,
@@ -1122,411 +128,331 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr);
-  align-items: center;
-  gap: clamp(42px, 6vw, 86px);
-  width: 100%;
-  max-width: none;
-  min-height: 330px;
-  padding: 0 6px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  align-items: end;
+  gap: 36px 56px;
 }
-
-#welcome .wl-intro-title { min-width: 0; }
 
 #welcome .wl-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: #e6efff;
-  color: var(--pytago-ink);
-  font: 700 14px/18px "Nunito Sans", Arial, sans-serif;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--pytago-blue);
+  font-size: 13px;
+  font-weight: 800;
 }
 
 #welcome .wl-eyebrow::before {
-  content: "✣";
-  display: block;
-  width: auto;
-  height: auto;
-  flex: 0 0 auto;
-  background: transparent;
-  color: var(--pytago-blue);
-  font-size: 18px;
+  content: "✦";
+  font-size: 16px;
   line-height: 1;
 }
 
 #welcome .wl-judul {
-  max-width: 840px;
   margin: 0;
   color: var(--pytago-ink) !important;
-  font: 700 clamp(62px, 6.35vw, 98px)/.96 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.035em;
+  font: 700 clamp(44px, 6.2vw, 84px)/1.02 "Fredoka", "Nunito Sans", sans-serif;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-#welcome .wl-judul span { color: var(--pytago-blue) !important; }
+#welcome .wl-judul span {
+  color: var(--pytago-blue) !important;
+}
 
 #welcome .wl-intro-title::after {
   content: "";
   display: block;
-  width: 170px;
-  height: 15px;
-  margin-top: 14px;
-  border-top: 7px solid var(--pytago-blue);
-  border-radius: 50%;
-  transform: rotate(-2deg);
+  width: 112px;
+  height: 5px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: var(--pytago-blue);
 }
 
 #welcome .wl-intro-action {
-  justify-self: end;
-  width: 100%;
-  max-width: 500px;
-  padding: 28px 30px 24px;
-  border: 1px solid #edf1f8;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(10, 44, 110, .075);
+  padding-left: 24px;
+  border-left: 2px solid var(--pytago-border);
 }
 
 #welcome .wl-sub {
-  max-width: 460px;
   margin: 0;
-  color: #142c53 !important;
-  font: 600 19px/1.56 "Nunito Sans", Arial, sans-serif;
+  color: var(--pytago-text) !important;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 600;
 }
 
 #welcome .wl-aksi {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  margin: 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 #welcome .wl-cta {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   width: 100%;
-  min-width: 0;
-  min-height: 60px;
-  padding: 0 22px;
+  min-height: 54px;
+  padding: 0 20px;
   border: 1px solid var(--pytago-ink);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--pytago-ink) !important;
-  color: #fff !important;
-  font: 800 16px/1.2 "Nunito Sans", Arial, sans-serif;
-  box-shadow: none;
+  color: #ffffff !important;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+#welcome .wl-cta:hover {
+  border-color: var(--pytago-blue);
+  background: var(--pytago-blue) !important;
 }
 
 #welcome .wl-cta-arrow {
-  display: block;
-  align-self: center;
-  position: static;
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  padding: 0;
-  transform: translateY(0);
-  vertical-align: middle;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 150ms ease;
 }
 
-#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px); }
+#welcome .wl-cta:hover .wl-cta-arrow {
+  transform: translateX(3px);
+}
 
 #welcome .wl-guest-link {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 42px;
-  padding: 6px 0;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--pytago-ink);
-  font: 700 14px/20px "Nunito Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#welcome .wl-guest-link:hover {
+  background: var(--pytago-soft);
+  color: var(--pytago-blue);
 }
 
 #welcome .wl-playground {
-  width: 100%;
-  max-width: none;
-  padding: 18px 28px 28px;
-  border: 1px solid #edf1f8 !important;
-  border-radius: 22px !important;
-  background: #fff !important;
-  color: var(--pytago-text) !important;
-  box-shadow: 0 10px 28px rgba(10, 44, 110, .055) !important;
+  padding: 24px 0 8px;
+  border-top: 1px solid var(--pytago-border);
+  background: #ffffff !important;
 }
-
-#welcome .wl-playground::before,
-#welcome .wl-playground::after { content: none !important; }
 
 #welcome .wl-playground-head {
-  display: grid;
-  grid-template-columns: auto minmax(70px, 1fr) auto;
-  align-items: center;
-  gap: 18px;
-  min-height: 70px;
-  padding: 0 0 18px;
-  border: 0;
-  background: transparent;
-}
-
-#welcome .wl-playground-heading {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  min-width: 0;
+  padding-bottom: 14px;
 }
-
 
 #welcome .wl-playground-heading h2 {
   margin: 0;
   color: var(--pytago-ink);
-  font: 700 28px/1.15 "Fredoka", "Nunito Sans", sans-serif;
-  letter-spacing: -.02em;
+  font: 700 26px/1.15 "Fredoka", "Nunito Sans", sans-serif;
+  letter-spacing: -0.02em;
 }
 
 #welcome .wl-axis-track {
   position: relative;
-  display: block;
-  align-self: center;
-  min-width: 42px;
-  height: 30px;
-  margin: 0 12px 0 4px;
-  border-bottom: 2px solid var(--pytago-blue);
+  flex: 1;
+  height: 12px;
+  pointer-events: none;
 }
 
 #welcome .wl-axis-track::before {
   content: "";
   position: absolute;
-  bottom: -2px;
   left: 0;
-  width: 22px;
-  height: 17px;
-  border-right: 2px solid var(--pytago-blue);
-  border-bottom: 2px solid var(--pytago-blue);
-  transform: skewX(-42deg);
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #dbe6f6;
 }
 
-#welcome .wl-axis-track i {
+#welcome .wl-axis-track::after {
+  content: "";
   position: absolute;
-  bottom: -3px;
-  width: 11px;
-  height: 25px;
+  left: 0;
+  top: 50%;
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
   background: var(--pytago-blue);
-  transform: skewX(-32deg);
+  transform: translateY(-50%);
 }
 
-#welcome .wl-axis-track i:nth-child(1) { right: 30px; }
-#welcome .wl-axis-track i:nth-child(2) { right: 15px; }
-#welcome .wl-axis-track i:nth-child(3) { right: 0; }
-
-#welcome .wl-preview-context {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 6px 9px;
-  max-width: 260px;
-  padding: 0;
-  color: var(--pytago-muted);
-  font: 700 12px/17px "Nunito Sans", Arial, sans-serif;
-  text-align: right;
+#welcome .wl-axis-dot {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pytago-blue);
+  transform: translate(-50%, -50%);
 }
-
-#welcome .wl-preview-topic { color: var(--pytago-ink); }
-#welcome .wl-preview-context-sep { background: #d3dce8; }
 
 #welcome .wl-preview-body {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  align-items: start !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
 
-#welcome .wl-question-column {
-  width: 100% !important;
-  min-width: 0 !important;
-  padding: 22px 28px 16px !important;
-  background: transparent !important;
+#welcome .wl-question-head {
+  display: flex;
+  justify-content: flex-end;
 }
 
-#welcome .wl-answer-column {
-  width: 100% !important;
-  min-width: 0 !important;
-  padding: 4px 28px 4px !important;
-  border: 0 !important;
-  background: transparent !important;
-}
-
-#welcome .wl-column-label {
+#welcome .wl-preview-random {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  margin: 0;
-  padding: 6px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: #e6efff;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--pytago-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--pytago-ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#welcome .wl-preview-random:hover:not(:disabled) {
+  border-color: var(--pytago-blue);
   color: var(--pytago-blue);
-  font: 800 14px/20px "Nunito Sans", Arial, sans-serif;
+}
+
+#welcome .wl-preview-random:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#welcome .wl-preview-random svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #welcome .wl-preview-question {
-  max-width: 100%;
-  margin: 12px 0 0;
+  margin-top: 10px;
   color: var(--pytago-ink) !important;
-  font: 600 21px/1.55 "Nunito Sans", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.55;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-#welcome .wl-preview-question p { margin: 0 0 10px; }
-#welcome .wl-preview-question p:last-child { margin-bottom: 0; }
-#welcome .wl-answer-heading { display: none !important; }
+#welcome .wl-column-label {
+  margin: 0 0 12px;
+  color: var(--pytago-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#welcome .wl-answer-note {
+  color: var(--pytago-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
 
 #welcome .wl-preview-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 32px;
-  width: 100%;
-  margin: 8px 0 0;
-  border: 0;
+  gap: 10px 20px;
 }
 
 #welcome #wl-preview-options > button.wl-preview-option {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-width: 0;
-  min-height: 58px;
-  padding: 7px 12px;
-  border: 1px solid #e4ebf5 !important;
-  border-radius: 12px !important;
-  background: #fff !important;
+  gap: 14px;
+  min-height: 54px;
+  padding: 8px 14px;
+  border: 1px solid var(--pytago-border) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
   color: var(--pytago-ink) !important;
-  box-shadow: none !important;
-  font: 600 19px/1.4 "Nunito Sans", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
 }
 
-#welcome #wl-preview-options > button.wl-preview-option::before { content: none !important; }
-
 #welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
-  border-color: #b9cbe5 !important;
-  background: #f8faff !important;
+  transform: translateX(2px);
+  border-color: #b7c8e2 !important;
+  background: #f9fbff !important;
 }
 
 #welcome #wl-preview-options > button.wl-preview-option.is-selected,
 #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
   border-color: var(--pytago-blue) !important;
-  background: #f0f5ff !important;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:focus-visible {
-  outline: 2px solid #8793a5 !important;
-  outline-offset: 2px;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:disabled {
-  cursor: default;
-  opacity: .78;
+  background: #eef4fd !important;
+  box-shadow: inset 3px 0 0 var(--pytago-blue) !important;
 }
 
 #welcome .wl-preview-option-letter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 42px;
-  width: 42px;
-  min-width: 42px;
-  height: 42px;
-  padding: 0;
-  border: 0 !important;
-  border-radius: 11px !important;
-  background: var(--pytago-ink) !important;
-  color: #fff !important;
-  box-shadow: none !important;
-  font: 700 19px/1 "Fredoka", "Nunito Sans", sans-serif;
-  text-align: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--pytago-soft);
+  color: var(--pytago-ink);
+  font: 700 16px/1 "Fredoka", "Nunito Sans", sans-serif;
 }
 
 #welcome .wl-preview-option.is-selected .wl-preview-option-letter,
 #welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
-  background: var(--pytago-blue) !important;
-  color: #fff !important;
-}
-
-#welcome .wl-preview-option-text,
-#welcome .wl-preview-option-text * {
-  min-width: 0;
-  color: inherit !important;
-  overflow-wrap: anywhere;
-}
-
-#welcome .wl-preview-option-text p { margin: 0; }
-
-#welcome .wl-preview-answer {
-  display: grid;
-  grid-template-columns: 176px minmax(0, 1fr);
-  grid-template-areas: "label field";
-  align-items: center;
-  column-gap: 24px;
-  width: 100%;
-  min-width: 0;
-}
-
-#welcome .wl-preview-answer-label {
-  grid-area: label;
-  color: var(--pytago-ink);
-  font: 700 16px/20px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-input {
-  grid-area: field;
-  width: 100%;
-  min-width: 0;
-  min-height: 60px;
-  padding: 0 10px;
-  border: 0 !important;
-  border-bottom: 2px solid #cbd7e5 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-  color: var(--pytago-ink) !important;
-  box-shadow: none !important;
-  font: 700 25px/1.2 "Fredoka", "Nunito Sans", sans-serif;
-  font-variant-numeric: tabular-nums;
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-
-#welcome .wl-preview-input:focus,
-#welcome .wl-preview-input:focus-visible {
-  border-bottom-color: var(--pytago-blue) !important;
-  outline: 0 !important;
-  box-shadow: none !important;
+  background: var(--pytago-blue);
+  color: #ffffff;
 }
 
 #welcome .wl-preview-controls {
   display: flex;
   justify-content: flex-end;
-  margin: 18px 28px 0;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 #welcome .wl-preview-check,
 #welcome .wl-preview-next {
-  min-width: 130px;
-  min-height: 46px;
-  padding: 9px 17px;
+  min-height: 42px;
+  padding: 8px 16px;
   border: 1px solid var(--pytago-ink);
-  border-radius: 10px;
+  border-radius: 7px;
   background: var(--pytago-ink);
-  color: #fff;
-  font: 800 13px/18px "Nunito Sans", Arial, sans-serif;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 #welcome .wl-preview-check:hover,
@@ -1536,663 +462,52 @@ html.welcome-on body { overflow: hidden; }
 }
 
 #welcome .wl-preview-explanation {
-  margin: 18px 28px 0;
-  padding: 18px 0 0;
-  border-top: 1px solid #e4ebf5;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pytago-border);
 }
 
-@media (max-width: 1040px) {
-  #welcome .wl-wrap { width: min(100% - 40px, 920px); }
-  #welcome .wl-main { gap: 34px; padding-top: 36px; }
-  #welcome .wl-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
-    gap: 28px;
-    min-height: 0;
-  }
-  #welcome .wl-judul { font-size: clamp(54px, 7vw, 76px); }
-  #welcome .wl-intro-action { padding: 24px; }
-  #welcome .wl-sub { font-size: 16px; }
-  #welcome .wl-playground { padding: 16px 18px 22px; }
-  #welcome .wl-question-column { padding-right: 14px !important; padding-left: 14px !important; }
-  #welcome .wl-answer-column { padding-right: 14px !important; padding-left: 14px !important; }
-  #welcome .wl-axis-track { margin-right: 0; }
+#welcome .wl-preview-explanation-title {
+  margin: 0 0 6px;
+  color: var(--pytago-ink);
+  font: 700 17px/1.3 "Fredoka", "Nunito Sans", sans-serif;
 }
 
-@media (max-width: 760px) {
-  #welcome .wl-wrap { width: min(100% - 32px, 600px); }
-  #welcome .wl-topbar { min-height: 68px; }
-  #welcome .wl-main { gap: 28px; padding: 28px 0 24px; }
-  #welcome .wl-hero-geometry { top: -20px; height: 380px; min-height: 0; opacity: .68; }
+#welcome .wl-preview-explanation-content {
+  color: var(--pytago-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#welcome button:focus-visible,
+#welcome input:focus-visible {
+  outline: 2px solid #8793a5 !important;
+  outline-offset: 2px;
+}
+
+@media (max-width: 820px) {
+  #welcome .wl-wrap { width: min(100% - 32px, 680px); }
   #welcome .wl-intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    min-height: 0;
-    padding: 0;
-  }
-  #welcome .wl-judul { font-size: clamp(48px, 10vw, 68px); }
-  #welcome .wl-eyebrow { margin-bottom: 16px; }
-  #welcome .wl-intro-action {
-    justify-self: start;
-    max-width: 520px;
-    padding: 22px;
-  }
-  #welcome .wl-sub { font-size: 16px; }
-  #welcome .wl-playground { padding: 14px 14px 20px; border-radius: 18px !important; }
-  #welcome .wl-playground-head {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-    padding-bottom: 16px;
-  }
-  #welcome .wl-playground-heading { gap: 10px; }
-  #welcome .wl-playground-heading h2 { font-size: 21px; }
-  #welcome .wl-axis-track { display: none; }
-  #welcome .wl-preview-context {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    max-width: none;
-    padding-left: 64px;
-    text-align: left;
-  }
-  #welcome .wl-question-column { padding: 16px 8px 14px !important; }
-  #welcome .wl-preview-question { font-size: 17px; line-height: 1.55; }
-  #welcome .wl-answer-column { padding: 4px 8px !important; }
-  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  #welcome #wl-preview-options > button.wl-preview-option { min-height: 54px; font-size: 17px; }
-  #welcome .wl-preview-option-letter { flex-basis: 38px; width: 38px; min-width: 38px; height: 38px; }
-  #welcome .wl-preview-answer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "field"; row-gap: 6px; }
-  #welcome .wl-preview-controls { margin: 18px 8px 0; }
-}
-
-@media (max-width: 390px) {
-  #welcome .wl-wrap { width: min(100% - 24px, 360px); }
-  #welcome .wl-judul { font-size: 44px; }
-  #welcome .wl-intro-action { padding: 18px; }
-  #welcome .wl-preview-context { padding-left: 48px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #welcome .wl-cta-arrow,
-  #welcome #wl-preview-options > button.wl-preview-option {
-    transition: none !important;
-  }
-}
-
-
-/* Reference alignment pass — restore the proportions and hierarchy of the supplied Pytago composition. */
-#welcome .wl-topbar {
-  min-height: 104px;
-  padding: 0 28px;
-  position: relative;
-  z-index: 10;
-  border-bottom: 0;
-}
-
-#welcome .wl-topbar::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 100vw;
-  height: 1px;
-  transform: translateX(-50%);
-  background: #e5eaf2;
-  pointer-events: none;
-}
-
-#welcome .wl-topbar::after { content: none !important; }
-
-#welcome .wl-top-login {
-  position: relative;
-  z-index: 11;
-  flex: 0 0 auto;
-  gap: 12px;
-  white-space: nowrap;
-}
-
-#welcome .wl-login-link {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 12;
-  min-width: 48px;
-  min-height: 40px;
-  padding: 4px 0 4px 4px;
-  color: var(--pytago-ink) !important;
-  white-space: nowrap;
-}
-
-#welcome .wl-main {
-  gap: clamp(112px, 11.6vh, 124px);
-  padding: 16px 0 38px;
-}
-
-#welcome .wl-hero-geometry {
-  top: -80px;
-  height: min(580px, 58vw);
-  min-height: 430px;
-  overflow: visible;
-}
-
-#welcome .wl-intro {
-  align-items: center;
-  min-height: 330px;
-}
-
-#welcome .wl-intro-action {
-  transform: translateY(76px);
-  max-width: 504px;
-}
-
-#welcome .wl-intro-title::after {
-  width: 170px;
-  height: 16px;
-  margin-top: 14px;
-  border: 0;
-  border-radius: 0;
-  background: var(--pytago-blue);
-  clip-path: polygon(0 74%, 10% 44%, 30% 21%, 58% 18%, 82% 39%, 100% 70%, 100% 82%, 82% 56%, 58% 35%, 30% 38%, 10% 58%, 0 100%);
-  transform: rotate(-2deg);
-}
-
-#welcome .wl-eyebrow::before {
-  content: "✦";
-  width: auto;
-  height: auto;
-  flex: 0 0 auto;
-  font-size: 18px;
-  line-height: 1;
-}
-
-#welcome .wl-cta {
-  align-items: center;
-  justify-content: space-between;
-  min-height: 60px;
-}
-
-#welcome .wl-cta-arrow {
-  display: block !important;
-  align-self: center !important;
-  flex: 0 0 22px !important;
-  width: 22px !important;
-  height: 22px !important;
-  position: static !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: visible;
-  transform: translateY(0) !important;
-  vertical-align: middle;
-}
-
-#welcome .wl-cta-arrow path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#welcome .wl-cta:hover .wl-cta-arrow { transform: translateX(3px) !important; }
-
-#welcome .wl-playground {
-  padding: 6px 28px 28px;
-}
-
-#welcome .wl-playground-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 22px;
-  min-height: 78px;
-  padding: 0 0 8px;
-}
-
-#welcome .wl-playground-heading {
-  align-items: center;
-  gap: 24px;
-}
-
-
-#welcome .wl-playground-heading h2 {
-  font-size: 30px;
-  white-space: nowrap;
-}
-
-#welcome .wl-axis-track {
-  width: 100%;
-  min-width: 0;
-  height: 34px;
-  margin: 0;
-  border-bottom: 2px solid var(--pytago-blue);
-}
-
-#welcome .wl-axis-track::before {
-  bottom: -2px;
-  left: 0;
-  width: 28px;
-  height: 23px;
-  border-right: 2px solid var(--pytago-blue);
-  border-bottom: 2px solid var(--pytago-blue);
-  transform: skewX(-42deg);
-}
-
-#welcome .wl-axis-track i {
-  bottom: -3px;
-  width: 14px;
-  height: 31px;
-  transform: skewX(-34deg);
-}
-
-#welcome .wl-axis-track i:nth-child(1) { right: 36px; }
-#welcome .wl-axis-track i:nth-child(2) { right: 18px; }
-#welcome .wl-axis-track i:nth-child(3) { right: 0; }
-
-#welcome .wl-preview-context { display: none !important; }
-
-#welcome .wl-question-column {
-  padding: 18px 28px 16px !important;
-}
-
-#welcome .wl-question-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0;
-}
-
-#welcome .wl-preview-random {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  margin: 0;
-  padding: 4px 0;
-  color: var(--pytago-blue);
-  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-random:hover:not(:disabled) {
-  color: var(--pytago-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-#welcome .wl-preview-question {
-  margin-top: 12px;
-  font-size: 22px;
-  line-height: 1.55;
-}
-
-#welcome .wl-preview-options {
-  gap: 10px 44px;
-  margin-top: 24px;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option {
-  min-height: 54px;
-  gap: 16px;
-  padding: 5px 12px;
-  font-size: 20px;
-}
-
-#welcome .wl-preview-option-letter {
-  flex-basis: 42px;
-  width: 42px;
-  min-width: 42px;
-  height: 42px;
-}
-
-#welcome .wl-answer-column {
-  padding: 4px 28px !important;
-}
-
-#welcome .wl-preview-controls {
-  margin: 18px 28px 0;
-}
-
-#welcome .wl-preview-explanation {
-  margin: 18px 28px 0;
-}
-
-@media (max-width: 1040px) and (min-width: 761px) {
-  #welcome .wl-topbar { padding-inline: 24px; }
-  #welcome .wl-main {
-    gap: clamp(112px, 11.6vh, 124px);
-    padding: 16px 0 30px;
-  }
-  #welcome .wl-intro {
-    grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
-    gap: 28px;
-    min-height: 330px;
+    gap: 24px;
   }
   #welcome .wl-intro-action {
-    padding: 24px;
-    transform: translateY(76px);
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--pytago-border);
   }
-  #welcome .wl-playground { padding: 6px 22px 24px; }
-  #welcome .wl-playground-heading { gap: 18px; }
-  #welcome .wl-playground-heading h2 {
-    font-size: 25px;
-    white-space: normal;
-  }
-  #welcome .wl-question-column { padding-inline: 22px !important; }
-  #welcome .wl-answer-column { padding-inline: 22px !important; }
-  #welcome .wl-preview-controls { margin-inline: 22px; }
-  #welcome .wl-preview-explanation { margin-inline: 22px; }
-}
-
-@media (max-width: 760px) {
-  #welcome .wl-topbar {
-    min-height: 68px;
-    padding-inline: 12px;
-  }
-  #welcome .wl-top-login { gap: 8px; }
-  #welcome .wl-login-link { min-width: 44px; }
-  #welcome .wl-main {
-    gap: 28px;
-    padding: 28px 0 24px;
-  }
-  #welcome .wl-intro-action { transform: none; }
-  #welcome .wl-hero-geometry {
-    top: -20px;
-    height: 380px;
-    min-height: 0;
-    opacity: .68;
-  }
-  #welcome .wl-playground { padding: 14px 14px 20px; }
-  #welcome .wl-playground-head {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-    min-height: 0;
-    padding-bottom: 16px;
-  }
-  #welcome .wl-playground-heading { gap: 10px; }
-  #welcome .wl-playground-heading h2 { font-size: 21px; }
   #welcome .wl-axis-track { display: none; }
-  #welcome .wl-question-column { padding: 16px 8px 14px !important; }
-  #welcome .wl-preview-question { font-size: 17px; line-height: 1.55; }
   #welcome .wl-preview-options {
     grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
-    margin-top: 16px;
+    gap: 10px;
   }
-  #welcome #wl-preview-options > button.wl-preview-option {
-    min-height: 54px;
-    font-size: 17px;
-  }
-  #welcome .wl-preview-option-letter {
-    flex-basis: 38px;
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
-  }
-  #welcome .wl-question-head {
-    align-items: center;
-    gap: 8px;
-  }
-  #welcome .wl-preview-random {
-    min-height: 34px;
-    font-size: 11px;
-  }
-  #welcome .wl-answer-column { padding: 4px 8px !important; }
-  #welcome .wl-preview-answer {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "label" "field";
-    row-gap: 6px;
-  }
-  #welcome .wl-preview-controls { margin: 18px 8px 0; }
-}
-
-@media (max-width: 390px) {
-  #welcome .wl-wrap { width: min(100% - 24px, 360px); }
-  #welcome .wl-judul { font-size: 44px; }
-  #welcome .wl-intro-action { padding: 18px; }
-}
-
-
-
-/* Pytago divider — a quiet ruled line with one cobalt signature. */
-#welcome .wl-playground-head {
-  position: relative;
-  display: block;
-  min-height: 84px;
-  padding: 0 0 8px;
-  border: 0 !important;
-}
-
-#welcome .wl-playground-heading {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  width: max-content;
-  max-width: 100%;
-  min-height: 70px;
-}
-
-#welcome .wl-axis-track {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 82px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  pointer-events: none;
-  overflow: visible;
-}
-
-#welcome .wl-axis-track::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 9px;
-  left: 0;
-  width: auto;
-  height: 1px;
-  border: 0;
-  border-radius: 0;
-  background: #DBEAFE;
-  transform: none;
-}
-
-#welcome .wl-axis-track::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  left: 0;
-  width: 64px;
-  height: 3px;
-  border: 0;
-  border-radius: 999px;
-  background: #145CC5;
-}
-
-#welcome .wl-axis-dot {
-  position: absolute;
-  bottom: 6px;
-  left: 64px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #145CC5;
-  transform: translateX(-50%);
-}
-
-@media (max-width: 1040px) and (min-width: 761px) {
-  #welcome .wl-playground-head { min-height: 78px; }
-  #welcome .wl-playground-heading {
-    gap: 0;
-    min-height: 62px;
-  }
-}
-
-@media (max-width: 760px) {
-  #welcome .wl-playground-head {
-    display: block;
-    min-height: 0;
-    padding: 0 0 12px;
-    border: 0 !important;
-  }
-  #welcome .wl-playground-heading {
-    display: flex;
-    gap: 0;
-    width: auto;
-    min-height: 0;
-    max-width: none;
-  }
-  #welcome .wl-axis-track {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: 16px;
-    margin-top: 8px;
-  }
-  #welcome .wl-axis-track::before { bottom: 7px; }
-  #welcome .wl-axis-track::after { bottom: 6px; }
-  #welcome .wl-axis-dot { bottom: 4px; }
-  #welcome .wl-question-head { justify-content: flex-end; }
-}
-
-
-/* Pytago answer choices — letterforms carry the identity, not dark tiles. */
-#welcome #wl-preview-options > button.wl-preview-option {
-  transform: translateX(0);
-  transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 160ms ease-out,
-    background-color 160ms ease-out;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
-  transform: translateX(3px);
-  border-color: #c5d2e2 !important;
-  background: #f8faff !important;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:active:not(:disabled) {
-  transform: translateX(5px) scale(.985);
-}
-
-#welcome #wl-preview-options > button.wl-preview-option.is-selected,
-#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
-  transform: translateX(4px);
-  border-color: #9fb4cf !important;
-  background: #eef4fc !important;
-  box-shadow: inset 3px 0 0 var(--pytago-blue) !important;
-}
-
-#welcome .wl-preview-option-letter {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 22px !important;
-  width: 22px !important;
-  min-width: 22px !important;
-  height: auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--pytago-ink) !important;
-  box-shadow: none !important;
-  font: 800 18px/1.25 "Nunito Sans", Arial, sans-serif !important;
-  text-align: left;
-  transition: color 160ms ease-out;
-}
-
-#welcome .wl-preview-option.is-selected .wl-preview-option-letter,
-#welcome .wl-preview-option[aria-pressed="true"] .wl-preview-option-letter {
-  background: transparent !important;
-  color: var(--pytago-ink) !important;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option:focus-visible {
-  outline: 2px solid #8793a5 !important;
-  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #welcome #wl-preview-options > button.wl-preview-option,
-  #welcome .wl-preview-option-letter {
+  #welcome *,
+  #welcome *::before,
+  #welcome *::after {
     transition: none !important;
-  }
-  #welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled),
-  #welcome #wl-preview-options > button.wl-preview-option:active:not(:disabled),
-  #welcome #wl-preview-options > button.wl-preview-option.is-selected,
-  #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
-    transform: none !important;
-  }
-}
-#welcome,
-:root[data-theme="dark"] #welcome,
-#welcome .wl-wrap,
-#welcome .wl-playground,
-#welcome .wl-playground-head,
-#welcome .wl-preview-body,
-#welcome .wl-question-column,
-#welcome .wl-answer-column {
-  background: #ffffff !important;
-  color: var(--pytago-text) !important;
-  box-shadow: none !important;
-}
-
-#welcome .wl-intro-action {
-  padding: 0 0 0 28px !important;
-  border: 0 !important;
-  border-left: 2px solid #dce5f2 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  transform: none !important;
-}
-
-#welcome .wl-eyebrow {
-  padding: 5px 12px 5px 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--pytago-ink) !important;
-}
-
-#welcome .wl-playground {
-  padding: 12px 0 24px !important;
-  border: 0 !important;
-  border-top: 1px solid #e2e8f0 !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  border-radius: 0 !important;
-}
-
-#welcome .wl-column-label {
-  padding: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--pytago-ink) !important;
-}
-
-#welcome .wl-cta {
-  min-height: 54px !important;
-  border-radius: 6px !important;
-}
-
-#welcome #wl-preview-options > button.wl-preview-option {
-  border-radius: 6px !important;
-}
-
-@media (max-width: 760px) {
-  #welcome .wl-intro-action {
-    padding: 16px 0 0 !important;
-    border-left: 0 !important;
-    border-top: 1px solid #e2e8f0 !important;
+    animation: none !important;
   }
 }
