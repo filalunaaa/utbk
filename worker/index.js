@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "f5d57da950f907af41f5e815580e94d4413d4e46";
-const FRONTEND_BUILD = "practice-section-divider-f5d57da-20261215";
+const FRONTEND_COMMIT = "dab1ec014cb04c92bc003df008c25cf56cc4edfe";
+const FRONTEND_BUILD = "hero-eyebrow-svg-dab1ec0-20261215";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
