@@ -7,7 +7,6 @@
   const optionsNode = document.getElementById("wl-preview-options");
   const topicNode = document.getElementById("wl-preview-topic");
   const levelNode = document.getElementById("wl-preview-level");
-  const typeNode = document.getElementById("wl-preview-type");
   const answerInstructionNode = document.getElementById("wl-preview-answer-instruction");
   const randomQuestionButton = document.getElementById("wl-preview-random");
   const controlsNode = document.getElementById("wl-preview-controls");
@@ -75,7 +74,6 @@
     explanationNode.hidden = true;
     if (topicNode) topicNode.textContent = "";
     if (levelNode) levelNode.textContent = "";
-    if (typeNode) typeNode.textContent = "";
     if (randomQuestionButton) randomQuestionButton.disabled = true;
   }
 
@@ -171,9 +169,6 @@
     if (levelNode) levelNode.textContent = levelLabel;
     const type = normalizeType(question);
     if (answerInstructionNode) answerInstructionNode.textContent = type === "pgk" ? "Pilih semua pernyataan yang benar" : type === "isian" ? "Masukkan bilangan cacah" : "Pilih satu jawaban";
-    if (typeNode) typeNode.textContent = type === "pgk"
-      ? "Pilihan ganda kompleks"
-      : type === "isian" ? "Isian bilangan cacah" : "Pilihan ganda";
     const choices = Array.isArray(question.opsi) ? question.opsi : [];
     optionsNode.replaceChildren();
     controlsNode.replaceChildren();
