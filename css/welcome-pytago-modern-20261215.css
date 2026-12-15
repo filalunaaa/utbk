@@ -506,48 +506,86 @@ html.welcome-on body { overflow: hidden; }
   border: 0;
 }
 
+/* Pytago answer field — quiet worksheet frame with a geometric selection rail. */
+#welcome .wl-preview-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
 #welcome #wl-preview-options > button.wl-preview-option {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
-  min-height: 38px;
-  padding: 7px 0;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  min-height: 52px;
+  padding: 11px 14px;
+  border: 1px solid #d9e0e8 !important;
+  border-radius: 7px !important;
+  background: #fff !important;
   color: var(--pytago-text) !important;
   box-shadow: none !important;
-  font: 600 13px/1.5 "Nunito Sans", Arial, sans-serif;
+  font: 600 14px/1.45 "Nunito Sans", Arial, sans-serif;
   text-align: left;
   cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: transparent;
 }
 
 #welcome #wl-preview-options > button.wl-preview-option:hover:not(:disabled) {
-  background: #f5f6f8 !important;
-  color: var(--pytago-ink) !important;
+  border-color: #b8c4d1 !important;
+  background: #fafbfc !important;
 }
 
 #welcome #wl-preview-options > button.wl-preview-option.is-selected,
 #welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"] {
-  background: #f1f3f6 !important;
+  border-color: #9eafc3 !important;
+  background: #f3f6fa !important;
   color: var(--pytago-ink) !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option.is-selected::before,
+#welcome #wl-preview-options > button.wl-preview-option[aria-pressed="true"]::before {
+  background: var(--pytago-blue);
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:focus-visible {
+  outline: 2px solid #758397 !important;
+  outline-offset: 2px;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option:disabled {
+  cursor: default;
+  opacity: 0.76;
 }
 
 #welcome .wl-preview-option-letter {
   display: inline-block;
-  flex: 0 0 14px;
-  width: 14px;
-  min-width: 14px;
+  flex: 0 0 16px;
+  width: 16px;
+  min-width: 16px;
   height: auto;
   padding: 0;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--pytago-muted);
-  font: 700 13px/1.5 "Nunito Sans", Arial, sans-serif;
+  color: #66758a;
+  font: 700 15px/1.35 "Fredoka", "Nunito Sans", sans-serif;
   text-align: left;
 }
 
