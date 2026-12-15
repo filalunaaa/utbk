@@ -117,7 +117,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <script src="/js/graph-builder.js?v=20261214-fullscreen-free-ink-01"></script>
 
 
-<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-axis-step-line-03">
+<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-axis-curve-flow-04">
 
 <style id="pytago-welcome-full-width-sheet-final">
 /* Full-width question sheet; responsive behavior lives in the welcome stylesheet. */
@@ -193,10 +193,12 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
           </div>
           <span class="wl-axis-track" aria-hidden="true">
             <svg class="wl-axis-rule-art" viewBox="0 0 1200 82" preserveAspectRatio="none" focusable="false">
-              <path class="wl-axis-rule-path" d="M 88 80 H 420 L 444 58 H 1110"/>
-              <path class="wl-axis-rule-slash" d="M 1124 63 L 1142 34 H 1157 L 1139 63 Z"/>
-              <path class="wl-axis-rule-slash" d="M 1152 63 L 1170 34 H 1185 L 1167 63 Z"/>
-              <path class="wl-axis-rule-slash" d="M 1180 63 L 1198 34 H 1213 L 1195 63 Z"/>
+              <path class="wl-axis-rule-path" d="M 92 78 H 356 C 380 78 383 54 405 50 C 420 47 432 52 452 52 H 1086"/>
+              <path class="wl-axis-rule-curve" d="M 356 78 C 380 78 383 54 405 50 C 420 47 432 52 452 52"/>
+              <circle class="wl-axis-rule-node" cx="452" cy="52" r="3.5"/>
+              <path class="wl-axis-rule-slash" d="M 1098 62 L 1116 37 H 1131 L 1113 62 Z"/>
+              <path class="wl-axis-rule-slash" d="M 1126 62 L 1148 28 H 1163 L 1141 62 Z"/>
+              <path class="wl-axis-rule-slash" d="M 1154 62 L 1180 19 H 1195 L 1169 62 Z"/>
             </svg>
           </span>
           <div class="wl-preview-context" aria-label="Informasi soal" hidden>
@@ -209,7 +211,6 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
         <div class="wl-preview-body">
           <div class="wl-question-column">
             <div class="wl-question-head">
-              <p class="wl-column-label">Pertanyaan</p>
               <button type="button" class="wl-preview-random" id="wl-preview-random" disabled>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 4.5v4h-4M4.5 15.5v-4h4M15 8a5.5 5.5 0 0 0-9.4-2L4.5 7M5 12a5.5 5.5 0 0 0 9.4 2l1.1-1"/></svg>
                 Soal lain
