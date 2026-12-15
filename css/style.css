@@ -9109,6 +9109,8 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
   border-radius: 50%;
   background: var(--ob-user-accent);
 }
+#onboarding.ob-username-active #ob-username-preview-dot.ok { background: var(--ob-user-success); }
+#onboarding.ob-username-active #ob-username-preview-dot.salah { background: var(--ob-user-error); }
 #onboarding.ob-username-active .ob-username-form {
   grid-column: 2 !important;
   grid-row: 1 !important;
