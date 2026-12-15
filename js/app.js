@@ -6599,12 +6599,11 @@ async function aksiAkun(aksi) {
       simpanSesiDariRespon(j, email);
     } else if (aksi === 'daftar') {
       const nama = fullnameInput ? fullnameInput.value.trim() : '';
-      if (nama.length < 2) return pesanAkun('Masukkan nama minimal 2 karakter.');
-      const j = await authReq('signup', {
-        email,
-        password: pass,
-        data: { full_name: nama }
-      });
+      const dariHalamanMasuk = document.documentElement.classList.contains('welcome-on');
+      if (dariHalamanMasuk && nama.length < 2) return pesanAkun('Masukkan nama minimal 2 karakter.');
+      const payload = { email, password: pass };
+      if (nama) payload.data = { full_name: nama };
+      const j = await authReq('signup', payload);
       if (!j.access_token) {
         if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Akun berhasil didaftarkan. Periksa email untuk konfirmasi, lalu masuk.', 'success');
         else pesanAkun('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.');
