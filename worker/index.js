@@ -28,7 +28,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "5cfddc0c0f5f23b463cd14a3c41aafd06b901de9";
+const FRONTEND_COMMIT = "b5c88fa223d15796d247777512e640f5aee61dac";
 const FRONTEND_BUILD = "welcome-preview-reference-alignment-20261215-02";
 
 const REPO_STATIC_TYPES = {
