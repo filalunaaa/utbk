@@ -185,14 +185,6 @@
       label.htmlFor = "wl-preview-answer-field";
       label.textContent = "Jawabanmu";
 
-      const control = document.createElement("div");
-      control.className = "wl-preview-answer-control";
-
-      const prefix = document.createElement("span");
-      prefix.className = "wl-preview-answer-prefix";
-      prefix.setAttribute("aria-hidden", "true");
-      prefix.textContent = "n =";
-
       const input = document.createElement("input");
       input.className = "wl-preview-input";
       input.id = "wl-preview-answer-field";
@@ -201,7 +193,7 @@
       input.step = "1";
       input.inputMode = "numeric";
       input.autocomplete = "off";
-      input.placeholder = "0";
+      input.value = "";
       input.setAttribute("aria-label", "Jawaban bilangan cacah");
       input.setAttribute("aria-describedby", "wl-preview-answer-help");
 
@@ -210,8 +202,7 @@
       hint.id = "wl-preview-answer-help";
       hint.textContent = "Bilangan cacah: 0, 1, 2, 3, dan seterusnya.";
 
-      control.append(prefix, input);
-      answer.append(label, control, hint);
+      answer.append(label, input, hint);
       optionsNode.appendChild(answer);
       input.addEventListener("keydown", (event) => {
         if (event.key === "Enter") checkAnswer();
