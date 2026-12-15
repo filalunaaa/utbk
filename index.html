@@ -33,7 +33,8 @@
     (!(status==='mahasiswa'||status==='alumni')||(p.perguruanTinggiNpsn&&p.programStudiId)));
   var belumSelesai=!!((a||b)&&!selesai&&!profilLengkap);
   var welcomePernahDilihat=!!(L.getItem('nalarine_welcome_seen')||L.getItem('Nalarine_welcome_seen'));
-  var tampil=(sessionStorage.getItem('pytago_google_login_pending')==='1'||
+  var perluLoginSetelahDaftar=L.getItem('utbk_signup_needs_login')==='1';
+  var tampil=(sessionStorage.getItem('pytago_google_login_pending')==='1'||perluLoginSetelahDaftar||
     (!belumSelesai&&!welcomePernahDilihat&&!L.getItem('utbk_sesi')&&!L.getItem('utbk_profil')));
   if(tampil&&!/access_token=|error_description=|^#\/u\//.test(location.hash))
     document.documentElement.classList.add('welcome-on');
