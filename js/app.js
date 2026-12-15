@@ -6456,6 +6456,7 @@ function pesanProfil(teks) {
   p.className = 'pesan err';
 }
 function pesanAkun(teks) {
+  if (window.tampilkanFeedbackAuth && window.tampilkanFeedbackAuth(teks, 'error')) return;
   const p = $('pesan-akun');
   if (p) { p.textContent = teks; p.className = 'pesan err'; }
   else alert(teks);
@@ -6535,7 +6536,7 @@ async function tanganiRedirectOAuth() {
   const q = new URLSearchParams(h.slice(1));
   history.replaceState(null, '', location.pathname + location.search); // hapus token dari alamat
   if (q.get('error_description')) {
-    alert('Masuk dengan Google gagal: ' + q.get('error_description'));
+    pesanAkun('Masuk dengan Google gagal: ' + q.get('error_description'));
     return false;
   }
   const at = q.get('access_token');
@@ -6548,7 +6549,7 @@ async function tanganiRedirectOAuth() {
     try { sessionStorage.removeItem('pytago_google_login_pending'); } catch (e) {}
     return true;
   } catch (e) {
-    alert('Masuk dengan Google gagal: ' + e.message);
+    pesanAkun('Masuk dengan Google gagal: ' + e.message);
     return false;
   }
 }
@@ -6556,7 +6557,7 @@ async function aksiAkun(aksi) {
   if (aksi === 'google') return masukGoogle();
   if (aksi === 'keluar') {
     const s = AkunApp.sesi();
-    // kirim dulu perubahan yang belum tersimpan ke akun, supaya tidak hilang saat data lokal dibersihkan
+    // Kirim perubahan yang belum tersimpan sebelum data lokal dibersihkan.
     try { if (s) { await sinkron(); await pushProfil(); } } catch (e) {}
     try { if (s) await authReq('logout', {}, s.access_token); } catch (e) {}
     AkunApp.hapus();
@@ -6572,21 +6573,55 @@ async function aksiAkun(aksi) {
     if (window.tampilWelcome) window.tampilWelcome();
     return;
   }
-  const email = ($('ak-email') ? $('ak-email').value : '').trim();
-  const pass = $('ak-pass') ? $('ak-pass').value : '';
-  if (!email || !pass) return pesanAkun('Isi email dan kata sandi dulu.');
+
+  const emailInput = $('input-email') || $('ak-email');
+  const passwordInput = $('input-password') || $('ak-pass');
+  const fullnameInput = $('input-fullname');
+  const email = emailInput ? emailInput.value.trim() : '';
+  const pass = passwordInput ? passwordInput.value : '';
+
+  if (aksi === 'lupa') {
+    if (!email) return pesanAkun('Isi email terlebih dahulu untuk menerima tautan atur ulang sandi.');
+    try {
+      await authReq('recover', { email });
+      if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Tautan untuk mengatur ulang kata sandi telah dikirim ke ' + email + '.', 'success');
+      else pesanAkun('Tautan atur ulang kata sandi telah dikirim.');
+    } catch (e) {
+      pesanAkun(e.message || 'Tautan atur ulang kata sandi belum dapat dikirim.');
+    }
+    return;
+  }
+
+  if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
   try {
     if (aksi === 'masuk') {
       const j = await authReq('token?grant_type=password', { email, password: pass });
       simpanSesiDariRespon(j, email);
-    } else {
-      const j = await authReq('signup', { email, password: pass });
-      if (!j.access_token) return pesanAkun('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.');
+    } else if (aksi === 'daftar') {
+      const nama = fullnameInput ? fullnameInput.value.trim() : '';
+      if (nama.length < 2) return pesanAkun('Masukkan nama minimal 2 karakter.');
+      const j = await authReq('signup', {
+        email,
+        password: pass,
+        data: { full_name: nama }
+      });
+      if (!j.access_token) {
+        if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Akun berhasil didaftarkan. Periksa email untuk konfirmasi, lalu masuk.', 'success');
+        else pesanAkun('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.');
+        return;
+      }
       simpanSesiDariRespon(j, email);
+    } else {
+      return;
     }
+
     await mulaiSesi();
     renderProfil(false);
     renderSalam();
+    if (document.documentElement.classList.contains('welcome-on') && window.tutupWelcome) {
+      window.tutupWelcome();
+      if (aksi === 'daftar' && window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(true);
+    }
   } catch (e) {
     let pesan = e.message;
     if (/Invalid login/i.test(pesan)) pesan = 'Email atau kata sandi salah.';
@@ -6700,26 +6735,197 @@ segarkanSoalBawaan();
   pulihkanSesiAktif();
   if (baruMasuk) { renderProfil(false); renderSalam(); }
   terapkanAksesTamu();
+  if (AkunApp.sesi() && document.documentElement.classList.contains('welcome-on') && window.tutupWelcome) {
+    try { sessionStorage.removeItem('pytago_google_login_pending'); } catch (e) {}
+    window.tutupWelcome();
+  }
   if (!AkunApp.sesi() && !document.documentElement.classList.contains('welcome-on')) tampil('setup');
 })();
 // Welcome page: pintu masuk bagi pengunjung baru
-(function(){
-  var w=$('welcome');if(!w)return;
-  var root=document.documentElement;
-  function lain(fn){Array.prototype.forEach.call(document.body.children,function(el){if(el!==w&&el.tagName!=='SCRIPT')fn(el)})}
-  if(root.classList.contains('welcome-on')){lain(function(el){el.inert=true})}
-  function tutup(){try{localStorage.setItem('nalarine_welcome_seen','1');localStorage.removeItem('Nalarine_welcome_seen')}catch(e){}root.classList.remove('welcome-on');lain(function(el){el.inert=false});window.scrollTo(0,0)}
-  function keAkun(bukaEmail){
-    tutup();renderProfil(!ProfilApp.ambil());tampil('profil');
-    setTimeout(function(){var a=document.querySelector('#kartu-profil .akun-box');if(!a)return;var d=a.querySelector('.opsi-email');if(d&&bukaEmail)d.open=true;a.scrollIntoView({behavior:'smooth',block:'center'})},60);
+(function () {
+  const screen = $('welcome');
+  if (!screen) return;
+  const root = document.documentElement;
+  const byId = (id) => document.getElementById(id);
+  const feedback = byId('form-feedback');
+  const form = byId('pytago-auth-form');
+  const nameGroup = byId('register-name-group');
+  const nameInput = byId('input-fullname');
+  const emailInput = byId('input-email');
+  const passwordInput = byId('input-password');
+  const submitButton = byId('btn-submit-auth');
+  const googleButton = byId('btn-google-auth');
+  let mode = 'masuk';
+
+  function setFeedback(message, tone) {
+    if (!feedback || !root.classList.contains('welcome-on')) return false;
+    feedback.textContent = String(message || '');
+    feedback.dataset.tone = tone || 'neutral';
+    feedback.hidden = !message;
+    return true;
   }
-  // Dipanggil setelah keluar akun: kembali ke halaman Welcome
-  window.tampilWelcome=function(){try{localStorage.removeItem('nalarine_welcome_seen');localStorage.removeItem('Nalarine_welcome_seen')}catch(e){}root.classList.add('welcome-on');lain(function(el){el.inert=true});w.scrollTop=0};
-  $('wl-mulai').addEventListener('click',function(){   tutup();   window.mulaiOnboardingPublik(true); });
-  $('wl-masuk').addEventListener('click',function(){try{sessionStorage.setItem('pytago_google_login_pending','1')}catch(e){}aksiAkun('google')});
-  $('wl-lokal').addEventListener('click',function(){tutup();terapkanAksesTamu();tampil('setup')});
-  // Kalau ternyata sudah ada sesi (mis. kembali dari login Google), halaman ini tidak perlu tampil
-  window.addEventListener('hashchange',function(){if(root.classList.contains('welcome-on')&&AkunApp.sesi())tutup()});
+  window.tampilkanFeedbackAuth = setFeedback;
+
+  function clearFieldError(input, messageNode) {
+    if (!input || !messageNode) return;
+    input.removeAttribute('aria-invalid');
+    messageNode.textContent = '';
+    messageNode.hidden = true;
+  }
+  function setFieldError(input, messageNode, message) {
+    if (!input || !messageNode) return;
+    input.setAttribute('aria-invalid', 'true');
+    messageNode.textContent = message;
+    messageNode.hidden = false;
+  }
+  function clearErrors() {
+    clearFieldError(nameInput, byId('error-fullname'));
+    clearFieldError(emailInput, byId('error-email'));
+    clearFieldError(passwordInput, byId('error-password'));
+  }
+  function clearFeedback() {
+    if (feedback) { feedback.hidden = true; feedback.textContent = ''; feedback.removeAttribute('data-tone'); }
+    clearErrors();
+  }
+  function closeScreen() {
+    try {
+      localStorage.setItem('nalarine_welcome_seen', '1');
+      localStorage.removeItem('Nalarine_welcome_seen');
+      sessionStorage.removeItem('pytago_google_login_pending');
+    } catch (e) {}
+    root.classList.remove('welcome-on');
+    Array.prototype.forEach.call(document.body.children, function (element) {
+      if (element !== screen && element.tagName !== 'SCRIPT') element.inert = false;
+    });
+    window.scrollTo(0, 0);
+  }
+  window.tutupWelcome = closeScreen;
+  function updateMode() {
+    const isLogin = mode === 'masuk';
+    clearFeedback();
+    byId('auth-title').innerHTML = isLogin ? 'Masuk ke pytago.id<span>.</span>' : 'Buat akun pytago.id<span>.</span>';
+    byId('auth-subtitle').textContent = isLogin
+      ? 'Lanjutkan latihan UTBK dan pantau perkembangan skormu.'
+      : 'Mulai latihan soal terukur dan simpan riwayat tryoutmu.';
+    byId('google-btn-label').textContent = isLogin ? 'Lanjutkan dengan Google' : 'Daftar dengan Google';
+    nameGroup.hidden = isLogin;
+    byId('btn-forgot-password').hidden = !isLogin;
+    passwordInput.autocomplete = isLogin ? 'current-password' : 'new-password';
+    submitButton.textContent = isLogin ? 'Masuk' : 'Buat akun';
+    byId('toggle-prompt-text').textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
+    byId('btn-switch-mode').textContent = isLogin ? 'Buat akun baru' : 'Masuk';
+    if (!isLogin) byId('input-fullname').required = true;
+    else byId('input-fullname').required = false;
+  }
+
+  byId('btn-switch-mode').addEventListener('click', function () {
+    mode = mode === 'masuk' ? 'daftar' : 'masuk';
+    updateMode();
+  });
+  byId('btn-toggle-password').addEventListener('click', function () {
+    const show = passwordInput.type === 'password';
+    passwordInput.type = show ? 'text' : 'password';
+    this.setAttribute('aria-pressed', String(show));
+    this.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    byId('icon-eye-open').style.display = show ? 'none' : 'block';
+    byId('icon-eye-closed').style.display = show ? 'block' : 'none';
+  });
+  [nameInput, emailInput, passwordInput].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener('input', function () {
+      const errorId = input === nameInput ? 'error-fullname' : input === emailInput ? 'error-email' : 'error-password';
+      clearFieldError(input, byId(errorId));
+    });
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    clearFeedback();
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    let valid = true;
+    if (mode === 'daftar' && name.length < 2) {
+      setFieldError(nameInput, byId('error-fullname'), 'Masukkan nama minimal 2 karakter.');
+      valid = false;
+    }
+    if (!email) {
+      setFieldError(emailInput, byId('error-email'), 'Email wajib diisi.');
+      valid = false;
+    } else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      setFieldError(emailInput, byId('error-email'), 'Format email belum valid.');
+      valid = false;
+    }
+    if (!password || password.length < 6) {
+      setFieldError(passwordInput, byId('error-password'), 'Kata sandi minimal 6 karakter.');
+      valid = false;
+    }
+    if (!valid) return;
+
+    submitButton.disabled = true;
+    submitButton.textContent = mode === 'masuk' ? 'Memproses…' : 'Membuat akun…';
+    try {
+      await aksiAkun(mode === 'masuk' ? 'masuk' : 'daftar');
+    } finally {
+      if (root.classList.contains('welcome-on')) {
+        submitButton.disabled = false;
+        submitButton.textContent = mode === 'masuk' ? 'Masuk' : 'Buat akun';
+      }
+    }
+  });
+
+  googleButton.addEventListener('click', function () {
+    clearFeedback();
+    try { sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
+    googleButton.disabled = true;
+    byId('google-btn-label').textContent = 'Menghubungkan ke Google…';
+    aksiAkun('google');
+  });
+  byId('btn-forgot-password').addEventListener('click', function () {
+    clearErrors();
+    const email = emailInput.value.trim();
+    if (!email) {
+      setFieldError(emailInput, byId('error-email'), 'Isi email dulu untuk menerima tautan atur ulang sandi.');
+      emailInput.focus();
+      return;
+    }
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      setFieldError(emailInput, byId('error-email'), 'Format email belum valid.');
+      emailInput.focus();
+      return;
+    }
+    aksiAkun('lupa');
+  });
+  byId('btn-guest-mode').addEventListener('click', function () {
+    clearFeedback();
+    closeScreen();
+    terapkanAksesTamu();
+    tampil('setup');
+  });
+  byId('btn-help').addEventListener('click', function () {
+    setFeedback('Gunakan email yang terdaftar atau pilih Lanjutkan dengan Google untuk masuk.', 'neutral');
+  });
+
+  window.tampilWelcome = function () {
+    try { localStorage.removeItem('nalarine_welcome_seen'); localStorage.removeItem('Nalarine_welcome_seen'); }
+    catch (e) {}
+    root.classList.add('welcome-on');
+    Array.prototype.forEach.call(document.body.children, function (element) {
+      if (element !== screen && element.tagName !== 'SCRIPT') element.inert = true;
+    });
+    screen.scrollTop = 0;
+    updateMode();
+    googleButton.disabled = false;
+  };
+
+  if (root.classList.contains('welcome-on')) {
+    Array.prototype.forEach.call(document.body.children, function (element) {
+      if (element !== screen && element.tagName !== 'SCRIPT') element.inert = true;
+    });
+  }
+  window.addEventListener('hashchange', function () {
+    if (root.classList.contains('welcome-on') && AkunApp.sesi()) closeScreen();
+  });
 })();
 // Onboarding NARO: pengguna yang baru mendaftar berkenalan dulu sebelum masuk ke dashboard.
 // 12 pertanyaan, masing-masing di layar tersendiri, lalu satu layar penutup. Memakai sistem profil yang sudah ada
