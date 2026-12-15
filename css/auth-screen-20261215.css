@@ -440,3 +440,16 @@ html.welcome-on #welcome.auth-screen #auth-subtitle,
 @media(max-width:520px) {
   #welcome .auth-brand-image { width:148px; height:34px; flex-basis:148px; }
 }
+
+
+/* Form fields use the same dark ink outline as the rest of the product. */
+#welcome .auth-field input{
+ border:1.5px solid #18181B!important;border-radius:8px!important;
+ box-shadow:none!important;
+}
+#welcome .auth-field input:focus{
+ border:2px solid #18181B!important;
+ outline:2px solid transparent!important;
+ box-shadow:0 0 0 2px rgba(24,24,27,.12)!important;
+}
+#welcome .auth-field input[aria-invalid="true"]{border-color:var(--auth-error)!important}
