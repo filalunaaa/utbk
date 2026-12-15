@@ -71,7 +71,9 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding #detail-caption{margin:0;color:var(--ob-ink);font-size:12px;font-weight:500;line-height:1.45}
 #onboarding #detail-subnote{margin:3px 0 0;color:var(--ob-muted);font-size:11px;line-height:1.45}
 #onboarding .ob-education-tracks{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex:0 0 auto}
-#onboarding .ob-education-track{display:inline-flex;min-height:24px;align-items:center;padding:4px 9px;border:1px solid var(--ob-hairline);border-radius:999px;color:var(--ob-muted);background:#fff;font-size:10px;font-weight:500;white-space:nowrap}
+#onboarding .ob-education-track{display:inline-flex;min-height:24px;align-items:center;padding:4px 9px;border:1px solid var(--ob-hairline);border-radius:999px;color:var(--ob-muted);background:#fff;font-size:10px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+#onboarding .ob-education-track:hover{background:var(--ob-hover)}
+#onboarding .ob-education-track[aria-pressed="true"]{border-color:#D8D4CC;color:var(--ob-ink);background:var(--ob-hover);font-weight:600}
 #onboarding .ob-education-status{min-height:18px;margin:12px 0 0;color:var(--ob-muted);font-size:11px;font-weight:500}
 #onboarding .ob-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #onboarding .ob-opsi{position:relative;display:block}
