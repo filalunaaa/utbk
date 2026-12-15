@@ -604,18 +604,15 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-preview-option-text p { margin: 0; }
 
 /* Pytago answer rail: a ruled mathematics-workbook line, not a boxed input. */
+/* Pytago answer rail: focused, open, and free from instructional clutter. */
 #welcome .wl-preview-answer {
   position: relative;
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: 148px minmax(0, 1fr);
-  grid-template-rows: minmax(24px, auto) minmax(24px, auto);
-  grid-template-areas:
-    "label field"
-    "hint field";
+  grid-template-columns: 176px minmax(0, 1fr);
+  grid-template-areas: "label field";
   align-items: center;
   column-gap: 24px;
-  row-gap: 2px;
   width: 100%;
   min-width: 0;
   min-height: 68px;
@@ -626,31 +623,20 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-preview-answer-label {
   grid-area: label;
-  align-self: end;
   color: var(--pytago-ink);
   font: 700 14px/19px "Nunito Sans", Arial, sans-serif;
 }
 
-#welcome .wl-preview-answer-label::before {
-  content: "";
-  display: block;
-  width: 20px;
-  height: 3px;
-  margin: 0 0 7px;
-  background: var(--pytago-blue);
-}
-
 #welcome .wl-preview-input {
   grid-area: field;
-  align-self: stretch;
   box-sizing: border-box;
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 68px;
-  padding: 0 14px 0 18px;
+  min-height: 64px;
+  padding: 0 14px 0 12px;
   border: 0 !important;
-  border-bottom: 2px solid #cbd7e5 !important;
+  border-bottom: 1px solid #cbd7e5 !important;
   border-radius: 0 !important;
   outline: 0 !important;
   background: transparent !important;
@@ -682,10 +668,11 @@ html.welcome-on body { overflow: hidden; }
   content: "";
   position: absolute;
   bottom: 0;
-  left: 172px;
-  width: 28px;
+  left: 200px;
+  width: 32px;
   height: 3px;
   background: var(--pytago-blue);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
   transition: width 140ms ease;
   pointer-events: none;
 }
@@ -703,43 +690,24 @@ html.welcome-on body { overflow: hidden; }
   -webkit-appearance: none;
 }
 
-#welcome .wl-preview-answer-hint {
-  grid-area: hint;
-  align-self: start;
-  max-width: 148px;
-  margin: 0;
-  color: var(--pytago-muted);
-  font: 600 11px/16px "Nunito Sans", Arial, sans-serif;
-}
-
 @media (max-width: 680px) {
   #welcome .wl-preview-answer {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(58px, auto) auto;
     grid-template-areas:
       "label"
-      "field"
-      "hint";
+      "field";
     row-gap: 4px;
     min-height: 0;
     padding-bottom: 5px;
   }
 
-  #welcome .wl-preview-answer-label::before {
-    margin-bottom: 5px;
-  }
-
   #welcome .wl-preview-input {
-    min-height: 58px;
+    min-height: 56px;
     padding-left: 8px;
   }
 
   #welcome .wl-preview-answer::after {
     left: 0;
-  }
-
-  #welcome .wl-preview-answer-hint {
-    max-width: none;
   }
 }
 
@@ -1109,4 +1077,182 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-preview-option-letter {
   font-family: "Nunito Sans", Arial, sans-serif;
   font-weight: 800;
+}
+
+
+/* Pytago rule — a mathematical axis interrupted by a slanted cobalt cut.
+   Reused only at meaningful section boundaries to give the welcome page one signature. */
+#welcome .wl-topbar {
+  position: relative;
+  border-bottom: 0 !important;
+}
+
+#welcome .wl-topbar::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: #e4eaf1;
+}
+
+#welcome .wl-topbar::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 36px;
+  height: 3px;
+  background: var(--pytago-blue);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+
+#welcome .wl-intro-title::after {
+  width: 52px;
+  height: 4px;
+  margin-top: 22px;
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+}
+
+#welcome .wl-cta {
+  align-items: center;
+}
+
+#welcome .wl-cta-arrow {
+  align-self: center;
+  position: relative;
+  top: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  vertical-align: middle;
+  transform: translateY(1px);
+}
+
+#welcome .wl-cta:hover .wl-cta-arrow {
+  transform: translate(3px, 1px);
+}
+
+#welcome .wl-playground {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  padding-top: 30px;
+  padding-bottom: 18px;
+}
+
+#welcome .wl-playground::before {
+  top: 0;
+  right: 0;
+  left: 0;
+  width: auto;
+  height: 1px;
+  background: #e4eaf1;
+}
+
+#welcome .wl-playground::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 52px;
+  height: 3px;
+  background: var(--pytago-blue);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+  pointer-events: none;
+}
+
+#welcome .wl-playground-head {
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 20px;
+}
+
+#welcome .wl-playground-head::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: #e8edf2;
+}
+
+#welcome .wl-playground-head::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 28px;
+  height: 3px;
+  background: var(--pytago-ink);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+}
+
+#welcome .wl-answer-column {
+  position: relative;
+  border-top: 0 !important;
+  padding-top: 24px;
+}
+
+#welcome .wl-answer-column::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e8edf2;
+}
+
+#welcome .wl-answer-column::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 34px;
+  height: 3px;
+  background: var(--pytago-blue);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+
+#welcome .wl-preview-explanation {
+  position: relative;
+  border-top: 0;
+  padding-top: 19px;
+}
+
+#welcome .wl-preview-explanation::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e8edf2;
+}
+
+#welcome .wl-preview-explanation::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 24px;
+  height: 3px;
+  background: var(--pytago-blue);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+
+@media (max-width: 860px) {
+  #welcome .wl-playground { padding-top: 26px; }
+}
+
+@media (max-width: 680px) {
+  #welcome .wl-playground { padding-top: 22px; }
+  #welcome .wl-playground-head { padding-bottom: 16px; }
+  #welcome .wl-answer-column { padding-top: 18px; }
 }
