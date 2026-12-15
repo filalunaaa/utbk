@@ -6978,6 +6978,7 @@ segarkanSoalBawaan();
     terbuka = false; memuat = false; clearTimeout(jedaMuat);
     root.classList.remove('ob-on');
     OB.classList.remove('ob-username-active', 'ob-onboarding-modern');
+    bersihkanPemilih();
     OB.innerHTML = '';
   }
   // Menjaga fokus keyboard tetap di dalam onboarding selama terbuka
@@ -7118,6 +7119,7 @@ segarkanSoalBawaan();
     input.removeAttribute('list');
     input.setAttribute('role', 'combobox');
     input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-haspopup', 'listbox');
     input.setAttribute('aria-expanded', 'false');
 
     const wrap = document.createElement('div');
