@@ -6553,6 +6553,8 @@ async function tanganiRedirectOAuth() {
     return false;
   }
 }
+let kataSandiPendaftaran = '';
+let pendaftaranSedangBerjalan = false;
 async function aksiAkun(aksi) {
   if (aksi === 'google') return masukGoogle();
   if (aksi === 'keluar') {
@@ -6593,6 +6595,16 @@ async function aksiAkun(aksi) {
     return;
   }
 
+  if (aksi === 'daftar' && dariHalamanMasuk) {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return pesanAkun('Masukkan alamat email yang valid.');
+    if (pass.length < 6) return pesanAkun('Kata sandi minimal 6 karakter.');
+    try { localStorage.setItem('utbk_signup_email_pending', email); } catch (e) {}
+    kataSandiPendaftaran = pass;
+    if (fullnameInput && fullnameInput.value.trim()) ProfilApp.simpan({ ...(ProfilApp.ambil() || {}), nama: fullnameInput.value.trim() });
+    if (window.tutupWelcome) window.tutupWelcome();
+    if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(true);
+    return;
+  }
   if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
   try {
     if (aksi === 'masuk') {
@@ -6619,7 +6631,7 @@ async function aksiAkun(aksi) {
     renderSalam();
     if (document.documentElement.classList.contains('welcome-on') && window.tutupWelcome) {
       window.tutupWelcome();
-      if (aksi === 'daftar' && window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(true);
+      if (aksi === 'masuk' && window.adaProgresOnboarding && window.adaProgresOnboarding() && window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(false);
     }
   } catch (e) {
     let pesan = e.message;
@@ -6968,7 +6980,27 @@ segarkanSoalBawaan();
   let tahap = 0, sibuk = false, terbuka = false, memuat = false, jedaMuat = null, timerUser = null, timerMemuat = [];
   const root = document.documentElement;
   const ambilProfil = () => Object.assign({}, DEF, ProfilApp.ambil() || {});
-  const hariIni = () => new Date().toISOString().slice(0, 10);
+  const hariIni = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  let bulanKalender = null;
+  const formatTanggalLokal = (iso) => { if (!iso) return ''; const [y,m,d] = iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); };
+  function isiKalender(terpilih) {
+    const [sy,sm] = String(terpilih || '').split('-').map(Number);
+    if (!bulanKalender) bulanKalender = terpilih ? new Date(sy,sm-1,1) : new Date();
+    const tahunIni = Number(hariIni().slice(0,4));
+    const bulan = bulanKalender.getMonth(), tahun = bulanKalender.getFullYear();
+    const offset = (new Date(tahun,bulan,1).getDay()+6)%7;
+    const jumlah = new Date(tahun,bulan+1,0).getDate();
+    const bulanNama = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const tahunOptions = Array.from({length:tahunIni-1899},(_,i)=>tahunIni-i).map(y=>`<option value="${y}" ${y===tahun?'selected':''}>${y}</option>`).join('');
+    const bulanOptions = bulanNama.map((n,i)=>`<option value="${i}" ${i===bulan?'selected':''}>${n}</option>`).join('');
+    const hari = Array.from({length:offset},()=>'<span class="ob-calendar-empty" aria-hidden="true"></span>');
+    for(let d=1;d<=jumlah;d++){
+      const iso=`${tahun}-${String(bulan+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const nonaktif=iso>hariIni(), aktif=iso===terpilih;
+      hari.push(`<button type="button" class="ob-calendar-day${aktif?' is-selected':''}" data-ob-date="${iso}" ${nonaktif?'disabled':''} aria-pressed="${aktif?'true':'false'}">${d}</button>`);
+    }
+    return `<div class="ob-calendar-head"><label class="ob-calendar-select"><span class="sr-only">Bulan</span><select id="ob-kalender-bulan">${bulanOptions}</select></label><label class="ob-calendar-select tahun"><span class="sr-only">Tahun</span><select id="ob-kalender-tahun">${tahunOptions}</select></label></div><div class="ob-calendar-weekdays"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="ob-calendar-grid">${hari.join('')}</div>`;
+  }
 
   function buka() { terbuka = true; root.classList.add('ob-on'); }
   function bersihkanAnimasiMemuat() {
@@ -7114,15 +7146,14 @@ segarkanSoalBawaan();
         form: `<div class="ob-f">${lab('ob-in', 'Target PTN', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(draf.ptn)}" list="ob-ptn" autocomplete="off"><datalist id="ob-ptn"></datalist></div>` };
       case 8: return { teks: bubble('Kalau begitu, program studi apa yang ingin kamu perjuangkan?'), tombol: 'Lanjut',
         form: (draf.ptn ? `<div class="ob-ptn-context"><span>Target PTN</span><strong>${esc(draf.ptn)}</strong></div>` : '') + `<div class="ob-f">${lab('ob-in', 'Program studi tujuan', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Pilih program studi dari daftar" value="${esc(draf.prodi)}" list="ob-prodi" autocomplete="off"><datalist id="ob-prodi"></datalist></div>` };
-      case 9: return { teks: bubble('Sekarang, boleh tahu tanggal lahirmu?'), tombol: 'Lanjut',
-        form: `<div class="ob-f">${lab('ob-in', 'Tanggal lahir', false, true)}<input class="ob-input" type="date" id="ob-in" max="${hariIni()}" value="${esc(p.tanggalLahir)}"></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` };
+      case 9: { bulanKalender = p.tanggalLahir ? new Date(Number(p.tanggalLahir.slice(0,4)),Number(p.tanggalLahir.slice(5,7))-1,1) : new Date(); return { teks: bubble('Sekarang, boleh tahu tanggal lahirmu?'), tombol: 'Lanjut',
+        form: `<div class="ob-f"><label for="ob-date-display">Tanggal lahir <em class="ob-opt">opsional</em></label><div class="ob-date-control"><input class="ob-input ob-date-display" id="ob-date-display" type="text" value="${esc(formatTanggalLokal(p.tanggalLahir))}" placeholder="Pilih tanggal lahir" readonly aria-haspopup="dialog" aria-controls="ob-calendar"><input id="ob-in" type="hidden" value="${esc(p.tanggalLahir)}"><button type="button" class="ob-date-trigger" data-ob-calendar-toggle aria-label="Buka kalender" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg></button></div><div class="ob-calendar" id="ob-calendar" role="dialog" aria-label="Pilih tanggal lahir" hidden>${isiKalender(p.tanggalLahir)}</div></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` }; }
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
         form: teksIn('Kota domisili', { wajib: false }, 'Contoh: Dagestan', p.kota, 40, 'autocomplete="address-level2" ') };
-      case 11: return { teks: bubble('Hampir selesai! Sekarang atur informasi mana yang boleh dilihat orang lain.'), tombol: 'Simpan dan selesai',
-        form: `<label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
+      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: 'Buat Akun',
+        form: `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div><label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
         <div class="ob-f" id="ob-wadah-user" ${p.publik && !p.username ? '' : 'hidden'}><label for="ob-username2">Username untuk link publik</label><input class="ob-input" id="ob-username2" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="huruf kecil, angka, atau _ (3-20 karakter)" value="${esc(p.username)}"></div>
-        <label class="ob-switch"><input type="checkbox" id="ob-statistik" ${p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Akurasi dan topik latihanmu ikut terlihat, hanya jika profil publik aktif.</small></span></label>
-        <p class="ob-catatan">Kedua pengaturan ini bisa kamu ubah kapan saja di halaman Profil.</p>` };
+        <label class="ob-switch"><input type="checkbox" id="ob-statistik" ${p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Akurasi dan topik latihanmu ikut terlihat, hanya jika profil publik aktif.</small></span></label><p class="ob-catatan">Akun baru hanya dibuat setelah kamu menekan tombol Buat Akun.</p>` }; }
       default: return { teks: bubble('Profilmu sudah siap.', 'Sekarang saatnya mulai berlatih di Pytago.'), form: '', tombol: 'Mulai Belajar', selesai: true };
     }
   }
@@ -7372,14 +7403,37 @@ segarkanSoalBawaan();
             if (!u) { $('ob-wadah-user').hidden = false; return pesan('Isi username dulu supaya profil publik bisa dibuka.'); }
             if (!(await cekUsername(u))) return;
           }
-          await simpanProfil({ publik, tampilkanStatistik: stat, username: u });
+          const emailDaftar = $('ob-email-daftar') ? $('ob-email-daftar').value.trim() : '';
+          const sandiDaftar = $('ob-sandi-daftar') ? $('ob-sandi-daftar').value : '';
+          if (!emailDaftar || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDaftar)) return pesan('Masukkan email yang valid.');
+          if (!AkunApp.sesi() && sandiDaftar.length < 6) return pesan('Kata sandi minimal 6 karakter.');
+          ProfilApp.simpan({ ...ambilProfil(), publik, tampilkanStatistik: stat, username: u });
+          if (!AkunApp.sesi()) {
+            pendaftaranSedangBerjalan = true;
+            try {
+              const j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
+              if (!j.access_token) {
+                try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); } catch (e) {}
+                tutup();
+                if (window.tampilWelcome) window.tampilWelcome();
+                if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Akun berhasil dibuat. Periksa email untuk konfirmasi, lalu masuk. Draf profilmu tetap tersimpan.', 'success');
+                return;
+              }
+              simpanSesiDariRespon(j, emailDaftar);
+              await mulaiSesi();
+            } finally { pendaftaranSedangBerjalan = false; }
+          }
+          await pushProfil();
+          try { localStorage.removeItem('utbk_signup_email_pending'); } catch (e) {}
+          kataSandiPendaftaran = '';
           return await selesaiOnboarding();
         }
         default: // layar penutup: masuk ke dashboard
           tutup(); tampil('menu'); renderBeranda(); renderProfil(false); renderSalam();
       }
     } catch (e) {
-      gagalSimpan();
+      const m = String(e && e.message || '');
+      pesan(/already registered|already been registered/i.test(m) ? 'Email ini sudah terdaftar. Silakan masuk dengan email tersebut.' : (m || 'Pendaftaran belum berhasil. Coba lagi.'));
     } finally {
       sibuk = false;
       const t2 = $('ob-lanjut'); if (t2) t2.disabled = false;
@@ -7389,6 +7443,23 @@ segarkanSoalBawaan();
   OB.addEventListener('submit', (e) => { e.preventDefault(); lanjut(); });
   OB.addEventListener('click', async (e) => {
     const t = e.target;
+    if (t.closest('[data-ob-calendar-toggle]')) {
+      const calendar = $('ob-calendar'), trigger = OB.querySelector('[data-ob-calendar-toggle]');
+      if (calendar) { calendar.hidden = !calendar.hidden; if (trigger) trigger.setAttribute('aria-expanded', String(!calendar.hidden)); }
+      return;
+    }
+    const pilihTanggal = t.closest('[data-ob-date]');
+    if (pilihTanggal) {
+      const value = pilihTanggal.dataset.obDate;
+      const input = $('ob-in'), display = $('ob-date-display'), calendar = $('ob-calendar'), trigger = OB.querySelector('[data-ob-calendar-toggle]');
+      if (input) input.value = value;
+      if (display) display.value = formatTanggalLokal(value);
+      if (calendar) { calendar.hidden = true; calendar.innerHTML = isiKalender(value); }
+      if (trigger) trigger.setAttribute('aria-expanded','false');
+      return;
+    }
+    const t2 = t.closest('[data-ob-keluar]');
+    if (t2 && !AkunApp.sesi()) { tutup(); if (window.tampilWelcome) window.tampilWelcome(); return; }
     const jalur = t.closest('[data-education-track]');
     if (jalur && tahap === 4) {
       const status = jalur.dataset.educationTrack;
@@ -7418,6 +7489,11 @@ segarkanSoalBawaan();
     OB.querySelectorAll('[data-ob-av]').forEach((b) => b.classList.toggle('aktif', !!a && a.tipe === 'preset' && a.id === b.dataset.obAv));
   }
   OB.addEventListener('change', async (e) => {
+    if (e.target.id === 'ob-kalender-bulan' || e.target.id === 'ob-kalender-tahun') {
+      const bulan = $('ob-kalender-bulan'), tahun = $('ob-kalender-tahun');
+      if (bulan && tahun) { bulanKalender = new Date(Number(tahun.value), Number(bulan.value), 1); const c = $('ob-calendar'); if (c) c.innerHTML = isiKalender($('ob-in') ? $('ob-in').value : ''); }
+      return;
+    }
     if (tahap === 4 && e.target.name === 'ob-status') { perbaruiDetailJenjang(e.target.value); return; }
     if (tahap === 6 && e.target.name === 'ob-jur') {
       const summary = $('school-major-summary');
@@ -7462,7 +7538,7 @@ segarkanSoalBawaan();
 
   // Dipanggil di awal mulaiSesi: tahan tampilan dashboard sampai status onboarding jelas
   window.obMemuat = function () {
-    if (document.documentElement.classList.contains('welcome-on')) return;
+    if (pendaftaranSedangBerjalan || document.documentElement.classList.contains('welcome-on')) return;
     const s = st.ambil();
     if ((AkunApp.sesi() || /access_token=/.test(location.hash)) && !(s && s.selesai)) tampilMemuat();
   };
