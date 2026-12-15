@@ -2136,3 +2136,63 @@ html.welcome-on body { overflow: hidden; }
     transform: none !important;
   }
 }
+#welcome,
+:root[data-theme="dark"] #welcome,
+#welcome .wl-wrap,
+#welcome .wl-playground,
+#welcome .wl-playground-head,
+#welcome .wl-preview-body,
+#welcome .wl-question-column,
+#welcome .wl-answer-column {
+  background: #ffffff !important;
+  color: var(--pytago-text) !important;
+  box-shadow: none !important;
+}
+
+#welcome .wl-intro-action {
+  padding: 0 0 0 28px !important;
+  border: 0 !important;
+  border-left: 2px solid #dce5f2 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+#welcome .wl-eyebrow {
+  padding: 5px 12px 5px 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--pytago-ink) !important;
+}
+
+#welcome .wl-playground {
+  padding: 12px 0 24px !important;
+  border: 0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+}
+
+#welcome .wl-column-label {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--pytago-ink) !important;
+}
+
+#welcome .wl-cta {
+  min-height: 54px !important;
+  border-radius: 6px !important;
+}
+
+#welcome #wl-preview-options > button.wl-preview-option {
+  border-radius: 6px !important;
+}
+
+@media (max-width: 760px) {
+  #welcome .wl-intro-action {
+    padding: 16px 0 0 !important;
+    border-left: 0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+  }
+}
