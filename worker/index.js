@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "6ac32bc39b21cd992a9e1fce28184c1da80cd840";
-const FRONTEND_BUILD = "pytago-school-major-6ac32bc3";
+const FRONTEND_COMMIT = "0acea164ec628233ffee5220d344eee84125dc19";
+const FRONTEND_BUILD = "onboarding-logo-restored-01-0acea164";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
