@@ -625,33 +625,39 @@ html.welcome-on body { overflow: hidden; }
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid #cbd2da !important;
+  padding: 9px 12px 9px 10px;
+  border: 1px solid #a9c1e1 !important;
+  border-left: 3px solid var(--pytago-blue) !important;
   border-radius: 4px;
   outline: 0;
-  background: #fff !important;
+  background: #f9fbff !important;
   color: var(--pytago-text) !important;
   box-shadow: none !important;
   font: 600 15px/1.3 "Nunito Sans", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   appearance: textfield;
   -moz-appearance: textfield;
-  transition: border-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 #welcome .wl-preview-input:hover:not(:disabled) {
-  border-color: #aeb8c4 !important;
+  border-color: #789bc8 !important;
+  background: #f5f8fd !important;
 }
 
 #welcome .wl-preview-input:focus,
 #welcome .wl-preview-input:focus-visible {
-  border-color: #667487 !important;
-  outline: 1px solid #667487 !important;
-  outline-offset: 1px;
+  border-color: var(--pytago-ink) !important;
+  border-left-color: var(--pytago-blue) !important;
+  outline: 1px solid var(--pytago-ink) !important;
+  outline-offset: 2px;
+  background: #fff !important;
   box-shadow: none !important;
 }
 
 #welcome .wl-preview-input:disabled {
+  border-color: #cbd2da !important;
+  border-left-color: #9eabc0 !important;
   background: #f5f6f7 !important;
   color: #667085 !important;
 }
