@@ -105,8 +105,6 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
  #onboarding .ob-wrap{padding:0 16px max(18px,env(safe-area-inset-bottom))}
  #onboarding .ob-atas{width:100%;min-height:64px;padding:14px 0 10px}
  #onboarding .ob-logo-image{width:148px;height:34px;flex-basis:148px}
- 
- 
  #onboarding .ob-panggung{margin-top:24px}
  #onboarding .ob-kartu,#onboarding .ob-selesai{padding:20px!important;border-radius:20px!important}
  #onboarding .ob-education-intro{margin-bottom:22px}
@@ -120,15 +118,12 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
  #onboarding .ob-wrap>footer{width:100%}
 }
 @media(max-width:360px){
- 
  #onboarding .ob-kartu,#onboarding .ob-selesai{padding:16px!important}
  #onboarding .ob-aksi{margin:14px -16px -16px!important;padding:12px 16px 0}
 }
 @media(prefers-reduced-motion:reduce){
- #onboarding .ob-slide,#onboarding .ob-spin,
+ #onboarding .ob-slide,#onboarding .ob-spin{animation:none!important;transition:none!important}
 }
-
-
 /* Onboarding text-entry controls: ink border, restrained focus state. */
 #onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]),
 #onboarding textarea,#onboarding select{
@@ -140,8 +135,6 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
  border:2px solid #18181B!important;outline:2px solid transparent!important;
  box-shadow:none!important;
 }
-
-
 /* Final refinement: remove the grey focus halo and give navigation actions room below. */
 #onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,
 #onboarding textarea:focus,
@@ -152,8 +145,6 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 /* Onboarding fields: no grey focus halo; keep a clear gap below action buttons. */
 #onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,#onboarding textarea:focus,#onboarding select:focus{box-shadow:none!important;}
 #onboarding .ob-aksi{padding-bottom:8px!important;}
-
-
 /* Match onboarding step headings to the centered education step (step 5). */
 #onboarding .ob-bubble{
   text-align:center!important;
@@ -183,8 +174,6 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding .ob-slide[data-tahap="4"] .ob-aksi{
   margin-top:12px!important;
 }
-
-
 /* Account preparation screen: warm paper surface, restrained progress feedback. */
 html.ob-loading-on #onboarding,
 html.ob-loading-on body {
@@ -282,8 +271,6 @@ html.ob-loading-on body {
     animation:none!important;transition:none!important;
   }
 }
-
-
 /* School major selection: reuse the education step's radio language, with readable context. */
 #onboarding .ob-school-major { width:100%; }
 #onboarding .ob-school-major .ob-education-header { margin-bottom:12px; }
