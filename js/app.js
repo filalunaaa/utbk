@@ -6976,7 +6976,7 @@ segarkanSoalBawaan();
   function tutup() {
     terbuka = false; memuat = false; clearTimeout(jedaMuat);
     root.classList.remove('ob-on');
-    OB.classList.remove('ob-username-active');
+    OB.classList.remove('ob-username-active', 'ob-onboarding-modern');
     OB.innerHTML = '';
   }
   // Menjaga fokus keyboard tetap di dalam onboarding selama terbuka
@@ -7054,7 +7054,7 @@ segarkanSoalBawaan();
 
   function isiLangkah(p) {
     switch (tahap) {
-      case 0: return { teks: bubble('Hai! Aku NARO. Sebelum mulai belajar, aku ingin mengenalmu lebih dulu. Yuk, kita berkenalan!', 'Siapa nama lengkapmu?'), tombol: 'Lanjut',
+      case 0: return { teks: bubble('Kita kenalan dulu.', 'Siapa nama lengkapmu?'), tombol: 'Lanjut',
         form: teksIn('Nama lengkap', { wajib: true }, 'Masukkan nama lengkapmu', p.nama, 50, 'autocomplete="name" ') };
       case 1: return { teks: '', tombol: 'Lanjut',
         form: `<div class="ob-f ob-username-field">
@@ -7106,45 +7106,51 @@ segarkanSoalBawaan();
   }
 
   function render(mundur) {
-    const p = ambilProfil(), k = isiLangkah(p), L = LANGKAH[tahap] || LANGKAH[12];
+    const p = ambilProfil(), k = isiLangkah(p);
     const akhir = tahap >= TOTAL;
     const usernameStep = tahap === 1 && !akhir;
     const kuliah = statusKuliah(p.statusPendidikan);
     const jumlahPertanyaan = kuliah ? TOTAL - 2 : TOTAL;
     const tahapTampil = kuliah && tahap >= 7 && !akhir ? tahap - 2 : tahap;
     const nomor = Math.min(tahapTampil + 1, jumlahPertanyaan);
-    const label = akhir ? 'Selesai' : usernameStep ? `${nomor} dari ${jumlahPertanyaan}` : `Pertanyaan ${nomor} dari ${jumlahPertanyaan}`;
-    const progres = akhir ? 100 : Math.round((nomor / jumlahPertanyaan) * 100);
+    const label = akhir ? 'Selesai' : `${nomor} dari ${jumlahPertanyaan}`;
+    OB.classList.add('ob-onboarding-modern');
     OB.classList.toggle('ob-username-active', usernameStep);
-    const brand = usernameStep
-      ? '<a href="/" class="ob-username-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="168" height="40"></a>'
-      : '<span class="ob-logo">Nalarine</span>';
+
+    const brand = '<a href="/" class="ob-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="168" height="40"></a>';
+    const progress = `<div class="step-pill" aria-label="Langkah ${nomor} dari ${jumlahPertanyaan}">
+      <span class="step-text">${nomor} / ${jumlahPertanyaan}</span>
+      <span class="mini-progress" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${nomor}">
+        <span style="width:${((nomor / jumlahPertanyaan) * 100).toFixed(2)}%"></span>
+      </span>
+    </div>`;
     const intro = usernameStep ? `<header class="onboarding-intro" aria-labelledby="ob-judul">
-      <div class="step-pill" aria-label="Langkah ${nomor} dari ${jumlahPertanyaan}">
-        <span class="step-text">${nomor} / ${jumlahPertanyaan}</span>
-        <span class="mini-progress" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${nomor}">
-          <span style="width:${((nomor / jumlahPertanyaan) * 100).toFixed(2)}%"></span>
-        </span>
-      </div>
+      ${progress}
       <h1 id="ob-judul" class="onboarding-title">Pilih username<span class="accent-dot" aria-hidden="true">.</span></h1>
       <p class="onboarding-subtitle">Identitas unikmu di pytago.id.</p>
       <div class="ob-username-preview" aria-live="polite">
         <div><span>Pratinjau profil</span><strong id="ob-username-preview">@${esc(p.username || 'username')}</strong></div>
         <span id="ob-username-preview-dot" aria-hidden="true"></span>
       </div>
-    </header>` : k.teks;
+    </header>` : `<header class="onboarding-intro" aria-labelledby="ob-judul">
+      ${progress}
+      ${k.teks}
+    </header>`;
+
     OB.innerHTML = `<div class="ob-wrap">
       <header class="ob-atas">${brand}<span class="ob-langkah">${label}</span></header>
-      ${usernameStep ? '' : `<div class="ob-bar" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="${jumlahPertanyaan}" aria-valuenow="${akhir ? jumlahPertanyaan : nomor}"><i style="width:${progres}%"></i></div>`}
-      <main class="ob-panggung${usernameStep ? ' onboarding-container' : ''}"><div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}" data-tahap="${tahap}">
-        ${usernameStep ? '' : `<div class="ob-naro"><div class="ob-spr"><div class="ob-gerak g-${L.gerak}${L.flip ? ' flip' : ''}" data-pose="${L.n}">${gambar(L.n, L.flip)}${aksenSvg(L.aksen)}</div></div></div>`}
-        ${intro}
-        <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'}${usernameStep ? ' ob-username-form onboarding-card' : ''}" id="ob-form" novalidate>
-          ${k.form}
-          <p class="ob-pesan" id="ob-pesan" role="alert"></p>
-          <div class="ob-aksi">${tahap > 0 && !akhir ? '<button type="button" class="ob-btn" data-ob-kembali>Kembali</button>' : ''}<button type="submit" class="ob-btn pri" id="ob-lanjut">${k.tombol}</button></div>
-        </form></div></main>
-      <footer><button type="button" class="ob-keluar" data-ob-keluar>Keluar akun</button></footer></div>`;
+      <main class="ob-panggung onboarding-container">
+        <div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}" data-tahap="${tahap}">
+          ${intro}
+          <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'} onboarding-card${usernameStep ? ' ob-username-form' : ''}" id="ob-form" novalidate>
+            ${k.form}
+            <p class="ob-pesan" id="ob-pesan" role="alert"></p>
+            <div class="ob-aksi">${tahap > 0 && !akhir ? '<button type="button" class="ob-btn" data-ob-kembali>Kembali</button>' : ''}<button type="submit" class="ob-btn pri" id="ob-lanjut">${k.tombol}</button></div>
+          </form>
+        </div>
+      </main>
+      <footer><button type="button" class="ob-keluar" data-ob-keluar>Keluar akun</button></footer>
+    </div>`;
     buka();
     OB.scrollTop = 0;
     if (usernameStep) perbaruiUsername(($('ob-in') && $('ob-in').value) || '');
