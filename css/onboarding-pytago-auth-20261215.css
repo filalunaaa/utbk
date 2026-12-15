@@ -23,10 +23,8 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding button:focus-visible,#onboarding input:focus-visible,#onboarding textarea:focus-visible{outline:2px solid rgba(59,85,110,.35);outline-offset:2px}
 #onboarding .ob-wrap{display:flex;flex-direction:column;width:100%;min-height:100vh;min-height:100dvh;max-width:none;margin:0;padding:0 20px 24px}
 #onboarding .ob-atas{width:min(100%,960px);min-height:76px;margin:0 auto;padding:18px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0}
-#onboarding .ob-logo-image{display:block;width:164px;height:36px;flex:0 0 164px;object-fit:cover;object-position:center}
-#onboarding .ob-step-pill{min-height:32px;padding:6px 12px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ob-hairline);border-radius:999px;color:var(--ob-ink);background:rgba(255,255,255,.96);font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-#onboarding .ob-step-meter{display:block;width:72px;height:6px;overflow:hidden;border-radius:999px;background:var(--ob-hover)}
-#onboarding .ob-step-meter i{display:block;height:100%;border-radius:inherit;background:var(--ob-ink);transition:width 180ms ease}
+#onboarding .ob-logo-image{display:block;width:164px;height:36px;flex:0 0 164px;object-fit:contain;object-position:center;mix-blend-mode:multiply;background:transparent}
+#onboarding .ob-step-count{display:inline-flex;align-items:center;justify-content:flex-end;min-height:32px;padding:0;color:var(--ob-ink);font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #onboarding .ob-panggung{flex:1 0 auto;width:100%;max-width:none;margin:24px auto 0;padding:0 0 24px;display:flex;align-items:flex-start;justify-content:center}
 #onboarding .ob-slide{width:min(100%,400px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch;animation:ob-auth-enter 180ms ease-out both}
 #onboarding .ob-slide[data-tahap="4"]{width:min(100%,740px)}
@@ -107,8 +105,8 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
  #onboarding .ob-wrap{padding:0 16px max(18px,env(safe-area-inset-bottom))}
  #onboarding .ob-atas{width:100%;min-height:64px;padding:14px 0 10px}
  #onboarding .ob-logo-image{width:148px;height:34px;flex-basis:148px}
- #onboarding .ob-step-pill{gap:8px;padding:6px 10px}
- #onboarding .ob-step-meter{width:54px}
+ 
+ 
  #onboarding .ob-panggung{margin-top:24px}
  #onboarding .ob-kartu,#onboarding .ob-selesai{padding:20px!important;border-radius:20px!important}
  #onboarding .ob-education-intro{margin-bottom:22px}
@@ -122,12 +120,12 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
  #onboarding .ob-wrap>footer{width:100%}
 }
 @media(max-width:360px){
- #onboarding .ob-step-meter{width:44px}
+ 
  #onboarding .ob-kartu,#onboarding .ob-selesai{padding:16px!important}
  #onboarding .ob-aksi{margin:14px -16px -16px!important;padding:12px 16px 0}
 }
 @media(prefers-reduced-motion:reduce){
- #onboarding .ob-slide,#onboarding .ob-spin,#onboarding .ob-step-meter i{animation:none!important;transition:none!important}
+ #onboarding .ob-slide,#onboarding .ob-spin,
 }
 
 

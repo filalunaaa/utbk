@@ -7137,7 +7137,7 @@ segarkanSoalBawaan();
     const label = akhir ? 'Selesai' : `${nomor} / ${jumlahPertanyaan}`;
     const persentase = akhir ? 100 : Math.round((nomor / jumlahPertanyaan) * 100);
     OB.innerHTML = `<div class="ob-wrap">
-      <header class="ob-atas"><img class="ob-logo-image" src="/image_25b4fa31.jpg?v=20261215-pytago-brand" alt="pytago.id"><div class="ob-step-pill" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${persentase}"><span>${label}</span><span class="ob-step-meter"><i style="width:${persentase}%"></i></span></div></header>
+      <header class="ob-atas"><img class="ob-logo-image" src="/image_25b4fa31.jpg?v=20261215-pytago-brand" alt="pytago.id"><span class="ob-step-count" role="progressbar" aria-label="Progres onboarding" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${persentase}">${label}</span></header>
       <main class="ob-panggung"><div class="ob-slide${mundur ? ' mundur' : ''}" data-tahap="${tahap}">
         ${k.teks}
         <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'}" id="ob-form" novalidate>
