@@ -117,10 +117,10 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <script src="/js/graph-builder.js?v=20261214-fullscreen-free-ink-01"></script>
 
 
-<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-pytago-axis-visual-02">
+<link rel="stylesheet" href="/css/welcome-pytago-modern-20261215.css?v=20261215-pytago-geometric-reference-01">
 
 <style id="pytago-welcome-full-width-sheet-final">
-/* Keep the welcome-page question as one open worksheet: prompt first, answers below. */
+/* Full-width question sheet; responsive behavior lives in the welcome stylesheet. */
 #welcome .wl-preview-body {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
@@ -129,20 +129,11 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 #welcome .wl-question-column {
   width: 100% !important;
   min-width: 0 !important;
-  padding-right: 0 !important;
 }
 #welcome .wl-answer-column {
   width: 100% !important;
   min-width: 0 !important;
-  padding-left: 0 !important;
-  border-left: 0 !important;
-  border-top: 1px solid #dce2e9 !important;
-}
-#welcome .wl-preview-options {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-@media (max-width: 390px) {
-  #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr) !important; }
+  border: 0 !important;
 }
 </style>
 </head>
@@ -161,6 +152,20 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
     </header>
 
     <main class="wl-main">
+        <svg class="wl-hero-geometry" viewBox="0 0 1440 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <circle cx="238" cy="-18" r="166" fill="none" stroke="#e3ecff" stroke-width="42"/>
+          <g fill="#9db5dc" opacity=".78">
+            <circle cx="520" cy="54" r="3"/><circle cx="548" cy="54" r="3"/><circle cx="576" cy="54" r="3"/><circle cx="604" cy="54" r="3"/><circle cx="632" cy="54" r="3"/><circle cx="660" cy="54" r="3"/>
+            <circle cx="520" cy="80" r="3"/><circle cx="548" cy="80" r="3"/><circle cx="576" cy="80" r="3"/><circle cx="604" cy="80" r="3"/><circle cx="632" cy="80" r="3"/><circle cx="660" cy="80" r="3"/>
+            <circle cx="520" cy="106" r="3"/><circle cx="548" cy="106" r="3"/><circle cx="576" cy="106" r="3"/><circle cx="604" cy="106" r="3"/><circle cx="632" cy="106" r="3"/><circle cx="660" cy="106" r="3"/>
+            <circle cx="520" cy="132" r="3"/><circle cx="548" cy="132" r="3"/><circle cx="576" cy="132" r="3"/><circle cx="604" cy="132" r="3"/><circle cx="632" cy="132" r="3"/><circle cx="660" cy="132" r="3"/>
+          </g>
+          <text x="690" y="356" fill="#dce8ff" font-family="Fredoka, sans-serif" font-size="430" font-weight="700">π</text>
+          <polygon points="1322,0 1440,0 1440,250 1335,177" fill="#0a2c6e"/>
+          <polygon points="1110,540 1440,540 1440,305 1296,368" fill="#dce9ff" opacity=".82"/>
+          <path d="M1448 365 A142 142 0 0 0 1307 507" fill="none" stroke="#e0eaff" stroke-width="28"/>
+          <path d="M1254 462 L1365 390 L1440 475 L1440 540 L1192 540 Z" fill="#e7efff" opacity=".9"/>
+        </svg>
       <section class="wl-intro" aria-label="Pengenalan Nalarine">
         <div class="wl-intro-title">
           <p class="wl-eyebrow">Latihan matematika · UTBK</p>
@@ -186,6 +191,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
                 <h2>Satu soal. Coba dulu.</h2>
             </div>
           </div>
+          <span class="wl-axis-track" aria-hidden="true"><i></i><i></i><i></i></span>
           <div class="wl-preview-context" aria-label="Informasi soal">
             <span class="wl-preview-topic" id="wl-preview-topic"></span>
             <span class="wl-preview-context-sep" aria-hidden="true"></span>
