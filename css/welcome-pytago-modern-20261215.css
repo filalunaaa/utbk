@@ -2142,8 +2142,15 @@ html.welcome-on body { overflow: hidden; }
   grid-column: 1 / -1;
   width: min(100%, 720px);
   min-width: 0;
-  margin: clamp(2px, 1vw, 12px) auto 0;
+  margin: 0 auto;
   align-self: start;
+}
+
+/* Match the quote to the end of the preview without changing the hero rhythm. */
+@media (min-width: 761px) {
+  #welcome .wl-quote-section {
+    margin-top: calc(-1 * clamp(72px, 7vh, 84px));
+  }
 }
 
 #welcome .wl-quote-visual {
