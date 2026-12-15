@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "48ab938969023c6a3765b836fcd9b2f29684ae28";
-const FRONTEND_BUILD = "modern-editorial-20261215-01";
+const FRONTEND_COMMIT = "052b9513fdb7cbefcda35836edbc9097323f613c";
+const FRONTEND_BUILD = "modern-editorial-20261215-02";
 
 const REPO_STATIC_TYPES = {
   ".css": "text/css; charset=utf-8",
