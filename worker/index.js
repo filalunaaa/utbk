@@ -29,7 +29,7 @@ const FEEDS = [
 
 
 const FRONTEND_COMMIT = "9cb7ba603fb14fb06b6b37044547140e3b12931d";
-const FRONTEND_BUILD = "welcome-preview-no-number-marker-20261215-07";
+const FRONTEND_BUILD = "welcome-preview-no-index-guard-20261215-08";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
@@ -373,6 +373,17 @@ export default {
       if (!page) return new Response("Halaman sedang tidak dapat dimuat. Coba beberapa saat lagi.", { status: 503, headers: { "Cache-Control": "no-store" } });
       if (!page.ok) return page;
       let html = await page.text();
+      // Hard guard: the preview is a single example question, not question 01.
+      // Remove the old marker from any stale HTML response before it reaches the browser.
+      html = html.replace(
+        /<span\\b(?=[^>]*\\bclass=["'][^"']*\\bwl-playground-index\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/span>/gi,
+        ""
+      );
+      const noPreviewIndexStyle =
+        '<style id="pytago-no-preview-index-live">' +
+        '#welcome .wl-playground-index{display:none!important;width:0!important;min-width:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}' +
+        '</style>';
+      html = html.replace("</head>", noPreviewIndexStyle + "</head>");
       const imageUrl = "https://id.nalarine.workers.dev/og-image.png?v=4";
       html = html.split("https://id.nalarine.workers.dev/og-image.jpg?v=2").join(imageUrl);
       html = html.split("https://id.nalarine.workers.dev/og-image.png?v=3").join(imageUrl);
