@@ -29,7 +29,7 @@
   padding: 0;
   color: var(--auth-ink);
   color-scheme: light;
-  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   background-color: #ffffff;
@@ -44,7 +44,7 @@ html.welcome-on body {
   background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
   background-size: 20px 20px !important;
   color: var(--text);
-  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -58,7 +58,7 @@ html.welcome-on body {
 #welcome.auth-screen a,
 #welcome.auth-screen p,
 #welcome.auth-screen span {
-  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
 }
 #welcome.auth-screen [hidden] { display: none !important; }
 #welcome.auth-screen button,
@@ -96,7 +96,7 @@ html.welcome-on body {
   color: var(--auth-ink);
 }
 #welcome .auth-brand span {
-  font: 600 19px/1 "Fredoka", "Nunito Sans", sans-serif;
+  font: 600 19px/1 "Fredoka", sans-serif;
   letter-spacing: -.025em;
 }
 #welcome .auth-help {
@@ -133,7 +133,7 @@ html.welcome-on body {
 #welcome .auth-heading h1 {
   margin: 0;
   color: var(--auth-ink);
-  font: 600 30px/1.12 "Fredoka", "Nunito Sans", sans-serif;
+  font: 600 30px/1.12 "Fredoka", sans-serif;
   letter-spacing: -.035em;
 }
 #welcome .auth-heading h1 span { color: var(--auth-accent); }
@@ -310,7 +310,7 @@ html.welcome-on body {
 }
 #welcome .auth-submit:hover { background: #303036; border-color: #303036; }
 #welcome.auth-screen button.auth-submit {
-  font-family: "Fredoka", "Nunito Sans", sans-serif;
+  font-family: "Fredoka", sans-serif;
 }
 #welcome .auth-switch {
   margin: 23px 0 0;
@@ -388,11 +388,11 @@ html.welcome-on #welcome.auth-screen,
   background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
   background-size: 20px 20px !important;
   background-repeat: repeat !important;
-  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif !important;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 html.welcome-on #welcome.auth-screen *,
 :root[data-theme="dark"] #welcome.auth-screen * {
-  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif !important;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 html.welcome-on #welcome.auth-screen .auth-brand span,
 html.welcome-on #welcome.auth-screen .auth-heading h1,
@@ -400,7 +400,7 @@ html.welcome-on #welcome.auth-screen button.auth-submit,
 :root[data-theme="dark"] #welcome.auth-screen .auth-brand span,
 :root[data-theme="dark"] #welcome.auth-screen .auth-heading h1,
 :root[data-theme="dark"] #welcome.auth-screen button.auth-submit {
-  font-family: "Fredoka", "Nunito Sans", sans-serif !important;
+  font-family: "Fredoka", sans-serif !important;
 }
 
 
@@ -409,14 +409,14 @@ html.welcome-on #welcome.auth-screen button.auth-submit,
  */
 html.welcome-on #welcome.auth-screen #auth-title,
 :root[data-theme="dark"] #welcome.auth-screen #auth-title {
-  font-family: "Plus Jakarta Sans", "Nunito Sans", sans-serif !important;
+  font-family: "Fredoka", sans-serif !important;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 html.welcome-on #welcome.auth-screen #auth-subtitle,
 :root[data-theme="dark"] #welcome.auth-screen #auth-subtitle {
-  font-family: "Nunito Sans", "Plus Jakarta Sans", sans-serif !important;
+  font-family: "Fredoka", sans-serif !important;
   font-weight: 400;
   line-height: 1.55;
 }
