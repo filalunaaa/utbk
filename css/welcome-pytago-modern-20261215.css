@@ -2136,3 +2136,86 @@ html.welcome-on body { overflow: hidden; }
     transform: none !important;
   }
 }
+ 
+/* Welcome quote: SVG on larger screens, readable text at phone widths. */
+#welcome .wl-quote-section {
+  grid-column: 1 / -1;
+  width: min(100%, 720px);
+  min-width: 0;
+  margin: clamp(2px, 1vw, 12px) auto 0;
+  align-self: start;
+}
+
+#welcome .wl-quote-visual {
+  width: 100%;
+  margin: 0;
+  line-height: 0;
+}
+
+#welcome .wl-quote-svg {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+}
+
+#welcome .wl-quote-mobile {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  #welcome .wl-quote-section {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 4px;
+  }
+
+  #welcome .wl-quote-visual {
+    display: none;
+  }
+
+  #welcome .wl-quote-mobile {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 2px 0 2px 17px;
+    border-left: 2px solid #DBEAFE;
+  }
+
+  #welcome .wl-quote-mobile::before {
+    position: absolute;
+    top: 3px;
+    left: -2px;
+    width: 3px;
+    height: 34px;
+    border-radius: 4px;
+    background: #145CC5;
+    content: "";
+  }
+
+  #welcome .wl-quote-mobile p {
+    max-width: 34em;
+    margin: 0;
+    color: #0B2C6F;
+    font-family: "Nunito Sans", Arial, sans-serif;
+    font-size: clamp(16px, 4.6vw, 20px);
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -.025em;
+  }
+
+  #welcome .wl-quote-mobile p span {
+    color: #145CC5;
+  }
+
+  #welcome .wl-quote-mobile cite {
+    display: block;
+    margin-top: 10px;
+    color: #64748B;
+    font: 600 11px/1.5 "Nunito Sans", Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+}
+
