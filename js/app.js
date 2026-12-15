@@ -6972,12 +6972,59 @@ segarkanSoalBawaan();
   const gambar = (k, flip) => `<img${flip ? ' class="flip"' : ''} src="data:image/webp;base64,${IMG[k]}" alt="" height="320">`;
   const ambilProfil = () => Object.assign({}, DEF, ProfilApp.ambil() || {});
   const hariIni = () => new Date().toISOString().slice(0, 10);
+  const DETAIL_STATUS = {
+    smp: {
+      caption: 'Membangun dasar logika, aljabar, dan literasi bacaan sejak SMP.',
+      subnote: 'Cocok untuk penguatan konsep secara bertahap.'
+    },
+    sma10: {
+      caption: 'Fokus fondasi konsep dan pengenalan pola soal UTBK sejak awal.',
+      subnote: 'Jalur belajar disesuaikan dengan ritme kelas 10.'
+    },
+    sma11: {
+      caption: 'Menghubungkan materi sekolah dengan tipe soal TPS dan literasi.',
+      subnote: 'Rekomendasi porsi latihan terstruktur setiap minggu.'
+    },
+    sma12: {
+      caption: 'Prioritas persiapan UTBK-SNBT, latihan paket, dan evaluasi akurasi.',
+      subnote: 'Fokus pada penguasaan subtes prioritas secara konsisten.'
+    },
+    lulus: {
+      caption: 'Fokus mengejar target UTBK dengan jadwal belajar yang fleksibel.',
+      subnote: 'Penekanan pada analisis kesalahan dan ketepatan waktu.'
+    },
+    mahasiswa: {
+      caption: 'Latihan penalaran analitis dan kuantitatif sesuai kebutuhan akademik.',
+      subnote: 'Kampus dan program studi akan diminta pada langkah berikutnya.'
+    },
+    alumni: {
+      caption: 'Penyegaran materi dan latihan terarah untuk target ujian berikutnya.',
+      subnote: 'Informasi pendidikan tinggi digunakan untuk menyesuaikan profilmu.'
+    },
+    lainnya: {
+      caption: 'Sesuaikan pengalaman belajar dengan jalur pendidikanmu saat ini.',
+      subnote: 'Informasi ini dapat diubah kapan saja melalui pengaturan profil.'
+    }
+  };
+  function perbaruiDetailStatus(nilai) {
+    const pilihan = PROFIL_STATUS.find(([value]) => value && value === nilai);
+    const ringkasan = $('ob-education-selected');
+    const caption = $('ob-education-caption');
+    const subnote = $('ob-education-subnote');
+    const detail = DETAIL_STATUS[nilai] || {
+      caption: 'Pilih status pendidikan yang paling sesuai dengan kondisimu saat ini.',
+      subnote: 'Pilihan ini menentukan alur pertanyaan pendidikan berikutnya.'
+    };
+    if (ringkasan) ringkasan.textContent = pilihan ? pilihan[1] : 'Belum dipilih';
+    if (caption) caption.textContent = detail.caption;
+    if (subnote) subnote.textContent = detail.subnote;
+  }
 
   function buka() { terbuka = true; root.classList.add('ob-on'); }
   function tutup() {
     terbuka = false; memuat = false; clearTimeout(jedaMuat);
     root.classList.remove('ob-on');
-    OB.classList.remove('ob-username-active', 'ob-onboarding-modern');
+    OB.classList.remove('ob-username-active', 'ob-education-active', 'ob-onboarding-modern');
     bersihkanPemilih();
     OB.innerHTML = '';
   }
@@ -7079,8 +7126,30 @@ segarkanSoalBawaan();
       case 2: return { teks: bubble('Yuk, pilih foto profil yang paling menggambarkan dirimu!'), tombol: 'Lanjut', form: avatarHTML(p) };
       case 3: return { teks: bubble('Sekarang ceritakan sedikit tentang dirimu. Apa yang sedang kamu perjuangkan?'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Deskripsi singkat', false, true)}<textarea class="ob-input" id="ob-in" maxlength="300" rows="4" >${esc(p.deskripsi)}</textarea><span class="ob-hit" id="ob-hit">${(p.deskripsi || '').length}/300</span></div>` };
-      case 4: return { teks: bubble('Sekarang kamu sedang berada di jenjang pendidikan apa?'), tombol: 'Lanjut',
-        form: `<div class="ob-f ob-status-field" role="radiogroup" aria-label="Status pendidikan"><span class="ob-lab">Status pendidikan <span style="color:var(--ob-err)">*</span></span><div class="ob-choice-list">${radio('ob-status', PROFIL_STATUS, p.statusPendidikan)}</div></div>` };
+      case 4: return { teks: '', tombol: 'Lanjut',
+        form: `<div class="ob-education-form">
+          <div class="ob-education-label-row">
+            <span class="ob-lab">Status pendidikan <span class="ob-education-required" aria-hidden="true">*</span></span>
+            <span id="ob-education-selected" class="ob-education-selected">Belum dipilih</span>
+          </div>
+          <div class="ob-education-options" role="radiogroup" aria-label="Status pendidikan">
+            ${PROFIL_STATUS.filter(([value]) => value).map(([value, label]) => `<label class="ob-education-option">
+              <input class="ob-education-input" type="radio" name="ob-status" value="${esc(value)}" ${p.statusPendidikan === value ? 'checked' : ''}>
+              <span class="ob-education-row">
+                <span class="ob-education-ring" aria-hidden="true"><span></span></span>
+                <span class="ob-education-option-label">${esc(label)}</span>
+                <span class="ob-education-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m4.5 6.25 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </label>`).join('')}
+          </div>
+          <div class="ob-education-detail" id="ob-education-detail" aria-live="polite">
+            <span class="ob-education-detail-dot" aria-hidden="true"></span>
+            <div class="ob-education-detail-copy">
+              <p id="ob-education-caption">Pilih status pendidikan yang paling sesuai dengan kondisimu saat ini.</p>
+              <p id="ob-education-subnote">Pilihan ini menentukan alur pertanyaan pendidikan berikutnya.</p>
+            </div>
+          </div>
+        </div>` };
       case 5: return { teks: bubble('Di mana kamu sedang menempuh pendidikan?'), tombol: 'Lanjut',
         form: statusKuliah(p.statusPendidikan)
           ? `<div class="ob-f">${lab('ob-kampus', 'Perguruan tinggi', true, false)}<input class="ob-input" id="ob-kampus" maxlength="120" placeholder="Cari universitas atau institut" value="${esc(p.sekolah)}" list="ob-kampus-list" autocomplete="off" aria-autocomplete="list"><datalist id="ob-kampus-list"></datalist></div>`
@@ -7287,6 +7356,7 @@ segarkanSoalBawaan();
     const p = ambilProfil(), k = isiLangkah(p);
     const akhir = tahap >= TOTAL;
     const usernameStep = tahap === 1 && !akhir;
+    const educationStep = tahap === 4 && !akhir;
     const kuliah = statusKuliah(p.statusPendidikan);
     const jumlahPertanyaan = kuliah ? TOTAL - 2 : TOTAL;
     const tahapTampil = kuliah && tahap >= 7 && !akhir ? tahap - 2 : tahap;
@@ -7294,6 +7364,7 @@ segarkanSoalBawaan();
     const label = akhir ? 'Selesai' : `${nomor} dari ${jumlahPertanyaan}`;
     OB.classList.add('ob-onboarding-modern');
     OB.classList.toggle('ob-username-active', usernameStep);
+    OB.classList.toggle('ob-education-active', educationStep);
 
     const brand = '<a href="/" class="ob-brand" aria-label="pytago.id"><img src="/logo-pytago.id.jpg" alt="pytago.id" width="168" height="40"></a>';
     const progress = `<div class="step-pill" aria-label="Langkah ${nomor} dari ${jumlahPertanyaan}">
@@ -7302,7 +7373,10 @@ segarkanSoalBawaan();
         <span style="width:${((nomor / jumlahPertanyaan) * 100).toFixed(2)}%"></span>
       </span>
     </div>`;
-    const intro = usernameStep ? `<header class="onboarding-intro" aria-labelledby="ob-judul">
+    const intro = educationStep ? `<header class="onboarding-intro ob-education-intro" aria-labelledby="ob-judul">
+      ${progress}
+      <h1 id="ob-judul" class="ob-education-title">Sekarang kamu sedang berada di jenjang pendidikan apa<span>?</span></h1>
+    </header>` : usernameStep ? `<header class="onboarding-intro" aria-labelledby="ob-judul">
       ${progress}
       <h1 id="ob-judul" class="onboarding-title">Pilih username<span class="accent-dot" aria-hidden="true">.</span></h1>
       <p class="onboarding-subtitle">Identitas unikmu di pytago.id.</p>
@@ -7317,9 +7391,9 @@ segarkanSoalBawaan();
 
     bersihkanPemilih();
     OB.innerHTML = `<div class="ob-wrap">
-      <header class="ob-atas">${brand}<span class="ob-langkah">${label}</span></header>
+      <header class="ob-atas${educationStep ? ' ob-education-top' : ''}">${brand}<span class="ob-langkah">${label}</span></header>
       <main class="ob-panggung onboarding-container">
-        <div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}" data-tahap="${tahap}">
+        <div class="ob-slide${mundur ? ' mundur' : ''}${usernameStep ? ' ob-step-username' : ''}${educationStep ? ' ob-step-education' : ''}" data-tahap="${tahap}">
           ${intro}
           <form class="${k.selesai ? 'ob-selesai' : 'ob-kartu'} onboarding-card${usernameStep ? ' ob-username-form' : ''}" id="ob-form" novalidate>
             ${k.form}
@@ -7331,6 +7405,7 @@ segarkanSoalBawaan();
       <footer><button type="button" class="ob-keluar" data-ob-keluar>Keluar akun</button></footer>
     </div>`;
     buka();
+    if (educationStep) perbaruiDetailStatus(p.statusPendidikan);
     OB.scrollTop = 0;
     if (tahap === 5 && statusKuliah(p.statusPendidikan)) pasangPemilih('ob-kampus', 'ob-kampus-list', 'kampus');
     if (tahap === 6 && statusKuliah(p.statusPendidikan)) pasangPemilih('ob-prodi-kuliah', 'ob-prodi-kuliah-list', 'prodi');
@@ -7563,6 +7638,10 @@ segarkanSoalBawaan();
     OB.querySelectorAll('[data-ob-av]').forEach((b) => b.classList.toggle('aktif', !!a && a.tipe === 'preset' && a.id === b.dataset.obAv));
   }
   OB.addEventListener('change', async (e) => {
+    if (e.target.name === 'ob-status') {
+      perbaruiDetailStatus(e.target.value);
+      return;
+    }
     if (e.target.id === 'ob-kampus') {
       const kampus = await muatKampusProfil().catch(() => []);
       const k = kampus.find((x) => teksKampus(x) === e.target.value.trim());
