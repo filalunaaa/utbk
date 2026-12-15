@@ -185,3 +185,102 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 #onboarding .ob-slide[data-tahap="4"] .ob-aksi{
   margin-top:12px!important;
 }
+
+
+/* Account preparation screen: warm paper surface, restrained progress feedback. */
+html.ob-loading-on #onboarding,
+html.ob-loading-on body {
+  background-color:#F9F8F6!important;
+  background-image:radial-gradient(#E5E4E0 1.15px,transparent 1.15px)!important;
+  background-size:20px 20px!important;
+}
+#onboarding .ob-loading-wrap {
+  width:100%;max-width:680px;min-height:100vh;min-height:100dvh;
+  margin:0 auto;padding:28px 18px 44px;gap:18px;
+}
+#onboarding .ob-loading-top {
+  width:100%;max-width:none;min-height:36px;margin:0;padding:0;
+  justify-content:flex-start;
+}
+#onboarding .ob-loading-top .ob-logo-image {
+  width:164px;height:36px;flex:0 0 164px;object-fit:cover;
+}
+#onboarding .ob-loading-card {
+  width:100%;padding:28px 26px;display:flex;flex-direction:column;gap:20px;
+  color:#141413;background:#fff;border:1px solid #EAE7E1;border-radius:20px;
+}
+#onboarding .ob-loading-heading {display:flex;flex-direction:column;gap:6px}
+#onboarding .ob-loading-heading h1 {
+  margin:0;color:#141413;font-size:clamp(24px,3vw,32px);font-weight:700;
+  line-height:1.2;letter-spacing:-.02em;
+}
+#onboarding .ob-loading-accent {color:#3B556E}
+#onboarding .ob-loading-heading p {
+  margin:0;color:#6E6D68;font-size:15px;font-weight:400;line-height:1.45;
+}
+#onboarding .ob-loading-track {
+  width:100%;height:4px;overflow:hidden;border-radius:999px;background:#ECE9E2;
+}
+#onboarding .ob-loading-fill {
+  display:block;width:0;height:100%;border-radius:inherit;background:#3B556E;
+  transition:width .45s cubic-bezier(.22,1,.36,1);
+}
+#onboarding .ob-loading-steps {display:flex;flex-direction:column;gap:10px}
+#onboarding .ob-loading-row {
+  min-height:50px;padding:13px 15px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;border:1px solid #EAE7E1;
+  border-radius:14px;background:#FCFBF9;opacity:0;transform:translateX(-14px);
+  transition:opacity .35s ease,transform .4s cubic-bezier(.22,1,.36,1),
+    border-color .25s ease,background-color .25s ease;
+}
+#onboarding .ob-loading-row.is-visible {opacity:1;transform:translateX(0)}
+#onboarding .ob-loading-row.is-active {
+  border-color:rgba(59,85,110,.35);background:#fff;transform:translateX(4px);
+}
+#onboarding .ob-loading-row.is-done {
+  border-color:rgba(46,125,91,.25);background:#fff;transform:translateX(0);
+}
+#onboarding .ob-loading-label {
+  color:#6E6D68;font-size:15px;font-weight:500;line-height:1.35;
+  transition:color .25s ease;
+}
+#onboarding .ob-loading-row.is-active .ob-loading-label,
+#onboarding .ob-loading-row.is-done .ob-loading-label {color:#141413}
+#onboarding .ob-loading-row.is-active .ob-loading-label {font-weight:600}
+#onboarding .ob-loading-indicator {
+  width:22px;height:22px;flex:0 0 22px;display:inline-flex;
+  align-items:center;justify-content:center;position:relative;
+}
+#onboarding .ob-loading-idle {
+  width:6px;height:6px;border-radius:50%;background:#C9C6BE;
+}
+#onboarding .ob-loading-spinner {
+  display:none;width:16px;height:16px;border:2px solid rgba(59,85,110,.22);
+  border-top-color:#3B556E;border-radius:50%;animation:ob-loading-spin .75s linear infinite;
+}
+#onboarding .ob-loading-check {
+  display:none;width:20px;height:20px;border-radius:50%;background:#2E7D5B;
+  color:#fff;align-items:center;justify-content:center;transform:scale(.7);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
+#onboarding .ob-loading-check svg {display:block;width:12px;height:12px}
+#onboarding .ob-loading-row.is-active .ob-loading-idle,
+#onboarding .ob-loading-row.is-done .ob-loading-idle {display:none}
+#onboarding .ob-loading-row.is-active .ob-loading-spinner {display:block}
+#onboarding .ob-loading-row.is-done .ob-loading-spinner {display:none}
+#onboarding .ob-loading-row.is-done .ob-loading-check {
+  display:inline-flex;transform:scale(1);
+}
+@keyframes ob-loading-spin {to{transform:rotate(360deg)}}
+@media(max-width:600px) {
+  #onboarding .ob-loading-wrap {padding:20px 14px max(36px,env(safe-area-inset-bottom))}
+  #onboarding .ob-loading-card {padding:20px 18px;border-radius:16px}
+  #onboarding .ob-loading-row {padding:12px 13px}
+  #onboarding .ob-loading-label {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #onboarding .ob-loading-row,#onboarding .ob-loading-fill,
+  #onboarding .ob-loading-spinner,#onboarding .ob-loading-check {
+    animation:none!important;transition:none!important;
+  }
+}
