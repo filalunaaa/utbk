@@ -2138,15 +2138,13 @@ html.welcome-on body { overflow: hidden; }
 }
  
 
-/* Hero headline uses the existing quote artwork as the main message. */
-#welcome .wl-intro-title-quote {
-  width: 100%;
-}
-
+/* The original SVG is the only visible hero headline on every screen. */
 #welcome .wl-judul-quote {
+  display: block;
   width: 100%;
   max-width: 720px;
   margin: 0;
+  padding: 0;
   font-size: 0;
   line-height: 0;
   letter-spacing: 0;
@@ -2159,42 +2157,6 @@ html.welcome-on body { overflow: hidden; }
   height: auto;
 }
 
-#welcome .wl-judul-quote-mobile,
-#welcome .wl-judul-quote-author {
-  display: none;
-}
-
-#welcome .wl-intro-title-quote::after {
+#welcome .wl-judul-quote::after {
   display: none !important;
-}
-
-@media (max-width: 680px) {
-  #welcome .wl-judul-quote-svg {
-    display: none;
-  }
-
-  #welcome .wl-judul-quote-mobile {
-    display: block;
-    color: #0B2C6F;
-    font-family: "Fredoka", "Nunito Sans", Arial, sans-serif;
-    font-size: clamp(32px, 8.8vw, 42px);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -.035em;
-    text-wrap: pretty;
-  }
-
-  #welcome .wl-judul-quote-mobile span {
-    color: #145CC5;
-  }
-
-  #welcome .wl-judul-quote-author {
-    display: block;
-    margin: 12px 0 0;
-    color: #64748B;
-    font: 700 11px/1.5 "Nunito Sans", Arial, sans-serif;
-    font-style: normal;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
 }
