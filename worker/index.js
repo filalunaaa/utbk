@@ -350,7 +350,7 @@ export default {
     if (url.pathname === "/" && request.method === "GET") {
       let page = null;
       try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/f0a164fe95dbed37fc9c697d6dff076aa453d889/index.html", {
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/" + FRONTEND_COMMIT + "/index.html", {
           headers: { "Accept": "text/html", "User-Agent": "Nalarine-Static-Assets/1.0" },
           signal: AbortSignal.timeout(12000)
         });
@@ -360,7 +360,7 @@ export default {
       }
       if (!page) {
         try {
-          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@f0a164fe95dbed37fc9c697d6dff076aa453d889/index.html", {
+          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@" + FRONTEND_COMMIT + "/index.html", {
             headers: { "Accept": "text/html" },
             signal: AbortSignal.timeout(12000)
           });
