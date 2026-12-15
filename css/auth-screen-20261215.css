@@ -376,6 +376,33 @@ html.welcome-on body {
   #welcome .auth-card { padding: 22px 16px; }
   #welcome .auth-footer { gap: 7px; font-size: 10px; }
 }
+
+/* Final login-surface overrides.
+ * The global #welcome rule uses background shorthand with !important,
+ * and the dark-theme selector has a stronger font-family specificity.
+ * Keep the login canvas and its typography explicit on the active overlay.
+ */
+html.welcome-on #welcome.auth-screen,
+:root[data-theme="dark"] #welcome.auth-screen {
+  background-color: #ffffff !important;
+  background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
+  background-size: 20px 20px !important;
+  background-repeat: repeat !important;
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif !important;
+}
+html.welcome-on #welcome.auth-screen *,
+:root[data-theme="dark"] #welcome.auth-screen * {
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif !important;
+}
+html.welcome-on #welcome.auth-screen .auth-brand span,
+html.welcome-on #welcome.auth-screen .auth-heading h1,
+html.welcome-on #welcome.auth-screen button.auth-submit,
+:root[data-theme="dark"] #welcome.auth-screen .auth-brand span,
+:root[data-theme="dark"] #welcome.auth-screen .auth-heading h1,
+:root[data-theme="dark"] #welcome.auth-screen button.auth-submit {
+  font-family: "Fredoka", "Nunito Sans", sans-serif !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #welcome.auth-screen *,
   #welcome.auth-screen *::before,
