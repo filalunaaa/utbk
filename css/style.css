@@ -8990,15 +8990,32 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
 #onboarding.ob-username-active .ob-username-brand {
   display: inline-flex !important;
   align-items: center !important;
-  min-height: 40px;
+  justify-content: flex-start !important;
+  width: 168px !important;
+  min-width: 168px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
   text-decoration: none;
 }
 #onboarding.ob-username-active .ob-username-brand img {
-  display: block;
-  width: 160px;
-  height: 40px;
-  object-fit: contain;
-  object-position: left center;
+  display: block !important;
+  width: 168px !important;
+  min-width: 168px !important;
+  max-width: none !important;
+  height: 40px !important;
+  max-height: none !important;
+  flex: 0 0 168px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  mix-blend-mode: multiply !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 #onboarding.ob-username-active .ob-bar {
   display: none !important;
@@ -9380,9 +9397,16 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
   #onboarding.ob-username-active .ob-atas {
     min-height: 40px !important;
   }
+  #onboarding.ob-username-active .ob-username-brand {
+    width: 168px !important;
+    min-width: 168px !important;
+    min-height: 40px !important;
+  }
   #onboarding.ob-username-active .ob-username-brand img {
-    width: 144px;
-    height: 36px;
+    width: 168px !important;
+    min-width: 168px !important;
+    height: 40px !important;
+    flex-basis: 168px !important;
   }
   #onboarding.ob-username-active .ob-panggung.onboarding-container {
     display: flex !important;
