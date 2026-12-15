@@ -2138,9 +2138,10 @@ html.welcome-on body { overflow: hidden; }
 }
  
 
-/* The original SVG is the only visible hero headline on every screen. */
+
+/* The quote SVG is the sole hero headline on desktop and mobile. */
 #welcome .wl-judul-quote {
-  display: block;
+  display: block !important;
   width: 100%;
   max-width: 720px;
   margin: 0;
@@ -2151,10 +2152,13 @@ html.welcome-on body { overflow: hidden; }
 }
 
 #welcome .wl-judul-quote-svg {
-  display: block;
+  display: block !important;
+  visibility: visible !important;
   width: 100%;
   max-width: 720px;
   height: auto;
+  aspect-ratio: 720 / 148;
+  object-fit: contain;
 }
 
 #welcome .wl-judul-quote::after {
