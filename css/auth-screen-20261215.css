@@ -32,12 +32,23 @@
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   line-height: 1.5;
-  background-color: var(--auth-canvas);
-  background-image: radial-gradient(rgba(24, 24, 27, .065) 1px, transparent 1px);
+  background-color: #ffffff;
+  background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px);
   background-size: 20px 20px;
 }
 html.welcome-on #welcome.auth-screen { display: flex; }
-html.welcome-on body { overflow: hidden; }
+html.welcome-on body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #ffffff !important;
+  background-image: radial-gradient(#d7e3f4 1.25px, transparent 1.25px) !important;
+  background-size: 20px 20px !important;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 #welcome.auth-screen,
 #welcome.auth-screen * { box-sizing: border-box; }
 #welcome.auth-screen [hidden] { display: none !important; }
@@ -106,7 +117,8 @@ html.welcome-on body { overflow: hidden; }
   padding: 28px;
   border: 1px solid var(--auth-hairline);
   border-radius: 20px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: none;
 }
 #welcome .auth-heading { margin: 0 0 24px; }
 #welcome .auth-heading h1 {
@@ -341,7 +353,7 @@ html.welcome-on body { overflow: hidden; }
   #welcome .auth-footer { width: calc(100% - 32px); }
   #welcome .auth-header { min-height: 64px; padding-top: 14px; }
   #welcome .auth-main { padding: 28px 16px 32px; }
-  #welcome .auth-card { padding: 24px 20px; border-radius: 18px; }
+  #welcome .auth-card { padding: 24px 20px; border-radius: 20px; }
   #welcome .auth-heading h1 { font-size: 28px; }
   #welcome .auth-footer { padding-bottom: max(18px, env(safe-area-inset-bottom)); gap: 10px; }
   #welcome .auth-field input { min-height: 46px; font-size: 16px; }
