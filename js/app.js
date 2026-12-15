@@ -7113,7 +7113,7 @@ segarkanSoalBawaan();
       case 7: return { teks: bubble('Sudah punya kampus tujuan? Isi target PTN-mu di sini.'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Target PTN', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(draf.ptn)}" list="ob-ptn" autocomplete="off"><datalist id="ob-ptn"></datalist></div>` };
       case 8: return { teks: bubble('Kalau begitu, program studi apa yang ingin kamu perjuangkan?'), tombol: 'Lanjut',
-        form: (draf.ptn ? `<p class="ob-ctx">Target PTN: ${esc(draf.ptn)}</p>` : '') + `<div class="ob-f">${lab('ob-in', 'Program studi tujuan', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Pilih program studi dari daftar" value="${esc(draf.prodi)}" list="ob-prodi" autocomplete="off"><datalist id="ob-prodi"></datalist></div>` };
+        form: (draf.ptn ? `<div class="ob-ptn-context"><span>Target PTN</span><strong>${esc(draf.ptn)}</strong></div>` : '') + `<div class="ob-f">${lab('ob-in', 'Program studi tujuan', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Pilih program studi dari daftar" value="${esc(draf.prodi)}" list="ob-prodi" autocomplete="off"><datalist id="ob-prodi"></datalist></div>` };
       case 9: return { teks: bubble('Sekarang, boleh tahu tanggal lahirmu?'), tombol: 'Lanjut',
         form: `<div class="ob-f">${lab('ob-in', 'Tanggal lahir', false, true)}<input class="ob-input" type="date" id="ob-in" max="${hariIni()}" value="${esc(p.tanggalLahir)}"></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` };
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
