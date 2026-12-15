@@ -284,3 +284,42 @@ html.ob-loading-on body {
   #onboarding .ob-school-major-option { min-height:60px; padding:11px 12px; gap:10px; }
   #onboarding .ob-school-major-copy small { font-size:11px; }
 }
+
+
+/* Step 8: show the selected university as compact context, not a legacy accent card. */
+#onboarding .ob-ptn-context{
+  min-width:0;margin:0 0 20px;padding:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  border:0;border-bottom:1px solid var(--ob-hairline);
+  border-radius:0;background:transparent;
+}
+#onboarding .ob-ptn-context span{
+  color:var(--ob-muted);font-size:11px;font-weight:500;line-height:1.4;
+}
+#onboarding .ob-ptn-context strong{
+  color:var(--ob-ink);font-size:15px;font-weight:600;line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+/* Native date control: keep the platform picker, but use Nalarine's neutral ink. */
+#onboarding input[type="date"]{
+  color-scheme:light;
+  accent-color:#18181B;
+  color:#18181B;
+  background-color:#fff;
+}
+#onboarding input[type="date"]::-webkit-calendar-picker-indicator{
+  opacity:.78;
+  cursor:pointer;
+  filter:grayscale(1) brightness(.35);
+}
+#onboarding input[type="date"]::-webkit-datetime-edit,
+#onboarding input[type="date"]::-webkit-datetime-edit-fields-wrapper{
+  color:#18181B;
+}
+#onboarding input[type="date"]::-webkit-datetime-edit-text,
+#onboarding input[type="date"]::-webkit-datetime-edit-month-field,
+#onboarding input[type="date"]::-webkit-datetime-edit-day-field,
+#onboarding input[type="date"]::-webkit-datetime-edit-year-field{
+  color:#18181B;
+}
