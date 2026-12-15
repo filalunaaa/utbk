@@ -180,3 +180,8 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
   #onboarding .ob-bubble p:first-child{font-size:26px!important;}
   #onboarding .ob-bubble p+p{font-size:13px!important;}
 }
+
+/* Step 5: reclaim the removed status-line space and lift the navigation row slightly. */
+#onboarding .ob-slide[data-tahap="4"] .ob-aksi{
+  margin-top:12px!important;
+}
