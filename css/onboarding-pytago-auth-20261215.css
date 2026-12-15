@@ -301,29 +301,6 @@ html.ob-loading-on body {
   overflow-wrap:anywhere;
 }
 
-/* Native date control: keep the platform picker, but use Nalarine's neutral ink. */
-#onboarding input[type="date"]{
-  color-scheme:light;
-  accent-color:#18181B;
-  color:#18181B;
-  background-color:#fff;
-}
-#onboarding input[type="date"]::-webkit-calendar-picker-indicator{
-  opacity:.78;
-  cursor:pointer;
-  filter:grayscale(1) brightness(.35);
-}
-#onboarding input[type="date"]::-webkit-datetime-edit,
-#onboarding input[type="date"]::-webkit-datetime-edit-fields-wrapper{
-  color:#18181B;
-}
-#onboarding input[type="date"]::-webkit-datetime-edit-text,
-#onboarding input[type="date"]::-webkit-datetime-edit-month-field,
-#onboarding input[type="date"]::-webkit-datetime-edit-day-field,
-#onboarding input[type="date"]::-webkit-datetime-edit-year-field{
-  color:#18181B;
-}
-
 /* Custom date picker: platform-independent, restrained Nalarine palette. */
 #onboarding .ob-date-control{display:flex;align-items:stretch;gap:8px}
 #onboarding .ob-date-display{flex:1;min-width:0;cursor:pointer}
@@ -334,7 +311,7 @@ html.ob-loading-on body {
 #onboarding .ob-calendar[hidden]{display:none!important}
 #onboarding .ob-calendar-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,.72fr);gap:8px;margin-bottom:14px}
 #onboarding .ob-calendar-select{min-width:0}
-#onboarding .ob-calendar-select select{width:100%;height:38px;padding:0 10px;border:1px solid var(--ob-hairline);border-radius:8px;background:#fff;color:var(--ob-ink);font:500 13px/1.2 inherit;outline:none}
+#onboarding .ob-calendar-select select{width:100%;height:38px;padding:0 10px;border:1px solid var(--ob-hairline);border-radius:8px;background:#fff;color:var(--ob-ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1.2;outline:none}
 #onboarding .ob-calendar-select select:focus{border-color:var(--ob-accent);box-shadow:0 0 0 2px rgba(59,85,110,.12)}
 #onboarding .ob-calendar-weekdays,#onboarding .ob-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 #onboarding .ob-calendar-weekdays{margin-bottom:6px;color:var(--ob-muted);font-size:11px;font-weight:500}
