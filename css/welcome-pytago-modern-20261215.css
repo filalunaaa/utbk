@@ -26,7 +26,7 @@
   background: #fff !important;
   color: var(--pytago-text) !important;
   color-scheme: light;
-  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-family: "Nunito Sans", Arial, sans-serif;
 }
 
 html.welcome-on #welcome { display: block; }
@@ -77,7 +77,7 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-wordmark {
   color: var(--pytago-ink);
-  font: 650 21px/1 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  font: 700 21px/1 "Fredoka", "Nunito Sans", sans-serif;
   letter-spacing: -.035em;
 }
 
@@ -87,7 +87,7 @@ html.welcome-on body { overflow: hidden; }
   justify-content: flex-end;
   gap: 9px;
   color: var(--pytago-muted);
-  font: 400 14px/20px "IBM Plex Sans", Arial, sans-serif;
+  font: 600 14px/20px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-top-login > span {
@@ -102,7 +102,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 0;
   background: transparent;
   color: var(--pytago-ink);
-  font: 600 14px/20px "IBM Plex Sans", Arial, sans-serif;
+  font: 700 14px/20px "Nunito Sans", Arial, sans-serif;
   cursor: pointer;
 }
 
@@ -140,7 +140,7 @@ html.welcome-on body { overflow: hidden; }
   gap: 11px;
   margin: 0 0 22px;
   color: var(--pytago-muted);
-  font: 500 12px/18px "IBM Plex Mono", monospace;
+  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
   letter-spacing: 0;
 }
 
@@ -157,7 +157,7 @@ html.welcome-on body { overflow: hidden; }
   max-width: 580px;
   margin: 0;
   color: var(--pytago-ink) !important;
-  font: 600 clamp(54px, 5.3vw, 76px)/1.02 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  font: 700 clamp(54px, 5.3vw, 76px)/1.02 "Fredoka", "Nunito Sans", sans-serif;
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -186,7 +186,7 @@ html.welcome-on body { overflow: hidden; }
   max-width: 440px;
   margin: 0;
   color: #46566b !important;
-  font: 400 17px/1.65 "IBM Plex Sans", Arial, sans-serif;
+  font: 600 17px/1.65 "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-aksi {
@@ -209,7 +209,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 4px;
   background: var(--pytago-ink) !important;
   color: #fff !important;
-  font: 600 14px/1.2 "IBM Plex Sans", Arial, sans-serif;
+  font: 700 14px/1.2 "Nunito Sans", Arial, sans-serif;
   text-align: left;
   box-shadow: none;
   cursor: pointer;
@@ -253,7 +253,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 0;
   background: transparent;
   color: var(--pytago-ink);
-  font: 500 14px/20px "IBM Plex Sans", Arial, sans-serif;
+  font: 700 14px/20px "Nunito Sans", Arial, sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
@@ -326,20 +326,20 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 0;
   background: transparent;
   color: var(--pytago-blue);
-  font: 500 12px/18px "IBM Plex Mono", monospace;
+  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
   box-shadow: none;
 }
 
 #welcome .wl-playground-kicker {
   margin: 0 0 4px;
   color: var(--pytago-muted);
-  font: 500 11px/17px "IBM Plex Mono", monospace;
+  font: 700 11px/17px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-playground-heading h2 {
   margin: 0;
   color: var(--pytago-ink);
-  font: 600 23px/1.2 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  font: 700 23px/1.2 "Fredoka", "Nunito Sans", sans-serif;
   letter-spacing: -.025em;
 }
 
@@ -351,13 +351,13 @@ html.welcome-on body { overflow: hidden; }
   gap: 6px 9px;
   padding-top: 3px;
   color: var(--pytago-muted);
-  font: 400 11px/17px "IBM Plex Mono", monospace;
+  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
   text-align: right;
 }
 
 #welcome .wl-preview-topic {
   color: var(--pytago-ink);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 #welcome .wl-preview-context-sep {
@@ -378,7 +378,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 0;
   background: transparent;
   color: var(--pytago-blue);
-  font: 500 12px/18px "IBM Plex Sans", Arial, sans-serif;
+  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
   cursor: pointer;
 }
 
@@ -426,14 +426,14 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-column-label {
   margin: 0;
   color: var(--pytago-muted);
-  font: 500 11px/17px "IBM Plex Mono", monospace;
+  font: 700 11px/17px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-question {
   max-width: 100%;
   margin: 13px 0 0;
   color: var(--pytago-text) !important;
-  font: 400 16px/1.62 "IBM Plex Sans", Arial, sans-serif;
+  font: 600 16px/1.62 "Nunito Sans", Arial, sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -445,7 +445,7 @@ html.welcome-on body { overflow: hidden; }
   max-width: 100%;
   border-collapse: collapse;
   color: var(--pytago-text);
-  font: 400 13px/1.45 "IBM Plex Sans", Arial, sans-serif;
+  font: 600 13px/1.45 "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-question th,
@@ -458,7 +458,7 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-preview-question th {
   background: var(--pytago-soft);
   color: var(--pytago-ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 #welcome .wl-preview-question img,
@@ -494,7 +494,7 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-answer-note {
   color: #748196;
-  font: 400 11px/17px "IBM Plex Sans", Arial, sans-serif;
+  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-options {
@@ -518,7 +518,7 @@ html.welcome-on body { overflow: hidden; }
   background: #fff !important;
   color: var(--pytago-text) !important;
   box-shadow: none !important;
-  font: 400 13px/1.45 "IBM Plex Sans", Arial, sans-serif;
+  font: 600 13px/1.45 "Nunito Sans", Arial, sans-serif;
   text-align: left;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
@@ -547,7 +547,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 3px;
   background: #fff;
   color: var(--pytago-muted);
-  font: 500 10px/1 "IBM Plex Mono", monospace;
+  font: 700 10px/1 "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-option-text,
@@ -572,7 +572,7 @@ html.welcome-on body { overflow: hidden; }
 
 #welcome .wl-preview-answer-label {
   color: var(--pytago-text);
-  font: 500 13px/19px "IBM Plex Sans", Arial, sans-serif;
+  font: 700 13px/19px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-answer-control {
@@ -601,7 +601,7 @@ html.welcome-on body { overflow: hidden; }
   border-right: 1px solid var(--pytago-border);
   background: var(--pytago-soft);
   color: var(--pytago-ink);
-  font: 500 13px/1 "IBM Plex Mono", monospace;
+  font: 700 13px/1 "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-input {
@@ -617,7 +617,7 @@ html.welcome-on body { overflow: hidden; }
   background: transparent !important;
   color: var(--pytago-text) !important;
   box-shadow: none !important;
-  font: 500 15px/1.2 "IBM Plex Sans", Arial, sans-serif;
+  font: 700 15px/1.2 "Nunito Sans", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   appearance: textfield;
   -moz-appearance: textfield;
@@ -635,7 +635,7 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-preview-answer-hint {
   margin: 0;
   color: var(--pytago-muted);
-  font: 400 11px/17px "IBM Plex Sans", Arial, sans-serif;
+  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-preview-controls {
@@ -656,7 +656,7 @@ html.welcome-on body { overflow: hidden; }
   border-radius: 4px;
   background: var(--pytago-ink);
   color: #fff;
-  font: 500 12px/18px "IBM Plex Sans", Arial, sans-serif;
+  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -683,25 +683,25 @@ html.welcome-on body { overflow: hidden; }
 #welcome .wl-preview-result {
   margin: 0 0 8px;
   color: var(--pytago-ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 #welcome .wl-preview-explanation-title {
   margin: 0 0 7px;
   color: var(--pytago-ink);
-  font: 600 16px/1.3 "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  font: 700 16px/1.3 "Fredoka", "Nunito Sans", sans-serif;
 }
 
 #welcome .wl-preview-explanation-content {
   color: #46566b;
-  font: 400 13px/1.6 "IBM Plex Sans", Arial, sans-serif;
+  font: 600 13px/1.6 "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome .wl-footnote {
   margin: auto 0 0;
   padding: 0 0 4px;
   color: #778497;
-  font: 400 11px/17px "IBM Plex Mono", monospace;
+  font: 600 11px/17px "Nunito Sans", Arial, sans-serif;
 }
 
 #welcome button:focus-visible {
@@ -952,4 +952,57 @@ html.welcome-on body { overflow: hidden; }
 
 @media (max-width: 390px) {
   #welcome .wl-preview-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Playful, sturdy type system for the Pytago welcome screen.
+   Fredoka gives display text a rounded voice; Nunito Sans keeps all UI copy
+   friendly while retaining strong stroke weight at small sizes. */
+#welcome {
+  font-family: "Nunito Sans", Arial, sans-serif;
+  font-weight: 600;
+  font-synthesis: none;
+}
+
+#welcome .wl-wordmark,
+#welcome .wl-judul,
+#welcome .wl-playground-heading h2,
+#welcome .wl-preview-explanation-title {
+  font-family: "Fredoka", "Nunito Sans", sans-serif;
+  font-weight: 700;
+}
+
+#welcome .wl-judul {
+  letter-spacing: -.025em;
+}
+
+#welcome .wl-sub,
+#welcome .wl-preview-question,
+#welcome .wl-preview-option,
+#welcome .wl-preview-explanation-content {
+  font-weight: 600;
+}
+
+#welcome .wl-cta,
+#welcome .wl-preview-check,
+#welcome .wl-preview-next,
+#welcome .wl-login-link {
+  font-weight: 800;
+}
+
+#welcome .wl-eyebrow,
+#welcome .wl-playground-kicker,
+#welcome .wl-column-label,
+#welcome .wl-preview-context,
+#welcome .wl-answer-note,
+#welcome .wl-footnote {
+  font-family: "Nunito Sans", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+#welcome .wl-preview-option-letter,
+#welcome .wl-preview-answer-prefix {
+  font-family: "Nunito Sans", Arial, sans-serif;
+  font-weight: 800;
 }
