@@ -6740,6 +6740,7 @@ segarkanSoalBawaan();
   if (window.obMemuat) window.obMemuat();
   const baruMasuk = await tanganiRedirectOAuth();
   if (AkunApp.sesi()) await mulaiSesi();
+  try { if (AkunApp.sesi() && localStorage.getItem('utbk_signup_in_progress') === '1') { localStorage.removeItem('utbk_signup_in_progress'); localStorage.removeItem('utbk_signup_provider_pending'); } } catch (e) {}
   else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
   else if (window.tutupOnboarding) window.tutupOnboarding();
   // Pulihkan sesi latihan/try out setelah data dan tampilan akun selesai diinisialisasi.
@@ -6887,6 +6888,12 @@ segarkanSoalBawaan();
 
   googleButton.addEventListener('click', function () {
     clearFeedback();
+    if (mode === 'daftar') {
+      try { localStorage.setItem('utbk_signup_provider_pending', 'google'); } catch (e) {}
+      closeScreen();
+      if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(true);
+      return;
+    }
     try { sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
     googleButton.disabled = true;
     byId('google-btn-label').textContent = 'Menghubungkan ke Google…';
@@ -7150,8 +7157,8 @@ segarkanSoalBawaan();
         form: `<div class="ob-f"><label for="ob-date-display">Tanggal lahir <em class="ob-opt">opsional</em></label><div class="ob-date-control"><input class="ob-input ob-date-display" id="ob-date-display" type="text" value="${esc(formatTanggalLokal(p.tanggalLahir))}" placeholder="Pilih tanggal lahir" readonly aria-haspopup="dialog" aria-controls="ob-calendar"><input id="ob-in" type="hidden" value="${esc(p.tanggalLahir)}"><button type="button" class="ob-date-trigger" data-ob-calendar-toggle aria-label="Buka kalender" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg></button></div><div class="ob-calendar" id="ob-calendar" role="dialog" aria-label="Pilih tanggal lahir" hidden>${isiKalender(p.tanggalLahir)}</div></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` }; }
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
         form: teksIn('Kota domisili', { wajib: false }, 'Contoh: Dagestan', p.kota, 40, 'autocomplete="address-level2" ') };
-      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: 'Buat Akun',
-        form: `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div><label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
+      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })(); return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: googlePending ? 'Buat Akun dengan Google' : 'Buat Akun',
+        form: `${googlePending ? '<p class="ob-catatan">Setelah menekan tombol, kamu akan memilih akun Google untuk menyelesaikan pendaftaran.</p>' : `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div>`}<label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
         <div class="ob-f" id="ob-wadah-user" ${p.publik && !p.username ? '' : 'hidden'}><label for="ob-username2">Username untuk link publik</label><input class="ob-input" id="ob-username2" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="huruf kecil, angka, atau _ (3-20 karakter)" value="${esc(p.username)}"></div>
         <label class="ob-switch"><input type="checkbox" id="ob-statistik" ${p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Akurasi dan topik latihanmu ikut terlihat, hanya jika profil publik aktif.</small></span></label><p class="ob-catatan">Akun baru hanya dibuat setelah kamu menekan tombol Buat Akun.</p>` }; }
       default: return { teks: bubble('Profilmu sudah siap.', 'Sekarang saatnya mulai berlatih di Pytago.'), form: '', tombol: 'Mulai Belajar', selesai: true };
@@ -7403,14 +7410,21 @@ segarkanSoalBawaan();
             if (!u) { $('ob-wadah-user').hidden = false; return pesan('Isi username dulu supaya profil publik bisa dibuka.'); }
             if (!(await cekUsername(u))) return;
           }
+          const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })();
           const emailDaftar = $('ob-email-daftar') ? $('ob-email-daftar').value.trim() : '';
           const sandiDaftar = $('ob-sandi-daftar') ? $('ob-sandi-daftar').value : '';
-          if (!emailDaftar || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDaftar)) return pesan('Masukkan email yang valid.');
-          if (!AkunApp.sesi() && sandiDaftar.length < 6) return pesan('Kata sandi minimal 6 karakter.');
+          if (!AkunApp.sesi() && !googlePending && (!emailDaftar || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDaftar))) return pesan('Masukkan email yang valid.');
+          if (!AkunApp.sesi() && !googlePending && sandiDaftar.length < 6) return pesan('Kata sandi minimal 6 karakter.');
           ProfilApp.simpan({ ...ambilProfil(), publik, tampilkanStatistik: stat, username: u });
           if (!AkunApp.sesi()) {
             pendaftaranSedangBerjalan = true;
             try {
+              if (googlePending) {
+                try { localStorage.setItem('utbk_signup_in_progress', '1'); sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
+                const mulaiGoogle = await masukGoogle();
+                if (!mulaiGoogle) { try { localStorage.removeItem('utbk_signup_in_progress'); sessionStorage.removeItem('pytago_google_login_pending'); } catch (e) {} return pesan('Pendaftaran dengan Google belum bisa dimulai. Coba lagi.'); }
+                return;
+              }
               const j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
               if (!j.access_token) {
                 try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); } catch (e) {}
@@ -7424,7 +7438,7 @@ segarkanSoalBawaan();
             } finally { pendaftaranSedangBerjalan = false; }
           }
           await pushProfil();
-          try { localStorage.removeItem('utbk_signup_email_pending'); } catch (e) {}
+          try { localStorage.removeItem('utbk_signup_email_pending'); localStorage.removeItem('utbk_signup_provider_pending'); } catch (e) {}
           kataSandiPendaftaran = '';
           return await selesaiOnboarding();
         }
@@ -7538,7 +7552,8 @@ segarkanSoalBawaan();
 
   // Dipanggil di awal mulaiSesi: tahan tampilan dashboard sampai status onboarding jelas
   window.obMemuat = function () {
-    if (pendaftaranSedangBerjalan || document.documentElement.classList.contains('welcome-on')) return;
+    let signupPending = false; try { signupPending = localStorage.getItem('utbk_signup_in_progress') === '1'; } catch (e) {}
+    if (pendaftaranSedangBerjalan || signupPending || document.documentElement.classList.contains('welcome-on')) return;
     const s = st.ambil();
     if ((AkunApp.sesi() || /access_token=/.test(location.hash)) && !(s && s.selesai)) tampilMemuat();
   };
@@ -7590,15 +7605,9 @@ segarkanSoalBawaan();
     const navigasi = performance.getEntriesByType('navigation')[0];
     const halamanDiReload = !!(navigasi && navigasi.type === 'reload');
     draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(ambilProfil().target);
-    if (halamanDiReload) {
-      tahap = 0;
-      st.simpan({ selesai: false, tahap: 0 });
-    } else {
-      tahap = s && Number.isInteger(s.tahap) ? Math.min(Math.max(s.tahap, 0), TOTAL - 1) : 0;
-      // data profil sudah terisi (misal progres format lama): jangan mengulang dari nama
-      if (tahap === 0 && String(ambilProfil().nama).trim()) tahap = 1;
-      if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
-    }
+    tahap = s && Number.isInteger(s.tahap) ? Math.min(Math.max(s.tahap, 0), TOTAL - 1) : 0;
+    if (tahap === 0 && String(ambilProfil().nama).trim()) tahap = 1;
+    if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
     render();
   };
   window.tutupOnboarding = tutup;
