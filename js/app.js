@@ -6574,9 +6574,10 @@ async function aksiAkun(aksi) {
     return;
   }
 
-  const emailInput = $('input-email') || $('ak-email');
-  const passwordInput = $('input-password') || $('ak-pass');
-  const fullnameInput = $('input-fullname');
+  const dariHalamanMasuk = document.documentElement.classList.contains('welcome-on');
+  const emailInput = dariHalamanMasuk ? $('input-email') : $('ak-email');
+  const passwordInput = dariHalamanMasuk ? $('input-password') : $('ak-pass');
+  const fullnameInput = dariHalamanMasuk ? $('input-fullname') : null;
   const email = emailInput ? emailInput.value.trim() : '';
   const pass = passwordInput ? passwordInput.value : '';
 
@@ -6599,7 +6600,6 @@ async function aksiAkun(aksi) {
       simpanSesiDariRespon(j, email);
     } else if (aksi === 'daftar') {
       const nama = fullnameInput ? fullnameInput.value.trim() : '';
-      const dariHalamanMasuk = document.documentElement.classList.contains('welcome-on');
       if (dariHalamanMasuk && nama.length < 2) return pesanAkun('Masukkan nama minimal 2 karakter.');
       const payload = { email, password: pass };
       if (nama) payload.data = { full_name: nama };
