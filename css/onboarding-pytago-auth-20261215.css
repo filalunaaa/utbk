@@ -129,3 +129,16 @@ html.ob-on body{overflow:hidden;background-color:#fff!important;background-image
 @media(prefers-reduced-motion:reduce){
  #onboarding .ob-slide,#onboarding .ob-spin,#onboarding .ob-step-meter i{animation:none!important;transition:none!important}
 }
+
+
+/* Onboarding text-entry controls: ink border, restrained focus state. */
+#onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]),
+#onboarding textarea,#onboarding select{
+ border:1.5px solid #18181B!important;border-radius:8px!important;
+ box-shadow:none!important;
+}
+#onboarding input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,
+#onboarding textarea:focus,#onboarding select:focus{
+ border:2px solid #18181B!important;outline:2px solid transparent!important;
+ box-shadow:0 0 0 2px rgba(24,24,27,.12)!important;
+}
