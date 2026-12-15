@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 32" width="284" height="32" role="img" aria-label="Latihan matematika - UTBK">
+  <style>
+    .f3-grotesk {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'Arial Narrow', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      fill: #0B2C6F;
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <rect x="0" y="8" width="6" height="16" fill="#145CC5" />
+  <rect x="10" y="13" width="6" height="6" fill="#DBEAFE" />
+  <text x="24" y="20.5" class="f3-grotesk">LATIHAN MATEMATIKA - UTBK</text>
+</svg>
