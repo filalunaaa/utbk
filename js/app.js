@@ -6611,6 +6611,7 @@ async function aksiAkun(aksi) {
     if (aksi === 'masuk') {
       const j = await authReq('token?grant_type=password', { email, password: pass });
       simpanSesiDariRespon(j, email);
+      try { localStorage.removeItem('utbk_signup_needs_login'); } catch (e) {}
     } else if (aksi === 'daftar') {
       const nama = fullnameInput ? fullnameInput.value.trim() : '';
       if (dariHalamanMasuk && nama.length < 2) return pesanAkun('Masukkan nama minimal 2 karakter.');
@@ -7436,7 +7437,7 @@ segarkanSoalBawaan();
               }
               const j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
               if (!j.access_token) {
-                try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); } catch (e) {}
+                try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); localStorage.setItem('utbk_signup_needs_login', '1'); } catch (e) {}
                 tutup();
                 if (window.tampilWelcome) window.tampilWelcome('masuk');
                 const emailMasuk = $('input-email'); if (emailMasuk) emailMasuk.value = emailDaftar;
@@ -7448,7 +7449,7 @@ segarkanSoalBawaan();
             } finally { pendaftaranSedangBerjalan = false; }
           }
           await pushProfil();
-          try { localStorage.removeItem('utbk_signup_email_pending'); localStorage.removeItem('utbk_signup_provider_pending'); } catch (e) {}
+          try { localStorage.removeItem('utbk_signup_email_pending'); localStorage.removeItem('utbk_signup_provider_pending'); localStorage.removeItem('utbk_signup_needs_login'); } catch (e) {}
           kataSandiPendaftaran = '';
           return await selesaiOnboarding();
         }
