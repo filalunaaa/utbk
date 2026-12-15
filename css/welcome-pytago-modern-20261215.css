@@ -1959,12 +1959,13 @@ html.welcome-on body { overflow: hidden; }
 
 
 
-/* Pytago axis — a continuous, lifted curve with an ascending terminal cadence. */
+/* Pytago divider — a quiet ruled line with one cobalt signature. */
 #welcome .wl-playground-head {
   position: relative;
   display: block;
   min-height: 84px;
   padding: 0 0 8px;
+  border: 0 !important;
 }
 
 #welcome .wl-playground-heading {
@@ -1993,63 +1994,41 @@ html.welcome-on body { overflow: hidden; }
   overflow: visible;
 }
 
-#welcome .wl-axis-rule-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+#welcome .wl-axis-track::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 9px;
+  left: 0;
+  width: auto;
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  background: #DBEAFE;
+  transform: none;
 }
 
-#welcome .wl-axis-rule-path {
-  fill: none;
-  stroke: var(--pytago-ink);
-  stroke-width: 1.35;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+#welcome .wl-axis-track::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 64px;
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: #145CC5;
 }
 
-#welcome .wl-axis-rule-curve {
-  fill: none;
-  stroke: var(--pytago-blue);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#welcome .wl-axis-rule-node {
-  fill: var(--pytago-blue);
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-
-#welcome .wl-axis-rule-slash {
-  fill: var(--pytago-blue);
-}
-
-#welcome .wl-question-head {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 32px;
-  margin: 0;
-}
-
-#welcome .wl-preview-random {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  margin: 0;
-  padding: 4px 0;
-  color: var(--pytago-blue);
-  font: 700 12px/18px "Nunito Sans", Arial, sans-serif;
-}
-
-#welcome .wl-preview-random:hover:not(:disabled) {
-  color: var(--pytago-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+#welcome .wl-axis-dot {
+  position: absolute;
+  bottom: 6px;
+  left: 64px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #145CC5;
+  transform: translateX(-50%);
 }
 
 @media (max-width: 1040px) and (min-width: 761px) {
@@ -2064,7 +2043,8 @@ html.welcome-on body { overflow: hidden; }
   #welcome .wl-playground-head {
     display: block;
     min-height: 0;
-    padding-bottom: 16px;
+    padding: 0 0 12px;
+    border: 0 !important;
   }
   #welcome .wl-playground-heading {
     display: flex;
@@ -2073,10 +2053,17 @@ html.welcome-on body { overflow: hidden; }
     min-height: 0;
     max-width: none;
   }
-  #welcome .wl-axis-track { display: none; }
-  #welcome .wl-question-head {
-    justify-content: flex-end;
+  #welcome .wl-axis-track {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 16px;
+    margin-top: 8px;
   }
+  #welcome .wl-axis-track::before { bottom: 7px; }
+  #welcome .wl-axis-track::after { bottom: 6px; }
+  #welcome .wl-axis-dot { bottom: 4px; }
+  #welcome .wl-question-head { justify-content: flex-end; }
 }
 
 
