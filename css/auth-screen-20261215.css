@@ -2,7 +2,7 @@
  * Character: calm, confident, human.
  * World: a warm study desk, paper and ink.
  * Moment: the authentication card and its clear, usable form.
- * Signature: the small geometric Pytago mark beside the wordmark.
+ * Signature: the supplied Pytago wordmark image.
  * Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
  * https://github.com/heydamir/unslop
  */
@@ -83,21 +83,19 @@ html.welcome-on body {
 #welcome .auth-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 36px;
+  gap: 0;
+  min-height: 40px;
   color: var(--auth-ink);
   text-decoration: none;
 }
-#welcome .auth-brand-mark {
+#welcome .auth-brand-logo {
   display: block;
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
-  color: var(--auth-ink);
-}
-#welcome .auth-brand span {
-  font: 600 19px/1 "Fredoka", sans-serif;
-  letter-spacing: -.025em;
+  width: 168px;
+  height: 40px;
+  flex: 0 0 168px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
 }
 #welcome .auth-help {
   min-height: 36px;
@@ -394,10 +392,8 @@ html.welcome-on #welcome.auth-screen *,
 :root[data-theme="dark"] #welcome.auth-screen * {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
-html.welcome-on #welcome.auth-screen .auth-brand span,
 html.welcome-on #welcome.auth-screen .auth-heading h1,
 html.welcome-on #welcome.auth-screen button.auth-submit,
-:root[data-theme="dark"] #welcome.auth-screen .auth-brand span,
 :root[data-theme="dark"] #welcome.auth-screen .auth-heading h1,
 :root[data-theme="dark"] #welcome.auth-screen button.auth-submit {
   font-family: "Fredoka", sans-serif !important;
