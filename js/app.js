@@ -7465,7 +7465,7 @@ segarkanSoalBawaan();
   render();
 };
   window.cekOnboarding = async function () {
-    memuat = false; clearTimeout(jedaMuat); bersihkanAnimasiMemuat();
+    memuat = false; clearTimeout(jedaMuat); bersihkanAnimasiMemuat(); root.classList.remove('ob-loading-on');
     if (!AkunApp.sesi()) return tutup();
     const s = st.ambil(), p = ProfilApp.ambil();
     // Profil lengkap mengalahkan progres onboarding yang tertinggal/tidak sinkron.
