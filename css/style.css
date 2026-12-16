@@ -10096,8 +10096,7 @@ body[data-hal="menu"] .countdown-watermark {
   }
 }
 
-/* Dashboard chart segmented controls: remove the inset so the active choice
-   fills its entire segment instead of floating inside a second capsule. */
+/* Dashboard chart segmented controls */
 #menu #kartu-grafik .gr-ctrl .seg {
   display: inline-flex !important;
   flex-wrap: nowrap !important;
@@ -10109,8 +10108,7 @@ body[data-hal="menu"] .countdown-watermark {
   background: var(--dash-stone) !important;
 }
 
-#menu #kartu-grafik .gr-ctrl .seg button,
-#menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
+#menu #kartu-grafik .gr-ctrl .seg button {
   display: inline-flex !important;
   flex: 0 0 auto !important;
   align-items: center !important;
@@ -10126,33 +10124,20 @@ body[data-hal="menu"] .countdown-watermark {
   box-shadow: none !important;
   transform: none !important;
 }
+
 #menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
   border-radius: 999px !important;
-}
-}
-
-#menu #kartu-grafik .gr-ctrl .seg button:first-child[aria-pressed="true"] {
-  border-radius: 999px 0 0 999px !important;
-}
-
-
-  border-radius: 0 999px 999px 0 !important;
-}
-#menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
   background: var(--dash-ink) !important;
   color: #FFFFFF !important;
 }
 
 @media (max-width: 600px) {
-  #menu #kartu-grafik .gr-ctrl .seg button,
-  #menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
+  #menu #kartu-grafik .gr-ctrl .seg button {
     min-height: 34px !important;
     padding: 5px 9px !important;
     font-size: .65rem !important;
   }
 }
-
-
 /* Dashboard: remove the remaining horizontal rules around the metric strip
    and beneath the greeting/date header without changing their spacing. */
 #menu .dash-head {
@@ -10163,8 +10148,7 @@ body[data-hal="menu"] .countdown-watermark {
   border-bottom: 0 !important;
 }
 
-
-/* Brand wordmark: crop the supplied JPG's excess white canvas while keeping
+/* Brand ordmark: crop the supplied JPG's excess white canvas while keeping
    the complete geometric mark and word readable in the compact header. */
 body[data-hal="menu"] .sidebar-head {
   display: flex !important;
