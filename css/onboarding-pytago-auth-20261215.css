@@ -357,3 +357,33 @@ html.ob-loading-on body {
   #onboarding .ob-combobox-menu{max-height:36vh;border-radius:10px}
   #onboarding .ob-combobox-option{min-height:44px;font-size:13px}
 }
+
+
+/* Shared neutral combobox styling for the profile editor. */
+#kartu-profil .pf-combobox{position:relative;min-width:0}
+#kartu-profil .pf-combobox-input{width:100%;padding-right:42px}
+#kartu-profil .pf-combobox-menu{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:10040;
+  max-height:min(320px,42vh);overflow:auto;overscroll-behavior:contain;
+  padding:4px;border:1px solid #E4E2DD;border-radius:11px;
+  background:#fff;color:#18181B;box-shadow:0 8px 22px rgba(24,24,27,.08);
+}
+#kartu-profil .pf-combobox-menu[hidden]{display:none!important}
+#kartu-profil .pf-combobox-option{
+  width:100%;min-height:42px;padding:9px 11px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;border:0;border-radius:7px;
+  background:#fff;color:#18181B;font-family:inherit;font-size:13px;
+  font-weight:400;line-height:1.35;text-align:left;cursor:pointer;
+}
+#kartu-profil .pf-combobox-option:hover,
+#kartu-profil .pf-combobox-option.is-active,
+#kartu-profil .pf-combobox-option[aria-selected="true"]{background:#F2F0EC}
+#kartu-profil .pf-combobox-option[aria-selected="true"]{font-weight:600}
+#kartu-profil .pf-combobox-option span{min-width:0;overflow-wrap:anywhere}
+#kartu-profil .pf-combobox-option svg{width:16px;height:16px;flex:0 0 16px;color:#18181B}
+#kartu-profil .pf-combobox-empty{padding:12px;color:#6E6D68;font-size:12px}
+#kartu-profil .pf-combobox-input:focus{border-color:#18181B!important;box-shadow:none!important}
+@media(max-width:520px){
+  #kartu-profil .pf-combobox-menu{max-height:36vh;border-radius:10px}
+  #kartu-profil .pf-combobox-option{min-height:44px;font-size:13px}
+}
