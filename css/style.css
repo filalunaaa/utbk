@@ -10534,10 +10534,8 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
 }
 
 
-/* NALARINE — BERANDA COUNTDOWN + ACTIONS v29
-   The countdown responds to the card's real width; actions stay still and only
-   the individual hovered button changes its surface. */
-
+/* NALARINE — BERANDA COUNTDOWN + PROGRESS v30
+   One dynamic countdown, a meaningful yearly progress indicator, and the live schedule. */
 #menu .dash-main > #kartu-hitung.hero,
 #menu .dash-main > #kartu-hitung.hero:hover,
 #menu .dash-main > #kartu-hitung.hero:active,
@@ -10597,29 +10595,42 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
   width: 7px !important;
   height: 7px !important;
   flex: 0 0 7px !important;
-  border-radius: 50% !important;
+  border-radius: 2px !important;
   background: var(--dash-accent) !important;
 }
 #menu #kartu-hitung .countdown-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 26px !important;
+  padding: 4px 10px !important;
+  border: 1px solid var(--dash-line) !important;
+  border-radius: 8px !important;
+  background: var(--dash-canvas) !important;
   color: var(--dash-muted) !important;
-  font-size: .72rem !important;
+  font-size: .76rem !important;
   font-weight: 500 !important;
-  line-height: 1.3 !important;
+  line-height: 1.2 !important;
   white-space: nowrap !important;
 }
 #menu #kartu-hitung .countdown-content {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr) !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
   align-items: center !important;
-  gap: 20px !important;
+  gap: 24px !important;
   width: 100% !important;
+  min-width: 0 !important;
+}
+#menu #kartu-hitung .countdown-left {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
   min-width: 0 !important;
 }
 #menu #kartu-hitung .countdown-main {
   display: flex !important;
   align-items: baseline !important;
   flex-wrap: wrap !important;
-  gap: 4px 12px !important;
+  gap: 4px 10px !important;
   min-width: 0 !important;
 }
 #menu #kartu-hitung .hero-hari {
@@ -10627,70 +10638,105 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
   flex: 0 0 auto !important;
   margin: 0 !important;
   color: var(--dash-ink) !important;
-  font-size: clamp(2.8rem, 5.2vw, 4rem) !important;
+  font-size: clamp(2.35rem, 3.8vw, 2.85rem) !important;
   font-weight: 600 !important;
-  line-height: .98 !important;
-  letter-spacing: -.045em !important;
+  line-height: .95 !important;
+  letter-spacing: -.02em !important;
   font-variant-numeric: tabular-nums !important;
   white-space: nowrap !important;
 }
 #menu #kartu-hitung .countdown-unit {
   color: var(--dash-muted) !important;
-  font-size: .98rem !important;
+  font-size: 1rem !important;
   font-weight: 500 !important;
   line-height: 1.2 !important;
   white-space: nowrap !important;
 }
-#menu #kartu-hitung .countdown-date {
-  display: grid !important;
-  grid-template-columns: 40px minmax(0, 1fr) !important;
-  align-items: center !important;
-  gap: 12px !important;
+#menu #kartu-hitung .countdown-progress-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 280px !important;
   min-width: 0 !important;
-  min-height: 88px !important;
-  padding: 14px !important;
-  border: 1px solid var(--dash-line) !important;
-  border-radius: 12px !important;
+}
+#menu #kartu-hitung .countdown-progress-track {
+  display: block !important;
+  width: 100% !important;
+  height: 5px !important;
+  overflow: hidden !important;
+  border-radius: 4px !important;
   background: var(--dash-stone) !important;
 }
-#menu #kartu-hitung .countdown-date-icon {
-  display: flex !important;
+#menu #kartu-hitung .countdown-progress-fill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 4px !important;
+  background: var(--dash-accent) !important;
+}
+#menu #kartu-hitung .countdown-progress-caption {
+  color: var(--dash-muted) !important;
+  font-size: .76rem !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+#menu #kartu-hitung .countdown-date {
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) !important;
   align-items: center !important;
-  justify-content: center !important;
-  width: 40px !important;
-  height: 40px !important;
-  min-width: 40px !important;
-  flex: 0 0 40px !important;
+  gap: 14px !important;
+  width: max-content !important;
+  min-width: 248px !important;
+  max-width: 100% !important;
+  min-height: 88px !important;
+  padding: 14px 18px !important;
   border: 1px solid var(--dash-line) !important;
   border-radius: 10px !important;
+  background: var(--dash-canvas) !important;
+}
+#menu #kartu-hitung .countdown-date-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  flex: 0 0 38px !important;
+  border: 1px solid var(--dash-line) !important;
+  border-radius: 8px !important;
   background: var(--dash-surface) !important;
   color: var(--dash-accent) !important;
 }
 #menu #kartu-hitung .countdown-date-icon svg {
   display: block !important;
-  width: 19px !important;
-  height: 19px !important;
+  width: 18px !important;
+  height: 18px !important;
   flex: 0 0 auto !important;
 }
 #menu #kartu-hitung .countdown-date-copy {
   display: flex !important;
   flex-direction: column !important;
-  gap: 3px !important;
+  gap: 2px !important;
   min-width: 0 !important;
   overflow-wrap: anywhere !important;
 }
-#menu #kartu-hitung .countdown-date-label,
+#menu #kartu-hitung .countdown-date-label {
+  color: var(--dash-muted) !important;
+  font-size: .73rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
 #menu #kartu-hitung .countdown-date-meta {
   color: var(--dash-muted) !important;
-  font-size: .68rem !important;
+  font-size: .75rem !important;
   font-weight: 400 !important;
   line-height: 1.35 !important;
 }
 #menu #kartu-hitung .countdown-date-copy strong {
   color: var(--dash-ink) !important;
-  font-size: .9rem !important;
+  font-size: .96rem !important;
   font-weight: 600 !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
   overflow-wrap: anywhere !important;
 }
 #menu #kartu-hitung .countdown-live-title {
@@ -10700,53 +10746,40 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
   font-weight: 600 !important;
   line-height: 1.2 !important;
 }
-
-@container utbk-countdown (max-width: 620px) {
+@container utbk-countdown (max-width: 680px) {
   #menu #kartu-hitung .countdown-content {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 14px !important;
+    gap: 16px !important;
+  }
+  #menu #kartu-hitung .countdown-progress-wrap {
+    max-width: 100% !important;
   }
   #menu #kartu-hitung .countdown-date {
-    grid-template-columns: 36px minmax(0, 1fr) !important;
-    gap: 10px !important;
-    min-height: 76px !important;
-    padding: 12px !important;
-  }
-  #menu #kartu-hitung .countdown-date-icon {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    flex-basis: 36px !important;
-    border-radius: 9px !important;
-  }
-  #menu #kartu-hitung .countdown-date-icon svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
-  #menu #kartu-hitung .countdown-date-copy strong {
-    font-size: .84rem !important;
-  }
-  #menu #kartu-hitung .countdown-date-label,
-  #menu #kartu-hitung .countdown-date-meta {
-    font-size: .66rem !important;
-  }
-  #menu #kartu-hitung .countdown-status {
-    font-size: .68rem !important;
+    width: 100% !important;
+    min-width: 0 !important;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   #menu .dash-main > #kartu-hitung.hero,
   #menu .dash-main > #kartu-hitung.hero:hover,
   #menu .dash-main > #kartu-hitung.hero:active {
-    min-height: 164px !important;
-    padding: 18px 16px !important;
+    min-height: 0 !important;
+    padding: 20px 16px !important;
     gap: 16px !important;
   }
-  #menu #kartu-hitung .hero-hari {
-    font-size: clamp(2.65rem, 10vw, 3.25rem) !important;
+  #menu #kartu-hitung .countdown-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
   }
-  #menu #kartu-hitung .countdown-unit {
-    font-size: .82rem !important;
+  #menu #kartu-hitung .countdown-progress-wrap {
+    max-width: 100% !important;
+  }
+  #menu #kartu-hitung .countdown-date {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #menu #kartu-hitung .hero-hari {
+    font-size: clamp(2.35rem, 10vw, 2.85rem) !important;
   }
 }
 :root[data-theme="dark"] #menu .dash-main > #kartu-hitung.hero,
@@ -10764,9 +10797,20 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
 }
 :root[data-theme="dark"] #menu #kartu-hitung .countdown-status,
 :root[data-theme="dark"] #menu #kartu-hitung .countdown-unit,
+:root[data-theme="dark"] #menu #kartu-hitung .countdown-progress-caption,
 :root[data-theme="dark"] #menu #kartu-hitung .countdown-date-label,
 :root[data-theme="dark"] #menu #kartu-hitung .countdown-date-meta {
   color: #AFC0D5 !important;
+}
+:root[data-theme="dark"] #menu #kartu-hitung .countdown-status {
+  border-color: #314258 !important;
+  background: #1D3048 !important;
+}
+:root[data-theme="dark"] #menu #kartu-hitung .countdown-progress-track {
+  background: #314258 !important;
+}
+:root[data-theme="dark"] #menu #kartu-hitung .countdown-progress-fill {
+  background: #B8CBE2 !important;
 }
 :root[data-theme="dark"] #menu #kartu-hitung .countdown-date {
   border-color: #314258 !important;
