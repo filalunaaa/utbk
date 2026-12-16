@@ -202,8 +202,14 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
   </footer>
 </div>
 <div id="onboarding" role="dialog" aria-modal="true" aria-labelledby="ob-judul"></div>
-<aside class="sidebar" aria-label="Navigasi utama">
-  <a href="/" class="brand brand-link" aria-label="pytago.id"><span class="logo-fallback">pytago.id</span></a>
+<div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+<aside class="sidebar" id="primary-navigation" aria-label="Navigasi utama">
+  <div class="sidebar-head">
+    <a href="/" class="brand brand-link" aria-label="pytago.id"><span class="logo-fallback">pytago.id</span></a>
+    <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Tutup menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
   <nav class="side-nav">
     <a href="#" class="nav-link nl aktif" data-hal="menu" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></a>
     <a href="#" class="nav-link nl" data-hal="materi" aria-label="Jelajahi Materi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="17" r="3"/></svg><span>Jelajahi Materi</span></a>
@@ -226,9 +232,17 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
   </nav>
   <div class="side-profile-wrap"><a href="#" class="nav-link nl side-profil" data-hal="profil" aria-label="Profil saya"><span class="avatar" id="avatar-side">?</span><span><b id="side-nama">Profil</b><small>Lihat profil</small></span></a><button type="button" class="dash-gear side-profile-gear" id="dash-pengaturan" aria-label="Buka pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l-.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </aside>
-<header class="topbar"><div class="topbar-inner">
-  <a href="/" class="brand brand-link" aria-label="pytago.id"><span class="logo-fallback">pytago.id</span></a>
-</div></header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="brand brand-link" aria-label="pytago.id"><span class="logo-fallback">pytago.id</span></a>
+    <div class="topbar-actions">
+      <span class="mobile-page-name" id="mobile-page-name">Beranda</span>
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Buka menu navigasi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 <nav class="bottomnav" aria-label="Navigasi utama">
   <a href="#" class="nav-link nl aktif" data-hal="menu" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></a>
   <a href="#" class="nav-link nl" data-hal="setup" aria-label="Latihan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Latihan</span></a>
