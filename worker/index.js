@@ -28,7 +28,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "cf89b5c54b879387b4c77c0f1da865a7fd73978a";
+const FRONTEND_COMMIT = "844f3f5ac49565cd558a8191d1b49a2a43041022";
 const FRONTEND_BUILD = "dashboard-home-actions-removed-20261216-35";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
