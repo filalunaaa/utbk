@@ -10769,3 +10769,22 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
     padding: 8px !important;
   }
 }
+
+
+/* NALARINE — BERANDA QUICK ACTION HOVER FIX v27
+   The legacy enabled-hover rule had a more specific 999px radius.
+   Keep both actions rectangular in every pointer and keyboard state. */
+#menu #mulai-belajar .sec-aksi > #btn-materi,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup,
+#menu #mulai-belajar .sec-aksi > #btn-materi:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-materi:active,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:active,
+#menu #mulai-belajar .sec-aksi > #btn-materi:focus,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:focus,
+#menu #mulai-belajar .sec-aksi > #btn-materi:focus-visible,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:focus-visible,
+#menu #mulai-belajar .sec-aksi > #btn-materi:disabled,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:disabled {
+  border-radius: 8px !important;
+}
