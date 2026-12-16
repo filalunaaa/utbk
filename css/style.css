@@ -10126,7 +10126,17 @@ body[data-hal="menu"] .countdown-watermark {
   box-shadow: none !important;
   transform: none !important;
 }
+#menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
+  border-radius: 0 !important;
+}
 
+#menu #kartu-grafik .gr-ctrl .seg button:first-child[aria-pressed="true"] {
+  border-radius: 999px 0 0 999px !important;
+}
+
+#menu #kartu-grafik .gr-ctrl .seg button:last-child[aria-pressed="true"] {
+  border-radius: 0 999px 999px 0 !important;
+}
 #menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
   background: var(--dash-ink) !important;
   color: #FFFFFF !important;
