@@ -10500,3 +10500,31 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
     font-size: .74rem !important;
   }
 }
+
+
+/* NALARINE — BERANDA DATE RANGE PLAIN TEXT v24
+   Keep the date label; remove its capsule surface completely. */
+#menu #kartu-grafik .gr-head > .date-range-pill,
+#menu #kartu-grafik .gr-head > .date-range-pill:hover {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--dash-muted) !important;
+  box-shadow: none !important;
+  font-size: .78rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  #menu #kartu-grafik .gr-head > .date-range-pill,
+  #menu #kartu-grafik .gr-head > .date-range-pill:hover {
+    min-height: 0 !important;
+    padding: 0 !important;
+    font-size: .72rem !important;
+  }
+}
