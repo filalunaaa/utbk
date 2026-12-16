@@ -1743,6 +1743,8 @@ function tampil(id) {
   })[id] || 'menu';
   document.querySelectorAll('.halaman').forEach((h) => (h.hidden = h.id !== id));
   document.body.dataset.hal = id;
+  labelNavigasiAndroid(id);
+  tutupMenuAndroid(false);
   // NARO's floating launcher is outside the page DOM; clear its question context
   // as soon as navigation leaves the quiz screen.
   if (id !== 'kuis' && window.NAROWorkerUI?.setContext) {
@@ -5664,6 +5666,50 @@ $('file-gambar').addEventListener('change', (e) => {
   reader.readAsDataURL(file);
 });
 
+function labelNavigasiAndroid(id) {
+  const nama = {
+    menu: 'Beranda', materi: 'Jelajahi Materi', setup: 'Latihan',
+    tryout: 'Tryout', koleksi: 'Koleksi Soal', bank: 'Bank Soal',
+    'laporan-admin': 'Laporan Soal', statistik: 'Statistik',
+    rekomendasi: 'Rekomendasi', pengaturan: 'Pengaturan', profil: 'Profil'
+  };
+  const el = $('mobile-page-name');
+  if (el) el.textContent = nama[id] || 'Beranda';
+}
+function tutupMenuAndroid(kembalikanFokus) {
+  document.body.classList.remove('mobile-nav-open');
+  const tombol = $('mobile-menu-toggle');
+  if (tombol) {
+    tombol.setAttribute('aria-expanded', 'false');
+    tombol.setAttribute('aria-label', 'Buka menu navigasi');
+  }
+  const backdrop = $('mobile-nav-backdrop');
+  if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
+  if (kembalikanFokus && tombol) tombol.focus();
+}
+function bukaMenuAndroid() {
+  if (window.matchMedia && !window.matchMedia('(max-width: 899px)').matches) return;
+  document.body.classList.add('mobile-nav-open');
+  const tombol = $('mobile-menu-toggle');
+  if (tombol) {
+    tombol.setAttribute('aria-expanded', 'true');
+    tombol.setAttribute('aria-label', 'Tutup menu navigasi');
+  }
+  const backdrop = $('mobile-nav-backdrop');
+  if (backdrop) backdrop.setAttribute('aria-hidden', 'false');
+  const tutup = $('mobile-nav-close');
+  if (tutup) tutup.focus();
+}
+
+$('mobile-menu-toggle')?.addEventListener('click', () => {
+  if (document.body.classList.contains('mobile-nav-open')) tutupMenuAndroid(false);
+  else bukaMenuAndroid();
+});
+$('mobile-nav-close')?.addEventListener('click', () => tutupMenuAndroid(true));
+$('mobile-nav-backdrop')?.addEventListener('click', () => tutupMenuAndroid(true));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('mobile-nav-open')) tutupMenuAndroid(true);
+});
 document.querySelectorAll('.nav-link').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   if (sesi && sesi.aktif && a.classList.contains('keluar-kuis') && !confirm('Keluar dari sesi latihan sekarang?')) return;
@@ -5671,6 +5717,8 @@ document.querySelectorAll('.nav-link').forEach((a) => a.addEventListener('click'
     clearInterval(sesi.timer);
     sesi.aktif = false;
   }
+  tutupMenuAndroid(false);
+  labelNavigasiAndroid(a.dataset.hal);
   if (a.dataset.hal === 'statistik') renderStatistik();
   else if (a.dataset.hal === 'bank') renderBank();
   else if (a.dataset.hal === 'pengaturan') { renderPengaturan(); tampil('pengaturan'); }
