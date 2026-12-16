@@ -10908,7 +10908,7 @@ body .sidebar .sidebar-head .brand.brand-link {
   align-items: center !important;
   width: auto !important;
   min-width: 0 !important;
-  min-height: 30px !important;
+  min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -10920,16 +10920,16 @@ body .sidebar .sidebar-head .brand.brand-link {
 body .sidebar .sidebar-head .brand-logo {
   display: block !important;
   width: auto !important;
-  height: 30px !important;
-  max-width: 156px !important;
-  max-height: 30px !important;
+  height: 36px !important;
+  max-width: 180px !important;
+  max-height: 36px !important;
   object-fit: contain !important;
   object-position: left center !important;
 }
 body .sidebar .sidebar-head .logo-fallback {
   display: inline-flex !important;
   align-items: center !important;
-  min-height: 30px !important;
+  min-height: 36px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
