@@ -416,7 +416,11 @@ table.pivot td.nol{color:var(--muted);opacity:.55}
 .info-profil{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:10px 16px;margin-top:14px}
 .info-profil dt{color:var(--muted);font-size:.9rem}
 .info-profil dd{font-weight:600;margin:0;min-width:0;overflow-wrap:anywhere}
-select.input{appearance:auto}
+select.input{appearance:auto;color-scheme:light;accent-color:#18181B}
+select.input option{color:#18181B;background:#fff}
+select.input option:checked{color:#18181B;background:#F2F0EC}
+select.input:focus{border-color:#18181B!important;box-shadow:none!important;outline:2px solid rgba(24,24,27,.1);outline-offset:1px}
+input[type="checkbox"],input[type="radio"],input[type="range"]{accent-color:#18181B}
 
 .ringkasan-baris{display:flex;gap:32px;flex-wrap:wrap;margin-top:8px}
 .ringkasan-baris .skor{font-size:2rem}
