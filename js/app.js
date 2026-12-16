@@ -978,11 +978,11 @@ async function sinkron() {
   finally { await sinkronOpsional(); }
 }
 // Dipanggil setelah masuk atau saat aplikasi dibuka dalam keadaan sudah masuk
-async function mulaiSesi() {
+async function mulaiSesi(opsi = {}) {
   if (!AkunApp.sesi()) return;
     $('nav-laporan-admin').hidden = false;
   const welcomeAktif = document.documentElement.classList.contains('welcome-on');
-  if (window.obMemuat && !welcomeAktif) window.obMemuat(); // tahan dashboard sampai status onboarding jelas
+  if (opsi.tampilkanLoading !== false && window.obMemuat && !welcomeAktif) window.obMemuat(); // hanya login/pemulihan akun lama
   // Kalau data di browser ini milik akun lain, bersihkan dulu sebelum mengambil data akun yang baru masuk
   const uid = AkunApp.sesi().user_id;
   const pemilik = localStorage.getItem('utbk_pemilik');
@@ -6723,7 +6723,8 @@ async function aksiAkun(aksi) {
       return;
     }
 
-    await mulaiSesi();
+    if (aksi === 'masuk' && dariHalamanMasuk && window.tutupWelcome) window.tutupWelcome();
+    await mulaiSesi({ tampilkanLoading: aksi === 'masuk' });
     renderProfil(false);
     renderSalam();
     if (document.documentElement.classList.contains('welcome-on') && window.tutupWelcome) {
@@ -6836,15 +6837,17 @@ segarkanSoalBawaan();
 (async () => {
   if (window.obMemuat) window.obMemuat();
   const baruMasuk = await tanganiRedirectOAuth();
+  let signupInProgress = false;
+  try { signupInProgress = localStorage.getItem('utbk_signup_in_progress') === '1'; } catch (e) {}
   if (AkunApp.sesi()) {
-    await mulaiSesi();
-    try {
-      if (localStorage.getItem('utbk_signup_in_progress') === '1') {
+    await mulaiSesi({ tampilkanLoading: !signupInProgress });
+    if (signupInProgress) {
+      try {
         if (window.cekOnboarding) await window.cekOnboarding();
         localStorage.removeItem('utbk_signup_in_progress');
         localStorage.removeItem('utbk_signup_provider_pending');
-      }
-    } catch (e) {}
+      } catch (e) {}
+    }
   } else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
   else if (window.tutupOnboarding) window.tutupOnboarding();
   // Pulihkan sesi latihan/try out setelah data dan tampilan akun selesai diinisialisasi.
@@ -7104,17 +7107,41 @@ segarkanSoalBawaan();
     const offset = (new Date(tahun,bulan,1).getDay()+6)%7;
     const jumlah = new Date(tahun,bulan+1,0).getDate();
     const bulanNama = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-    const tahunOptions = Array.from({length:tahunIni-1899},(_,i)=>tahunIni-i).map(y=>`<option value="${y}" ${y===tahun?'selected':''}>${y}</option>`).join('');
-    const bulanOptions = bulanNama.map((n,i)=>`<option value="${i}" ${i===bulan?'selected':''}>${n}</option>`).join('');
+    const tahunOptions = Array.from({length:tahunIni-1899},(_,i)=>tahunIni-i);
+    const bulanOptions = bulanNama.map((nama, nilai) => ({ nilai, nama }));
+    const buatPemilihKalender = (jenis, label, pilihan, aktif) => {
+      const idMenu = 'ob-calendar-' + jenis + '-menu';
+      return `<div class="ob-calendar-picker ob-calendar-picker-${jenis}">
+        <button type="button" class="ob-calendar-picker-trigger" data-ob-calendar-picker-toggle="${jenis}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${idMenu}">
+          <span>${esc(label)}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="ob-calendar-picker-menu" id="${idMenu}" role="listbox" aria-label="Pilih ${jenis === 'bulan' ? 'bulan' : 'tahun'}" hidden>
+          ${pilihan.map((item) => {
+            const nilai = typeof item === 'object' ? item.nilai : item;
+            const nama = typeof item === 'object' ? item.nama : String(item);
+            const terpilih = Number(nilai) === Number(aktif);
+            return `<button type="button" class="ob-calendar-picker-option${terpilih ? ' is-selected' : ''}" role="option" aria-selected="${terpilih ? 'true' : 'false'}" data-ob-calendar-option="${jenis}" data-ob-calendar-value="${nilai}">
+              <span>${esc(nama)}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${terpilih ? '' : 'opacity="0"'}/></svg>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`;
+    };
     const hari = Array.from({length:offset},()=>'<span class="ob-calendar-empty" aria-hidden="true"></span>');
     for(let d=1;d<=jumlah;d++){
       const iso=`${tahun}-${String(bulan+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       const nonaktif=iso>hariIni(), aktif=iso===terpilih;
       hari.push(`<button type="button" class="ob-calendar-day${aktif?' is-selected':''}" data-ob-date="${iso}" ${nonaktif?'disabled':''} aria-pressed="${aktif?'true':'false'}">${d}</button>`);
     }
-    return `<div class="ob-calendar-head"><label class="ob-calendar-select"><span class="sr-only">Bulan</span><select id="ob-kalender-bulan">${bulanOptions}</select></label><label class="ob-calendar-select tahun"><span class="sr-only">Tahun</span><select id="ob-kalender-tahun">${tahunOptions}</select></label></div><div class="ob-calendar-weekdays"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="ob-calendar-grid">${hari.join('')}</div>`;
+    return `<div class="ob-calendar-head">${buatPemilihKalender('bulan', bulanNama[bulan], bulanOptions, bulan)}${buatPemilihKalender('tahun', String(tahun), tahunOptions, tahun)}</div><div class="ob-calendar-weekdays"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="ob-calendar-grid">${hari.join('')}</div>`;
   }
 
+  function tutupPemilihKalender() {
+    OB.querySelectorAll('.ob-calendar-picker-menu').forEach((menu) => { menu.hidden = true; });
+    OB.querySelectorAll('[data-ob-calendar-picker-toggle]').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+  }
   function buka() { terbuka = true; root.classList.add('ob-on'); }
   function bersihkanAnimasiMemuat() {
     timerMemuat.forEach((id) => clearTimeout(id));
@@ -7566,16 +7593,24 @@ segarkanSoalBawaan();
                 masukGoogle();
                 return;
               }
+              try { localStorage.setItem('utbk_signup_in_progress', '1'); } catch (e) {}
               konfirmasiPendaftaranAkhir = true;
               let j;
               try {
                 j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
+              } catch (error) {
+                try { localStorage.removeItem('utbk_signup_in_progress'); } catch (e) {}
+                throw error;
               } finally {
                 konfirmasiPendaftaranAkhir = false;
               }
               if (!j.access_token) {
                 kataSandiPendaftaran = '';
-                try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); localStorage.setItem('utbk_signup_needs_login', '1'); } catch (e) {}
+                try {
+                  localStorage.removeItem('utbk_signup_in_progress');
+                  localStorage.setItem('utbk_signup_email_pending', emailDaftar);
+                  localStorage.setItem('utbk_signup_needs_login', '1');
+                } catch (e) {}
                 tutup();
                 if (window.tampilWelcome) window.tampilWelcome('masuk');
                 const emailMasuk = $('input-email'); if (emailMasuk) emailMasuk.value = emailDaftar;
@@ -7583,13 +7618,15 @@ segarkanSoalBawaan();
                 return;
               }
               simpanSesiDariRespon(j, emailDaftar);
-              await mulaiSesi();
+              await mulaiSesi({ tampilkanLoading: false });
             } finally { pendaftaranSedangBerjalan = false; }
           }
           await pushProfil();
           try { localStorage.removeItem('utbk_signup_email_pending'); localStorage.removeItem('utbk_signup_provider_pending'); localStorage.removeItem('utbk_signup_needs_login'); } catch (e) {}
           kataSandiPendaftaran = '';
-          return await selesaiOnboarding();
+          const hasilSelesai = await selesaiOnboarding();
+          try { localStorage.removeItem('utbk_signup_in_progress'); } catch (e) {}
+          return hasilSelesai;
         }
         default: // layar penutup: masuk ke dashboard
           tutup(); tampil('menu'); renderBeranda(); renderProfil(false); renderSalam();
@@ -7606,6 +7643,30 @@ segarkanSoalBawaan();
   OB.addEventListener('submit', (e) => { e.preventDefault(); lanjut(); });
   OB.addEventListener('click', async (e) => {
     const t = e.target;
+    const calendarOption = t.closest('[data-ob-calendar-option]');
+    if (calendarOption) {
+      const jenis = calendarOption.dataset.obCalendarOption;
+      const nilai = Number(calendarOption.dataset.obCalendarValue);
+      const sekarang = bulanKalender || new Date();
+      const tahun = jenis === 'tahun' ? nilai : sekarang.getFullYear();
+      const bulan = jenis === 'bulan' ? nilai : sekarang.getMonth();
+      bulanKalender = new Date(tahun, bulan, 1);
+      const calendar = $('ob-calendar');
+      if (calendar) calendar.innerHTML = isiKalender($('ob-in') ? $('ob-in').value : '');
+      return;
+    }
+    const calendarToggle = t.closest('[data-ob-calendar-picker-toggle]');
+    if (calendarToggle) {
+      const jenis = calendarToggle.dataset.obCalendarPickerToggle;
+      const menu = $('ob-calendar-' + jenis + '-menu');
+      const bukaMenu = !!(menu && menu.hidden);
+      tutupPemilihKalender();
+      if (menu && bukaMenu) {
+        menu.hidden = false;
+        calendarToggle.setAttribute('aria-expanded', 'true');
+      }
+      return;
+    }
     const option = t.closest('[data-ob-option-value]');
     if (option) {
       const menu = option.closest('[role="listbox"]');
@@ -7619,6 +7680,7 @@ segarkanSoalBawaan();
       return;
     }
     if (!t.closest('[data-ob-combobox]')) tutupCombobox();
+    if (!t.closest('.ob-calendar-picker')) tutupPemilihKalender();
     if (t.closest('[data-ob-calendar-toggle]')) {
       const calendar = $('ob-calendar'), trigger = OB.querySelector('[data-ob-calendar-toggle]');
       if (calendar) { calendar.hidden = !calendar.hidden; if (trigger) trigger.setAttribute('aria-expanded', String(!calendar.hidden)); }
@@ -7665,11 +7727,6 @@ segarkanSoalBawaan();
     OB.querySelectorAll('[data-ob-av]').forEach((b) => b.classList.toggle('aktif', !!a && a.tipe === 'preset' && a.id === b.dataset.obAv));
   }
   OB.addEventListener('change', async (e) => {
-    if (e.target.id === 'ob-kalender-bulan' || e.target.id === 'ob-kalender-tahun') {
-      const bulan = $('ob-kalender-bulan'), tahun = $('ob-kalender-tahun');
-      if (bulan && tahun) { bulanKalender = new Date(Number(tahun.value), Number(bulan.value), 1); const c = $('ob-calendar'); if (c) c.innerHTML = isiKalender($('ob-in') ? $('ob-in').value : ''); }
-      return;
-    }
     if (tahap === 4 && e.target.name === 'ob-status') { perbaruiDetailJenjang(e.target.value); return; }
     if (tahap === 6 && e.target.name === 'ob-jur') {
       const summary = $('school-major-summary');
@@ -7712,6 +7769,42 @@ segarkanSoalBawaan();
     if (input) tampilkanOpsiCombobox(input, true);
   });
   OB.addEventListener('keydown', (e) => {
+    const calendarToggle = e.target.closest('[data-ob-calendar-picker-toggle]');
+    if (calendarToggle && (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      const jenis = calendarToggle.dataset.obCalendarPickerToggle;
+      const menu = $('ob-calendar-' + jenis + '-menu');
+      if (menu) {
+        const akanBuka = menu.hidden;
+        tutupPemilihKalender();
+        if (akanBuka) {
+          menu.hidden = false;
+          calendarToggle.setAttribute('aria-expanded', 'true');
+          const first = menu.querySelector('[data-ob-calendar-option]');
+          if (first) first.focus();
+        }
+      }
+      return;
+    }
+    const calendarOption = e.target.closest('[data-ob-calendar-option]');
+    if (calendarOption) {
+      const menu = calendarOption.closest('.ob-calendar-picker-menu');
+      const options = menu ? Array.from(menu.querySelectorAll('[data-ob-calendar-option]')) : [];
+      const index = options.indexOf(calendarOption);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        const kind = calendarOption.dataset.obCalendarOption;
+        tutupPemilihKalender();
+        const trigger = OB.querySelector('[data-ob-calendar-picker-toggle="' + kind + '"]');
+        if (trigger) trigger.focus();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? options.length - 1
+          : e.key === 'ArrowDown' ? Math.min(index + 1, options.length - 1) : Math.max(index - 1, 0);
+        if (options[next]) options[next].focus();
+      }
+      return;
+    }
     const input = e.target.closest('[data-ob-combobox-input]');
     if (!input) return;
     const menu = $(input.id + '-options');
