@@ -9404,3 +9404,36 @@ body[data-hal="menu"] .dash-gear {
   color: #fff !important;
   box-shadow: none !important;
 }
+
+
+/* Responsive dashboard columns: use a deterministic vertical flow below desktop. */
+@media (max-width: 1199px) {
+  #menu .dash-columns {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 17px !important;
+  }
+  #menu .dash-main,
+  #menu .dash-side {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 17px !important;
+  }
+  #menu .dash-main > *,
+  #menu .dash-side > * {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #menu .dash-side { display: flex !important; }
+}
