@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://id.nalarine.workers.dev/og-image.png?v=3">
 <link rel="icon" type="image/png" href="/favicon.png?v=20261215-modern-03">
 <meta name="theme-color" content="#0A2C6E">
-<meta name="pytago-build" content="dashboard-reference-20261216-04">
+<meta name="pytago-build" content="dashboard-reference-20261216-05">
 <script>
 // Welcome page: tampil untuk pengunjung baru atau saat reload di tengah onboarding yang belum selesai.
 (function(){try{
@@ -47,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
-<link rel="stylesheet" href="/css/style.css?v=dashboard-reference-20261216-04">
+<link rel="stylesheet" href="/css/style.css?v=dashboard-reference-20261216-05">
 
 
 <style id="naro-mobile-fab-logo-04">
@@ -121,7 +121,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 
 
 </head>
-<body>
+<body data-hal="menu">
 <div id="welcome" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-subtitle">
   <header class="auth-header">
     <a href="/" class="auth-brand" aria-label="pytago.id">
@@ -203,7 +203,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 </div>
 <div id="onboarding" role="dialog" aria-modal="true" aria-labelledby="ob-judul"></div>
 <aside class="sidebar" aria-label="Navigasi utama">
-  <div class="brand"><img class="brand-logo" src="/logo-nalarine.png?v=20261215-modern-03" alt="nalarine"><small>Learn. Practice. Improve.</small></div>
+  <a href="/" class="brand brand-link" aria-label="pytago.id"><span class="logo-fallback">pytago.id</span></a>
   <nav class="side-nav">
     <a href="#" class="nav-link nl aktif" data-hal="menu" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></a>
     <a href="#" class="nav-link nl" data-hal="materi" aria-label="Jelajahi Materi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="17" r="3"/></svg><span>Jelajahi Materi</span></a>
@@ -227,7 +227,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
   <div class="side-profile-wrap"><a href="#" class="nav-link nl side-profil" data-hal="profil" aria-label="Profil saya"><span class="avatar" id="avatar-side">?</span><span><b id="side-nama">Profil</b><small>Lihat profil</small></span></a><button type="button" class="dash-gear side-profile-gear" id="dash-pengaturan" aria-label="Buka pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l-.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </aside>
 <header class="topbar"><div class="topbar-inner">
-  <div class="brand"><img class="brand-logo" src="/logo-nalarine.png?v=20261215-modern-03" alt="nalarine"><small>Learn. Practice. Improve.</small></div>
+  <a href="/" class="brand brand-link" aria-label="pytago.id"><span class="logo-fallback">pytago.id</span></a>
 </div></header>
 <nav class="bottomnav" aria-label="Navigasi utama">
   <a href="#" class="nav-link nl aktif" data-hal="menu" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></a>
@@ -249,7 +249,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
       <div class="dash-aksi">
         <div class="dash-status" aria-live="polite">
           <span class="dash-status-dot" aria-hidden="true"></span>
-          <span>Ruang belajarmu</span>
+          <span>Beranda siap dipakai</span>
         </div>
         <button type="button" class="dash-gear dash-gear-mobile" id="dash-pengaturan-mobile" aria-label="Buka pengaturan" title="Pengaturan">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l-.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -300,15 +300,15 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
           </div>
           <div class="qa-grid">
             <button type="button" class="qa" data-qa="latihan">
-              <span class="qa-ik"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="13" rx="4"/><path d="M7.3 10.2L9.2 12.1L12.9 8.1"/></svg></span>
+              <span class="qa-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></svg></span>
               <b>Latihan</b>
             </button>
             <button type="button" class="qa" data-qa="tryout">
-              <span class="qa-ik"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.75"/><path d="M10 6.4V10L12.6 11.6"/></svg></span>
+              <span class="qa-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
               <b>Tryout</b>
             </button>
             <button type="button" class="qa" data-qa="bank">
-              <span class="qa-ik"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="4.2" rx="1.8"/><rect x="3.5" y="11.3" width="13" height="4.2" rx="1.8"/></svg></span>
+              <span class="qa-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="6" rx="2"/><rect x="5" y="13" width="14" height="7" rx="2"/></svg></span>
               <b>Bank Soal</b>
             </button>
           </div>
