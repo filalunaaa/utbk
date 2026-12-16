@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://id.nalarine.workers.dev/og-image.png?v=3">
 <link rel="icon" type="image/png" href="/favicon.png?v=20261215-modern-03">
 <meta name="theme-color" content="#0A2C6E">
-<meta name="pytago-build" content="dashboard-editorial-20261216-01">
+<meta name="pytago-build" content="dashboard-reference-20261216-02">
 <script>
 // Welcome page: tampil untuk pengunjung baru atau saat reload di tengah onboarding yang belum selesai.
 (function(){try{
@@ -47,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
-<link rel="stylesheet" href="/css/style.css?v=dashboard-editorial-20261216-01">
+<link rel="stylesheet" href="/css/style.css?v=dashboard-reference-20261216-02">
 
 
 <style id="naro-mobile-fab-logo-04">
@@ -239,37 +239,84 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 </nav>
 
 <main class="container">
-  <section id="menu" class="halaman">
+  <section id="menu" class="halaman dashboard-page">
     <header class="dash-head">
-      <div class="dash-teks"><h1 id="salam"></h1><p class="muted" id="salam-sub"></p><p class="muted dash-tgl" id="tgl-hari"></p></div>
-      <div class="dash-aksi"><button type="button" class="dash-gear dash-gear-mobile" id="dash-pengaturan-mobile" aria-label="Buka pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l-.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="avatar dash-avatar" id="dash-avatar" aria-label="Buka profil">?</button></div>
-    </header>
-    <div class="card hero" id="kartu-hitung"></div>
-    <div class="sum-grid" id="kartu-ringkasan"></div>
-
-    <div class="card" id="kartu-grafik">
-      <div class="gr-head"><div><h2>Perkembangan Belajar</h2><p class="muted">Lihat bagaimana progres belajarmu berkembang.</p></div></div>
-      <div class="gr-ctrl">
-        <div class="seg" role="group" aria-label="Periode" id="gr-periode"><button type="button" data-p="7" aria-pressed="true">7 Hari</button><button type="button" data-p="30" aria-pressed="false">30 Hari</button><button type="button" data-p="semua" aria-pressed="false">Semua Waktu</button></div>
-        <div class="seg" role="group" aria-label="Metrik" id="gr-metrik"><button type="button" data-m="jumlah" aria-pressed="true">Soal Dikerjakan</button><button type="button" data-m="akurasi" aria-pressed="false">Akurasi</button></div>
+      <div class="dash-teks">
+        <h1 id="salam"></h1>
+        <p class="muted" id="salam-sub"></p>
+        <p class="muted dash-tgl" id="tgl-hari"></p>
       </div>
-      <div id="grafik" class="grafik"></div>
-    </div>
-
-    <aside class="dash-rail" aria-label="Belajar dan berita pendidikan">
-      <section id="mulai-belajar" aria-labelledby="jdl-mulai">
-        <div class="sec-head"><h2 id="jdl-mulai">Mulai Belajar</h2><span class="sec-aksi"><button type="button" class="btn btn-secondary btn-kecil" id="btn-materi">Jelajahi materi</button><button type="button" class="btn btn-secondary btn-kecil" id="btn-ke-setup">Atur sesi</button></span></div>
-        <div class="qa-grid">
-          <button type="button" class="qa" data-qa="latihan"><span class="qa-ik"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><b>Latihan</b></button>
-          <button type="button" class="qa" data-qa="tryout"><span class="qa-ik"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Tryout</b></button>
-          <button type="button" class="qa" data-qa="bank"><span class="qa-ik"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19"/></svg></span><b>Bank Soal</b></button>
+      <div class="dash-aksi">
+        <div class="dash-status" aria-live="polite">
+          <span class="dash-status-dot" aria-hidden="true"></span>
+          <span>Ruang belajarmu</span>
         </div>
-      </section>
-      <div class="card" id="kartu-berita"></div>
-    </aside>
+        <button type="button" class="dash-gear dash-gear-mobile" id="dash-pengaturan-mobile" aria-label="Buka pengaturan" title="Pengaturan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l-.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l-.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+        <button type="button" class="avatar dash-avatar" id="dash-avatar" aria-label="Buka profil">?</button>
+      </div>
+    </header>
 
-    <div class="card" id="kartu-perkuat"></div>
+    <div class="dash-columns">
+      <div class="dash-main">
+        <section class="card hero play-card" id="kartu-hitung" aria-label="Hitung mundur UTBK"></section>
 
+        <section class="card play-card" id="kartu-grafik" aria-labelledby="progress-heading">
+          <div class="gr-head">
+            <div>
+              <h2 id="progress-heading">Perkembangan Belajar</h2>
+              <p class="muted">Lihat bagaimana progres belajarmu berkembang.</p>
+            </div>
+          </div>
+          <div class="gr-ctrl">
+            <div class="seg" role="group" aria-label="Periode" id="gr-periode">
+              <button type="button" data-p="7" aria-pressed="true">7 Hari</button>
+              <button type="button" data-p="30" aria-pressed="false">30 Hari</button>
+              <button type="button" data-p="semua" aria-pressed="false">Semua Waktu</button>
+            </div>
+            <div class="seg" role="group" aria-label="Metrik" id="gr-metrik">
+              <button type="button" data-m="jumlah" aria-pressed="true">Soal Dikerjakan</button>
+              <button type="button" data-m="akurasi" aria-pressed="false">Akurasi</button>
+            </div>
+          </div>
+          <div id="grafik" class="grafik"></div>
+        </section>
+
+        <section class="card play-card" id="kartu-perkuat" aria-label="Topik yang perlu diperkuat"></section>
+      </div>
+
+      <aside class="dash-side" aria-label="Ringkasan dan aktivitas belajar">
+        <section class="sum-grid" id="kartu-ringkasan" aria-label="Ringkasan statistik"></section>
+
+        <section id="mulai-belajar" class="play-card" aria-labelledby="jdl-mulai">
+          <div class="dash-section-heading">
+            <h2 id="jdl-mulai">Mulai Belajar</h2>
+            <span class="dash-section-dot" aria-hidden="true"></span>
+          </div>
+          <div class="sec-aksi">
+            <button type="button" class="btn btn-secondary btn-kecil" id="btn-materi">Jelajahi materi</button>
+            <button type="button" class="btn btn-secondary btn-kecil" id="btn-ke-setup">Atur sesi</button>
+          </div>
+          <div class="qa-grid">
+            <button type="button" class="qa" data-qa="latihan">
+              <span class="qa-ik"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="13" rx="4"/><path d="M7.3 10.2L9.2 12.1L12.9 8.1"/></svg></span>
+              <b>Latihan</b>
+            </button>
+            <button type="button" class="qa" data-qa="tryout">
+              <span class="qa-ik"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.75"/><path d="M10 6.4V10L12.6 11.6"/></svg></span>
+              <b>Tryout</b>
+            </button>
+            <button type="button" class="qa" data-qa="bank">
+              <span class="qa-ik"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="4.2" rx="1.8"/><rect x="3.5" y="11.3" width="13" height="4.2" rx="1.8"/></svg></span>
+              <b>Bank Soal</b>
+            </button>
+          </div>
+        </section>
+
+        <section class="card play-card" id="kartu-berita" aria-label="Berita pendidikan terbaru"></section>
+      </aside>
+    </div>
   </section>
 
   <section id="materi" class="halaman" hidden>
