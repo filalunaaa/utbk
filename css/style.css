@@ -9969,9 +9969,16 @@ body[data-hal="menu"] .countdown-watermark {
   body.mobile-nav-open { overflow: hidden !important; }
   body.mode-tamu .mobile-menu-toggle { display: none !important; }
 }
-.mobile-nav-backdrop,
-.mobile-menu-toggle,
-.mobile-nav-close { display: none; }
+@media (min-width: 900px) {
+  .mobile-nav-backdrop,
+  .mobile-menu-toggle,
+  .mobile-nav-close { display: none !important; }
+}
+@media (max-width: 899px) {
+  .mobile-nav-backdrop { display: block !important; }
+  .mobile-menu-toggle,
+  .mobile-nav-close { display: inline-flex !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
   .mobile-nav-backdrop { transition: none !important; }
