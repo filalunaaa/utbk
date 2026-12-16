@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "4160139977cb14b6c65586c46ceae045695eb931";
-const FRONTEND_BUILD = "onboarding-signup-gate-neutral-dropdown-08-41601399";
+const FRONTEND_COMMIT = "4a2ee8d9170060ce89896ff7cd5d05ddb1d182e3";
+const FRONTEND_BUILD = "onboarding-signup-gate-all-dropdowns-09-4a2ee8d9";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
