@@ -10104,7 +10104,7 @@ body[data-hal="menu"] .countdown-watermark {
   padding: 0 !important;
   overflow: hidden !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 9px !important;
   background: var(--dash-stone) !important;
 }
 
@@ -10126,7 +10126,7 @@ body[data-hal="menu"] .countdown-watermark {
 }
 
 #menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
-  border-radius: 999px !important;
+  border-radius: 9px !important;
   background: var(--dash-ink) !important;
   color: #FFFFFF !important;
 }
