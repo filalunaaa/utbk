@@ -3650,7 +3650,7 @@ $('isi-statistik').addEventListener('click', (e) => {
   const g = e.target.closest('[data-kem-lagi]'), m = e.target.closest('[data-kem-materi]');
   if (!f && !l && !g && !m) return;
   if (l) { const M = window._mt && window._mt(); if (M) M.mulai(l.dataset.kemLatih); return; }
-  if (m) { const b = $('btn-materi'); if (b) b.click(); return; }
+  if (m) { const navMateri = document.querySelector('.sidebar .side-nav .nav-link[data-hal="materi"]'); if (navMateri) navMateri.click(); return; }
   if (f) { filterKem = f.dataset.kemFilter; batasKem = 12; } else batasKem = 1e6;
   $('kemampuan-sub').innerHTML = kemampuanSubHTML();
 });
@@ -6877,7 +6877,7 @@ $('pilih-waktu').addEventListener('change', (e) => {
   DETIK_PER_SOAL = v;
   ringkasSesi();
 });
-$('btn-ke-setup').addEventListener('click', () => tampil('setup'));
+// Akses pengaturan sesi tetap tersedia melalui navigasi Latihan.
 // Saat sumber soal berubah, bangun ulang penghitung per topik dan subtopik.
 $('pilih-sumber').addEventListener('change', (e) => {
   if (!e.target.matches('input[name="sumber"]')) return;
