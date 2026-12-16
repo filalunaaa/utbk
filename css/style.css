@@ -11200,3 +11200,30 @@ body .sidebar .side-profile-wrap #dash-pengaturan svg {
   body .sidebar .mobile-nav-close,
   body .sidebar #dash-pengaturan { transition: none !important; }
 }
+
+
+/* Dashboard quick actions: prevent hover zoom and capsule morphing.
+   Keep the buttons' geometry fixed; only their existing color treatment may change. */
+#menu #mulai-belajar .sec-aksi > button#btn-materi,
+#menu #mulai-belajar .sec-aksi > button#btn-ke-setup,
+#menu #mulai-belajar .sec-aksi > button#btn-materi:hover,
+#menu #mulai-belajar .sec-aksi > button#btn-ke-setup:hover,
+#menu #mulai-belajar .sec-aksi > button#btn-materi:active,
+#menu #mulai-belajar .sec-aksi > button#btn-ke-setup:active,
+#menu #mulai-belajar .sec-aksi > button#btn-materi:focus,
+#menu #mulai-belajar .sec-aksi > button#btn-ke-setup:focus,
+#menu #mulai-belajar .sec-aksi > button#btn-materi:focus-visible,
+#menu #mulai-belajar .sec-aksi > button#btn-ke-setup:focus-visible {
+  border-radius: 8px !important;
+  transform: none !important;
+  scale: 1 !important;
+  translate: none !important;
+  rotate: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu #mulai-belajar .sec-aksi > button#btn-materi,
+  #menu #mulai-belajar .sec-aksi > button#btn-ke-setup {
+    transition: none !important;
+  }
+}
