@@ -9983,3 +9983,63 @@ body[data-hal="menu"] .countdown-watermark {
   .sidebar,
   .mobile-nav-backdrop { transition: none !important; }
 }
+
+
+/* Mobile dashboard actions: preserve the desktop tile composition even when
+   touch browsers keep :hover active after a tap. */
+@media (max-width: 600px) {
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+    min-height: 88px !important;
+    padding: 10px 4px !important;
+    border: 1px solid var(--dash-line) !important;
+    border-radius: 13px !important;
+    background: rgba(242, 240, 236, .72) !important;
+    color: var(--dash-ink) !important;
+    text-align: center !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  #menu #mulai-belajar .qa .qa-ik,
+  #menu #mulai-belajar .qa:hover .qa-ik,
+  #menu #mulai-belajar .qa:active .qa-ik {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: var(--dash-surface) !important;
+    color: var(--dash-accent) !important;
+  }
+
+  #menu #mulai-belajar .qa b,
+  #menu #mulai-belajar .qa:hover b,
+  #menu #mulai-belajar .qa:active b {
+    display: block !important;
+    color: var(--dash-ink) !important;
+    font-size: .7rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
+  #menu #mulai-belajar .qa:hover {
+    background: var(--dash-stone) !important;
+    border-color: #DCD7CE !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(20, 20, 19, .04) !important;
+  }
+}
