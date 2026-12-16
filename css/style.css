@@ -10388,3 +10388,63 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
   .flt-baris{gap:8px;overflow-x:auto;flex-wrap:nowrap}
   .flt-btn,.kem-chip{flex:0 0 auto;padding:6px 10px}
 }
+
+
+/* NALARINE — GLOBAL CHOICE CHIP COVERAGE v22 */
+/* Extend the compact selection treatment to standalone choice labels as well.
+   Topic and subtopic cards remain their own component. */
+.chip:not(.pv-chip):not(.sb-chip):not(.chip-folder)>span,
+#menu .chip:not(.pv-chip):not(.sb-chip)>span{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  width:auto!important;
+  margin:0;
+  padding:6px 12px!important;
+  border:1px solid var(--border)!important;
+  border-bottom:1px solid var(--border)!important;
+  border-radius:8px!important;
+  background:var(--card)!important;
+  color:var(--muted)!important;
+  font:inherit;
+  font-size:.84rem!important;
+  font-weight:500;
+  line-height:1.25;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  transition:background-color .14s ease,color .14s ease,border-color .14s ease;
+}
+.chip:not(.pv-chip):not(.sb-chip):not(.chip-folder):hover>input:not(:checked)+span,
+#menu .chip:not(.pv-chip):not(.sb-chip):hover>input:not(:checked)+span{
+  border-color:color-mix(in srgb,var(--text) 18%,var(--border))!important;
+  background:color-mix(in srgb,var(--text) 5%,var(--card))!important;
+  color:var(--text)!important;
+}
+.chip:not(.pv-chip):not(.sb-chip):not(.chip-folder)>input:checked+span,
+#menu .chip:not(.pv-chip):not(.sb-chip)>input:checked+span{
+  border:1px solid var(--text)!important;
+  border-bottom:1px solid var(--text)!important;
+  border-radius:8px!important;
+  background:var(--text)!important;
+  color:var(--card)!important;
+  font-weight:600;
+}
+.chip:not(.pv-chip):not(.sb-chip):not(.chip-folder)>input:focus-visible+span,
+#menu .chip:not(.pv-chip):not(.sb-chip)>input:focus-visible+span{
+  outline:2px solid var(--primary);
+  outline-offset:2px;
+}
+:root[data-theme="dark"] .chip:not(.pv-chip):not(.sb-chip):not(.chip-folder)>input:checked+span,
+:root[data-theme="dark"] #menu .chip:not(.pv-chip):not(.sb-chip)>input:checked+span{
+  border-color:var(--text)!important;
+  background:var(--text)!important;
+  color:var(--card)!important;
+}
+@media(max-width:600px){
+  .chip:not(.pv-chip):not(.sb-chip):not(.chip-folder)>span,
+  #menu .chip:not(.pv-chip):not(.sb-chip)>span{
+    min-height:34px!important;
+    padding:6px 10px!important;
+  }
+}
