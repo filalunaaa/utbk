@@ -11249,3 +11249,64 @@ body .sidebar .side-profile-wrap #dash-pengaturan svg {
     object-position: left center !important;
   }
 }
+
+
+/* Beranda — touch-safe warm-stone tiles.
+   The lift is reserved for desktop hover; touch states never move the grid. */
+#menu #mulai-belajar .qa,
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active,
+#menu #mulai-belajar .qa:focus,
+#menu #mulai-belajar .qa:focus-visible {
+  border-radius: 10px !important;
+}
+#menu #mulai-belajar .qa .qa-ik svg {
+  stroke-width: 1.75px !important;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 899px) {
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active,
+  #menu #mulai-belajar .qa:focus,
+  #menu #mulai-belajar .qa:focus-visible {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    box-shadow: none !important;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    background: var(--dash-stone) !important;
+    border-color: var(--dash-line) !important;
+  }
+
+  #menu #mulai-belajar .qa:focus {
+    outline: none !important;
+  }
+
+  #menu #mulai-belajar .qa:focus-visible {
+    outline: 2px solid var(--dash-accent) !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  #menu #mulai-belajar .qa:hover:not(:active) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(20, 20, 19, .04) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
