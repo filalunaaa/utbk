@@ -326,7 +326,5 @@
     }
   }
   document.querySelectorAll('.nav-link[data-hal="materi"]').forEach(function(a){a.addEventListener('click',bukaJelajahiMateri)});
-  var tombolMateri=$('btn-materi');
-  if(tombolMateri)tombolMateri.addEventListener('click',bukaJelajahiMateri);
   window._mt=function(){return {idx:idx,ukur:ukur,mt:mt,reset:function(){cache={};base=null},mulai:mulaiMateri,K:{MIN_PERLU:MIN_PERLU,AKU_PERLU:AKU_PERLU,MIN_KUASAI:MIN_KUASAI,AKU_KUASAI:AKU_KUASAI}}};
 })();
