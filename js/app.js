@@ -5749,6 +5749,7 @@ function renderHeader() {
   $('salam-sub').textContent = nama ? 'Siap meningkatkan kemampuan hari ini?' : 'Lengkapi profilmu agar belajar terasa lebih personal.';
   $('tgl-hari').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('dash-avatar').innerHTML = avatarIsi(p ? p.nama : '?');
+  $('dash-avatar').classList.add('avatar-circle');
 }
 var grafikState = { p: '7', m: 'jumlah' };
 function kunciTgl(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -5776,8 +5777,20 @@ function dataGrafik() {
   }
   return { pts, total: r.length };
 }
+function labelRentangGrafik() {
+  const akhir = new Date(); akhir.setHours(0, 0, 0, 0);
+  const awal = new Date(akhir);
+  if (grafikState.p === 'semua') {
+    const riwayat = Riwayat.ambil().filter((x) => x && Number.isFinite(x.t));
+    if (riwayat.length) { awal.setTime(Math.min(...riwayat.map((x) => x.t))); awal.setHours(0, 0, 0, 0); }
+  } else awal.setDate(awal.getDate() - (Number(grafikState.p) - 1));
+  const fmt = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }).replace(/\./g, '');
+  return fmt(awal) + ' – ' + fmt(akhir);
+}
 function gambarGrafik() {
   const el = $('grafik'); if (!el) return;
+  const range = document.querySelector('#kartu-grafik .date-range-pill');
+  if (range) range.textContent = labelRentangGrafik();
   const { pts, total } = dataGrafik();
   if (!total) {
     el.innerHTML = `<div class="gr-kosong"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><b>Belum ada riwayat belajar.</b><p class="muted">Mulai latihan pertamamu dan perkembanganmu akan muncul di sini.</p><button type="button" class="btn btn-primary" data-qa="latihan">Mulai Latihan</button></div>`;
@@ -5830,8 +5843,9 @@ function renderBeranda() {
   kh.classList.add('hero');
   const jd = jadwalBerikutnya();
   const hari = hariKeUjian(jd.mulai);
-  if (hari > 0) kh.innerHTML = `<div><p class="hero-lbl">MENUJU UTBK</p><div class="hero-hari">${hari} hari</div><p class="hero-tgl">${esc(ketJadwal(jd))}</p></div>`;
-  else kh.innerHTML = `<div><p class="hero-lbl">MENUJU UTBK</p><h2>UTBK sedang berlangsung. Semangat!</h2><p class="hero-tgl">${esc(ketJadwal(jd))}</p></div>`;
+  const countdownHead = `<div class="countdown-top"><span class="eyebrow"><span class="dot" aria-hidden="true"></span> MENUJU UTBK</span><span class="soft-badge">Ritme konsisten</span></div>`;
+  if (hari > 0) kh.innerHTML = `${countdownHead}<div class="hero-hari">${hari} hari</div><p class="hero-tgl">${esc(ketJadwal(jd))}</p>`;
+  else kh.innerHTML = `${countdownHead}<h2>UTBK sedang berlangsung</h2><p class="hero-tgl">${esc(ketJadwal(jd))}</p>`;
 
   const ik = (path) => `<span class="sum-ik"><svg viewBox="0 0 24 24">${path}</svg></span>`;
   const kartu = (path, angka, label) => `<button type="button" class="sum-card" aria-label="${label}: ${angka}. Buka statistik lengkap">${ik(path)}<b>${angka}</b><span>${label}</span></button>`;
@@ -5856,9 +5870,8 @@ function renderBeranda() {
   const rr = Riwayat.ambil().slice().reverse().find((x) => x && x.topik === lemah.nama);
   const mapel = rr && rr.mapel ? namaMapel(rr.mapel) : '';
   const pr = lemah.pct < 50 ? ['tinggi', 'Prioritas tinggi'] : lemah.pct < 75 ? ['sedang', 'Prioritas sedang'] : ['baik', 'Cukup baik'];
-  kp.innerHTML = `<h2>Perlu diperkuat</h2>
-    <p style="margin:0 0 2px"><strong>${esc(lemah.nama)}</strong> <span class="prio ${pr[0]}">${pr[1]}</span></p>
-    <div class="rek-baris muted">${mapel ? `<span>${esc(mapel)}</span>` : ''}<span>${lemah.pct}% akurat</span><span>${lemah.total} soal dikerjakan</span></div>
+  kp.innerHTML = `<div class="focus-top"><div><span class="eyebrow">PERLU DIPERKUAT</span><h3 class="focus-title">${esc(lemah.nama)}</h3></div><span class="priority-pill">${pr[1]}</span></div>
+    <div class="focus-meta">${mapel ? `<span>${esc(mapel)}</span>` : ''}<span>${lemah.pct}% akurat</span><span>${lemah.total} soal dikerjakan</span></div>
     <div class="progress"><div class="progress-bar" style="width:${lemah.pct}%"></div></div>
     ${(() => { const rc = rincianSubTopik(lemah.nama, rr && rr.mapel); const f = rc && rc.subs.find((x) => x.k === 'perlu' || x.k === 'sedang'); return f ? `<p class="rek-catatan" style="margin:8px 0 0">Fokus subtopik: <b>${esc(f.n.nama)}</b> (${f.u.acc}%)</p>` : ''; })()}
     <button type="button" class="btn btn-primary btn-kecil" data-latihan="${esc(lemah.nama)}" style="margin-top:8px">Latihan 5 Soal</button>
@@ -5928,8 +5941,7 @@ function tampilBerita(basi) {
   const el = $('kartu-berita');
   el.innerHTML = `<div class="berita-aksi"><h2 style="margin:0">Berita Pendidikan Terbaru</h2><button type="button" class="berita-refresh" data-berita="muat" aria-label="Perbarui berita" title="Perbarui berita"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg></button></div>
     ${basi ? '<p class="muted">Gagal memperbarui, menampilkan berita tersimpan.</p>' : ''}
-    <ul class="daftar-berita">${_berita.data.slice(0, 5).map((b) => `<li><a href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.judul)}</a>
-      <div class="muted">${esc(b.sumber || '')}${b.tanggal ? ' · ' + esc(fmtTglBerita(b.tanggal)) : ''}</div></li>`).join('')}</ul>
+    <div class="daftar-berita">${_berita.data.slice(0, 5).map((b) => `<article class="news-item"><span class="news-dot" aria-hidden="true"></span><div class="news-body"><h4 class="news-title"><a href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.judul)}</a></h4><p class="news-meta">${esc(b.sumber || '')}${b.tanggal ? ' · ' + esc(fmtTglBerita(b.tanggal)) : ''}</p></div></article>`).join('')}</div>
     <p class="muted" style="margin:10px 0 0;font-size:.82rem">Berita dari media, bukan pengumuman resmi. Info resmi ada di <a href="https://portal.snpmb.id" target="_blank" rel="noopener">portal SNPMB</a>.</p>`;
 }
 const BERITA_API_CADANGAN = 'https://id.nalarine.workers.dev/api/berita';
