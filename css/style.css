@@ -10140,3 +10140,14 @@ body[data-hal="menu"] .countdown-watermark {
     font-size: .65rem !important;
   }
 }
+
+
+/* Dashboard: remove the remaining horizontal rules around the metric strip
+   and beneath the greeting/date header without changing their spacing. */
+#menu .dash-head {
+  border-bottom: 0 !important;
+}
+#menu #kartu-ringkasan.sum-grid {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
