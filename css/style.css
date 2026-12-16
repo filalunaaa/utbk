@@ -10048,7 +10048,7 @@ body[data-hal="menu"] .countdown-watermark {
 /* Dashboard quick links: solid ink pills, matching the reference. */
 #menu #mulai-belajar .sec-aksi {
   display: flex !important;
-  justify-content: flex-end !important;
+  justify-content: flex-start !important;
   align-items: center !important;
   flex-wrap: wrap !important;
   gap: 8px !important;
@@ -10085,7 +10085,7 @@ body[data-hal="menu"] .countdown-watermark {
 
 @media (max-width: 600px) {
   #menu #mulai-belajar .sec-aksi {
-    justify-content: flex-end !important;
+    justify-content: flex-start !important;
     gap: 7px !important;
     margin-bottom: 12px !important;
   }
