@@ -322,3 +322,38 @@ html.ob-loading-on body {
 #onboarding .ob-calendar-day:disabled{color:#c7c4bd;cursor:not-allowed}
 #onboarding .ob-calendar-empty{aspect-ratio:1}
 @media(max-width:480px){#onboarding .ob-calendar{width:100%;padding:12px}#onboarding .ob-calendar-day{border-radius:7px}}
+
+
+/* Nalarine combobox for campus and study-program choices. */
+#onboarding .ob-combobox{position:relative;min-width:0}
+#onboarding .ob-combobox-input{width:100%;padding-right:42px}
+#onboarding .ob-combobox-menu{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:10040;
+  max-height:min(320px,42vh);overflow:auto;overscroll-behavior:contain;
+  padding:4px;border:1px solid #E4E2DD;border-radius:11px;
+  background:#fff;color:#18181B;box-shadow:0 8px 22px rgba(24,24,27,.08);
+}
+#onboarding .ob-combobox-menu[hidden]{display:none!important}
+#onboarding .ob-combobox-option{
+  width:100%;min-height:42px;padding:9px 11px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;border:0;border-radius:7px;
+  background:#fff;color:#18181B;font-family:inherit;font-size:13px;
+  font-weight:400;line-height:1.35;text-align:left;cursor:pointer;
+}
+#onboarding .ob-combobox-option:hover,
+#onboarding .ob-combobox-option.is-active,
+#onboarding .ob-combobox-option[aria-selected="true"]{background:#F2F0EC}
+#onboarding .ob-combobox-option[aria-selected="true"]{font-weight:600}
+#onboarding .ob-combobox-option span{min-width:0;overflow-wrap:anywhere}
+#onboarding .ob-combobox-option svg{width:16px;height:16px;flex:0 0 16px;color:#18181B}
+#onboarding .ob-combobox-empty{padding:12px;color:#6E6D68;font-size:12px}
+#onboarding .ob-combobox-input:focus{border-color:#18181B!important;box-shadow:none!important}
+#onboarding .ob-calendar-select select{color-scheme:light;accent-color:#18181B}
+#onboarding .ob-calendar-select select option{color:#18181B;background:#fff}
+#onboarding .ob-calendar-select select option:checked{color:#18181B;background:#F2F0EC}
+#onboarding .ob-calendar-select select:focus{border-color:#18181B;box-shadow:none}
+#onboarding .ob-switch input{accent-color:#18181B}
+@media(max-width:520px){
+  #onboarding .ob-combobox-menu{max-height:36vh;border-radius:10px}
+  #onboarding .ob-combobox-option{min-height:44px;font-size:13px}
+}
