@@ -9437,3 +9437,46 @@ body[data-hal="menu"] .dash-gear {
   }
   #menu .dash-side { display: flex !important; }
 }
+
+/* Dashboard first-paint alignment: keep the menu shell consistent before JS navigation runs. */
+body[data-hal="menu"] .sidebar,
+body[data-hal="menu"] .sidebar *,
+body[data-hal="menu"] .topbar,
+body[data-hal="menu"] .topbar * {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+body[data-hal="menu"] .brand-link {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0 !important;
+  color: var(--dash-ink) !important;
+  text-decoration: none !important;
+}
+body[data-hal="menu"] .sidebar .brand.brand-link {
+  width: 100%;
+}
+body[data-hal="menu"] .topbar .brand.brand-link {
+  min-height: 30px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+body[data-hal="menu"] .brand-link .logo-fallback {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px;
+  padding: 5px 12px;
+  border: 1px solid var(--dash-line);
+  border-radius: 999px;
+  background: var(--dash-stone);
+  color: var(--dash-ink);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+body[data-hal="menu"] .countdown-watermark {
+  display: none !important;
+}
