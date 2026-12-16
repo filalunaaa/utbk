@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "c465c54bd246c0485581da7ff5c5d4923bdb0654";
-const FRONTEND_BUILD = "dashboard-reference-20261216-12";
+const FRONTEND_COMMIT = "PENDING_CSS_COMMIT";
+const FRONTEND_BUILD = "dashboard-reference-20261216-13";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
