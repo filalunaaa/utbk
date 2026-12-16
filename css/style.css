@@ -11227,3 +11227,25 @@ body .sidebar .side-profile-wrap #dash-pengaturan svg {
     transition: none !important;
   }
 }
+
+
+/* Desktop sidebar brand: restore the larger cropped wordmark without changing mobile. */
+@media (min-width: 900px) {
+  body .sidebar .sidebar-head {
+    min-height: 64px !important;
+    padding: 4px 6px 12px !important;
+  }
+  body .sidebar .sidebar-head .brand.brand-link {
+    flex: 0 0 auto !important;
+    min-height: 52px !important;
+  }
+  body .sidebar .sidebar-head .brand-logo {
+    display: block !important;
+    width: 208px !important;
+    height: 52px !important;
+    max-width: 208px !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: left center !important;
+  }
+}
