@@ -309,10 +309,20 @@ html.ob-loading-on body {
 #onboarding .ob-date-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #onboarding .ob-calendar{width:min(100%,360px);margin-top:10px;padding:14px;border:1px solid var(--ob-hairline);border-radius:14px;background:#fff;color:var(--ob-ink);box-shadow:0 8px 24px rgba(24,24,27,.08)}
 #onboarding .ob-calendar[hidden]{display:none!important}
-#onboarding .ob-calendar-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,.72fr);gap:8px;margin-bottom:14px}
-#onboarding .ob-calendar-select{min-width:0}
-#onboarding .ob-calendar-select select{width:100%;height:38px;padding:0 10px;border:1px solid var(--ob-hairline);border-radius:8px;background:#fff;color:var(--ob-ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1.2;outline:none}
-#onboarding .ob-calendar-select select:focus{border-color:var(--ob-accent);box-shadow:0 0 0 2px rgba(59,85,110,.12)}
+#onboarding .ob-calendar-head{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;margin-bottom:14px}
+#onboarding .ob-calendar-picker{position:relative;min-width:0}
+#onboarding .ob-calendar-picker-trigger{width:100%;height:40px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #DEDCD6;border-radius:8px;background:#fff;color:#18181B;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer;transition:background .14s,border-color .14s}
+#onboarding .ob-calendar-picker-trigger:hover{background:#F7F6F3;border-color:#C9C6BF}
+#onboarding .ob-calendar-picker-trigger:focus-visible{outline:2px solid rgba(24,24,27,.14);outline-offset:2px}
+#onboarding .ob-calendar-picker-trigger svg{width:15px;height:15px;flex:0 0 15px;color:#5F5D58}
+#onboarding .ob-calendar-picker-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;max-height:240px;overflow:auto;overscroll-behavior:contain;padding:4px;border:1px solid #E3E1DC;border-radius:9px;background:#fff;color:#18181B;box-shadow:0 8px 20px rgba(24,24,27,.09)}
+#onboarding .ob-calendar-picker-menu[hidden]{display:none!important}
+#onboarding .ob-calendar-picker-option{width:100%;min-height:36px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:9px;border:0;border-radius:6px;background:#fff;color:#18181B;font-family:inherit;font-size:12px;font-weight:400;line-height:1.35;text-align:left;cursor:pointer}
+#onboarding .ob-calendar-picker-option:hover,#onboarding .ob-calendar-picker-option:focus-visible{outline:none;background:#F6F5F2}
+#onboarding .ob-calendar-picker-option.is-selected{background:#F0EFEB;font-weight:600}
+#onboarding .ob-calendar-picker-option svg{width:15px;height:15px;flex:0 0 15px;color:#18181B}
+#onboarding .ob-calendar-picker-year .ob-calendar-picker-menu{max-height:260px}
+@media(max-width:480px){#onboarding .ob-calendar-head{grid-template-columns:minmax(0,1fr) 100px;gap:7px}#onboarding .ob-calendar-picker-trigger{height:42px;padding:0 9px;font-size:12px}#onboarding .ob-calendar-picker-menu{max-height:210px}}
 #onboarding .ob-calendar-weekdays,#onboarding .ob-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 #onboarding .ob-calendar-weekdays{margin-bottom:6px;color:var(--ob-muted);font-size:11px;font-weight:500}
 #onboarding .ob-calendar-weekdays span{padding:5px 0}
@@ -348,10 +358,6 @@ html.ob-loading-on body {
 #onboarding .ob-combobox-option svg{width:16px;height:16px;flex:0 0 16px;color:#18181B}
 #onboarding .ob-combobox-empty{padding:12px;color:#6E6D68;font-size:12px}
 #onboarding .ob-combobox-input:focus{border-color:#18181B!important;box-shadow:none!important}
-#onboarding .ob-calendar-select select{color-scheme:light;accent-color:#18181B}
-#onboarding .ob-calendar-select select option{color:#18181B;background:#fff}
-#onboarding .ob-calendar-select select option:checked{color:#18181B;background:#F2F0EC}
-#onboarding .ob-calendar-select select:focus{border-color:#18181B;box-shadow:none}
 #onboarding .ob-switch input{accent-color:#18181B}
 @media(max-width:520px){
   #onboarding .ob-combobox-menu{max-height:36vh;border-radius:10px}
