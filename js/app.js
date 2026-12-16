@@ -5918,7 +5918,7 @@ function renderBeranda() {
   const rr = Riwayat.ambil().slice().reverse().find((x) => x && x.topik === lemah.nama);
   const mapel = rr && rr.mapel ? namaMapel(rr.mapel) : '';
   const pr = lemah.pct < 50 ? ['tinggi', 'Prioritas tinggi'] : lemah.pct < 75 ? ['sedang', 'Prioritas sedang'] : ['baik', 'Cukup baik'];
-  kp.innerHTML = `<div class="focus-top"><div><span class="eyebrow">PERLU DIPERKUAT</span><h3 class="focus-title">${esc(lemah.nama)}</h3></div><span class="priority-pill">${pr[1]}</span></div>
+  kp.innerHTML = `<div class="focus-top"><div><h3 class="focus-title">${esc(lemah.nama)}</h3></div><span class="priority-pill priority-${pr[0]}">${pr[1]}</span></div>
     <div class="focus-meta">${mapel ? `<span>${esc(mapel)}</span>` : ''}<span>${lemah.pct}% akurat</span><span>${lemah.total} soal dikerjakan</span></div>
     <div class="progress"><div class="progress-bar" style="width:${lemah.pct}%"></div></div>
     ${(() => { const rc = rincianSubTopik(lemah.nama, rr && rr.mapel); const f = rc && rc.subs.find((x) => x.k === 'perlu' || x.k === 'sedang'); return f ? `<p class="rek-catatan" style="margin:8px 0 0">Fokus subtopik: <b>${esc(f.n.nama)}</b> (${f.u.acc}%)</p>` : ''; })()}
