@@ -10213,3 +10213,178 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
     height: 41px !important;
   }
 }
+
+
+/* NALARINE — SHARED COMPACT SELECTION CONTROLS */
+/* Segmented controls use one quiet track and a fitted active segment.
+   Radius stays rectangular enough to avoid the full-pill treatment. */
+.seg:not(#gr-periode):not(#gr-metrik),
+.pilihan.seg-r{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:3px;
+  padding:3px;
+  border:1px solid var(--border)!important;
+  border-radius:9px!important;
+  background:color-mix(in srgb,var(--text) 5%,var(--card))!important;
+  box-shadow:none!important;
+}
+.seg:not(#gr-periode):not(#gr-metrik)>button,
+.pilihan.seg-r .chip>span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  width:auto;
+  margin:0;
+  padding:5px 12px;
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:var(--muted)!important;
+  font:inherit;
+  font-size:.84rem;
+  font-weight:500;
+  line-height:1.2;
+  white-space:nowrap;
+  box-shadow:none!important;
+  transition:background-color .14s ease,color .14s ease,border-color .14s ease;
+}
+.seg:not(#gr-periode):not(#gr-metrik)>button:hover:not([aria-pressed="true"]),
+.pilihan.seg-r .chip:hover input:not(:checked)+span{
+  background:color-mix(in srgb,var(--text) 7%,var(--card))!important;
+  color:var(--text)!important;
+}
+.seg:not(#gr-periode):not(#gr-metrik)>button[aria-pressed="true"],
+.seg:not(#gr-periode):not(#gr-metrik)>button.aktif,
+.pilihan.seg-r .chip>input:checked+span{
+  border:1px solid var(--text)!important;
+  border-radius:6px!important;
+  background:var(--text)!important;
+  color:var(--card)!important;
+  font-weight:600;
+  box-shadow:none!important;
+}
+.seg:not(#gr-periode):not(#gr-metrik)>button:focus-visible,
+.pilihan.seg-r .chip>input:focus-visible+span{
+  outline:2px solid var(--primary);
+  outline-offset:2px;
+}
+
+/* Independent radio/checkbox choices are individual controls, not underlined tabs. */
+.pilihan:not(.seg-r):not(.flt-kolom) .chip>span,
+#menu .chip>span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  width:auto;
+  margin:0;
+  padding:6px 12px;
+  border:1px solid var(--border)!important;
+  border-radius:8px!important;
+  border-bottom:1px solid var(--border)!important;
+  background:var(--card)!important;
+  color:var(--muted)!important;
+  font:inherit;
+  font-size:.84rem;
+  font-weight:500;
+  line-height:1.25;
+  box-shadow:none!important;
+  transition:background-color .14s ease,color .14s ease,border-color .14s ease;
+}
+.pilihan:not(.seg-r):not(.flt-kolom) .chip:hover input:not(:checked)+span,
+#menu .chip:hover input:not(:checked)+span{
+  background:color-mix(in srgb,var(--text) 5%,var(--card))!important;
+  border-color:color-mix(in srgb,var(--text) 18%,var(--border))!important;
+  color:var(--text)!important;
+}
+.pilihan:not(.seg-r):not(.flt-kolom) .chip>input:checked+span,
+#menu .chip>input:checked+span{
+  border:1px solid var(--text)!important;
+  border-bottom:1px solid var(--text)!important;
+  border-radius:8px!important;
+  background:var(--text)!important;
+  color:var(--card)!important;
+  font-weight:600;
+}
+.pilihan:not(.seg-r):not(.flt-kolom) .chip>input:focus-visible+span,
+#menu .chip>input:focus-visible+span{
+  outline:2px solid var(--primary);
+  outline-offset:2px;
+}
+
+/* Material filters and mastery filters keep their meaning, now on compact
+   rectangular controls rather than underline tabs. */
+.flt-baris{
+  gap:8px;
+  border:0!important;
+}
+.flt-btn,
+.kem-chip{
+  min-height:34px;
+  padding:6px 12px;
+  border:1px solid var(--border)!important;
+  border-radius:8px!important;
+  border-bottom:1px solid var(--border)!important;
+  background:var(--card)!important;
+  color:var(--muted)!important;
+  font:inherit;
+  font-size:.84rem;
+  font-weight:500;
+  line-height:1.2;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  transition:background-color .14s ease,color .14s ease,border-color .14s ease;
+}
+.flt-btn:hover:not([aria-pressed="true"]),
+.kem-chip:hover:not([aria-pressed="true"]){
+  background:color-mix(in srgb,var(--text) 5%,var(--card))!important;
+  border-color:color-mix(in srgb,var(--text) 18%,var(--border))!important;
+  color:var(--text)!important;
+}
+.flt-btn[aria-pressed="true"]{
+  border:1px solid var(--c)!important;
+  border-radius:8px!important;
+  border-bottom:1px solid var(--c)!important;
+  background:var(--cs)!important;
+  color:var(--ct)!important;
+  font-weight:600;
+}
+.flt-btn[aria-pressed="true"] .flt-dot{
+  opacity:1;
+  box-shadow:none!important;
+}
+.kem-chip[aria-pressed="true"]{
+  border:1px solid var(--text)!important;
+  border-radius:8px!important;
+  border-bottom:1px solid var(--text)!important;
+  background:var(--text)!important;
+  color:var(--card)!important;
+  font-weight:600;
+}
+:root[data-theme="dark"] .seg:not(#gr-periode):not(#gr-metrik)>button[aria-pressed="true"],
+:root[data-theme="dark"] .pilihan.seg-r .chip>input:checked+span,
+:root[data-theme="dark"] .pilihan:not(.seg-r):not(.flt-kolom) .chip>input:checked+span,
+:root[data-theme="dark"] #menu .chip>input:checked+span,
+:root[data-theme="dark"] .kem-chip[aria-pressed="true"]{
+  border-color:var(--text)!important;
+  background:var(--text)!important;
+  color:var(--card)!important;
+}
+@media(max-width:600px){
+  .seg:not(#gr-periode):not(#gr-metrik)>button,
+  .pilihan.seg-r .chip>span{
+    min-height:34px;
+    padding:5px 10px;
+  }
+  .pilihan:not(.seg-r):not(.flt-kolom) .chip>span,
+  #menu .chip>span{
+    min-height:34px;
+    padding:6px 10px;
+  }
+  .flt-baris{gap:8px;overflow-x:auto;flex-wrap:nowrap}
+  .flt-btn,.kem-chip{flex:0 0 auto;padding:6px 10px}
+}
