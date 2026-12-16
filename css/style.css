@@ -10043,3 +10043,55 @@ body[data-hal="menu"] .countdown-watermark {
     box-shadow: 0 4px 12px rgba(20, 20, 19, .04) !important;
   }
 }
+
+
+/* Dashboard quick links: align both navy pills like the approved reference. */
+#menu #mulai-belajar .sec-aksi {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 0 0 12px !important;
+}
+
+#menu #mulai-belajar .sec-aksi > #btn-materi,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup,
+#menu #mulai-belajar .sec-aksi > #btn-materi:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-materi:active,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:active {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 32px !important;
+  padding: 6px 12px !important;
+  border: 1px solid #0D3276 !important;
+  border-radius: 999px !important;
+  background: #0D3276 !important;
+  color: #FFFFFF !important;
+  font-size: .68rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#menu #mulai-belajar .sec-aksi > #btn-materi:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:hover:enabled {
+  background: #09285F !important;
+  border-color: #09285F !important;
+}
+
+@media (max-width: 600px) {
+  #menu #mulai-belajar .sec-aksi {
+    justify-content: flex-end !important;
+    gap: 7px !important;
+    margin-bottom: 12px !important;
+  }
+  #menu #mulai-belajar .sec-aksi > .btn {
+    min-height: 32px !important;
+    padding: 6px 11px !important;
+    font-size: .66rem !important;
+  }
+}
