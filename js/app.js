@@ -6714,8 +6714,13 @@ async function aksiAkun(aksi) {
     return pesanAkun('Formulir pendaftaran belum siap. Muat ulang halaman, lalu coba lagi.');
   }
   if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
+  let loginPertamaSetelahDaftar = false;
   try {
     if (aksi === 'masuk') {
+      // Pendaftaran dengan konfirmasi email kembali ke layar masuk.
+      // Login pertama setelah pendaftaran bukan login biasa: jangan tampilkan
+      // layar "Menyiapkan akunmu" yang sebelumnya terasa seperti bagian signup.
+      try { loginPertamaSetelahDaftar = localStorage.getItem('utbk_signup_needs_login') === '1'; } catch (e) {}
       const j = await authReq('token?grant_type=password', { email, password: pass });
       simpanSesiDariRespon(j, email);
       try { localStorage.removeItem('utbk_signup_needs_login'); } catch (e) {}
@@ -6724,7 +6729,7 @@ async function aksiAkun(aksi) {
     }
 
     if (aksi === 'masuk' && dariHalamanMasuk && window.tutupWelcome) window.tutupWelcome();
-    await mulaiSesi({ tampilkanLoading: aksi === 'masuk' });
+    await mulaiSesi({ tampilkanLoading: aksi === 'masuk' && !loginPertamaSetelahDaftar });
     renderProfil(false);
     renderSalam();
     if (document.documentElement.classList.contains('welcome-on') && window.tutupWelcome) {
