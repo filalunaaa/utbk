@@ -6638,7 +6638,16 @@ async function tanganiRedirectOAuth() {
   const q = new URLSearchParams(h.slice(1));
   history.replaceState(null, '', location.pathname + location.search); // hapus token dari alamat
   if (q.get('error_description')) {
-    pesanAkun('Masuk dengan Google gagal: ' + q.get('error_description'));
+    const detail = q.get('error_description');
+    let pesan = 'Masuk dengan Google gagal: ' + detail;
+    try {
+      const loginGoogle = sessionStorage.getItem('pytago_google_login_pending') === '1';
+      if (loginGoogle && /database error saving new user|onboarding|required|signup/i.test(detail)) {
+        pesan = 'Akun Google ini belum terdaftar di Pytago. Pilih “Buat akun baru”, selesaikan 12 langkah onboarding, lalu hubungkan Google di langkah terakhir.';
+      }
+      sessionStorage.removeItem('pytago_google_login_pending');
+    } catch (e) {}
+    pesanAkun(pesan);
     return false;
   }
   const at = q.get('access_token');
@@ -7335,7 +7344,7 @@ segarkanSoalBawaan();
         form: `<div class="ob-f"><label for="ob-date-display">Tanggal lahir <em class="ob-opt">opsional</em></label><div class="ob-date-control"><input class="ob-input ob-date-display" id="ob-date-display" type="text" value="${esc(formatTanggalLokal(p.tanggalLahir))}" placeholder="Pilih tanggal lahir" readonly aria-haspopup="dialog" aria-controls="ob-calendar"><input id="ob-in" type="hidden" value="${esc(p.tanggalLahir)}"><button type="button" class="ob-date-trigger" data-ob-calendar-toggle aria-label="Buka kalender" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg></button></div><div class="ob-calendar" id="ob-calendar" role="dialog" aria-label="Pilih tanggal lahir" hidden>${isiKalender(p.tanggalLahir)}</div></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` }; }
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
         form: teksIn('Kota domisili', { wajib: false }, 'Contoh: Dagestan', p.kota, 40, 'autocomplete="address-level2" ') };
-      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })(); const authFields = AkunApp.sesi() ? '' : googlePending ? '<p class="ob-catatan">Setelah menekan tombol, kamu akan memilih akun Google untuk menyelesaikan pendaftaran.</p>' : `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div>`; const tombolAkhir = AkunApp.sesi() ? 'Simpan dan selesai' : googlePending ? 'Buat Akun dengan Google' : 'Buat Akun'; return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: tombolAkhir,
+      case 11: { const emailPending = (() => { try { return localStorage.getItem('utbk_signup_email_pending') || (AkunApp.sesi() && AkunApp.sesi().email) || ''; } catch (e) { return ''; } })(); const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })(); const authFields = AkunApp.sesi() ? '' : googlePending ? `<div class="ob-f"><label for="ob-email-daftar">Email Google yang akan digunakan</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><p class="ob-catatan">Gunakan alamat email yang sama dengan akun Google yang akan kamu pilih pada langkah berikutnya.</p>` : `<div class="ob-f"><label for="ob-email-daftar">Email akun</label><input class="ob-input" id="ob-email-daftar" type="email" autocomplete="email" value="${esc(emailPending)}" placeholder="nama@email.com"></div><div class="ob-f"><label for="ob-sandi-daftar">Kata sandi</label><input class="ob-input" id="ob-sandi-daftar" type="password" minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" value="${esc(kataSandiPendaftaran)}"><small>Kata sandi tidak disimpan sebagai draf. Jika halaman dimuat ulang, masukkan kembali di sini.</small></div>`; const tombolAkhir = AkunApp.sesi() ? 'Simpan dan selesai' : googlePending ? 'Buat Akun dengan Google' : 'Buat Akun'; return { teks: bubble('Hampir selesai! Atur privasi profilmu, lalu buat akun.'), tombol: tombolAkhir,
         form: `${authFields}<label class="ob-switch"><input type="checkbox" id="ob-publik" ${p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain bisa membuka profilmu lewat link. Hanya nama, username, avatar, dan deskripsi yang tampil.</small></span></label>
         <div class="ob-f" id="ob-wadah-user" ${p.publik && !p.username ? '' : 'hidden'}><label for="ob-username2">Username untuk link publik</label><input class="ob-input" id="ob-username2" maxlength="20" autocapitalize="none" autocomplete="off" placeholder="huruf kecil, angka, atau _ (3-20 karakter)" value="${esc(p.username)}"></div>
         <label class="ob-switch"><input type="checkbox" id="ob-statistik" ${p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Akurasi dan topik latihanmu ikut terlihat, hanya jika profil publik aktif.</small></span></label>${AkunApp.sesi() ? '' : '<p class="ob-catatan">Akun baru hanya dibuat setelah kamu menekan tombol Buat Akun.</p>'}` }; }
@@ -7513,6 +7522,31 @@ segarkanSoalBawaan();
   }
   const gagalSimpan = () => pesan('Belum bisa menyimpan ke akunmu. Periksa koneksi, lalu coba lagi.');
 
+  // Izin pendaftaran berumur pendek dibuat hanya setelah pengguna mencapai langkah ke-12.
+  // Trigger BEFORE INSERT di auth.users memeriksa izin ini untuk email maupun Google OAuth.
+  async function siapkanIzinPendaftaran(email, provider) {
+    const p = ambilProfil();
+    const hasil = await rest('rpc/pytago_prepare_signup', {
+      method: 'POST',
+      public: true,
+      body: {
+        p_email: email,
+        p_provider: provider,
+        p_profile: {
+          nama: p.nama,
+          username: p.username,
+          status_pendidikan: p.statusPendidikan,
+          sekolah: p.sekolah,
+          jurusan: p.jurusan,
+          target: p.target,
+          perguruan_tinggi_npsn: p.perguruanTinggiNpsn,
+          program_studi_id: p.programStudiId
+        }
+      }
+    });
+    if (!hasil || hasil.ok !== true) throw new Error('Izin pendaftaran belum dapat disiapkan. Periksa data onboarding lalu coba lagi.');
+  }
+
   async function selesaiOnboarding() {
     if (!profilLengkap(ambilProfil())) { atur(ambilProfil().nama ? 4 : 0); return; }
     st.simpan({ selesai: true, tahap: TOTAL });
@@ -7587,17 +7621,19 @@ segarkanSoalBawaan();
           const googlePending = (() => { try { return localStorage.getItem('utbk_signup_provider_pending') === 'google'; } catch (e) { return false; } })();
           const emailDaftar = $('ob-email-daftar') ? $('ob-email-daftar').value.trim() : '';
           const sandiDaftar = $('ob-sandi-daftar') ? $('ob-sandi-daftar').value : '';
-          if (!AkunApp.sesi() && !googlePending && (!emailDaftar || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDaftar))) return pesan('Masukkan email yang valid.');
+          if (!AkunApp.sesi() && (!emailDaftar || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDaftar))) return pesan('Masukkan email yang valid.');
           if (!AkunApp.sesi() && !googlePending && sandiDaftar.length < 6) return pesan('Kata sandi minimal 6 karakter.');
           ProfilApp.simpan({ ...ambilProfil(), publik, tampilkanStatistik: stat, username: u });
           if (!AkunApp.sesi()) {
             pendaftaranSedangBerjalan = true;
             try {
               if (googlePending) {
-                try { localStorage.setItem('utbk_signup_in_progress', '1'); sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
+                await siapkanIzinPendaftaran(emailDaftar, 'google');
+                try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); localStorage.setItem('utbk_signup_in_progress', '1'); sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
                 masukGoogle();
                 return;
               }
+              await siapkanIzinPendaftaran(emailDaftar, 'email');
               try { localStorage.setItem('utbk_signup_in_progress', '1'); } catch (e) {}
               konfirmasiPendaftaranAkhir = true;
               let j;
