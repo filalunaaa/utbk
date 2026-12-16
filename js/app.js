@@ -720,7 +720,11 @@ function simpanSesiDariRespon(j, email) {
     email
   });
 }
+let konfirmasiPendaftaranAkhir = false;
 async function authReq(path, body, token) {
+  if (path === 'signup' && !konfirmasiPendaftaranAkhir) {
+    throw new Error('Pendaftaran hanya dapat dikirim dari tombol Buat Akun di langkah terakhir.');
+  }
   const headers = { apikey: SB_KEY, 'Content-Type': 'application/json' };
   if (token) headers.Authorization = 'Bearer ' + token;
   const r = await fetch(SB_URL + '/auth/v1/' + path, { method: 'POST', headers, body: JSON.stringify(body || {}) });
@@ -6595,7 +6599,8 @@ async function aksiAkun(aksi) {
     return;
   }
 
-  if (aksi === 'daftar' && dariHalamanMasuk) {
+  if (aksi === 'daftar') {
+    if (AkunApp.sesi()) return pesanAkun('Kamu sudah masuk. Keluar dari akun ini sebelum membuat akun baru.');
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return pesanAkun('Masukkan alamat email yang valid.');
     if (pass.length < 6) return pesanAkun('Kata sandi minimal 6 karakter.');
     try { localStorage.setItem('utbk_signup_email_pending', email); } catch (e) {}
@@ -6603,8 +6608,12 @@ async function aksiAkun(aksi) {
     if (fullnameInput && fullnameInput.value.trim()) ProfilApp.simpan({ ...(ProfilApp.ambil() || {}), nama: fullnameInput.value.trim() });
     if (window.tutupWelcome) window.tutupWelcome();
     const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
-    if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(!lanjutkanDraft);
-    return;
+    if (window.mulaiOnboardingPublik) {
+      window.mulaiOnboardingPublik(!lanjutkanDraft);
+      return;
+    }
+    kataSandiPendaftaran = '';
+    return pesanAkun('Formulir pendaftaran belum siap. Muat ulang halaman, lalu coba lagi.');
   }
   if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
   try {
@@ -6612,18 +6621,6 @@ async function aksiAkun(aksi) {
       const j = await authReq('token?grant_type=password', { email, password: pass });
       simpanSesiDariRespon(j, email);
       try { localStorage.removeItem('utbk_signup_needs_login'); } catch (e) {}
-    } else if (aksi === 'daftar') {
-      const nama = fullnameInput ? fullnameInput.value.trim() : '';
-      if (dariHalamanMasuk && nama.length < 2) return pesanAkun('Masukkan nama minimal 2 karakter.');
-      const payload = { email, password: pass };
-      if (nama) payload.data = { full_name: nama };
-      const j = await authReq('signup', payload);
-      if (!j.access_token) {
-        if (window.tampilkanFeedbackAuth) window.tampilkanFeedbackAuth('Akun berhasil didaftarkan. Periksa email untuk konfirmasi, lalu masuk.', 'success');
-        else pesanAkun('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.');
-        return;
-      }
-      simpanSesiDariRespon(j, email);
     } else {
       return;
     }
@@ -6884,7 +6881,7 @@ segarkanSoalBawaan();
     if (!valid) return;
 
     submitButton.disabled = true;
-    submitButton.textContent = mode === 'masuk' ? 'Memproses…' : 'Membuat akun…';
+    submitButton.textContent = mode === 'masuk' ? 'Memproses…' : 'Menyiapkan profil…';
     try {
       await aksiAkun(mode === 'masuk' ? 'masuk' : 'daftar');
     } finally {
@@ -7036,7 +7033,47 @@ segarkanSoalBawaan();
 
   const PTN_SARAN = ['Universitas Indonesia', 'Universitas Gadjah Mada', 'Institut Teknologi Bandung', 'Institut Pertanian Bogor', 'Universitas Airlangga', 'Institut Teknologi Sepuluh Nopember', 'Universitas Padjadjaran', 'Universitas Diponegoro', 'Universitas Brawijaya', 'Universitas Sebelas Maret', 'Universitas Hasanuddin', 'Universitas Sumatera Utara', 'Universitas Negeri Jakarta', 'Universitas Pendidikan Indonesia', 'Universitas Negeri Malang', 'Universitas Negeri Yogyakarta', 'Universitas Negeri Semarang', 'Universitas Andalas', 'Universitas Syiah Kuala', 'Universitas Udayana', 'Universitas Jenderal Soedirman', 'Universitas Sriwijaya', 'Universitas Lampung', 'Universitas Riau', 'Universitas Sam Ratulangi', 'Universitas Mulawarman', 'Universitas Lambung Mangkurat', 'Universitas Jember'];
   const PRODI_SARAN = ['Kedokteran', 'Kedokteran Gigi', 'Farmasi', 'Keperawatan', 'Teknik Informatika', 'Ilmu Komputer', 'Sistem Informasi', 'Teknik Elektro', 'Teknik Mesin', 'Teknik Sipil', 'Teknik Industri', 'Arsitektur', 'Matematika', 'Statistika', 'Fisika', 'Kimia', 'Biologi', 'Manajemen', 'Akuntansi', 'Ilmu Ekonomi', 'Hukum', 'Psikologi', 'Ilmu Komunikasi', 'Hubungan Internasional', 'Sastra Inggris', 'Pendidikan Matematika', 'Agroteknologi', 'Kehutanan'];
-  const datalist = (id, arr) => `<datalist id="${id}">${arr.map((x) => `<option value="${esc(x)}"></option>`).join('')}</datalist>`;
+  function inputPilihanHTML(id, label, placeholder, value) {
+    const menuId = id + '-options';
+    return `<div class="ob-f ob-combobox-field">${lab(id, label, true, false)}
+      <div class="ob-combobox">
+        <input class="ob-input ob-combobox-input" id="${id}" maxlength="120" placeholder="${esc(placeholder)}" value="${esc(value || '')}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="${menuId}" data-ob-combobox-input>
+        <div class="ob-combobox-menu" id="${menuId}" role="listbox" hidden></div>
+      </div>
+    </div>`;
+  }
+  function tampilkanOpsiCombobox(input, paksaBuka) {
+    if (!input) return;
+    const menu = $(input.id + '-options');
+    if (!menu) return;
+    const semua = Array.isArray(input._obOptions) ? input._obOptions : [];
+    const q = input.value.trim().toLocaleLowerCase('id-ID');
+    const hasil = semua.filter((item) => !q || item.toLocaleLowerCase('id-ID').includes(q)).slice(0, q ? 60 : 32);
+    menu.innerHTML = hasil.length ? hasil.map((item, index) => {
+      const selected = item === input.value.trim();
+      const optionId = input.id + '-option-' + index;
+      return `<button type="button" class="ob-combobox-option" id="${optionId}" role="option" aria-selected="${selected ? 'true' : 'false'}" data-ob-option-value="${esc(item)}">
+        <span>${esc(item)}</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3 6.4 11l6.1-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${selected ? '' : 'opacity="0"'}/></svg>
+      </button>`;
+    }).join('') : '<div class="ob-combobox-empty">Tidak ada pilihan yang cocok</div>';
+    const bukaMenu = !!paksaBuka && hasil.length > 0;
+    menu.hidden = !bukaMenu;
+    input.setAttribute('aria-expanded', String(bukaMenu));
+    if (!bukaMenu) {
+      input.removeAttribute('aria-activedescendant');
+      delete input.dataset.obActiveIndex;
+    }
+  }
+  function pasangOpsiCombobox(id, options) {
+    const input = $(id);
+    if (!input) return;
+    input._obOptions = Array.from(new Set((options || []).map((value) => String(value || '').trim()).filter(Boolean)));
+    tampilkanOpsiCombobox(input, document.activeElement === input);
+  }
+  function tutupCombobox() {
+    OB.querySelectorAll('[data-ob-combobox-input]').forEach((input) => tampilkanOpsiCombobox(input, false));
+  }
   const bubble = (...baris) => `<div class="ob-bubble" aria-live="polite"><p id="ob-judul">${esc(baris[0])}</p>${baris.slice(1).map((b) => `<p>${esc(b)}</p>`).join('')}</div>`;
   const lab = (id, t, wajib, opsional) => `<label for="${id}">${t}${wajib ? ' <span style="color:var(--ob-err)">*</span>' : ''}${opsional ? ' <em class="ob-opt">opsional</em>' : ''}</label>`;
   const radio = (nama, daftar, nilai) => daftar.filter((o) => o[0]).map(([v, l]) => `<label class="ob-opsi"><input type="radio" name="${nama}" value="${esc(v)}" ${nilai === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('');
@@ -7153,17 +7190,17 @@ segarkanSoalBawaan();
       };
       case 5: return { teks: bubble('Di mana kamu sedang menempuh pendidikan?'), tombol: 'Lanjut',
         form: statusKuliah(p.statusPendidikan)
-          ? `<div class="ob-f">${lab('ob-kampus', 'Perguruan tinggi', true, false)}<input class="ob-input" id="ob-kampus" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(p.sekolah)}" list="ob-kampus-list" autocomplete="off"><datalist id="ob-kampus-list"></datalist></div>`
+          ? inputPilihanHTML('ob-kampus', 'Perguruan tinggi', 'Ketik nama universitas atau institut', p.sekolah)
           : teksIn('Sekolah', { wajib: true }, 'Contoh: SMA Negeri 1 Sildi', p.sekolah, 80, 'autocomplete="organization" ') };
       case 6: return statusKuliah(p.statusPendidikan)
         ? { teks: bubble('Apa program studi yang sedang kamu tempuh saat ini?'), tombol: 'Lanjut',
-            form: `<div class="ob-f">${lab('ob-prodi-kuliah', 'Program studi', true, false)}<input class="ob-input" id="ob-prodi-kuliah" maxlength="120" placeholder="Pilih program studi sesuai kampus" value="${esc(p.jurusan)}" list="ob-prodi-kuliah-list" autocomplete="off"><datalist id="ob-prodi-kuliah-list"></datalist></div>` }
+            form: inputPilihanHTML('ob-prodi-kuliah', 'Program studi', 'Pilih program studi sesuai kampus', p.jurusan) }
         : { teks: `<header class="ob-education-intro"><h1>Jurusan sekolahmu apa<span>?</span></h1></header>`, tombol: 'Lanjut',
             form: formJurusanSekolah(p) };
       case 7: return { teks: bubble('Sudah punya kampus tujuan? Isi target PTN-mu di sini.'), tombol: 'Lanjut',
-        form: `<div class="ob-f">${lab('ob-in', 'Target PTN', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Ketik nama universitas atau institut" value="${esc(draf.ptn)}" list="ob-ptn" autocomplete="off"><datalist id="ob-ptn"></datalist></div>` };
+        form: inputPilihanHTML('ob-in', 'Target PTN', 'Ketik nama universitas atau institut', draf.ptn) };
       case 8: return { teks: bubble('Kalau begitu, program studi apa yang ingin kamu perjuangkan?'), tombol: 'Lanjut',
-        form: (draf.ptn ? `<div class="ob-ptn-context"><span>Target PTN</span><strong>${esc(draf.ptn)}</strong></div>` : '') + `<div class="ob-f">${lab('ob-in', 'Program studi tujuan', true, false)}<input class="ob-input" id="ob-in" maxlength="120" placeholder="Pilih program studi dari daftar" value="${esc(draf.prodi)}" list="ob-prodi" autocomplete="off"><datalist id="ob-prodi"></datalist></div>` };
+        form: (draf.ptn ? `<div class="ob-ptn-context"><span>Target PTN</span><strong>${esc(draf.ptn)}</strong></div>` : '') + inputPilihanHTML('ob-in', 'Program studi tujuan', 'Pilih program studi dari daftar', draf.prodi) };
       case 9: { bulanKalender = p.tanggalLahir ? new Date(Number(p.tanggalLahir.slice(0,4)),Number(p.tanggalLahir.slice(5,7))-1,1) : new Date(); return { teks: bubble('Sekarang, boleh tahu tanggal lahirmu?'), tombol: 'Lanjut',
         form: `<div class="ob-f"><label for="ob-date-display">Tanggal lahir <em class="ob-opt">opsional</em></label><div class="ob-date-control"><input class="ob-input ob-date-display" id="ob-date-display" type="text" value="${esc(formatTanggalLokal(p.tanggalLahir))}" placeholder="Pilih tanggal lahir" readonly aria-haspopup="dialog" aria-controls="ob-calendar"><input id="ob-in" type="hidden" value="${esc(p.tanggalLahir)}"><button type="button" class="ob-date-trigger" data-ob-calendar-toggle aria-label="Buka kalender" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg></button></div><div class="ob-calendar" id="ob-calendar" role="dialog" aria-label="Pilih tanggal lahir" hidden>${isiKalender(p.tanggalLahir)}</div></div><p class="ob-catatan">Tanggal lahir tidak pernah ditampilkan ke orang lain.</p>` }; }
       case 10: return { teks: bubble('Kamu tinggal di kota mana?'), tombol: 'Lanjut',
@@ -7201,8 +7238,7 @@ segarkanSoalBawaan();
     if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
     if (tahap === 5 && statusKuliah(ambilProfil().statusPendidikan)) {
       muatKampusProfil().then((kampus) => {
-        const list = $('ob-kampus-list');
-        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}"></option>`).join('');
+        pasangOpsiCombobox('ob-kampus', kampus.map(teksKampus));
       }).catch((e) => { console.error('Gagal memuat kampus onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
     }
     if (tahap === 6 && statusKuliah(ambilProfil().statusPendidikan)) {
@@ -7212,15 +7248,13 @@ segarkanSoalBawaan();
           const k = kampus.find((x) => x.npsn === ambilProfil().perguruanTinggiNpsn);
           if (!k) { pesan('Pilih perguruan tinggi terlebih dahulu pada langkah sebelumnya.'); return; }
           const prodi = await muatProdiProfil(k.npsn);
-          const list = $('ob-prodi-kuliah-list');
-          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}"></option>`).join('');
+          pasangOpsiCombobox('ob-prodi-kuliah', prodi.map(teksProdi));
         } catch (e) { console.error('Gagal memuat program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
       })();
     }
     if (tahap === 7) {
       muatKampusProfil().then((kampus) => {
-        const list = $('ob-ptn');
-        if (list) list.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}"></option>`).join('');
+        pasangOpsiCombobox('ob-in', kampus.map(teksKampus));
       }).catch((e) => { console.error('Gagal memuat daftar PTN onboarding:', e); pesan('Daftar kampus belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
     }
     if (tahap === 8) {
@@ -7230,8 +7264,7 @@ segarkanSoalBawaan();
           const k = kampus.find((x) => teksKampus(x) === draf.ptn);
           if (!k) { pesan('Pilih kampus dari daftar pada langkah sebelumnya.'); return; }
           const prodi = await muatProdiProfil(k.npsn);
-          const list = $('ob-prodi');
-          if (list) list.innerHTML = prodi.map((p) => `<option value="${esc(teksProdi(p))}"></option>`).join('');
+          pasangOpsiCombobox('ob-in', prodi.map(teksProdi));
         } catch (e) { console.error('Gagal memuat daftar program studi onboarding:', e); pesan('Daftar program studi belum bisa dimuat. Coba kembali sebentar lagi.'); }
       })();
     }
@@ -7435,8 +7468,15 @@ segarkanSoalBawaan();
                 masukGoogle();
                 return;
               }
-              const j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
+              konfirmasiPendaftaranAkhir = true;
+              let j;
+              try {
+                j = await authReq('signup', { email: emailDaftar, password: sandiDaftar, data: { full_name: ambilProfil().nama || '' } });
+              } finally {
+                konfirmasiPendaftaranAkhir = false;
+              }
               if (!j.access_token) {
+                kataSandiPendaftaran = '';
                 try { localStorage.setItem('utbk_signup_email_pending', emailDaftar); localStorage.setItem('utbk_signup_needs_login', '1'); } catch (e) {}
                 tutup();
                 if (window.tampilWelcome) window.tampilWelcome('masuk');
@@ -7468,6 +7508,19 @@ segarkanSoalBawaan();
   OB.addEventListener('submit', (e) => { e.preventDefault(); lanjut(); });
   OB.addEventListener('click', async (e) => {
     const t = e.target;
+    const option = t.closest('[data-ob-option-value]');
+    if (option) {
+      const menu = option.closest('[role="listbox"]');
+      const input = menu && OB.querySelector('[data-ob-combobox-input][aria-controls="' + menu.id + '"]');
+      if (input) {
+        input.value = option.dataset.obOptionValue || '';
+        tampilkanOpsiCombobox(input, false);
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        input.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (!t.closest('[data-ob-combobox]')) tutupCombobox();
     if (t.closest('[data-ob-calendar-toggle]')) {
       const calendar = $('ob-calendar'), trigger = OB.querySelector('[data-ob-calendar-toggle]');
       if (calendar) { calendar.hidden = !calendar.hidden; if (trigger) trigger.setAttribute('aria-expanded', String(!calendar.hidden)); }
@@ -7535,12 +7588,13 @@ segarkanSoalBawaan();
       }
       return;
     }
-    if (e.target.id === 'ob-ptn') {
+    if (tahap === 7 && e.target.id === 'ob-in') {
       const kampus = await muatKampusProfil().catch(() => []);
       const k = kampus.find((x) => teksKampus(x) === e.target.value.trim());
       draf.ptnNpsn = k ? k.npsn : '';
+      draf.ptn = e.target.value.trim();
       draf.prodi = '';
-      st.simpan({ ptn: e.target.value.trim(), prodi: '' });
+      st.simpan({ ptn: draf.ptn, prodi: '' });
       return;
     }
     if (e.target.id === 'ob-publik') { const w = $('ob-wadah-user'); if (w) w.hidden = !(e.target.checked && !ambilProfil().username); return; }
@@ -7555,7 +7609,43 @@ segarkanSoalBawaan();
       pa.textContent = ''; segarAvatar();
     } catch (er) { pa.textContent = er.message; }
   });
+  OB.addEventListener('focusin', (e) => {
+    const input = e.target.closest('[data-ob-combobox-input]');
+    if (input) tampilkanOpsiCombobox(input, true);
+  });
+  OB.addEventListener('keydown', (e) => {
+    const input = e.target.closest('[data-ob-combobox-input]');
+    if (!input) return;
+    const menu = $(input.id + '-options');
+    if (!menu) return;
+    if (e.key === 'Escape') {
+      tampilkanOpsiCombobox(input, false);
+      return;
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
+    if (menu.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) tampilkanOpsiCombobox(input, true);
+    const options = Array.from(menu.querySelectorAll('[data-ob-option-value]'));
+    if (!options.length) return;
+    let index = Number(input.dataset.obActiveIndex);
+    if (!Number.isInteger(index)) index = -1;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      index = e.key === 'ArrowDown' ? Math.min(index + 1, options.length - 1) : Math.max(index - 1, 0);
+      input.dataset.obActiveIndex = String(index);
+      options.forEach((button, i) => button.classList.toggle('is-active', i === index));
+      const active = options[index];
+      if (active) {
+        input.setAttribute('aria-activedescendant', active.id);
+        active.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter' && index >= 0 && options[index]) {
+      e.preventDefault();
+      options[index].click();
+    }
+  });
   OB.addEventListener('input', (e) => {
+    const combo = e.target.closest('[data-ob-combobox-input]');
+    if (combo) tampilkanOpsiCombobox(combo, true);
     if (e.target.id !== 'ob-in') return;
     if (tahap === 3) $('ob-hit').textContent = e.target.value.length + '/300';
     if (tahap === 1) cekLangsung(e.target.value.trim().toLowerCase());
