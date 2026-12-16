@@ -9569,14 +9569,18 @@ body[data-hal="menu"] .countdown-watermark {
 }
 #menu .priority-pill {
   flex: 0 0 auto;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(59, 85, 110, .08);
-  color: #3B556E;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #B42318;
   font-size: .78rem;
   font-weight: 600;
   white-space: nowrap;
 }
+#menu .priority-pill.priority-tinggi { color: #B42318; }
+#menu .priority-pill.priority-sedang { color: #A15C07; }
+#menu .priority-pill.priority-baik { color: #287A4B; }
 #menu .focus-meta {
   display: flex;
   flex-wrap: wrap;
@@ -9620,7 +9624,7 @@ body[data-hal="menu"] .countdown-watermark {
   #menu .countdown-top { align-items: center; }
   #menu .soft-badge, #menu .date-range-pill { font-size: .72rem; padding: 4px 8px; }
   #menu .focus-top { gap: 8px; }
-  #menu .priority-pill { font-size: .7rem; padding: 4px 8px; }
+  #menu .priority-pill { font-size: .7rem; padding: 0; }
   #menu .focus-meta { gap: 6px 10px; font-size: .78rem; }
 }
 
