@@ -5892,10 +5892,23 @@ function renderBeranda() {
   const jd = jadwalBerikutnya();
   const hari = hariKeUjian(jd.mulai);
   const statusJadwal = jd.status === 'resmi' ? 'Jadwal resmi' : 'Jadwal perkiraan';
+  const tanggalMulai = new Date(jd.mulai + 'T00:00:00');
+  const awalPeriode = new Date(tanggalMulai);
+  awalPeriode.setFullYear(awalPeriode.getFullYear() - 1);
+  const durasiPeriode = Math.max(1, Math.round((tanggalMulai - awalPeriode) / 86400000));
+  const hariBerlalu = durasiPeriode - hari;
+  const progressPersen = Math.round(Math.max(0, Math.min(100, (hariBerlalu / durasiPeriode) * 100)));
+  const keteranganProgres = hari > 0
+    ? `${Math.ceil(hari / 7)} minggu menuju hari ujian`
+    : 'Pelaksanaan UTBK sudah dimulai';
   const countdownHead = `<div class="countdown-top"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Menuju UTBK</span><span class="countdown-status">${statusJadwal}</span></div>`;
-  const countdownDate = `<div class="countdown-date"><span class="countdown-date-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h2M14 13h2M8 17h2"/></svg></span><span class="countdown-date-copy"><span class="countdown-date-label">Jadwal pelaksanaan</span><strong>${esc(rentangTgl(jd.mulai, jd.selesai))}</strong><span class="countdown-date-meta">UTBK-SNBT ${jd.tahun}</span></span></div>`;
-  if (hari > 0) kh.innerHTML = `${countdownHead}<div class="countdown-content"><div class="countdown-main"><div class="hero-hari">${hari}</div><span class="countdown-unit">hari lagi</span></div>${countdownDate}</div>`;
-  else kh.innerHTML = `${countdownHead}<div class="countdown-content is-ongoing"><div class="countdown-main"><h2 class="countdown-live-title">UTBK sedang berlangsung</h2></div>${countdownDate}</div>`;
+  const countdownProgress = `<div class="countdown-progress-wrap"><div class="countdown-progress-track" role="progressbar" aria-label="Progres menuju UTBK" aria-valuenow="${progressPersen}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${progressPersen}% dari periode satu tahun menuju UTBK-SNBT ${jd.tahun}"><div class="countdown-progress-fill" style="width:${progressPersen}%"></div></div><span class="countdown-progress-caption">${keteranganProgres}</span></div>`;
+  const countdownDate = `<div class="countdown-date"><span class="countdown-date-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M16 2.75v3.5M8 2.75v3.5M3.5 9.5h17"/></svg></span><span class="countdown-date-copy"><span class="countdown-date-label">Jadwal pelaksanaan</span><strong>${esc(rentangTgl(jd.mulai, jd.selesai))}</strong><span class="countdown-date-meta">UTBK-SNBT ${jd.tahun}</span></span></div>`;
+  if (hari > 0) {
+    kh.innerHTML = `${countdownHead}<div class="countdown-content"><div class="countdown-left"><div class="countdown-main"><div class="hero-hari">${hari}</div><span class="countdown-unit">hari lagi</span></div>${countdownProgress}</div>${countdownDate}</div>`;
+  } else {
+    kh.innerHTML = `${countdownHead}<div class="countdown-content is-ongoing"><div class="countdown-left"><div class="countdown-main"><h2 class="countdown-live-title">UTBK sedang berlangsung</h2></div>${countdownProgress}</div>${countdownDate}</div>`;
+  }
 
   const ik = (path) => `<span class="sum-ik"><svg viewBox="0 0 24 24">${path}</svg></span>`;
   const kartu = (path, angka, label) => `<button type="button" class="sum-card" aria-label="${label}: ${angka}. Buka statistik lengkap">${ik(path)}<b>${angka}</b><span>${label}</span></button>`;
