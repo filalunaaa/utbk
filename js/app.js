@@ -1520,7 +1520,8 @@ async function bukaPengelolaSoalPaket(paketId, nama) {
     console.error('Gagal mengambil soal paket:', err);
     $('psp-meta').textContent = 'Daftar soal belum berhasil dimuat.';
     $('psp-list').innerHTML = '<div class="psp-error"><p>Terjadi kendala saat mengambil soal paket.</p><button type="button" class="btn btn-secondary btn-kecil" id="psp-retry">Coba lagi</button></div>';
-    $('psp-retry').addEventListener('click', () => bukaPengelolaSoalPaket(paketSoalAktif.id, paketSoalAktif.nama));
+    const tombolUlangiPaket = $('psp-retry');
+    if (tombolUlangiPaket) tombolUlangiPaket.addEventListener('click', () => bukaPengelolaSoalPaket(paketSoalAktif.id, paketSoalAktif.nama));
   }
 }
 function normalisasiSoalPaket(row) {
@@ -1576,7 +1577,8 @@ function pratinjauSoalPaket(row) {
         document.body.classList.remove('esl-terbuka');
       }
     });
-    $('pspv-edit').addEventListener('click', () => {
+    const tombolEditPratinjauPaket = $('pspv-edit');
+    if (tombolEditPratinjauPaket) tombolEditPratinjauPaket.addEventListener('click', () => {
       const row = daftarSoalPaketAktif.find(x => String(x.id) === el.dataset.soalId);
       el.hidden = true;
       if (row) bukaEditorSoalPaket(row);
@@ -2660,7 +2662,8 @@ function bukaPratinjauSoalDariLaporan(id) {
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !el.hidden) tutupPratinjauLaporanSoal();
     });
-    $('pls-edit').addEventListener('click', () => {
+    const tombolEditPratinjauLaporan = $('pls-edit');
+    if (tombolEditPratinjauLaporan) tombolEditPratinjauLaporan.addEventListener('click', () => {
       const soalId = el.dataset.soalId;
       tutupPratinjauLaporanSoal();
       bukaEditorSoalDariLaporan(soalId);
