@@ -9623,3 +9623,69 @@ body[data-hal="menu"] .countdown-watermark {
   #menu .priority-pill { font-size: .7rem; padding: 4px 8px; }
   #menu .focus-meta { gap: 6px 10px; font-size: .78rem; }
 }
+
+
+/* Countdown card correction: stack content vertically; only its header is horizontal. */
+#menu .dash-main > #kartu-hitung.hero,
+#menu .dash-main > #kartu-hitung.hero:hover,
+#menu .dash-main > #kartu-hitung.hero:active,
+#menu .dash-main > #kartu-hitung.hero:focus-visible {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  min-height: 172px !important;
+  padding: 22px 24px !important;
+  text-align: left !important;
+}
+#menu .dash-main > #kartu-hitung.hero .countdown-top {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+#menu .dash-main > #kartu-hitung.hero .countdown-top .eyebrow {
+  white-space: nowrap !important;
+}
+#menu .dash-main > #kartu-hitung.hero .hero-hari {
+  display: block !important;
+  align-self: flex-start !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  font-size: clamp(2.65rem, 4.2vw, 3.35rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.045em !important;
+}
+#menu .dash-main > #kartu-hitung.hero .hero-tgl {
+  display: block !important;
+  align-self: flex-start !important;
+  max-width: 100% !important;
+  margin: -5px 0 0 !important;
+  text-align: left !important;
+  line-height: 1.45 !important;
+}
+#menu .dash-main > #kartu-hitung.hero::before,
+#menu .dash-main > #kartu-hitung.hero::after {
+  display: none !important;
+  content: none !important;
+}
+@media (max-width: 600px) {
+  #menu .dash-main > #kartu-hitung.hero {
+    min-height: 160px !important;
+    padding: 19px 17px !important;
+    gap: 12px !important;
+  }
+  #menu .dash-main > #kartu-hitung.hero .hero-hari {
+    font-size: clamp(2.45rem, 10vw, 3rem) !important;
+  }
+  #menu .dash-main > #kartu-hitung.hero .hero-tgl {
+    font-size: .76rem !important;
+  }
+}
