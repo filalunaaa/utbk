@@ -6257,13 +6257,109 @@ $('kartu-profil').addEventListener('click', (e) => {
   else if (b.dataset.avGaleri) $('pf-foto').click();
   else simpanAvatar(null);
 });
+function buatComboboxProfilHTML(id, placeholder, disabled = false) {
+  const menuId = id + '-options';
+  return `<div class="pf-combobox">
+    <input class="input pf-combobox-input" id="${id}" autocomplete="off" placeholder="${esc(placeholder)}" ${disabled ? 'disabled' : ''} role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="${menuId}" data-pf-combobox>
+    <div class="pf-combobox-menu" id="${menuId}" role="listbox" hidden></div>
+  </div>`;
+}
+function tampilkanOpsiComboboxProfil(input, paksaBuka) {
+  if (!input) return;
+  const menu = $(input.id + '-options');
+  if (!menu) return;
+  const semua = Array.isArray(input._pfOptions) ? input._pfOptions : [];
+  const q = input.value.trim().toLocaleLowerCase('id-ID');
+  const hasil = semua.filter((item) => !q || item.toLocaleLowerCase('id-ID').includes(q)).slice(0, q ? 60 : 32);
+  menu.innerHTML = hasil.length ? hasil.map((item, index) => {
+    const selected = item === input.value.trim();
+    return `<button type="button" class="pf-combobox-option" id="${input.id}-option-${index}" role="option" aria-selected="${selected ? 'true' : 'false'}" data-pf-option-value="${esc(item)}">
+      <span>${esc(item)}</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3 6.4 11l6.1-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${selected ? '' : 'opacity="0"'}/></svg>
+    </button>`;
+  }).join('') : '<div class="pf-combobox-empty">Tidak ada pilihan yang cocok</div>';
+  const buka = !!paksaBuka && !input.disabled;
+  menu.hidden = !buka;
+  input.setAttribute('aria-expanded', String(buka));
+  if (!buka) {
+    input.removeAttribute('aria-activedescendant');
+    delete input.dataset.pfActiveIndex;
+  }
+}
+function pasangOpsiComboboxProfil(id, options) {
+  const input = $(id);
+  if (!input) return;
+  input._pfOptions = Array.from(new Set((options || []).map((value) => String(value || '').trim()).filter(Boolean)));
+  tampilkanOpsiComboboxProfil(input, document.activeElement === input);
+}
+function tutupComboboxProfil() {
+  document.querySelectorAll('#kartu-profil [data-pf-combobox]').forEach((input) => tampilkanOpsiComboboxProfil(input, false));
+}
+function pasangInteraksiComboboxProfil() {
+  const root = $('kartu-profil');
+  if (!root || root.dataset.pfComboReady) return;
+  root.dataset.pfComboReady = '1';
+  root.addEventListener('focusin', (e) => {
+    const input = e.target.closest('[data-pf-combobox]');
+    if (input) tampilkanOpsiComboboxProfil(input, true);
+  });
+  root.addEventListener('input', (e) => {
+    const input = e.target.closest('[data-pf-combobox]');
+    if (input) tampilkanOpsiComboboxProfil(input, true);
+  });
+  root.addEventListener('keydown', (e) => {
+    const input = e.target.closest('[data-pf-combobox]');
+    if (!input) return;
+    const menu = $(input.id + '-options');
+    if (!menu) return;
+    if (e.key === 'Escape') {
+      tampilkanOpsiComboboxProfil(input, false);
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+    if (menu.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) tampilkanOpsiComboboxProfil(input, true);
+    const options = Array.from(menu.querySelectorAll('[data-pf-option-value]'));
+    if (!options.length) return;
+    let index = Number(input.dataset.pfActiveIndex);
+    if (!Number.isInteger(index)) index = -1;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      index = e.key === 'ArrowDown' ? Math.min(index + 1, options.length - 1) : Math.max(index - 1, 0);
+      input.dataset.pfActiveIndex = String(index);
+      options.forEach((button, i) => button.classList.toggle('is-active', i === index));
+      if (options[index]) {
+        input.setAttribute('aria-activedescendant', options[index].id);
+        options[index].scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter' && index >= 0 && options[index]) {
+      e.preventDefault();
+      options[index].click();
+    }
+  });
+  root.addEventListener('click', (e) => {
+    const option = e.target.closest('[data-pf-option-value]');
+    if (option) {
+      const menu = option.closest('[role="listbox"]');
+      const input = menu && root.querySelector('[data-pf-combobox][aria-controls="' + menu.id + '"]');
+      if (input) {
+        input.focus({ preventScroll: true });
+        input.value = option.dataset.pfOptionValue || '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        tampilkanOpsiComboboxProfil(input, false);
+      }
+      return;
+    }
+    if (!e.target.closest('.pf-combobox')) tutupComboboxProfil();
+  });
+}
 function htmlBidangAkademik(p, status) {
   const v = (k) => (p && p[k] ? esc(p[k]) : '');
   const fld = (lab, html, full) => `<div${full ? ' class="full"' : ''}><p class="label">${lab}</p>${html}</div>`;
   if (status === 'mahasiswa' || status === 'alumni') {
     return `
-      <div class="full"><p class="label">Perguruan tinggi *</p><input class="input" id="pf-kampus" list="pf-kampus-list" autocomplete="off" placeholder="Ketik nama universitas atau institut..."><datalist id="pf-kampus-list"></datalist><input type="hidden" id="pf-kampus-npsn"></div>
-      <div class="full"><p class="label">Program studi *</p><input class="input" id="pf-prodi" list="pf-prodi-list" autocomplete="off" placeholder="Pilih perguruan tinggi terlebih dahulu" disabled><datalist id="pf-prodi-list"></datalist><input type="hidden" id="pf-prodi-id"></div>
+      <div class="full"><p class="label">Perguruan tinggi *</p>${buatComboboxProfilHTML('pf-kampus', 'Ketik nama universitas atau institut...')}<input type="hidden" id="pf-kampus-npsn"></div>
+      <div class="full"><p class="label">Program studi *</p>${buatComboboxProfilHTML('pf-prodi', 'Pilih perguruan tinggi terlebih dahulu', true)}<input type="hidden" id="pf-prodi-id"></div>
       <div><p class="label">Angkatan</p><input class="input" type="number" id="pf-angkatan" min="1950" max="${new Date().getFullYear()}" inputmode="numeric"  value="${v('angkatan')}"></div>`;
   }
   return `
@@ -6327,12 +6423,12 @@ async function muatProdiProfil(npsn) {
   return data;
 }
 async function siapkanDropdownAkademik(p) {
-  const kampusInput = $('pf-kampus'), kampusList = $('pf-kampus-list');
-  if (!kampusInput || !kampusList || !$('pf-prodi') || !$('pf-prodi-list')) return;
+  const kampusInput = $('pf-kampus');
+  if (!kampusInput || !$('pf-prodi')) return;
   kampusInput.disabled = true; kampusInput.placeholder = 'Memuat daftar perguruan tinggi...';
   try {
     const kampus = await muatKampusProfil();
-    kampusList.innerHTML = kampus.map((k) => `<option value="${esc(teksKampus(k))}"></option>`).join('');
+    pasangOpsiComboboxProfil('pf-kampus', kampus.map(teksKampus));
     kampusInput.disabled = false; kampusInput.placeholder = 'Ketik nama kampus atau provinsi...';
     if (p && p.perguruanTinggiNpsn) {
       const k = kampus.find((x) => x.npsn === p.perguruanTinggiNpsn);
@@ -6345,13 +6441,14 @@ async function siapkanDropdownAkademik(p) {
   }
 }
 async function isiPilihanProdi(npsn, idTerpilih = '') {
-  const input = $('pf-prodi'), list = $('pf-prodi-list'), id = $('pf-prodi-id');
-  if (!input || !list || !id) return;
-  input.value = ''; id.value = ''; list.innerHTML = ''; input.disabled = true; input.placeholder = 'Memuat program studi...';
+  const input = $('pf-prodi'), id = $('pf-prodi-id');
+  if (!input || !id) return;
+  input.value = ''; id.value = ''; input._pfOptions = []; tampilkanOpsiComboboxProfil(input, false);
+  input.disabled = true; input.placeholder = 'Memuat program studi...';
   try {
     const data = await muatProdiProfil(npsn);
     PETA_PRODI = new Map(data.map((p) => [teksProdi(p), p]));
-    list.innerHTML = data.map((p) => `<option value="${esc(teksProdi(p))}"></option>`).join('');
+    pasangOpsiComboboxProfil('pf-prodi', data.map(teksProdi));
     input.disabled = false; input.placeholder = data.length ? 'Ketik nama program studi...' : 'Belum ada program studi untuk kampus ini';
     if (idTerpilih) { const p = data.find((x) => String(x.id) === String(idTerpilih)); if (p) { input.value = teksProdi(p); id.value = String(p.id); } }
   } catch (e) {
@@ -6451,6 +6548,7 @@ function renderProfil(mengedit = false) {
     <p class="pesan" id="pesan-profil"></p>`;
   const statusAkademik = (p && p.statusPendidikan) || 'murid';
   $('pf-akademik-fields').innerHTML = htmlBidangAkademik(p, statusAkademik);
+  pasangInteraksiComboboxProfil();
   if (statusAkademik === 'mahasiswa' || statusAkademik === 'alumni') siapkanDropdownAkademik(p);
 }
 function pesanProfil(teks) {
