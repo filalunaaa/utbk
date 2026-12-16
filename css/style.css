@@ -9359,3 +9359,48 @@ body[data-hal="menu"] .dash-gear {
   #menu .sum-card,
   #menu .qa { transition: none !important; transform: none !important; }
 }
+
+
+/* Empty progress state: preserve its small line icon instead of stretching it
+   to the width of the chart canvas. */
+#menu #kartu-grafik .gr-kosong {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 22px 10px !important;
+  text-align: center;
+}
+#menu #kartu-grafik .gr-kosong svg {
+  display: block !important;
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  flex: 0 0 40px !important;
+  margin: 0 0 12px !important;
+  fill: none !important;
+  stroke: var(--dash-accent) !important;
+  stroke-width: 1.65 !important;
+}
+#menu #kartu-grafik .gr-kosong b {
+  color: var(--dash-ink);
+  font-size: .92rem;
+  font-weight: 600;
+}
+#menu #kartu-grafik .gr-kosong p {
+  max-width: 34rem;
+  margin: 5px 0 0 !important;
+  color: var(--dash-muted) !important;
+  font-size: .76rem !important;
+}
+#menu #kartu-grafik .gr-kosong .btn {
+  min-height: 38px;
+  margin-top: 14px;
+  padding: 8px 16px !important;
+  border: 1px solid var(--dash-ink) !important;
+  border-radius: 999px !important;
+  background: var(--dash-ink) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
