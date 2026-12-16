@@ -10544,8 +10544,8 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  justify-content: space-between !important;
-  gap: 20px !important;
+  justify-content: flex-start !important;
+  gap: 18px !important;
   min-height: 184px !important;
   padding: 24px !important;
   overflow: hidden !important;
@@ -10633,7 +10633,8 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
   white-space: nowrap !important;
 }
 #menu #kartu-hitung .countdown-date {
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: 40px minmax(0, 1fr) !important;
   align-items: center !important;
   gap: 12px !important;
   min-width: 0 !important;
@@ -10724,8 +10725,16 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
     gap: 16px !important;
   }
   #menu #kartu-hitung .countdown-content {
-    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
-    gap: 12px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  #menu #kartu-hitung .countdown-main {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+  }
+  #menu #kartu-hitung .countdown-date {
+    width: 100% !important;
+    grid-template-columns: 32px minmax(0, 1fr) !important;
   }
   #menu #kartu-hitung .hero-hari {
     font-size: clamp(2.65rem, 10vw, 3.25rem) !important;
@@ -10761,8 +10770,8 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
 }
 @media (max-width: 360px) {
   #menu #kartu-hitung .countdown-content {
-    grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr) !important;
-    gap: 8px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
   }
   #menu #kartu-hitung .countdown-date {
     gap: 6px !important;
@@ -10771,20 +10780,40 @@ body[data-hal="menu"] .brand-link .logo-fallback[hidden] {
 }
 
 
-/* NALARINE — BERANDA QUICK ACTION HOVER FIX v27
-   The legacy enabled-hover rule had a more specific 999px radius.
-   Keep both actions rectangular in every pointer and keyboard state. */
+/* NALARINE — BERANDA QUICK ACTIONS + HOVER v28
+   Both actions share one ink treatment. Only the hovered button changes surface;
+   the surrounding learning card and the buttons themselves stay in place. */
+#menu #mulai-belajar:hover {
+  transform: none !important;
+}
 #menu #mulai-belajar .sec-aksi > #btn-materi,
 #menu #mulai-belajar .sec-aksi > #btn-ke-setup,
-#menu #mulai-belajar .sec-aksi > #btn-materi:hover:enabled,
-#menu #mulai-belajar .sec-aksi > #btn-ke-setup:hover:enabled,
 #menu #mulai-belajar .sec-aksi > #btn-materi:active,
 #menu #mulai-belajar .sec-aksi > #btn-ke-setup:active,
 #menu #mulai-belajar .sec-aksi > #btn-materi:focus,
-#menu #mulai-belajar .sec-aksi > #btn-ke-setup:focus,
-#menu #mulai-belajar .sec-aksi > #btn-materi:focus-visible,
-#menu #mulai-belajar .sec-aksi > #btn-ke-setup:focus-visible,
-#menu #mulai-belajar .sec-aksi > #btn-materi:disabled,
-#menu #mulai-belajar .sec-aksi > #btn-ke-setup:disabled {
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:focus {
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  border: 1px solid var(--dash-ink, #141413) !important;
   border-radius: 8px !important;
+  background: var(--dash-ink, #141413) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+#menu #mulai-belajar .sec-aksi > #btn-materi:hover:enabled,
+#menu #mulai-belajar .sec-aksi > #btn-ke-setup:hover:enabled {
+  border-color: #292826 !important;
+  background: #292826 !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  #menu #mulai-belajar .sec-aksi > #btn-materi,
+  #menu #mulai-belajar .sec-aksi > #btn-ke-setup {
+    min-height: 34px !important;
+    padding: 6px 10px !important;
+    font-size: .74rem !important;
+  }
 }
