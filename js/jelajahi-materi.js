@@ -151,6 +151,45 @@
     return []}
   // ===== Statistik per materi: ringkasan hasil, grafik perkembangan, dan akurasi per tingkat =====
   mt.gp='30';mt.gm='jumlah';
+  function sinkronKontrolStatistik(){
+    var mobile=window.matchMedia&&window.matchMedia('(max-width: 620px)').matches;
+    var groups=[
+      {selector:'.mt-stat-period',key:'sp',active:mt.gp},
+      {selector:'.mt-stat-metric',key:'sm',active:mt.gm}
+    ];
+    groups.forEach(function(g){
+      var wrap=$('mt-detail')&&$('mt-detail').querySelector(g.selector);
+      if(!wrap)return;
+      var set=function(el,styles){
+        Object.keys(styles).forEach(function(k){el.style.setProperty(k,styles[k],'important')});
+      };
+      set(wrap,{
+        display:'inline-flex', 'align-items':'center', 'flex-wrap':'nowrap',
+        gap:'0', padding:'0', border:'0', 'border-radius':'9px',
+        background:'#F2F0EC', overflow:'hidden', 'box-shadow':'none',
+        width:mobile?'100%':'auto', 'max-width':'100%'
+      });
+      wrap.querySelectorAll('button').forEach(function(btn){
+        var active=btn.dataset[g.key]===g.active;
+        btn.setAttribute('aria-pressed',String(active));
+        btn.dataset.active=String(active);
+        set(btn,{
+          display:'inline-flex', 'align-items':'center', 'justify-content':'center',
+          'flex':mobile?'1 1 0':'0 0 auto', 'min-width':'0',
+          'min-height':mobile?'34px':'35px', margin:'0',
+          padding:mobile?'5px 9px':'6px 12px', border:'0',
+          'border-radius':active?'9px':'0',
+          background:active?'#141413':'transparent',
+          color:active?'#FFFFFF':'#6E6D68',
+          'font-family':'Fredoka, system-ui, sans-serif',
+          'font-size':mobile?'.65rem':'.69rem',
+          'font-weight':active?'600':'500', 'line-height':'1.2',
+          'white-space':'nowrap', 'box-shadow':'none', transform:'none',
+          cursor:'pointer'
+        });
+      });
+    });
+  }
   function entriNode(n){var d=dasar();return d.R.filter(function(e){if(e.mapel!==n.s||!isFinite(e.t))return false;var x=d.by[e.mapel+'|'+e.id];
       return x?anggota(n,x):(n.type==='subtes'||(n.type!=='sub'&&n.legacy.indexOf(e.topik)>-1))}).map(function(e){var x=d.by[e.mapel+'|'+e.id];return {t:e.t,b:!!e.b,k:e.j===null||e.j===undefined,lv:x&&x.tingkatKesulitan}})}
   function statCard(n){var u=ukur(n),h='<div class="card st-kartu"><b>Statistik</b>';
@@ -160,8 +199,8 @@
     var tot=E.length,bn=E.filter(function(e){return !e.k&&e.b}).length,sl=E.filter(function(e){return !e.k&&!e.b}).length,ko=E.filter(function(e){return e.k}).length,pc=function(v){return Math.round(v/tot*100)};
     h+='<div class="st-bar" role="img" aria-label="Benar '+bn+', salah '+sl+', kosong '+ko+'">'+(bn?'<i class="st-b" style="width:'+(bn/tot*100)+'%"></i>':'')+(sl?'<i class="st-s" style="width:'+(sl/tot*100)+'%"></i>':'')+(ko?'<i class="st-k" style="width:'+(ko/tot*100)+'%"></i>':'')+'</div>'
       +'<div class="st-legend"><span class="lg-b">Benar '+bn+' ('+pc(bn)+'%)</span><span class="lg-s">Salah '+sl+' ('+pc(sl)+'%)</span>'+(ko?'<span class="lg-k">Kosong '+ko+'</span>':'')+'</div>'
-      +'<div class="gr-ctrl"><div class="seg" role="group" aria-label="Periode">'+[['7','7 Hari'],['30','30 Hari'],['semua','Semua Waktu']].map(function(p){return '<button type="button" data-sp="'+p[0]+'" aria-pressed="'+(mt.gp===p[0])+'">'+p[1]+'</button>'}).join('')+'</div>'
-      +'<div class="seg" role="group" aria-label="Metrik">'+[['jumlah','Total Percobaan'],['akurasi','Akurasi Kumulatif']].map(function(p){return '<button type="button" data-sm="'+p[0]+'" aria-pressed="'+(mt.gm===p[0])+'">'+p[1]+'</button>'}).join('')+'</div></div>'
+      +'<div class="gr-ctrl"><div class="seg mt-stat-period" role="group" aria-label="Periode">'+[['7','7 Hari'],['30','30 Hari'],['semua','Semua Waktu']].map(function(p){return '<button type="button" data-sp="'+p[0]+'" aria-pressed="'+(mt.gp===p[0])+'">'+p[1]+'</button>'}).join('')+'</div>'
+      +'<div class="seg mt-stat-metric" role="group" aria-label="Metrik">'+[['jumlah','Total Percobaan'],['akurasi','Akurasi Kumulatif']].map(function(p){return '<button type="button" data-sm="'+p[0]+'" aria-pressed="'+(mt.gm===p[0])+'">'+p[1]+'</button>'}).join('')+'</div></div>'
       +'<div id="st-grafik" class="grafik"></div>';
     var lv=['mudah','sedang','sulit'].map(function(k){var a=E.filter(function(e){return e.lv===k});if(!a.length)return '';var b=a.filter(function(e){return !e.k&&e.b}).length,ac=Math.round(b/a.length*100);
       return '<div class="st-lv"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><div class="progress" role="progressbar" aria-valuenow="'+ac+'" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:'+ac+'%"></div></div><b>'+ac+'% <small>('+a.length+')</small></b></div>'}).join('');
@@ -230,10 +269,9 @@
   }
   $('mt-detail').addEventListener('click',function(e){var a=e.target.closest('[data-sp]'),b=e.target.closest('[data-sm]');if(!a&&!b)return;
     if(a)mt.gp=a.dataset.sp;if(b)mt.gm=b.dataset.sm;
-    document.querySelectorAll('#mt-detail [data-sp]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.sp===mt.gp))});
-    document.querySelectorAll('#mt-detail [data-sm]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.sm===mt.gm))});
+    sinkronKontrolStatistik();
     lukisStat(idx[mt.sel]||idx['s:'+mt.s])});
-  var _rs=null;window.addEventListener('resize',function(){clearTimeout(_rs);_rs=setTimeout(function(){if(!$('materi').hidden)lukisStat(idx[mt.sel]||idx['s:'+mt.s])},150)});
+  var _rs=null;window.addEventListener('resize',function(){clearTimeout(_rs);_rs=setTimeout(function(){if(!$('materi').hidden){sinkronKontrolStatistik();lukisStat(idx[mt.sel]||idx['s:'+mt.s])}},150)});
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
     var h='<button type="button" class="mt-balik" id="mt-balik">&lsaquo; Kembali ke daftar materi</button><div class="card"><div class="mt-crumb">'+crumbHTML(n)+'</div>'
@@ -251,7 +289,7 @@
       return '<li><button type="button" class="mt-anak" data-pilih="'+k.id+'" data-buka="1"><span class="mt-anak-nama">'+esc(k.type==='umum'?'Belum diklasifikasikan':k.nama)+'</span><span class="mt-badge st-'+kk.status+'">'+STATUS[kk.status]+'</span><span class="mt-anak-meta">'+(kk.soal?kk.uniq+'/'+kk.soal+' soal dikerjakan'+(kk.n?' · akurasi '+kk.acc+'% ('+kk.n+' percobaan)':''):'Belum ada soal')+'</span>'+(kk.soal?'<span class="progress"><span class="progress-bar" style="width:'+kk.cov+'%"></span></span>':'')+'</button></li>'}).join('')+'</ul></div>'}
     else if(n.type==='topik')h+='<div class="card"><p class="muted" style="margin:0">Subtopik untuk topik ini belum disusun.</p></div>';
     h+='<div class="card mt-cara"><details><summary>Cara status dihitung</summary><ul><li><b>Belum Dipelajari</b>: ada soal, belum pernah dikerjakan.</li><li><b>Berkembang</b>: sudah dikerjakan dan akurasinya cukup, tetapi belum memenuhi kriteria Dikuasai.</li><li><b>Perlu Penguatan</b>: minimal '+MIN_PERLU+' percobaan dengan akurasi di bawah '+AKU_PERLU+'%.</li><li><b>Dikuasai</b>: minimal '+MIN_KUASAI+' percobaan, akurasi '+AKU_KUASAI+'% ke atas, pada minimal '+MIN_UNIK+' soal berbeda.</li><li>Soal unik dan percobaan dihitung terpisah: mengulang soal yang sama menambah percobaan, bukan soal unik.</li></ul></details></div>';
-    el.innerHTML=h;lukisStat(n)}
+    el.innerHTML=h;sinkronKontrolStatistik();lukisStat(n)}
   var STF=[['belum','Belum dipelajari'],['data','Belum cukup data'],['sedang','Berkembang'],['perlu','Perlu penguatan'],['dikuasai','Dikuasai']];
   function filterUI(){
     var st=STF.map(function(f){return '<button type="button" class="flt-btn" data-st="'+f[0]+'" aria-pressed="'+(mt.st===f[0])+'"><span class="flt-dot" aria-hidden="true"></span>'+f[1]+'</button>'}).join('');
