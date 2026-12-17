@@ -350,25 +350,36 @@ main.container {
   box-shadow: none !important;
 }
 
-/* Beranda: real content leads, quick actions remain simple rectangular links. */
+/* Beranda: quick actions are plain links, not nested white cards. */
 #menu #mulai-belajar .qa,
 #menu #mulai-belajar .qa:hover,
-#menu #mulai-belajar .qa:active {
+#menu #mulai-belajar .qa:active,
+#menu #mulai-belajar .qa:focus,
+#menu #mulai-belajar .qa:focus-visible {
   min-height: 72px !important;
-  border: 1px solid var(--menu-line) !important;
-  border-radius: 4px !important;
-  background: var(--menu-paper) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-ink) !important;
   box-shadow: none !important;
   transform: none !important;
 }
 
-#menu #mulai-belajar .qa:hover {
-  border-color: var(--menu-accent) !important;
-  background: var(--menu-raised) !important;
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--menu-accent) !important;
 }
 
-#menu #mulai-belajar .qa .qa-ik {
+#menu #mulai-belajar .qa .qa-ik,
+#menu #mulai-belajar .qa:hover .qa-ik,
+#menu #mulai-belajar .qa:active .qa-ik {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: var(--menu-muted) !important;
+  box-shadow: none !important;
 }
 
 #menu #mulai-belajar .qa .qa-ik svg {
