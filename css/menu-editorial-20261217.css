@@ -761,3 +761,59 @@ main.container {
     transition: none !important;
   }
 }
+
+
+/* Mobile header follows the same type and surface rules as the drawer. */
+body .topbar {
+  color: var(--menu-ink) !important;
+  background: var(--menu-paper) !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  box-shadow: none !important;
+  font-family: "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .topbar .topbar-inner {
+  min-height: 56px !important;
+  padding: 8px 16px !important;
+}
+
+body .topbar .logo-fallback {
+  min-height: 30px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-ink) !important;
+  font: 500 15px/1 "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .topbar .mobile-page-name {
+  color: var(--menu-ink) !important;
+  font: 500 14px/20px "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .topbar .mobile-menu-toggle {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 8px !important;
+  border: 1px solid var(--menu-line) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--menu-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body .topbar .mobile-menu-toggle:hover {
+  border-color: var(--menu-accent) !important;
+  background: var(--menu-raised) !important;
+}
+
+body .topbar .mobile-menu-toggle svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+}
