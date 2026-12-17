@@ -1527,3 +1527,25 @@ body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif,
   font-weight: 600 !important;
   box-shadow: none !important;
 }
+
+
+/* Search and mastery filter card: size the surface to its content on wider screens. */
+@media (min-width: 621px) {
+  body[data-hal="materi"] #materi .mt-alat {
+    box-sizing: border-box !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    align-items: flex-start !important;
+  }
+
+  body[data-hal="materi"] #materi .mt-alat > #mt-cari {
+    box-sizing: border-box !important;
+    width: 420px !important;
+    max-width: 100% !important;
+  }
+
+  body[data-hal="materi"] #materi .mt-alat > #mt-filter {
+    align-self: flex-start !important;
+    max-width: 100% !important;
+  }
+}
