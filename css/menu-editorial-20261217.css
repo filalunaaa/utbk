@@ -1,0 +1,763 @@
+/*
+ * Nalarine menu system — Editorial Academic Workspace
+ * Direction follows Unslop by Damir Sokolovsky (CC BY 4.0).
+ * Presentation only: navigation, page state, and application behaviour stay in app.js.
+ */
+
+:root {
+  --menu-ink: var(--text, #18283D);
+  --menu-muted: var(--muted, #647184);
+  --menu-line: var(--border, #DCE2E9);
+  --menu-paper: var(--card, #FFFFFF);
+  --menu-canvas: var(--bg, #F4F6F8);
+  --menu-accent: var(--primary, #0A2C6E);
+  --menu-active: var(--primary-soft, #EEF2F7);
+  --menu-raised: #F4F6F8;
+  --side-w: 244px;
+}
+
+:root[data-theme="dark"] {
+  --menu-raised: #172438;
+  --menu-active: #20344D;
+}
+
+/* App navigation */
+body .sidebar {
+  width: var(--side-w) !important;
+  color: var(--menu-ink) !important;
+  background: var(--menu-paper) !important;
+  border-right: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .sidebar .sidebar-head {
+  border-bottom: 1px solid var(--menu-line) !important;
+  padding: 4px 6px 12px !important;
+}
+
+body .sidebar .side-nav {
+  margin-top: 20px !important;
+  gap: 2px !important;
+}
+
+body .sidebar .side-nav .nav-link.nl,
+body[data-hal="menu"] .sidebar .side-nav .nav-link.nl {
+  min-height: 36px !important;
+  padding: 7px 10px !important;
+  gap: 10px !important;
+  border: 0 !important;
+  border-left: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+  font: 400 14px/20px "IBM Plex Sans", Arial, sans-serif !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease !important;
+}
+
+body .sidebar .side-nav .nav-link.nl svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-basis: 18px !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 1.6 !important;
+}
+
+body .sidebar .side-nav .nav-link.nl:hover:not(.aktif) {
+  background: var(--menu-raised) !important;
+  color: var(--menu-ink) !important;
+}
+
+body .sidebar .side-nav .nav-link.nl.aktif {
+  border-left-color: var(--menu-accent) !important;
+  border-radius: 0 !important;
+  background: var(--menu-active) !important;
+  color: var(--menu-accent) !important;
+  font-weight: 500 !important;
+}
+
+body .sidebar .side-nav .nav-link.nl.aktif svg {
+  color: var(--menu-accent) !important;
+  stroke: var(--menu-accent) !important;
+}
+
+body .sidebar .side-profile-wrap {
+  padding-top: 12px !important;
+  border-top: 1px solid var(--menu-line) !important;
+}
+
+body .sidebar .side-profile-wrap .side-profil {
+  min-height: 44px !important;
+  padding: 6px 8px !important;
+  gap: 10px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-ink) !important;
+  font-family: "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .sidebar .side-profile-wrap .side-profil:hover {
+  background: var(--menu-raised) !important;
+}
+
+body .sidebar .side-profile-wrap .side-profil .avatar {
+  width: 32px !important;
+  height: 32px !important;
+  flex-basis: 32px !important;
+  border-radius: 50% !important;
+  background: var(--menu-accent) !important;
+  color: #FFFFFF !important;
+  font: 500 13px/1 "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .sidebar .side-profile-wrap .side-profil b {
+  color: var(--menu-ink) !important;
+  font: 500 13px/18px "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .sidebar .side-profile-wrap .side-profil small {
+  color: var(--menu-muted) !important;
+  font: 400 12px/16px "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+body .sidebar .side-profile-wrap #dash-pengaturan,
+body .sidebar .mobile-nav-close {
+  border-radius: 0 !important;
+  color: var(--menu-muted) !important;
+}
+
+body .sidebar .side-profile-wrap #dash-pengaturan:hover,
+body .sidebar .mobile-nav-close:hover {
+  border-color: var(--menu-line) !important;
+  background: var(--menu-raised) !important;
+  color: var(--menu-ink) !important;
+}
+
+@media (min-width: 900px) {
+  :root { --side-w: 244px; }
+  body .sidebar {
+    padding: 18px 14px 16px !important;
+  }
+}
+
+@media (max-width: 899px) {
+  body .sidebar {
+    width: min(264px, 84vw) !important;
+    max-width: 280px !important;
+    padding: max(16px, env(safe-area-inset-top, 0px)) 14px max(14px, env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 8px 24px rgba(24, 40, 61, .10) !important;
+  }
+
+  body .sidebar .sidebar-head {
+    min-height: 44px !important;
+    padding: 0 2px 10px !important;
+  }
+}
+
+:root[data-theme="dark"] body .sidebar {
+  background: var(--menu-paper) !important;
+  border-color: var(--menu-line) !important;
+}
+
+/* Shared page frame and headings */
+main.container {
+  padding: 30px 32px 64px !important;
+  background: transparent !important;
+}
+
+.halaman {
+  max-width: 1260px !important;
+}
+
+:is(#materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) > :is(.page-head, .mt-head, .sec-head) {
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  margin: 0 0 24px !important;
+  padding: 0 0 16px !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+}
+
+:is(#materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) > :is(.page-head, .mt-head, .sec-head) h1,
+:is(#materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) > :is(.page-head, .mt-head, .sec-head) h2 {
+  margin: 0 !important;
+  color: var(--menu-ink) !important;
+  font: 500 clamp(26px, 2.2vw, 32px)/1.18 "IBM Plex Sans", Arial, sans-serif !important;
+  letter-spacing: -.025em !important;
+}
+
+:is(#materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) > :is(.page-head, .mt-head, .sec-head) p {
+  margin: 7px 0 0 !important;
+  max-width: 680px;
+  color: var(--menu-muted) !important;
+  font-size: 14px !important;
+  line-height: 21px !important;
+}
+
+.ikon-judul-halaman {
+  width: 20px !important;
+  height: 20px !important;
+  margin-right: 8px !important;
+  color: var(--menu-accent) !important;
+  stroke: currentColor !important;
+  stroke-width: 1.6 !important;
+}
+
+/* No capsule controls in the menu workspace */
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .btn {
+  min-height: 36px;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-family: "IBM Plex Sans", Arial, sans-serif !important;
+  font-weight: 500 !important;
+  transform: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .btn-primary {
+  border-color: var(--menu-accent) !important;
+  background: var(--menu-accent) !important;
+  color: #FFFFFF !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .btn-secondary {
+  border: 1px solid var(--menu-line) !important;
+  background: var(--menu-paper) !important;
+  color: var(--menu-ink) !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .btn:hover:enabled {
+  filter: none !important;
+  transform: none !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .input,
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) select,
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) textarea {
+  border-radius: 4px !important;
+  border-color: var(--menu-line) !important;
+  background: var(--menu-paper) !important;
+  color: var(--menu-ink) !important;
+  box-shadow: none !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) :is(input, select, textarea):focus {
+  border-color: var(--menu-accent) !important;
+  outline: 1px solid var(--pytago-focus, #8793A5) !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+
+/* Choices, topic filters, and tabs are editorial text controls with an underline. */
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .seg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 20px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--menu-line);
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .seg > button {
+  min-height: 34px !important;
+  padding: 6px 1px 7px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+  font: 400 14px/20px "IBM Plex Sans", Arial, sans-serif !important;
+  box-shadow: none !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .seg > button[aria-pressed="true"],
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .seg > button.aktif {
+  border-bottom-color: var(--menu-accent) !important;
+  background: transparent !important;
+  color: var(--menu-accent) !important;
+  font-weight: 500 !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .chip > span {
+  min-height: 34px !important;
+  padding: 6px 1px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+  font: 400 14px/20px "IBM Plex Sans", Arial, sans-serif !important;
+  box-shadow: none !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .chip > input:checked + span {
+  border-bottom-color: var(--menu-accent) !important;
+  background: transparent !important;
+  color: var(--menu-accent) !important;
+  font-weight: 500 !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .chip > input:focus-visible + span {
+  outline: 1px solid var(--pytago-focus, #8793A5) !important;
+  outline-offset: 2px !important;
+}
+
+/* Quiet, rectangular status labels. Counts stay typographic, not ornamental. */
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) :is(
+  .badge, .prio, .tryout-status, .tryout-difficulty, .sx-tag, .sub-tag,
+  .pill-mapel, .badge-rek, .priority-pill, .date-range-pill, .mt-badge,
+  .tp-hitung, .sum-status, .koleksi-status
+) {
+  min-height: 20px !important;
+  padding: 2px 6px !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font: 500 11px/16px "IBM Plex Sans", Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) :is(.pill, .pill-mapel, .date-range-pill, .priority-pill, .badge-rek) {
+  border-radius: 2px !important;
+}
+
+#menu .dash-status {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+  font: 400 12px/18px "IBM Plex Sans", Arial, sans-serif !important;
+}
+
+#menu .dash-status-dot,
+#menu .dash-section-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* Beranda: real content leads, quick actions remain simple rectangular links. */
+#menu #mulai-belajar .qa,
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active {
+  min-height: 72px !important;
+  border: 1px solid var(--menu-line) !important;
+  border-radius: 4px !important;
+  background: var(--menu-paper) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#menu #mulai-belajar .qa:hover {
+  border-color: var(--menu-accent) !important;
+  background: var(--menu-raised) !important;
+}
+
+#menu #mulai-belajar .qa .qa-ik {
+  color: var(--menu-muted) !important;
+}
+
+#menu #mulai-belajar .qa .qa-ik svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.6 !important;
+}
+
+/* Materials and practice setup */
+#materi .mt-grid {
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) !important;
+  gap: 28px !important;
+}
+
+#materi .mt-nav {
+  top: 20px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#materi .mt-detail > .card,
+#materi .mt-detail .card {
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#setup .setup-grid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr) !important;
+  gap: 32px !important;
+  align-items: start !important;
+}
+
+#setup .setup-kolom > .card {
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#setup .setup-ringkas {
+  position: sticky;
+  top: 24px;
+  padding: 20px !important;
+  border: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: var(--menu-paper) !important;
+  box-shadow: none !important;
+}
+
+#setup .mobile-tryout-entry {
+  border: 1px solid var(--menu-line) !important;
+  border-radius: 4px !important;
+  background: var(--menu-paper) !important;
+  box-shadow: none !important;
+}
+
+/* Tryout catalogue: editorial rows, not floating product tiles. */
+#tryout .tryout-paket,
+#tryout .tryout-paket:nth-child(even) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: start;
+  margin: 0 !important;
+  padding: 20px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#tryout .tryout-paket-strip {
+  display: none !important;
+}
+
+#tryout .tryout-paket-atas,
+#tryout .tryout-paket-level,
+#tryout .tryout-paket-deskripsi,
+#tryout .tryout-paket-meta {
+  min-width: 0;
+}
+
+#tryout .tryout-paket-deskripsi {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  color: var(--menu-muted) !important;
+  line-height: 1.55;
+}
+
+#tryout .tryout-paket-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--menu-line);
+}
+
+#tryout .tryout-paket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Profile, settings, recommendations, saved questions, statistics, and bank */
+#profil .profil-grid > .card,
+#profil .profil-grid > .card.full {
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#profil .profil-hero .avatar {
+  border-radius: 50% !important;
+}
+
+#profil .info-profil {
+  border-collapse: collapse;
+}
+
+#profil .info-profil > div,
+#profil .info-profil > dt,
+#profil .info-profil > dd {
+  border-color: var(--menu-line) !important;
+}
+
+#pengaturan .set-list {
+  border-top: 1px solid var(--menu-line) !important;
+}
+
+#pengaturan .set-kat {
+  grid-template-columns: 28px minmax(0, 1fr) 18px !important;
+  gap: 12px !important;
+  min-height: 60px;
+  padding: 12px 4px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-ink) !important;
+  font-family: "IBM Plex Sans", Arial, sans-serif !important;
+  box-shadow: none !important;
+}
+
+#pengaturan .set-kat:hover {
+  background: var(--menu-raised) !important;
+}
+
+#pengaturan .set-ik {
+  color: var(--menu-muted) !important;
+}
+
+#pengaturan .set-pn {
+  color: var(--menu-muted) !important;
+}
+
+#pengaturan .set-panel > .card,
+#pengaturan .set-panel .card {
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#rekomendasi .rek-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 28px !important;
+}
+
+#rekomendasi .kartu-rek {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#koleksi .koleksi-ringkas,
+#statistik .ringkasan-bank,
+#rekomendasi .ringkasan-bank,
+#laporan-admin .ringkasan-bank,
+#bank .ringkasan-bank {
+  background: transparent !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#koleksi .koleksi-item {
+  margin: 0 !important;
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#statistik > .card,
+#bank > .card,
+#laporan-admin > .card,
+#koleksi > .card {
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#statistik .stat-tile,
+#koleksi .koleksi-ringkas > div,
+#rekomendasi .stat-tile,
+#bank .stat-tile,
+#laporan-admin .stat-tile {
+  min-width: 0;
+  padding: 12px 14px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#statistik .stat-tile:last-child,
+#koleksi .koleksi-ringkas > div:last-child,
+#rekomendasi .stat-tile:last-child,
+#bank .stat-tile:last-child,
+#laporan-admin .stat-tile:last-child {
+  border-right: 0 !important;
+}
+
+#statistik .stat-tile strong,
+#rekomendasi .stat-tile strong,
+#bank .stat-tile strong,
+#laporan-admin .stat-tile strong {
+  color: var(--menu-ink) !important;
+  font: 500 26px/1.2 "IBM Plex Mono", monospace !important;
+}
+
+:is(#statistik, #riwayatdetail, #koleksi, #bank, #laporan-admin) :is(.mapel-pivot, .riwayat-topik, .kartu-soal, .bank-item, .laporan-item) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+:is(#statistik, #riwayatdetail, #koleksi, #bank, #laporan-admin) :is(.mapel-pivot, .riwayat-topik, .kartu-soal) > summary {
+  border-radius: 0 !important;
+}
+
+#bank .bank-toolbar {
+  gap: 10px !important;
+}
+
+#bank .kartu-admin {
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Dark theme keeps the same hierarchy and geometry. */
+:root[data-theme="dark"] {
+  --menu-paper: #142237;
+  --menu-canvas: #0B1326;
+  --menu-raised: #1D3048;
+  --menu-active: #20344D;
+}
+
+:root[data-theme="dark"] :is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .btn-secondary {
+  border-color: var(--menu-line) !important;
+  background: var(--menu-paper) !important;
+  color: var(--menu-ink) !important;
+}
+
+:root[data-theme="dark"] #tryout .tryout-paket,
+:root[data-theme="dark"] #profil .profil-grid > .card,
+:root[data-theme="dark"] #pengaturan .set-panel .card,
+:root[data-theme="dark"] #rekomendasi .kartu-rek,
+:root[data-theme="dark"] #koleksi .koleksi-item,
+:root[data-theme="dark"] #statistik > .card,
+:root[data-theme="dark"] #bank > .card,
+:root[data-theme="dark"] #laporan-admin > .card {
+  background: transparent !important;
+}
+
+@media (max-width: 899px) {
+  main.container {
+    padding: 24px 22px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #materi .mt-grid,
+  #setup .setup-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  #setup .setup-ringkas {
+    position: static;
+  }
+
+  #rekomendasi .rek-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+}
+
+@media (max-width: 620px) {
+  main.container {
+    padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  :is(#materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) > :is(.page-head, .mt-head, .sec-head) {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+  }
+
+  #materi .mt-head > .seg,
+  #materi #mt-subtes {
+    width: 100%;
+  }
+
+  #tryout .tryout-paket {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #tryout .tryout-paket-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #tryout .tryout-paket-actions,
+  #tryout .tryout-paket-actions .btn {
+    width: 100%;
+  }
+
+  #koleksi .koleksi-ringkas,
+  #statistik .ringkasan-bank,
+  #rekomendasi .ringkasan-bank,
+  #bank .ringkasan-bank,
+  #laporan-admin .ringkasan-bank {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #koleksi .koleksi-ringkas > div:nth-child(2n),
+  #statistik .stat-tile:nth-child(2n),
+  #rekomendasi .stat-tile:nth-child(2n),
+  #bank .stat-tile:nth-child(2n),
+  #laporan-admin .stat-tile:nth-child(2n) {
+    border-right: 0 !important;
+  }
+
+  #koleksi .koleksi-ringkas > div:nth-child(n+3),
+  #statistik .stat-tile:nth-child(n+3),
+  #rekomendasi .stat-tile:nth-child(n+3),
+  #bank .stat-tile:nth-child(n+3),
+  #laporan-admin .stat-tile:nth-child(n+3) {
+    border-top: 1px solid var(--menu-line) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .sidebar .side-nav .nav-link.nl,
+  :is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .btn {
+    transition: none !important;
+  }
+}
