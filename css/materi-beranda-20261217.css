@@ -1132,3 +1132,241 @@ body.materi-page-active .sidebar .side-profile-wrap #dash-pengaturan svg {
   background: var(--nav-warm) !important;
   border-color: var(--nav-border) !important;
 }
+
+
+/* ==========================================================================
+   MATERI ↔ BERANDA VISUAL PARITY
+   Match the actual Beranda control geometry, stat-card rhythm, and chart
+   treatment while keeping the material taxonomy and data renderer intact.
+   ========================================================================== */
+
+/* The active sidebar row uses the same semantic brand tokens as Beranda. */
+body.materi-page-active .sidebar .side-nav .nav-link.nl.aktif {
+  background: var(--menu-active, #EEF2F7) !important;
+  color: var(--menu-accent, #0A2C6E) !important;
+  border-radius: 10px !important;
+}
+body.materi-page-active .sidebar .side-nav .nav-link.nl.aktif svg {
+  color: var(--menu-accent, #0A2C6E) !important;
+  stroke: var(--menu-accent, #0A2C6E) !important;
+}
+body.materi-page-active .sidebar .side-nav .nav-link.nl:hover:not(.aktif) {
+  background: var(--menu-raised, #F4F6F8) !important;
+  color: var(--menu-ink, #18283D) !important;
+}
+@media (min-width: 900px) {
+  body.materi-page-active {
+    --side-w: 244px;
+  }
+  body.materi-page-active .sidebar {
+    width: 244px !important;
+  }
+}
+
+/* One shared segmented-control geometry: stone rail, charcoal active segment. */
+body.materi-page-active #materi #mt-subtes,
+body.materi-page-active #materi .flt-grup .seg,
+body.materi-page-active #materi .flt-baris,
+body.materi-page-active #materi .st-kartu .gr-ctrl .seg {
+  display: inline-flex !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--materi-stone) !important;
+  box-shadow: none !important;
+}
+
+body.materi-page-active #materi #mt-subtes > button,
+body.materi-page-active #materi .flt-grup .seg > button,
+body.materi-page-active #materi .flt-btn,
+body.materi-page-active #materi .st-kartu .gr-ctrl .seg > button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 35px !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--materi-muted) !important;
+  font: 500 .7rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+body.materi-page-active #materi #mt-subtes > button[aria-pressed="true"],
+body.materi-page-active #materi .flt-grup .seg > button[aria-pressed="true"],
+body.materi-page-active #materi .flt-btn[aria-pressed="true"],
+body.materi-page-active #materi .st-kartu .gr-ctrl .seg > button[aria-pressed="true"] {
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--materi-ink) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+body.materi-page-active #materi #mt-subtes > button:hover:not([aria-pressed="true"]),
+body.materi-page-active #materi .flt-grup .seg > button:hover:not([aria-pressed="true"]),
+body.materi-page-active #materi .flt-btn:hover:not([aria-pressed="true"]),
+body.materi-page-active #materi .st-kartu .gr-ctrl .seg > button:hover:not([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--materi-ink) 6%, transparent) !important;
+  color: var(--materi-ink) !important;
+}
+
+/* Status choices remain semantic by dot color; only the control chrome is unified. */
+body.materi-page-active #materi .flt-baris .flt-btn {
+  gap: 7px !important;
+}
+body.materi-page-active #materi .flt-baris .flt-btn .flt-dot {
+  width: 7px !important;
+  height: 7px !important;
+  flex: 0 0 7px !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* Match Beranda's compact stat-card rhythm: three equal columns, two rows. */
+body.materi-page-active #materi .mt-metrik {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  margin: 18px 0 14px !important;
+}
+body.materi-page-active #materi .mt-metrik > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  min-height: 78px !important;
+  padding: 11px 9px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-radius: 14px !important;
+  background: var(--materi-surface) !important;
+  box-shadow: 0 1px 2px rgba(20,20,19,.025) !important;
+  text-align: center !important;
+}
+body.materi-page-active #materi .mt-metrik > div b {
+  width: 100% !important;
+  color: var(--materi-ink) !important;
+  font: 600 clamp(1.15rem, 1.8vw, 1.45rem)/1.1 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+body.materi-page-active #materi .mt-metrik > div span {
+  color: var(--materi-muted) !important;
+  font: 400 .72rem/1.25 "Fredoka", system-ui, sans-serif !important;
+  text-align: center !important;
+}
+
+/* The trend chart now shares Beranda's 220px plotting field and SVG treatment. */
+body.materi-page-active #materi #st-grafik.grafik {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 228px !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+body.materi-page-active #materi #st-grafik.grafik svg {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+body.materi-page-active #materi .st-kartu .gr-ctrl {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 15px 0 10px !important;
+}
+body.materi-page-active #materi .st-kartu .st-bar {
+  height: 7px !important;
+  border-radius: 4px !important;
+}
+body.materi-page-active #materi .st-kartu .st-lv .progress {
+  height: 7px !important;
+  border-radius: 4px !important;
+  background: var(--materi-stone) !important;
+}
+body.materi-page-active #materi .st-kartu .st-lv .progress-bar {
+  border-radius: 4px !important;
+  background: var(--materi-accent) !important;
+}
+
+/* Preserve room for controls on phones instead of forcing a single long row. */
+@media (max-width: 620px) {
+  body.materi-page-active #materi #mt-subtes,
+  body.materi-page-active #materi .flt-grup .seg {
+    display: flex !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+  body.materi-page-active #materi #mt-subtes > button,
+  body.materi-page-active #materi .flt-grup .seg > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding-inline: 8px !important;
+    white-space: normal !important;
+  }
+  body.materi-page-active #materi .flt-baris {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border: 1px solid var(--materi-line) !important;
+    border-radius: 10px !important;
+  }
+  body.materi-page-active #materi .flt-baris .flt-btn {
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    min-height: 32px !important;
+    padding: 5px 8px !important;
+    border-radius: 7px !important;
+    white-space: normal !important;
+  }
+  body.materi-page-active #materi .st-kartu .gr-ctrl {
+    gap: 7px !important;
+  }
+  body.materi-page-active #materi .st-kartu .gr-ctrl .seg {
+    max-width: 100% !important;
+  }
+  body.materi-page-active #materi .st-kartu .gr-ctrl .seg > button {
+    min-height: 34px !important;
+    padding: 5px 9px !important;
+    font-size: .66rem !important;
+  }
+  body.materi-page-active #materi .mt-metrik {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  body.materi-page-active #materi .mt-metrik > div {
+    min-height: 72px !important;
+    padding: 10px 8px !important;
+  }
+}
+
+/* Dark theme reverses the selected segment, as Beranda does. */
+:root[data-theme="dark"] body.materi-page-active #materi #mt-subtes > button[aria-pressed="true"],
+:root[data-theme="dark"] body.materi-page-active #materi .flt-grup .seg > button[aria-pressed="true"],
+:root[data-theme="dark"] body.materi-page-active #materi .flt-btn[aria-pressed="true"],
+:root[data-theme="dark"] body.materi-page-active #materi .st-kartu .gr-ctrl .seg > button[aria-pressed="true"] {
+  border-radius: 9px !important;
+  background: #E7EEF8 !important;
+  color: #17263A !important;
+}
