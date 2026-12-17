@@ -817,3 +817,210 @@ body .topbar .mobile-menu-toggle svg {
   stroke: currentColor !important;
   stroke-width: 1.7 !important;
 }
+
+
+/* Final component pass: topic picker, subject status, and page-specific labels. */
+#setup #pilih-topik .pv-chip,
+#setup #pilih-topik .sb-chip {
+  min-height: 40px !important;
+  padding: 8px 6px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+#setup #pilih-topik .pv-chip:hover,
+#setup #pilih-topik .sb-chip:hover {
+  border-radius: 0 !important;
+  background: var(--menu-raised) !important;
+}
+
+#setup #pilih-topik .pv-chip:has(input:checked),
+#setup #pilih-topik .sb-chip:has(input:checked) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#setup #pilih-topik .pv-chip::before,
+#setup #pilih-topik .sb-chip::before {
+  width: 16px !important;
+  height: 16px !important;
+  flex-basis: 16px !important;
+  border-radius: 2px !important;
+}
+
+#setup #pilih-topik .pv-chip em,
+#setup #pilih-topik .sb-chip em,
+#setup .pv-tag,
+#setup .tp-hitung {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#setup #pilih-topik .pv-chip:has(input:checked) em,
+#setup #pilih-topik .sb-chip:has(input:checked) em {
+  color: var(--menu-accent) !important;
+}
+
+#setup .pv-grup {
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#setup .tp-blok {
+  border-radius: 0 !important;
+}
+
+#setup .tp-blok .sb-toggle {
+  border-radius: 0 !important;
+}
+
+#setup .tp-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--menu-line);
+}
+
+#materi .mt-row,
+#materi .mt-chev,
+#materi .mt-nama,
+#materi .mt-hasil,
+#materi .mt-tipe,
+#materi .mt-rel,
+#materi .mt-badge,
+#materi .mt-metrik div,
+#materi .mt-alasan,
+#materi .sub-info,
+#materi .flt-tag,
+#materi .flt-reset {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#materi .mt-row.aktif .mt-nama {
+  border-left: 2px solid var(--menu-accent) !important;
+  padding-left: 8px !important;
+  background: var(--menu-active) !important;
+  color: var(--menu-accent) !important;
+  box-shadow: none !important;
+}
+
+#materi .mt-hasil {
+  border-bottom: 1px solid var(--menu-line) !important;
+  padding: 12px 8px !important;
+}
+
+#materi .mt-tipe,
+#materi .mt-rel,
+#materi .mt-badge,
+#materi .flt-tag {
+  min-height: 20px !important;
+  padding: 2px 6px !important;
+  border: 1px solid var(--menu-line) !important;
+  border-radius: 2px !important;
+  background: var(--menu-raised) !important;
+  color: var(--menu-muted) !important;
+  font: 500 11px/16px "IBM Plex Sans", Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#materi .mt-badge.st-sedang {
+  color: var(--menu-accent) !important;
+}
+
+#materi .mt-badge.st-perlu {
+  color: var(--warning, #946200) !important;
+}
+
+#materi .mt-badge.st-dikuasai {
+  color: var(--benar, #16734A) !important;
+}
+
+#materi .mt-metrik div {
+  padding: 10px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  background: transparent !important;
+}
+
+#materi .mt-alasan {
+  padding: 10px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  background: transparent !important;
+}
+
+#materi .sub-info {
+  padding: 10px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--menu-line) !important;
+  border-bottom: 1px solid var(--menu-line) !important;
+  background: transparent !important;
+}
+
+#materi .flt-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+#materi .flt-btn,
+#materi .flt-btn[aria-pressed="true"] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#pengaturan .set-ik {
+  width: 22px !important;
+  height: 22px !important;
+  flex-basis: 22px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+}
+
+#pengaturan .set-ik svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke-width: 1.6 !important;
+}
+
+body .sidebar .side-profile-wrap .dash-gear {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 4px !important;
+  border-color: var(--menu-line) !important;
+  background: transparent !important;
+  color: var(--menu-muted) !important;
+  box-shadow: none !important;
+}
+
+body .sidebar .side-profile-wrap .dash-gear:hover {
+  background: var(--menu-raised) !important;
+  color: var(--menu-ink) !important;
+}
+
+#menu .soft-badge,
+#menu .priority-pill,
+#menu .date-range-pill {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+#menu #mulai-belajar .qa:hover:not(:active) {
+  transform: none !important;
+  box-shadow: none !important;
+}
