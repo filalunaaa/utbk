@@ -7201,9 +7201,9 @@ segarkanSoalBawaan();
   // menyelesaikan onboarding. Langkah opsional tetap boleh dilewati.
   const tahapOnboardingBerikutnya = (p) => {
     const status = String(p.statusPendidikan || '').trim();
-    if (!['smp', 'sma10', 'sma11', 'sma12', 'lulus', 'mahasiswa', 'alumni', 'lainnya'].includes(status)) return 4;
     if (!String(p.nama || '').trim()) return 0;
     if (!String(p.username || '').trim()) return 1;
+    if (!['smp', 'sma10', 'sma11', 'sma12', 'lulus', 'mahasiswa', 'alumni', 'lainnya'].includes(status)) return 4;
 
     if (statusKuliah(status)) {
       if (!String(p.sekolah || '').trim() || !String(p.perguruanTinggiNpsn || '').trim()) return 5;
