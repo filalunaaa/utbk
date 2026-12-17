@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "1ba30a65d98d2c23f936166d7f759e7607e97279";
-const FRONTEND_BUILD = "materi-chart-black-20261217-01";
+const FRONTEND_COMMIT = "c903881c5df97ed679b44c6b0d91a9edb4b7fca5";
+const FRONTEND_BUILD = "materi-chart-black-inline-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
