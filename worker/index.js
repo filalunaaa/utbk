@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "5d349cfa3a3cffbdb2fcab9b4496d00b2e4e3fdf";
-const FRONTEND_BUILD = "menu-touch-hover-fix-20261217-01";
+const FRONTEND_COMMIT = "4f20e3103dfcc384c6bf79cec96b8efd3611403a";
+const FRONTEND_BUILD = "jelajahi-materi-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
@@ -373,6 +373,17 @@ export default {
       if (!page) return new Response("Halaman sedang tidak dapat dimuat. Coba beberapa saat lagi.", { status: 503, headers: { "Cache-Control": "no-store" } });
       if (!page.ok) return page;
       let html = await page.text();
+      // The browser receives environment-specific public Supabase settings.
+      // Preview values are configured separately under wrangler.jsonc "previews";
+      // they must never fall back to the production project.
+      const runtimeConfig = JSON.stringify({
+        supabaseUrl: String(env.SUPABASE_URL || ""),
+        supabaseAnonKey: String(env.SUPABASE_ANON_KEY || "")
+      }).replace(/</g, "\\u003c");
+      const runtimeConfigScript =
+        '<script id="pytago-runtime-config">window.PYTAGO_RUNTIME_CONFIG=' +
+        runtimeConfig + ';</script>';
+      html = html.replace("</head>", runtimeConfigScript + "</head>");
       // Hard guard: the preview is a single example question, not question 01.
       // Remove the old marker from any stale HTML response before it reaches the browser.
       html = html.replace(

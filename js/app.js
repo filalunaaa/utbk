@@ -592,8 +592,8 @@ window.muatUlangSoalUntukMateri = async function () {
 };
 
 // ---------- Akun & sinkronisasi (Supabase) ----------
-const SB_URL = 'https://umgmagvfbmtjpzprhdnj.supabase.co';
-const SB_KEY = 'sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p';
+const SB_URL = String(window.PYTAGO_RUNTIME_CONFIG?.supabaseUrl || '').replace(/\/+$/, '');
+const SB_KEY = String(window.PYTAGO_RUNTIME_CONFIG?.supabaseAnonKey || '');
 // Data yang ikut disimpan ke akun: kunci lokal -> kunci di tabel data_pengguna
 const SYNC = {
   utbk_testing_stats: 'statistik',

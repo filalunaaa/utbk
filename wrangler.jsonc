@@ -49,5 +49,24 @@
     "NARO_USER_DAILY_LIMIT": "10",
     "NARO_GLOBAL_DAILY_LIMIT": "200",
     "NARO_QUOTA_TEST_USER_IDS": ""
+  },
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://preview-disabled.invalid",
+      "SUPABASE_ANON_KEY": "preview-disabled",
+      "NARO_ALLOWED_ORIGINS": "https://preview-origin-disabled.invalid",
+      "NARO_USER_DAILY_LIMIT": "1",
+      "NARO_GLOBAL_DAILY_LIMIT": "5",
+      "NARO_QUOTA_TEST_USER_IDS": ""
+    },
+    "kv_namespaces": [
+      {
+        "binding": "NARO_WA_DEDUPE",
+        "id": "e1cab0b508e740ff96338cb2ffc6a269"
+      }
+    ],
+    "ai": {
+      "binding": "AI"
+    }
   }
 }
