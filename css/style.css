@@ -576,7 +576,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sidebar{display:none}
 .side-nav{display:flex;flex-direction:column;gap:4px;margin-top:24px}
 .side-nav .nav-link.nl{gap:12px;padding:11px 12px;border-radius:10px;font-size:.95rem}
-.side-nav .nav-link.nl.aktif{box-shadow:inset 3px 0 0 var(--primary)}
+.side-nav .nav-link.nl.aktif{box-shadow:none}
 .sidebar .side-profil{margin-top:auto;gap:10px;padding:10px;border:1px solid var(--border);border-radius:12px;color:var(--text)}
 .side-profil .avatar{width:38px;height:38px;flex-shrink:0}
 .side-profil span:last-child{min-width:0}
@@ -2333,7 +2333,7 @@ a:hover{color:var(--primary-dark)}
   min-height:42px;
   padding:9px 11px;
   border:0;
-  border-left:2px solid transparent;
+  border-left:0;
   border-radius:2px;
   color:#647184;
   font-size:.9rem;
@@ -2344,7 +2344,7 @@ a:hover{color:var(--primary-dark)}
 .side-nav .nav-link.nl svg{width:17px;height:17px;stroke-width:1.65;opacity:.78}
 .side-nav .nav-link.nl:hover:not(.aktif){background:#F4F6F8;color:var(--primary)}
 .side-nav .nav-link.nl.aktif{
-  border-left-color:var(--primary);
+  border-left:0;
   border-radius:2px;
   background:#EEF2F7;
   color:var(--primary);
@@ -11315,4 +11315,26 @@ body .sidebar .side-profile-wrap #dash-pengaturan svg {
     transition: none !important;
     transform: none !important;
   }
+}
+
+
+/* Sidebar navigation: active state uses a quiet surface, never a left rail. */
+body .sidebar .side-nav .nav-link.nl,
+body .sidebar .side-nav .nav-link.nl:hover,
+body .sidebar .side-nav .nav-link.nl.aktif,
+body[data-hal="menu"] .sidebar .side-nav .nav-link.nl,
+body[data-hal="menu"] .sidebar .side-nav .nav-link.nl:hover,
+body[data-hal="menu"] .sidebar .side-nav .nav-link.nl.aktif {
+  border: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+}
+body .sidebar .side-nav .nav-link.nl::before,
+body .sidebar .side-nav .nav-link.nl::after {
+  content: none !important;
+  display: none !important;
+}
+body .sidebar .side-nav .nav-link.nl:focus-visible {
+  outline: 2px solid #A7B0BA !important;
+  outline-offset: 2px !important;
 }
