@@ -1756,6 +1756,7 @@ function tampil(id) {
   })[id] || 'menu';
   document.querySelectorAll('.halaman').forEach((h) => (h.hidden = h.id !== id));
   document.body.dataset.hal = id;
+  document.body.classList.toggle('materi-page-active', id === 'materi');
   labelNavigasiAndroid(id);
   tutupMenuAndroid(false);
   // NARO's floating launcher is outside the page DOM; clear its question context
@@ -5754,8 +5755,10 @@ else if (a.dataset.hal === 'profil') { renderProfil(!ProfilApp.ambil()); tampil(
 else if (a.dataset.hal === 'laporan-admin' && ADMIN) {
   tampil('laporan-admin');
   muatLaporanAdmin();
-}
-else tampil('menu');
+} else if (a.dataset.hal === 'materi') {
+  // Jelajahi Materi memasang handler pembuka sendiri setelah app.js dimuat.
+  // Jangan mengalihkan ke Beranda lebih dulu; handler modul akan memanggil tampil('materi').
+} else tampil('menu');
 }));
 
 buatEditor('ed-soal', 'Tulis teks soal di sini...', false);
