@@ -1,7 +1,7 @@
 // ===== Jelajahi Materi: taksonomi bertingkat Subtes > Rumpun > Topik > Subtopik =====
 // TAKSONOMI dipindahkan ke skrip sebelum skrip utama (dipakai saat inisialisasi)
 (function(){
-  var mt={s:'PK',q:'',f:'semua',st:'',sel:null,buka:{},sheet:false},idx={},cache={},base=null,lastHasil=[];
+  var mt={s:'PK',q:'',st:'',sel:null,buka:{},sheet:false},idx={},cache={},base=null,lastHasil=[];
   function taksonomiMapel(k){return TAKSONOMI[k]||TAKSONOMI[k==='PK'?'Pengetahuan Kuantitatif':k==='PM'?'Penalaran Matematika':k];}
   function kodeMapel(k){return k==='Pengetahuan Kuantitatif'?'PK':k==='Penalaran Matematika'?'PM':k;}
   var REL={inti:'Inti',pendukung:'Pendukung',pengayaan:'Pengayaan'};
@@ -55,7 +55,7 @@
     return o}
   // Samakan klasifikasi "Belum cukup data" dengan ringkasan Statistik.
   function statusTampil(u){return u.status==='sedang'&&u.n>0&&u.n<MIN_PERLU?'data':u.status}
-  function filterAktif(){return mt.f!=='semua'||!!mt.st}
+  function filterAktif(){return !!mt.st}
   function cocokStatus(n){
     if(!mt.st)return true;
     // Filter pada topik/rumpun harus mengikuti status subtopiknya,
@@ -67,10 +67,9 @@
   function lolos(n,abaikanInduk){
     var u=ukur(n),statusOk=!mt.st||mt.st===statusTampil(u);
     if(n.type==='subtes'||n.type==='rumpun'||n.type==='topik'){
-      if(mt.f!=='semua'&&u.soal===0)return false;
       return abaikanInduk?statusOk:cocokStatus(n);
     }
-    return (mt.f==='semua'||u.soal>0)&&statusOk;
+    return statusOk;
   }
   function tampakTopik(r,t){return lolos(idx[t.id])}
   var CH='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
@@ -108,7 +107,7 @@
       var daftar=[];
       T.rumpun.forEach(function(r){r.topik.forEach(function(t){t.sub.forEach(function(sb){
         var n=idx[sb.id],u=ukur(n);
-        if((mt.f==='semua'||u.soal>0)&&statusTampil(u)===mt.st)daftar.push(n);
+        if(statusTampil(u)===mt.st)daftar.push(n);
       })})});
       daftar.sort(function(a,b){return a.nama.localeCompare(b.nama)});
       el.innerHTML=daftar.length
@@ -253,16 +252,14 @@
     else if(n.type==='topik')h+='<div class="card"><p class="muted" style="margin:0">Subtopik untuk topik ini belum disusun.</p></div>';
     h+='<div class="card mt-cara"><details><summary>Cara status dihitung</summary><ul><li><b>Belum Dipelajari</b>: ada soal, belum pernah dikerjakan.</li><li><b>Berkembang</b>: sudah dikerjakan dan akurasinya cukup, tetapi belum memenuhi kriteria Dikuasai.</li><li><b>Perlu Penguatan</b>: minimal '+MIN_PERLU+' percobaan dengan akurasi di bawah '+AKU_PERLU+'%.</li><li><b>Dikuasai</b>: minimal '+MIN_KUASAI+' percobaan, akurasi '+AKU_KUASAI+'% ke atas, pada minimal '+MIN_UNIK+' soal berbeda.</li><li>Soal unik dan percobaan dihitung terpisah: mengulang soal yang sama menambah percobaan, bukan soal unik.</li></ul></details></div>';
     el.innerHTML=h;lukisStat(n)}
-  var CAK=[['semua','Semua materi'],['soal','Materi dengan soal']],STF=[['belum','Belum dipelajari'],['data','Belum cukup data'],['sedang','Berkembang'],['perlu','Perlu penguatan'],['dikuasai','Dikuasai']];
+  var STF=[['belum','Belum dipelajari'],['data','Belum cukup data'],['sedang','Berkembang'],['perlu','Perlu penguatan'],['dikuasai','Dikuasai']];
   function filterUI(){
-    var cak=CAK.map(function(f){return '<button type="button" role="radio" aria-checked="'+(mt.f===f[0])+'" aria-pressed="'+(mt.f===f[0])+'" data-cak="'+f[0]+'">'+f[1]+'</button>'}).join('');
     var st=STF.map(function(f){return '<button type="button" class="flt-btn" data-st="'+f[0]+'" aria-pressed="'+(mt.st===f[0])+'"><span class="flt-dot" aria-hidden="true"></span>'+f[1]+'</button>'}).join('');
     var tag='';
-    if(mt.f!=='semua')tag+='<span class="flt-tag">'+esc(CAK[1][1])+'<button type="button" data-mt-hapus="cak" aria-label="Hapus filter '+esc(CAK[1][1])+'">&times;</button></span>';
     if(mt.st){var nm=STF.filter(function(f){return f[0]===mt.st})[0][1];tag+='<span class="flt-tag">'+esc(nm)+'<button type="button" data-mt-hapus="st" aria-label="Hapus filter '+esc(nm)+'">&times;</button></span>'}
-    $('mt-filter').innerHTML='<div class="flt-grup"><span class="flt-label">Cakupan materi</span><div class="seg" role="radiogroup" aria-label="Cakupan materi">'+cak+'</div></div>'
-      +'<div class="flt-grup"><span class="flt-label">Status penguasaan</span><div class="flt-baris" role="group" aria-label="Status penguasaan">'+st+'</div></div>'
+    $('mt-filter').innerHTML='<div class="flt-grup"><span class="flt-label">Status penguasaan</span><div class="flt-baris" role="group" aria-label="Status penguasaan">'+st+'</div></div>'
       +(tag?'<div class="flt-aktif"><span>Filter aktif:</span>'+tag+'<button type="button" class="flt-reset" data-mt-reset>Reset filter</button></div>':'')}
+
   function render(){cache={};base=null;$('materi').dataset.sheet=mt.sheet?'1':'0';filterUI();renderNav();renderDetail();
     document.querySelectorAll('#mt-subtes button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===mt.s))});
     var a=document.querySelector('#mt-nav .mt-row.aktif');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'})}
@@ -283,13 +280,12 @@
     if(e.key==='Enter'&&lastHasil.length){e.preventDefault();pilih(lastHasil[0].n.id)}
     else if(e.key==='Escape'&&this.value){this.value='';mt.q='';renderNav()}});
   $('mt-filter').addEventListener('click',function(e){
-    var c=e.target.closest('[data-cak]'),t=e.target.closest('[data-st]'),h=e.target.closest('[data-mt-hapus]'),r=e.target.closest('[data-mt-reset]'),fok=null;
-    if(c){mt.f=c.dataset.cak;fok='[data-cak="'+c.dataset.cak+'"]'}
-    else if(t){mt.st=mt.st===t.dataset.st?'':t.dataset.st;fok='[data-st="'+t.dataset.st+'"]'}
-    else if(h){if(h.dataset.mtHapus==='cak')mt.f='semua';else mt.st=''}
-    else if(r){mt.f='semua';mt.st=''}
+    var t=e.target.closest('[data-st]'),h=e.target.closest('[data-mt-hapus]'),r=e.target.closest('[data-mt-reset]'),fok=null;
+    if(t){mt.st=mt.st===t.dataset.st?'':t.dataset.st;fok='[data-st="'+t.dataset.st+'"]'}
+    else if(h||r){mt.st=''}
     else return;
     render();var el=fok&&$('mt-filter').querySelector(fok);if(el)el.focus()});
+
   function mulaiMateri(id){var n=idx[id];if(!n)return;
     window._dariMateri=true;tampil('setup');
     document.querySelectorAll('input[name="sumber"]').forEach(function(i){i.checked=i.value==='semua'});
