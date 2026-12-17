@@ -1549,3 +1549,83 @@ body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif,
     max-width: 100% !important;
   }
 }
+
+
+/* Difficulty accuracy rows: bring the legacy stats markup into Materi's current visual system. */
+#materi .st-kartu > p.label {
+  display: block !important;
+  margin: 18px 0 8px !important;
+  color: var(--materi-ink, #141413) !important;
+  font: 600 13px/1.35 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#materi .st-kartu > .st-lv {
+  display: grid !important;
+  grid-template-columns: 64px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  margin: 8px 0 !important;
+  color: var(--materi-ink, #141413) !important;
+  font: 500 12px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+
+#materi .st-kartu > .st-lv > span {
+  min-width: 0 !important;
+  color: var(--materi-muted, #6E6D68) !important;
+  font: 500 12px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+
+#materi .st-kartu > .st-lv > .progress {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 6px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--materi-stone, #F2F0EC) !important;
+  box-shadow: none !important;
+}
+
+#materi .st-kartu > .st-lv > .progress > .progress-bar {
+  display: block !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--materi-accent, #3B556E) !important;
+  box-shadow: none !important;
+}
+
+#materi .st-kartu > .st-lv > b {
+  min-width: 66px !important;
+  color: var(--materi-ink, #141413) !important;
+  font: 600 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+#materi .st-kartu > .st-lv > b small {
+  color: var(--materi-muted, #6E6D68) !important;
+  font: 400 11px/1.3 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+@media (max-width: 620px) {
+  #materi .st-kartu > p.label {
+    margin-top: 16px !important;
+  }
+
+  #materi .st-kartu > .st-lv {
+    grid-template-columns: 58px minmax(0, 1fr) auto !important;
+    gap: 9px !important;
+    margin: 9px 0 !important;
+  }
+
+  #materi .st-kartu > .st-lv > b {
+    min-width: 62px !important;
+  }
+}
