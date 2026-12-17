@@ -11329,3 +11329,17 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
   outline: 2px solid #A7B0BA !important;
   outline-offset: 2px !important;
 }
+
+/* Narrow Materi layout: let both subtest choices share the same control width. */
+@media (max-width: 620px) {
+  body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding-inline: 8px !important;
+    white-space: normal !important;
+  }
+}
