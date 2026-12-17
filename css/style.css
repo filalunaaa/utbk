@@ -1918,8 +1918,14 @@ body.mode-tamu #laporan-kemajuan{display:none!important}
 .guest-notice[hidden]{display:none!important}
 .guest-notice strong{display:block;font-size:.9rem;margin-bottom:3px}
 .guest-notice p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}
-.guest-notice .btn{flex-shrink:0}
-@media(max-width:520px){.guest-notice{align-items:flex-start;flex-direction:column}.guest-notice .btn{width:100%}}
+.guest-notice .guest-notice-copy{min-width:0;flex:1}
+.guest-notice .guest-notice-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.guest-notice .guest-notice-actions .btn{min-width:88px}
+@media(max-width:520px){
+  .guest-notice{align-items:stretch;flex-direction:column}
+  .guest-notice .guest-notice-actions{width:100%}
+  .guest-notice .guest-notice-actions .btn{width:100%;flex:1}
+}
 
 body.mode-tamu .bottomnav{display:none!important}
 
