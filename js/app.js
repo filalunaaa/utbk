@@ -1816,10 +1816,20 @@ function terapkanAksesTamu() {
     notice = document.createElement('aside');
     notice.id = 'guest-notice';
     notice.className = 'guest-notice';
-    notice.innerHTML = '<div><strong>Mode tamu</strong><p>Kamu bisa mencoba latihan dan melihat pembahasan. Progres, riwayat, statistik, serta fitur akun tersedia setelah masuk.</p></div><button type="button" class="btn btn-primary btn-kecil" id="guest-login">Masuk</button>';
+    notice.innerHTML = '<div class="guest-notice-copy"><strong>Mode tamu</strong><p>Kamu bisa mencoba latihan dan melihat pembahasan. Progres, riwayat, statistik, serta fitur akun tersedia setelah masuk.</p></div><div class="guest-notice-actions"><button type="button" class="btn btn-secondary btn-kecil" id="guest-login">Masuk</button><button type="button" class="btn btn-primary btn-kecil" id="guest-signup">Buat akun</button></div>';
     const setup = $('setup');
     if (setup) setup.insertBefore(notice, setup.firstChild);
-    notice.querySelector('#guest-login').addEventListener('click', () => aksiAkun('google'));
+    // Pengguna yang sudah memilih mode tamu tetap harus bisa kembali ke autentikasi
+    // email. Jangan langsung lempar tombol "Masuk" ke Google OAuth.
+    const bukaAutentikasi = (mode) => {
+      if (typeof window.tampilWelcome === 'function') {
+        window.tampilWelcome(mode);
+      } else {
+        console.error('Halaman autentikasi belum siap dibuka.');
+      }
+    };
+    notice.querySelector('#guest-login').addEventListener('click', () => bukaAutentikasi('masuk'));
+    notice.querySelector('#guest-signup').addEventListener('click', () => bukaAutentikasi('daftar'));
   }
   notice.hidden = !tamu;
 }
