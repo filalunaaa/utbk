@@ -6927,15 +6927,20 @@ renderPengaturan();
 renderSalam();
 segarkanSoalBawaan();
 (async () => {
-  if (window.obMemuat) window.obMemuat();
+  // Kenali callback OAuth dan status signup sebelum memutuskan apakah loader login
+  // boleh ditampilkan. Pendaftaran baru tidak boleh masuk ke layar persiapan akun.
   const baruMasuk = await tanganiRedirectOAuth();
   let signupInProgress = false;
   try { signupInProgress = localStorage.getItem('utbk_signup_in_progress') === '1'; } catch (e) {}
   if (AkunApp.sesi()) {
+    // OAuth callback dapat kembali dengan welcome screen masih aktif. Tutup lebih
+    // dulu agar mulaiSesi tetap menjalankan cekOnboarding untuk akun Google.
+    if (document.documentElement.classList.contains('welcome-on') && window.tutupWelcome) {
+      window.tutupWelcome();
+    }
     await mulaiSesi({ tampilkanLoading: !signupInProgress });
     if (signupInProgress) {
       try {
-        if (window.cekOnboarding) await window.cekOnboarding();
         localStorage.removeItem('utbk_signup_in_progress');
         localStorage.removeItem('utbk_signup_provider_pending');
       } catch (e) {}
@@ -7180,11 +7185,39 @@ segarkanSoalBawaan();
   const profilLengkap = (p) => !!(p && String(p.nama || '').trim() && p.statusPendidikan);
   // Profil yang seluruh field wajibnya sudah tersimpan adalah sumber kebenaran.
   // Status progres onboarding bisa tertinggal jika sinkronisasi kunci "onboarding" gagal.
-  const profilOnboardingLengkap = (p) => !!(
-    profilLengkap(p) && String(p.username || '').trim() &&
-    String(p.sekolah || '').trim() && String(p.jurusan || '').trim() &&
-    (!statusKuliah(p.statusPendidikan) || (String(p.perguruanTinggiNpsn || '').trim() && String(p.programStudiId || '').trim()))
-  );
+  const profilOnboardingLengkap = (p) => {
+    if (!profilLengkap(p) || !String(p.username || '').trim() ||
+        !String(p.sekolah || '').trim() || !String(p.jurusan || '').trim()) return false;
+
+    if (statusKuliah(p.statusPendidikan)) {
+      return !!(String(p.perguruanTinggiNpsn || '').trim() &&
+        String(p.programStudiId || '').trim());
+    }
+
+    const [ptn, prodi] = String(p.target || '').split(',', 2).map((v) => v.trim());
+    return !!(ptn && prodi);
+  };
+  // Tentukan langkah wajib pertama yang masih kosong untuk akun lama yang belum
+  // menyelesaikan onboarding. Langkah opsional tetap boleh dilewati.
+  const tahapOnboardingBerikutnya = (p) => {
+    const status = String(p.statusPendidikan || '').trim();
+    if (!['smp', 'sma10', 'sma11', 'sma12', 'lulus', 'mahasiswa', 'alumni', 'lainnya'].includes(status)) return 4;
+    if (!String(p.nama || '').trim()) return 0;
+    if (!String(p.username || '').trim()) return 1;
+
+    if (statusKuliah(status)) {
+      if (!String(p.sekolah || '').trim() || !String(p.perguruanTinggiNpsn || '').trim()) return 5;
+      if (!String(p.jurusan || '').trim() || !String(p.programStudiId || '').trim()) return 6;
+      return 11;
+    }
+
+    if (!String(p.sekolah || '').trim()) return 5;
+    if (!String(p.jurusan || '').trim()) return 6;
+    const [ptn, prodi] = String(p.target || '').split(',', 2).map((v) => v.trim());
+    if (!ptn) return 7;
+    if (!prodi) return 8;
+    return 11;
+  };
   let tahap = 0, sibuk = false, terbuka = false, memuat = false, jedaMuat = null, timerUser = null, timerMemuat = [];
   const root = document.documentElement;
   const ambilProfil = () => Object.assign({}, DEF, ProfilApp.ambil() || {});
@@ -8002,21 +8035,28 @@ segarkanSoalBawaan();
   window.cekOnboarding = async function () {
     memuat = false; clearTimeout(jedaMuat); bersihkanAnimasiMemuat(); root.classList.remove('ob-loading-on');
     if (!AkunApp.sesi()) return tutup();
-    const s = st.ambil(), p = ProfilApp.ambil();
-    // Profil lengkap mengalahkan progres onboarding yang tertinggal/tidak sinkron.
-    // Ini mencegah pengguna lama diminta mengisi onboarding lagi setelah login.
-    if (s && s.selesai) return tutup();
+
+    const s = st.ambil();
+    const p = ambilProfil();
+
+    // Kelengkapan profil adalah sumber kebenaran, bukan flag selesai yang mungkin
+    // tertinggal dari versi lama. Siswa juga wajib punya PTN dan program studi tujuan.
     if (profilOnboardingLengkap(p)) {
-      st.simpan({ selesai: true, tahap: TOTAL, ptn: '', prodi: '' });
-      sinkron().catch(() => {});
+      if (!(s && s.selesai && s.tahap === TOTAL)) {
+        st.simpan({ selesai: true, tahap: TOTAL, ptn: '', prodi: '' });
+        sinkron().catch(() => {});
+      }
       return tutup();
     }
-    // Sementara: setiap browser reload saat onboarding belum selesai kembali ke pertanyaan pertama.
-    // Hanya posisi tahap yang direset; data profil dan draf target tetap dipertahankan.
-      draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(ambilProfil().target);
-    tahap = s && Number.isInteger(s.tahap) ? Math.min(Math.max(s.tahap, 0), TOTAL - 1) : 0;
-    if (tahap === 0 && String(ambilProfil().nama).trim()) tahap = 1;
-    if (statusKuliah(ambilProfil().statusPendidikan) && (tahap === 7 || tahap === 8)) tahap = 9;
+
+    // Akun lama yang terlanjur punya flag "selesai" tetapi datanya belum lengkap
+    // dikembalikan ke langkah wajib pertama yang masih kosong.
+    draf = (s && (s.ptn || s.prodi)) ? { ptn: s.ptn, prodi: s.prodi } : pecahTarget(p.target);
+    const tahapWajib = tahapOnboardingBerikutnya(p);
+    const tahapTersimpan = s && !s.selesai && Number.isInteger(s.tahap)
+      ? Math.min(Math.max(s.tahap, 0), TOTAL - 1)
+      : tahapWajib;
+    tahap = Math.min(tahapTersimpan, tahapWajib);
     render();
   };
   window.tutupOnboarding = tutup;
