@@ -67,12 +67,13 @@ body .sidebar .side-nav .nav-link.nl svg {
 }
 
 body .sidebar .side-nav .nav-link.nl:hover:not(.aktif) {
+  border-left-color: transparent !important;
   background: var(--menu-raised) !important;
   color: var(--menu-ink) !important;
 }
 
 body .sidebar .side-nav .nav-link.nl.aktif {
-  border-left-color: var(--menu-accent) !important;
+  border-left-color: transparent !important;
   border-radius: 0 !important;
   background: var(--menu-active) !important;
   color: var(--menu-accent) !important;
