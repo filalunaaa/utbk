@@ -1724,6 +1724,17 @@ function aktifkanInteraksiKartuTryout() {
 }
 
 function tampil(id) {
+  let signupFlowActive = false;
+  try { signupFlowActive = localStorage.getItem('utbk_signup_flow_active') === '1'; } catch (e) {}
+  if (!AkunApp.sesi() && signupFlowActive) {
+    // Saat onboarding akun baru berjalan, navigasi halaman tamu tidak boleh
+    // mengambil alih layar, termasuk dari fallback navigasi perangkat mobile.
+    if (!document.documentElement.classList.contains('ob-on') &&
+        typeof window.mulaiOnboardingPublik === 'function') {
+      window.mulaiOnboardingPublik(false);
+    }
+    return;
+  }
   terapkanAksesTamu();
   if (!AkunApp.sesi() && !['setup', 'tryout', 'kuis', 'hasil', 'review'].includes(id)) id = 'setup';
   const aktif = ({
@@ -6788,17 +6799,17 @@ async function aksiAkun(aksi) {
     if (AkunApp.sesi()) return pesanAkun('Kamu sudah masuk. Keluar dari akun ini sebelum membuat akun baru.');
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return pesanAkun('Masukkan alamat email yang valid.');
     if (pass.length < 6) return pesanAkun('Kata sandi minimal 6 karakter.');
+    if (typeof window.mulaiOnboardingPublik !== 'function') {
+      return pesanAkun('Formulir pendaftaran belum siap. Muat ulang halaman, lalu coba lagi.');
+    }
     try { localStorage.setItem('utbk_signup_email_pending', email); } catch (e) {}
     kataSandiPendaftaran = pass;
     if (fullnameInput && fullnameInput.value.trim()) ProfilApp.simpan({ ...(ProfilApp.ambil() || {}), nama: fullnameInput.value.trim() });
-    if (window.tutupWelcome) window.tutupWelcome();
+    if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(true);
     const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
-    if (window.mulaiOnboardingPublik) {
-      window.mulaiOnboardingPublik(!lanjutkanDraft);
-      return;
-    }
-    kataSandiPendaftaran = '';
-    return pesanAkun('Formulir pendaftaran belum siap. Muat ulang halaman, lalu coba lagi.');
+    if (window.tutupWelcome) window.tutupWelcome();
+    window.mulaiOnboardingPublik(!lanjutkanDraft);
+    return;
   }
   if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
   let loginPertamaSetelahDaftar = false;
@@ -6971,6 +6982,16 @@ segarkanSoalBawaan();
   const passwordInput = byId('input-password');
   const submitButton = byId('btn-submit-auth');
   const googleButton = byId('btn-google-auth');
+  const SIGNUP_FLOW_KEY = 'utbk_signup_flow_active';
+  window.pytagoSetSignupFlowActive = function (active) {
+    try {
+      if (active) localStorage.setItem(SIGNUP_FLOW_KEY, '1');
+      else localStorage.removeItem(SIGNUP_FLOW_KEY);
+    } catch (e) {}
+  };
+  window.pytagoSignupFlowActive = function () {
+    try { return localStorage.getItem(SIGNUP_FLOW_KEY) === '1'; } catch (e) { return false; }
+  };
   let mode = 'masuk';
 
   function setFeedback(message, tone) {
@@ -7030,11 +7051,18 @@ segarkanSoalBawaan();
     submitButton.textContent = isLogin ? 'Masuk' : 'Buat akun';
     byId('toggle-prompt-text').textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
     byId('btn-switch-mode').textContent = isLogin ? 'Buat akun baru' : 'Masuk';
+    const guestShortcut = byId('btn-guest-mode');
+    if (guestShortcut) guestShortcut.hidden = !isLogin;
+    screen.querySelectorAll('.auth-footer-separator').forEach((separator) => {
+      separator.hidden = !isLogin;
+    });
     if (!isLogin) byId('input-fullname').required = true;
     else byId('input-fullname').required = false;
   }
 
-  byId('btn-switch-mode').addEventListener('click', function () {
+  byId('btn-switch-mode').addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
     mode = mode === 'masuk' ? 'daftar' : 'masuk';
     updateMode();
   });
@@ -7093,10 +7121,15 @@ segarkanSoalBawaan();
   googleButton.addEventListener('click', function () {
     clearFeedback();
     if (mode === 'daftar') {
+      if (typeof window.mulaiOnboardingPublik !== 'function') {
+        setFeedback('Formulir pendaftaran belum siap. Muat ulang halaman, lalu coba lagi.', 'error');
+        return;
+      }
       try { localStorage.setItem('utbk_signup_provider_pending', 'google'); } catch (e) {}
-      closeScreen();
+      if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(true);
       const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
-    if (window.mulaiOnboardingPublik) window.mulaiOnboardingPublik(!lanjutkanDraft);
+      closeScreen();
+      window.mulaiOnboardingPublik(!lanjutkanDraft);
       return;
     }
     try { sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
@@ -7119,8 +7152,11 @@ segarkanSoalBawaan();
     }
     aksiAkun('lupa');
   });
-  byId('btn-guest-mode').addEventListener('click', function () {
+  byId('btn-guest-mode').addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
     clearFeedback();
+    if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
     closeScreen();
     terapkanAksesTamu();
     tampil('setup');
@@ -7769,6 +7805,7 @@ segarkanSoalBawaan();
               }
               if (!j.access_token) {
                 kataSandiPendaftaran = '';
+                if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
                 try {
                   localStorage.removeItem('utbk_signup_in_progress');
                   localStorage.setItem('utbk_signup_email_pending', emailDaftar);
@@ -7788,6 +7825,7 @@ segarkanSoalBawaan();
           try { localStorage.removeItem('utbk_signup_email_pending'); localStorage.removeItem('utbk_signup_provider_pending'); localStorage.removeItem('utbk_signup_needs_login'); } catch (e) {}
           kataSandiPendaftaran = '';
           const hasilSelesai = await selesaiOnboarding();
+          if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
           try { localStorage.removeItem('utbk_signup_in_progress'); } catch (e) {}
           return hasilSelesai;
         }
@@ -7869,7 +7907,12 @@ segarkanSoalBawaan();
       return;
     }
     const t2 = t.closest('[data-ob-keluar]');
-    if (t2 && !AkunApp.sesi()) { tutup(); if (window.tampilWelcome) window.tampilWelcome(); return; }
+    if (t2 && !AkunApp.sesi()) {
+      if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
+      tutup();
+      if (window.tampilWelcome) window.tampilWelcome('daftar');
+      return;
+    }
     const jalur = t.closest('[data-education-track]');
     if (jalur && tahap === 4) {
       const status = jalur.dataset.educationTrack;
@@ -8027,6 +8070,7 @@ segarkanSoalBawaan();
     return !!(s && !s.selesai);
   };
   window.mulaiOnboardingPublik = function (mulaiDariAwal) {
+  if (!AkunApp.sesi() && window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(true);
   let s = st.ambil();
   draf = (s && (s.ptn || s.prodi))
     ? { ptn: s.ptn, prodi: s.prodi }
@@ -8062,6 +8106,7 @@ segarkanSoalBawaan();
     // Kelengkapan profil adalah sumber kebenaran, bukan flag selesai yang mungkin
     // tertinggal dari versi lama. Siswa juga wajib punya PTN dan program studi tujuan.
     if (profilOnboardingLengkap(p)) {
+      if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
       if (!(s && s.selesai && s.tahap === TOTAL)) {
         st.simpan({ selesai: true, tahap: TOTAL, ptn: '', prodi: '' });
         sinkron().catch(() => {});
