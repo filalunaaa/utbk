@@ -5766,7 +5766,7 @@ buatEditor('ed-pembahasan', 'Tulis pembahasan di sini...', false);
 if (window.NalarineGraph) window.NalarineGraph.initEditor($('ng-graph-editor'));
 setJumlahOpsiForm(5, ['', '', '', '', ''], []);
 // ---------- Beranda: hitung mundur, ringkasan, dan topik yang perlu diperkuat ----------
-var JADWAL_UTBK_BAWAAN=[{tahun:2026,mulai:'2026-04-21',selesai:'2026-04-30',status:'resmi'},{tahun:2027,mulai:'2027-04-21',selesai:'2027-04-30',status:'perkiraan'}];
+var JADWAL_UTBK_BAWAAN=[{tahun:2026,mulai:'2026-04-21',selesai:'2026-04-30',status:'resmi'},{tahun:2027,mulai:'2027-04-20',selesai:'2027-04-29',status:'resmi'}];
 var jadwalUtbk=JADWAL_UTBK_BAWAAN.slice();
 function isoLokal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function bersihJadwal(a){
@@ -5918,7 +5918,6 @@ function renderBeranda() {
   kh.classList.add('hero');
   const jd = jadwalBerikutnya();
   const hari = hariKeUjian(jd.mulai);
-  const statusJadwal = jd.status === 'resmi' ? 'Jadwal resmi' : 'Jadwal perkiraan';
   const tanggalMulai = new Date(jd.mulai + 'T00:00:00');
   const awalPeriode = new Date(tanggalMulai);
   awalPeriode.setFullYear(awalPeriode.getFullYear() - 1);
@@ -5928,7 +5927,7 @@ function renderBeranda() {
   const keteranganProgres = hari > 0
     ? `${Math.ceil(hari / 7)} minggu menuju hari ujian`
     : 'Pelaksanaan UTBK sudah dimulai';
-  const countdownHead = `<div class="countdown-top"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Menuju UTBK</span><span class="countdown-status">${statusJadwal}</span></div>`;
+  const countdownHead = `<div class="countdown-top"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Menuju UTBK</span></div>`;
   const countdownProgress = `<div class="countdown-progress-wrap"><div class="countdown-progress-track" role="progressbar" aria-label="Progres menuju UTBK" aria-valuenow="${progressPersen}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${progressPersen}% dari periode satu tahun menuju UTBK-SNBT ${jd.tahun}"><div class="countdown-progress-fill" style="width:${progressPersen}%"></div></div><span class="countdown-progress-caption">${keteranganProgres}</span></div>`;
   const countdownDate = `<div class="countdown-date"><span class="countdown-date-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M16 2.75v3.5M8 2.75v3.5M3.5 9.5h17"/></svg></span><span class="countdown-date-copy"><span class="countdown-date-label">Jadwal pelaksanaan</span><strong>${esc(rentangTgl(jd.mulai, jd.selesai))}</strong><span class="countdown-date-meta">UTBK-SNBT ${jd.tahun}</span></span></div>`;
   if (hari > 0) {
