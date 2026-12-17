@@ -1058,3 +1058,13 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
     border-color: var(--dash-line) !important;
   }
 }
+
+/* Beranda chart selectors: use the same Fredoka face as the current dashboard. */
+#menu #kartu-grafik .gr-ctrl .seg > button {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+}
+#menu #kartu-grafik .gr-ctrl .seg > button[aria-pressed="true"] {
+  font-weight: 600 !important;
+}
