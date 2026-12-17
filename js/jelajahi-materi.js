@@ -151,6 +151,22 @@
     return []}
   // ===== Statistik per materi: ringkasan hasil, grafik perkembangan, dan akurasi per tingkat =====
   mt.gp='30';mt.gm='jumlah';
+  // Ukuran grafik mengikuti lebar kontainer sebenarnya, termasuk setelah panel tersembunyi dibuka.
+  var stGrafikObserver=null,stGrafikTarget=null;
+  function pantauUkuranGrafik(el){
+    if(typeof ResizeObserver==='undefined'||!el||stGrafikTarget===el)return;
+    if(stGrafikObserver)stGrafikObserver.disconnect();
+    stGrafikTarget=el;
+    stGrafikObserver=new ResizeObserver(function(entries){
+      var entry=entries&&entries[0],lebar=Math.round(entry&&entry.contentRect?entry.contentRect.width:0);
+      if(lebar<1||!el.isConnected||$('materi').hidden)return;
+      var target=Math.max(260,lebar),tergambar=Number(el.dataset.chartWidth||0);
+      if(tergambar&&Math.abs(target-tergambar)<2)return;
+      var aktif=idx[mt.sel]||idx['s:'+mt.s];
+      if(aktif)lukisStat(aktif);
+    });
+    stGrafikObserver.observe(el);
+  }
   function sinkronKontrolStatistik(){
     var mobile=window.matchMedia&&window.matchMedia('(max-width: 620px)').matches;
     var groups=[
@@ -209,7 +225,10 @@
   function tglKey(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
   function lukisStat(n){
     var el=$('st-grafik');if(!el||!n)return;
-    var E=entriNode(n);if(!E.length){el.innerHTML='';return}
+    pantauUkuranGrafik(el);
+    var lebarAktual=Math.round(el.getBoundingClientRect().width||el.clientWidth||0);
+    if(lebarAktual<1){el.dataset.chartWidth='';return}
+    var E=entriNode(n);if(!E.length){el.innerHTML='';el.dataset.chartWidth='';return}
     var per={};
     E.forEach(function(e){
       var k=tglKey(new Date(e.t)),o=per[k]||(per[k]={n:0,b:0});
@@ -235,7 +254,7 @@
     var m=mt.gm,val=function(p){return m==='jumlah'?p.n:p.acc};
     var ada=pts.filter(function(p){return m==='akurasi'?p.acc!==null:true});
     if(!ada.length){el.innerHTML='<p class="muted" style="text-align:center;padding:24px 0">Belum ada pengerjaan pada periode ini. Pilih periode yang lebih panjang.</p>';return}
-    var W=Math.max(260,el.clientWidth||320),H=220,pl=34,pr=10,pt=14,pb=28;
+    var W=Math.max(260,lebarAktual),H=220,pl=34,pr=10,pt=14,pb=28;
     var ymax=m==='akurasi'?100:Math.max(4,Math.ceil(Math.max.apply(null,pts.map(function(p){return p.n}))*1.15));
     var X=function(i){return pl+(pts.length===1?(W-pl-pr)/2:i*(W-pl-pr)/(pts.length-1))},Y=function(v){return pt+(H-pt-pb)*(1-v/ymax)};
     var ix=[];pts.forEach(function(p,i){if(m==='akurasi'?p.acc!==null:true)ix.push(i)});
@@ -253,7 +272,8 @@
     var st=Math.ceil(pts.length/Math.max(2,Math.floor((W-pl-pr)/62))),lb='';
     pts.forEach(function(p,i){if(i%st===0)lb+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+p.d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+'</text>'});
     var dots=pts.length<=45?ix.map(function(i){return '<circle cx="'+X(i)+'" cy="'+Y(val(pts[i]))+'" r="3.5" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>'}).join(''):'';
-    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Grafik kumulatif '+(m==='jumlah'?'total percobaan':'akurasi')+' untuk '+esc(n.nama)+'">'+grid+(area?'<defs><linearGradient id="mt-area-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--primary)" stop-opacity=".18"/><stop offset="58%" stop-color="var(--primary)" stop-opacity=".08"/><stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#mt-area-gradient)"/>':'')+'<path d="'+path+'" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots+lb+'<circle id="st-hov" r="5" fill="var(--primary)" stroke="#fff" stroke-width="2" display="none"/></svg><div class="gr-tip" id="st-tip" hidden></div>';
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" preserveAspectRatio="none" role="img" aria-label="Grafik kumulatif '+(m==='jumlah'?'total percobaan':'akurasi')+' untuk '+esc(n.nama)+'">'+grid+(area?'<defs><linearGradient id="mt-area-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--primary)" stop-opacity=".18"/><stop offset="58%" stop-color="var(--primary)" stop-opacity=".08"/><stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#mt-area-gradient)"/>':'')+'<path d="'+path+'" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots+lb+'<circle id="st-hov" r="5" fill="var(--primary)" stroke="#fff" stroke-width="2" display="none"/></svg><div class="gr-tip" id="st-tip" hidden></div>';
+    el.dataset.chartWidth=String(W);
     var svg=el.querySelector('svg'),tip=$('st-tip'),hov=$('st-hov');
     var tunjuk=function(ev){
       var rc=svg.getBoundingClientRect(),x=(ev.clientX-rc.left)/rc.width*W,b=0,jb=1e9;
