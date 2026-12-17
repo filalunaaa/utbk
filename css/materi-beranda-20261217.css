@@ -390,6 +390,16 @@ body[data-hal="materi"] main.container { background: transparent; }
   background-color: var(--materi-canvas) !important;
   background-image: radial-gradient(rgba(220,226,232,.10) 1px, transparent 1px) !important;
 }
+:root[data-theme="dark"] #materi {
+  --materi-ink: #E8E6E0;
+  --materi-muted: #A9A79F;
+  --materi-accent: #B2C4D5;
+  --materi-canvas: #141F2E;
+  --materi-stone: #223247;
+  --materi-line: #334255;
+  --materi-surface: #19283A;
+  --materi-hover: #213348;
+}
 :root[data-theme="dark"] #materi .mt-dot.st-perlu { border-color: #D5A45D; background: #D5A45D; }
 :root[data-theme="dark"] #materi .mt-dot.st-dikuasai { border-color: #75B596; background: #75B596; }
 :root[data-theme="dark"] #materi .mt-dist .st-perlu { background: #D5A45D; }
