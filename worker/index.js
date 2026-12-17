@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "1e49c6c822fe6ae02eba32a41502697e2f93ec9a";
-const FRONTEND_BUILD = "menu-editorial-20261217-01";
+const FRONTEND_COMMIT = "5d349cfa3a3cffbdb2fcab9b4496d00b2e4e3fdf";
+const FRONTEND_BUILD = "menu-touch-hover-fix-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
