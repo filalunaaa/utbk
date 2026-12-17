@@ -1122,8 +1122,8 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
   min-width: 0 !important;
   min-height: 112px !important;
   padding: 13px 13px 14px !important;
@@ -1150,8 +1150,9 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   gap: 8px !important;
   width: max-content !important;
   color: #77736B !important;
-  font: 500 11px/1.2 "IBM Plex Mono", monospace !important;
-  letter-spacing: .02em !important;
+  font: 500 12px/1.1 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
 }
 
 #menu #mulai-belajar .qa-index::after {
@@ -1217,7 +1218,7 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   #menu #mulai-belajar .qa:focus,
   #menu #mulai-belajar .qa:focus-visible {
     min-height: 104px !important;
-    gap: 9px !important;
+    gap: 8px !important;
     padding: 11px 9px 12px !important;
     border-radius: 10px !important;
     transform: none !important;
