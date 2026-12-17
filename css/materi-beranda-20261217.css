@@ -530,3 +530,349 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   border-color: #D6E5FA;
   background: #D6E5FA;
 }
+
+
+/* ==========================================================================
+   MATERI — FINAL CASCADE LAYER
+   menu-editorial.css uses !important for the global editorial controls.
+   These page-scoped rules deliberately win only inside #materi so that
+   this page uses the same Fredoka / warm-stone / charcoal controls as Beranda.
+   ========================================================================== */
+
+/* Beranda typography: keep every material label in the same family. */
+#materi,
+#materi * {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+#materi .mt-head h2 {
+  margin: 0 !important;
+  color: var(--materi-ink) !important;
+  font: 600 clamp(26px, 2.6vw, 32px)/1.16 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: -.025em !important;
+}
+#materi .mt-head p {
+  color: var(--materi-muted) !important;
+  font: 400 14px/1.55 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .flt-label {
+  color: var(--materi-muted) !important;
+  font: 500 12px/1.25 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-nama {
+  color: var(--materi-ink) !important;
+  font: 400 14px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-n {
+  color: var(--materi-muted) !important;
+  font: 500 11px/1.25 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-judul {
+  color: var(--materi-ink) !important;
+  font: 600 clamp(21px, 2vw, 26px)/1.24 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-badge,
+#materi .mt-rel,
+#materi .mt-tipe {
+  font: 500 11px/1.2 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-metrik b {
+  font: 600 23px/1.15 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-metrik span,
+#materi .mt-alasan,
+#materi .mt-legenda,
+#materi .mt-anak-nama,
+#materi .mt-anak-meta,
+#materi .mt-crumb,
+#materi .mt-cara summary,
+#materi .mt-cara ul,
+#materi .mt-hasil b,
+#materi .mt-hasil small,
+#materi .mt-info-cari,
+#materi .mt-kosong {
+  font-family: "Fredoka", system-ui, sans-serif !important;
+}
+
+/* Search field: the same quiet neutral field, not the old square global input. */
+#materi .mt-alat > .input {
+  min-height: 40px !important;
+  padding: 8px 11px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-radius: 8px !important;
+  background: var(--materi-surface) !important;
+  color: var(--materi-ink) !important;
+  font: 400 14px/1.35 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#materi .mt-alat > .input::placeholder {
+  color: var(--materi-muted) !important;
+  opacity: .85;
+}
+#materi .mt-alat > .input:focus {
+  border-color: var(--materi-accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--materi-accent) 14%, transparent) !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+
+/* PK / PM tabs: Beranda-style stone segmented control with charcoal selection. */
+#materi #mt-subtes {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-radius: 999px !important;
+  border-bottom: 1px solid var(--materi-line) !important;
+  background: var(--materi-stone) !important;
+}
+#materi #mt-subtes > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 32px !important;
+  padding: 6px 13px !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--materi-muted) !important;
+  font: 500 .76rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+#materi #mt-subtes > button:hover:not([aria-pressed="true"]) {
+  border: 0 !important;
+  background: color-mix(in srgb, var(--materi-ink) 6%, transparent) !important;
+  color: var(--materi-ink) !important;
+}
+#materi #mt-subtes > button[aria-pressed="true"],
+#materi #mt-subtes > button.aktif {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 999px !important;
+  background: var(--materi-ink) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* Coverage filter: same segmented treatment as the PK / PM selector. */
+#materi .flt-grup .seg {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-bottom: 1px solid var(--materi-line) !important;
+  border-radius: 999px !important;
+  background: var(--materi-stone) !important;
+}
+#materi .flt-grup .seg > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 31px !important;
+  width: auto !important;
+  padding: 5px 11px !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--materi-muted) !important;
+  font: 500 .7rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+#materi .flt-grup .seg > button:hover:not([aria-pressed="true"]) {
+  border: 0 !important;
+  background: color-mix(in srgb, var(--materi-ink) 6%, transparent) !important;
+  color: var(--materi-ink) !important;
+}
+#materi .flt-grup .seg > button[aria-pressed="true"] {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 999px !important;
+  background: var(--materi-ink) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* Status filters: a single stone rail, quiet options, charcoal active state. */
+#materi .flt-baris {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  padding: 4px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-radius: 12px !important;
+  background: var(--materi-stone) !important;
+}
+#materi .flt-btn,
+#materi .flt-btn[aria-pressed="true"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 31px !important;
+  padding: 5px 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--materi-muted) !important;
+  font: 500 .7rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+#materi .flt-btn:hover:not([aria-pressed="true"]) {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--materi-ink) 6%, transparent) !important;
+  color: var(--materi-ink) !important;
+}
+#materi .flt-btn[aria-pressed="true"] {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--materi-ink) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+#materi .flt-btn .flt-dot {
+  width: 7px !important;
+  height: 7px !important;
+  flex: 0 0 7px !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* Action buttons: reuse Beranda's charcoal primary button, not the global blue. */
+#materi .mt-detail > .card .btn-primary,
+#materi .mt-detail .btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  padding: 9px 14px !important;
+  border: 1px solid var(--materi-ink) !important;
+  border-radius: 8px !important;
+  background: var(--materi-ink) !important;
+  color: #FFFFFF !important;
+  font: 600 .82rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+#materi .mt-detail > .card .btn-primary:hover:not(:disabled),
+#materi .mt-detail .btn-primary:hover:not(:disabled) {
+  border-color: #292826 !important;
+  background: #292826 !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+#materi .mt-detail > .card .btn-primary:disabled,
+#materi .mt-detail .btn-primary:disabled {
+  opacity: .45 !important;
+  cursor: not-allowed !important;
+}
+
+/* Card and list surfaces stay aligned with the Beranda warm-stone cards. */
+#materi .mt-nav {
+  padding: 14px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-radius: 22px !important;
+  background: var(--materi-surface) !important;
+  box-shadow: 0 1px 2px rgba(20,20,19,.025) !important;
+}
+#materi .mt-detail > .card,
+#materi .mt-detail .card {
+  padding: 21px 22px !important;
+  border: 1px solid var(--materi-line) !important;
+  border-radius: 22px !important;
+  background: var(--materi-surface) !important;
+  color: var(--materi-ink) !important;
+  box-shadow: 0 1px 2px rgba(20,20,19,.025) !important;
+}
+#materi .mt-row.aktif .mt-nama {
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--materi-stone) !important;
+  color: var(--materi-ink) !important;
+  box-shadow: none !important;
+}
+
+/* Keep the same readable controls on narrow screens. */
+@media (max-width: 620px) {
+  #materi #mt-subtes {
+    display: flex !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+  #materi #mt-subtes > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+  #materi .flt-grup .seg {
+    display: flex !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+  #materi .flt-grup .seg > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+  #materi .flt-baris {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  #materi .flt-btn {
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 6px 10px !important;
+  }
+  #materi .mt-detail > .card,
+  #materi .mt-detail .card {
+    padding: 17px !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* Dark mode keeps the same control hierarchy with inverted ink and surface. */
+:root[data-theme="dark"] #materi #mt-subtes,
+:root[data-theme="dark"] #materi .flt-grup .seg,
+:root[data-theme="dark"] #materi .flt-baris {
+  border-color: var(--materi-line) !important;
+  background: var(--materi-stone) !important;
+}
+:root[data-theme="dark"] #materi #mt-subtes > button[aria-pressed="true"],
+:root[data-theme="dark"] #materi .flt-grup .seg > button[aria-pressed="true"],
+:root[data-theme="dark"] #materi .flt-btn[aria-pressed="true"] {
+  border: 0 !important;
+  background: #E7EEF8 !important;
+  color: #17263A !important;
+}
+:root[data-theme="dark"] #materi .mt-detail > .card .btn-primary,
+:root[data-theme="dark"] #materi .mt-detail .btn-primary {
+  border-color: #E7EEF8 !important;
+  background: #E7EEF8 !important;
+  color: #17263A !important;
+}
+:root[data-theme="dark"] #materi .mt-detail > .card .btn-primary:hover:not(:disabled),
+:root[data-theme="dark"] #materi .mt-detail .btn-primary:hover:not(:disabled) {
+  border-color: #D6E5FA !important;
+  background: #D6E5FA !important;
+  color: #17263A !important;
+}
