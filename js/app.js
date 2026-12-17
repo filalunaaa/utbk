@@ -7519,19 +7519,27 @@ segarkanSoalBawaan();
       })();
     }
   }
-  function tampilMemuat() {
+  function tampilMemuat(mode = 'masuk') {
+    const pendaftaran = mode === 'daftar';
     memuat = true; buka(); bersihkanAnimasiMemuat();
     root.classList.add('ob-loading-on');
-    OB.innerHTML = `<div class="ob-wrap ob-loading-wrap">
+    OB.innerHTML = `<div class="ob-wrap ob-loading-wrap" data-loading-mode="${pendaftaran ? 'daftar' : 'masuk'}">
       <header class="ob-atas ob-loading-top">
         <img class="ob-logo-image" src="/image_25b4fa31.jpg?v=20261215-pytago-brand" alt="pytago.id">
       </header>
       <main class="ob-loading-card" aria-live="polite">
         <div class="ob-loading-heading">
-          <h1>Menyiapkan akunmu<span class="ob-loading-accent">.</span></h1>
-          <p>Sebentar ya, kami sedang menyesuaikan ruang belajarmu.</p>
+          ${pendaftaran ? '<span class="ob-loading-context">Pendaftaran baru</span>' : ''}
+          <h1>${pendaftaran ? 'Membuat akun Pytago' : 'Menyiapkan akunmu'}${pendaftaran ? '' : '<span class="ob-loading-accent">.</span>'}</h1>
+          <p>${pendaftaran ? 'Data pendaftaranmu sedang diperiksa dan disimpan.' : 'Sebentar ya, kami sedang menyesuaikan ruang belajarmu.'}</p>
         </div>
-        <div class="ob-loading-track" role="progressbar" aria-label="Proses persiapan akun" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        ${pendaftaran ? `<div class="ob-signup-progress" role="status" aria-live="polite">
+          <span class="ob-signup-spinner" aria-hidden="true"></span>
+          <div class="ob-signup-progress-copy">
+            <p class="ob-signup-progress-title">Pendaftaran sedang diproses</p>
+            <p class="ob-signup-progress-description">Kami sedang memeriksa data dan membuat akses akunmu.</p>
+          </div>
+        </div>` : `<div class="ob-loading-track" role="progressbar" aria-label="Proses persiapan akun" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <span class="ob-loading-fill"></span>
         </div>
         <div class="ob-loading-steps">
@@ -7556,7 +7564,7 @@ segarkanSoalBawaan();
               <span class="ob-loading-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </span>
           </div>
-        </div>
+        </div>`}
       </main>
     </div>`;
     const rows = Array.from(OB.querySelectorAll('.ob-loading-row'));
@@ -7587,7 +7595,9 @@ segarkanSoalBawaan();
       });
     }
     clearTimeout(jedaMuat);
-    jedaMuat = setTimeout(() => { if (memuat) window.cekOnboarding(); }, 12000);
+    // Pendaftaran menunggu respons autentikasi; jangan otomatis menutup layar
+    // hanya karena melewati batas waktu loader login.
+    if (!pendaftaran) jedaMuat = setTimeout(() => { if (memuat) window.cekOnboarding(); }, 12000);
   }
   const pesan = (t) => { const e = $('ob-pesan'); if (e) e.textContent = t || ''; };
   const atur = (nomor, mundur) => { tahap = nomor; if (nomor < TOTAL) { st.simpan({ selesai: false, tahap: nomor }); sinkron().catch(() => {}); } render(mundur); };
@@ -7737,6 +7747,7 @@ segarkanSoalBawaan();
           ProfilApp.simpan({ ...ambilProfil(), publik, tampilkanStatistik: stat, username: u });
           if (!AkunApp.sesi()) {
             pendaftaranSedangBerjalan = true;
+            tampilMemuat('daftar');
             try {
               if (googlePending) {
                 await siapkanIzinPendaftaran(emailDaftar, 'google');
@@ -7784,6 +7795,15 @@ segarkanSoalBawaan();
           tutup(); tampil('menu'); renderBeranda(); renderProfil(false); renderSalam();
       }
     } catch (e) {
+      // Bila pembuatan akun gagal, kembalikan pengguna ke formulir terakhir
+      // agar pesan kesalahan dan data yang sudah diisi tetap dapat dilihat.
+      if (memuat && pendaftaranSedangBerjalan) {
+        memuat = false;
+        clearTimeout(jedaMuat);
+        bersihkanAnimasiMemuat();
+        root.classList.remove('ob-loading-on');
+        render();
+      }
       const m = String(e && e.message || '');
       pesan(/already registered|already been registered/i.test(m) ? 'Email ini sudah terdaftar. Silakan masuk dengan email tersebut.' : (m || 'Pendaftaran belum berhasil. Coba lagi.'));
     } finally {

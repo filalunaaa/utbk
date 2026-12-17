@@ -393,3 +393,64 @@ html.ob-loading-on body {
   #kartu-profil .pf-combobox-menu{max-height:36vh;border-radius:10px}
   #kartu-profil .pf-combobox-option{min-height:44px;font-size:13px}
 }
+
+
+/* Dedicated account-creation state, kept distinct from the returning-login loader. */
+#onboarding .ob-loading-context {
+  display: block;
+  margin: 0;
+  color: #3B556E;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#onboarding .ob-loading-wrap[data-loading-mode="daftar"] .ob-loading-heading {
+  gap: 8px;
+}
+#onboarding .ob-signup-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #EAE7E1;
+}
+#onboarding .ob-signup-spinner {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 2px solid #EAE7E1;
+  border-top-color: #3B556E;
+  border-radius: 50%;
+  animation: ob-signup-spin .8s linear infinite;
+}
+#onboarding .ob-signup-progress-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#onboarding .ob-signup-progress-title {
+  margin: 0;
+  color: #141413;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#onboarding .ob-signup-progress-description {
+  margin: 0;
+  color: #6E6D68;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+@keyframes ob-signup-spin {
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 520px) {
+  #onboarding .ob-signup-progress { gap: 12px; padding-top: 16px; }
+  #onboarding .ob-signup-progress-title { font-size: 13px; }
+  #onboarding .ob-signup-progress-description { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #onboarding .ob-signup-spinner { animation: none; }
+}
