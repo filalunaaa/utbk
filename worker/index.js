@@ -28,7 +28,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "767cc4b04e413c536572b62aceb37577e3089915";
+const FRONTEND_COMMIT = "221786f058ab65c982fe6538ac1a413daaed13bf";
 const FRONTEND_BUILD = "menu-editorial-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
