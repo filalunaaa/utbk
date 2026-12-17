@@ -1132,3 +1132,309 @@ body.materi-page-active .sidebar .side-profile-wrap #dash-pengaturan svg {
   background: var(--nav-warm) !important;
   border-color: var(--nav-border) !important;
 }
+
+
+/* ==========================================================================
+   JELAJAHI MATERI — BERANDA VISUAL PARITY
+   Keep the material explorer's information architecture and interactions.
+   Reuse the same warm dashboard tokens, card geometry, segmented controls,
+   type scale and chart treatment used by #menu.
+   ========================================================================== */
+#materi,
+#materi * {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+
+body[data-hal="materi"] {
+  --materi-ink: var(--dash-ink, #141413);
+  --materi-muted: var(--dash-muted, #6E6D68);
+  --materi-accent: var(--dash-accent, #3B556E);
+  --materi-canvas: var(--dash-canvas, #F9F8F6);
+  --materi-dot: var(--dash-dot, #E5E4E0);
+  --materi-stone: var(--dash-stone, #F2F0EC);
+  --materi-line: var(--dash-line, #EAE7E1);
+  --materi-surface: var(--dash-surface, #FFFFFF);
+  background-color: var(--dash-canvas, #F9F8F6) !important;
+  background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--dash-ink, #141413) !important;
+}
+
+#materi .mt-head {
+  align-items: center !important;
+  gap: 18px !important;
+  margin-bottom: 22px !important;
+  padding-bottom: 18px !important;
+  border-bottom: 1px solid var(--dash-line, #EAE7E1) !important;
+}
+#materi .mt-head h2 {
+  color: var(--dash-ink, #141413) !important;
+  font: 600 clamp(1.8rem, 2.8vw, 2.2rem)/1.14 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: -.035em !important;
+}
+#materi .mt-head p {
+  margin: 6px 0 0 !important;
+  color: var(--dash-muted, #6E6D68) !important;
+  font: 400 .82rem/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+
+/* Main content surfaces use exactly the dashboard card geometry. */
+#materi .mt-alat,
+#materi .mt-nav,
+#materi .mt-detail > .card,
+#materi .mt-detail .card {
+  border: 1px solid var(--dash-line, #EAE7E1) !important;
+  border-radius: 22px !important;
+  background: var(--dash-surface, #FFFFFF) !important;
+  color: var(--dash-ink, #141413) !important;
+  box-shadow: 0 1px 2px rgba(20,20,19,.025) !important;
+}
+#materi .mt-alat {
+  gap: 14px !important;
+  margin-bottom: 20px !important;
+  padding: 21px 22px !important;
+}
+#materi .mt-nav {
+  flex: 0 0 300px !important;
+  width: 300px !important;
+  padding: 10px !important;
+}
+#materi .mt-detail {
+  gap: 20px !important;
+}
+#materi .mt-detail > .card,
+#materi .mt-detail .card {
+  margin: 0 !important;
+  padding: 21px 22px !important;
+}
+
+/* Search and filters follow the dashboard's neutral field and segmented rail. */
+#materi .mt-alat > .input {
+  min-height: 40px !important;
+  border: 1px solid var(--dash-line, #EAE7E1) !important;
+  border-radius: 8px !important;
+  background: var(--dash-surface, #FFFFFF) !important;
+  color: var(--dash-ink, #141413) !important;
+  font: 400 .82rem/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-alat > .input:focus {
+  border-color: var(--dash-accent, #3B556E) !important;
+  outline: 2px solid color-mix(in srgb, var(--dash-accent, #3B556E) 14%, transparent) !important;
+  outline-offset: 1px !important;
+}
+#materi #mt-subtes,
+#materi .flt-grup .seg,
+#materi .flt-baris {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border: 1px solid var(--dash-line, #EAE7E1) !important;
+  border-radius: 999px !important;
+  background: var(--dash-stone, #F2F0EC) !important;
+}
+#materi #mt-subtes > button,
+#materi .flt-grup .seg > button,
+#materi .flt-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 31px !important;
+  padding: 5px 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--dash-muted, #6E6D68) !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+#materi #mt-subtes > button[aria-pressed="true"],
+#materi .flt-grup .seg > button[aria-pressed="true"],
+#materi .flt-btn[aria-pressed="true"] {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--dash-ink, #141413) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+#materi #mt-subtes > button:hover:not([aria-pressed="true"]),
+#materi .flt-grup .seg > button:hover:not([aria-pressed="true"]),
+#materi .flt-btn:hover:not([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--dash-ink, #141413) 6%, transparent) !important;
+  color: var(--dash-ink, #141413) !important;
+}
+#materi .flt-baris {
+  border-radius: 12px !important;
+}
+#materi .flt-btn {
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  padding-inline: 10px !important;
+}
+#materi .flt-btn .flt-dot { box-shadow: none !important; }
+
+/* Typography and metric hierarchy. Six values become a calm 3 × 2 grid,
+   rather than compressing six columns into one narrow row. */
+#materi .mt-judul {
+  color: var(--dash-ink, #141413) !important;
+  font: 600 1.2rem/1.25 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: -.02em !important;
+}
+#materi .mt-bagian {
+  color: var(--dash-ink, #141413) !important;
+  font: 600 .9rem/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-metrik {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 16px 0 14px !important;
+}
+#materi .mt-metrik > div {
+  min-width: 0 !important;
+  padding: 12px 14px !important;
+  border: 1px solid var(--dash-line, #EAE7E1) !important;
+  border-radius: 14px !important;
+  background: var(--dash-surface, #FFFFFF) !important;
+}
+#materi .mt-metrik b {
+  color: var(--dash-ink, #141413) !important;
+  font: 600 1.6rem/1.15 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+#materi .mt-metrik span {
+  color: var(--dash-muted, #6E6D68) !important;
+  font: 400 .76rem/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#materi .mt-prog,
+#materi .mt-legenda,
+#materi .mt-alasan,
+#materi .mt-anak-meta,
+#materi .mt-hasil small {
+  color: var(--dash-muted, #6E6D68) !important;
+}
+
+/* Primary actions use the same dark, quiet treatment as Beranda actions. */
+#materi .mt-detail .btn-primary {
+  min-height: 38px !important;
+  padding: 8px 15px !important;
+  border: 1px solid var(--dash-ink, #141413) !important;
+  border-radius: 999px !important;
+  background: var(--dash-ink, #141413) !important;
+  color: #FFFFFF !important;
+  font: 600 .73rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#materi .mt-detail .btn-primary:hover:not(:disabled) {
+  border-color: #292826 !important;
+  background: #292826 !important;
+}
+
+/* The chart is the same visual component as Beranda: same height, grid,
+   gradient area, navy line, markers, labels and tooltip. */
+#materi .gr-ctrl {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 15px 0 10px !important;
+}
+#materi .gr-ctrl .seg {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border: 1px solid var(--dash-line, #EAE7E1) !important;
+  border-radius: 999px !important;
+  background: var(--dash-stone, #F2F0EC) !important;
+}
+#materi .gr-ctrl .seg > button {
+  min-height: 31px !important;
+  padding: 5px 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--dash-muted, #6E6D68) !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#materi .gr-ctrl .seg > button[aria-pressed="true"] {
+  background: var(--dash-ink, #141413) !important;
+  color: #FFFFFF !important;
+}
+#materi .grafik {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 228px !important;
+}
+#materi .grafik svg {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+  touch-action: pan-y;
+}
+#materi .gr-tip {
+  position: absolute !important;
+  top: 0 !important;
+  z-index: 2 !important;
+  padding: 6px 9px !important;
+  border-radius: 8px !important;
+  background: var(--dash-ink, #141413) !important;
+  color: #FFFFFF !important;
+  font: 400 .72rem/1.35 "IBM Plex Mono", monospace !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  transform: translateX(-50%);
+}
+
+/* Match Beranda's progress tracks and restrained semantic colors. */
+#materi .mt-prog .progress,
+#materi .mt-anak .progress {
+  background: var(--dash-stone, #F2F0EC) !important;
+}
+#materi .mt-prog .progress-bar,
+#materi .mt-anak .progress-bar {
+  background: var(--dash-accent, #3B556E) !important;
+}
+#materi .mt-dist {
+  border-radius: 999px !important;
+  background: var(--dash-stone, #F2F0EC) !important;
+}
+#materi .mt-nav .mt-r > .mt-row .mt-nama {
+  min-height: 40px !important;
+  font-size: .88rem !important;
+}
+#materi .mt-row.aktif .mt-nama {
+  border-radius: 10px !important;
+  background: #F4F2ED !important;
+}
+
+@media (max-width: 1000px) {
+  #materi .mt-grid { display: flex !important; flex-direction: column !important; gap: 14px !important; }
+  #materi .mt-nav { flex: 0 0 auto !important; width: 100% !important; }
+}
+@media (max-width: 620px) {
+  #materi .mt-head { align-items: flex-start !important; flex-direction: column !important; gap: 12px !important; }
+  #materi .mt-head h2 { font-size: 1.55rem !important; }
+  #materi .mt-alat { padding: 17px 16px !important; border-radius: 18px !important; }
+  #materi .mt-detail > .card,
+  #materi .mt-detail .card { padding: 17px 16px !important; border-radius: 18px !important; }
+  #materi .mt-metrik { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #materi .mt-metrik > div { padding: 11px 12px !important; }
+  #materi .gr-ctrl { align-items: stretch !important; flex-direction: column !important; }
+  #materi .gr-ctrl .seg { width: 100% !important; }
+  #materi .gr-ctrl .seg > button { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #materi .mt-detail .btn-primary,
+  #materi .flt-btn,
+  #materi .mt-nama,
+  #materi .mt-chev { transition: none !important; }
+}
