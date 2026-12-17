@@ -29,7 +29,7 @@ const FEEDS = [
 
 
 const FRONTEND_COMMIT = "3a76dbee20a657fe6bed40aecbb6e533ac27c2bb";
-const FRONTEND_BUILD = "jelajahi-materi-preview-20261217-01";
+const FRONTEND_BUILD = "jelajahi-materi-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
