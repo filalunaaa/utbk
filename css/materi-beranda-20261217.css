@@ -81,40 +81,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   color: var(--materi-muted);
   font: 400 14px/1.55 "Fredoka", "Roboto", system-ui, sans-serif;
 }
-#materi #mt-subtes {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--materi-line);
-  border-radius: 999px;
-  background: var(--materi-stone);
-}
-#materi #mt-subtes button {
-  min-height: 31px;
-  padding: 5px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--materi-muted);
-  font: 500 .72rem/1.2 "Fredoka", "Roboto", system-ui, sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: none;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-#materi #mt-subtes button:hover:not([aria-pressed="true"]) {
-  background: color-mix(in srgb, var(--materi-ink) 5%, transparent);
-  color: var(--materi-ink);
-}
-#materi #mt-subtes button[aria-pressed="true"] {
-  border: 0;
-  background: var(--materi-ink);
-  color: #fff;
-  font-weight: 600;
-  box-shadow: none;
-}
+
 #materi .mt-alat {
   display: flex;
   flex-direction: column;
@@ -474,8 +441,6 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
 :root[data-theme="dark"] #materi .mt-badge.st-dikuasai { border-color: #355444 !important; background: #20392E !important; color: #B6D7C5 !important; }
 :root[data-theme="dark"] #materi .mt-alat > .input { border-color: var(--materi-line) !important; background: #172538 !important; color: var(--materi-ink) !important; }
 :root[data-theme="dark"] #materi .mt-alat > .input::placeholder { color: #929EAC; }
-:root[data-theme="dark"] #materi #mt-subtes { border-color: var(--materi-line); background: var(--materi-stone); }
-:root[data-theme="dark"] #materi #mt-subtes button[aria-pressed="true"],
 :root[data-theme="dark"] #materi .flt-grup .seg button[aria-pressed="true"] { border-color: #E8E6E0 !important; background: #E8E6E0 !important; color: #172230 !important; }
 :root[data-theme="dark"] #materi .flt-btn[aria-pressed="true"] { border-color: var(--materi-line); background: var(--materi-stone); color: var(--materi-ink); }
 :root[data-theme="dark"] #materi .mt-detail .btn-primary { border-color: #9FB6CA; background: #9FB6CA; color: #142235; }
@@ -857,7 +822,6 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   border-color: var(--materi-line) !important;
   background: var(--materi-stone) !important;
 }
-:root[data-theme="dark"] #materi #mt-subtes > button[aria-pressed="true"],
 :root[data-theme="dark"] #materi .flt-grup .seg > button[aria-pressed="true"],
 :root[data-theme="dark"] #materi .flt-btn[aria-pressed="true"] {
   border: 0 !important;
@@ -1439,23 +1403,19 @@ body[data-hal="materi"] {
   #materi .mt-chev { transition: none !important; }
 }
 
-/* ==========================================================================
-   MATERI SEGMENTED CONTROLS — MATCH BERANDA'S CHARCOAL RAIL
-   Scope: PK/PM selector and the two chart selectors only.
-   ========================================================================== */
-#materi #mt-subtes,
+/* Materi chart controls: retain the same fitted charcoal segmented treatment. */
 #materi .gr-ctrl .seg {
   display: inline-flex !important;
   align-items: center !important;
   flex-wrap: nowrap !important;
   gap: 0 !important;
   padding: 0 !important;
+  overflow: hidden !important;
   border: 0 !important;
   border-radius: 9px !important;
   background: var(--dash-stone, #F2F0EC) !important;
   box-shadow: none !important;
 }
-#materi #mt-subtes > button,
 #materi .gr-ctrl .seg > button {
   display: inline-flex !important;
   flex: 0 0 auto !important;
@@ -1468,63 +1428,24 @@ body[data-hal="materi"] {
   border-radius: 0 !important;
   background: transparent !important;
   color: var(--dash-muted, #6E6D68) !important;
-  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
-  font-size: .69rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
   white-space: nowrap !important;
   box-shadow: none !important;
   transition: background-color 140ms ease, color 140ms ease !important;
 }
-#materi #mt-subtes > button[aria-pressed="true"],
 #materi .gr-ctrl .seg > button[aria-pressed="true"] {
-  border: 0 !important;
   border-radius: 9px !important;
   background: var(--dash-ink, #141413) !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
 }
-#materi #mt-subtes > button:hover:not([aria-pressed="true"]),
-#materi .gr-ctrl .seg > button:hover:not([aria-pressed="true"]) {
-  background: color-mix(in srgb, var(--dash-ink, #141413) 7%, transparent) !important;
-  color: var(--dash-ink, #141413) !important;
-}
-#materi #mt-subtes > button:focus-visible,
-#materi .gr-ctrl .seg > button:focus-visible {
-  position: relative;
-  z-index: 1;
-  outline: 2px solid var(--dash-accent, #3B556E) !important;
-  outline-offset: -2px !important;
-}
-
 @media (max-width: 620px) {
-  #materi #mt-subtes,
-  #materi .gr-ctrl .seg {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-  #materi #mt-subtes > button,
+  #materi .gr-ctrl .seg { width: 100% !important; max-width: 100% !important; }
   #materi .gr-ctrl .seg > button {
     flex: 1 1 0 !important;
     min-width: 0 !important;
     padding-inline: 8px !important;
-    white-space: nowrap !important;
   }
-}
-
-/* PK / PM active state: match Beranda's solid black active segment in both themes.
-   Explicit theme selectors prevent the earlier dark-theme pale segment rule winning. */
-#materi #mt-subtes > button[aria-pressed="true"],
-#materi #mt-subtes > button.aktif,
-:root[data-theme="dark"] #materi #mt-subtes > button[aria-pressed="true"],
-:root[data-theme="dark"] #materi #mt-subtes > button.aktif {
-  border: 0 !important;
-  border-radius: 9px !important;
-  background: #141413 !important;
-  color: #FFFFFF !important;
-  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
 }
 
 /* The coverage selector was removed. Let the remaining mastery-status filter
