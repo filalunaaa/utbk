@@ -1294,7 +1294,7 @@ body[data-hal="materi"] {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
-  height: auto !important;
+  height: 220px !important;
   overflow: visible !important;
   touch-action: pan-y;
 }
