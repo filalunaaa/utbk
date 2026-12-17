@@ -28,7 +28,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "3a76dbee20a657fe6bed40aecbb6e533ac27c2bb";
+const FRONTEND_COMMIT = "4f20e3103dfcc384c6bf79cec96b8efd3611403a";
 const FRONTEND_BUILD = "jelajahi-materi-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
