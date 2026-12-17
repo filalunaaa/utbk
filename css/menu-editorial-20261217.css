@@ -1102,3 +1102,155 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   width: 100%;
   text-align: center !important;
 }
+
+
+/* Beranda — Mulai Belajar
+   Quiet editorial tiles: numbered structure, useful labels, no decorative icons. */
+#menu #mulai-belajar .qa-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  border: 0 !important;
+}
+
+#menu #mulai-belajar .qa,
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active,
+#menu #mulai-belajar .qa:focus,
+#menu #mulai-belajar .qa:focus-visible {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  min-height: 112px !important;
+  padding: 13px 13px 14px !important;
+  border: 1px solid #EAE7E1 !important;
+  border-radius: 12px !important;
+  background: #F9F8F6 !important;
+  color: #141413 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active {
+  background: #F2F0EC !important;
+  border-color: #DCD7CE !important;
+}
+
+#menu #mulai-belajar .qa-index {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: max-content !important;
+  color: #77736B !important;
+  font: 500 11px/1.2 "IBM Plex Mono", monospace !important;
+  letter-spacing: .02em !important;
+}
+
+#menu #mulai-belajar .qa-index::after {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: #D7D2C9;
+  content: "";
+}
+
+#menu #mulai-belajar .qa-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#menu #mulai-belajar .qa b {
+  display: block !important;
+  width: 100% !important;
+  color: #141413 !important;
+  font: 500 15px/1.2 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+
+#menu #mulai-belajar .qa-desc {
+  display: block !important;
+  width: 100% !important;
+  color: #6E6D68 !important;
+  font: 400 11px/1.35 "Fredoka", system-ui, sans-serif !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+
+#menu #mulai-belajar .qa:focus {
+  outline: none !important;
+}
+
+#menu #mulai-belajar .qa:focus-visible {
+  outline: 2px solid #3B556E !important;
+  outline-offset: 2px !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  #menu #mulai-belajar .qa:hover:not(:active) {
+    transform: translateY(-2px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #menu #mulai-belajar .qa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active,
+  #menu #mulai-belajar .qa:focus,
+  #menu #mulai-belajar .qa:focus-visible {
+    min-height: 104px !important;
+    gap: 9px !important;
+    padding: 11px 9px 12px !important;
+    border-radius: 10px !important;
+    transform: none !important;
+  }
+
+  #menu #mulai-belajar .qa b {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  #menu #mulai-belajar .qa-desc {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    padding-right: 7px !important;
+    padding-left: 7px !important;
+  }
+  #menu #mulai-belajar .qa-desc {
+    font-size: 9.5px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
