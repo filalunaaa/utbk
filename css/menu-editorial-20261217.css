@@ -1256,35 +1256,40 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   }
 }
 
-/* Menuju UTBK — jadwal langsung pada permukaan kartu, tanpa kartu bersarang. */
+/* Menuju UTBK — bounded layout: compact on desktop, fluid on narrow screens. */
 #menu .dash-main > #kartu-hitung.hero,
 #menu .dash-main > #kartu-hitung.hero:hover,
 #menu .dash-main > #kartu-hitung.hero:active,
 #menu .dash-main > #kartu-hitung.hero:focus-visible {
-  width: fit-content !important;
-  max-width: 100% !important;
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
+  min-width: 0 !important;
   min-height: 0 !important;
   align-self: flex-start !important;
-  align-items: flex-start !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
   gap: 16px !important;
 }
 
 #menu #kartu-hitung .countdown-top {
-  width: max-content !important;
+  width: 100% !important;
   max-width: 100% !important;
   justify-content: flex-start !important;
 }
 
 #menu #kartu-hitung .countdown-content {
-  width: max-content !important;
+  display: grid !important;
+  width: 100% !important;
   max-width: 100% !important;
-  grid-template-columns: minmax(220px, 280px) max-content !important;
+  min-width: 0 !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content) !important;
   align-items: center !important;
-  gap: 24px !important;
+  gap: 20px !important;
 }
 
 #menu #kartu-hitung .countdown-left {
-  width: 280px !important;
+  width: auto !important;
+  min-width: 0 !important;
   max-width: 100% !important;
 }
 
@@ -1295,10 +1300,10 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
 
 #menu #kartu-hitung .countdown-date {
   display: grid !important;
-  grid-template-columns: 20px max-content !important;
+  grid-template-columns: 20px minmax(0, 1fr) !important;
   align-items: center !important;
-  gap: 12px !important;
-  width: max-content !important;
+  gap: 10px !important;
+  width: auto !important;
   min-width: 0 !important;
   max-width: 100% !important;
   min-height: 0 !important;
@@ -1325,9 +1330,19 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
 }
 
 #menu #kartu-hitung .countdown-date-copy {
-  width: max-content !important;
+  display: flex !important;
+  width: auto !important;
+  min-width: 0 !important;
   max-width: 100% !important;
   gap: 2px !important;
+  overflow-wrap: anywhere !important;
+}
+
+#menu #kartu-hitung .countdown-date-copy strong,
+#menu #kartu-hitung .countdown-date-meta,
+#menu #kartu-hitung .countdown-date-label {
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
 }
 
 :root[data-theme="dark"] #menu #kartu-hitung .countdown-date,
@@ -1339,7 +1354,6 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
 
 @container utbk-countdown (max-width: 440px) {
   #menu #kartu-hitung .countdown-content {
-    width: 100% !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 16px !important;
   }
@@ -1350,17 +1364,20 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   }
 
   #menu #kartu-hitung .countdown-date {
-    width: max-content !important;
+    width: auto !important;
+    max-width: 100% !important;
   }
 }
 
 @media (max-width: 680px) {
   #menu .dash-main > #kartu-hitung.hero,
   #menu .dash-main > #kartu-hitung.hero:hover,
-  #menu .dash-main > #kartu-hitung.hero:active {
-    width: fit-content !important;
+  #menu .dash-main > #kartu-hitung.hero:active,
+  #menu .dash-main > #kartu-hitung.hero:focus-visible {
+    width: 100% !important;
     max-width: 100% !important;
     min-height: 0 !important;
+    align-self: stretch !important;
     padding: 20px 16px !important;
     gap: 16px !important;
   }
@@ -1377,7 +1394,7 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   }
 
   #menu #kartu-hitung .countdown-date {
-    width: max-content !important;
+    width: auto !important;
     max-width: 100% !important;
   }
 }
