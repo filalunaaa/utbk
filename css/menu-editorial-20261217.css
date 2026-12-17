@@ -1079,3 +1079,26 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
 #menu #kartu-grafik .gr-ctrl .seg > button[aria-pressed="true"] {
   font-weight: 600 !important;
 }
+
+
+/* Quick actions without decorative icons: use the full button width for the label.
+   This also neutralizes the old mobile two-column grid that reserved an icon slot. */
+#menu #mulai-belajar .qa,
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active,
+#menu #mulai-belajar .qa:focus,
+#menu #mulai-belajar .qa:focus-visible {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+#menu #mulai-belajar .qa b {
+  display: block !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 100%;
+  text-align: center !important;
+}
