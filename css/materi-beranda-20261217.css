@@ -1438,3 +1438,76 @@ body[data-hal="materi"] {
   #materi .mt-nama,
   #materi .mt-chev { transition: none !important; }
 }
+
+/* ==========================================================================
+   MATERI SEGMENTED CONTROLS — MATCH BERANDA'S CHARCOAL RAIL
+   Scope: PK/PM selector and the two chart selectors only.
+   ========================================================================== */
+#materi #mt-subtes,
+#materi .gr-ctrl .seg {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--dash-stone, #F2F0EC) !important;
+  box-shadow: none !important;
+}
+#materi #mt-subtes > button,
+#materi .gr-ctrl .seg > button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 35px !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--dash-muted, #6E6D68) !important;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+  font-size: .69rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+#materi #mt-subtes > button[aria-pressed="true"],
+#materi .gr-ctrl .seg > button[aria-pressed="true"] {
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--dash-ink, #141413) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+#materi #mt-subtes > button:hover:not([aria-pressed="true"]),
+#materi .gr-ctrl .seg > button:hover:not([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--dash-ink, #141413) 7%, transparent) !important;
+  color: var(--dash-ink, #141413) !important;
+}
+#materi #mt-subtes > button:focus-visible,
+#materi .gr-ctrl .seg > button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--dash-accent, #3B556E) !important;
+  outline-offset: -2px !important;
+}
+
+@media (max-width: 620px) {
+  #materi #mt-subtes,
+  #materi .gr-ctrl .seg {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #materi #mt-subtes > button,
+  #materi .gr-ctrl .seg > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding-inline: 8px !important;
+    white-space: nowrap !important;
+  }
+}
