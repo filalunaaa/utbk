@@ -48,7 +48,7 @@ body[data-hal="menu"] .sidebar .side-nav .nav-link.nl {
   padding: 7px 10px !important;
   gap: 10px !important;
   border: 0 !important;
-  border-left: 2px solid transparent !important;
+  border-left: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   color: var(--menu-muted) !important;
@@ -67,7 +67,7 @@ body .sidebar .side-nav .nav-link.nl svg {
 }
 
 body .sidebar .side-nav .nav-link.nl:hover:not(.aktif) {
-  border-left-color: transparent !important;
+  border-left: 0 !important;
   background: var(--menu-raised) !important;
   color: var(--menu-ink) !important;
 }
