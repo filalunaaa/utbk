@@ -1105,7 +1105,7 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
 
 
 /* Beranda — Mulai Belajar
-   Quiet editorial tiles: numbered structure, useful labels, no decorative icons. */
+   Compact text-led actions; card height follows the title and its short description. */
 #menu #mulai-belajar .qa-grid {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -1122,11 +1122,11 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
+  justify-content: center !important;
+  gap: 0 !important;
   min-width: 0 !important;
-  min-height: 112px !important;
-  padding: 13px 13px 14px !important;
+  min-height: 60px !important;
+  padding: 10px 12px !important;
   border: 1px solid #EAE7E1 !important;
   border-radius: 12px !important;
   background: #F9F8F6 !important;
@@ -1142,25 +1142,6 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
 #menu #mulai-belajar .qa:active {
   background: #F2F0EC !important;
   border-color: #DCD7CE !important;
-}
-
-#menu #mulai-belajar .qa-index {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: max-content !important;
-  color: #77736B !important;
-  font: 500 12px/1.1 "Fredoka", system-ui, sans-serif !important;
-  letter-spacing: 0 !important;
-  font-variant-numeric: tabular-nums;
-}
-
-#menu #mulai-belajar .qa-index::after {
-  display: block;
-  width: 20px;
-  height: 1px;
-  background: #D7D2C9;
-  content: "";
 }
 
 #menu #mulai-belajar .qa-copy {
@@ -1217,9 +1198,9 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   #menu #mulai-belajar .qa:active,
   #menu #mulai-belajar .qa:focus,
   #menu #mulai-belajar .qa:focus-visible {
-    min-height: 104px !important;
-    gap: 8px !important;
-    padding: 11px 9px 12px !important;
+    min-height: 68px !important;
+    gap: 0 !important;
+    padding: 10px 8px !important;
     border-radius: 10px !important;
     transform: none !important;
   }
@@ -1230,8 +1211,8 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   }
 
   #menu #mulai-belajar .qa-desc {
-    font-size: 10px !important;
-    line-height: 1.3 !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
   }
 }
 
@@ -1243,7 +1224,8 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
     padding-left: 7px !important;
   }
   #menu #mulai-belajar .qa-desc {
-    font-size: 9.5px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
   }
 }
 
