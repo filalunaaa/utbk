@@ -479,7 +479,6 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   outline: 2px solid var(--materi-accent) !important;
   outline-offset: 2px !important;
 }
-:root[data-theme="dark"] #materi #mt-subtes button[aria-pressed="true"],
 :root[data-theme="dark"] #materi .flt-grup .seg button[aria-pressed="true"],
 :root[data-theme="dark"] #materi .flt-btn[aria-pressed="true"] {
   border-color: #E7EEF8 !important;
@@ -580,52 +579,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   box-shadow: none !important;
 }
 
-/* PK / PM tabs: Beranda-style stone segmented control with charcoal selection. */
-#materi #mt-subtes {
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
-  align-items: center !important;
-  flex-wrap: nowrap !important;
-  gap: 4px !important;
-  padding: 4px !important;
-  border: 1px solid var(--materi-line) !important;
-  border-radius: 999px !important;
-  border-bottom: 1px solid var(--materi-line) !important;
-  background: var(--materi-stone) !important;
-}
-#materi #mt-subtes > button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 32px !important;
-  padding: 6px 13px !important;
-  border: 0 !important;
-  border-bottom: 0 !important;
-  border-radius: 999px !important;
-  background: transparent !important;
-  color: var(--materi-muted) !important;
-  font: 500 .76rem/1.2 "Fredoka", system-ui, sans-serif !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
-}
-#materi #mt-subtes > button:hover:not([aria-pressed="true"]) {
-  border: 0 !important;
-  background: color-mix(in srgb, var(--materi-ink) 6%, transparent) !important;
-  color: var(--materi-ink) !important;
-}
-#materi #mt-subtes > button[aria-pressed="true"],
-#materi #mt-subtes > button.aktif {
-  border: 0 !important;
-  border-bottom: 0 !important;
-  border-radius: 999px !important;
-  background: var(--materi-ink) !important;
-  color: #FFFFFF !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-}
-
-/* Coverage filter: same segmented treatment as the PK / PM selector. */
+/* Coverage filter: compact neutral selector. */
 #materi .flt-grup .seg {
   display: inline-flex !important;
   align-items: center !important;
@@ -816,7 +770,6 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
 }
 
 /* Dark mode keeps the same control hierarchy with inverted ink and surface. */
-:root[data-theme="dark"] #materi #mt-subtes,
 :root[data-theme="dark"] #materi .flt-grup .seg,
 :root[data-theme="dark"] #materi .flt-baris {
   border-color: var(--materi-line) !important;
@@ -1186,8 +1139,6 @@ body[data-hal="materi"] {
   outline: 2px solid color-mix(in srgb, var(--dash-accent, #3B556E) 14%, transparent) !important;
   outline-offset: 1px !important;
 }
-#materi #mt-subtes,
-#materi .flt-grup .seg,
 #materi .flt-baris {
   display: inline-flex !important;
   align-items: center !important;
@@ -1198,7 +1149,6 @@ body[data-hal="materi"] {
   border-radius: 999px !important;
   background: var(--dash-stone, #F2F0EC) !important;
 }
-#materi #mt-subtes > button,
 #materi .flt-grup .seg > button,
 #materi .flt-btn {
   display: inline-flex !important;
@@ -1214,7 +1164,6 @@ body[data-hal="materi"] {
   box-shadow: none !important;
   transition: background-color 140ms ease, color 140ms ease !important;
 }
-#materi #mt-subtes > button[aria-pressed="true"],
 #materi .flt-grup .seg > button[aria-pressed="true"],
 #materi .flt-btn[aria-pressed="true"] {
   border: 0 !important;
@@ -1223,7 +1172,6 @@ body[data-hal="materi"] {
   color: #FFFFFF !important;
   font-weight: 600 !important;
 }
-#materi #mt-subtes > button:hover:not([aria-pressed="true"]),
 #materi .flt-grup .seg > button:hover:not([aria-pressed="true"]),
 #materi .flt-btn:hover:not([aria-pressed="true"]) {
   background: color-mix(in srgb, var(--dash-ink, #141413) 6%, transparent) !important;
