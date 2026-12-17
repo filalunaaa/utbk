@@ -1,8 +1,8 @@
 {
-  "diperbarui": "2026-11-18",
-  "catatan": "Ubah file ini kalau SNPMB mengumumkan jadwal resmi. status: 'resmi' atau 'perkiraan'. Tanggal format YYYY-MM-DD. Sumber resmi: https://snpmb.id",
+  "diperbarui": "2026-12-15",
+  "catatan": "Jadwal UTBK-SNBT 2027 mengikuti pengumuman resmi SNPMB. Tanggal format YYYY-MM-DD. Sumber: https://snpmb.id dan Informasi SNPMB 2027.",
   "jadwal": [
     { "tahun": 2026, "mulai": "2026-04-21", "selesai": "2026-04-30", "status": "resmi" },
-    { "tahun": 2027, "mulai": "2027-04-21", "selesai": "2027-04-30", "status": "perkiraan" }
+    { "tahun": 2027, "mulai": "2027-04-20", "selesai": "2027-04-29", "status": "resmi" }
   ]
 }
