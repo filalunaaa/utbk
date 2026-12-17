@@ -1629,3 +1629,8 @@ body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif,
     min-width: 62px !important;
   }
 }
+
+/* Jelajahi Materi: remove the leading divider above the first rumpun. */
+#materi .mt-tree > li.mt-r:first-child {
+  border-top: 0 !important;
+}
