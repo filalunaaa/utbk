@@ -6807,8 +6807,19 @@ async function aksiAkun(aksi) {
     if (fullnameInput && fullnameInput.value.trim()) ProfilApp.simpan({ ...(ProfilApp.ambil() || {}), nama: fullnameInput.value.trim() });
     if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(true);
     const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
-    if (window.tutupWelcome) window.tutupWelcome();
-    window.mulaiOnboardingPublik(!lanjutkanDraft);
+    try {
+      // Buka onboarding lebih dahulu. Welcome baru ditutup setelah overlay tujuan
+      // benar-benar aktif, sehingga kegagalan render tidak menjatuhkan pengguna ke mode tamu.
+      window.mulaiOnboardingPublik(!lanjutkanDraft);
+      if (!document.documentElement.classList.contains('ob-on')) {
+        throw new Error('Layar onboarding belum berhasil dibuka.');
+      }
+      if (window.tutupWelcome) window.tutupWelcome();
+    } catch (error) {
+      if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
+      console.error('Gagal membuka onboarding pendaftaran:', error);
+      pesanAkun('Formulir pendaftaran belum berhasil dibuka. Data belum dikirim. Coba tekan Buat akun lagi.');
+    }
     return;
   }
   if (!email || !pass) return pesanAkun('Isi email dan kata sandi terlebih dahulu.');
@@ -6942,7 +6953,11 @@ segarkanSoalBawaan();
   // boleh ditampilkan. Pendaftaran baru tidak boleh masuk ke layar persiapan akun.
   const baruMasuk = await tanganiRedirectOAuth();
   let signupInProgress = false;
-  try { signupInProgress = localStorage.getItem('utbk_signup_in_progress') === '1'; } catch (e) {}
+  let signupFlowActive = false;
+  try {
+    signupInProgress = localStorage.getItem('utbk_signup_in_progress') === '1';
+    signupFlowActive = localStorage.getItem('utbk_signup_flow_active') === '1';
+  } catch (e) {}
   if (AkunApp.sesi()) {
     // OAuth callback dapat kembali dengan welcome screen masih aktif. Tutup lebih
     // dulu agar mulaiSesi tetap menjalankan cekOnboarding untuk akun Google.
@@ -6956,8 +6971,19 @@ segarkanSoalBawaan();
         localStorage.removeItem('utbk_signup_provider_pending');
       } catch (e) {}
     }
+  } else if (!document.documentElement.classList.contains('welcome-on') && signupFlowActive && window.mulaiOnboardingPublik) {
+    // Jika browser memuat ulang/meninggalkan tab di tengah daftar, pulihkan alurnya
+    // walaupun draf langkah belum sempat tersimpan dengan sempurna.
+    try {
+      window.mulaiOnboardingPublik(false);
+      if (!document.documentElement.classList.contains('ob-on')) throw new Error('Onboarding tidak aktif setelah pemulihan.');
+    } catch (error) {
+      console.error('Pemulihan onboarding pendaftaran gagal:', error);
+      if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
+      if (window.tampilWelcome) window.tampilWelcome('daftar');
+    }
   } else if (!document.documentElement.classList.contains('welcome-on') && window.adaProgresOnboarding && window.adaProgresOnboarding()) window.mulaiOnboardingPublik();
-  else if (window.tutupOnboarding) window.tutupOnboarding();
+  else if (!signupFlowActive && window.tutupOnboarding) window.tutupOnboarding();
   // Pulihkan sesi latihan/try out setelah data dan tampilan akun selesai diinisialisasi.
   pulihkanSesiAktif();
   if (baruMasuk) { renderProfil(false); renderSalam(); }
@@ -6966,7 +6992,7 @@ segarkanSoalBawaan();
     try { sessionStorage.removeItem('pytago_google_login_pending'); } catch (e) {}
     window.tutupWelcome();
   }
-  if (!AkunApp.sesi() && !document.documentElement.classList.contains('welcome-on')) tampil('setup');
+  if (!AkunApp.sesi() && !document.documentElement.classList.contains('welcome-on') && !signupFlowActive) tampil('setup');
 })();
 // Welcome page: pintu masuk bagi pengunjung baru
 (function () {
@@ -7052,7 +7078,13 @@ segarkanSoalBawaan();
     byId('toggle-prompt-text').textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
     byId('btn-switch-mode').textContent = isLogin ? 'Buat akun baru' : 'Masuk';
     const guestShortcut = byId('btn-guest-mode');
-    if (guestShortcut) guestShortcut.hidden = !isLogin;
+    if (guestShortcut) {
+      const signupActive = !!(window.pytagoSignupFlowActive && window.pytagoSignupFlowActive());
+      guestShortcut.hidden = !isLogin || signupActive;
+      guestShortcut.disabled = !isLogin || signupActive;
+      guestShortcut.setAttribute('aria-hidden', String(!isLogin || signupActive));
+      guestShortcut.tabIndex = isLogin && !signupActive ? 0 : -1;
+    }
     screen.querySelectorAll('.auth-footer-separator').forEach((separator) => {
       separator.hidden = !isLogin;
     });
@@ -7128,8 +7160,16 @@ segarkanSoalBawaan();
       try { localStorage.setItem('utbk_signup_provider_pending', 'google'); } catch (e) {}
       if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(true);
       const lanjutkanDraft = !!(window.adaProgresOnboarding && window.adaProgresOnboarding());
-      closeScreen();
-      window.mulaiOnboardingPublik(!lanjutkanDraft);
+      try {
+        window.mulaiOnboardingPublik(!lanjutkanDraft);
+        if (!root.classList.contains('ob-on')) throw new Error('Layar onboarding belum berhasil dibuka.');
+        closeScreen();
+      } catch (error) {
+        if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
+        try { localStorage.removeItem('utbk_signup_provider_pending'); } catch (e) {}
+        console.error('Gagal membuka onboarding pendaftaran Google:', error);
+        setFeedback('Formulir pendaftaran belum berhasil dibuka. Coba lagi.', 'error');
+      }
       return;
     }
     try { sessionStorage.setItem('pytago_google_login_pending', '1'); } catch (e) {}
@@ -7155,6 +7195,9 @@ segarkanSoalBawaan();
   byId('btn-guest-mode').addEventListener('click', function (event) {
     event.preventDefault();
     event.stopPropagation();
+    // hidden saja bukan perlindungan alur: abaikan klik sisa/tap lama dari mode daftar.
+    const signupActive = !!(window.pytagoSignupFlowActive && window.pytagoSignupFlowActive());
+    if (mode !== 'masuk' || this.hidden || this.disabled || signupActive) return;
     clearFeedback();
     if (window.pytagoSetSignupFlowActive) window.pytagoSetSignupFlowActive(false);
     closeScreen();
