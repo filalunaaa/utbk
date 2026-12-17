@@ -1024,3 +1024,36 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   transform: none !important;
   box-shadow: none !important;
 }
+
+
+/* Touch navigation: prevent sticky :hover from lifting the quick-action group.
+   On Android, a tapped button can keep :hover active; keep the whole group still. */
+@media (hover: none), (pointer: coarse) {
+  #menu .dash-main > .card#mulai-belajar:hover,
+  #menu #mulai-belajar:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    box-shadow: none !important;
+    border-color: var(--dash-line) !important;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active,
+  #menu #mulai-belajar .qa:focus,
+  #menu #mulai-belajar .qa:focus-visible {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    box-shadow: none !important;
+  }
+
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    border-color: var(--dash-line) !important;
+  }
+}
