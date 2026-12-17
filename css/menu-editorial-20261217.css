@@ -1255,3 +1255,130 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
     transform: none !important;
   }
 }
+
+/* Menuju UTBK — jadwal langsung pada permukaan kartu, tanpa kartu bersarang. */
+#menu .dash-main > #kartu-hitung.hero,
+#menu .dash-main > #kartu-hitung.hero:hover,
+#menu .dash-main > #kartu-hitung.hero:active,
+#menu .dash-main > #kartu-hitung.hero:focus-visible {
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  align-self: flex-start !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+#menu #kartu-hitung .countdown-top {
+  width: max-content !important;
+  max-width: 100% !important;
+  justify-content: flex-start !important;
+}
+
+#menu #kartu-hitung .countdown-content {
+  width: max-content !important;
+  max-width: 100% !important;
+  grid-template-columns: minmax(220px, 280px) max-content !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+
+#menu #kartu-hitung .countdown-left {
+  width: 280px !important;
+  max-width: 100% !important;
+}
+
+#menu #kartu-hitung .countdown-progress-wrap {
+  width: 100% !important;
+  max-width: 280px !important;
+}
+
+#menu #kartu-hitung .countdown-date {
+  display: grid !important;
+  grid-template-columns: 20px max-content !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#menu #kartu-hitung .countdown-date-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  flex: 0 0 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--dash-muted) !important;
+}
+
+#menu #kartu-hitung .countdown-date-copy {
+  width: max-content !important;
+  max-width: 100% !important;
+  gap: 2px !important;
+}
+
+:root[data-theme="dark"] #menu #kartu-hitung .countdown-date,
+:root[data-theme="dark"] #menu #kartu-hitung .countdown-date-icon {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+@container utbk-countdown (max-width: 440px) {
+  #menu #kartu-hitung .countdown-content {
+    width: 100% !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  #menu #kartu-hitung .countdown-left {
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+
+  #menu #kartu-hitung .countdown-date {
+    width: max-content !important;
+  }
+}
+
+@media (max-width: 680px) {
+  #menu .dash-main > #kartu-hitung.hero,
+  #menu .dash-main > #kartu-hitung.hero:hover,
+  #menu .dash-main > #kartu-hitung.hero:active {
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 20px 16px !important;
+    gap: 16px !important;
+  }
+
+  #menu #kartu-hitung .countdown-content {
+    width: 100% !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  #menu #kartu-hitung .countdown-left {
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+
+  #menu #kartu-hitung .countdown-date {
+    width: max-content !important;
+    max-width: 100% !important;
+  }
+}
+
