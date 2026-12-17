@@ -1415,3 +1415,20 @@ body[data-hal="materi"] {
   width: 100% !important;
   max-width: 100% !important;
 }
+
+/* Explicitly lock both Materi chart selectors to the same black active state
+   used by Beranda. Do not let the legacy navy theme token tint either control. */
+body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button[aria-pressed="true"],
+body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif,
+:root[data-theme="dark"] body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button[aria-pressed="true"],
+:root[data-theme="dark"] body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif {
+  border: 0 !important;
+  border-color: #141413 !important;
+  border-radius: 9px !important;
+  background: #141413 !important;
+  background-color: #141413 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
