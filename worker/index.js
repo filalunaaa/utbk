@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "9cd4675677c04b1e7cbead1f1a5caaee720e930e";
-const FRONTEND_BUILD = "menuju-utbk-editorial-20261217-02";
+const FRONTEND_COMMIT = "2194aa7854f33d3908fba8335204e4393b59cad1";
+const FRONTEND_BUILD = "materi-chart-stable-20261217-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
