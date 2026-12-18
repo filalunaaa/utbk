@@ -1255,3 +1255,23 @@ body[data-hal="setup"] #setup input:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* Tablet widths still have the desktop navigation rail, so give the form and
+   its summary the full content width before the two-column desktop layout. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  body[data-hal="setup"] #setup .setup-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  body[data-hal="setup"] #setup .setup-kolom {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, .78fr) !important;
+  }
+
+  body[data-hal="setup"] #setup .setup-ringkas {
+    position: static !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+}
