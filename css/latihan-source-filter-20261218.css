@@ -142,3 +142,34 @@
 #setup .setup-alat {
   background: var(--practice-surface, #FFFFFF) !important;
 }
+
+
+/* Flush segmented controls: the selected surface reaches the rail edges. */
+#setup #pilih-sumber > .seg,
+#setup #pilih-mapel.seg {
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#setup #pilih-sumber > .seg > .chip,
+#setup #pilih-mapel.seg > .chip {
+  align-self: stretch !important;
+}
+
+#setup #pilih-sumber > .seg > .chip > span,
+#setup #pilih-mapel.seg > .chip > span,
+#setup #pilih-sumber > .seg > .chip input:checked + span,
+#setup #pilih-mapel.seg > .chip input:checked + span {
+  border-radius: 0 !important;
+}
+
+@media (max-width: 1000px) {
+  #setup #pilih-sumber > .seg,
+  #setup #pilih-mapel.seg {
+    gap: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+}
