@@ -676,10 +676,18 @@
   font: 400 11px/1.5 "Fredoka", system-ui, sans-serif !important;
 }
 
+#setup #info-soal[hidden] {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
 #setup .setup-actions {
   grid-template-columns: minmax(0, 1fr) 112px !important;
   gap: 10px !important;
-  margin-top: 16px !important;
+  margin-top: 8px !important;
 }
 
 #setup .setup-actions .btn {
