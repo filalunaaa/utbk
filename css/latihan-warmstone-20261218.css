@@ -149,19 +149,20 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   text-transform: none !important;
 }
 
-/* Shared segmented controls: stone track, charcoal active choice. */
+/* Mapel, sumber, and mode use the same flat tab language as Beranda. */
 #setup .pilihan.seg-r {
-  display: inline-flex !important;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px !important;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  padding: 4px !important;
-  border: 1px solid var(--practice-line) !important;
-  border-radius: 999px !important;
-  background: var(--practice-stone) !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 8px 20px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--practice-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 #setup .pilihan.seg-r .chip {
   display: inline-flex;
@@ -186,21 +187,22 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   justify-content: center;
   min-height: 34px !important;
   height: auto !important;
-  padding: 7px 13px !important;
+  padding: 6px 1px 7px !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
   background: transparent !important;
   color: var(--practice-muted) !important;
-  font: 500 12px/1.25 "Fredoka", system-ui, sans-serif !important;
+  font: 400 13px/20px "Fredoka", system-ui, sans-serif !important;
   text-align: center;
   white-space: normal;
   box-shadow: none !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  transition: border-color 140ms ease, color 140ms ease !important;
 }
 #setup .pilihan.seg-r .chip input:checked + span {
-  border: 0 !important;
-  background: var(--practice-ink) !important;
-  color: #FFFFFF !important;
+  border-bottom-color: var(--practice-ink) !important;
+  background: transparent !important;
+  color: var(--practice-ink) !important;
   font-weight: 600 !important;
 }
 #setup .pilihan.seg-r .chip input:focus-visible + span {
@@ -212,12 +214,12 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   cursor: not-allowed;
 }
 #setup #pilih-mapel {
-  gap: 4px !important;
+  gap: 8px 20px !important;
 }
 #setup #pilih-mapel .chip > span {
   min-height: 38px !important;
-  padding-inline: 14px !important;
-  font-size: 12px !important;
+  padding: 6px 1px 8px !important;
+  font-size: 13px !important;
 }
 #setup #pilih-mapel .mapel-label {
   color: inherit !important;
@@ -433,7 +435,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   min-height: 20px;
   padding: 2px 7px;
   border: 1px solid var(--practice-line);
-  border-radius: 6px;
+  border-radius: 2px;
   background: var(--practice-canvas);
   color: var(--practice-muted);
   font: 500 10px/1.2 "Fredoka", system-ui, sans-serif;
@@ -988,11 +990,11 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
     margin-bottom: 15px;
   }
   #setup #pilih-mapel.pilihan.seg-r {
-    gap: 3px !important;
+    gap: 6px 14px !important;
   }
   #setup #pilih-mapel .chip > span {
     min-height: 34px !important;
-    padding: 7px 10px !important;
+    padding: 6px 1px 7px !important;
     font-size: 11px !important;
   }
   #setup .pv-head {
