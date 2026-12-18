@@ -76,19 +76,19 @@
   function titik(u){var st=statusTampil(u),label=st==='data'?'Belum Cukup Data':STATUS[st];return '<span class="mt-dot st-'+st+'" role="img" aria-label="Status: '+label+'" title="'+label+'"></span>'}
   function hitungTeks(u){return u.soal?u.soal+' soal':'0 soal'}
   var IKON_RUMPUN = {
-    'Bilangan dan Operasi': '/rumpun-bilangan-operasi.png.png',
-    'Aljabar': '/rumpun-aljabar.png.png',
-    'Geometri dan Pengukuran': '/rumpun-geometri-pengukuran.png.png',
-    'Analisis Data dan Statistika': '/rumpun-analisis-data-statistika.png.png',
-    'Peluang dan Kombinatorika': '/rumpun-peluang-kombinatorika.png.png',
-    'Kuantitas dan Aritmetika': '/rumpun-kuantitas-aritmetika.png.png',
-    'Aljabar dan Pemodelan': '/rumpun-aljabar-pemodelan.png.png',
-    'Peluang dan Pengambilan Keputusan': '/rumpun-peluang-pengambilan-keputusan.png.png',
-    'Topik Lanjutan': '/rumpun-topik-lanjutan.png.png'
+    'Bilangan dan Operasi': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-bilangan-operasi.png.png',
+    'Aljabar': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-aljabar.png.png',
+    'Geometri dan Pengukuran': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-geometri-pengukuran.png.png',
+    'Analisis Data dan Statistika': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-analisis-data-statistika.png.png',
+    'Peluang dan Kombinatorika': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-peluang-kombinatorika.png.png',
+    'Kuantitas dan Aritmetika': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-kuantitas-aritmetika.png.png',
+    'Aljabar dan Pemodelan': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-aljabar-pemodelan.png.png',
+    'Peluang dan Pengambilan Keputusan': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-peluang-pengambilan-keputusan.png.png',
+    'Topik Lanjutan': '/cdn-cgi/image/format=auto,width=96,quality=78/https://raw.githubusercontent.com/filalunaaa/utbk/544553dee8156a27cdbfc6b5300c8ffc63c80ee9/rumpun-topik-lanjutan.png.png'
   };
   function ikonRumpun(n) {
     var src = n.type === 'rumpun' ? IKON_RUMPUN[n.nama] : '';
-    return src ? '<img class="mt-rumpun-icon" src="' + src + '" alt="" width="28" height="28" loading="lazy" decoding="async">' : '';
+    return src ? '<img class="mt-rumpun-icon" src="' + src + '" alt="" width="28" height="28" loading="eager" fetchpriority="high" decoding="async">' : '';
   }
   function baris(n,anak,lbl){var u=ukur(n),a=mt.sel===n.id,b=mt.buka[n.id];
     return '<div class="mt-row'+(a?' aktif':'')+'"><button type="button" class="mt-chev" data-tog="'+n.id+'" aria-expanded="'+(!!b)+'" aria-label="Buka atau tutup '+esc(n.nama)+'"'+(anak?'':' disabled')+'>'+CH+'</button><button type="button" class="mt-nama" data-pilih="'+n.id+'"'+(a?' aria-current="true"':'')+'>'+titik(u)+ikonRumpun(n)+'<span class="tx">'+esc(lbl||n.nama)+'</span><span class="mt-n'+(u.soal?'':' nol')+'">'+hitungTeks(u)+'</span></button></div>'}
