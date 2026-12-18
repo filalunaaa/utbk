@@ -52,6 +52,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
 
 /* Page heading uses the same title and divider rhythm as Jelajahi Materi. */
 #setup > .setup-head {
+  display: flex !important;
   align-items: center !important;
   gap: 18px !important;
   margin: 0 0 22px !important;
