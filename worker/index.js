@@ -250,7 +250,6 @@ async function naroTutor(request, env) {
     if (!access.allowed) {
       return naroJson({ error: access.error }, access.status, corsHeaders);
     }
-    const isAdmin = access.isAdmin;
 
     const maxRequestChars = 2000000;
     const declaredLength = Number(request.headers.get("Content-Length") || 0);
