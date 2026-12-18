@@ -901,17 +901,17 @@ body[data-hal="materi"] main.container {
   outline-offset: 2px !important;
 }
 
-#materi .flt-btn .flt-dot.st-belum,
+#materi .flt-btn[data-st="belum"] .flt-dot,
 #materi .mt-dot.st-belum { background: #A3A19A !important; }
-#materi .flt-btn .flt-dot.st-data,
+#materi .flt-btn[data-st="data"] .flt-dot,
 #materi .mt-dot.st-data { background: #A3A19A !important; }
-#materi .flt-btn .flt-dot.st-sedang,
+#materi .flt-btn[data-st="sedang"] .flt-dot,
 #materi .mt-dot.st-sedang { background: #537B9B !important; }
-#materi .flt-btn .flt-dot.st-perlu,
+#materi .flt-btn[data-st="perlu"] .flt-dot,
 #materi .mt-dot.st-perlu { background: #B47B32 !important; }
-#materi .flt-btn .flt-dot.st-dikuasai,
+#materi .flt-btn[data-st="dikuasai"] .flt-dot,
 #materi .mt-dot.st-dikuasai { background: #4C896B !important; }
-#materi .flt-btn .flt-dot.st-kosong,
+#materi .flt-btn[data-st="kosong"] .flt-dot,
 #materi .mt-dot.st-kosong { background: var(--ws-line) !important; border: 1px solid var(--ws-muted) !important; }
 
 #materi .flt-aktif {
