@@ -63,6 +63,9 @@
 
     select.classList.add("lt-combobox-native");
     select.dataset.ltComboboxReady = "true";
+    // Keep the native select as the application's value/event source, but remove
+    // its visual control entirely so only the custom combobox is shown.
+    select.style.setProperty("display", "none", "important");
     select.setAttribute("tabindex", "-1");
     select.setAttribute("aria-hidden", "true");
 
