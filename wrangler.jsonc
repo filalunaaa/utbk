@@ -3,6 +3,12 @@
   "name": "id",
   "main": "./worker/index.js",
   "compatibility_date": "2026-11-24",
+  "images": {
+    "url_transformations": {
+      "enabled": true,
+      "allowed_origins": ["raw.githubusercontent.com"]
+    }
+  },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
