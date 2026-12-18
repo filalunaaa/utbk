@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "057f1154507de0a012f17abe7ffa03e5c50cacad";
-const FRONTEND_BUILD = "latihan-beranda-materi-20261218-03";
+const FRONTEND_COMMIT = "e0d5e2703d99c4840ebbb817ee03add777629de2";
+const FRONTEND_BUILD = "latihan-workspace-20261218-04";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
