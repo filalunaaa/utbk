@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e249a637228e9cb647866b909f25b8f96e1838a6";
-const FRONTEND_BUILD = "pytago-workspace-20261218-02";
+const FRONTEND_COMMIT = "076959d42719e99654bd64d63706816661cda7cf";
+const FRONTEND_BUILD = "pytago-workspace-20261218-03";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
