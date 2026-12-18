@@ -561,7 +561,10 @@ async function pastikanSoalBawaanUntukSetup() {
     } catch (err) {
       console.warn('Soal bawaan gagal dimuat untuk Atur Sesi:', err);
       const info = $('info-soal');
-      if (info) info.textContent = 'Soal bawaan belum berhasil dimuat dari server. Periksa koneksi lalu buka ulang Atur Sesi.';
+      if (info) {
+        info.textContent = 'Soal bawaan belum berhasil dimuat dari server. Periksa koneksi lalu buka ulang Atur Sesi.';
+        info.hidden = false;
+      }
       return false;
     } finally {
       _muatSoalBawaanSetup = null;
@@ -2161,11 +2164,14 @@ function ringkasSesi() {
 function hitungSoal() {
   const n = soalTerfilter().length;
   const sumber = nilai('sumber');
-  $('info-soal').textContent = n
-    ? `${n} soal cocok dengan filter. Sesi ini mengambil ${jumlahDipilih(n)} soal acak.`
+  const info = $('info-soal');
+  const pesan = n
+    ? ''
     : (sumber !== 'semua' && sumber !== 'bawaan' && !BankSoal.ambil().length
       ? 'Bank soal kamu masih kosong. Buat soal dulu di menu Bank Soal.'
       : 'Belum ada soal yang cocok dengan filter. Ubah sumber, topik, atau kesulitan.');
+  info.textContent = pesan;
+  info.hidden = !pesan;
   $('btn-mulai').disabled = n === 0;
   ringkasSesi();
 }
