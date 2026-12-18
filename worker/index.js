@@ -28,7 +28,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "__FRONTEND_COMMIT__";
+const FRONTEND_COMMIT = "658de70eedd984da42428f6c0063bd6cff34e5f5";
 const FRONTEND_BUILD = "dashboard-quick-action-icons-20261218-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
