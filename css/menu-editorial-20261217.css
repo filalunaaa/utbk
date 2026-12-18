@@ -1763,3 +1763,14 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   align-items: flex-end !important;
   text-align: right !important;
 }
+
+
+/* The legacy global typography reset sets Plus Jakarta Sans on every
+   descendant. Reassert Fredoka on the sidebar's child elements as well,
+   so menu-label spans and profile text cannot keep the global font. */
+body .sidebar,
+body .sidebar *,
+body .sidebar *::before,
+body .sidebar *::after {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
