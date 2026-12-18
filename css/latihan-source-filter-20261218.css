@@ -1,0 +1,116 @@
+/* Latihan source filter — reuse the warm-stone segmented control from Beranda and Jelajahi Materi. */
+#setup #pilih-sumber > .seg {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 4px !important;
+  overflow: visible !important;
+  border: 1px solid var(--practice-line, var(--dash-line, #EAE7E1)) !important;
+  border-radius: 999px !important;
+  background: var(--practice-stone, var(--dash-stone, #F2F0EC)) !important;
+  box-shadow: none !important;
+}
+
+#setup #pilih-sumber > .seg > .chip {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+#setup #pilih-sumber > .seg > .chip > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 31px !important;
+  margin: 0 !important;
+  padding: 5px 11px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--practice-muted, var(--dash-muted, #6E6D68)) !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+#setup #pilih-sumber > .seg > .chip:hover input:not(:checked) + span {
+  background: color-mix(in srgb, var(--practice-ink, var(--dash-ink, #141413)) 5%, transparent) !important;
+  color: var(--practice-ink, var(--dash-ink, #141413)) !important;
+}
+
+#setup #pilih-sumber > .seg > .chip input:checked + span {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--practice-ink, var(--dash-ink, #141413)) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+#setup #pilih-sumber > .seg > .chip input:focus-visible + span {
+  outline: 2px solid var(--practice-accent, var(--dash-accent, #3B556E)) !important;
+  outline-offset: 2px !important;
+}
+
+#setup #pilih-sumber > .seg > .chip:has(input:disabled) {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Keep the same rounded control on touch layouts; do not turn the segments square. */
+@media (max-width: 1000px) {
+  #setup #pilih-sumber > .seg {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    padding: 4px !important;
+    overflow: visible !important;
+    border: 1px solid var(--practice-line, var(--dash-line, #EAE7E1)) !important;
+    border-radius: 999px !important;
+    background: var(--practice-stone, var(--dash-stone, #F2F0EC)) !important;
+  }
+
+  #setup #pilih-sumber > .seg > .chip {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  #setup #pilih-sumber > .seg > .chip > span {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 6px 11px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+  }
+}
+
+:root[data-theme="dark"] #setup #pilih-sumber > .seg {
+  border-color: var(--practice-line, #314258) !important;
+  background: var(--practice-stone, #20344D) !important;
+}
+
+:root[data-theme="dark"] #setup #pilih-sumber > .seg > .chip input:checked + span {
+  background: #E7EEF8 !important;
+  color: #17263A !important;
+}
