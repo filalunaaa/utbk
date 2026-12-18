@@ -11,7 +11,7 @@
   --menu-paper: var(--card, #FFFFFF);
   --menu-canvas: var(--bg, #F4F6F8);
   --menu-accent: var(--primary, #0A2C6E);
-  --menu-active: var(--primary-soft, #EEF2F7);
+  --menu-active: #F4F2ED;
   --menu-raised: #F4F6F8;
   --side-w: 244px;
 }
@@ -74,15 +74,20 @@ body .sidebar .side-nav .nav-link.nl:hover:not(.aktif) {
 
 body .sidebar .side-nav .nav-link.nl.aktif {
   border-left-color: transparent !important;
-  border-radius: 0 !important;
+  border-radius: 10px !important;
   background: var(--menu-active) !important;
-  color: var(--menu-accent) !important;
-  font-weight: 500 !important;
+  color: var(--menu-ink) !important;
+  font-weight: 600 !important;
 }
 
 body .sidebar .side-nav .nav-link.nl.aktif svg {
-  color: var(--menu-accent) !important;
-  stroke: var(--menu-accent) !important;
+  color: var(--dash-accent, var(--menu-accent)) !important;
+  stroke: var(--dash-accent, var(--menu-accent)) !important;
+}
+
+:root[data-theme="dark"] body .sidebar .side-nav .nav-link.nl.aktif svg {
+  color: #AFC0D5 !important;
+  stroke: #AFC0D5 !important;
 }
 
 body .sidebar .side-profile-wrap {
