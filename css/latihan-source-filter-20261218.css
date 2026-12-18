@@ -158,11 +158,21 @@
   align-self: stretch !important;
 }
 
-#setup #pilih-sumber > .seg > .chip > span,
-#setup #pilih-mapel.seg > .chip > span,
-#setup #pilih-sumber > .seg > .chip input:checked + span,
-#setup #pilih-mapel.seg > .chip input:checked + span {
-  border-radius: 0 !important;
+/* Preserve the outside corners while keeping every segment flush. */
+#setup #pilih-sumber > .seg > .chip:first-child > span,
+#setup #pilih-mapel.seg > .chip:first-child > span {
+  border-radius: 9px 0 0 9px !important;
+}
+
+#setup #pilih-sumber > .seg > .chip:last-child > span,
+#setup #pilih-mapel.seg > .chip:last-child > span {
+  border-radius: 0 9px 9px 0 !important;
+}
+
+/* Guest source filter can contain a single option. */
+#setup #pilih-sumber > .seg > .chip:first-child:last-child > span,
+#setup #pilih-mapel.seg > .chip:first-child:last-child > span {
+  border-radius: 9px !important;
 }
 
 @media (max-width: 1000px) {
