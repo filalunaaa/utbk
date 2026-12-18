@@ -1649,3 +1649,20 @@ body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif,
   pointer-events: none !important;
   transform: translateX(-50%);
 }
+
+
+/* Jelajahi Materi rumpun illustration icons: one image per top-level category. */
+#materi .mt-nav .mt-r > .mt-row .mt-nama {
+  grid-template-columns: 9px 28px minmax(0, 1fr) auto;
+  column-gap: 8px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+#materi .mt-nav .mt-rumpun-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  align-self: center;
+  pointer-events: none;
+}
