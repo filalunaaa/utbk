@@ -58,6 +58,10 @@ body[data-hal="materi"] main.container {
 
 #menu.dashboard-page,
 #materi {
+  --primary: var(--ws-accent);
+  --card: var(--ws-surface);
+  --border: var(--ws-line);
+  --muted: var(--ws-muted);
   width: 100%;
   max-width: 1320px !important;
   margin-inline: auto !important;
@@ -277,6 +281,10 @@ body[data-hal="materi"] main.container {
 }
 
 #menu #grafik .gr-tip {
+  position: absolute !important;
+  top: 8px !important;
+  transform: translateX(-50%) !important;
+  pointer-events: none !important;
   z-index: 5 !important;
   max-width: min(230px, calc(100% - 16px)) !important;
   padding: 9px 11px !important;
@@ -1446,6 +1454,7 @@ body[data-hal="materi"] main.container {
 }
 
 #materi #st-grafik {
+  position: relative !important;
   min-width: 0 !important;
   min-height: 220px !important;
 }
@@ -1458,6 +1467,10 @@ body[data-hal="materi"] main.container {
 }
 
 #materi #st-grafik .gr-tip {
+  position: absolute !important;
+  top: 8px !important;
+  transform: translateX(-50%) !important;
+  pointer-events: none !important;
   z-index: 5 !important;
   max-width: min(230px, calc(100% - 16px)) !important;
   padding: 9px 11px !important;
@@ -1502,6 +1515,62 @@ body[data-hal="materi"] main.container {
 #materi .mt-cara li { margin: 0 0 5px !important; }
 #materi .mt-balik { display: none; }
 #materi .mt-rel { font-size: 10px !important; }
+
+
+/* Statistik controls inherit the same visual tokens in light and dark themes. */
+#materi .mt-stat-period,
+#materi .mt-stat-metric {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 3px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  padding: 3px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 9px !important;
+  background: var(--ws-raised) !important;
+}
+
+#materi .mt-stat-period > button,
+#materi .mt-stat-metric > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--ws-muted) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#materi .mt-stat-period > button[aria-pressed="true"],
+#materi .mt-stat-metric > button[aria-pressed="true"] {
+  background: var(--ws-ink) !important;
+  color: var(--ws-surface) !important;
+  font-weight: 500 !important;
+}
+
+#materi .mt-stat-period > button:hover:not([aria-pressed="true"]),
+#materi .mt-stat-metric > button:hover:not([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--ws-ink) 7%, transparent) !important;
+  color: var(--ws-ink) !important;
+}
+
+#materi .st-kartu .st-legend .lg-k { color: var(--ws-muted) !important; }
+#materi .mt-daftar { list-style: none !important; }
+#materi .mt-row .mt-dot { flex: 0 0 8px !important; }
 
 /* Focus rings and reduced motion are deliberately quiet, never neon. */
 #menu :is(button, a, [tabindex]):focus-visible,
@@ -1664,6 +1733,10 @@ body[data-hal="materi"] main.container {
   #materi .mt-metrik span { font-size: 10px !important; }
   #materi .mt-prog { grid-template-columns: 1fr auto !important; }
   #materi .mt-prog > span { grid-column: 1 / -1 !important; }
+  #materi .mt-stat-period,
+  #materi .mt-stat-metric { width: 100% !important; }
+  #materi .mt-stat-period > button,
+  #materi .mt-stat-metric > button { flex: 1 1 0 !important; padding-inline: 5px !important; font-size: 10px !important; }
   #materi .st-kartu > .st-lv { grid-template-columns: 58px minmax(0, 1fr) auto !important; gap: 8px !important; }
   #materi .st-kartu > .st-lv > b { min-width: 56px !important; }
 }

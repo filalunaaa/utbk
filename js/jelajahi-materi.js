@@ -168,7 +168,6 @@
     stGrafikObserver.observe(el);
   }
   function sinkronKontrolStatistik(){
-    var mobile=window.matchMedia&&window.matchMedia('(max-width: 620px)').matches;
     var groups=[
       {selector:'.mt-stat-period',key:'sp',active:mt.gp},
       {selector:'.mt-stat-metric',key:'sm',active:mt.gm}
@@ -176,33 +175,11 @@
     groups.forEach(function(g){
       var wrap=$('mt-detail')&&$('mt-detail').querySelector(g.selector);
       if(!wrap)return;
-      var set=function(el,styles){
-        Object.keys(styles).forEach(function(k){el.style.setProperty(k,styles[k],'important')});
-      };
-      set(wrap,{
-        display:'inline-flex', 'align-items':'center', 'flex-wrap':'nowrap',
-        gap:'0', padding:'0', border:'0', 'border-radius':'9px',
-        background:'#F2F0EC', overflow:'hidden', 'box-shadow':'none',
-        width:mobile?'100%':'auto', 'max-width':'100%'
-      });
+      wrap.classList.add('mt-stat-control');
       wrap.querySelectorAll('button').forEach(function(btn){
         var active=btn.dataset[g.key]===g.active;
         btn.setAttribute('aria-pressed',String(active));
         btn.dataset.active=String(active);
-        set(btn,{
-          display:'inline-flex', 'align-items':'center', 'justify-content':'center',
-          'flex':mobile?'1 1 0':'0 0 auto', 'min-width':'0',
-          'min-height':mobile?'34px':'35px', margin:'0',
-          padding:mobile?'5px 9px':'6px 12px', border:'0',
-          'border-radius':active?'9px':'0',
-          background:active?'#141413':'transparent',
-          color:active?'#FFFFFF':'#6E6D68',
-          'font-family':'Fredoka, system-ui, sans-serif',
-          'font-size':mobile?'.65rem':'.69rem',
-          'font-weight':active?'600':'500', 'line-height':'1.2',
-          'white-space':'nowrap', 'box-shadow':'none', transform:'none',
-          cursor:'pointer'
-        });
       });
     });
   }
