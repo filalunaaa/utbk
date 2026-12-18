@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://id.nalarine.workers.dev/og-image.png?v=3">
 <link rel="icon" type="image/png" href="/favicon.png?v=20261215-modern-03">
 <meta name="theme-color" content="#0A2C6E">
-<meta name="pytago-build" content="mobile-chart-subtes-20261218-01">
+<meta name="pytago-build" content="latihan-editorial-20261218-01">
 <script>
 // Welcome page: tampil untuk pengunjung baru atau saat reload di tengah onboarding yang belum selesai.
 (function(){try{
@@ -344,72 +344,117 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
     <div class="mt-grid"><div class="card mt-nav" id="mt-nav"></div><div class="mt-detail" id="mt-detail"></div></div>
   </section>
   <section id="setup" class="halaman" hidden>
-    <div class="page-head"><div><h2><svg class="ikon-judul-halaman" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Latihan</h2><p class="muted">Pilih materi dan atur cara berlatih sesuai kebutuhanmu.</p></div></div>
-    <a href="#" class="mobile-tryout-entry nav-link" data-hal="tryout" aria-label="Buka Tryout"><span class="mobile-tryout-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="mobile-tryout-copy"><strong>Tryout</strong><small>Kerjakan simulasi ujian dalam mode tryout.</small></span><svg class="mobile-tryout-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <div class="page-head">
+      <div>
+        <h2><svg class="ikon-judul-halaman" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Latihan</h2>
+        <p class="muted">Pilih materi dan atur cara berlatih sesuai kebutuhanmu.</p>
+      </div>
+    </div>
+    <a href="#" class="mobile-tryout-entry nav-link" data-hal="tryout" aria-label="Buka Tryout">
+      <span class="mobile-tryout-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
+      <span class="mobile-tryout-copy"><strong>Tryout</strong><small>Kerjakan simulasi ujian dalam mode tryout.</small></span>
+      <svg class="mobile-tryout-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
     <div class="setup-grid">
       <div class="setup-kolom">
-        <div class="card">
-          
-          <p class="label">Sumber soal</p>
-          <div class="pilihan flt-kolom" id="pilih-sumber"></div>
-          <p class="label">Mata pelajaran</p>
-          <div class="pilihan seg-r" id="pilih-mapel" role="radiogroup" aria-label="Mata pelajaran">
-            <label class="chip"><input type="radio" name="mapel" value="semua" checked><span>Semua</span></label>
-            <label class="chip"><input type="radio" name="mapel" value="PK" aria-label="Pengetahuan Kuantitatif"><span><span class="mapel-label" data-short="PK">Pengetahuan Kuantitatif</span></span></label>
-            <label class="chip"><input type="radio" name="mapel" value="PM" aria-label="Penalaran Matematika"><span><span class="mapel-label" data-short="PM">Penalaran Matematika</span></span></label>
+        <section class="card setup-section setup-materi" aria-labelledby="setup-materi-title">
+          <div class="setup-section-head">
+            <span class="setup-index" aria-hidden="true">01</span>
+            <div><h3 id="setup-materi-title">Materi</h3><p>Tentukan sumber soal dan cakupan materi yang ingin dikerjakan</p></div>
           </div>
-          <p class="seg-ket">PK = Pengetahuan Kuantitatif &middot; PM = Penalaran Matematika</p>
+          <div class="setup-field-group">
+            <p class="label">Sumber soal</p>
+            <div class="pilihan flt-kolom" id="pilih-sumber"></div>
+          </div>
+          <div class="setup-field-group">
+            <p class="label">Mata pelajaran</p>
+            <div class="pilihan seg-r" id="pilih-mapel" role="radiogroup" aria-label="Mata pelajaran">
+              <label class="chip"><input type="radio" name="mapel" value="semua" checked><span>Semua</span></label>
+              <label class="chip"><input type="radio" name="mapel" value="PK" aria-label="Pengetahuan Kuantitatif"><span><span class="mapel-label" data-short="PK">Pengetahuan Kuantitatif</span></span></label>
+              <label class="chip"><input type="radio" name="mapel" value="PM" aria-label="Penalaran Matematika"><span><span class="mapel-label" data-short="PM">Penalaran Matematika</span></span></label>
+            </div>
+            <p class="seg-ket">PK = Pengetahuan Kuantitatif &middot; PM = Penalaran Matematika</p>
+          </div>
           <div class="dd-info sub-info" id="sub-info" hidden></div>
-          <div class="tp-head"><p class="label" style="margin:0">Topik <span class="tp-hitung" id="tp-hitung"></span></p><div class="tp-aksi"><button type="button" class="tp-link" id="tp-semua">Pilih semua</button><button type="button" class="tp-link" id="tp-kosong">Kosongkan</button></div></div>
+          <div class="tp-head">
+            <p class="label" style="margin:0">Topik <span class="tp-hitung" id="tp-hitung"></span></p>
+            <div class="tp-aksi"><button type="button" class="tp-link" id="tp-semua">Pilih semua</button><button type="button" class="tp-link" id="tp-kosong">Kosongkan</button></div>
+          </div>
           <input class="input tp-cari" id="tp-cari" type="search" placeholder="Cari rumpun, topik, atau subtopik..." autocomplete="off" aria-label="Cari topik">
-          <div class="tp-wadah" id="tp-wadah"><div class="pilihan" id="pilih-topik"></div><p class="muted" id="tp-nihil" hidden style="margin:6px 0 0">Tidak ada topik atau subtopik yang cocok dengan pencarian.</p></div>
+          <div class="tp-wadah" id="tp-wadah">
+            <div class="pilihan" id="pilih-topik"></div>
+            <p class="muted" id="tp-nihil" hidden style="margin:6px 0 0">Tidak ada topik atau subtopik yang cocok dengan pencarian.</p>
+          </div>
           <button type="button" class="tp-link tp-toggle" id="tp-toggle" aria-expanded="false" hidden>Tampilkan semua topik</button>
-        </div>
-        <div class="card">
-          <p class="label">Mode</p>
-          <div class="pilihan seg-r" role="radiogroup" aria-label="Mode">
-            <label class="chip"><input type="radio" name="mode" value="latihan" checked><span>Santai</span></label>
-            <label class="chip"><input type="radio" name="mode" value="tryout"><span>Ngebut</span></label>
+        </section>
+        <section class="card setup-section setup-cara" aria-labelledby="setup-cara-title">
+          <div class="setup-section-head">
+            <span class="setup-index" aria-hidden="true">02</span>
+            <div><h3 id="setup-cara-title">Cara berlatih</h3><p>Atur ritme dan tingkat tantangan soal</p></div>
           </div>
-          <div id="blok-waktu" hidden>
-            <p class="label">Batas waktu per soal (Mode Ngebut)</p>
-            <select class="input" id="pilih-waktu" name="waktu" aria-label="Waktu per soal">
-              <option value="60">60 detik</option>
-              <option value="90">90 detik</option>
-              <option value="120">120 detik</option>
-              <option value="180">180 detik</option>
+          <div class="setup-controls-grid">
+            <div class="setup-field">
+              <p class="label">Mode</p>
+              <div class="pilihan seg-r" role="radiogroup" aria-label="Mode">
+                <label class="chip"><input type="radio" name="mode" value="latihan" checked><span>Santai</span></label>
+                <label class="chip"><input type="radio" name="mode" value="tryout"><span>Ngebut</span></label>
+              </div>
+              <div id="blok-waktu" hidden>
+                <p class="label">Batas waktu per soal</p>
+                <select class="input" id="pilih-waktu" name="waktu" aria-label="Waktu per soal">
+                  <option value="60">60 detik</option>
+                  <option value="90">90 detik</option>
+                  <option value="120">120 detik</option>
+                  <option value="180">180 detik</option>
+                </select>
+              </div>
+            </div>
+            <div class="setup-field">
+              <label class="label" for="pilih-level">Tingkat kesulitan</label>
+              <select class="input" id="pilih-level" name="level" aria-label="Tingkat kesulitan">
+                <option value="semua" selected>Semua tingkat</option>
+                <option value="mudah">Mudah</option>
+                <option value="sedang">Sedang</option>
+                <option value="sulit">Sulit</option>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section class="card setup-section setup-jumlah" aria-labelledby="setup-jumlah-title">
+          <div class="setup-section-head">
+            <span class="setup-index" aria-hidden="true">03</span>
+            <div><h3 id="setup-jumlah-title">Jumlah soal</h3><p>Tentukan banyak soal dalam satu sesi</p></div>
+          </div>
+          <div class="setup-count-control">
+            <select class="input" id="pilih-jumlah" name="jumlah" aria-label="Jumlah soal">
+              <option value="5" selected>5 soal</option>
+              <option value="10">10 soal</option>
+              <option value="15">15 soal</option>
+              <option value="20">20 soal</option>
+              <option value="25">25 soal</option>
+              <option value="30">30 soal</option>
+              <option value="35">35 soal</option>
+              <option value="40">40 soal</option>
+              <option value="45">45 soal</option>
+              <option value="50">50 soal</option>
+              <option value="semua">Semua soal</option>
             </select>
+            <p>Jumlah akhir menyesuaikan topik, sumber, dan filter yang dipilih.</p>
           </div>
-          <p class="label">Tingkat kesulitan</p>
-          <select class="input" id="pilih-level" name="level" aria-label="Tingkat kesulitan">
-            <option value="semua" selected>Semua tingkat</option>
-            <option value="mudah">Mudah</option>
-            <option value="sedang">Sedang</option>
-            <option value="sulit">Sulit</option>
-          </select>
-        </div>
-        <div class="card">
-          <select class="input" id="pilih-jumlah" name="jumlah" aria-label="Jumlah soal">
-            <option value="5" selected>5 soal</option>
-            <option value="10">10 soal</option>
-            <option value="15">15 soal</option>
-            <option value="20">20 soal</option>
-            <option value="25">25 soal</option>
-            <option value="30">30 soal</option>
-            <option value="35">35 soal</option>
-            <option value="40">40 soal</option>
-            <option value="45">45 soal</option>
-            <option value="50">50 soal</option>
-            <option value="semua">Semua soal</option>
-          </select>
-        </div>
+        </section>
       </div>
       <aside class="card setup-ringkas" aria-label="Ringkasan sesi">
-        <h3 class="kartu-judul">Ringkasan sesi</h3>
+        <div class="setup-summary-head">
+          <p class="setup-summary-kicker">RENCANA SESI</p>
+          <h3 class="kartu-judul">Ringkasan sesi</h3>
+          <p>Periksa kembali pilihan sebelum mulai</p>
+        </div>
         <div id="ringkas-sesi"></div>
         <p class="muted info" id="info-soal"></p>
-        <button class="btn btn-primary btn-besar" id="btn-mulai">Mulai latihan</button>
-        <button class="btn btn-secondary btn-besar" id="btn-kembali-menu">Kembali</button>
+        <div class="setup-actions">
+          <button class="btn btn-primary btn-besar" id="btn-mulai">Mulai latihan</button>
+          <button class="btn btn-secondary btn-besar" id="btn-kembali-menu">Kembali</button>
+        </div>
       </aside>
     </div>
   </section>
