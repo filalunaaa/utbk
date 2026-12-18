@@ -1686,3 +1686,22 @@ body[data-hal="materi"] #materi .flt-bar .flt-btn[data-st="data"] .flt-dot {
   border: 0 !important;
   background: var(--c) !important;
 }
+
+/* Search rumpun: match the firm ink outline used by the onboarding name field. */
+body[data-hal="materi"] #materi .mt-alat > #mt-cari {
+  border: 1.5px solid #18181B !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
+  border: 2px solid #18181B !important;
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+:root[data-theme="dark"] body[data-hal="materi"] #materi .mt-alat > #mt-cari {
+  border-color: #E7EEF8 !important;
+}
+:root[data-theme="dark"] body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
+  border-color: #E7EEF8 !important;
+}
