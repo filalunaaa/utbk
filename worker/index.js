@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e19d18717ac92435bb9808ca3deded18f0166c53";
-const FRONTEND_BUILD = "latihan-workspace-20261218-26";
+const FRONTEND_COMMIT = "f2c91277e760c086b0d4351cab2ed16cdbcd2a9e";
+const FRONTEND_BUILD = "latihan-workspace-20261218-27";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
