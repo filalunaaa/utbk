@@ -127,19 +127,23 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   width: 100%;
   min-width: 0;
 }
+/* Match Materi's fitted segmented control: a stone rail, no gutters,
+   and a single selected segment that fills its cell edge to edge. */
 #setup .flt-grup .seg {
   display: inline-flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 4px !important;
+  align-items: stretch !important;
+  gap: 0 !important;
   width: fit-content !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  padding: 3px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   border: 0 !important;
   border-radius: 9px !important;
-  background: transparent !important;
+  background: var(--practice-stone) !important;
+  box-shadow: none !important;
   box-sizing: border-box;
 }
 #setup .flt-grup .seg .chip {
@@ -167,9 +171,10 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   min-width: 0;
   min-height: 35px !important;
   width: auto;
+  margin: 0 !important;
   padding: 6px 12px !important;
   border: 0 !important;
-  border-radius: 8px !important;
+  border-radius: 0 !important;
   background: transparent !important;
   color: var(--practice-muted) !important;
   font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
@@ -185,7 +190,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
 }
 #setup .flt-grup .seg .chip input:checked + span {
   border: 0 !important;
-  border-radius: 8px !important;
+  border-radius: 9px !important;
   background: var(--practice-ink) !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
@@ -274,7 +279,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   opacity: .45;
   cursor: not-allowed;
 }
-#setup #pilih-mapel { gap: 4px !important; }
+#setup #pilih-mapel { gap: 0 !important; }
 #setup #pilih-mapel .chip > span {
   min-height: 35px !important;
   padding: 6px 12px !important;
@@ -961,7 +966,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
 :root[data-theme="dark"] #setup .flt-grup .seg {
   border: 0 !important;
   border-radius: 9px !important;
-  background: transparent !important;
+  background: var(--practice-stone) !important;
 }
 :root[data-theme="dark"] #setup .flt-grup .seg .chip input:checked + span {
   background: #E7EEF8 !important;
@@ -1011,7 +1016,11 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   #setup .flt-grup .seg {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
     width: 100% !important;
+    overflow: hidden !important;
     border-radius: 9px !important;
   }
   #setup .flt-grup .seg .chip,
