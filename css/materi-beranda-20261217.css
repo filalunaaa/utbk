@@ -1443,3 +1443,80 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
 :root[data-theme="dark"] body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
   border-color: #E7EEF8 !important;
 }
+
+
+/* Mobile layout repair: keep the dashboard chart selectors in two balanced rows. */
+@media (max-width: 600px) {
+  #menu #kartu-grafik .gr-ctrl {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin: 12px 0 10px !important;
+  }
+
+  #menu #kartu-grafik #gr-periode,
+  #menu #kartu-grafik #gr-metrik {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: var(--dash-stone, #F2F0EC) !important;
+  }
+
+  #menu #kartu-grafik #gr-periode {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #menu #kartu-grafik #gr-metrik {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #menu #kartu-grafik .gr-ctrl .seg > button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    flex: initial !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 4px !important;
+    font-size: .68rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  /* Full subtest names stay visible; the two equal columns allow a clean wrap. */
+  body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    border-radius: 9px !important;
+  }
+
+  body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg > button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    flex: initial !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 7px 8px !important;
+    font-size: .72rem !important;
+    line-height: 1.18 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: normal !important;
+  }
+}
