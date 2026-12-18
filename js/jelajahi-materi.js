@@ -88,7 +88,7 @@
   };
   function ikonRumpun(n) {
     var src = n.type === 'rumpun' ? IKON_RUMPUN[n.nama] : '';
-    return src ? '<img class="mt-rumpun-icon" src="' + src + '" alt="" width="28" height="28" loading="eager" fetchpriority="high" decoding="async">' : '';
+    return src ? '<img class="mt-rumpun-icon" src="' + src + '" alt="" width="32" height="32" loading="eager" fetchpriority="high" decoding="async">' : '';
   }
   function baris(n,anak,lbl){var u=ukur(n),a=mt.sel===n.id,b=mt.buka[n.id];
     return '<div class="mt-row'+(a?' aktif':'')+'"><button type="button" class="mt-chev" data-tog="'+n.id+'" aria-expanded="'+(!!b)+'" aria-label="Buka atau tutup '+esc(n.nama)+'"'+(anak?'':' disabled')+'>'+CH+'</button><button type="button" class="mt-nama" data-pilih="'+n.id+'"'+(a?' aria-current="true"':'')+'>'+titik(u)+ikonRumpun(n)+'<span class="tx">'+esc(lbl||n.nama)+'</span><span class="mt-n'+(u.soal?'':' nol')+'">'+hitungTeks(u)+'</span></button></div>'}
