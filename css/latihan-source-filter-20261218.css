@@ -183,3 +183,18 @@
     overflow: hidden !important;
   }
 }
+
+/* Slightly reduce the filter control height while keeping text comfortably readable. */
+#setup #pilih-sumber > .seg > .chip > span,
+#setup #pilih-mapel.seg > .chip > span {
+  min-height: 32px !important;
+  padding: 4px 10px !important;
+}
+
+@media (max-width: 1000px) {
+  #setup #pilih-sumber > .seg > .chip > span,
+  #setup #pilih-mapel.seg > .chip > span {
+    min-height: 36px !important;
+    padding: 4px 6px !important;
+  }
+}
