@@ -1,23 +1,26 @@
-/* Latihan source filter — reuse the warm-stone segmented control from Beranda and Jelajahi Materi. */
-#setup #pilih-sumber > .seg {
+/* Shared Latihan filter controls: same warm-stone segmented treatment as Beranda and Jelajahi Materi.
+   Keep the rail and each option softly rounded; never use capsule geometry. */
+#setup #pilih-sumber > .seg,
+#setup #pilih-mapel.seg {
   display: inline-flex !important;
-  flex: 0 1 auto !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
   align-items: center !important;
+  flex-wrap: nowrap !important;
   gap: 4px !important;
   width: fit-content !important;
   max-width: 100% !important;
   min-width: 0 !important;
   padding: 4px !important;
   overflow: visible !important;
-  border: 1px solid var(--practice-line, var(--dash-line, #EAE7E1)) !important;
-  border-radius: 999px !important;
-  background: var(--practice-stone, var(--dash-stone, #F2F0EC)) !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--practice-stone, #F2F0EC) !important;
+  background-image: none !important;
   box-shadow: none !important;
+  box-sizing: border-box !important;
 }
 
-#setup #pilih-sumber > .seg > .chip {
+#setup #pilih-sumber > .seg > .chip,
+#setup #pilih-mapel.seg > .chip {
   display: inline-flex !important;
   flex: 0 0 auto !important;
   align-items: center !important;
@@ -26,91 +29,110 @@
   margin: 0 !important;
 }
 
-#setup #pilih-sumber > .seg > .chip > span {
+#setup #pilih-sumber > .seg > .chip > span,
+#setup #pilih-mapel.seg > .chip > span {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   width: auto !important;
   min-width: 0 !important;
-  min-height: 31px !important;
+  min-height: 35px !important;
   margin: 0 !important;
-  padding: 5px 11px !important;
+  padding: 6px 12px !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 8px !important;
   background: transparent !important;
-  color: var(--practice-muted, var(--dash-muted, #6E6D68)) !important;
-  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  color: var(--practice-muted, #6E6D68) !important;
+  font: 500 13px/1.2 "Fredoka", system-ui, sans-serif !important;
+  text-align: center !important;
   white-space: nowrap !important;
   box-shadow: none !important;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease !important;
 }
 
-#setup #pilih-sumber > .seg > .chip:hover input:not(:checked) + span {
-  background: color-mix(in srgb, var(--practice-ink, var(--dash-ink, #141413)) 5%, transparent) !important;
-  color: var(--practice-ink, var(--dash-ink, #141413)) !important;
+#setup #pilih-sumber > .seg > .chip:hover input:not(:checked) + span,
+#setup #pilih-mapel.seg > .chip:hover input:not(:checked) + span {
+  background: color-mix(in srgb, var(--practice-ink, #141413) 5%, transparent) !important;
+  color: var(--practice-ink, #141413) !important;
 }
 
-#setup #pilih-sumber > .seg > .chip input:checked + span {
+#setup #pilih-sumber > .seg > .chip input:checked + span,
+#setup #pilih-mapel.seg > .chip input:checked + span {
   border: 0 !important;
-  border-radius: 999px !important;
-  background: var(--practice-ink, var(--dash-ink, #141413)) !important;
+  border-radius: 8px !important;
+  background: var(--practice-ink, #141413) !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
   box-shadow: none !important;
 }
 
-#setup #pilih-sumber > .seg > .chip input:focus-visible + span {
-  outline: 2px solid var(--practice-accent, var(--dash-accent, #3B556E)) !important;
+#setup #pilih-sumber > .seg > .chip input:focus-visible + span,
+#setup #pilih-mapel.seg > .chip input:focus-visible + span {
+  outline: 2px solid var(--practice-accent, #3B556E) !important;
   outline-offset: 2px !important;
 }
 
-#setup #pilih-sumber > .seg > .chip:has(input:disabled) {
+#setup #pilih-sumber > .seg > .chip:has(input:disabled),
+#setup #pilih-mapel.seg > .chip:has(input:disabled) {
   opacity: .45;
   cursor: not-allowed;
 }
 
-/* Keep the same rounded control on touch layouts; do not turn the segments square. */
+/* Tablet and mobile: both filter groups use the same equal-width layout. */
 @media (max-width: 1000px) {
-  #setup #pilih-sumber > .seg {
-    display: inline-flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
+  #setup #pilih-sumber > .seg,
+  #setup #pilih-mapel.seg {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
     gap: 4px !important;
-    width: fit-content !important;
+    width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
     padding: 4px !important;
     overflow: visible !important;
-    border: 1px solid var(--practice-line, var(--dash-line, #EAE7E1)) !important;
-    border-radius: 999px !important;
-    background: var(--practice-stone, var(--dash-stone, #F2F0EC)) !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: var(--practice-stone, #F2F0EC) !important;
   }
 
-  #setup #pilih-sumber > .seg > .chip {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
+  #setup #pilih-sumber > .seg > .chip,
+  #setup #pilih-mapel.seg > .chip,
+  #setup #pilih-sumber > .seg > .chip > span,
+  #setup #pilih-mapel.seg > .chip > span {
+    display: flex !important;
+    width: 100% !important;
     min-width: 0 !important;
+    box-sizing: border-box !important;
   }
 
-  #setup #pilih-sumber > .seg > .chip > span {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
+  #setup #pilih-sumber > .seg > .chip > span,
+  #setup #pilih-mapel.seg > .chip > span {
     min-height: 40px !important;
-    padding: 6px 11px !important;
-    border-radius: 999px !important;
-    white-space: nowrap !important;
+    padding: 6px 7px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.2 !important;
+  }
+
+  #setup #pilih-mapel .mapel-label {
+    display: inline !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere !important;
+    font: inherit !important;
   }
 }
 
-:root[data-theme="dark"] #setup #pilih-sumber > .seg {
-  border-color: var(--practice-line, #314258) !important;
+:root[data-theme="dark"] #setup #pilih-sumber > .seg,
+:root[data-theme="dark"] #setup #pilih-mapel.seg {
+  border-color: transparent !important;
   background: var(--practice-stone, #20344D) !important;
 }
 
-:root[data-theme="dark"] #setup #pilih-sumber > .seg > .chip input:checked + span {
+:root[data-theme="dark"] #setup #pilih-sumber > .seg > .chip input:checked + span,
+:root[data-theme="dark"] #setup #pilih-mapel.seg > .chip input:checked + span {
   background: #E7EEF8 !important;
   color: #17263A !important;
 }
