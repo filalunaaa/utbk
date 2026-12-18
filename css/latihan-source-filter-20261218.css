@@ -136,3 +136,9 @@
   background: #E7EEF8 !important;
   color: #17263A !important;
 }
+
+
+/* The filter toolbar is a white card; keep the controls' stone rails unchanged. */
+#setup .setup-alat {
+  background: var(--practice-surface, #FFFFFF) !important;
+}
