@@ -1455,19 +1455,21 @@ async function renderDaftarTryout() {
         perlu_tinjauan: 'Perlu tinjauan',
         gagal: 'Kalibrasi gagal'
       })[irt.irt_status] || 'Status belum diketahui' : 'Ringkasan belum tersedia';
-      const infoIRT = ADMIN ? `<p class="muted" style="font-size:12px;margin:8px 0 0">IRT ${esc(irt && irt.irt_model || '2PL')} · ${esc(statusIRTLabel)} · ${Number(irt && irt.jumlah_peserta_unik || 0)} peserta unik · ${Number(irt && irt.jumlah_respons_selesai || 0)} respons · ${Number(irt && irt.parameter_belum_lengkap || 0)} butir belum terkalibrasi</p>` : '';
+      const infoIRT = ADMIN ? `<p class="tryout-paket-irt">IRT ${esc(irt && irt.irt_model || '2PL')} · ${esc(statusIRTLabel)} · ${Number(irt && irt.jumlah_peserta_unik || 0)} peserta unik · ${Number(irt && irt.jumlah_respons_selesai || 0)} respons · ${Number(irt && irt.parameter_belum_lengkap || 0)} butir belum terkalibrasi</p>` : '';
       return `<article class="card tryout-paket tingkat-${tingkat}" data-paket-id="${esc(p.id)}" data-paket-nama="${esc(p.nama || "Paket Tryout")}" data-paket-durasi="${Number(p.durasi_menit) || 20}" data-paket-jumlah="${Number(p.jumlah_soal) || 0}" role="group" aria-label="Paket ${esc(p.nama || "Tryout")}">
         <div class="tryout-paket-strip" aria-hidden="true"></div>
         <div class="tryout-paket-atas"><span class="tryout-paket-kategori">${kategori}</span>${status}</div>
-        <h3>${esc(namaPaket)}</h3>
-        <div class="tryout-paket-level"><span class="tryout-difficulty ${tingkat}">${labelTingkat}</span></div>
-        <p class="tryout-paket-deskripsi">${esc(deskripsiPaket)}</p>
+        <div class="tryout-paket-heading">
+          <h3>${esc(namaPaket)}</h3>
+          <div class="tryout-paket-level"><span class="tryout-difficulty ${tingkat}">${labelTingkat}</span></div>
+          <p class="tryout-paket-deskripsi">${esc(deskripsiPaket)}</p>
+        </div>
         ${infoIRT}
         <div class="tryout-paket-meta">
           <span><strong>${Number(p.jumlah_soal) || 0}</strong><small>Soal</small></span>
           <span><strong>${Number(p.durasi_menit) || 0}</strong><small>Menit</small></span>
         </div>
-        <div class="tryout-paket-actions">
+        <div class="tryout-paket-actions${ADMIN ? ' has-admin-actions' : ''}">
           ${ADMIN ? `<button type="button" class="btn btn-secondary btn-kecil" data-aksi-paket="kelola">Edit &amp; pratinjau soal</button>` : ''}
           ${ADMIN ? `<button type="button" class="btn btn-secondary btn-kecil" data-aksi-paket="kalibrasi-irt" ${irt && irt.irt_status === 'sedang_dikalibrasi' ? 'disabled' : ''}>${irt && ['terkalibrasi','perlu_tinjauan'].includes(irt.irt_status) ? 'Kalibrasi ulang 2PL' : 'Kalibrasi 2PL'}</button>` : ''}
           <button type="button" class="btn btn-primary btn-kecil" data-aksi-paket="mulai">${ADMIN ? 'Uji paket' : 'Mulai tryout'}</button>
