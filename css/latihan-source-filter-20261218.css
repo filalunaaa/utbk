@@ -753,3 +753,37 @@
     width: 100% !important;
   }
 }
+
+
+/* Mode Santai/Ngebut: selected segment fills the entire rail, with a slightly shorter control. */
+#setup .setup-field:first-child .pilihan.seg-r {
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 9px !important;
+}
+
+#setup .setup-field:first-child .pilihan.seg-r .chip,
+#setup .setup-field:first-child .pilihan.seg-r .chip > span {
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+#setup .setup-field:first-child .pilihan.seg-r .chip > span {
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  border-radius: 0 !important;
+  font-size: 12.5px !important;
+}
+
+#setup .setup-field:first-child .pilihan.seg-r .chip:first-child > span {
+  border-radius: 9px 0 0 9px !important;
+}
+
+#setup .setup-field:first-child .pilihan.seg-r .chip:last-child > span {
+  border-radius: 0 9px 9px 0 !important;
+}
+
+#setup .setup-field:first-child .pilihan.seg-r .chip:first-child:last-child > span {
+  border-radius: 9px !important;
+}
