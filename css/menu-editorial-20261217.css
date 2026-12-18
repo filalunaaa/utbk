@@ -1650,3 +1650,15 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
     transform: none !important;
   }
 }
+
+/* UTBK mini panel: anchor the schedule block to the right edge, not the middle. */
+#menu #kartu-hitung .countdown-mini-date {
+  justify-self: end !important;
+  width: max-content !important;
+  max-width: 100% !important;
+}
+
+#menu #kartu-hitung .countdown-mini-date-copy {
+  align-items: flex-end !important;
+  text-align: right !important;
+}
