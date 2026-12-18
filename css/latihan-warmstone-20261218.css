@@ -99,9 +99,9 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   padding: 21px 22px !important;
   border: 1px solid var(--practice-line) !important;
   border-radius: 22px !important;
-  background: var(--practice-surface) !important;
+  background: var(--practice-stone) !important;
   color: var(--practice-ink) !important;
-  box-shadow: 0 1px 2px rgba(20,20,19,.025) !important;
+  box-shadow: none !important;
 }
 /* Filter group labels and segmented controls reuse Jelajahi Materi's
    existing flt-grup / flt-label / seg pattern. */
@@ -136,10 +136,10 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   width: fit-content !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  padding: 4px !important;
-  border: 1px solid var(--practice-line) !important;
-  border-radius: 999px !important;
-  background: var(--practice-stone) !important;
+  padding: 3px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
   box-sizing: border-box;
 }
 #setup .flt-grup .seg .chip {
@@ -165,11 +165,11 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   align-items: center !important;
   justify-content: center !important;
   min-width: 0;
-  min-height: 31px !important;
+  min-height: 35px !important;
   width: auto;
-  padding: 5px 11px !important;
+  padding: 6px 12px !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 8px !important;
   background: transparent !important;
   color: var(--practice-muted) !important;
   font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
@@ -185,6 +185,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
 }
 #setup .flt-grup .seg .chip input:checked + span {
   border: 0 !important;
+  border-radius: 8px !important;
   background: var(--practice-ink) !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
@@ -273,10 +274,10 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   opacity: .45;
   cursor: not-allowed;
 }
-#setup #pilih-mapel { gap: 8px 18px !important; }
+#setup #pilih-mapel { gap: 4px !important; }
 #setup #pilih-mapel .chip > span {
-  min-height: 38px !important;
-  padding: 6px 1px 8px !important;
+  min-height: 35px !important;
+  padding: 6px 12px !important;
   font-size: 13px !important;
 }
 #setup #pilih-mapel .mapel-label { color: inherit !important; }
@@ -958,8 +959,9 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   background-color: var(--practice-canvas) !important;
 }
 :root[data-theme="dark"] #setup .flt-grup .seg {
-  border-color: var(--practice-line) !important;
-  background: var(--practice-stone) !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
 }
 :root[data-theme="dark"] #setup .flt-grup .seg .chip input:checked + span {
   background: #E7EEF8 !important;
@@ -969,7 +971,11 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   background: color-mix(in srgb, var(--practice-ink) 8%, transparent) !important;
   color: var(--practice-ink) !important;
 }
-:root[data-theme="dark"] #setup .setup-alat,
+:root[data-theme="dark"] #setup .setup-alat {
+  border-color: var(--practice-line) !important;
+  background: var(--practice-stone) !important;
+  color: var(--practice-ink) !important;
+}
 :root[data-theme="dark"] #setup .setup-nav,
 :root[data-theme="dark"] #setup .setup-detail-card {
   border-color: var(--practice-line) !important;
@@ -1006,7 +1012,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     width: 100% !important;
-    border-radius: 12px !important;
+    border-radius: 9px !important;
   }
   #setup .flt-grup .seg .chip,
   #setup .flt-grup .seg .chip > span {
