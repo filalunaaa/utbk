@@ -200,7 +200,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
 #materi .flt-btn[data-st="perlu"] { --c: #A56B25; }
 #materi .flt-btn[data-st="dikuasai"] { --c: #34775B; }
 #materi .flt-btn[data-st="belum"] { --c: #83837D; }
-#materi .flt-btn[data-st="data"] { --c: #83837D; }
+#materi .flt-btn[data-st="data"] { --c: #6F91A8; }
 #materi .flt-btn .flt-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--c); box-shadow: none; }
 #materi .flt-btn[aria-pressed="true"] {
   border: 0;
@@ -272,7 +272,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
 #materi .mt-n.nol { opacity: .5; }
 #materi .mt-dot { width: 8px; height: 8px; margin-top: .42em; border: 1px solid #898982; border-radius: 50%; background: transparent; box-sizing: border-box; }
 #materi .mt-dot.st-belum { border-color: #85847E; background: transparent; }
-#materi .mt-dot.st-data { border-color: #85847E; background: #E8E7E2; }
+#materi .mt-dot.st-data { border-color: #6F91A8; background: #6F91A8; }
 #materi .mt-dot.st-sedang { border-color: var(--materi-accent); background: var(--materi-accent); }
 #materi .mt-dot.st-perlu { border-color: #A56B25; background: #A56B25; }
 #materi .mt-dot.st-dikuasai { border-color: #34775B; background: #34775B; }
@@ -441,6 +441,10 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   background-image: radial-gradient(var(--materi-dot) 1px, transparent 1px) !important;
 }
 :root[data-theme="dark"] #materi .mt-dot.st-perlu { border-color: #D5A45D; background: #D5A45D; }
+:root[data-theme="dark"] #materi .mt-dot.st-belum { border-color: #A7A69D; }
+:root[data-theme="dark"] #materi .mt-dot.st-data { border-color: #8EACC2; background: #8EACC2; }
+:root[data-theme="dark"] #materi .flt-btn[data-st="belum"] { --c: #A7A69D; }
+:root[data-theme="dark"] #materi .flt-btn[data-st="data"] { --c: #8EACC2; }
 :root[data-theme="dark"] #materi .mt-dot.st-dikuasai { border-color: #75B596; background: #75B596; }
 :root[data-theme="dark"] #materi .mt-dist .st-perlu { background: #D5A45D; }
 :root[data-theme="dark"] #materi .mt-dist .st-dikuasai { background: #75B596; }
@@ -1665,4 +1669,20 @@ body[data-hal="materi"] #materi #mt-detail .gr-ctrl .seg > button.aktif,
   object-fit: contain;
   align-self: center;
   pointer-events: none;
+}
+
+/* Status penguasaan: bedakan belum mulai dan data yang masih terbatas. */
+body[data-hal="materi"] #materi .flt-bar .flt-btn[data-st="belum"] .flt-dot {
+  box-sizing: border-box !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: 1.5px solid var(--c) !important;
+  background: transparent !important;
+}
+body[data-hal="materi"] #materi .flt-bar .flt-btn[data-st="data"] .flt-dot {
+  box-sizing: border-box !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: 0 !important;
+  background: var(--c) !important;
 }
