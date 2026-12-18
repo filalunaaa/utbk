@@ -460,3 +460,23 @@
 }
 
 /* Adapted from Unslop by Damir Sokolovsky, CC BY 4.0. */
+
+/* Remove the blue focus-within boxes from selected topic and subtopic rows. */
+#setup .pv-chip:focus-within,
+#setup .sb-chip:focus-within {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+#setup .pv-chip:focus-within::before,
+#setup .sb-chip:focus-within::before {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+/* Keep a visible, neutral indicator for keyboard navigation only. */
+#setup .pv-chip:has(input:focus-visible)::before,
+#setup .sb-chip:has(input:focus-visible)::before {
+  outline: 2px solid var(--practice-ink) !important;
+  outline-offset: 2px !important;
+}
