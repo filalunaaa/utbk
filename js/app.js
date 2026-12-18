@@ -5915,7 +5915,6 @@ function renderBeranda() {
   const d = Penyimpanan.ambil();
   renderHeader();
   const kh = $('kartu-hitung');
-  kh.classList.add('hero');
   const jd = jadwalBerikutnya();
   const hari = hariKeUjian(jd.mulai);
   const tanggalMulai = new Date(jd.mulai + 'T00:00:00');
@@ -5927,14 +5926,13 @@ function renderBeranda() {
   const keteranganProgres = hari > 0
     ? `${Math.ceil(hari / 7)} minggu menuju hari ujian`
     : 'Pelaksanaan UTBK sudah dimulai';
-  const countdownHead = `<div class="countdown-top"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Menuju UTBK</span></div>`;
-  const countdownProgress = `<div class="countdown-progress-wrap"><div class="countdown-progress-track" role="progressbar" aria-label="Progres menuju UTBK" aria-valuenow="${progressPersen}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${progressPersen}% dari periode satu tahun menuju UTBK-SNBT ${jd.tahun}"><div class="countdown-progress-fill" style="width:${progressPersen}%"></div></div><span class="countdown-progress-caption">${keteranganProgres}</span></div>`;
-  const countdownDate = `<div class="countdown-date"><span class="countdown-date-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M16 2.75v3.5M8 2.75v3.5M3.5 9.5h17"/></svg></span><span class="countdown-date-copy"><span class="countdown-date-label">Jadwal pelaksanaan</span><strong>${esc(rentangTgl(jd.mulai, jd.selesai))}</strong><span class="countdown-date-meta">UTBK-SNBT ${jd.tahun}</span></span></div>`;
-  if (hari > 0) {
-    kh.innerHTML = `${countdownHead}<div class="countdown-content"><div class="countdown-left"><div class="countdown-main"><div class="hero-hari">${hari}</div><span class="countdown-unit">hari lagi</span></div>${countdownProgress}</div>${countdownDate}</div>`;
-  } else {
-    kh.innerHTML = `${countdownHead}<div class="countdown-content is-ongoing"><div class="countdown-left"><div class="countdown-main"><h2 class="countdown-live-title">UTBK sedang berlangsung</h2></div>${countdownProgress}</div>${countdownDate}</div>`;
-  }
+  const countdownHead = `<div class="countdown-mini-head"><span class="countdown-mini-label">Menuju UTBK</span><span class="countdown-mini-year">UTBK-SNBT ${jd.tahun}</span></div>`;
+  const countdownProgress = `<div class="countdown-mini-progress"><div class="countdown-mini-track" role="progressbar" aria-label="Progres menuju UTBK" aria-valuenow="${progressPersen}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${progressPersen}% dari periode satu tahun menuju UTBK-SNBT ${jd.tahun}"><div class="countdown-mini-fill" style="width:${progressPersen}%"></div></div><span class="countdown-mini-caption">${keteranganProgres}</span></div>`;
+  const countdownDate = `<div class="countdown-mini-date"><span class="countdown-mini-calendar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M16 2.75v3.5M8 2.75v3.5M3.5 9.5h17"/></svg></span><span class="countdown-mini-date-copy"><span>Jadwal pelaksanaan</span><strong>${esc(rentangTgl(jd.mulai, jd.selesai))}</strong></span></div>`;
+  const countdownMain = hari > 0
+    ? `<div class="countdown-mini-main"><div class="countdown-mini-days"><strong>${hari}</strong><span>hari lagi</span></div>${countdownDate}</div>`
+    : `<div class="countdown-mini-main is-ongoing"><div class="countdown-mini-live">UTBK sedang berlangsung</div>${countdownDate}</div>`;
+  kh.innerHTML = `${countdownHead}${countdownMain}${countdownProgress}`;
 
   const ik = (path) => `<span class="sum-ik"><svg viewBox="0 0 24 24">${path}</svg></span>`;
   const kartu = (path, angka, label) => `<button type="button" class="sum-card" aria-label="${label}: ${angka}. Buka statistik lengkap">${ik(path)}<b>${angka}</b><span>${label}</span></button>`;
@@ -5984,6 +5982,12 @@ window.addEventListener('resize', () => { clearTimeout(_rsz); _rsz = setTimeout(
 $('kartu-ringkasan').addEventListener('click', () => renderStatistik());
 $('kartu-hitung').addEventListener('click', () => {
   openCountdown();
+});
+$('kartu-hitung').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openCountdown();
+  }
 });
 $('btn-tutup-hitung').addEventListener('click', closeCountdown);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCountdown(); });
