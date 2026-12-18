@@ -1,0 +1,1151 @@
+/*
+ * Latihan workspace — layout follows the Pytago dashboard and Materi explorer.
+ * Layout: filter toolbar, topic navigator, session detail panel.
+ * Existing form IDs and application logic remain owned by app.js.
+ */
+:root {
+  --practice-canvas: var(--dash-canvas, #F9F8F6);
+  --practice-dot: var(--dash-dot, #E5E4E0);
+  --practice-surface: var(--dash-surface, #FFFFFF);
+  --practice-stone: var(--dash-stone, #F2F0EC);
+  --practice-line: var(--dash-line, #EAE7E1);
+  --practice-ink: var(--dash-ink, #141413);
+  --practice-muted: var(--dash-muted, #6E6D68);
+  --practice-accent: var(--dash-accent, #3B556E);
+}
+
+body[data-hal="setup"] {
+  background-color: var(--practice-canvas) !important;
+  background-image: radial-gradient(var(--practice-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--practice-ink) !important;
+}
+body[data-hal="setup"] main.container { background: transparent !important; }
+body[data-hal="setup"] .bottomnav {
+  background: var(--practice-surface) !important;
+  border-color: var(--practice-line) !important;
+}
+body[data-hal="setup"] .bottomnav .nav-link.nl.aktif {
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--practice-stone) !important;
+  color: var(--practice-ink) !important;
+  box-shadow: none !important;
+}
+body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
+  color: var(--practice-accent) !important;
+  stroke: var(--practice-accent) !important;
+}
+
+#setup,
+#setup * {
+  box-sizing: border-box;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+#setup {
+  width: 100%;
+  max-width: 1260px !important;
+  margin: 0 auto;
+  padding: 4px 0 34px;
+  color: var(--practice-ink);
+}
+
+/* Page heading uses the same title and divider rhythm as Jelajahi Materi. */
+#setup > .setup-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  margin: 0 0 22px !important;
+  padding: 0 0 18px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--practice-line) !important;
+}
+#setup .setup-head > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#setup .setup-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  color: var(--practice-ink) !important;
+  font: 600 clamp(1.8rem, 2.8vw, 2.2rem)/1.14 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: -.035em !important;
+}
+#setup .setup-head h2 .ikon-judul-halaman {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  margin: 0 !important;
+  fill: none;
+  stroke: var(--practice-accent);
+  stroke-width: 1.8;
+}
+#setup .setup-head p {
+  max-width: 690px;
+  margin: 6px 0 0 !important;
+  color: var(--practice-muted) !important;
+  font: 400 .82rem/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+
+/* Filter toolbar: one coherent surface, like Materi's mt-alat panel. */
+#setup .setup-alat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px 28px;
+  margin: 0 0 20px !important;
+  padding: 21px 22px !important;
+  border: 1px solid var(--practice-line) !important;
+  border-radius: 22px !important;
+  background: var(--practice-stone) !important;
+  color: var(--practice-ink) !important;
+  box-shadow: none !important;
+}
+/* Filter group labels and segmented controls reuse Jelajahi Materi's
+   existing flt-grup / flt-label / seg pattern. */
+#setup .flt-grup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+#setup .flt-label {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  color: var(--practice-muted) !important;
+  font: 500 12px/1.25 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#setup #pilih-sumber,
+#setup #pilih-mapel {
+  width: 100%;
+  min-width: 0;
+}
+/* Match Materi's fitted segmented control: a stone rail, no gutters,
+   and a single selected segment that fills its cell edge to edge. */
+#setup .flt-grup .seg {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--practice-stone) !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+#setup .flt-grup .seg .chip {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  margin: 0 !important;
+}
+#setup .flt-grup .seg .chip input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#setup .flt-grup .seg .chip > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0;
+  min-height: 35px !important;
+  width: auto;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--practice-muted) !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+#setup .flt-grup .seg .chip:hover input:not(:checked) + span {
+  background: color-mix(in srgb, var(--practice-ink) 5%, transparent) !important;
+  color: var(--practice-ink) !important;
+}
+#setup .flt-grup .seg .chip input:checked + span {
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--practice-ink) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+#setup .flt-grup .seg .chip input:focus-visible + span {
+  outline: 2px solid var(--practice-accent) !important;
+  outline-offset: 2px !important;
+}
+#setup .flt-grup .seg .chip:has(input:disabled) {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#setup #pilih-mapel .mapel-label {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit !important;
+  font: inherit;
+  box-shadow: none;
+}
+
+/* Mode selection inside Cara berlatih retains its existing compact control. */
+#setup .pilihan.seg-r {
+  display: flex !important;
+  align-items: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 8px 20px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--practice-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#setup .pilihan.seg-r .chip {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+}
+#setup .pilihan.seg-r .chip input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#setup .pilihan.seg-r .chip > span {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px !important;
+  padding: 6px 1px 7px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--practice-muted) !important;
+  font: 400 13px/20px "Fredoka", system-ui, sans-serif !important;
+  text-align: center;
+  white-space: normal;
+  box-shadow: none !important;
+  transition: border-color 140ms ease, color 140ms ease !important;
+}
+#setup .pilihan.seg-r .chip input:checked + span {
+  border-bottom-color: var(--practice-ink) !important;
+  background: transparent !important;
+  color: var(--practice-ink) !important;
+  font-weight: 600 !important;
+}
+#setup .pilihan.seg-r .chip input:focus-visible + span {
+  outline: 2px solid var(--practice-accent) !important;
+  outline-offset: 2px !important;
+}
+#setup .pilihan.seg-r .chip:has(input:disabled) {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#setup #pilih-mapel { gap: 0 !important; }
+#setup #pilih-mapel .chip > span {
+  min-height: 35px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+#setup #pilih-mapel .mapel-label { color: inherit !important; }
+#setup .seg-ket { display: none !important; }
+
+/* Personal folders stay a real dropdown, not a pill or a second visual system. */
+#setup .fcombo {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+}
+#setup .fcombo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--practice-line);
+  border-radius: 8px;
+  background: var(--practice-surface);
+  color: var(--practice-ink);
+  font: 500 12px/1.25 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#setup .fcombo-btn:hover { background: var(--practice-stone); }
+#setup .fcombo-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+#setup .fcombo-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: min(320px, calc(100vw - 40px));
+  padding: 10px;
+  border: 1px solid var(--practice-line);
+  border-radius: 12px;
+  background: var(--practice-surface);
+  box-shadow: 0 8px 24px rgba(20,20,19,.08);
+}
+#setup .fcombo-pop .input {
+  min-height: 38px;
+  margin-bottom: 8px;
+  border: 1px solid var(--practice-line);
+  border-radius: 8px;
+  background: var(--practice-surface);
+  color: var(--practice-ink);
+  font: 400 13px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#setup .fcombo-list {
+  display: grid;
+  gap: 2px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+#setup .fcombo-list button {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--practice-ink);
+  font: 400 13px/1.3 "Fredoka", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+#setup .fcombo-list button:hover,
+#setup .fcombo-list button[aria-selected="true"] {
+  background: var(--practice-stone);
+}
+#setup .sub-info {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+}
+#setup .sub-info:not([hidden]) {
+  padding: 10px 12px;
+  border-left: 2px solid var(--practice-accent);
+  background: var(--practice-canvas);
+  color: var(--practice-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+
+/* Workspace borrows Materi's navigator/detail split and Beranda's 7:5 rhythm. */
+#setup .setup-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+  align-items: start;
+  gap: 20px;
+}
+#setup .setup-nav,
+#setup .setup-detail-card {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 21px 22px !important;
+  border: 1px solid var(--practice-line) !important;
+  border-radius: 22px !important;
+  background: var(--practice-surface) !important;
+  color: var(--practice-ink) !important;
+  box-shadow: 0 1px 2px rgba(20,20,19,.025) !important;
+}
+#setup .setup-nav {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#setup .setup-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#setup .setup-detail-card { width: 100%; }
+
+/* Topic navigator header and search row. */
+#setup .setup-nav-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 15px;
+}
+#setup .setup-nav-head h3,
+#setup .setup-detail-head h3 {
+  margin: 0 !important;
+  color: var(--practice-ink) !important;
+  font: 600 18px/1.25 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: -.01em !important;
+}
+#setup .setup-nav-head p,
+#setup .setup-detail-head p {
+  margin: 4px 0 0 !important;
+  color: var(--practice-muted) !important;
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+#setup .tp-hitung {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--practice-muted);
+  font: 400 11px/1.3 "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+#setup .setup-topic-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 13px;
+}
+#setup .tp-aksi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+#setup .tp-link {
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--practice-accent);
+  font: 500 12px/1.3 "Fredoka", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+#setup .tp-link:hover {
+  color: var(--practice-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#setup .tp-link:focus-visible,
+#setup .sb-toggle:focus-visible {
+  outline: 2px solid var(--practice-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+#setup .tp-cari {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--practice-line) !important;
+  border-radius: 8px !important;
+  outline: 0;
+  background: var(--practice-surface) !important;
+  color: var(--practice-ink) !important;
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#setup .tp-cari::placeholder { color: var(--practice-muted); opacity: .85; }
+#setup .tp-cari:focus {
+  border-color: var(--practice-accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--practice-accent) 14%, transparent);
+  outline-offset: 1px;
+  box-shadow: none !important;
+}
+#setup .tp-wadah { min-width: 0; }
+#setup .tp-wadah.luas { max-height: 480px; overflow: auto; }
+#setup #pilih-topik {
+  display: block;
+  min-width: 0;
+}
+#setup #tp-nihil {
+  margin: 7px 0 0 !important;
+  color: var(--practice-muted);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#setup .tp-toggle {
+  display: block;
+  margin-top: 8px;
+}
+
+/* Topic groups read like a real tree, not a pile of choice cards. */
+#setup .pv-grup {
+  min-width: 0;
+  padding: 12px 0 5px;
+  border: 0;
+  border-top: 1px solid var(--practice-line);
+  border-radius: 0;
+  background: transparent;
+}
+#setup .pv-grup:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+#setup .pv-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  margin: 0 0 7px;
+}
+#setup .pv-judul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--practice-ink);
+  font: 600 14px/1.35 "Fredoka", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+#setup .pv-judul:hover { color: var(--practice-accent); }
+#setup .pv-panah {
+  display: inline-block;
+  flex: 0 0 12px;
+  width: 12px;
+  color: var(--practice-muted);
+  font-size: 15px;
+  line-height: 1;
+}
+#setup .pv-dot { display: none !important; }
+#setup .pv-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 1px 5px;
+  border: 1px solid var(--practice-line);
+  border-radius: 4px;
+  background: var(--practice-canvas);
+  color: var(--practice-muted);
+  font: 500 10px/1.2 "Fredoka", system-ui, sans-serif;
+}
+#setup .pv-jml {
+  grid-column: 1;
+  margin-left: 20px;
+  color: var(--practice-muted);
+  font: 400 10px/1.3 "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+#setup .pv-aksi {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#setup .pv-aksi .tp-link {
+  min-height: 24px;
+  font-size: 11px;
+}
+#setup .pv-isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 7px 0 0 20px;
+  padding-left: 12px;
+  border-left: 1px solid var(--practice-line);
+}
+#setup .tp-blok {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  padding: 2px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--practice-line) 70%, transparent);
+}
+#setup .tp-blok:last-child { border-bottom: 0; }
+#setup .pv-chip,
+#setup .sb-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 5px 7px;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--practice-ink);
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+#setup .pv-chip:hover,
+#setup .sb-chip:hover { background: var(--practice-stone) !important; }
+#setup .pv-chip input,
+#setup .sb-chip input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#setup .pv-chip::before,
+#setup .sb-chip::before {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #B8B7B1;
+  border-radius: 4px;
+  background: var(--practice-surface);
+}
+#setup .pv-chip:has(input:checked)::before,
+#setup .sb-chip:has(input:checked)::before {
+  border-color: var(--practice-ink);
+  background-color: var(--practice-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.8 5.2l2.2 2.2 4.2-4.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 10px;
+}
+#setup .pv-chip:focus-within::before,
+#setup .sb-chip:focus-within::before {
+  outline: 2px solid var(--practice-accent);
+  outline-offset: 2px;
+}
+#setup .pv-chip > span,
+#setup .sb-chip > span {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+#setup .pv-chip em,
+#setup .sb-chip em {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--practice-muted);
+  font: 400 10px/1.2 "IBM Plex Mono", monospace;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#setup .tp-blok.nol .pv-chip > span,
+#setup .tp-blok.nol .pv-chip em,
+#setup .sb-chip.nol > span,
+#setup .sb-chip.nol em { color: #92918B !important; }
+#setup .sb-toggle {
+  justify-self: start;
+  min-height: 24px;
+  margin: 0 0 2px 24px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--practice-accent);
+  font: 400 11px/1.3 "Fredoka", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+#setup .sb-toggle:hover {
+  color: var(--practice-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#setup .sb-isi {
+  display: grid;
+  gap: 1px;
+  margin: 3px 0 4px 24px;
+  padding-left: 8px;
+  border-left: 1px solid var(--practice-line);
+}
+#setup .sb-chip { min-height: 30px; padding: 3px 6px; }
+
+/* Session details share one continuous panel instead of separate form cards. */
+#setup .setup-detail-head {
+  margin: 0 0 16px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--practice-line);
+}
+#setup .setup-control-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px 16px;
+}
+#setup .setup-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+#setup .setup-field .pilihan.seg-r { width: fit-content; }
+#setup .setup-field .input,
+#setup #pilih-jumlah {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--practice-line) !important;
+  border-radius: 8px !important;
+  background: var(--practice-surface) !important;
+  color: var(--practice-ink) !important;
+  font: 400 13px/1.35 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#setup .setup-field .input:focus,
+#setup #pilih-jumlah:focus {
+  border-color: var(--practice-accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--practice-accent) 14%, transparent);
+  outline-offset: 1px;
+}
+#setup #blok-waktu:not([hidden]) {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+  margin-top: 2px;
+}
+#setup #blok-waktu .label { margin: 0 !important; }
+#setup .setup-count-control {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--practice-line);
+}
+#setup .setup-count-control > label {
+  color: var(--practice-muted) !important;
+  font: 500 12px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#setup .setup-count-control p {
+  margin: 0 !important;
+  color: var(--practice-muted);
+  font: 400 11px/1.45 "Fredoka", system-ui, sans-serif;
+}
+
+/* Summary is integrated into the same panel, as the secondary column on Beranda. */
+#setup .setup-summary {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--practice-line);
+}
+#setup .setup-summary-head {
+  margin: 0 0 8px;
+}
+#setup .setup-summary-head h3 {
+  margin: 0 !important;
+  color: var(--practice-ink) !important;
+  font: 600 16px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#setup .setup-summary-head p {
+  margin: 3px 0 0 !important;
+  color: var(--practice-muted) !important;
+  font: 400 11px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#setup #ringkas-sesi {
+  color: var(--practice-ink);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#setup #ringkas-sesi .ringkas-baris {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--practice-line);
+  font: 400 11px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#setup #ringkas-sesi .ringkas-baris > span {
+  flex: 0 1 auto;
+  color: var(--practice-muted);
+  text-align: left;
+}
+#setup #ringkas-sesi .ringkas-baris > b {
+  max-width: 64%;
+  color: var(--practice-ink);
+  font: 500 11px/1.4 "Fredoka", system-ui, sans-serif;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#setup #ringkas-sesi .ringkas-baris:nth-child(4) {
+  margin: 7px 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--practice-line);
+  background: transparent;
+}
+#setup #ringkas-sesi .ringkas-baris:nth-child(4) > b {
+  font-size: 16px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+#setup #ringkas-sesi .ringkas-baris-topik { display: block; }
+#setup #ringkas-sesi .ringkas-baris-topik > span {
+  display: block;
+  margin: 0 0 6px;
+}
+#setup .ringkas-topik-daftar {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#setup .ringkas-topik-item { min-width: 0; }
+#setup .ringkas-topik-item strong {
+  display: block;
+  color: var(--practice-ink);
+  font: 500 11px/1.35 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#setup .ringkas-topik-item > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--practice-muted);
+  font: 400 10px/1.4 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#setup .ringkas-topik-detail > summary {
+  display: block;
+  color: var(--practice-ink);
+  cursor: pointer;
+  list-style: none;
+}
+#setup .ringkas-topik-detail > summary::-webkit-details-marker { display: none; }
+#setup .ringkas-topik-pratinjau {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+#setup .ringkas-topik-pratinjau-item { display: block; min-width: 0; }
+#setup .ringkas-topik-pratinjau-item strong {
+  display: block;
+  color: var(--practice-ink);
+  font: 500 11px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#setup .ringkas-topik-pratinjau-item > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--practice-muted);
+  font: 400 10px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#setup .ringkas-topik-lihat,
+#setup .ringkas-topik-tutup {
+  display: inline-block;
+  margin-top: 7px;
+  color: var(--practice-accent);
+  font: 500 11px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#setup .ringkas-topik-tutup { display: none; }
+#setup .ringkas-topik-detail[open] .ringkas-topik-pratinjau,
+#setup .ringkas-topik-detail[open] .ringkas-topik-lihat { display: none; }
+#setup .ringkas-topik-detail[open] .ringkas-topik-tutup { display: inline-block; }
+#setup .ringkas-topik-daftar-lengkap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--practice-line);
+}
+#setup .ringkas-topik-kosong {
+  color: var(--practice-muted);
+  font: 400 11px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#setup #info-soal {
+  display: block !important;
+  margin: 12px 0 0 !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--practice-line);
+  color: var(--practice-muted) !important;
+  font: 400 11px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+#setup .setup-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+#setup .setup-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px !important;
+  font: 600 12px/1.2 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+#setup #btn-mulai {
+  border-color: var(--practice-ink) !important;
+  background: var(--practice-ink) !important;
+  color: #FFFFFF !important;
+}
+#setup #btn-mulai:hover:not(:disabled) {
+  border-color: #292826 !important;
+  background: #292826 !important;
+}
+#setup #btn-mulai:disabled { opacity: .45; cursor: not-allowed; }
+#setup #btn-kembali-menu {
+  border-color: var(--practice-line) !important;
+  background: var(--practice-surface) !important;
+  color: var(--practice-ink) !important;
+}
+#setup #btn-kembali-menu:hover { background: var(--practice-stone) !important; }
+
+/* The existing mobile Tryout shortcut stays available without becoming another card. */
+#setup .mobile-tryout-entry {
+  display: none;
+}
+
+/* Dark mode changes the surface ramp only; information layout stays identical. */
+:root[data-theme="dark"] body[data-hal="setup"] {
+  --practice-canvas: #0B1326;
+  --practice-dot: rgba(220,226,232,.09);
+  --practice-surface: #111B33;
+  --practice-stone: #17263A;
+  --practice-line: #314258;
+  --practice-ink: #E7EEF8;
+  --practice-muted: #AFC0D5;
+  --practice-accent: #B8CBE2;
+  background-color: var(--practice-canvas) !important;
+}
+:root[data-theme="dark"] #setup .flt-grup .seg {
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--practice-stone) !important;
+}
+:root[data-theme="dark"] #setup .flt-grup .seg .chip input:checked + span {
+  background: #E7EEF8 !important;
+  color: #17263A !important;
+}
+:root[data-theme="dark"] #setup .flt-grup .seg .chip:hover input:not(:checked) + span {
+  background: color-mix(in srgb, var(--practice-ink) 8%, transparent) !important;
+  color: var(--practice-ink) !important;
+}
+:root[data-theme="dark"] #setup .setup-alat {
+  border-color: var(--practice-line) !important;
+  background: var(--practice-stone) !important;
+  color: var(--practice-ink) !important;
+}
+:root[data-theme="dark"] #setup .setup-nav,
+:root[data-theme="dark"] #setup .setup-detail-card {
+  border-color: var(--practice-line) !important;
+  background: var(--practice-surface) !important;
+  color: var(--practice-ink) !important;
+}
+:root[data-theme="dark"] #setup .pv-chip::before,
+:root[data-theme="dark"] #setup .sb-chip::before {
+  border-color: #718096;
+  background: var(--practice-surface);
+}
+:root[data-theme="dark"] #setup .pv-chip:has(input:checked)::before,
+:root[data-theme="dark"] #setup .sb-chip:has(input:checked)::before {
+  border-color: var(--practice-ink);
+  background-color: var(--practice-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.8 5.2l2.2 2.2 4.2-4.6' fill='none' stroke='%230B1326' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] #setup .pv-chip:hover,
+:root[data-theme="dark"] #setup .sb-chip:hover {
+  background: var(--practice-stone) !important;
+}
+:root[data-theme="dark"] #setup .fcombo-pop { box-shadow: 0 8px 24px rgba(0,0,0,.24); }
+
+/* Desktop keeps the topic tree and session detail side by side. Tablet stacks them. */
+@media (max-width: 1000px) {
+  #setup .setup-alat {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  #setup .flt-grup {
+    width: 100%;
+  }
+  #setup .flt-grup .seg {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 9px !important;
+  }
+  #setup .flt-grup .seg .chip,
+  #setup .flt-grup .seg .chip > span {
+    width: 100%;
+  }
+  #setup .flt-grup .seg .chip > span {
+    min-height: 40px !important;
+    padding: 6px 7px !important;
+    white-space: normal;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+  #setup .setup-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #setup .setup-nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  #setup .setup-detail { width: 100%; }
+  #setup .mobile-tryout-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -8px 0 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--practice-line);
+    color: var(--practice-ink);
+    text-decoration: none;
+  }
+  #setup .mobile-tryout-copy {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+  #setup .mobile-tryout-copy strong {
+    color: var(--practice-ink);
+    font: 500 13px/1.3 "Fredoka", system-ui, sans-serif;
+  }
+  #setup .mobile-tryout-copy small {
+    color: var(--practice-muted);
+    font: 400 11px/1.4 "Fredoka", system-ui, sans-serif;
+  }
+  #setup .mobile-tryout-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    color: var(--practice-accent);
+  }
+  #setup .mobile-tryout-icon svg,
+  #setup .mobile-tryout-arrow {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+}
+@media (max-width: 620px) {
+  #setup {
+    padding: 4px 0 24px;
+  }
+  #setup .setup-head {
+    align-items: flex-start !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 14px !important;
+  }
+  #setup .setup-head h2 { font-size: 26px !important; }
+  #setup .setup-head p { font-size: 13px !important; }
+  #setup .setup-alat {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 14px !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+  #setup .setup-nav,
+  #setup .setup-detail-card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+  #setup .setup-nav-head {
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  #setup .setup-topic-tools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  #setup .tp-aksi { justify-content: flex-start; }
+  #setup .pv-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  #setup .pv-jml {
+    grid-column: 1;
+    margin-left: 20px;
+  }
+  #setup .pv-aksi {
+    grid-column: 1;
+    grid-row: auto;
+    margin-left: 20px;
+  }
+  #setup .pv-isi { margin-left: 8px; }
+  #setup .setup-control-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #setup .setup-field .pilihan.seg-r { width: 100%; }
+  #setup .setup-count-control { padding-top: 14px; }
+  #setup .setup-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #setup #btn-kembali-menu { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #setup *,
+  #setup *::before,
+  #setup *::after {
+    transition: none !important;
+  }
+}
