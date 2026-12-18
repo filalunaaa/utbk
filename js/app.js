@@ -564,6 +564,7 @@ async function pastikanSoalBawaanUntukSetup() {
       if (info) {
         info.textContent = 'Soal bawaan belum berhasil dimuat dari server. Periksa koneksi lalu buka ulang Atur Sesi.';
         info.hidden = false;
+        info.style.display = '';
       }
       return false;
     } finally {
@@ -2172,6 +2173,7 @@ function hitungSoal() {
       : 'Belum ada soal yang cocok dengan filter. Ubah sumber, topik, atau kesulitan.');
   info.textContent = pesan;
   info.hidden = !pesan;
+  info.style.display = pesan ? '' : 'none';
   $('btn-mulai').disabled = n === 0;
   ringkasSesi();
 }
