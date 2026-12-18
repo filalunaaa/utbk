@@ -28,8 +28,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e404fd73fb934800d2548c25bfdbea191dac580f";
-const FRONTEND_BUILD = "materi-rumpun-top-border-removed-20261217-01";
+const FRONTEND_COMMIT = "__FRONTEND_COMMIT__";
+const FRONTEND_BUILD = "dashboard-quick-action-icons-20261218-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {

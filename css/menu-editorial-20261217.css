@@ -1381,3 +1381,67 @@ body .sidebar .side-profile-wrap .dash-gear:hover {
   }
 }
 
+/* Beranda — PNG illustration accents for the three primary study actions. */
+#menu #mulai-belajar .qa,
+#menu #mulai-belajar .qa:hover,
+#menu #mulai-belajar .qa:active,
+#menu #mulai-belajar .qa:focus,
+#menu #mulai-belajar .qa:focus-visible {
+  min-height: 112px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 10px 8px !important;
+}
+
+#menu #mulai-belajar .qa .qa-illustration {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  flex: 0 0 48px !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#menu #mulai-belajar .qa .qa-copy {
+  align-items: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+#menu #mulai-belajar .qa .qa-copy b,
+#menu #mulai-belajar .qa .qa-desc {
+  text-align: center !important;
+}
+
+@media (max-width: 600px) {
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active,
+  #menu #mulai-belajar .qa:focus,
+  #menu #mulai-belajar .qa:focus-visible {
+    min-height: 112px !important;
+    padding: 10px 7px !important;
+  }
+
+  #menu #mulai-belajar .qa .qa-illustration {
+    width: 44px !important;
+    height: 44px !important;
+    flex-basis: 44px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #menu #mulai-belajar .qa .qa-illustration {
+    width: 40px !important;
+    height: 40px !important;
+    flex-basis: 40px !important;
+  }
+}
