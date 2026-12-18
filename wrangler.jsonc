@@ -53,8 +53,7 @@
     "SUPABASE_ANON_KEY": "sb_publishable_8x2rSfCmbAWYr1oxE4I8vQ_hDVt928p",
     "NARO_ALLOWED_ORIGINS": "https://id.nalarine.workers.dev,http://localhost:8787,http://127.0.0.1:8787",
     "NARO_USER_DAILY_LIMIT": "10",
-    "NARO_GLOBAL_DAILY_LIMIT": "200",
-    "NARO_QUOTA_TEST_USER_IDS": ""
+    "NARO_GLOBAL_DAILY_LIMIT": "200"
   },
   "previews": {
     "vars": {
@@ -62,8 +61,7 @@
       "SUPABASE_ANON_KEY": "preview-disabled",
       "NARO_ALLOWED_ORIGINS": "https://preview-origin-disabled.invalid",
       "NARO_USER_DAILY_LIMIT": "1",
-      "NARO_GLOBAL_DAILY_LIMIT": "5",
-      "NARO_QUOTA_TEST_USER_IDS": ""
+      "NARO_GLOBAL_DAILY_LIMIT": "5"
     },
     "kv_namespaces": [
       {

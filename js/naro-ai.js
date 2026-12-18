@@ -1875,9 +1875,8 @@
   }
 
   function setContext(soal, mode, session) {
-    const isAdmin = typeof ADMIN !== "undefined" && ADMIN === true;
     const isPractice = mode === "latihan" && session && !session.paketTryoutId;
-    if (!isAdmin || !isPractice || !soal) {
+    if (!isPractice || !soal) {
       context = null;
       questionKey = "";
       sessionQuestionTrail = [];

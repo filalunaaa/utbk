@@ -8,7 +8,7 @@
 - NARO receives the last eight messages from the open conversation as context.
 - Users may add up to 20 short memory notes. Only notes explicitly written in the Memori NARO panel are passed to the AI as cross-conversation context.
 - Users can delete individual memory notes and delete entire conversations. Deleting a conversation cascades to its messages.
-- Admin-only tutor access remains unchanged; this does not open NARO to students.
+- NARO tutor is available to all signed-in users during regular practice. Conversation and memory rows remain isolated by `auth.uid()`; admin-only controls are separate.
 
 ## Tables
 

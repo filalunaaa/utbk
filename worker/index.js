@@ -10,6 +10,7 @@ import {
 } from "./naro-core.js";
 import { handleWhatsAppWebhook } from "./whatsapp.js";
 import { reserveNaroUsage } from "./naro-usage.js";
+import { resolveNaroTutorAccess } from "./naro-access.js";
 
 const API_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -226,12 +227,14 @@ async function naroTutor(request, env) {
       return naroJson({ error: "Sesi Pytago tidak valid atau sudah berakhir." }, 401, corsHeaders);
     }
     const user = await authResponse.json();
-    if (!user || !user.id) {
-      return naroJson({ error: "Identitas akun tidak dapat diverifikasi." }, 401, corsHeaders);
+    const identity = resolveNaroTutorAccess(user);
+    if (!identity.allowed) {
+      return naroJson({ error: identity.error }, identity.status, corsHeaders);
     }
 
-    // Tahap prototipe: hanya akun yang tercatat di admin_users yang boleh menguji model.
-    const adminUrl = env.SUPABASE_URL + "/rest/v1/admin_users?select=user_id&user_id=eq." + encodeURIComponent(user.id);
+    // Semua akun dengan sesi Supabase valid dapat memakai tutor NARO.
+    // Tabel admin hanya menentukan perlakuan kuota, bukan hak akses tutor.
+    const adminUrl = env.SUPABASE_URL + "/rest/v1/admin_users?select=user_id&user_id=eq." + encodeURIComponent(identity.userId);
     const adminResponse = await fetch(adminUrl, {
       headers: {
         "apikey": env.SUPABASE_ANON_KEY,
@@ -243,20 +246,11 @@ async function naroTutor(request, env) {
       return naroJson({ error: "Status akses NARO AI tidak dapat diverifikasi." }, 503, corsHeaders);
     }
     const adminRows = await adminResponse.json();
-    const isAdmin = Array.isArray(adminRows) && adminRows.length > 0;
-    const quotaTestUserIds = new Set(
-      String(env.NARO_QUOTA_TEST_USER_IDS || "")
-        .split(",")
-        .map((value) => value.trim())
-        .filter(Boolean)
-    );
-    const isQuotaTestUser = quotaTestUserIds.has(user.id);
-
-    // Fase 1: tetap tertutup untuk siswa umum. Hanya admin dan akun uji yang
-    // secara eksplisit dimasukkan ke NARO_QUOTA_TEST_USER_IDS yang dapat masuk.
-    if (!isAdmin && !isQuotaTestUser) {
-      return naroJson({ error: "NARO AI masih dalam tahap uji coba terbatas." }, 403, corsHeaders);
+    const access = resolveNaroTutorAccess(user, adminRows);
+    if (!access.allowed) {
+      return naroJson({ error: access.error }, access.status, corsHeaders);
     }
+    const isAdmin = access.isAdmin;
 
     const maxRequestChars = 2000000;
     const declaredLength = Number(request.headers.get("Content-Length") || 0);
@@ -278,7 +272,7 @@ async function naroTutor(request, env) {
     const context = sanitizeNaroTutorContext(body?.context);
     const mode = ["hint", "explain", "check"].includes(body?.mode) ? body.mode : "hint";
 
-    const reservation = await reserveNaroUsage(env, { userId: user.id, isAdmin });
+    const reservation = await reserveNaroUsage(env, { userId: access.userId, isAdmin: access.isAdmin });
     if (!reservation.allowed) {
       return naroJson(
         { error: reservation.error, usage: reservation.usage || null },
