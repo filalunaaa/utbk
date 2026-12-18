@@ -1849,7 +1849,7 @@ function renderPilihSumber() {
   const radio = (v, t, lbl) => `<label class="chip"><input type="radio" name="sumber" value="${esc(v)}" ${v === val ? 'checked' : ''}><span>${esc(lbl || t)}</span></label>`;
   const ikFolder = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
   const ikPanah = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  let html = `<div class="pilihan seg-r" role="radiogroup" aria-label="Sumber soal">${dasar.map(([v, t]) => radio(v, t)).join('')}</div>`;
+  let html = `<div class="seg" role="radiogroup" aria-label="Sumber soal">${dasar.map(([v, t]) => radio(v, t)).join('')}</div>`;
   if (fol.length) {
     html += `<div class="fcombo" id="fcombo">
         <button type="button" class="fcombo-btn" id="fcombo-btn" aria-haspopup="listbox" aria-expanded="false">${ikFolder}<span class="fc-teks">Semua folder</span>${ikPanah}</button>
