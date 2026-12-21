@@ -29,7 +29,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "__FRONTEND_COMMIT__";
+const FRONTEND_COMMIT = "78a1c1785e1c4eab4a34479589196cb22e361c60";
 const FRONTEND_BUILD = "koleksi-library-layout-20261221-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
