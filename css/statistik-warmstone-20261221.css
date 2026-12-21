@@ -1,0 +1,730 @@
+/*
+ * Statistik — learning analytics dashboard.
+ * Warm-stone surfaces and Fredoka typography match the current Pytago pages.
+ * Data calculations and interaction handlers remain in app.js.
+ */
+body[data-hal="statistik"] {
+  --stat-canvas: var(--dash-canvas, #F9F8F6);
+  --stat-dot: var(--dash-dot, #E5E4E0);
+  --stat-surface: var(--dash-surface, #FFFFFF);
+  --stat-stone: var(--dash-stone, #F2F0EC);
+  --stat-line: var(--dash-line, #EAE7E1);
+  --stat-ink: var(--dash-ink, #141413);
+  --stat-muted: var(--dash-muted, #6E6D68);
+  --stat-accent: var(--dash-accent, #3B556E);
+  background-color: var(--stat-canvas) !important;
+  background-image: radial-gradient(var(--stat-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--stat-ink) !important;
+}
+:root[data-theme="dark"] body[data-hal="statistik"] {
+  --stat-canvas:#0B1326;
+  --stat-dot:rgba(220,226,232,.09);
+  --stat-surface:#142237;
+  --stat-stone:#1D3048;
+  --stat-line:#314258;
+  --stat-ink:#E7EEF8;
+  --stat-muted:#AFC0D5;
+  --stat-accent:#AFC0D5;
+}
+body[data-hal="statistik"] main.container { background:transparent !important; }
+body[data-hal="statistik"] .sidebar,
+body[data-hal="statistik"] .bottomnav {
+  background:var(--stat-surface) !important;
+  border-color:var(--stat-line) !important;
+}
+body[data-hal="statistik"] .side-nav .nav-link.nl,
+body[data-hal="statistik"] .bottomnav .nav-link.nl {
+  border-radius:999px !important;
+  color:var(--stat-muted) !important;
+}
+body[data-hal="statistik"] .side-nav .nav-link.nl.aktif,
+body[data-hal="statistik"] .bottomnav .nav-link.nl.aktif {
+  background:var(--stat-stone) !important;
+  color:var(--stat-ink) !important;
+  box-shadow:none !important;
+}
+body[data-hal="statistik"] .side-nav .nav-link.nl.aktif svg,
+body[data-hal="statistik"] .bottomnav .nav-link.nl.aktif svg {
+  color:var(--stat-accent) !important;
+  stroke:var(--stat-accent) !important;
+}
+body[data-hal="statistik"] .topbar {
+  background:var(--stat-surface) !important;
+  color:var(--stat-ink) !important;
+  border-bottom:1px solid var(--stat-line);
+  box-shadow:none !important;
+}
+body[data-hal="statistik"] .mobile-page-name { color:var(--stat-ink) !important; }
+body[data-hal="statistik"] .mobile-menu-toggle {
+  background:transparent !important;
+  color:var(--stat-ink) !important;
+}
+
+#statistik,
+#statistik * {
+  box-sizing:border-box;
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif !important;
+}
+#statistik {
+  width:100%;
+  max-width:1260px;
+  margin:0 auto;
+  padding:4px 0 38px;
+  color:var(--stat-ink);
+}
+#statistik .stat-page-head {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin:0 0 20px;
+  padding:0 0 18px;
+  border-bottom:1px solid var(--stat-line);
+}
+#statistik .stat-page-title {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+#statistik .stat-page-icon {
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  fill:none;
+  stroke:var(--stat-accent);
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#statistik .stat-page-title h1 {
+  margin:0;
+  color:var(--stat-ink);
+  font:600 clamp(26px,2.5vw,32px)/1.16 "Fredoka",system-ui,sans-serif !important;
+  letter-spacing:-.025em;
+}
+#statistik .stat-page-title p {
+  max-width:720px;
+  margin:6px 0 0;
+  color:var(--stat-muted);
+  font:400 14px/1.5 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .stat-koleksi-link {
+  display:none;
+}
+#statistik .perangkat-android .stat-koleksi-link,
+.perangkat-android #statistik .stat-koleksi-link {
+  display:flex !important;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  margin:0 !important;
+  padding:7px 10px !important;
+  border:1px solid var(--stat-line) !important;
+  border-radius:8px !important;
+  background:var(--stat-surface) !important;
+  color:var(--stat-ink) !important;
+  font:500 12px/1.3 "Fredoka",system-ui,sans-serif !important;
+  text-decoration:none;
+}
+#statistik .stat-koleksi-link svg {
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+}
+
+#statistik .stat-content {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  min-width:0;
+}
+#statistik .stat-overview {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:0 !important;
+  margin:0 0 2px !important;
+  overflow:hidden;
+  border:1px solid var(--stat-line) !important;
+  border-radius:13px !important;
+  background:var(--stat-surface) !important;
+}
+#statistik .stat-overview .stat-tile {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  min-width:0;
+  min-height:88px;
+  padding:14px 17px !important;
+  border:0 !important;
+  border-right:1px solid var(--stat-line) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#statistik .stat-overview .stat-tile:last-child { border-right:0 !important; }
+#statistik .stat-overview .stat-tile span {
+  color:var(--stat-muted) !important;
+  font:400 11px/1.35 "Fredoka",system-ui,sans-serif !important;
+  letter-spacing:0;
+  text-transform:none;
+}
+#statistik .stat-overview .stat-tile strong {
+  color:var(--stat-ink);
+  font:600 25px/1.12 "Fredoka",system-ui,sans-serif !important;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.025em;
+}
+#statistik .stat-overview .stat-value-benar { color:#34775B !important; }
+#statistik .stat-overview .stat-value-salah { color:#A45A50 !important; }
+
+#statistik .stat-section {
+  min-width:0;
+  padding:20px 22px;
+  border:1px solid var(--stat-line);
+  border-radius:15px;
+  background:var(--stat-surface);
+  color:var(--stat-ink);
+  box-shadow:0 1px 2px rgba(20,20,19,.025);
+}
+#statistik .stat-section-head {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin:0 0 13px;
+  padding:0 0 12px;
+  border-bottom:1px solid var(--stat-line);
+}
+#statistik .stat-section-head h2 {
+  margin:0;
+  color:var(--stat-ink);
+  font:600 17px/1.3 "Fredoka",system-ui,sans-serif !important;
+  letter-spacing:-.01em;
+}
+#statistik .stat-section-head p {
+  max-width:680px;
+  margin:4px 0 0;
+  color:var(--stat-muted);
+  font:400 12px/1.45 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .stat-section .label {
+  margin:0;
+  color:var(--stat-ink);
+  font:500 13px/1.4 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .stat-section .muted,
+#statistik .stat-empty-copy {
+  color:var(--stat-muted) !important;
+  font:400 12px/1.5 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .stat-empty-copy { margin:10px 0 2px; }
+
+#statistik .kem-ringkas {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0 0 12px;
+}
+#statistik .kem-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:32px;
+  padding:6px 10px !important;
+  border:1px solid var(--stat-line) !important;
+  border-radius:7px !important;
+  background:var(--stat-surface) !important;
+  color:var(--stat-muted) !important;
+  font:400 11px/1.25 "Fredoka",system-ui,sans-serif !important;
+  box-shadow:none !important;
+  cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease;
+}
+#statistik .kem-chip b {
+  color:inherit;
+  font:500 10px/1 "IBM Plex Mono",monospace !important;
+}
+#statistik .kem-chip:hover:not([aria-pressed="true"]) {
+  border-color:var(--stat-muted) !important;
+  background:var(--stat-stone) !important;
+  color:var(--stat-ink) !important;
+}
+#statistik .kem-chip[aria-pressed="true"] {
+  border-color:var(--stat-ink) !important;
+  background:var(--stat-ink) !important;
+  color:var(--stat-surface) !important;
+}
+#statistik .kem-wrap {
+  overflow-x:auto;
+  border:0;
+  border-top:1px solid var(--stat-line);
+  border-bottom:1px solid var(--stat-line);
+  border-radius:0;
+  -webkit-overflow-scrolling:touch;
+}
+#statistik table.kem-tabel {
+  width:100%;
+  min-width:560px;
+  border-collapse:collapse;
+  color:var(--stat-ink);
+  font:400 12px/1.4 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .kem-tabel th {
+  padding:9px 10px;
+  border-bottom:1px solid var(--stat-line);
+  color:var(--stat-muted);
+  font:500 10px/1.3 "Fredoka",system-ui,sans-serif !important;
+  text-align:left;
+  letter-spacing:.025em;
+}
+#statistik .kem-tabel td {
+  padding:10px;
+  border-bottom:1px solid var(--stat-line);
+  color:var(--stat-ink);
+  font:400 12px/1.4 "Fredoka",system-ui,sans-serif !important;
+  vertical-align:middle;
+}
+#statistik .kem-tabel tr:last-child td { border-bottom:0; }
+#statistik .kem-tabel td small {
+  display:block;
+  margin-top:3px;
+  color:var(--stat-muted);
+  font:400 10px/1.35 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .kem-tabel .kem-nama { color:var(--stat-ink);font-weight:500; }
+#statistik .kem-tabel .kem-pct {
+  color:var(--stat-ink);
+  font:500 12px/1.2 "IBM Plex Mono",monospace !important;
+  font-variant-numeric:tabular-nums;
+}
+#statistik .kem-tabel .kem-bar {
+  height:5px;
+  min-width:76px;
+  margin-top:6px;
+  border-radius:99px;
+  background:var(--stat-stone);
+}
+#statistik .kem-tabel .kem-bar i { border-radius:99px;background:var(--stat-accent); }
+#statistik .kem-tabel .kem-bar i.st-perlu { background:#A56B25; }
+#statistik .kem-tabel .kem-bar i.st-sedang { background:var(--stat-accent); }
+#statistik .kem-tabel .kem-bar i.st-dikuasai { background:#34775B; }
+#statistik .kem-tabel .kem-bar i.st-data { background:#7B8C99; }
+#statistik .kem-tabel .mt-badge {
+  display:inline !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font:500 11px/1.3 "Fredoka",system-ui,sans-serif !important;
+  white-space:normal;
+}
+#statistik .kem-tabel .mt-badge.st-perlu { color:#8E5D21 !important; }
+#statistik .kem-tabel .mt-badge.st-sedang { color:var(--stat-accent) !important; }
+#statistik .kem-tabel .mt-badge.st-dikuasai { color:#2D6B50 !important; }
+#statistik .kem-tabel .mt-badge.st-data { color:var(--stat-muted) !important; }
+#statistik .kem-tabel .kem-aksi { text-align:right; }
+#statistik .kem-tabel .kem-latih-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  min-width:32px;
+  height:32px;
+  min-height:32px;
+  padding:0;
+  border:1px solid var(--stat-line) !important;
+  border-radius:7px !important;
+  background:transparent !important;
+  color:var(--stat-muted) !important;
+}
+#statistik .kem-tabel .kem-latih-btn:hover {
+  border-color:var(--stat-ink) !important;
+  background:var(--stat-stone) !important;
+  color:var(--stat-ink) !important;
+}
+#statistik .kem-tabel .kem-latih-btn svg { width:15px;height:15px; }
+#statistik .kem-foot {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  margin-top:12px;
+  color:var(--stat-muted);
+  font:400 11px/1.4 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .kem-foot .btn,
+#statistik .kem-foot .tp-link {
+  min-height:32px;
+  padding:6px 10px;
+  border:1px solid var(--stat-line);
+  border-radius:7px;
+  background:transparent;
+  color:var(--stat-ink);
+  font:500 11px/1.25 "Fredoka",system-ui,sans-serif !important;
+}
+
+#statistik .sx-ringkas {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;
+  margin:0 0 13px;
+  border-top:1px solid var(--stat-line);
+  border-bottom:1px solid var(--stat-line);
+  background:transparent;
+}
+#statistik .sx-ringkas>div {
+  min-width:0;
+  padding:9px 13px;
+  border:0;
+  border-right:1px solid var(--stat-line);
+  border-radius:0;
+  background:transparent;
+}
+#statistik .sx-ringkas>div:last-child { border-right:0; }
+#statistik .sx-ringkas small {
+  display:block;
+  color:var(--stat-muted);
+  font:400 10px/1.3 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .sx-ringkas b {
+  display:block;
+  margin-top:3px;
+  color:var(--stat-ink);
+  font:600 19px/1.2 "Fredoka",system-ui,sans-serif !important;
+  font-variant-numeric:tabular-nums;
+}
+#statistik .sx-filter {
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:6px;
+  margin:0 0 11px;
+  padding:0 0 4px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+#statistik .sx-f,
+#statistik .sx-urut {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:31px;
+  padding:5px 9px;
+  border:1px solid var(--stat-line) !important;
+  border-radius:7px !important;
+  background:var(--stat-surface) !important;
+  color:var(--stat-muted) !important;
+  font:400 11px/1.25 "Fredoka",system-ui,sans-serif !important;
+  cursor:pointer;
+}
+#statistik .sx-f:hover,
+#statistik .sx-urut:hover { background:var(--stat-stone) !important;color:var(--stat-ink) !important; }
+#statistik .sx-f.on {
+  border-color:var(--stat-ink) !important;
+  background:var(--stat-ink) !important;
+  color:var(--stat-surface) !important;
+  font-weight:500 !important;
+}
+#statistik .sx-urut { margin-left:auto;gap:5px; }
+#statistik .sx-urut svg { width:13px;height:13px; }
+#statistik #rs-daftar { display:grid;gap:7px;min-width:0; }
+#statistik .sx-hari {
+  margin:10px 0 1px;
+  color:var(--stat-muted);
+  font:500 11px/1.3 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .sx-kartu {
+  all:unset;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:11px 12px;
+  border:1px solid var(--stat-line);
+  border-radius:9px;
+  background:var(--stat-surface);
+  color:var(--stat-ink);
+  cursor:pointer;
+  font:400 12px/1.4 "Fredoka",system-ui,sans-serif !important;
+  text-align:left;
+  transition:border-color 130ms ease,background-color 130ms ease;
+}
+#statistik .sx-kartu::before { content:none !important;display:none !important; }
+#statistik .sx-kartu:hover,
+#statistik .sx-kartu:focus-visible {
+  border-color:var(--stat-muted);
+  background:var(--stat-stone);
+  box-shadow:none !important;
+}
+#statistik .sx-ring { flex:0 0 48px;width:48px;height:48px; }
+#statistik .sx-ring svg { width:48px;height:48px; }
+#statistik .sx-ring b { color:var(--stat-ink);font:500 11px/1 "IBM Plex Mono",monospace !important; }
+#statistik .sx-tengah { display:flex;flex:1 1 auto;flex-direction:column;gap:3px;min-width:0; }
+#statistik .sx-atas { display:flex;align-items:center;gap:10px;color:var(--stat-ink);font:500 12px/1.3 "Fredoka",system-ui,sans-serif !important; }
+#statistik .sx-atas span:last-child { color:var(--stat-muted);font:400 10px/1.3 "IBM Plex Mono",monospace !important; }
+#statistik .sx-meta { color:var(--stat-muted);font:400 10px/1.35 "Fredoka",system-ui,sans-serif !important; }
+#statistik .sx-tags { display:flex;flex-wrap:wrap;gap:5px; }
+#statistik .sx-tag {
+  color:var(--stat-muted) !important;
+  font:400 10px/1.25 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .sx-strip { display:flex;gap:2px;height:3px;margin-top:3px;overflow:hidden;border-radius:99px; }
+#statistik .sx-strip i { flex:1 1 0;min-width:2px;border-radius:99px; }
+#statistik .sx-kanan { display:flex;align-items:center;gap:7px;color:var(--stat-muted);font:500 11px/1.2 "IBM Plex Mono",monospace !important;white-space:nowrap; }
+#statistik .sx-kanan svg { width:15px;height:15px; }
+
+#statistik .grafik-kepala {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px 13px;
+  margin:0 0 12px;
+}
+#statistik .stat-period-label {
+  color:var(--stat-muted);
+  font:400 11px/1.3 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .pilihan.seg-r { display:flex;flex-wrap:wrap;gap:5px; }
+#statistik .pilihan.seg-r .chip { margin:0; }
+#statistik .pilihan.seg-r .chip input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+}
+#statistik .pilihan.seg-r .chip span {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:31px;
+  padding:5px 10px;
+  border:1px solid var(--stat-line);
+  border-radius:7px !important;
+  background:var(--stat-surface);
+  color:var(--stat-muted);
+  font:400 11px/1.2 "Fredoka",system-ui,sans-serif !important;
+  cursor:pointer;
+}
+#statistik .pilihan.seg-r .chip input:checked+span {
+  border-color:var(--stat-ink);
+  background:var(--stat-ink);
+  color:var(--stat-surface);
+  font-weight:500;
+}
+#statistik .pilihan.seg-r .chip input:focus-visible+span {
+  outline:2px solid var(--stat-accent);
+  outline-offset:2px;
+}
+#statistik .grafik-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+#statistik .grafik-kartu {
+  min-width:0;
+  padding:14px 15px;
+  border:1px solid var(--stat-line);
+  border-radius:10px;
+  background:var(--stat-canvas);
+}
+#statistik .grafik-kartu.lebar { grid-column:1/-1; }
+#statistik .grafik-kartu h3 {
+  margin:0 0 10px;
+  color:var(--stat-ink);
+  font:500 13px/1.35 "Fredoka",system-ui,sans-serif !important;
+  letter-spacing:0;
+}
+#statistik .grafik-svg { display:block;width:100%;height:auto; }
+#statistik .grafik-svg text {
+  fill:var(--stat-muted);
+  font:10px "IBM Plex Mono",monospace !important;
+}
+#statistik .grafik-svg .grid { stroke:var(--stat-line);stroke-width:1; }
+#statistik .grafik-svg .garis { fill:none;stroke:var(--stat-accent);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round; }
+#statistik .grafik-svg .titik { fill:var(--stat-surface);stroke:var(--stat-accent);stroke-width:2.1; }
+#statistik .hbar {
+  display:grid;
+  grid-template-columns:minmax(80px,30%) minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+  margin:10px 0;
+  color:var(--stat-ink);
+  font:400 11px/1.35 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .hbar .nm { min-width:0;overflow:hidden;color:var(--stat-ink);text-overflow:ellipsis;white-space:nowrap; }
+#statistik .hbar .tr,
+#statistik .bandingan .tr {
+  height:6px;
+  margin:0;
+  overflow:hidden;
+  border-radius:99px;
+  background:var(--stat-stone);
+}
+#statistik .hbar .fl { height:100%;border-radius:99px; }
+#statistik .hbar .nilai {
+  color:var(--stat-ink);
+  font:500 10px/1.2 "IBM Plex Mono",monospace !important;
+  white-space:nowrap;
+}
+#statistik .hbar .nilai .muted { color:var(--stat-muted) !important; }
+#statistik .lv-rendah { background:#A45A50; }
+#statistik .lv-sedang { background:#A9823E; }
+#statistik .lv-tinggi { background:#438365; }
+#statistik .legenda {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  margin-top:12px;
+  color:var(--stat-muted);
+  font:400 10px/1.3 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .legenda i { width:8px;height:8px;margin-right:5px;border-radius:2px; }
+#statistik .bandingan { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+#statistik .bandingan>div { min-width:0; }
+#statistik .bandingan>div>span:first-child {
+  color:var(--stat-muted);
+  font:400 11px/1.3 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .bandingan .pct {
+  margin-top:4px;
+  color:var(--stat-ink);
+  font:600 24px/1.15 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .bandingan .tr { margin:7px 0; }
+#statistik .bandingan .fl { height:100%;border-radius:99px;background:var(--stat-accent); }
+#statistik .bandingan .muted { font:400 10px/1.3 "Fredoka",system-ui,sans-serif !important; }
+
+#statistik .stat-subject-list { border-top:1px solid var(--stat-line); }
+#statistik .mapel-pivot,
+#statistik .riwayat-topik {
+  margin:0;
+  border:0;
+  border-bottom:1px solid var(--stat-line);
+  background:transparent;
+}
+#statistik .mapel-pivot>summary,
+#statistik .riwayat-topik>summary {
+  display:block;
+  padding:0;
+  list-style:none;
+  cursor:pointer;
+}
+#statistik .mapel-pivot>summary::-webkit-details-marker,
+#statistik .riwayat-topik>summary::-webkit-details-marker { display:none; }
+#statistik .mapel-pivot>summary .stat-baris,
+#statistik .riwayat-topik>summary .stat-baris { border-bottom:0; }
+#statistik .stat-baris { margin:0;padding:11px 3px;border-bottom:1px solid var(--stat-line); }
+#statistik .stat-judul {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--stat-ink);
+  font:500 12px/1.35 "Fredoka",system-ui,sans-serif !important;
+}
+#statistik .stat-judul span:first-child { min-width:0; }
+#statistik .stat-judul span:first-child::before {
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin:0 9px 1px 1px;
+  border-right:1.5px solid var(--stat-muted);
+  border-bottom:1.5px solid var(--stat-muted);
+  transform:rotate(-45deg);
+  transition:transform 130ms ease;
+}
+#statistik .mapel-pivot[open]>summary .stat-judul span:first-child::before,
+#statistik .riwayat-topik[open]>summary .stat-judul span:first-child::before {
+  transform:rotate(45deg);
+}
+#statistik .stat-judul span:last-child {
+  color:var(--stat-muted);
+  font:400 10px/1.3 "IBM Plex Mono",monospace !important;
+  text-align:right;
+  white-space:nowrap;
+}
+#statistik .stat-baris .progress { height:5px;margin:7px 0 0;border-radius:99px;background:var(--stat-stone); }
+#statistik .stat-baris .progress-bar { height:100%;border-radius:99px; }
+#statistik .isi-mapel {
+  margin:0 0 12px 12px;
+  padding:0 0 0 12px;
+  border-left:1px solid var(--stat-line);
+}
+#statistik .isi-mapel .stat-baris { padding:9px 3px; }
+#statistik .isi-mapel .stat-judul span:first-child::before { display:none; }
+#statistik .isi-riwayat { padding:0 0 12px 13px; }
+#statistik .isi-riwayat .muted { color:var(--stat-muted) !important; }
+
+:root[data-theme="dark"] #statistik .stat-overview .stat-value-benar { color:#8BC8A3 !important; }
+:root[data-theme="dark"] #statistik .stat-overview .stat-value-salah { color:#E0A09A !important; }
+:root[data-theme="dark"] #statistik .kem-tabel .mt-badge.st-perlu { color:#D9B27A !important; }
+:root[data-theme="dark"] #statistik .kem-tabel .mt-badge.st-dikuasai { color:#8BC8A3 !important; }
+:root[data-theme="dark"] #statistik .grafik-kartu { background:#101D31; }
+:root[data-theme="dark"] #statistik .sx-kartu:hover { background:var(--stat-stone); }
+:root[data-theme="dark"] #statistik .stat-section { box-shadow:none; }
+
+@media(max-width:980px) {
+  #statistik .stat-page-head { margin-bottom:17px; }
+  #statistik .stat-section { padding:18px; }
+}
+@media(max-width:760px) {
+  #statistik { padding-bottom:28px; }
+  #statistik .stat-page-head { align-items:flex-start;gap:12px;padding-bottom:14px; }
+  #statistik .stat-page-icon { width:21px;height:21px;flex-basis:21px; }
+  #statistik .stat-page-title { gap:9px; }
+  #statistik .stat-page-title h1 { font-size:25px !important; }
+  #statistik .stat-page-title p { font-size:12px !important; }
+  #statistik .stat-overview { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  #statistik .stat-overview .stat-tile { min-height:76px;padding:11px 13px !important; }
+  #statistik .stat-overview .stat-tile:nth-child(2) { border-right:0 !important; }
+  #statistik .stat-overview .stat-tile:nth-child(-n+2) { border-bottom:1px solid var(--stat-line) !important; }
+  #statistik .stat-section { padding:16px; }
+  #statistik .stat-section-head { margin-bottom:11px;padding-bottom:10px; }
+  #statistik .stat-section-head h2 { font-size:16px !important; }
+  #statistik .grafik-grid { grid-template-columns:minmax(0,1fr); }
+  #statistik .grafik-kartu.lebar { grid-column:auto; }
+  #statistik .grafik-kartu { padding:12px; }
+  #statistik .sx-kartu { gap:9px;padding:10px; }
+  #statistik .sx-kanan { gap:3px;font-size:9px !important; }
+  #statistik .hbar { grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:5px;margin:12px 0; }
+  #statistik .hbar .nm { white-space:normal;overflow-wrap:anywhere; }
+  #statistik .hbar .tr { grid-column:1/-1;grid-row:2;width:100%; }
+  #statistik .hbar .nilai { grid-column:2;grid-row:1;text-align:right; }
+  #statistik .bandingan { gap:10px; }
+}
+@media(max-width:520px) {
+  #statistik .stat-page-title h1 { font-size:23px !important; }
+  #statistik .stat-page-title p { max-width:260px; }
+  #statistik .sx-ringkas>div { padding:8px 9px; }
+  #statistik .sx-ringkas b { font-size:17px !important; }
+  #statistik .sx-ring { flex-basis:40px;width:40px;height:40px; }
+  #statistik .sx-ring svg { width:40px;height:40px; }
+  #statistik .sx-atas { gap:6px;font-size:11px !important; }
+  #statistik .sx-tags { gap:3px; }
+  #statistik .sx-meta { font-size:9px !important; }
+  #statistik .sx-filter { gap:4px; }
+  #statistik .sx-f,#statistik .sx-urut { min-height:30px;padding:5px 8px;font-size:10px !important; }
+  #statistik .kem-wrap { margin-inline:-3px; }
+  #statistik .kem-tabel { min-width:540px !important; }
+  #statistik .bandingan { grid-template-columns:minmax(0,1fr); }
+  #statistik .stat-overview .stat-tile strong { font-size:22px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #statistik .kem-chip,
+  #statistik .sx-kartu,
+  #statistik .stat-judul span:first-child::before { transition:none; }
+}
