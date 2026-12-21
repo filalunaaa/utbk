@@ -411,12 +411,13 @@ body[data-hal="pengaturan"] main.container {
   min-height: 100vh;
   background: transparent !important;
 }
-:root[data-theme="dark"] html:has(body[data-hal="pengaturan"]),
-:root[data-theme="dark"] html:has(body[data-hal="pengaturan"]) body {
+html[data-theme="dark"]:has(body[data-hal="pengaturan"]) {
   background-color: #0B1326 !important;
-}
-:root[data-theme="dark"] html:has(body[data-hal="pengaturan"]) {
   background-image: radial-gradient(rgba(220, 226, 232, .09) 1px, transparent 1px) !important;
+  background-attachment: fixed !important;
+}
+html[data-theme="dark"]:has(body[data-hal="pengaturan"]) body[data-hal="pengaturan"] {
+  background: transparent !important;
 }
 
 /* Recompose the category hub as a proper navigation grid. */
