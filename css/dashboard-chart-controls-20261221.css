@@ -96,6 +96,14 @@
   outline-offset: 5px !important;
 }
 
+/* Keep the neutral surround visible even when the selected button has focus. */
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button[aria-pressed="true"]:focus-visible,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button[aria-pressed="true"]:focus-visible {
+  outline: 3px solid #F2F0EC !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 3px #F2F0EC, 0 0 0 5px #3B556E !important;
+}
+
 @media (max-width: 600px) {
   #menu #kartu-grafik .gr-ctrl {
     align-items: flex-start !important;
