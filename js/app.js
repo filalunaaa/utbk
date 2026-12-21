@@ -6094,7 +6094,7 @@ function renderBeranda() {
   kp.innerHTML = `<div class="focus-top"><div><h3 class="focus-title">${esc(lemah.nama)}</h3></div><span class="priority-pill priority-${pr[0]}">${pr[1]}</span></div>
     <div class="focus-meta">${mapel ? `<span>${esc(mapel)}</span>` : ''}<span>${lemah.pct}% akurat</span><span>${lemah.total} soal dikerjakan</span></div>
     <div class="progress"><div class="progress-bar" style="width:${lemah.pct}%"></div></div>
-    ${(() => { const rc = rincianSubTopik(lemah.nama, rr && rr.mapel); const f = rc && rc.subs.find((x) => x.k === 'perlu' || x.k === 'sedang'); return f ? `<p class="rek-catatan" style="margin:8px 0 0">Fokus subtopik: <b>${esc(f.n.nama)}</b> (${f.u.acc}%)</p>` : ''; })()}
+    ${(() => { const rc = rincianSubTopik(lemah.nama, rr && rr.mapel); const f = rc && rc.subs.find((x) => x.k === 'perlu' || x.k === 'sedang'); return f ? `<p class="rek-catatan" style="margin:8px 0 0"><b>${esc(f.n.nama)}</b> (${f.u.acc}%)</p>` : ''; })()}
     <button type="button" class="btn btn-primary btn-kecil" data-latihan="${esc(lemah.nama)}" style="margin-top:8px">Latihan 5 Soal</button>
     <p class="muted" style="margin:10px 0 0">Klik kartu ini untuk rekomendasi lengkap &rsaquo;</p>`;
 }
