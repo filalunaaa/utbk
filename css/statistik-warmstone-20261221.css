@@ -518,11 +518,13 @@ body[data-hal="statistik"] .mobile-menu-toggle {
   font:400 11px/1.2 "Fredoka",system-ui,sans-serif !important;
   cursor:pointer;
 }
-#statistik .pilihan.seg-r .chip input:checked+span {
-  border-color:var(--stat-ink);
-  background:var(--stat-ink);
-  color:var(--stat-surface);
-  font-weight:500;
+#statistik .pilihan.seg-r .chip>input:checked+span {
+  border:1px solid var(--stat-ink) !important;
+  border-radius:7px !important;
+  background:var(--stat-ink) !important;
+  color:var(--stat-surface) !important;
+  font-weight:600 !important;
+  box-shadow:none !important;
 }
 #statistik .pilihan.seg-r .chip input:focus-visible+span {
   outline:2px solid var(--stat-accent);
