@@ -1,5 +1,7 @@
-/* Nalarine Beranda — chart selector states.
-   Standalone asset so the active state is deterministic on desktop and mobile. */
+/* Nalarine Beranda — fixed segmented-control surface.
+   The warm-grey surface belongs to each option group; only the black
+   selected button changes position when the user picks another option. */
+
 #menu #kartu-grafik .gr-ctrl {
   display: flex !important;
   align-items: center !important;
@@ -7,25 +9,28 @@
   gap: 8px 16px !important;
 }
 
+/* Stationary full-width background for every option in each group. */
 #menu #kartu-grafik .gr-ctrl > #gr-periode,
 #menu #kartu-grafik .gr-ctrl > #gr-metrik {
   display: inline-flex !important;
-  flex: 0 1 auto !important;
+  flex: 0 0 auto !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 8px !important;
+  gap: 2px !important;
   width: fit-content !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  padding: 0 !important;
+  padding: 4px !important;
   overflow: visible !important;
   border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
+  border-radius: 8px !important;
+  background: #F2F0EC !important;
+  background-color: #F2F0EC !important;
+  background-image: none !important;
   box-shadow: none !important;
 }
 
+/* All buttons share the same footprint; inactive buttons stay transparent. */
 #menu #kartu-grafik .gr-ctrl > #gr-periode > button,
 #menu #kartu-grafik .gr-ctrl > #gr-metrik > button {
   appearance: none !important;
@@ -52,19 +57,18 @@
   box-shadow: none !important;
   text-shadow: none !important;
   transform: none !important;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
 }
 
 #menu #kartu-grafik .gr-ctrl > #gr-periode > button:hover:not([aria-pressed="true"]),
 #menu #kartu-grafik .gr-ctrl > #gr-metrik > button:hover:not([aria-pressed="true"]) {
-  background: transparent !important;
+  background: rgba(20, 20, 19, .06) !important;
   color: #141413 !important;
 }
 
+/* The selected black button moves inside the fixed grey group surface. */
 #menu #kartu-grafik .gr-ctrl > #gr-periode > button[aria-pressed="true"],
 #menu #kartu-grafik .gr-ctrl > #gr-metrik > button[aria-pressed="true"] {
-  position: relative !important;
-  z-index: 1 !important;
   border: 0 !important;
   border-radius: 6px !important;
   background: #141413 !important;
@@ -74,34 +78,26 @@
   opacity: 1 !important;
   filter: none !important;
   font-weight: 600 !important;
-  /* A real outer ring is more reliable than a shadow on mobile browsers. */
-  outline: 5px solid #E5E4E0 !important;
+  outline: none !important;
   outline-offset: 0 !important;
-  box-shadow: 0 0 0 5px #E5E4E0 !important;
+  box-shadow: none !important;
   text-shadow: none !important;
 }
 
-/* Remove legacy negative-z backplates that could hide behind the button. */
+/* Keep keyboard focus visible without changing the stationary grey surface. */
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button:focus-visible,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button:focus-visible {
+  outline: 2px solid #3B556E !important;
+  outline-offset: 2px !important;
+}
+
+/* Remove inherited decorative layers from legacy segmented-button rules. */
 #menu #kartu-grafik .gr-ctrl > #gr-periode > button::before,
 #menu #kartu-grafik .gr-ctrl > #gr-periode > button::after,
 #menu #kartu-grafik .gr-ctrl > #gr-metrik > button::before,
 #menu #kartu-grafik .gr-ctrl > #gr-metrik > button::after {
   content: none !important;
   display: none !important;
-}
-
-#menu #kartu-grafik .gr-ctrl > #gr-periode > button:focus-visible,
-#menu #kartu-grafik .gr-ctrl > #gr-metrik > button:focus-visible {
-  outline: 2px solid #3B556E !important;
-  outline-offset: 5px !important;
-}
-
-/* Keep the neutral surround visible even when the selected button has focus. */
-#menu #kartu-grafik .gr-ctrl > #gr-periode > button[aria-pressed="true"]:focus-visible,
-#menu #kartu-grafik .gr-ctrl > #gr-metrik > button[aria-pressed="true"]:focus-visible {
-  outline: 5px solid #E5E4E0 !important;
-  outline-offset: 0 !important;
-  box-shadow: 0 0 0 5px #E5E4E0, 0 0 0 7px #3B556E !important;
 }
 
 @media (max-width: 600px) {
