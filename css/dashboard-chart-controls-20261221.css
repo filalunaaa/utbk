@@ -1,0 +1,115 @@
+/* Nalarine Beranda — chart selector states.
+   Standalone asset so the active state is deterministic on desktop and mobile. */
+#menu #kartu-grafik .gr-ctrl {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 16px !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button {
+  appearance: none !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #6E6D68 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button:hover:not([aria-pressed="true"]),
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button:hover:not([aria-pressed="true"]) {
+  background: transparent !important;
+  color: #141413 !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button[aria-pressed="true"],
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button[aria-pressed="true"] {
+  position: relative !important;
+  z-index: 1 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #141413 !important;
+  background-color: #141413 !important;
+  background-image: none !important;
+  color: #E5E4E0 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 0 3px #F2F0EC !important;
+  text-shadow: none !important;
+}
+
+/* Remove legacy negative-z backplates that could hide behind the button. */
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button::before,
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button::after,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button::before,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button::after {
+  content: none !important;
+  display: none !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button:focus-visible,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button:focus-visible {
+  outline: 2px solid #3B556E !important;
+  outline-offset: 5px !important;
+}
+
+@media (max-width: 600px) {
+  #menu #kartu-grafik .gr-ctrl {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  #menu #kartu-grafik .gr-ctrl > #gr-periode,
+  #menu #kartu-grafik .gr-ctrl > #gr-metrik {
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu #kartu-grafik .gr-ctrl > #gr-periode > button,
+  #menu #kartu-grafik .gr-ctrl > #gr-metrik > button {
+    transition: none !important;
+  }
+}
