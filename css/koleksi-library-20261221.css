@@ -627,3 +627,64 @@ body[data-hal="koleksi"] main.container {
  #koleksi .koleksi-delete span { display:none; }
  #koleksi .koleksi-empty,#koleksi .koleksi-access { padding:20px; }
 }
+
+
+/* Keep long saved-question content inside the collection's ruled surface.
+   Includes answer text, rich content, and intrinsically wide MathJax output. */
+#koleksi .koleksi-card-ident,
+#koleksi .koleksi-meta,
+#koleksi .koleksi-topik,
+#koleksi .koleksi-subtopics,
+#koleksi .koleksi-question,
+#koleksi .koleksi-explanation,
+#koleksi .koleksi-answer,
+#koleksi .koleksi-kunci-isi,
+#koleksi .koleksi-opsi,
+#koleksi .koleksi-opsi-isi {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#koleksi .koleksi-topik,
+#koleksi .koleksi-subtopics,
+#koleksi .koleksi-opsi-isi,
+#koleksi .koleksi-question .konten,
+#koleksi .koleksi-explanation .konten {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#koleksi .koleksi-opsi {
+  align-items: flex-start;
+}
+#koleksi .koleksi-opsi-isi {
+  flex: 1 1 0%;
+  max-width: 100%;
+}
+#koleksi .koleksi-question .konten,
+#koleksi .koleksi-explanation .konten {
+  width: 100%;
+}
+#koleksi .koleksi-question .konten > *,
+#koleksi .koleksi-explanation .konten > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#koleksi .koleksi-question .konten mjx-container:not([display="true"]),
+#koleksi .koleksi-explanation .konten mjx-container:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+#koleksi .koleksi-question .konten mjx-container[display="true"],
+#koleksi .koleksi-explanation .konten mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}

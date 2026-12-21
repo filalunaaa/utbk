@@ -2294,7 +2294,7 @@ function renderKoleksiSoal() {
   const jawaban=!adaIsian(s)&&Array.isArray(s.opsi)
    ?(adaGanda(s)?s.jawaban:[s.jawaban]).map(k=>{
       const n=indeksAngka(k);
-      return Number.isInteger(n)&&s.opsi[n]!==undefined?'<div class="koleksi-opsi"><b>'+labelOpsi(n)+'.</b><span>'+sanitize(s.opsi[n])+'</span></div>':"";
+      return Number.isInteger(n)&&s.opsi[n]!==undefined?'<div class="koleksi-opsi"><b>'+labelOpsi(n)+'.</b><span class="koleksi-opsi-isi">'+sanitize(s.opsi[n])+'</span></div>':"";
     }).join("")
    :"";
   const statusLabel=(status.find(q=>q.key===st)||status[1]).label;
