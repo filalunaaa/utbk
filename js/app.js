@@ -6348,7 +6348,7 @@ function renderRekomendasi() {
       ${r.total ? `<div class="rek-performance">
           <div class="rek-performance-head"><span>Akurasi latihan</span><strong>${r.pct}%</strong></div>
           <div class="rek-progress" role="img" aria-label="Akurasi ${r.pct} persen"><i style="width:${r.pct}%;background:${warnaLevel(r.pct)}"></i></div>
-          <div class="rek-performance-foot"><span>${r.total} soal dikerjakan</span><span>${r.total} percobaan</span></div>
+          <div class="rek-performance-foot"><span>${r.total} soal dikerjakan</span></div>
         </div>` : `<div class="rek-no-data"><strong>Belum ada latihan</strong><span>Topik ini belum memiliki riwayat pengerjaan.</span></div>`}
       <div class="rek-card-detail">${subTopikRekHTML(r)}</div>
       <button type="button" class="rek-main-action" data-latihan="${esc(r.nama)}">
