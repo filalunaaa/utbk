@@ -1497,7 +1497,7 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
   #menu #kartu-grafik #gr-periode > button[aria-pressed="true"],
   #menu #kartu-grafik #gr-metrik > button[aria-pressed="true"] {
     background: #141413 !important;
-    color: #FFFFFF !important;
+    color: #E5E4E0 !important;
     font-weight: 600 !important;
     box-shadow: none !important;
   }
