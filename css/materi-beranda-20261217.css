@@ -1445,71 +1445,99 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
 }
 
 
-/* Mobile Beranda controls: a real stone backing sits only behind the active button. */
+/* Beranda chart selectors: keep the active state visible at every viewport.
+   The neutral halo belongs to the active button itself, not to the whole group. */
+#menu #kartu-grafik .gr-ctrl {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 16px !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button {
+  appearance: none !important;
+  position: relative !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #6E6D68 !important;
+  font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  overflow: visible !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+
+/* Explicit active colors prevent global .seg rules and theme tokens from
+   turning the selected control transparent or reverting its text to white. */
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button[aria-pressed="true"],
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button[aria-pressed="true"] {
+  z-index: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #141413 !important;
+  background-color: #141413 !important;
+  background-image: none !important;
+  color: #E5E4E0 !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 0 3px #F2F0EC !important;
+  text-shadow: none !important;
+}
+
+/* Do not depend on a negative-z pseudo-element for the halo. */
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button::before,
+#menu #kartu-grafik .gr-ctrl > #gr-periode > button::after,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button::before,
+#menu #kartu-grafik .gr-ctrl > #gr-metrik > button::after {
+  content: none !important;
+  display: none !important;
+}
+
 @media (max-width: 600px) {
   #menu #kartu-grafik .gr-ctrl {
-    display: flex !important;
-    flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 6px !important;
+    flex-direction: column !important;
+    gap: 8px !important;
   }
 
-  #menu #kartu-grafik #gr-periode,
-  #menu #kartu-grafik #gr-metrik {
-    display: inline-flex !important;
+  #menu #kartu-grafik .gr-ctrl > #gr-periode,
+  #menu #kartu-grafik .gr-ctrl > #gr-metrik {
     flex: 0 0 auto !important;
-    width: fit-content !important;
+    align-self: flex-start !important;
     max-width: 100% !important;
-    min-width: 0 !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 6px !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  #menu #kartu-grafik #gr-periode > button,
-  #menu #kartu-grafik #gr-metrik > button {
-    position: relative !important;
-    isolation: isolate !important;
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-    min-height: 31px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 5px 10px !important;
-    border: 0 !important;
-    border-radius: 6px !important;
-    background: transparent !important;
-    color: var(--dash-muted, #6E6D68) !important;
-    font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
-    white-space: nowrap !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-  }
-
-  #menu #kartu-grafik #gr-periode > button[aria-pressed="true"],
-  #menu #kartu-grafik #gr-metrik > button[aria-pressed="true"] {
-    background: #141413 !important;
-    color: #E5E4E0 !important;
-    font-weight: 600 !important;
-    box-shadow: none !important;
-  }
-
-  #menu #kartu-grafik #gr-periode > button[aria-pressed="true"]::before,
-  #menu #kartu-grafik #gr-metrik > button[aria-pressed="true"]::before {
-    content: "" !important;
-    position: absolute !important;
-    z-index: -1 !important;
-    inset: -3px !important;
-    border-radius: 9px !important;
-    background: #F2F0EC !important;
-    pointer-events: none !important;
   }
 }
