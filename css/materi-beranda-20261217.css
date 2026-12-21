@@ -1445,8 +1445,8 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
 }
 
 
-/* Mobile Beranda selectors: compact controls that size to their labels.
-   This stylesheet loads after the dashboard base CSS, so the rule belongs here. */
+/* Mobile Beranda selectors: compact controls with a fitted warm-stone track.
+   Keep the background visible, but let it wrap the controls instead of stretching. */
 @media (max-width: 600px) {
   #menu #kartu-grafik .gr-ctrl {
     display: flex !important;
@@ -1465,12 +1465,12 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
     width: fit-content !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    gap: 4px !important;
-    padding: 0 !important;
+    gap: 2px !important;
+    padding: 3px !important;
     overflow: visible !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
+    border: 1px solid var(--dash-line, #EAE7E1) !important;
+    border-radius: 9px !important;
+    background: var(--dash-stone, #F2F0EC) !important;
     box-sizing: border-box !important;
   }
 
@@ -1498,7 +1498,6 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
     color: #FFFFFF !important;
     font-weight: 600 !important;
   }
-
   /* Full subtest names stay visible; the two equal columns allow a clean wrap. */
   body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg {
     display: grid !important;
