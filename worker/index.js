@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "13e62023e2914ad58d5f181ff65eef1f4e4e3813";
-const FRONTEND_BUILD = "dashboard-chart-tight-grey-group-20261221-15";
+const FRONTEND_COMMIT = "a48c2bd22bc3b32e1ba91a8afae036a16b4c849c";
+const FRONTEND_BUILD = "latihan-mapel-icons-20261221-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
