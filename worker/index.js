@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "662a442e58c9fbc1d7dfa71a4046b98b1e4963b9";
-const FRONTEND_BUILD = "koleksi-workspace-20261221-04";
+const FRONTEND_COMMIT = "f7602120810e69c13b16726391b9a96484644476";
+const FRONTEND_BUILD = "bank-workspace-20261221-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
