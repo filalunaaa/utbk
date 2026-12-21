@@ -70,14 +70,14 @@
   background: #141413 !important;
   background-color: #141413 !important;
   background-image: none !important;
-  color: #E5E4E0 !important;
+  color: #CFCDC6 !important;
   opacity: 1 !important;
   filter: none !important;
   font-weight: 600 !important;
   /* A real outer ring is more reliable than a shadow on mobile browsers. */
-  outline: 3px solid #F2F0EC !important;
+  outline: 5px solid #E5E4E0 !important;
   outline-offset: 0 !important;
-  box-shadow: 0 0 0 3px #F2F0EC !important;
+  box-shadow: 0 0 0 5px #E5E4E0 !important;
   text-shadow: none !important;
 }
 
@@ -99,9 +99,9 @@
 /* Keep the neutral surround visible even when the selected button has focus. */
 #menu #kartu-grafik .gr-ctrl > #gr-periode > button[aria-pressed="true"]:focus-visible,
 #menu #kartu-grafik .gr-ctrl > #gr-metrik > button[aria-pressed="true"]:focus-visible {
-  outline: 3px solid #F2F0EC !important;
+  outline: 5px solid #E5E4E0 !important;
   outline-offset: 0 !important;
-  box-shadow: 0 0 0 3px #F2F0EC, 0 0 0 5px #3B556E !important;
+  box-shadow: 0 0 0 5px #E5E4E0, 0 0 0 7px #3B556E !important;
 }
 
 @media (max-width: 600px) {
