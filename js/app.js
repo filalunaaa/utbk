@@ -4388,11 +4388,22 @@ function grupSoal() {
 }
 function renderChipFolder() {
   const folders = BankFolder.ambil();
+  const semua = BankSoal.ambil();
   if (filterAktif !== 'semua' && filterAktif !== 'none' && !folders.some((f) => f.id === filterAktif)) filterAktif = 'semua';
-  const chips = [['semua', 'Semua'], ['none', 'Belum dikelompokkan'], ...folders.map((f) => [f.id, f.nama])];
-  $('chip-folder').innerHTML = chips.map(([v, t]) =>
-    `<label class="chip"><input type="radio" name="f-filter" value="${esc(v)}" ${v === filterAktif ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
-  $('aksi-folder').hidden = !folders.some((f) => f.id === filterAktif);
+  const groups = [
+    { id:'semua', nama:'Semua soal', count:semua.length, icon:'all' },
+    { id:'none', nama:'Belum dikelompokkan', count:semua.filter((s) => !s.folderId).length, icon:'loose' },
+    ...folders.map((f) => ({ id:f.id, nama:f.nama, count:semua.filter((s) => s.folderId === f.id).length, icon:'folder' }))
+  ];
+  $('chip-folder').innerHTML = groups.map((g) =>
+    '<label class="bank-folder-link' + (g.id === filterAktif ? ' aktif' : '') + '">' +
+      '<input type="radio" name="f-filter" value="' + esc(g.id) + '"' + (g.id === filterAktif ? ' checked' : '') + '>' +
+      '<svg class="bank-folder-link-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+        (g.icon === 'all' ? '<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>' : g.icon === 'loose' ? '<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2M3 12h11m-4-4 4 4-4 4"/>' : '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>') +
+      '</svg><span class="bank-folder-link-copy"><span>' + esc(g.nama) + '</span><small>' + g.count + ' soal</small></span><b>' + g.count + '</b>' +
+    '</label>'
+  ).join('');
+  $('aksi-folder').hidden = !folders.some((f) => f.id === filterAktif) || modeAdmin;
 }
 function renderOpsiFolder(terpilih) {
   $('f-folder').innerHTML = '<option value="">Belum dikelompokkan</option>' +
@@ -5081,25 +5092,34 @@ function optionsPindah(terpilih) {
 }
 function itemSoalHTML(s, nomor) {
   const buka = bukaSoal.has(s.id) ? ' open' : '';
-  return `<details class="kartu-soal" data-kunci="soal:${esc(s.id)}"${buka}>
-    <summary><span class="badge kosong tk-${esc(s.tingkatKesulitan)}">${esc(namaMapel(s.mataPelajaran))} · ${esc(s.topik)} · ${esc(s.tingkatKesulitan)}</span>${namaSub(subDari(s)) ? `<span class="sub-tag">${esc(namaSub(subDari(s)))}</span>` : ''}
-      <span class="pratinjau-soal">${nomor}. ${esc(previewTeks(s.soal))}</span></summary>
-    <div class="isi-kartu">
-      <div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>
-      <p class="muted" style="margin-bottom:8px">${{ pg: 'Pilihan ganda', kompleks: 'PG kompleks (centang semua yang benar)', isian: 'Isian bilangan cacah' }[tipeSoal(s)]}</p>
-      <div class="opsi-list">${opsiReviewHTML(s)}</div>
-      <div class="feedback"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
-      <div class="aksi-kecil">
-        ${modeAdmin ? '' : `<label class="muted">Pindah ke</label>
-        <select class="input kecil" data-pindah="${esc(s.id)}">${optionsPindah(s.folderId || '')}</select>`}
-        <label class="muted">Subtopik</label>
-        <select class="input kecil" data-subset="${esc(s.id)}" aria-label="Subtopik soal">${optionsSub(s.mataPelajaran, subDari(s), { depan: '<option value="">Tanpa subtopik</option>', topik: namaTopikResmi(s) })}</select>
-        <button class="btn btn-secondary btn-kecil" data-aksi="pratinjau" data-id="${esc(s.id)}">Pratinjau</button>
-        <button class="btn btn-secondary btn-kecil" data-aksi="edit" data-id="${esc(s.id)}">Edit</button>
-        <button class="btn btn-bahaya btn-kecil" data-aksi="hapus" data-id="${esc(s.id)}">Hapus</button>
-      </div>
-    </div>
-  </details>`;
+  const tingkat = ['mudah','sedang','sulit'].includes(s.tingkatKesulitan) ? s.tingkatKesulitan : 'sedang';
+  const tipe = { pg:'Pilihan ganda', kompleks:'PG kompleks', isian:'Isian bilangan cacah' }[tipeSoal(s)] || 'Soal';
+  const sub = namaSub(subDari(s));
+  return '<details class="kartu-soal" data-kunci="soal:' + esc(s.id) + '"' + buka + '>' +
+    '<summary class="bank-question-summary">' +
+      '<span class="bank-question-number">' + String(nomor).padStart(2,'0') + '</span>' +
+      '<span class="bank-question-copy"><span class="bank-question-meta">' +
+        '<span class="bank-question-subject">' + esc(s.mataPelajaran || 'Soal') + '</span>' +
+        '<span class="bank-question-separator" aria-hidden="true">·</span>' +
+        '<span class="bank-question-topic">' + esc(namaTopikResmi(s) || s.topik || 'Tanpa topik') + '</span>' +
+        '<span class="bank-difficulty tk-' + esc(tingkat) + '">' + esc(tingkat) + '</span>' +
+        (sub ? '<span class="bank-question-subtopic">' + esc(sub) + '</span>' : '') +
+      '</span><span class="pratinjau-soal">' + esc(previewTeks(s.soal)) + '</span></span>' +
+      '<svg class="bank-question-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+    '</summary>' +
+    '<div class="isi-kartu bank-question-detail">' +
+      '<div class="teks-soal">' + konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks) + '</div>' +
+      '<p class="bank-question-type">' + tipe + '</p>' +
+      '<div class="opsi-list">' + opsiReviewHTML(s) + '</div>' +
+      '<div class="feedback"><strong>Pembahasan</strong><div>' + konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan') + '</div></div>' +
+      '<div class="aksi-kecil bank-question-tools">' +
+        (modeAdmin ? '' : '<label class="bank-inline-field"><span>Pindah ke</span><select class="input kecil" data-pindah="' + esc(s.id) + '">' + optionsPindah(s.folderId || '') + '</select></label>') +
+        '<label class="bank-inline-field"><span>Subtopik</span><select class="input kecil" data-subset="' + esc(s.id) + '" aria-label="Subtopik soal">' + optionsSub(s.mataPelajaran, subDari(s), { depan: '<option value="">Tanpa subtopik</option>', topik: namaTopikResmi(s) }) + '</select></label>' +
+        '<button class="btn btn-secondary btn-kecil" data-aksi="pratinjau" data-id="' + esc(s.id) + '" type="button">Pratinjau</button>' +
+        '<button class="btn btn-secondary btn-kecil" data-aksi="edit" data-id="' + esc(s.id) + '" type="button">Edit</button>' +
+        '<button class="btn btn-bahaya btn-kecil" data-aksi="hapus" data-id="' + esc(s.id) + '" type="button">Hapus</button>' +
+      '</div>' +
+    '</div></details>';
 }
 // Potongan teks soal untuk pratinjau di kartu (tanpa format)
 function previewTeks(html) {
@@ -5119,11 +5139,16 @@ function folderHTML(g, terbuka) {
   const buka = (bukaFolder.has(key) || terbuka) ? ' open' : '';
   const isi = g.items.length
     ? g.items.map((s, n) => itemSoalHTML(s, n + 1)).join('')
-    : '<p class="muted">Belum ada soal di folder ini.</p>';
-  return `<details class="wadah-folder" data-kunci="folder:${esc(key)}"${buka}>
-    <summary><span class="nama-folder">${esc(g.nama)}</span><span class="muted">${g.items.length} soal</span></summary>
-    <div class="isi-folder">${g.items.length ? `<div class="aksi-kecil"><button class="btn btn-secondary btn-kecil" data-aksi="pratinjau-folder" data-folder="${esc(key)}">Pratinjau semua soal di sini (${g.items.length})</button></div>` : ''}${isi}</div>
-  </details>`;
+    : '<p class="bank-folder-empty">Folder ini belum memiliki soal.</p>';
+  return '<details class="wadah-folder" data-kunci="folder:' + esc(key) + '"' + buka + '>' +
+    '<summary class="bank-folder-section-summary">' +
+      '<span class="bank-folder-section-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>' +
+      '<span class="bank-folder-section-copy"><strong class="nama-folder">' + esc(g.nama) + '</strong><small>' + g.items.length + ' soal</small></span>' +
+      '<svg class="bank-folder-section-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+    '</summary><div class="isi-folder">' +
+      (g.items.length ? '<div class="bank-folder-preview"><button class="btn btn-secondary btn-kecil" data-aksi="pratinjau-folder" data-folder="' + esc(key) + '" type="button">Pratinjau semua soal (' + g.items.length + ')</button></div>' : '') +
+      isi +
+    '</div></details>';
 }
 // Pencarian dan filter tampilan bank (tidak memengaruhi isi PDF per folder)
 const FB = { q: '', mapel: '', sulit: '', sub: '' };
@@ -5284,7 +5309,7 @@ function ringkasanBank(semua, tampil) {
 function renderDaftarCustom() {
   const semua = BankSoal.ambil();
   renderFilterSub();
-  $('judul-bank').innerHTML = (modeAdmin ? 'Soal bawaan - semua pengguna' : 'Bank soal saya') + ' (<span id="jumlah-custom">' + semua.length + '</span>)';
+  $('judul-bank').innerHTML = (modeAdmin ? 'Soal bawaan' : 'Bank soal saya') + ' (<span id="jumlah-custom">' + semua.length + '</span>)';
   const f = filterBankAktif();
   let html = '', tampil = 0;
   if (!semua.length) {
@@ -5333,11 +5358,11 @@ function renderSemuaBank() {
     $('jml-perlu-peta').textContent = BankSoal.ambil().filter(perluDipetakan).length;
   }
   // Soal bawaan tidak memakai folder, jadi bagian folder disembunyikan di mode admin
-  ['f-folder', 'chip-folder', 'folder-baru', 'btn-tambah-folder', 'pesan-folder'].forEach((id) => {
+  ['f-folder', 'chip-folder', 'folder-baru', 'btn-tambah-folder', 'pesan-folder', 'aksi-folder'].forEach((id) => {
     const el = $(id);
     if (!el) return;
-    const blok = id === 'folder-baru' || id === 'btn-tambah-folder' ? el.closest('.baris-opsi') : el;
-    blok.style.display = modeAdmin ? 'none' : '';
+    const blok = id === 'folder-baru' || id === 'btn-tambah-folder' ? (el.closest('.bank-folder-create') || el.closest('.baris-opsi') || el) : el;
+    if (blok) blok.style.display = modeAdmin ? 'none' : '';
   });
   document.querySelectorAll('#bank .label').forEach((l) => {
     if (/folder/i.test(l.textContent)) l.style.display = modeAdmin ? 'none' : '';

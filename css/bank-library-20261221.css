@@ -1,0 +1,315 @@
+/*
+ * Bank Soal — structured question library workspace.
+ * Shares Pytago's warm-stone tokens and Fredoka interface language.
+ * Presentation and layout only; question data and editor behaviour stay in app.js.
+ */
+:root {
+  --bank-canvas: var(--dash-canvas, #F9F8F6);
+  --bank-dot: var(--dash-dot, #E5E4E0);
+  --bank-surface: var(--dash-surface, #FFFFFF);
+  --bank-raised: var(--dash-stone, #F2F0EC);
+  --bank-line: var(--dash-line, #EAE7E1);
+  --bank-ink: var(--dash-ink, #141413);
+  --bank-muted: var(--dash-muted, #6E6D68);
+  --bank-accent: var(--dash-accent, #3B556E);
+}
+:root[data-theme="dark"] {
+  --bank-canvas: #0B1326; --bank-dot: rgba(220,226,232,.09);
+  --bank-surface: #142237; --bank-raised: #1D3048; --bank-line: #314258;
+  --bank-ink: #E7EEF8; --bank-muted: #AFC0D5; --bank-accent: #AFC0D5;
+}
+body[data-hal="bank"] {
+  background-color: var(--bank-canvas) !important;
+  background-image: radial-gradient(var(--bank-dot) 1px,transparent 1px) !important;
+  background-size: 20px 20px !important; color:var(--bank-ink)!important;
+}
+body[data-hal="bank"] main.container { background:transparent!important; }
+#bank,#bank * { box-sizing:border-box; }
+#bank,#bank button,#bank input,#bank select,#bank textarea {
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+}
+#bank { width:100%;max-width:1260px!important;margin:0 auto;padding:4px 0 36px;color:var(--bank-ink); }
+#bank button { text-decoration:none!important; }
+#bank button:focus-visible,#bank summary:focus-visible,#bank input:focus-visible,#bank select:focus-visible {
+  outline:2px solid var(--bank-accent);outline-offset:2px;
+}
+
+/* Heading and summary strip */
+#bank .bank-page-head {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid var(--bank-line);
+}
+#bank .bank-page-title { display:flex;align-items:center;gap:12px;min-width:0; }
+#bank .bank-page-icon {
+  width:24px;height:24px;flex:0 0 24px;fill:none;stroke:var(--bank-accent);
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+#bank .bank-page-title h1 {
+  margin:0;color:var(--bank-ink);font:600 clamp(26px,2.4vw,32px)/1.16 "Fredoka",system-ui,sans-serif;
+  letter-spacing:-.025em;
+}
+#bank .bank-page-title p { margin:6px 0 0;max-width:680px;color:var(--bank-muted);font:400 14px/1.5 "Fredoka",system-ui,sans-serif; }
+#bank .bank-add-question {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 15px;
+  border:1px solid var(--bank-ink)!important;border-radius:8px!important;background:var(--bank-ink)!important;
+  color:var(--bank-surface)!important;font:500 13px/1.3 "Fredoka",system-ui,sans-serif!important;box-shadow:none!important;
+}
+#bank .bank-add-question>span { font-size:18px;line-height:1; }
+#bank .ringkasan-bank {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;
+  margin:0 0 20px!important;border-top:1px solid var(--bank-line)!important;
+  border-bottom:1px solid var(--bank-line)!important;background:transparent!important;
+}
+#bank .ringkasan-bank .stat-tile {
+  display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 16px!important;
+  border:0!important;border-right:1px solid var(--bank-line)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+#bank .ringkasan-bank .stat-tile:last-child { border-right:0!important; }
+#bank .ringkasan-bank .stat-tile span {
+  color:var(--bank-muted)!important;font:400 12px/1.35 "Fredoka",system-ui,sans-serif!important;
+  text-transform:none!important;letter-spacing:0!important;
+}
+#bank .ringkasan-bank .stat-tile strong {
+  color:var(--bank-ink)!important;font:600 24px/1.1 "Fredoka",system-ui,sans-serif!important;
+  font-variant-numeric:tabular-nums;
+}
+#bank .ringkasan-bank .stat-tile small { color:var(--bank-muted)!important;font:400 11px/1.35 "Fredoka",system-ui,sans-serif!important; }
+
+/* Admin and authoring are distinct from the browsing workspace. */
+#bank .kartu-admin,#bank #kartu-form {
+  margin:0 0 20px!important;padding:20px 22px!important;border:1px solid var(--bank-line)!important;
+  border-radius:16px!important;background:var(--bank-surface)!important;color:var(--bank-ink)!important;box-shadow:none!important;
+}
+#bank .kartu-admin h2,#bank #kartu-form h2 { margin:0 0 8px!important;color:var(--bank-ink)!important;font:600 19px/1.3 "Fredoka",system-ui,sans-serif!important; }
+#bank .kartu-admin p,#bank #kartu-form>p.muted { color:var(--bank-muted)!important; }
+#bank .kartu-admin details.alat-dev { margin-top:12px;padding-top:12px;border-top:1px solid var(--bank-line); }
+#bank .kartu-admin details.alat-dev summary { color:var(--bank-ink);font:500 13px/1.4 "Fredoka",system-ui,sans-serif;cursor:pointer; }
+#bank #kartu-form { scroll-margin-top:76px; }
+#bank #kartu-form .label { display:block;margin:16px 0 7px;color:var(--bank-muted);font:500 12px/1.35 "Fredoka",system-ui,sans-serif!important; }
+#bank #kartu-form .input,#bank #kartu-form select.input,#bank #kartu-form input.input,#bank #kartu-form textarea.input {
+  width:100%;min-height:40px;padding:8px 11px;border:1px solid var(--bank-line)!important;border-radius:8px!important;
+  background:var(--bank-surface)!important;color:var(--bank-ink)!important;font:400 13px/1.4 "Fredoka",system-ui,sans-serif!important;box-shadow:none!important;
+}
+#bank #kartu-form .input:focus { border-color:var(--bank-accent)!important;outline:2px solid color-mix(in srgb,var(--bank-accent) 14%,transparent);outline-offset:1px; }
+#bank #kartu-form .pilihan .chip>span { min-height:34px;border-radius:8px!important;font:500 12px/1.25 "Fredoka",system-ui,sans-serif!important; }
+#bank #kartu-form .aksi { display:flex;flex-wrap:wrap;gap:8px; }
+#bank #kartu-form .aksi .btn { min-height:38px; }
+#bank .kartu-admin .btn,#bank #kartu-form .btn { font-family:"Fredoka",system-ui,sans-serif!important; }
+
+/* Folder navigator left, question library right. */
+#bank .bank-workspace { display:grid;grid-template-columns:minmax(236px,264px) minmax(0,1fr);align-items:start;gap:20px;min-width:0; }
+#bank .bank-sidebar {
+  position:sticky;top:18px;min-width:0;padding:18px;border:1px solid var(--bank-line);
+  border-radius:16px;background:var(--bank-surface);box-shadow:0 1px 2px rgba(20,20,19,.025);
+}
+#bank .bank-sidebar-section+.bank-sidebar-section { margin-top:18px;padding-top:16px;border-top:1px solid var(--bank-line); }
+#bank .bank-sidebar-heading { margin:0 0 12px; }
+#bank .bank-sidebar-heading h2 { margin:0;color:var(--bank-ink);font:600 16px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-sidebar-heading p { margin:4px 0 0;color:var(--bank-muted);font:400 12px/1.45 "Fredoka",system-ui,sans-serif; }
+#bank .bank-folder-list { display:grid;gap:3px; }
+#bank .bank-folder-link {
+  position:relative;display:flex;align-items:center;gap:9px;min-width:0;min-height:42px;padding:7px 9px;
+  border:0!important;border-radius:8px!important;background:transparent!important;color:var(--bank-muted);
+  cursor:pointer;text-align:left;transition:background-color 140ms ease,color 140ms ease;
+}
+#bank .bank-folder-link:hover:not(.aktif) { background:var(--bank-raised)!important;color:var(--bank-ink); }
+#bank .bank-folder-link.aktif { background:var(--bank-ink)!important;color:var(--bank-surface)!important; }
+#bank .bank-folder-link>input {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;
+}
+#bank .bank-folder-link-icon {
+  width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
+}
+#bank .bank-folder-link-copy { display:flex;flex:1 1 auto;flex-direction:column;gap:1px;min-width:0;pointer-events:none; }
+#bank .bank-folder-link-copy>span {
+  overflow:hidden;color:inherit;font:500 12px/1.25 "Fredoka",system-ui,sans-serif;text-overflow:ellipsis;white-space:nowrap;
+}
+#bank .bank-folder-link-copy small { color:inherit;opacity:.72;font:400 10px/1.25 "Fredoka",system-ui,sans-serif; }
+#bank .bank-folder-link>b { flex:0 0 auto;color:inherit;opacity:.78;font:500 11px/1 "IBM Plex Mono",monospace!important;font-variant-numeric:tabular-nums;pointer-events:none; }
+#bank .bank-admin-filter { margin-top:8px;padding-top:8px;border-top:1px solid var(--bank-line); }
+#bank .bank-folder-check { min-height:36px; }
+#bank .bank-folder-check-label { flex:1 1 auto;color:inherit;font:500 12px/1.25 "Fredoka",system-ui,sans-serif;pointer-events:none; }
+#bank .bank-folder-check>input { position:static;flex:0 0 15px;width:15px;height:15px;margin:0;opacity:1;accent-color:var(--bank-accent);pointer-events:auto; }
+#bank .bank-folder-create { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:14px;min-width:0; }
+#bank .bank-folder-create .input {
+  width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid var(--bank-line)!important;
+  border-radius:8px!important;background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  font:400 12px/1.3 "Fredoka",system-ui,sans-serif!important;box-shadow:none!important;
+}
+#bank .bank-folder-add {
+  min-height:36px;padding:7px 10px;border:1px solid var(--bank-line)!important;border-radius:8px;
+  background:var(--bank-raised);color:var(--bank-ink);font:500 12px/1.25 "Fredoka",system-ui,sans-serif;cursor:pointer;
+}
+#bank .bank-folder-manage { display:flex;flex-wrap:wrap;gap:8px;margin-top:9px; }
+#bank .bank-folder-manage[hidden] { display:none!important; }
+#bank .bank-folder-manage button {
+  min-height:30px;padding:5px 8px;border:1px solid var(--bank-line)!important;border-radius:7px;
+  background:transparent;color:var(--bank-muted);font:500 11px/1.25 "Fredoka",system-ui,sans-serif;cursor:pointer;
+}
+#bank .bank-folder-manage-delete { color:#A34A43!important; }
+#bank #pesan-folder { min-height:0;margin:5px 0 0;font:400 11px/1.4 "Fredoka",system-ui,sans-serif; }
+#bank #pesan-folder:empty { display:none; }
+#bank .bank-print-option { display:flex;align-items:flex-start;gap:8px;color:var(--bank-ink);font:400 12px/1.4 "Fredoka",system-ui,sans-serif; }
+#bank .bank-print-option input { flex:0 0 15px;width:15px;height:15px;margin:2px 0 0;accent-color:var(--bank-accent); }
+#bank .bank-print-caption { margin:8px 0 10px;color:var(--bank-muted);font:400 11px/1.4 "Fredoka",system-ui,sans-serif; }
+#bank .bank-print-caption strong { color:var(--bank-ink);font-weight:500; }
+#bank .bank-print-actions { display:flex;flex-wrap:wrap;gap:7px; }
+#bank .bank-print-actions .btn { min-height:34px;font:500 11px/1.25 "Fredoka",system-ui,sans-serif!important; }
+
+/* Search and topic filters. */
+#bank .bank-content { min-width:0; }
+#bank .bank-content-head { display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--bank-line); }
+#bank .bank-content-head h2 { margin:0;color:var(--bank-ink);font:600 18px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-content-head h2 span { color:var(--bank-muted);font:500 12px/1 "IBM Plex Mono",monospace!important;font-variant-numeric:tabular-nums; }
+#bank .bank-content-head p { margin:4px 0 0;color:var(--bank-muted);font:400 12px/1.4 "Fredoka",system-ui,sans-serif; }
+#bank .bank-main-message { margin:0 0 8px; }
+#bank .bank-main-message:empty { display:none; }
+#bank .bank-toolbar {
+  display:grid!important;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))!important;
+  align-items:end;gap:10px!important;margin:0 0 14px!important;padding:14px;
+  border:1px solid var(--bank-line);border-radius:14px;background:var(--bank-surface);
+}
+#bank .bank-toolbar label { display:grid;gap:6px;min-width:0; }
+#bank .bank-toolbar-label { color:var(--bank-muted);font:500 11px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-toolbar .input {
+  width:100%;min-width:0;min-height:39px;padding:8px 10px;border:1px solid var(--bank-line)!important;
+  border-radius:8px!important;background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  font:400 12px/1.35 "Fredoka",system-ui,sans-serif!important;box-shadow:none!important;
+}
+#bank .bank-toolbar .input:focus { border-color:var(--bank-accent)!important;outline:2px solid color-mix(in srgb,var(--bank-accent) 14%,transparent);outline-offset:1px; }
+#bank .bank-toolbar .input:disabled { opacity:.55; }
+
+/* Folder groups and expandable question rows. */
+#bank .wadah-folder {
+  margin:0 0 12px!important;overflow:hidden;border:1px solid var(--bank-line)!important;
+  border-radius:14px!important;background:var(--bank-surface)!important;box-shadow:none!important;
+}
+#bank .bank-folder-section-summary {
+  display:flex;align-items:center;gap:11px;min-height:58px;padding:10px 16px!important;
+  background:var(--bank-surface)!important;color:var(--bank-ink);cursor:pointer;list-style:none;
+}
+#bank .bank-folder-section-summary::-webkit-details-marker { display:none; }
+#bank .bank-folder-section-mark {
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;
+  background:var(--bank-raised);color:var(--bank-accent);
+}
+#bank .bank-folder-section-mark svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
+#bank .bank-folder-section-copy { display:flex;flex:1 1 auto;flex-direction:column;gap:2px;min-width:0; }
+#bank .bank-folder-section-copy strong { color:var(--bank-ink);font:600 13px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-folder-section-copy small { color:var(--bank-muted);font:400 11px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-folder-section-chevron { width:17px;height:17px;flex:0 0 17px;fill:none;stroke:var(--bank-muted);stroke-width:1.7;transition:transform 140ms ease; }
+#bank .wadah-folder[open] .bank-folder-section-chevron { transform:rotate(180deg); }
+#bank .isi-folder { padding:0 16px 12px!important; }
+#bank .bank-folder-preview { display:flex;justify-content:flex-end;padding:0 0 8px; }
+#bank .bank-folder-preview .btn { min-height:30px;font:500 11px/1.25 "Fredoka",system-ui,sans-serif!important; }
+#bank .bank-folder-empty { margin:0;padding:12px 0;color:var(--bank-muted);font:400 12px/1.5 "Fredoka",system-ui,sans-serif; }
+#bank .kartu-soal {
+  margin:0!important;border:0!important;border-top:1px solid var(--bank-line)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#bank .bank-question-summary {
+  display:flex;align-items:center;gap:12px;min-width:0;min-height:68px;padding:12px 2px!important;
+  border-radius:0!important;background:transparent!important;color:var(--bank-ink);list-style:none;cursor:pointer;
+}
+#bank .bank-question-summary::-webkit-details-marker { display:none; }
+#bank .bank-question-number {
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;
+  border:1px solid var(--bank-line);border-radius:8px;color:var(--bank-muted);
+  font:500 10px/1 "IBM Plex Mono",monospace!important;font-variant-numeric:tabular-nums;
+}
+#bank .bank-question-copy { display:flex;flex:1 1 auto;flex-direction:column;gap:5px;min-width:0; }
+#bank .bank-question-meta { display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0; }
+#bank .bank-question-subject { color:var(--bank-accent);font:600 11px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-question-separator { color:var(--bank-line); }
+#bank .bank-question-topic { color:var(--bank-muted);font:400 11px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-difficulty {
+  display:inline-flex;align-items:center;min-height:19px;padding:2px 7px;border-radius:5px;
+  background:var(--bank-raised);color:var(--bank-muted);font:500 10px/1.2 "Fredoka",system-ui,sans-serif;
+}
+#bank .bank-difficulty.tk-mudah { background:#E9F1EB;color:#397050; }
+#bank .bank-difficulty.tk-sedang { background:#F2EDE1;color:#876A31; }
+#bank .bank-difficulty.tk-sulit { background:#F3E8E5;color:#99564B; }
+#bank .bank-question-subtopic { color:var(--bank-muted);font:400 10px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .pratinjau-soal {
+  display:block;min-width:0;overflow:hidden;color:var(--bank-ink);font:400 13px/1.45 "Fredoka",system-ui,sans-serif;
+  text-overflow:ellipsis;white-space:nowrap;
+}
+#bank .bank-question-chevron { width:16px;height:16px;flex:0 0 16px;fill:none;stroke:var(--bank-muted);stroke-width:1.7;transition:transform 140ms ease; }
+#bank .kartu-soal[open] .bank-question-chevron { transform:rotate(180deg); }
+#bank .bank-question-detail { padding:4px 0 18px 42px!important; }
+#bank .bank-question-detail .teks-soal { margin:0 0 12px;color:var(--bank-ink);font:400 14px/1.7 "Fredoka",system-ui,sans-serif;overflow-wrap:anywhere; }
+#bank .bank-question-detail .teks-soal>:first-child { margin-top:0; }
+#bank .bank-question-detail .teks-soal img { max-width:100%;height:auto; }
+#bank .bank-question-detail .teks-soal table { display:block;max-width:100%;overflow-x:auto; }
+#bank .bank-question-type { margin:0 0 8px;color:var(--bank-muted);font:400 11px/1.4 "Fredoka",system-ui,sans-serif; }
+#bank .bank-question-detail .feedback {
+  margin-top:12px;padding:12px 14px;border:1px solid var(--bank-line);border-radius:10px;
+  background:var(--bank-raised);color:var(--bank-ink);font:400 13px/1.65 "Fredoka",system-ui,sans-serif;
+}
+#bank .bank-question-detail .feedback>strong { display:block;margin:0 0 5px;font:600 12px/1.4 "Fredoka",system-ui,sans-serif; }
+#bank .bank-question-tools { display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bank-line); }
+#bank .bank-inline-field { display:grid;gap:4px;min-width:145px; }
+#bank .bank-inline-field>span { color:var(--bank-muted);font:500 10px/1.3 "Fredoka",system-ui,sans-serif; }
+#bank .bank-inline-field .input {
+  min-width:0;min-height:34px;max-width:220px;padding:6px 9px;border:1px solid var(--bank-line)!important;
+  border-radius:7px!important;background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  font:400 11px/1.3 "Fredoka",system-ui,sans-serif!important;box-shadow:none!important;
+}
+#bank .bank-question-tools .btn { min-height:34px;font:500 11px/1.25 "Fredoka",system-ui,sans-serif!important; }
+#bank .state-kosong {
+  display:grid;justify-items:start;gap:5px;margin:0;padding:28px 22px;
+  border:1px solid var(--bank-line);border-radius:14px;background:var(--bank-surface);text-align:left;
+}
+#bank .state-kosong strong { color:var(--bank-ink);font:600 16px/1.35 "Fredoka",system-ui,sans-serif; }
+#bank .state-kosong p { margin:0;color:var(--bank-muted);font:400 13px/1.55 "Fredoka",system-ui,sans-serif; }
+
+@media(max-width:980px) {
+  #bank .bank-workspace { grid-template-columns:minmax(210px,236px) minmax(0,1fr);gap:14px; }
+  #bank .bank-sidebar { padding:15px; }
+  #bank .bank-toolbar { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  #bank .bank-toolbar .bank-search-field { grid-column:1/-1; }
+}
+@media(max-width:760px) {
+  #bank { padding-bottom:26px; }
+  #bank .bank-page-head { align-items:flex-start;flex-direction:row;gap:12px;margin-bottom:16px;padding-bottom:14px; }
+  #bank .bank-page-title { gap:9px; }
+  #bank .bank-page-icon { width:21px;height:21px;flex-basis:21px; }
+  #bank .bank-page-title h1 { font-size:25px; }
+  #bank .bank-page-title p { font-size:12px; }
+  #bank .bank-add-question { flex:0 0 auto;min-height:38px;padding:7px 10px;font-size:11px!important; }
+  #bank .ringkasan-bank { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  #bank .ringkasan-bank .stat-tile { padding:10px 12px!important; }
+  #bank .ringkasan-bank .stat-tile:nth-child(2) { border-right:0!important; }
+  #bank .ringkasan-bank .stat-tile:nth-child(-n+2) { border-bottom:1px solid var(--bank-line)!important; }
+  #bank .bank-workspace { grid-template-columns:minmax(0,1fr);gap:14px; }
+  #bank .bank-sidebar { position:static;padding:15px; }
+  #bank .bank-folder-list { display:flex;flex-wrap:wrap;gap:5px;max-height:196px;overflow:auto; }
+  #bank .bank-folder-link { flex:1 1 170px;min-width:0;min-height:38px; }
+  #bank .bank-sidebar-section+.bank-sidebar-section { margin-top:14px;padding-top:13px; }
+  #bank .bank-content-head { margin-bottom:10px; }
+  #bank .bank-content-head h2 { font-size:16px; }
+  #bank .bank-toolbar { padding:12px;gap:9px!important; }
+  #bank .bank-toolbar .bank-search-field { grid-column:1/-1; }
+  #bank .bank-question-summary { gap:9px;min-height:64px; }
+}
+@media(max-width:520px) {
+  #bank .bank-page-title h1 { font-size:23px; }
+  #bank .bank-page-title p { max-width:230px; }
+  #bank .bank-add-question { min-width:0;white-space:nowrap; }
+  #bank .bank-toolbar { grid-template-columns:minmax(0,1fr)!important; }
+  #bank .bank-toolbar .bank-search-field { grid-column:auto; }
+  #bank .bank-folder-link { flex-basis:100%; }
+  #bank .bank-question-detail { padding-left:0!important; }
+  #bank .bank-question-summary { align-items:flex-start;padding:12px 0!important; }
+  #bank .bank-question-number { margin-top:2px; }
+  #bank .pratinjau-soal { display:-webkit-box;overflow:hidden;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2; }
+  #bank .bank-question-tools { align-items:stretch; }
+  #bank .bank-inline-field { flex:1 1 100%; }
+  #bank .bank-inline-field .input { width:100%;max-width:none; }
+  #bank .kartu-admin,#bank #kartu-form { padding:16px!important; }
+}
+:root[data-theme="dark"] #bank .bank-difficulty.tk-mudah { background:#1D342A;color:#8BC8A3; }
+:root[data-theme="dark"] #bank .bank-difficulty.tk-sedang { background:#3A3020;color:#DFC080; }
+:root[data-theme="dark"] #bank .bank-difficulty.tk-sulit { background:#3A2828;color:#E0A09A; }
