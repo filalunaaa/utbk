@@ -443,7 +443,7 @@ body[data-hal="koleksi"] main.container {
 
 
 /* 2026-12-21: real Koleksi workspace redesign — layout, state controls and menus. */
-#koleksi button { text-decoration:none!important; border-bottom:0!important; }
+#koleksi button { text-decoration:none!important; }
 #koleksi .koleksi-layout {
  display:grid!important; grid-template-columns:minmax(238px,272px) minmax(0,1fr)!important;
  align-items:start!important; gap:22px!important; min-width:0;
