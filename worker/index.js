@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "17477a78ac7231b3995843acc4ca09a58392f9fa";
-const FRONTEND_BUILD = "pengaturan-editorial-20261221-01";
+const FRONTEND_COMMIT = "49c88495390b70499cc08f7a74271f021264c131";
+const FRONTEND_BUILD = "pengaturan-full-layout-font-bg-20261221-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
