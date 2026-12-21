@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "f7602120810e69c13b16726391b9a96484644476";
-const FRONTEND_BUILD = "bank-workspace-20261221-01";
+const FRONTEND_COMMIT = "2b92dd9e3ad1eff9c4e8f2a227b357d1f4a10344";
+const FRONTEND_BUILD = "bank-dropdown-warmstone-20261221-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
