@@ -1445,43 +1445,44 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
 }
 
 
-/* Mobile Beranda selectors: the neutral surface hugs only the active choice.
-   The active dark button remains full-size; inactive labels stay on the page surface. */
+/* Mobile Beranda controls: a real stone backing sits only behind the active button. */
 @media (max-width: 600px) {
   #menu #kartu-grafik .gr-ctrl {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 6px !important;
-    margin: 12px 0 10px !important;
   }
 
   #menu #kartu-grafik #gr-periode,
   #menu #kartu-grafik #gr-metrik {
     display: inline-flex !important;
     flex: 0 0 auto !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
     width: fit-content !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
     gap: 6px !important;
     padding: 0 !important;
     overflow: visible !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
-    box-sizing: border-box !important;
+    box-shadow: none !important;
   }
 
-  #menu #kartu-grafik .gr-ctrl .seg > button {
+  #menu #kartu-grafik #gr-periode > button,
+  #menu #kartu-grafik #gr-metrik > button {
+    position: relative !important;
+    isolation: isolate !important;
     display: inline-flex !important;
     flex: 0 0 auto !important;
-    align-items: center !important;
-    justify-content: center !important;
     width: auto !important;
     min-width: 0 !important;
     min-height: 31px !important;
+    align-items: center !important;
+    justify-content: center !important;
     padding: 5px 10px !important;
     border: 0 !important;
     border-radius: 6px !important;
@@ -1490,40 +1491,25 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
     font: 500 .69rem/1.2 "Fredoka", system-ui, sans-serif !important;
     white-space: nowrap !important;
     box-shadow: none !important;
+    overflow: visible !important;
   }
 
-  #menu #kartu-grafik .gr-ctrl .seg > button[aria-pressed="true"] {
-    border-radius: 6px !important;
-    background: var(--dash-ink, #141413) !important;
+  #menu #kartu-grafik #gr-periode > button[aria-pressed="true"],
+  #menu #kartu-grafik #gr-metrik > button[aria-pressed="true"] {
+    background: #141413 !important;
     color: #FFFFFF !important;
     font-weight: 600 !important;
-    box-shadow: 0 0 0 2px var(--dash-stone, #F2F0EC) !important;
-  }
-  /* Full subtest names stay visible; the two equal columns allow a clean wrap. */
-  body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    gap: 0 !important;
-    overflow: hidden !important;
-    border-radius: 9px !important;
+    box-shadow: none !important;
   }
 
-  body[data-hal="materi"] #materi .mt-head > #mt-subtes.seg > button {
-    display: flex !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 44px !important;
-    flex: initial !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 7px 8px !important;
-    font-size: .72rem !important;
-    line-height: 1.18 !important;
-    white-space: normal !important;
-    text-align: center !important;
-    overflow-wrap: normal !important;
+  #menu #kartu-grafik #gr-periode > button[aria-pressed="true"]::before,
+  #menu #kartu-grafik #gr-metrik > button[aria-pressed="true"]::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: -3px !important;
+    border-radius: 9px !important;
+    background: #F2F0EC !important;
+    pointer-events: none !important;
   }
 }
