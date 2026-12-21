@@ -74,6 +74,9 @@
   opacity: 1 !important;
   filter: none !important;
   font-weight: 600 !important;
+  /* A real outer ring is more reliable than a shadow on mobile browsers. */
+  outline: 3px solid #F2F0EC !important;
+  outline-offset: 0 !important;
   box-shadow: 0 0 0 3px #F2F0EC !important;
   text-shadow: none !important;
 }
