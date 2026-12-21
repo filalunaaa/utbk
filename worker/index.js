@@ -29,7 +29,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "__FRONTEND_COMMIT__";
+const FRONTEND_COMMIT = "93a472f1c1f2715772f85a68e2290d7b0503aab4";
 const FRONTEND_BUILD = "koleksi-match-materi-bg-font-20261221-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
