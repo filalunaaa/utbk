@@ -382,3 +382,299 @@ body[data-hal="pengaturan"] .toast-neon {
 @media (prefers-reduced-motion: reduce) {
   #pengaturan .set-kat { transition: none; }
 }
+
+
+/* 2026-12-21: settings page cascade and full-height surface repair */
+/* The app's global body * font rule is !important. Match that priority locally,
+   so every settings label/control uses the same type family rather than a mix. */
+#pengaturan,
+#pengaturan *,
+#pengaturan *::before,
+#pengaturan *::after {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+
+/* Paint the document canvas, not only the body box. The root element is what
+   shows through below short content and beyond the body's painted area. */
+html:has(body[data-hal="pengaturan"]) {
+  min-height: 100%;
+  background-color: var(--dash-canvas, #F9F8F6) !important;
+  background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  background-attachment: fixed !important;
+}
+body[data-hal="pengaturan"] {
+  min-height: 100vh;
+  background: transparent !important;
+}
+body[data-hal="pengaturan"] main.container {
+  min-height: 100vh;
+  background: transparent !important;
+}
+:root[data-theme="dark"] html:has(body[data-hal="pengaturan"]),
+:root[data-theme="dark"] html:has(body[data-hal="pengaturan"]) body {
+  background-color: #0B1326 !important;
+}
+:root[data-theme="dark"] html:has(body[data-hal="pengaturan"]) {
+  background-image: radial-gradient(rgba(220, 226, 232, .09) 1px, transparent 1px) !important;
+}
+
+/* Recompose the category hub as a proper navigation grid. */
+#pengaturan {
+  max-width: 1080px !important;
+  padding: 0 0 56px;
+}
+#pengaturan #set-hub .page-head {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+}
+#pengaturan #set-hub .set-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  border: 0 !important;
+}
+#pengaturan #set-hub .set-kat {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) 16px !important;
+  align-items: center;
+  gap: 13px !important;
+  min-height: 104px;
+  padding: 17px 16px !important;
+  border: 1px solid var(--set-line) !important;
+  border-radius: 12px !important;
+  background: var(--set-surface) !important;
+  color: var(--set-ink) !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+#pengaturan #set-hub .set-kat:hover {
+  border-color: color-mix(in srgb, var(--set-accent) 38%, var(--set-line)) !important;
+  background: color-mix(in srgb, var(--set-stone) 56%, var(--set-surface)) !important;
+}
+#pengaturan #set-hub .set-ik {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--set-line);
+  border-radius: 9px;
+  background: var(--set-stone);
+  color: var(--set-accent);
+}
+#pengaturan #set-hub .set-ik svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+#pengaturan #set-hub .set-tx b {
+  display: block;
+  color: var(--set-ink);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.35;
+}
+#pengaturan #set-hub .set-tx small {
+  margin-top: 4px;
+  color: var(--set-muted);
+  font-size: 12px !important;
+  line-height: 1.45;
+}
+#pengaturan #set-hub .set-pn {
+  color: var(--set-muted);
+  font-size: 20px !important;
+}
+
+/* Detail pages use a consistent, readable content column with real surfaces. */
+#pengaturan .set-panel {
+  max-width: 900px !important;
+}
+#pengaturan .set-panel .set-jdl {
+  margin-bottom: 20px;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+}
+#pengaturan .set-panel .card {
+  margin: 0 0 14px !important;
+  padding: 22px 24px !important;
+  border: 1px solid var(--set-line) !important;
+  border-radius: 12px !important;
+  background: var(--set-surface) !important;
+  box-shadow: none !important;
+}
+#pengaturan .set-panel .card > .kartu-judul {
+  margin: 0 0 12px;
+  color: var(--set-ink);
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+#pengaturan .set-panel .label {
+  margin: 14px 0 7px;
+  color: var(--set-muted);
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+#pengaturan .set-panel .muted {
+  color: var(--set-muted);
+  font-size: 12px !important;
+  line-height: 1.55;
+}
+#pengaturan .set-panel .input {
+  min-height: 42px;
+  border: 1px solid var(--set-line) !important;
+  border-radius: 8px !important;
+  background: var(--set-surface) !important;
+  color: var(--set-ink) !important;
+  font-size: 13px !important;
+}
+#pengaturan .set-panel .btn,
+#pengaturan .set-panel .btn-profil-baris {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+/* Learning defaults: setting name and its control form aligned rows. */
+#pengaturan .set-panel[data-isi="belajar"] .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+  align-items: center;
+  gap: 9px 26px;
+}
+#pengaturan .set-panel[data-isi="belajar"] .card > .label {
+  margin: 0;
+  color: var(--set-ink);
+  font-size: 13px !important;
+}
+#pengaturan .set-panel[data-isi="belajar"] .card > .input {
+  grid-column: 2;
+}
+#pengaturan .set-panel[data-isi="belajar"] .card > div,
+#pengaturan .set-panel[data-isi="belajar"] .card > p.muted {
+  grid-column: 1 / -1;
+}
+#pengaturan .set-panel[data-isi="belajar"] .card > div[style] {
+  margin-top: 8px !important;
+}
+
+/* Try Out: clear time choice followed by evenly spaced behavior switches. */
+#pengaturan .set-panel[data-isi="tryout"] .card > .label:first-child {
+  margin: 0 0 8px;
+  color: var(--set-ink);
+  font-size: 14px !important;
+}
+#pengaturan .set-panel[data-isi="tryout"] #pilih-waktu-set {
+  display: flex;
+  gap: 8px 18px;
+  padding-bottom: 14px;
+}
+#pengaturan .set-panel[data-isi="tryout"] .sw-baris {
+  padding: 15px 0;
+}
+
+/* Appearance: two deliberate groups, each with compact choice rows. */
+#pengaturan .set-panel[data-isi="tampilan"] .card {
+  display: grid;
+  grid-template-columns: minmax(140px, .65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 24px;
+}
+#pengaturan .set-panel[data-isi="tampilan"] .card > .label {
+  margin: 0;
+  color: var(--set-ink);
+  font-size: 13px !important;
+}
+#pengaturan .set-panel[data-isi="tampilan"] .card > .pilihan {
+  grid-column: 2;
+  gap: 4px 18px;
+}
+#pengaturan .set-panel[data-isi="tampilan"] .card > .muted,
+#pengaturan .set-panel[data-isi="tampilan"] .card > .set-pratinjau,
+#pengaturan .set-panel[data-isi="tampilan"] .card > .kartu-judul {
+  grid-column: 1 / -1;
+}
+#pengaturan .set-panel[data-isi="tampilan"] .set-pratinjau {
+  margin-top: 4px;
+  padding: 16px 18px;
+}
+
+/* Privacy and data actions are laid out as separate decisions, not one long wall. */
+#pengaturan .set-panel[data-isi="privasi"],
+#pengaturan .set-panel[data-isi="data"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 14px;
+}
+#pengaturan .set-panel[data-isi="privasi"] > .set-balik,
+#pengaturan .set-panel[data-isi="privasi"] > .set-jdl,
+#pengaturan .set-panel[data-isi="data"] > .set-balik,
+#pengaturan .set-panel[data-isi="data"] > .set-jdl {
+  grid-column: 1 / -1;
+}
+#pengaturan .set-panel[data-isi="data"] .zona-bahaya {
+  grid-column: 1 / -1;
+}
+#pengaturan .set-panel[data-isi="data"] .card {
+  min-width: 0;
+}
+#pengaturan .set-panel[data-isi="data"] .card p {
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-panel[data-isi="tentang"] .card {
+  padding: 20px 22px !important;
+}
+#pengaturan .set-panel[data-isi="tentang"] .set-det {
+  padding: 14px 0;
+}
+
+/* Keep the background and layout continuous at narrow widths. */
+@media (max-width: 760px) {
+  #pengaturan { max-width: 100% !important; }
+  #pengaturan #set-hub .set-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+  #pengaturan #set-hub .set-kat {
+    min-height: 82px;
+    padding: 13px 14px !important;
+  }
+  #pengaturan .set-panel[data-isi="privasi"],
+  #pengaturan .set-panel[data-isi="data"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  #pengaturan .set-panel[data-isi="privasi"] > .set-balik,
+  #pengaturan .set-panel[data-isi="privasi"] > .set-jdl,
+  #pengaturan .set-panel[data-isi="data"] > .set-balik,
+  #pengaturan .set-panel[data-isi="data"] > .set-jdl,
+  #pengaturan .set-panel[data-isi="data"] .zona-bahaya {
+    grid-column: 1;
+  }
+  #pengaturan .set-panel[data-isi="belajar"] .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  #pengaturan .set-panel[data-isi="belajar"] .card > .input {
+    grid-column: 1;
+    margin-bottom: 9px;
+  }
+  #pengaturan .set-panel[data-isi="tampilan"] .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  #pengaturan .set-panel[data-isi="tampilan"] .card > .pilihan {
+    grid-column: 1;
+    margin-bottom: 9px;
+  }
+  #pengaturan .set-panel .card {
+    padding: 17px 16px !important;
+  }
+}
+@media (max-width: 420px) {
+  #pengaturan .page-head h2 { font-size: 26px !important; }
+  #pengaturan #set-hub .set-kat { grid-template-columns: 38px minmax(0, 1fr) 14px !important; }
+  #pengaturan #set-hub .set-ik { width: 38px; height: 38px; }
+  #pengaturan .set-panel .card { padding: 15px 14px !important; }
+}
