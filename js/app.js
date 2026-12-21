@@ -2275,7 +2275,7 @@ function renderKoleksiSoal() {
  });
  const panah = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  const combo = (key,label,current,items,defaultLabel,withSearch=true,itemId="") => {
-  const options = [{value:"",label:defaultLabel}].concat(items);
+  const options = itemId ? items : [{value:"",label:defaultLabel}].concat(items);
   const selected = options.find(o => String(o.value) === String(current)) || options[0];
   const popId = "koleksi-pop-" + key + (itemId ? "-" + String(itemId).replace(/[^a-z0-9_-]/gi,"-") : "");
   return '<div class="fcombo '+(itemId ? "koleksi-status-combo" : "koleksi-filter-combo")+'">' +
