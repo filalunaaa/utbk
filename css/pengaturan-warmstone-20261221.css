@@ -679,3 +679,164 @@ html[data-theme="dark"]:has(body[data-hal="pengaturan"]) body[data-hal="pengatur
   #pengaturan #set-hub .set-ik { width: 38px; height: 38px; }
   #pengaturan .set-panel .card { padding: 15px 14px !important; }
 }
+
+
+/* Preferensi Belajar dropdowns: style both the trigger and the body-level menu.
+   ui-components.js portals the listbox to <body>, outside #pengaturan. */
+#pengaturan .set-panel[data-isi="belajar"] .nl-pengaturan-trigger {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--set-line) !important;
+  border-radius: 8px !important;
+  background: var(--set-surface) !important;
+  color: var(--set-ink) !important;
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+  text-align: left;
+  box-shadow: none !important;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+#pengaturan .set-panel[data-isi="belajar"] .nl-pengaturan-trigger:hover {
+  border-color: color-mix(in srgb, var(--set-accent) 42%, var(--set-line)) !important;
+  background: var(--set-surface) !important;
+}
+#pengaturan .set-panel[data-isi="belajar"] .nl-pengaturan-trigger.nl-aktif,
+#pengaturan .set-panel[data-isi="belajar"] .nl-pengaturan-trigger:focus-visible {
+  border-color: var(--set-accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--set-accent) 15%, transparent) !important;
+  outline-offset: 1px;
+}
+#pengaturan .set-panel[data-isi="belajar"] .nl-pengaturan-trigger .nl-teks {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--set-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#pengaturan .set-panel[data-isi="belajar"] .nl-pengaturan-trigger svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--set-muted);
+  stroke: currentColor;
+}
+
+/* The listbox is rendered as a portal, so scope it by its source marker. */
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan,
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan * {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan {
+  z-index: 260;
+  min-width: 180px;
+  padding: 6px;
+  border: 1px solid var(--dash-line, #EAE7E1);
+  border-radius: 10px;
+  background: var(--dash-surface, #FFFFFF);
+  color: var(--dash-ink, #141413);
+  box-shadow: 0 8px 24px rgba(20, 20, 19, .10);
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-daftar {
+  max-height: min(280px, 48vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dash-ink, #141413);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+  text-align: left;
+  cursor: pointer;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi:hover,
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi.aktif {
+  background: var(--dash-stone, #F2F0EC);
+  color: var(--dash-ink, #141413);
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi.dipilih {
+  background: var(--dash-stone, #F2F0EC);
+  color: var(--dash-ink, #141413);
+  font-weight: 500 !important;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi.dipilih::after {
+  content: "✓";
+  flex: 0 0 auto;
+  color: var(--dash-accent, #3B556E);
+  font-size: 13px;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-cari-w {
+  padding: 2px 2px 7px;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-cari {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--dash-line, #EAE7E1);
+  border-radius: 8px;
+  background: var(--dash-surface, #FFFFFF);
+  color: var(--dash-ink, #141413);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-cari:focus {
+  border-color: var(--dash-accent, #3B556E);
+  outline: 2px solid color-mix(in srgb, var(--dash-accent, #3B556E) 14%, transparent);
+  outline-offset: 1px;
+}
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-info {
+  padding: 10px;
+  color: var(--dash-muted, #6E6D68);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif !important;
+}
+
+/* Match the same component to Pengaturan's ink-and-stone dark theme. */
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan {
+  border-color: #314258;
+  background: #111B33;
+  color: #E7EEF8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi {
+  color: #E7EEF8;
+}
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi:hover,
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi.aktif,
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi.dipilih {
+  background: #17263A;
+  color: #E7EEF8;
+}
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-opsi.dipilih::after {
+  color: #B8CBE2;
+}
+html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan .nl-cari {
+  border-color: #314258;
+  background: #111B33;
+  color: #E7EEF8;
+}
+@media (max-width: 640px) {
+  body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan.nl-sheet {
+    border-color: var(--dash-line, #EAE7E1);
+    border-radius: 12px 12px 0 0;
+    background: var(--dash-surface, #FFFFFF);
+    box-shadow: 0 -8px 24px rgba(20, 20, 19, .08);
+  }
+  html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan.nl-sheet {
+    border-color: #314258;
+    background: #111B33;
+  }
+}
