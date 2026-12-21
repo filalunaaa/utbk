@@ -1031,9 +1031,9 @@
 }
 #setup #pilih-mapel .mapel-option-icon {
   display: block !important;
-  flex: 0 0 40px !important;
-  width: 40px !important;
-  height: 40px !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
   max-width: none !important;
   object-fit: contain !important;
   border: 0 !important;
@@ -1043,12 +1043,13 @@
 }
 #setup #pilih-mapel .mapel-label {
   display: inline-block !important;
-  flex: 0 1 auto !important;
+  flex: 0 1 108px !important;
   min-width: 0 !important;
+  max-width: 108px !important;
   padding: 0 !important;
   color: inherit !important;
-  font: 600 13px/1.2 "Fredoka", system-ui, sans-serif !important;
-  white-space: nowrap !important;
+  font: 600 13px/1.15 "Fredoka", system-ui, sans-serif !important;
+  white-space: normal !important;
   text-align: left !important;
 }
 #setup #pilih-mapel .mapel-full { display: inline !important; }
@@ -1069,7 +1070,7 @@
 @media (max-width: 1000px) {
   /* Give the two subject choices more room than the general "Semua" option. */
   #setup #pilih-mapel.seg {
-    grid-template-columns: minmax(56px, .62fr) repeat(2, minmax(0, 1.69fr)) !important;
+    grid-template-columns: minmax(64px, .8fr) repeat(2, minmax(0, 1.6fr)) !important;
   }
   #setup #pilih-mapel .chip > span {
     min-height: 60px !important;
