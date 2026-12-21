@@ -9238,7 +9238,6 @@ body[data-hal="menu"] .dash-gear {
   #menu #kartu-hitung .hero-tgl { font-size: .72rem !important; }
   #menu #kartu-grafik .gr-ctrl { gap: 6px !important; }
   #menu #kartu-grafik .gr-ctrl .seg { max-width: 100%; }
-  #menu #kartu-grafik .gr-ctrl .seg button { padding-inline: 9px !important; font-size: .65rem !important; }
   #menu #grafik { min-height: 210px; }
   #menu #kartu-ringkasan.sum-grid { gap: 7px !important; }
   #menu #kartu-ringkasan .sum-card { min-height: 86px; padding: 10px 4px !important; border-radius: 15px !important; }
@@ -11375,4 +11374,23 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 }
 @media(prefers-reduced-motion:reduce){
   
+}
+
+
+/* Beranda chart controls: reduce mobile control bulk while preserving touch usability. */
+@media (max-width: 600px) {
+  #menu #kartu-grafik .gr-ctrl .seg {
+    padding: 2px !important;
+    border-radius: 7px !important;
+  }
+  #menu #kartu-grafik .gr-ctrl .seg button {
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    font-size: .75rem !important;
+    line-height: 1.2 !important;
+  }
+  #menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
+    border-radius: 6px !important;
+  }
 }
