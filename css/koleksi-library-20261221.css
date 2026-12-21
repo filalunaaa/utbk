@@ -688,3 +688,100 @@ body[data-hal="koleksi"] main.container {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-inline: contain;
 }
+
+
+/* 2026-12-21: soften saved-question cards and remove the boxed number marker.
+   Each question gets its own quiet surface; content stays on a single readable column. */
+#koleksi .koleksi-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#koleksi .koleksi-item {
+  display: block !important;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 22px 18px;
+  border: 1px solid color-mix(in srgb, var(--koleksi-line) 84%, transparent) !important;
+  border-radius: 14px !important;
+  background: var(--koleksi-surface) !important;
+  color: var(--koleksi-ink);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, .025) !important;
+}
+#koleksi .koleksi-item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--koleksi-line) 84%, transparent) !important;
+}
+#koleksi .koleksi-item:hover {
+  border-color: color-mix(in srgb, var(--koleksi-ink) 16%, var(--koleksi-line)) !important;
+}
+#koleksi .koleksi-card-head {
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+#koleksi .koleksi-index {
+  display: inline-block;
+  flex: 0 0 24px;
+  width: auto;
+  height: auto;
+  margin: 2px 0 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--koleksi-muted);
+  font: 500 12px/1.35 "IBM Plex Mono", ui-monospace, monospace !important;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+#koleksi .koleksi-card-ident { padding-top: 0; }
+#koleksi .koleksi-question {
+  margin: 16px 0 12px 34px;
+}
+#koleksi .koleksi-answer {
+  margin: 0 0 0 34px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--koleksi-line);
+  border-bottom: 0;
+}
+#koleksi .koleksi-pembahasan {
+  margin: 2px 0 0 34px;
+  border-bottom: 0;
+}
+#koleksi .koleksi-pembahasan summary {
+  min-height: 38px;
+  padding: 7px 0;
+}
+#koleksi .koleksi-explanation { padding-bottom: 8px; }
+#koleksi .koleksi-card-actions {
+  margin: 12px 0 0 34px;
+}
+@media (max-width: 980px) {
+  #koleksi .koleksi-item { padding: 18px 18px 16px; }
+  #koleksi .koleksi-question,
+  #koleksi .koleksi-answer,
+  #koleksi .koleksi-pembahasan,
+  #koleksi .koleksi-card-actions { margin-left: 34px; }
+}
+@media (max-width: 520px) {
+  #koleksi .koleksi-item { padding: 16px 14px 14px; }
+  #koleksi .koleksi-card-head { gap: 10px; }
+  #koleksi .koleksi-index {
+    flex: 0 0 22px;
+    width: auto;
+    height: auto;
+    margin-top: 2px;
+  }
+  #koleksi .koleksi-question,
+  #koleksi .koleksi-answer,
+  #koleksi .koleksi-pembahasan,
+  #koleksi .koleksi-card-actions { margin-left: 0; }
+  #koleksi .koleksi-question { margin-top: 14px; }
+}
