@@ -6342,7 +6342,7 @@ function renderRekomendasi() {
   const kartu = (r) => `<article class="kartu-rek kat-${r.kat}">
       <div class="rek-card-head">
         <span class="rek-status rek-status-${r.kat}">${esc(r.judul)}</span>
-        <span class="rek-mapel" title="${esc(namaMapel(r.mapel))}">${esc(r.mapel || '-')}</span>
+        <span class="rek-mapel" title="${esc(namaMapel(r.mapel))}">${esc(namaMapel(r.mapel) || '-')}</span>
       </div>
       <h2 class="rek-topic-title">${esc(r.nama)}</h2>
       ${r.total ? `<div class="rek-performance">
