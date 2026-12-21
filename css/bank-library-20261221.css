@@ -313,3 +313,84 @@ body[data-hal="bank"] main.container { background:transparent!important; }
 :root[data-theme="dark"] #bank .bank-difficulty.tk-mudah { background:#1D342A;color:#8BC8A3; }
 :root[data-theme="dark"] #bank .bank-difficulty.tk-sedang { background:#3A3020;color:#DFC080; }
 :root[data-theme="dark"] #bank .bank-difficulty.tk-sulit { background:#3A2828;color:#E0A09A; }
+
+/* Dropdown portal for Bank Soal.
+   The shared UI component mounts its popup under <body>, outside #bank.
+   Scope these rules to the active page so its popup uses the same warm-stone
+   language as the redesigned workspace without changing other pages. */
+#bank .nl-trigger.input {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-width:0;min-height:39px;padding:8px 10px;
+  border:1px solid var(--bank-line)!important;border-radius:8px!important;
+  background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  font:400 12px/1.35 "Fredoka",system-ui,sans-serif!important;
+  text-align:left;box-shadow:none!important;cursor:pointer;
+}
+#bank .nl-trigger.input:hover:not(:disabled) {
+  border-color:var(--bank-line)!important;background:var(--bank-raised)!important;color:var(--bank-ink)!important;
+}
+#bank .nl-trigger.input.nl-aktif,
+#bank .nl-trigger.input:focus-visible {
+  border-color:var(--bank-accent)!important;background:var(--bank-surface)!important;
+  color:var(--bank-ink)!important;outline:2px solid color-mix(in srgb,var(--bank-accent) 15%,transparent);outline-offset:1px;
+}
+#bank .nl-trigger.input .nl-teks { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+#bank .nl-trigger.input svg { width:16px;height:16px;color:var(--bank-muted); }
+
+body[data-hal="bank"] .nl-pop.nl-pilih {
+  z-index:3200;min-width:200px;padding:6px;
+  border:1px solid var(--bank-line)!important;border-radius:12px!important;
+  background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  box-shadow:0 10px 28px rgba(20,20,19,.12)!important;
+  font-family:"Fredoka",system-ui,sans-serif!important;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-daftar {
+  max-height:inherit;overscroll-behavior:contain;padding:1px;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-opsi {
+  min-height:36px;padding:7px 10px;border-radius:7px!important;
+  background:transparent;color:var(--bank-ink);
+  font:400 12px/1.35 "Fredoka",system-ui,sans-serif!important;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-opsi:hover,
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-opsi.aktif {
+  background:var(--bank-raised)!important;color:var(--bank-ink)!important;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-opsi.dipilih {
+  background:var(--bank-raised)!important;color:var(--bank-accent)!important;font-weight:600!important;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-opsi.dipilih::after {
+  color:var(--bank-accent);font-size:12px;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-grup {
+  padding:9px 10px 4px;color:var(--bank-muted);
+  font:500 10px/1.35 "Fredoka",system-ui,sans-serif;
+  letter-spacing:.035em;text-transform:uppercase;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-cari {
+  min-height:38px;padding:8px 10px;
+  border:1px solid var(--bank-line)!important;border-radius:8px!important;
+  background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  font:400 12px/1.35 "Fredoka",system-ui,sans-serif!important;box-shadow:none!important;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-cari:focus {
+  border-color:var(--bank-accent)!important;outline:2px solid color-mix(in srgb,var(--bank-accent) 14%,transparent);outline-offset:1px;
+}
+body[data-hal="bank"] .nl-pop.nl-pilih .nl-info {
+  padding:12px 10px;color:var(--bank-muted);
+  font:400 12px/1.4 "Fredoka",system-ui,sans-serif;
+}
+body[data-hal="bank"] .nl-dim { background:rgba(20,20,19,.28); }
+body[data-hal="bank"] .nl-sheet.nl-pilih {
+  border-color:var(--bank-line)!important;border-radius:16px 16px 0 0!important;
+  background:var(--bank-surface)!important;color:var(--bank-ink)!important;
+  padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));
+}
+body[data-hal="bank"] .nl-sheet.nl-pilih::before { background:var(--bank-line); }
+body[data-hal="bank"] .nl-sheet.nl-pilih .nl-opsi {
+  min-height:44px;padding:10px;border-radius:8px!important;font-size:13px!important;
+}
+
+:root[data-theme="dark"] body[data-hal="bank"] .nl-pop.nl-pilih {
+  box-shadow:0 12px 30px rgba(0,0,0,.28)!important;
+}
