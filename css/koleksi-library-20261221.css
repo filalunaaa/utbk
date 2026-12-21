@@ -1,0 +1,420 @@
+/*
+ * Koleksi Soal — responsive library workspace
+ * Layout and presentation only; question data and saved-item actions remain in app.js.
+ */
+#koleksi {
+  --koleksi-canvas: var(--dash-canvas, #F9F8F6);
+  --koleksi-surface: var(--dash-surface, #FFFFFF);
+  --koleksi-stone: var(--dash-stone, #F2F0EC);
+  --koleksi-line: var(--dash-line, #EAE7E1);
+  --koleksi-ink: var(--dash-ink, #141413);
+  --koleksi-muted: var(--dash-muted, #6E6D68);
+  --koleksi-accent: var(--dash-accent, #3B556E);
+  width: 100%;
+  max-width: 1260px !important;
+  margin: 0 auto;
+  padding: 4px 0 36px;
+  color: var(--koleksi-ink);
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+body[data-hal="koleksi"] {
+  background-color: var(--koleksi-canvas, #F9F8F6) !important;
+  background-image: none !important;
+}
+:root[data-theme="dark"] #koleksi {
+  --koleksi-canvas: #0B1326;
+  --koleksi-surface: #111B33;
+  --koleksi-stone: #17263A;
+  --koleksi-line: #314258;
+  --koleksi-ink: #E7EEF8;
+  --koleksi-muted: #AFC0D5;
+  --koleksi-accent: #B8CBE2;
+}
+:root[data-theme="dark"] body[data-hal="koleksi"] {
+  background-color: #0B1326 !important;
+}
+#koleksi,
+#koleksi * { box-sizing: border-box; }
+#koleksi .koleksi-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 18px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--koleksi-line);
+}
+#koleksi .koleksi-page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+#koleksi .koleksi-page-title > svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  fill: none;
+  stroke: var(--koleksi-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#koleksi .koleksi-page-title h1 {
+  margin: 0;
+  color: var(--koleksi-ink);
+  font: 600 clamp(26px, 2.4vw, 32px)/1.16 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-page-title p {
+  margin: 6px 0 0;
+  color: var(--koleksi-muted);
+  font: 400 14px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-workspace { min-width: 0; }
+#koleksi .koleksi-status-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  min-width: 0;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--koleksi-line);
+}
+#koleksi .koleksi-status-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 2px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--koleksi-muted);
+  font: 500 13px/1.25 "Fredoka", system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#koleksi .koleksi-status-tab b {
+  color: inherit;
+  font: 500 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+#koleksi .koleksi-status-tab[aria-pressed="true"] {
+  border-bottom-color: var(--koleksi-accent);
+  color: var(--koleksi-ink);
+}
+#koleksi .koleksi-status-tab:focus-visible,
+#koleksi .koleksi-filter-reset:focus-visible,
+#koleksi .koleksi-delete:focus-visible {
+  outline: 2px solid var(--koleksi-accent);
+  outline-offset: 3px;
+}
+#koleksi .koleksi-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 14px;
+}
+#koleksi .koleksi-filter-fields {
+  display: grid;
+  grid-template-columns: minmax(150px, .9fr) minmax(180px, 1.15fr) minmax(180px, 1.15fr);
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#koleksi .koleksi-filter-fields label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--koleksi-muted);
+  font: 500 12px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-filter-fields .input,
+#koleksi .koleksi-status-control .input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--koleksi-line);
+  border-radius: 8px;
+  outline: 0;
+  background: var(--koleksi-surface);
+  color: var(--koleksi-ink);
+  font: 400 13px/1.35 "Fredoka", system-ui, sans-serif;
+  box-shadow: none;
+}
+#koleksi .koleksi-filter-fields .input:focus,
+#koleksi .koleksi-status-control .input:focus {
+  border-color: var(--koleksi-accent);
+  outline: 2px solid color-mix(in srgb, var(--koleksi-accent) 18%, transparent);
+  outline-offset: 1px;
+}
+#koleksi .koleksi-filter-fields .input:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+#koleksi .koleksi-filter-reset {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--koleksi-muted);
+  font: 500 13px/1.3 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#koleksi .koleksi-filter-reset:hover { color: var(--koleksi-ink); }
+#koleksi .koleksi-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin: 0 0 10px;
+}
+#koleksi .koleksi-results-head p {
+  margin: 0;
+  color: var(--koleksi-muted);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-results-head span { padding: 0 5px; color: var(--koleksi-line); }
+#koleksi .koleksi-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+#koleksi .koleksi-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--koleksi-line);
+  border-radius: 14px;
+  background: var(--koleksi-surface);
+  color: var(--koleksi-ink);
+  box-shadow: none;
+}
+#koleksi .koleksi-card-head {
+  min-width: 0;
+  margin: 0 0 14px;
+}
+#koleksi .koleksi-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+}
+#koleksi .koleksi-mapel {
+  color: var(--koleksi-accent);
+  font: 600 12px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-meta-dot { color: var(--koleksi-muted); }
+#koleksi .koleksi-topik {
+  color: var(--koleksi-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-subtopics {
+  margin: 4px 0 0;
+  color: var(--koleksi-muted);
+  font: 400 11px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-question {
+  min-width: 0;
+  color: var(--koleksi-ink);
+  font: 400 14px/1.7 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#koleksi .koleksi-question > :first-child { margin-top: 0; }
+#koleksi .koleksi-question img,
+#koleksi .koleksi-explanation img {
+  max-width: 100%;
+  height: auto;
+}
+#koleksi .koleksi-question table,
+#koleksi .koleksi-explanation table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+#koleksi .koleksi-answer {
+  min-width: 0;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--koleksi-line);
+}
+#koleksi .koleksi-answer-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: var(--koleksi-muted);
+  font: 400 12px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-answer-heading strong {
+  color: var(--koleksi-ink);
+  font: 600 12px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-kunci-isi {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+#koleksi .koleksi-opsi {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--koleksi-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-opsi > b { flex: 0 0 auto; color: var(--koleksi-ink); }
+#koleksi .koleksi-opsi-isi { min-width: 0; overflow-wrap: anywhere; }
+#koleksi .koleksi-pembahasan {
+  min-width: 0;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--koleksi-line);
+}
+#koleksi .koleksi-pembahasan summary {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--koleksi-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+  list-style-position: inside;
+}
+#koleksi .koleksi-pembahasan summary::marker { color: var(--koleksi-muted); }
+#koleksi .koleksi-explanation {
+  margin-top: 10px;
+  color: var(--koleksi-muted);
+  font: 400 13px/1.7 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#koleksi .koleksi-card-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+#koleksi .koleksi-status-control {
+  display: grid;
+  gap: 5px;
+  width: min(240px, calc(100% - 48px));
+  color: var(--koleksi-muted);
+  font: 500 11px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-status-control .input { min-height: 38px; }
+#koleksi .koleksi-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--koleksi-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--koleksi-muted);
+  cursor: pointer;
+}
+#koleksi .koleksi-delete:hover {
+  border-color: var(--koleksi-line);
+  background: var(--koleksi-stone);
+  color: var(--koleksi-ink);
+}
+#koleksi .koleksi-delete svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#koleksi .koleksi-empty,
+#koleksi .koleksi-access {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 24px 0 18px;
+  color: var(--koleksi-ink);
+}
+#koleksi .koleksi-empty h3 {
+  margin: 0;
+  color: var(--koleksi-ink);
+  font: 600 18px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-empty p,
+#koleksi .koleksi-access p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--koleksi-muted);
+  font: 400 14px/1.6 "Fredoka", system-ui, sans-serif;
+}
+#koleksi .koleksi-empty .btn,
+#koleksi .koleksi-access .btn {
+  margin-top: 8px;
+}
+@media (max-width: 1020px) {
+  #koleksi .koleksi-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  #koleksi { padding: 4px 0 24px; }
+  #koleksi .koleksi-page-head {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+  }
+  #koleksi .koleksi-status-tabs {
+    gap: 18px;
+    margin-right: -2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #koleksi .koleksi-status-tabs::-webkit-scrollbar { display: none; }
+  #koleksi .koleksi-status-tab { flex: 0 0 auto; min-height: 42px; }
+  #koleksi .koleksi-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  #koleksi .koleksi-filter-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #koleksi .koleksi-filter-fields label:last-child { grid-column: 1 / -1; }
+  #koleksi .koleksi-filter-reset { align-self: flex-start; min-height: 30px; }
+  #koleksi .koleksi-results-head { min-height: 26px; margin-bottom: 8px; }
+  #koleksi .koleksi-item { padding: 16px; }
+}
+@media (max-width: 460px) {
+  #koleksi .koleksi-page-title { gap: 9px; }
+  #koleksi .koleksi-page-title > svg { width: 21px; height: 21px; flex-basis: 21px; }
+  #koleksi .koleksi-page-title h1 { font-size: 25px; }
+  #koleksi .koleksi-page-title p { font-size: 13px; }
+  #koleksi .koleksi-status-tabs { gap: 16px; }
+  #koleksi .koleksi-status-tab { gap: 6px; font-size: 12px; }
+  #koleksi .koleksi-filter-fields { grid-template-columns: minmax(0, 1fr); }
+  #koleksi .koleksi-filter-fields label:last-child { grid-column: auto; }
+  #koleksi .koleksi-item { padding: 14px; }
+  #koleksi .koleksi-card-actions { gap: 9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #koleksi .koleksi-status-tab,
+  #koleksi .koleksi-delete,
+  #koleksi .koleksi-filter-reset {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+}
