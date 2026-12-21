@@ -2230,144 +2230,156 @@ const KoleksiSoal = {
 function renderTombolKoleksi(){const b=$('btn-koleksi-soal');if(!b||!sesi||!sesi.soal||!sesi.soal[sesi.i])return;const ok=KoleksiSoal.ada(sesi.soal[sesi.i].id);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>'+(ok?'Tersimpan':'Simpan soal')+'</span>';b.classList.toggle('is-saved',ok);b.setAttribute('aria-pressed',String(ok));}
 const FILTER_KOLEKSI={mapel:'',topik:'',subtopik:'',status:'semua'};
 function subtopikKoleksi(s){const ids=idSub(s),out=[];for(const k of Object.keys(TAKSONOMI))for(const r of TAKSONOMI[k].rumpun)for(const tp of r.topik)for(const sb of (tp.sub||[]))if(ids.includes(sb.id))out.push({id:sb.id,nama:sb.nama});return out;}
-function renderKoleksiSoal(){
- const el=$('isi-koleksi-soal');if(!el)return;
- if(!AkunApp.sesi()){
-  el.innerHTML='<div class="koleksi-access"><p>Masuk untuk menyimpan dan membuka koleksi soalmu.</p><button class="btn btn-primary" id="koleksi-masuk" type="button">Masuk dengan Google</button></div>';
-  const b=$('koleksi-masuk');if(b)b.onclick=()=>aksiAkun('google');
+function renderKoleksiSoal() {
+ const el = $("isi-koleksi-soal");
+ if (!el) return;
+ if (!AkunApp.sesi()) {
+  el.innerHTML = '<div class="koleksi-access"><p>Masuk untuk menyimpan dan membuka koleksi soalmu.</p><button class="koleksi-access-button" id="koleksi-masuk" type="button">Masuk dengan Google</button></div>';
+  const masuk = $("koleksi-masuk");
+  if (masuk) masuk.onclick = () => aksiAkun("google");
   return;
  }
- const d=KoleksiSoal.ambil();
- const c={belum:0,proses:0,kuasai:0};
- d.forEach(x=>{const st=['belum','proses','kuasai'].includes(x.status)?x.status:'belum';c[st]++;});
- const maps=[...new Set(d.map(x=>(x.soal||{}).mataPelajaran).filter(Boolean))].sort();
- if(!maps.includes(FILTER_KOLEKSI.mapel))FILTER_KOLEKSI.mapel='';
- const dm=d.filter(x=>!FILTER_KOLEKSI.mapel||(x.soal||{}).mataPelajaran===FILTER_KOLEKSI.mapel);
- const tops=[...new Set(dm.map(x=>namaTopikResmi(x.soal||{})).filter(Boolean))].sort();
- if(!tops.includes(FILTER_KOLEKSI.topik))FILTER_KOLEKSI.topik='';
- const dt=dm.filter(x=>!FILTER_KOLEKSI.topik||namaTopikResmi(x.soal||{})===FILTER_KOLEKSI.topik);
- const subs=[];dt.forEach(x=>subtopikKoleksi(x.soal||{}).forEach(sb=>{if(!subs.some(y=>y.id===sb.id))subs.push(sb)}));
- if(!subs.some(x=>x.id===FILTER_KOLEKSI.subtopik))FILTER_KOLEKSI.subtopik='';
- if(!['semua','belum','proses','kuasai'].includes(FILTER_KOLEKSI.status))FILTER_KOLEKSI.status='semua';
- const tampil=d.filter(x=>{
-  const s=x.soal||{},st=['belum','proses','kuasai'].includes(x.status)?x.status:'belum';
-  return(!FILTER_KOLEKSI.mapel||s.mataPelajaran===FILTER_KOLEKSI.mapel)
-   &&(!FILTER_KOLEKSI.topik||namaTopikResmi(s)===FILTER_KOLEKSI.topik)
-   &&(!FILTER_KOLEKSI.subtopik||idSub(s).includes(FILTER_KOLEKSI.subtopik))
-   &&(FILTER_KOLEKSI.status==='semua'||st===FILTER_KOLEKSI.status);
+ const data = KoleksiSoal.ambil();
+ if (!data.length) {
+  el.innerHTML = '<div class="koleksi-empty"><h2>Belum ada soal tersimpan</h2><p>Saat menemukan soal yang ingin dipelajari lagi, tekan <strong>Simpan soal</strong> ketika latihan.</p></div>';
+  rumus(el);
+  return;
+ }
+ const jumlah = { belum: 0, proses: 0, kuasai: 0 };
+ data.forEach((x) => {
+  const st = ["belum","proses","kuasai"].includes(x.status) ? x.status : "belum";
+  jumlah[st]++;
  });
- const cards=tampil.map(x=>{
-  const s=x.soal||{},st=['belum','proses','kuasai'].includes(x.status)?x.status:'belum';
-  const subsText=subtopikKoleksi(s).map(sb=>esc(sb.nama)).join(' · ');
+ const status = [
+  {key:"semua",label:"Semua soal",count:data.length},
+  {key:"belum",label:"Belum dipelajari",count:jumlah.belum},
+  {key:"proses",label:"Sedang dipelajari",count:jumlah.proses},
+  {key:"kuasai",label:"Dikuasai",count:jumlah.kuasai}
+ ];
+ const maps = [...new Set(data.map(x => (x.soal||{}).mataPelajaran).filter(Boolean))].sort();
+ if (!maps.includes(FILTER_KOLEKSI.mapel)) FILTER_KOLEKSI.mapel = "";
+ const dataMapel = data.filter(x => !FILTER_KOLEKSI.mapel || (x.soal||{}).mataPelajaran === FILTER_KOLEKSI.mapel);
+ const tops = [...new Set(dataMapel.map(x => namaTopikResmi(x.soal||{})).filter(Boolean))].sort();
+ if (!tops.includes(FILTER_KOLEKSI.topik)) FILTER_KOLEKSI.topik = "";
+ const dataTopik = dataMapel.filter(x => !FILTER_KOLEKSI.topik || namaTopikResmi(x.soal||{}) === FILTER_KOLEKSI.topik);
+ const subs = [];
+ dataTopik.forEach(x => subtopikKoleksi(x.soal||{}).forEach(sb => { if (!subs.some(y => y.id === sb.id)) subs.push(sb); }));
+ if (!subs.some(x => x.id === FILTER_KOLEKSI.subtopik)) FILTER_KOLEKSI.subtopik = "";
+ if (!["semua","belum","proses","kuasai"].includes(FILTER_KOLEKSI.status)) FILTER_KOLEKSI.status = "semua";
+ const hasil = data.filter(x => {
+  const s = x.soal||{}, st = ["belum","proses","kuasai"].includes(x.status) ? x.status : "belum";
+  return (!FILTER_KOLEKSI.mapel || s.mataPelajaran === FILTER_KOLEKSI.mapel)
+   && (!FILTER_KOLEKSI.topik || namaTopikResmi(s) === FILTER_KOLEKSI.topik)
+   && (!FILTER_KOLEKSI.subtopik || idSub(s).includes(FILTER_KOLEKSI.subtopik))
+   && (FILTER_KOLEKSI.status === "semua" || st === FILTER_KOLEKSI.status);
+ });
+ const panah = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ const combo = (key,label,current,items,defaultLabel,withSearch=true,itemId="") => {
+  const options = [{value:"",label:defaultLabel}].concat(items);
+  const selected = options.find(o => String(o.value) === String(current)) || options[0];
+  const popId = "koleksi-pop-" + key + (itemId ? "-" + String(itemId).replace(/[^a-z0-9_-]/gi,"-") : "");
+  return '<div class="fcombo '+(itemId ? "koleksi-status-combo" : "koleksi-filter-combo")+'">' +
+   '<button type="button" class="fcombo-btn" data-koleksi-dropdown aria-haspopup="listbox" aria-expanded="false" aria-controls="'+popId+'">'+
+    (itemId ? '<span class="koleksi-status-dot" data-status="'+esc(current)+'" aria-hidden="true"></span>' : '')+
+    '<span class="fc-teks">'+esc(selected.label)+'</span>'+panah+'</button>'+
+   '<div class="fcombo-pop" id="'+popId+'" hidden>'+
+    (withSearch ? '<input class="input" type="search" data-koleksi-search placeholder="Cari '+esc(label.toLowerCase())+'..." autocomplete="off" aria-label="Cari '+esc(label.toLowerCase())+'">' : '')+
+    '<ul class="fcombo-list" role="listbox" aria-label="'+esc(label)+'">'+
+     options.map(o => '<li><button type="button" role="option" data-koleksi-choice="'+(itemId?"status":"filter")+'" '+(itemId?'data-id="'+esc(itemId)+'"':'data-filter="'+esc(key)+'"')+' data-value="'+esc(o.value)+'" aria-selected="'+String(String(o.value)===String(current))+'">'+esc(o.label)+'</button></li>').join("")+
+    '</ul><p class="fcombo-nihil" data-koleksi-no-match hidden>Tidak ada pilihan yang cocok.</p></div></div>';
+ };
+ const cards = hasil.map((x,i) => {
+  const s=x.soal||{}, st=["belum","proses","kuasai"].includes(x.status)?x.status:"belum";
+  const subText=subtopikKoleksi(s).map(sb=>esc(sb.nama)).join(" · ");
   const jawaban=!adaIsian(s)&&Array.isArray(s.opsi)
    ?(adaGanda(s)?s.jawaban:[s.jawaban]).map(k=>{
       const n=indeksAngka(k);
-      return Number.isInteger(n)&&s.opsi[n]!==undefined
-       ?'<div class="koleksi-opsi"><b>'+labelOpsi(n)+'.</b><span class="koleksi-opsi-isi">'+sanitize(s.opsi[n])+'</span></div>'
-       :'';
-    }).join('')
-   :'';
-  return `<article class="koleksi-item">
-    <header class="koleksi-card-head">
-      <div class="koleksi-meta">
-        <span class="koleksi-mapel">${esc(s.mataPelajaran||'Soal')}</span>
-        <span class="koleksi-meta-dot" aria-hidden="true">·</span>
-        <span class="koleksi-topik">${esc(namaTopikResmi(s)||'Tanpa topik')}</span>
-      </div>
-      ${subsText?'<p class="koleksi-subtopics">'+subsText+'</p>':''}
-    </header>
-    <div class="koleksi-question">${konten(s.soal||'Konten soal tidak tersedia.',s.gambarSoal,'Gambar soal',s.grafik,s.visual,s.visualBlocks)}</div>
-    <section class="koleksi-answer" aria-label="Kunci jawaban">
-      <div class="koleksi-answer-heading"><span>Kunci jawaban</span><strong>${esc(kunciHuruf(s))}</strong></div>
-      ${jawaban?'<div class="koleksi-kunci-isi">'+jawaban+'</div>':''}
-    </section>
-    <details class="koleksi-pembahasan">
-      <summary>Lihat pembahasan</summary>
-      <div class="koleksi-explanation">${konten(s.pembahasan||'Pembahasan belum tersedia.',s.gambarPembahasan,'Gambar pembahasan',s.grafikPembahasan)}</div>
-    </details>
-    <footer class="koleksi-card-actions">
-      <label class="koleksi-status-control"><span>Status belajar</span>
-        <select class="input" data-koleksi-status="${esc(x.id)}">
-          <option value="belum" ${st==='belum'?'selected':''}>Belum dipelajari</option>
-          <option value="proses" ${st==='proses'?'selected':''}>Sedang dipelajari</option>
-          <option value="kuasai" ${st==='kuasai'?'selected':''}>Dikuasai</option>
-        </select>
-      </label>
-      <button class="koleksi-delete" type="button" data-koleksi-hapus="${esc(x.id)}" title="Hapus dari koleksi" aria-label="Hapus soal dari koleksi">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>
-      </button>
-    </footer>
-  </article>`;
- }).join('');
- const opts=(a,v,ph,key=x=>x,label=x=>x)=>'<option value="">'+ph+'</option>'+a.map(x=>'<option value="'+esc(key(x))+'" '+(key(x)===v?'selected':'')+'>'+esc(label(x))+'</option>').join('');
- const statusFilters=[
-  {key:'semua',label:'Semua',count:d.length},
-  {key:'belum',label:'Belum dipelajari',count:c.belum},
-  {key:'proses',label:'Sedang dipelajari',count:c.proses},
-  {key:'kuasai',label:'Dikuasai',count:c.kuasai}
- ];
- const filterAktif=Boolean(FILTER_KOLEKSI.mapel||FILTER_KOLEKSI.topik||FILTER_KOLEKSI.subtopik||FILTER_KOLEKSI.status!=='semua');
- el.innerHTML=`<div class="koleksi-workspace">
-  ${d.length?`<nav class="koleksi-status-tabs" aria-label="Filter status koleksi">
-    ${statusFilters.map(x=>'<button type="button" class="koleksi-status-tab" data-koleksi-status-filter="'+x.key+'" aria-pressed="'+String(FILTER_KOLEKSI.status===x.key)+'"><span>'+x.label+'</span><b>'+x.count+'</b></button>').join('')}
-   </nav>
-   <div class="koleksi-toolbar">
-    <div class="koleksi-filter-fields">
-     <label>Mapel<select class="input" data-koleksi-filter="mapel">${opts(maps,FILTER_KOLEKSI.mapel,'Semua mapel',x=>x,namaMapel)}</select></label>
-     <label>Topik<select class="input" data-koleksi-filter="topik" ${!tops.length?'disabled':''}>${opts(tops,FILTER_KOLEKSI.topik,'Semua topik')}</select></label>
-     <label>Subtopik<select class="input" data-koleksi-filter="subtopik" ${!subs.length?'disabled':''}>${opts(subs,FILTER_KOLEKSI.subtopik,'Semua subtopik',x=>x.id,x=>x.nama)}</select></label>
-    </div>
-    <button type="button" class="koleksi-filter-reset" data-koleksi-filter-reset ${filterAktif?'':'hidden'}>Reset filter</button>
-   </div>
-   <div class="koleksi-results-head"><p>${tampil.length} soal ditampilkan <span>·</span> ${d.length} tersimpan</p></div>
-   ${tampil.length?'<div class="koleksi-list">'+cards+'</div>':'<div class="koleksi-empty"><h3>Tidak ada soal yang cocok</h3><p>Coba ubah penyaring atau tampilkan semua status.</p></div>'}`
-   :'<div class="koleksi-empty"><h3>Belum ada soal tersimpan</h3><p>Saat menemukan soal yang ingin dipelajari lagi, tekan <strong>Simpan soal</strong> ketika latihan.</p></div>'}
- </div>`;
+      return Number.isInteger(n)&&s.opsi[n]!==undefined?'<div class="koleksi-opsi"><b>'+labelOpsi(n)+'.</b><span>'+sanitize(s.opsi[n])+'</span></div>':"";
+    }).join("")
+   :"";
+  const statusLabel=(status.find(q=>q.key===st)||status[1]).label;
+  const statusCombo=combo("status","Status belajar",st,[
+   {value:"belum",label:"Belum dipelajari"},
+   {value:"proses",label:"Sedang dipelajari"},
+   {value:"kuasai",label:"Dikuasai"}
+  ],statusLabel,false,x.id);
+  return '<article class="koleksi-item">'+
+   '<header class="koleksi-card-head"><span class="koleksi-index" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div class="koleksi-card-ident">'+
+    '<div class="koleksi-meta"><span class="koleksi-mapel">'+esc(namaMapel(s.mataPelajaran)||s.mataPelajaran||"Soal")+'</span><span aria-hidden="true">·</span><span class="koleksi-topik">'+esc(namaTopikResmi(s)||"Tanpa topik")+'</span></div>'+
+    (subText?'<p class="koleksi-subtopics">'+subText+'</p>':"")+
+   '</div></header>'+
+   '<div class="koleksi-question">'+konten(s.soal||"Konten soal tidak tersedia.",s.gambarSoal,"Gambar soal",s.grafik,s.visual,s.visualBlocks)+'</div>'+
+   '<section class="koleksi-answer" aria-label="Kunci jawaban"><div class="koleksi-answer-heading"><span>Kunci jawaban</span><strong>'+esc(kunciHuruf(s)||"—")+'</strong></div>'+(jawaban?'<div class="koleksi-kunci-isi">'+jawaban+'</div>':"")+'</section>'+
+   '<details class="koleksi-pembahasan"><summary>Lihat pembahasan</summary><div class="koleksi-explanation">'+konten(s.pembahasan||"Pembahasan belum tersedia.",s.gambarPembahasan,"Gambar pembahasan",s.grafikPembahasan)+'</div></details>'+
+   '<footer class="koleksi-card-actions"><label class="koleksi-status-control"><span>Status belajar</span>'+statusCombo+'</label>'+
+   '<button class="koleksi-delete" type="button" data-koleksi-hapus="'+esc(x.id)+'" title="Hapus dari koleksi" aria-label="Hapus soal dari koleksi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>Hapus</span></button></footer>'+
+  '</article>';
+ }).join("");
+ const aktif=Boolean(FILTER_KOLEKSI.mapel||FILTER_KOLEKSI.topik||FILTER_KOLEKSI.subtopik||FILTER_KOLEKSI.status!=="semua");
+ const namaStatus=(status.find(x=>x.key===FILTER_KOLEKSI.status)||status[0]).label;
+ el.innerHTML='<div class="koleksi-layout">'+
+  '<aside class="koleksi-sidebar" aria-label="Penyaring koleksi">'+
+   '<section class="koleksi-side-section"><div class="koleksi-side-heading"><h2>Status belajar</h2><p>'+data.length+' soal tersimpan</p></div>'+
+    '<nav class="koleksi-status-options" aria-label="Pilih status belajar">'+status.map(x=>'<button type="button" class="koleksi-status-option" data-koleksi-status-filter="'+x.key+'" aria-pressed="'+String(FILTER_KOLEKSI.status===x.key)+'"><span>'+x.label+'</span><b>'+x.count+'</b></button>').join("")+'</nav></section>'+
+   '<section class="koleksi-side-section koleksi-side-filters"><div class="koleksi-side-heading"><h2>Penyaring</h2><p>Persempit berdasarkan materi</p></div>'+
+    '<div class="koleksi-filter-fields">'+
+     '<label><span>Mata pelajaran</span>'+combo("mapel","Mata pelajaran",FILTER_KOLEKSI.mapel,maps.map(x=>({value:x,label:namaMapel(x)||x})),"Semua mapel")+'</label>'+
+     '<label><span>Topik</span>'+combo("topik","Topik",FILTER_KOLEKSI.topik,tops.map(x=>({value:x,label:x})),"Semua topik")+'</label>'+
+     '<label><span>Subtopik</span>'+combo("subtopik","Subtopik",FILTER_KOLEKSI.subtopik,subs.map(x=>({value:x.id,label:x.nama})),"Semua subtopik")+'</label>'+
+    '</div><button type="button" class="koleksi-filter-reset" data-koleksi-filter-reset '+(aktif?"":"hidden")+'>Reset penyaring</button></section>'+
+  '</aside>'+
+  '<section class="koleksi-content" aria-label="Daftar soal tersimpan"><header class="koleksi-content-head"><div><h2>'+esc(namaStatus)+'</h2><p>'+hasil.length+' dari '+data.length+' soal</p></div></header>'+
+   (hasil.length?'<div class="koleksi-list">'+cards+'</div>':'<div class="koleksi-empty"><h3>Tidak ada soal yang cocok</h3><p>Ubah status atau penyaring materi untuk melihat soal lainnya.</p><button type="button" class="koleksi-filter-reset koleksi-empty-reset" data-koleksi-filter-reset>Reset penyaring</button></div>')+
+  '</section></div>';
  rumus(el);
 }
-$('isi-koleksi-soal').addEventListener('change',e=>{
- const f=e.target.closest('[data-koleksi-filter]');
- if(f){
-  FILTER_KOLEKSI[f.dataset.koleksiFilter]=f.value;
-  if(f.dataset.koleksiFilter==='mapel'){FILTER_KOLEKSI.topik='';FILTER_KOLEKSI.subtopik='';}
-  if(f.dataset.koleksiFilter==='topik')FILTER_KOLEKSI.subtopik='';
-  renderKoleksiSoal();
-  return;
- }
- const b=e.target.closest('[data-koleksi-status]');
- if(!b)return;
- const d=KoleksiSoal.ambil(),x=d.find(v=>String(v.id)===b.dataset.koleksiStatus);
- if(x){x.status=b.value;KoleksiSoal.simpan(d);renderKoleksiSoal();}
-});
-$('isi-koleksi-soal').addEventListener('click', e => {
- const statusFilter=e.target.closest('[data-koleksi-status-filter]');
- if(statusFilter){
-  FILTER_KOLEKSI.status=statusFilter.dataset.koleksiStatusFilter;
-  renderKoleksiSoal();
-  return;
- }
- if(e.target.closest('[data-koleksi-filter-reset]')){
-  FILTER_KOLEKSI.mapel='';
-  FILTER_KOLEKSI.topik='';
-  FILTER_KOLEKSI.subtopik='';
-  FILTER_KOLEKSI.status='semua';
-  renderKoleksiSoal();
-  return;
- }
- const b=e.target.closest('[data-koleksi-hapus]');
- if(!b)return;
- konfirmUjian(
-  'Yakin ga nihh hapus dari koleksi soal?',
-  'Tindakan ini gabisa dibatalin loh.',
-  [
-   {label:'Gajadi deh',kelas:'btn-primary'},
-   {label:'Hapus aja',kelas:'btn-bahaya',fn:()=>{
-    KoleksiSoal.simpan(KoleksiSoal.ambil().filter(x=>String(x.id)!==b.dataset.koleksiHapus));
-    renderKoleksiSoal();
-    tampilkanToast('Soal dihapus dari koleksi.');
-   }}
-  ]
- );
+
+const wadahKoleksi = $("isi-koleksi-soal");
+if (wadahKoleksi) {
+ wadahKoleksi.addEventListener("click", (e) => {
+  const trigger=e.target.closest("[data-koleksi-dropdown]");
+  if(trigger&&wadahKoleksi.contains(trigger)){
+   const combo=trigger.closest(".fcombo"), buka=!combo.classList.contains("is-open");
+   wadahKoleksi.querySelectorAll(".fcombo.is-open").forEach(x=>{x.classList.remove("is-open");const b=x.querySelector("[data-koleksi-dropdown]"),p=x.querySelector(".fcombo-pop");if(b)b.setAttribute("aria-expanded","false");if(p)p.hidden=true;});
+   if(buka){combo.classList.add("is-open");const pop=combo.querySelector(".fcombo-pop");if(pop)pop.hidden=false;trigger.setAttribute("aria-expanded","true");const search=combo.querySelector("[data-koleksi-search]");if(search){search.value="";combo.querySelectorAll(".fcombo-list li").forEach(li=>li.hidden=false);const empty=combo.querySelector("[data-koleksi-no-match]");if(empty)empty.hidden=true;search.focus({preventScroll:true});}}
+   return;
+  }
+  const option=e.target.closest("[data-koleksi-choice]");
+  if(option){
+   if(option.dataset.koleksiChoice==="filter"){
+    const key=option.dataset.filter;FILTER_KOLEKSI[key]=option.dataset.value||"";
+    if(key==="mapel"){FILTER_KOLEKSI.topik="";FILTER_KOLEKSI.subtopik="";}
+    if(key==="topik")FILTER_KOLEKSI.subtopik="";
+   }else{
+    const saved=KoleksiSoal.ambil(),item=saved.find(x=>String(x.id)===String(option.dataset.id));
+    if(item){item.status=option.dataset.value;KoleksiSoal.simpan(saved);}
+   }
+   renderKoleksiSoal();return;
+  }
+  const statusFilter=e.target.closest("[data-koleksi-status-filter]");
+  if(statusFilter){FILTER_KOLEKSI.status=statusFilter.dataset.koleksiStatusFilter;renderKoleksiSoal();return;}
+  if(e.target.closest("[data-koleksi-filter-reset]")){FILTER_KOLEKSI.mapel="";FILTER_KOLEKSI.topik="";FILTER_KOLEKSI.subtopik="";FILTER_KOLEKSI.status="semua";renderKoleksiSoal();return;}
+  const del=e.target.closest("[data-koleksi-hapus]");if(!del)return;
+  const id=del.dataset.koleksiHapus;
+  konfirmUjian("Yakin ga nihh hapus dari koleksi soal?","Tindakan ini gabisa dibatalin loh.",[
+   {label:"Gajadi deh",kelas:"btn-primary"},
+   {label:"Hapus aja",kelas:"btn-bahaya",fn:()=>{KoleksiSoal.simpan(KoleksiSoal.ambil().filter(x=>String(x.id)!==String(id)));renderKoleksiSoal();tampilkanToast("Soal dihapus dari koleksi.");}}
+  ]);
+ });
+ wadahKoleksi.addEventListener("input",(e)=>{
+  const input=e.target.closest("[data-koleksi-search]");if(!input)return;
+  const query=input.value.trim().toLocaleLowerCase("id-ID"),pop=input.closest(".fcombo-pop");let count=0;
+  pop.querySelectorAll(".fcombo-list li").forEach(li=>{const match=li.textContent.toLocaleLowerCase("id-ID").includes(query);li.hidden=!match;if(match)count++;});
+  const empty=pop.querySelector("[data-koleksi-no-match]");if(empty)empty.hidden=count>0;
+ });
+ wadahKoleksi.addEventListener("keydown",(e)=>{
+  if(e.key!=="Escape")return;const combo=e.target.closest(".fcombo.is-open");if(!combo)return;
+  const trigger=combo.querySelector("[data-koleksi-dropdown]"),pop=combo.querySelector(".fcombo-pop");combo.classList.remove("is-open");if(pop)pop.hidden=true;if(trigger){trigger.setAttribute("aria-expanded","false");trigger.focus({preventScroll:true});}
+ });
+}
+document.addEventListener("click",(e)=>{
+ const root=$("isi-koleksi-soal");if(!root||!root.querySelector(".fcombo.is-open")||e.target.closest("#koleksi .fcombo"))return;
+ root.querySelectorAll(".fcombo.is-open").forEach(combo=>{combo.classList.remove("is-open");const b=combo.querySelector("[data-koleksi-dropdown]"),p=combo.querySelector(".fcombo-pop");if(b)b.setAttribute("aria-expanded","false");if(p)p.hidden=true;});
 });
 
 function renderSoal() {
