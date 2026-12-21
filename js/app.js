@@ -6336,17 +6336,39 @@ function renderRekomendasi() {
   }).sort((a, b) => a.urut - b.urut || (a.pct ?? 0) - (b.pct ?? 0));
 
   const jml = (...k) => daftar.filter((r) => k.includes(r.kat)).length;
-  const tile = (t, v, w) => `<div class="stat-tile"><span>${t}</span><strong${w ? ` style="color:var(--${w})"` : ''}>${v}</strong></div>`;
-  const kartu = (r) => `<div class="kartu-rek kat-${r.kat}">
-      <div class="baris-rek"><span class="badge-rek">${esc(r.judul)}</span><span class="pill-mapel" title="${esc(namaMapel(r.mapel))}">${esc(r.mapel || '-')}</span></div>
-      <h3>${esc(r.nama)}</h3>
-      ${r.total ? `<div class="rek-akurasi"><div class="progress"><div class="progress-bar" style="width:${r.pct}%;background:${warnaLevel(r.pct)}"></div></div><strong>${r.pct}%</strong></div><p class="muted" style="margin:0 0 8px">${r.total} soal dikerjakan</p>` : '<p class="muted" style="margin:6px 0 8px">Belum ada latihan</p>'}
-      ${subTopikRekHTML(r)}
-      <button class="btn btn-primary btn-kecil" data-latihan="${esc(r.nama)}">Latihan 5 soal</button>
+  const metrik = (label, value, tone) => `<div class="rek-metric rek-metric-${tone}">
+      <span>${label}</span><strong>${value}</strong>
     </div>`;
+  const kartu = (r) => `<article class="kartu-rek kat-${r.kat}">
+      <div class="rek-card-head">
+        <span class="rek-status rek-status-${r.kat}">${esc(r.judul)}</span>
+        <span class="rek-mapel" title="${esc(namaMapel(r.mapel))}">${esc(r.mapel || '-')}</span>
+      </div>
+      <h2 class="rek-topic-title">${esc(r.nama)}</h2>
+      ${r.total ? `<div class="rek-performance">
+          <div class="rek-performance-head"><span>Akurasi latihan</span><strong>${r.pct}%</strong></div>
+          <div class="rek-progress" role="img" aria-label="Akurasi ${r.pct} persen"><i style="width:${r.pct}%;background:${warnaLevel(r.pct)}"></i></div>
+          <div class="rek-performance-foot"><span>${r.total} soal dikerjakan</span><span>${r.total} percobaan</span></div>
+        </div>` : `<div class="rek-no-data"><strong>Belum ada latihan</strong><span>Topik ini belum memiliki riwayat pengerjaan.</span></div>`}
+      <div class="rek-card-detail">${subTopikRekHTML(r)}</div>
+      <button type="button" class="rek-main-action" data-latihan="${esc(r.nama)}">
+        Latihan 5 soal
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </article>`;
+
   $('isi-rekomendasi').innerHTML =
-    `<div class="ringkasan-bank" style="margin-top:16px">${tile('Prioritas tinggi', jml('tinggi'), 'salah')}${tile('Perlu latihan', jml('sedang'), 'warning')}${tile('Data kurang', jml('belum', 'sedikit'))}${tile('Sudah baik', jml('baik'), 'benar')}</div>` +
-    (daftar.length ? `<div class="rek-grid">${daftar.map(kartu).join('')}</div>` : '<div class="state-kosong"><strong>Belum ada topik</strong><p class="muted">Tambahkan soal ke bank atau tunggu soal bawaan dimuat.</p></div>');
+    `<section class="rek-overview" aria-label="Ringkasan rekomendasi">
+      ${metrik('Prioritas tinggi', jml('tinggi'), 'urgent')}
+      ${metrik('Perlu latihan', jml('sedang'), 'medium')}
+      ${metrik('Data kurang', jml('belum', 'sedikit'), 'limited')}
+      ${metrik('Sudah baik', jml('baik'), 'good')}
+    </section>
+    <div class="rek-list-heading">
+      <div><h2>Topik yang perlu diperhatikan</h2><p>Disusun dari kebutuhan latihan tertinggi ke terendah.</p></div>
+      <span>${daftar.length} topik</span>
+    </div>
+    ${daftar.length ? `<div class="rek-grid">${daftar.map(kartu).join('')}</div>` : `<div class="rek-empty"><strong>Belum ada topik untuk ditampilkan</strong><p>Tambahkan soal ke bank atau tunggu soal bawaan selesai dimuat.</p></div>`}`;
 }
 
 // ---------- Profil publik (#/u/username) ----------

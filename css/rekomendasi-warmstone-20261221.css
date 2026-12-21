@@ -1,0 +1,487 @@
+/* Rekomendasi Belajar — warm-stone learning workspace */
+body[data-hal="rekomendasi"] {
+  --rek-canvas:var(--dash-canvas,#F9F8F6);
+  --rek-dot:var(--dash-dot,#E5E4E0);
+  --rek-surface:var(--dash-surface,#FFFFFF);
+  --rek-stone:var(--dash-stone,#F2F0EC);
+  --rek-line:var(--dash-line,#EAE7E1);
+  --rek-ink:var(--dash-ink,#141413);
+  --rek-muted:var(--dash-muted,#6E6D68);
+  --rek-accent:var(--dash-accent,#3B556E);
+  --rek-urgent:#A45A50;
+  --rek-medium:#9A6B2E;
+  --rek-limited:#78838D;
+  --rek-good:#34775B;
+  background-color:var(--rek-canvas)!important;
+  background-image:radial-gradient(var(--rek-dot) 1px,transparent 1px)!important;
+  background-size:20px 20px!important;
+  color:var(--rek-ink)!important;
+}
+:root[data-theme="dark"] body[data-hal="rekomendasi"] {
+  --rek-canvas:#0B1326;
+  --rek-dot:rgba(220,226,232,.09);
+  --rek-surface:#142237;
+  --rek-stone:#1D3048;
+  --rek-line:#314258;
+  --rek-ink:#E7EEF8;
+  --rek-muted:#AFC0D5;
+  --rek-accent:#AFC0D5;
+  --rek-urgent:#D58B80;
+  --rek-medium:#D7AC70;
+  --rek-limited:#AFC0D5;
+  --rek-good:#79B99B;
+}
+body[data-hal="rekomendasi"] main.container {background:transparent!important}
+body[data-hal="rekomendasi"] .sidebar,
+body[data-hal="rekomendasi"] .bottomnav {
+  background:var(--rek-surface)!important;
+  border-color:var(--rek-line)!important;
+}
+body[data-hal="rekomendasi"] .side-nav .nav-link.nl,
+body[data-hal="rekomendasi"] .bottomnav .nav-link.nl {
+  border-radius:999px!important;
+  color:var(--rek-muted)!important;
+}
+body[data-hal="rekomendasi"] .side-nav .nav-link.nl.aktif,
+body[data-hal="rekomendasi"] .bottomnav .nav-link.nl.aktif {
+  background:var(--rek-stone)!important;
+  color:var(--rek-ink)!important;
+  box-shadow:none!important;
+}
+body[data-hal="rekomendasi"] .side-nav .nav-link.nl.aktif svg,
+body[data-hal="rekomendasi"] .bottomnav .nav-link.nl.aktif svg {
+  color:var(--rek-accent)!important;
+  stroke:var(--rek-accent)!important;
+}
+body[data-hal="rekomendasi"] .topbar {
+  background:var(--rek-surface)!important;
+  color:var(--rek-ink)!important;
+  border-bottom:1px solid var(--rek-line);
+  box-shadow:none!important;
+}
+body[data-hal="rekomendasi"] .mobile-page-name {color:var(--rek-ink)!important}
+body[data-hal="rekomendasi"] .mobile-menu-toggle {background:transparent!important;color:var(--rek-ink)!important}
+
+#rekomendasi,#rekomendasi * {box-sizing:border-box}
+#rekomendasi {
+  width:100%;
+  max-width:1260px;
+  margin:0 auto;
+  padding:4px 0 42px;
+  color:var(--rek-ink);
+  font-family:"Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-page-head {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin:0 0 20px;
+  padding:0 0 18px;
+  border-bottom:1px solid var(--rek-line);
+}
+#rekomendasi .rek-page-heading {min-width:0}
+#rekomendasi .rek-eyebrow {
+  display:block;
+  margin:0 0 7px;
+  color:var(--rek-muted);
+  font:500 10px/1.2 "Fredoka",system-ui,sans-serif;
+  letter-spacing:.12em;
+}
+#rekomendasi .rek-page-heading h1 {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  color:var(--rek-ink);
+  font:600 clamp(26px,2.5vw,32px)/1.16 "Fredoka",system-ui,sans-serif;
+  letter-spacing:-.025em;
+}
+#rekomendasi .rek-page-heading h1 svg {
+  width:23px;height:23px;flex:0 0 23px;
+  fill:none;stroke:var(--rek-accent);stroke-width:1.8;stroke-linejoin:round;
+}
+#rekomendasi .rek-page-heading p {
+  max-width:700px;
+  margin:7px 0 0;
+  color:var(--rek-muted);
+  font:400 14px/1.5 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-back-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:0 0 auto;
+  min-height:36px;
+  padding:7px 11px;
+  border:1px solid var(--rek-line);
+  border-radius:8px;
+  background:var(--rek-surface);
+  color:var(--rek-ink);
+  font:500 12px/1.25 "Fredoka",system-ui,sans-serif;
+  cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+#rekomendasi .rek-back-button:hover {background:var(--rek-stone);border-color:var(--rek-muted)}
+#rekomendasi .rek-back-button svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rekomendasi .rek-overview {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  margin:0 0 25px;
+  overflow:hidden;
+  border:1px solid var(--rek-line);
+  border-radius:13px;
+  background:var(--rek-surface);
+}
+#rekomendasi .rek-metric {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  min-width:0;
+  min-height:84px;
+  padding:13px 17px;
+  border-right:1px solid var(--rek-line);
+}
+#rekomendasi .rek-metric:last-child {border-right:0}
+#rekomendasi .rek-metric span {
+  color:var(--rek-muted);
+  font:400 11px/1.35 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-metric strong {
+  color:var(--rek-ink);
+  font:600 25px/1.1 "Fredoka",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+#rekomendasi .rek-metric-urgent strong {color:var(--rek-urgent)}
+#rekomendasi .rek-metric-medium strong {color:var(--rek-medium)}
+#rekomendasi .rek-metric-limited strong {color:var(--rek-limited)}
+#rekomendasi .rek-metric-good strong {color:var(--rek-good)}
+#rekomendasi .rek-list-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin:0 0 13px;
+}
+#rekomendasi .rek-list-heading h2 {
+  margin:0;
+  color:var(--rek-ink);
+  font:600 18px/1.3 "Fredoka",system-ui,sans-serif;
+  letter-spacing:-.01em;
+}
+#rekomendasi .rek-list-heading p {
+  margin:4px 0 0;
+  color:var(--rek-muted);
+  font:400 12px/1.45 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-list-heading>span {
+  flex:0 0 auto;
+  color:var(--rek-muted);
+  font:400 11px/1.3 "IBM Plex Mono",monospace;
+  font-variant-numeric:tabular-nums;
+}
+#rekomendasi .rek-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:13px;
+}
+#rekomendasi .kartu-rek {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:100%;
+  margin:0!important;
+  padding:19px 20px 17px!important;
+  border:1px solid var(--rek-line)!important;
+  border-left:1px solid var(--rek-line)!important;
+  border-radius:14px!important;
+  background:var(--rek-surface)!important;
+  color:var(--rek-ink);
+  box-shadow:none!important;
+}
+#rekomendasi .rek-card-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+}
+#rekomendasi .rek-status {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  color:var(--rek-muted);
+  font:500 11px/1.3 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-status::before {
+  content:"";
+  width:7px;height:7px;flex:0 0 7px;
+  border-radius:50%;
+  background:currentColor;
+}
+#rekomendasi .rek-status-tinggi {color:var(--rek-urgent)}
+#rekomendasi .rek-status-sedang {color:var(--rek-medium)}
+#rekomendasi .rek-status-belum,
+#rekomendasi .rek-status-sedikit {color:var(--rek-limited)}
+#rekomendasi .rek-status-baik {color:var(--rek-good)}
+#rekomendasi .rek-mapel {
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:3px 7px;
+  border:1px solid var(--rek-line);
+  border-radius:6px;
+  background:var(--rek-stone);
+  color:var(--rek-muted);
+  font:500 10px/1.25 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-topic-title {
+  margin:12px 0 14px!important;
+  color:var(--rek-ink)!important;
+  font:600 19px/1.25 "Fredoka",system-ui,sans-serif!important;
+  letter-spacing:-.015em;
+  overflow-wrap:anywhere;
+}
+#rekomendasi .rek-performance {
+  margin:0 0 13px;
+  padding:11px 12px 10px;
+  border:1px solid var(--rek-line);
+  border-radius:9px;
+  background:var(--rek-canvas);
+}
+#rekomendasi .rek-performance-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 7px;
+}
+#rekomendasi .rek-performance-head span {
+  color:var(--rek-muted);
+  font:400 10px/1.3 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-performance-head strong {
+  color:var(--rek-ink);
+  font:600 16px/1 "IBM Plex Mono",monospace;
+  font-variant-numeric:tabular-nums;
+}
+#rekomendasi .rek-progress {
+  height:6px;
+  overflow:hidden;
+  border-radius:99px;
+  background:var(--rek-stone);
+}
+#rekomendasi .rek-progress i {
+  display:block;
+  height:100%;
+  min-width:0;
+  border-radius:inherit;
+}
+#rekomendasi .rek-performance-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:6px 0 0;
+  color:var(--rek-muted);
+  font:400 10px/1.35 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-no-data {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  margin:0 0 13px;
+  padding:12px;
+  border:1px dashed var(--rek-line);
+  border-radius:9px;
+  background:var(--rek-canvas);
+}
+#rekomendasi .rek-no-data strong {
+  color:var(--rek-ink);
+  font:500 12px/1.3 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-no-data span {
+  color:var(--rek-muted);
+  font:400 11px/1.4 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-card-detail {min-width:0}
+#rekomendasi .rek-fokus {
+  margin:0 0 11px!important;
+  padding:9px 11px!important;
+  border:1px solid var(--rek-line)!important;
+  border-left:3px solid var(--rek-accent)!important;
+  border-radius:7px!important;
+  background:var(--rek-stone)!important;
+  color:var(--rek-ink)!important;
+  font:400 11px/1.45 "Fredoka",system-ui,sans-serif!important;
+}
+#rekomendasi .rek-fokus.st-perlu {border-left-color:var(--rek-urgent)!important}
+#rekomendasi .rek-fokus.st-sedang {border-left-color:var(--rek-medium)!important}
+#rekomendasi .rek-fokus.st-dikuasai {border-left-color:var(--rek-good)!important}
+#rekomendasi .rek-fokus b {font-weight:600}
+#rekomendasi .rek-subs {
+  margin:0 0 13px;
+  border-top:1px solid var(--rek-line);
+  border-bottom:1px solid var(--rek-line);
+}
+#rekomendasi .rek-subs>summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:39px;
+  padding:8px 0;
+  color:var(--rek-accent);
+  font:500 11px/1.3 "Fredoka",system-ui,sans-serif;
+  cursor:pointer;
+  list-style:none;
+}
+#rekomendasi .rek-subs>summary::-webkit-details-marker {display:none}
+#rekomendasi .rek-subs>summary::after {
+  content:"+";
+  color:var(--rek-muted);
+  font:400 17px/1 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-subs[open]>summary::after {content:"−"}
+#rekomendasi .rek-sublist {list-style:none;margin:0;padding:0}
+#rekomendasi .rek-sub {
+  padding:9px 0;
+  border-top:1px solid var(--rek-line);
+}
+#rekomendasi .rek-sub:first-child {border-top:0}
+#rekomendasi .rek-sub-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:9px;
+}
+#rekomendasi .rek-sub-nama {
+  min-width:0;
+  color:var(--rek-ink);
+  font:500 11px/1.35 "Fredoka",system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+#rekomendasi .rek-sub .mt-badge {
+  flex:0 0 auto;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--rek-muted)!important;
+  font:400 10px/1.3 "Fredoka",system-ui,sans-serif!important;
+  white-space:normal;
+}
+#rekomendasi .rek-sub .mt-badge.st-perlu {color:var(--rek-urgent)!important}
+#rekomendasi .rek-sub .mt-badge.st-sedang {color:var(--rek-medium)!important}
+#rekomendasi .rek-sub .mt-badge.st-dikuasai {color:var(--rek-good)!important}
+#rekomendasi .rek-sub .mt-badge.st-data,
+#rekomendasi .rek-sub .mt-badge.st-belum {color:var(--rek-muted)!important}
+#rekomendasi .rek-sub-bar {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:6px 0 0;
+}
+#rekomendasi .rek-sub-bar .kem-bar {
+  flex:1;
+  height:5px;
+  margin:0!important;
+  overflow:hidden;
+  border-radius:99px;
+  background:var(--rek-stone);
+}
+#rekomendasi .rek-sub-bar .kem-bar i {height:100%;border-radius:inherit}
+#rekomendasi .rek-sub-bar strong {
+  min-width:31px;
+  color:var(--rek-ink);
+  font:500 10px/1.2 "IBM Plex Mono",monospace;
+  text-align:right;
+}
+#rekomendasi .rek-sub-meta {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:8px;
+  margin-top:5px;
+  color:var(--rek-muted);
+  font:400 10px/1.3 "Fredoka",system-ui,sans-serif;
+}
+#rekomendasi .rek-sub .btn {
+  min-height:26px;
+  padding:4px 8px!important;
+  border:1px solid var(--rek-line)!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:var(--rek-ink)!important;
+  font:500 10px/1.2 "Fredoka",system-ui,sans-serif!important;
+  box-shadow:none!important;
+}
+#rekomendasi .rek-sub .btn:hover {background:var(--rek-stone)!important;border-color:var(--rek-muted)!important}
+#rekomendasi .rek-main-action {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:40px;
+  margin-top:auto;
+  padding:9px 12px;
+  border:1px solid var(--rek-ink);
+  border-radius:8px;
+  background:var(--rek-ink);
+  color:var(--rek-surface);
+  font:500 12px/1.3 "Fredoka",system-ui,sans-serif;
+  cursor:pointer;
+  transition:opacity 140ms ease,transform 140ms ease;
+}
+#rekomendasi .rek-main-action:hover {opacity:.88}
+#rekomendasi .rek-main-action:active {transform:translateY(1px)}
+#rekomendasi .rek-main-action:focus-visible,
+#rekomendasi .rek-back-button:focus-visible,
+#rekomendasi .rek-sub .btn:focus-visible {
+  outline:2px solid var(--rek-accent);
+  outline-offset:2px;
+}
+#rekomendasi .rek-main-action svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rekomendasi .rek-empty {
+  padding:28px 20px;
+  border:1px solid var(--rek-line);
+  border-radius:13px;
+  background:var(--rek-surface);
+  text-align:center;
+}
+#rekomendasi .rek-empty strong {color:var(--rek-ink);font:500 15px/1.35 "Fredoka",system-ui,sans-serif}
+#rekomendasi .rek-empty p {margin:5px 0 0;color:var(--rek-muted);font:400 12px/1.5 "Fredoka",system-ui,sans-serif}
+
+@media (max-width:900px) {
+  #rekomendasi .rek-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px) {
+  #rekomendasi {padding:3px 0 28px}
+  #rekomendasi .rek-page-head {align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:16px;padding-bottom:15px}
+  #rekomendasi .rek-back-button {min-height:35px}
+  #rekomendasi .rek-overview {grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:21px}
+  #rekomendasi .rek-metric {min-height:72px;padding:11px 13px;border-bottom:1px solid var(--rek-line)}
+  #rekomendasi .rek-metric:nth-child(2) {border-right:0}
+  #rekomendasi .rek-metric:nth-child(3),
+  #rekomendasi .rek-metric:nth-child(4) {border-bottom:0}
+  #rekomendasi .rek-list-heading {align-items:flex-start}
+  #rekomendasi .rek-grid {grid-template-columns:minmax(0,1fr);gap:10px}
+  #rekomendasi .kartu-rek {padding:16px!important}
+}
+@media (max-width:380px) {
+  #rekomendasi .rek-page-heading h1 {font-size:25px}
+  #rekomendasi .rek-topic-title {font-size:18px!important}
+  #rekomendasi .rek-performance-foot {font-size:9px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #rekomendasi * {transition:none!important;scroll-behavior:auto!important}
+}
