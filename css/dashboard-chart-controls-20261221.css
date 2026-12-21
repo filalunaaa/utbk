@@ -16,11 +16,11 @@
   flex: 0 0 auto !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 2px !important;
+  gap: 0 !important;
   width: fit-content !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  padding: 4px !important;
+  padding: 2px !important;
   overflow: visible !important;
   border: 0 !important;
   border-radius: 8px !important;
@@ -40,7 +40,9 @@
   justify-content: center !important;
   width: auto !important;
   min-width: 0 !important;
+  height: 32px !important;
   min-height: 32px !important;
+  box-sizing: border-box !important;
   margin: 0 !important;
   padding: 6px 10px !important;
   border: 0 !important;
@@ -74,7 +76,7 @@
   background: #141413 !important;
   background-color: #141413 !important;
   background-image: none !important;
-  color: #CFCDC6 !important;
+  color: #FFFFFF !important;
   opacity: 1 !important;
   filter: none !important;
   font-weight: 600 !important;
