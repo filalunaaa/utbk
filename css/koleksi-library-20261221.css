@@ -18,8 +18,15 @@
   font-family: "Fredoka", system-ui, sans-serif;
 }
 body[data-hal="koleksi"] {
-  background-color: var(--koleksi-canvas, #F9F8F6) !important;
-  background-image: none !important;
+  --koleksi-canvas: var(--dash-canvas, #F9F8F6);
+  --koleksi-dot: var(--dash-dot, #E5E4E0);
+  background-color: var(--koleksi-canvas) !important;
+  background-image: radial-gradient(var(--koleksi-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--dash-ink, #141413) !important;
+}
+body[data-hal="koleksi"] main.container {
+  background: transparent !important;
 }
 :root[data-theme="dark"] #koleksi {
   --koleksi-canvas: #0B1326;
@@ -31,7 +38,13 @@ body[data-hal="koleksi"] {
   --koleksi-accent: #B8CBE2;
 }
 :root[data-theme="dark"] body[data-hal="koleksi"] {
-  background-color: #0B1326 !important;
+  --koleksi-canvas: #0B1326;
+  --koleksi-dot: rgba(220, 226, 232, .09);
+  --koleksi-ink: #E7EEF8;
+  background-color: var(--koleksi-canvas) !important;
+  background-image: radial-gradient(var(--koleksi-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--koleksi-ink) !important;
 }
 #koleksi,
 #koleksi * { box-sizing: border-box; }
@@ -417,4 +430,13 @@ body[data-hal="koleksi"] {
   #koleksi .koleksi-filter-reset {
     transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
   }
+}
+
+
+/* Match Jelajahi Materi: Fredoka is the sole interface family on this page.
+   !important prevents the shared IBM Plex control rules from leaking into
+   Collection filters and buttons. */
+#koleksi,
+#koleksi * {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
