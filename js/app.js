@@ -3564,7 +3564,7 @@ function daftarSesiHTML() {
 function riwayatSesiHTML() {
   const semua = RiwayatSesi.ambil();
   if (!semua.length) {
-    return '<p class="label">Riwayat sesi</p><p class="muted">Belum ada sesi. Selesaikan satu latihan atau try out, hasilnya muncul di sini per sesi lengkap dengan pembahasannya.</p>';
+    return '<p class="stat-empty-copy">Belum ada sesi. Selesaikan latihan atau try out untuk melihat hasil dan pembahasannya di sini.</p>';
   }
   const peta = petaSoal();
   const A = analisisSesi(semua, peta, '');
@@ -3573,8 +3573,7 @@ function riwayatSesiHTML() {
   const mapelAda = [...new Set(semua.flatMap((e) => e.item.map((r) => metaItem(r, peta).m)).filter(Boolean))];
   if (filterSesiMapel && !mapelAda.includes(filterSesiMapel)) filterSesiMapel = '';
   const fil = [['', 'Semua']].concat(mapelAda.map((m) => [m, namaMapel(m)])).map(([v, l]) => `<button type="button" class="sx-f${v === filterSesiMapel ? ' on' : ''}" data-fm="${esc(v)}" title="${esc(v ? namaMapel(v) : 'Semua mata pelajaran')}">${esc(l)}</button>`).join('');
-  return `<p class="label">Riwayat sesi</p>
-    <div class="sx-ringkas"><div><small>Sesi</small><b>${semua.length}</b></div><div><small>Rata-rata</small><b>${rata}%</b></div><div><small>Terbaik</small><b>${terbaik}%</b></div></div>
+  return `<div class="sx-ringkas"><div><small>Sesi</small><b>${semua.length}</b></div><div><small>Rata-rata</small><b>${rata}%</b></div><div><small>Terbaik</small><b>${terbaik}%</b></div></div>
     <div class="sx-filter">${fil}<button type="button" class="sx-urut" id="rs-urut">${IK_RS.urut}${urutSesi === 'baru' ? 'Terbaru' : 'Terlama'}</button></div>
     <div id="rs-daftar">${daftarSesiHTML()}</div>`;
 }
@@ -3696,7 +3695,7 @@ function grafikStatHTML() {
   const semuaData = Riwayat.ambil().filter((r) => r && Number.isFinite(r.t)).sort((a, b) => a.t - b.t);
   const data = semuaData.filter((r) => r.t >= batas);
   const chip = (v, l) => `<label class="chip"><input type="radio" name="periode-stat" value="${v}" ${periodeStat === v ? 'checked' : ''}><span>${l}</span></label>`;
-  const kepala = `<div class="grafik-kepala"><p class="label" style="margin:0">Perkembangan belajar</p><div class="pilihan seg-r" role="radiogroup" aria-label="Periode">${chip('7', '7 hari')}${chip('30', '30 hari')}${chip('all', 'Semua')}</div></div>`;
+  const kepala = `<div class="grafik-kepala"><span class="stat-period-label">Rentang waktu</span><div class="pilihan seg-r" role="radiogroup" aria-label="Periode">${chip('7', '7 hari')}${chip('30', '30 hari')}${chip('all', 'Semua')}</div></div>`;
   if (!data.length) return kepala + '<div class="state-kosong"><strong>Belum ada data pada periode ini</strong><p class="muted">Kerjakan soal untuk melihat grafik perkembanganmu.</p></div>';
   const kel = (kunci) => {
     const o = {};
@@ -3837,11 +3836,24 @@ function renderStatistik() {
       : baris2(n, x)).join('')
     : '<p class="muted">Belum ada data. Kerjakan soal dulu ya.</p>';
   $('isi-statistik').innerHTML =
-    `<div class="ringkasan-bank">${[['Soal dikerjakan', d.total, ''], ['Poin diperoleh', angkaSkor(d.benar), 'benar'], ['Poin belum diperoleh', angkaSkor(d.total - d.benar), 'salah'], ['Akurasi', (d.total ? Math.round((d.benar / d.total) * 100) : 0) + '%', '']].map(([a, v, w]) => `<div class="stat-tile"><span>${a}</span><strong${w ? ` style="color:var(--${w})"` : ''}>${v}</strong></div>`).join('')}</div>` +
-    `<div id="kemampuan-sub" style="margin-bottom:14px">${kemampuanSubHTML()}</div>` +
-    `<div id="riwayat-sesi">${riwayatSesiHTML()}</div>` +
-    `<div id="grafik-stat">${grafikStatHTML()}</div>` +
-    `<p class="label">Per mata pelajaran</p><p class="muted" style="margin-bottom:10px">Ketuk mata pelajaran untuk melihat topiknya, lalu ketuk topik untuk melihat riwayat soal beserta pembahasannya.</p>${pivotMapel()}`;
+    `<section class="stat-section stat-mastery" aria-labelledby="stat-mastery-title">
+       <header class="stat-section-head"><div><h2 id="stat-mastery-title">Penguasaan subtopik</h2><p>Kenali materi yang sudah kuat dan yang masih membutuhkan latihan.</p></div></header>
+       <div id="kemampuan-sub">${kemampuanSubHTML()}</div>
+     </section>` +
+    `<section class="stat-section stat-history" aria-labelledby="stat-history-title">
+       <header class="stat-section-head"><div><h2 id="stat-history-title">Riwayat sesi</h2><p>Periksa hasil setiap sesi latihan dan bandingkan perkembanganmu.</p></div></header>
+       <div id="riwayat-sesi">${riwayatSesiHTML()}</div>
+     </section>` +
+    `<section class="stat-section stat-trends" aria-labelledby="stat-trends-title">
+       <header class="stat-section-head"><div><h2 id="stat-trends-title">Perkembangan belajar</h2><p>Perubahan akurasi, topik yang perlu perhatian, dan perbandingan antarmapel.</p></div></header>
+       <div id="grafik-stat">${grafikStatHTML()}</div>
+     </section>` +
+    `<section class="stat-section stat-subjects" aria-labelledby="stat-subjects-title">
+       <header class="stat-section-head"><div><h2 id="stat-subjects-title">Per mata pelajaran</h2><p>Ketuk mata pelajaran untuk membuka topik, lalu topik untuk melihat riwayat soal dan pembahasannya.</p></div></header>
+       <div class="stat-subject-list">${pivotMapel()}</div>
+     </section>`;
+  $('isi-statistik').insertAdjacentHTML('afterbegin',
+    `<div class="ringkasan-bank stat-overview" aria-label="Ringkasan hasil latihan">${[['Soal dikerjakan', d.total, ''], ['Poin diperoleh', angkaSkor(d.benar), 'benar'], ['Poin belum diperoleh', angkaSkor(d.total - d.benar), 'salah'], ['Akurasi', (d.total ? Math.round((d.benar / d.total) * 100) : 0) + '%', '']].map(([a, v, w]) => `<div class="stat-tile"><span>${a}</span><strong${w ? ` class="stat-value-${w}"` : ''}>${v}</strong></div>`).join('')}</div>`);
   tampil('statistik');
   rumus($('isi-statistik'));
 }

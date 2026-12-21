@@ -126,6 +126,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
 <link rel="stylesheet" href="/css/dashboard-chart-controls-20261221.css?v=tight-grey-group-06">
 <link rel="stylesheet" href="/css/koleksi-library-20261221.css?v=koleksi-workspace-20261221-04">
 <link rel="stylesheet" href="/css/bank-library-20261221.css?v=bank-dropdown-warmstone-20261221-01">
+<link rel="stylesheet" href="/css/statistik-warmstone-20261221.css?v=statistik-dashboard-20261221-01">
 
 
 </head>
@@ -840,12 +841,15 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath:
     <div id="riwayat-detail"><div id="rd-isi"></div></div>
   </section>
 
-  <section id="statistik" class="halaman" hidden>
-    <div class="card">
-      <h2><svg class="ikon-judul-halaman" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Statistik</h2>
-      <a href="#" class="nav-link nl statistik-koleksi-link" data-hal="koleksi" aria-label="Koleksi Soal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Koleksi Soal</span></a>
-      <div id="isi-statistik"></div>
-    </div>
+  <section id="statistik" class="halaman statistik-page" hidden>
+    <header class="stat-page-head">
+      <div class="stat-page-title">
+        <svg class="stat-page-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <div><h1>Statistik</h1><p>Jejak latihan, perkembangan kemampuan, dan bagian yang masih perlu diperkuat.</p></div>
+      </div>
+      <a href="#" class="stat-koleksi-link statistik-koleksi-link" data-hal="koleksi" aria-label="Koleksi Soal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Koleksi Soal</span></a>
+    </header>
+    <div id="isi-statistik" class="stat-content"></div>
   </section>
 <div class="modal-ex" id="modal-ex" hidden role="dialog" aria-modal="true" aria-labelledby="mx-judul"><div class="modal-box"><h2 id="mx-judul"></h2><p id="mx-teks"></p><div class="mx-aksi" id="mx-aksi"></div></div></div>
 </main>
