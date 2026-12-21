@@ -63,6 +63,13 @@ body[data-hal="rekomendasi"] .mobile-page-name {color:var(--rek-ink)!important}
 body[data-hal="rekomendasi"] .mobile-menu-toggle {background:transparent!important;color:var(--rek-ink)!important}
 
 #rekomendasi,#rekomendasi * {box-sizing:border-box}
+/* Font page-local: stylesheet global memaksa Plus Jakarta Sans pada seluruh body dengan !important. */
+#rekomendasi,
+#rekomendasi *,
+#rekomendasi *::before,
+#rekomendasi *::after {
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+}
 #rekomendasi {
   width:100%;
   max-width:1260px;
