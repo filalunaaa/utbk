@@ -11377,20 +11377,40 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 }
 
 
-/* Beranda chart controls: reduce mobile control bulk while preserving touch usability. */
+/* Beranda chart filters: content-sized controls, without full-width tracks. */
 @media (max-width: 600px) {
+  #menu #kartu-grafik .gr-ctrl {
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
   #menu #kartu-grafik .gr-ctrl .seg {
-    padding: 2px !important;
-    border-radius: 7px !important;
+    display: inline-flex !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
   }
   #menu #kartu-grafik .gr-ctrl .seg button {
-    min-height: 32px !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 27px !important;
     padding: 4px 8px !important;
+    border: 0 !important;
     border-radius: 6px !important;
-    font-size: .75rem !important;
-    line-height: 1.2 !important;
+    background: transparent !important;
+    font-size: .68rem !important;
+    line-height: 1.15 !important;
   }
   #menu #kartu-grafik .gr-ctrl .seg button[aria-pressed="true"] {
     border-radius: 6px !important;
+    background: var(--dash-ink) !important;
+    color: #fff !important;
   }
 }
