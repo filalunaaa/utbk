@@ -1,0 +1,384 @@
+/*
+ * Pusat Pengaturan — editorial warm-stone workspace.
+ * Layout and presentation only; settings state and handlers remain unchanged.
+ */
+#pengaturan {
+  --set-canvas: var(--dash-canvas, #F9F8F6);
+  --set-surface: var(--dash-surface, #FFFFFF);
+  --set-stone: var(--dash-stone, #F2F0EC);
+  --set-line: var(--dash-line, #EAE7E1);
+  --set-ink: var(--dash-ink, #141413);
+  --set-muted: var(--dash-muted, #6E6D68);
+  --set-accent: var(--dash-accent, #3B556E);
+  width: 100%;
+  max-width: 900px !important;
+  margin-inline: auto;
+  color: var(--set-ink);
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+}
+#pengaturan,
+#pengaturan * { box-sizing: border-box; }
+body[data-hal="pengaturan"] {
+  background-color: var(--dash-canvas, #F9F8F6) !important;
+  background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--dash-ink, #141413) !important;
+}
+body[data-hal="pengaturan"] main.container { background: transparent !important; }
+:root[data-theme="dark"] #pengaturan {
+  --set-canvas: #0B1326;
+  --set-surface: #111B33;
+  --set-stone: #17263A;
+  --set-line: #314258;
+  --set-ink: #E7EEF8;
+  --set-muted: #AFC0D5;
+  --set-accent: #B8CBE2;
+}
+:root[data-theme="dark"] body[data-hal="pengaturan"] {
+  background-color: #0B1326 !important;
+  background-image: radial-gradient(rgba(220, 226, 232, .09) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: #E7EEF8 !important;
+}
+
+/* Header */
+#pengaturan .page-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--set-line);
+}
+#pengaturan .page-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--set-ink);
+  font: 600 clamp(26px, 2.4vw, 32px)/1.16 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .page-head h2 .ikon-judul-halaman {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  fill: none;
+  stroke: var(--set-accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#pengaturan .page-head p {
+  margin: 6px 0 0;
+  color: var(--set-muted);
+  font: 400 13px/1.5 "Fredoka", system-ui, sans-serif;
+}
+
+/* Hub: category navigation stays an index, not a grid of icon tiles. */
+#pengaturan .set-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 0;
+  margin: 0;
+  border: 0;
+}
+#pengaturan .set-kat {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 14px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--set-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--set-ink);
+  text-align: left;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+#pengaturan .set-kat:hover {
+  border-color: var(--set-line);
+  background: color-mix(in srgb, var(--set-stone) 62%, transparent);
+}
+#pengaturan .set-kat:focus-visible,
+#pengaturan .set-balik:focus-visible,
+#pengaturan .sw:focus-visible {
+  outline: 2px solid var(--set-accent);
+  outline-offset: 3px;
+}
+#pengaturan .set-ik {
+  display: contents;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--set-muted);
+}
+#pengaturan .set-ik svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#pengaturan .set-tx { display: block; min-width: 0; }
+#pengaturan .set-tx b {
+  display: block;
+  color: var(--set-ink);
+  font: 500 14px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-tx small {
+  display: block;
+  margin-top: 3px;
+  color: var(--set-muted);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-pn {
+  color: var(--set-muted);
+  font: 400 20px/1 "Fredoka", system-ui, sans-serif;
+  text-align: right;
+}
+#pengaturan .set-kat:hover .set-pn { color: var(--set-ink); }
+
+/* Category detail panels */
+#pengaturan .set-panel { width: 100%; max-width: 760px; }
+#pengaturan .set-balik {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  margin: 0 0 8px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--set-muted);
+  font: 500 13px/1.3 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#pengaturan .set-balik:hover { color: var(--set-ink); }
+#pengaturan .set-jdl {
+  margin: 0 0 17px;
+  color: var(--set-ink);
+  font: 600 clamp(22px, 2vw, 26px)/1.2 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-panel .card {
+  margin: 0 0 12px;
+  padding: 20px;
+  border: 1px solid var(--set-line);
+  border-radius: 12px;
+  background: var(--set-surface);
+  color: var(--set-ink);
+  box-shadow: none;
+}
+#pengaturan .set-panel .card:last-child { margin-bottom: 0; }
+#pengaturan .kartu-judul {
+  margin: 0 0 10px;
+  color: var(--set-ink);
+  font: 500 16px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .label {
+  margin: 16px 0 7px;
+  color: var(--set-muted);
+  font: 500 12px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .card > .label:first-child { margin-top: 0; }
+#pengaturan .muted {
+  color: var(--set-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--set-line);
+  border-radius: 8px;
+  background: var(--set-surface);
+  color: var(--set-ink);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif;
+  box-shadow: none;
+}
+#pengaturan .input:focus {
+  border-color: var(--set-accent);
+  outline: 2px solid color-mix(in srgb, var(--set-accent) 14%, transparent);
+  outline-offset: 1px;
+}
+#pengaturan .pilihan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 18px;
+}
+#pengaturan .chip { display: inline-flex; position: relative; }
+#pengaturan .chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 2px 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--set-muted);
+  font: 400 13px/1.3 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#pengaturan .chip input:checked + span {
+  border: 0;
+  border-bottom: 2px solid var(--set-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--set-ink);
+  font-weight: 500;
+}
+#pengaturan .chip input:focus-visible + span {
+  outline: 2px solid var(--set-accent);
+  outline-offset: 3px;
+}
+#pengaturan .sw-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--set-line);
+  color: var(--set-ink);
+}
+#pengaturan .sw-baris:first-child { border-top: 0; }
+#pengaturan .sw-baris span { display: block; min-width: 0; }
+#pengaturan .sw-baris b {
+  display: block;
+  color: var(--set-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .sw-baris small {
+  display: block;
+  margin-top: 3px;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .sw {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--set-muted) 28%, var(--set-stone));
+  accent-color: var(--set-accent);
+}
+#pengaturan .sw::after {
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: var(--set-surface);
+  box-shadow: 0 1px 2px rgba(0,0,0,.12);
+}
+#pengaturan .sw:checked { background: var(--set-ink); }
+#pengaturan .sw:checked::after { transform: translateX(18px); }
+#pengaturan .set-pratinjau {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--set-line);
+  border-radius: 8px;
+  background: var(--set-stone);
+  color: var(--set-ink);
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-info { margin: 8px 0; padding-left: 18px; }
+#pengaturan .set-info li {
+  margin: 0 0 7px;
+  color: var(--set-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-det {
+  padding: 12px 0;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-det:first-child { border-top: 0; }
+#pengaturan .set-det summary {
+  color: var(--set-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#pengaturan .set-det p {
+  margin: 8px 0 0;
+  color: var(--set-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .akun-ringkas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin: 0 0 12px;
+}
+#pengaturan .akun-ringkas > div { min-width: 0; }
+#pengaturan .akun-ringkas b {
+  color: var(--set-ink);
+  font: 500 15px/1.35 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#pengaturan .akun-ringkas small {
+  display: block;
+  margin-top: 2px;
+  color: var(--set-muted);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#pengaturan .akun-ringkas .avatar,
+#pengaturan .akun-ringkas .brand-mark {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 8px;
+}
+#pengaturan .set-panel .aksi { flex-wrap: wrap; }
+#pengaturan .set-panel .btn,
+#pengaturan .set-panel .btn-profil-baris {
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .zona-bahaya {
+  border-color: color-mix(in srgb, #B45353 28%, var(--set-line));
+  background: color-mix(in srgb, #B45353 3%, var(--set-surface));
+}
+#pengaturan .zona-bahaya .kartu-judul { color: #A34444; }
+:root[data-theme="dark"] #pengaturan .zona-bahaya .kartu-judul { color: #E5A0A0; }
+body[data-hal="pengaturan"] .toast-neon {
+  border: 1px solid var(--set-line, #EAE7E1);
+  border-radius: 8px;
+  background: var(--set-ink, #141413);
+  color: var(--set-surface, #FFFFFF);
+  box-shadow: 0 6px 18px rgba(0,0,0,.14);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif;
+}
+
+/* Responsive: keep the category index compact, but give detail controls room. */
+@media (max-width: 760px) {
+  #pengaturan .set-list { grid-template-columns: minmax(0, 1fr); }
+  #pengaturan .set-kat { min-height: 68px; padding: 12px 2px; }
+  #pengaturan .set-panel { max-width: none; }
+  #pengaturan .set-panel .card { padding: 16px; }
+  #pengaturan .page-head { margin-bottom: 15px; padding-bottom: 14px; }
+}
+@media (max-width: 420px) {
+  #pengaturan .page-head h2 { font-size: 25px; }
+  #pengaturan .set-tx b { font-size: 13px; }
+  #pengaturan .set-tx small { font-size: 11px; }
+  #pengaturan .set-panel .card { padding: 14px; }
+  #pengaturan .sw-baris { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pengaturan .set-kat { transition: none; }
+}
