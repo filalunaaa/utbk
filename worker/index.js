@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "5276633b2a225e2a323304f6a7c67e378f2acaeb";
-const FRONTEND_BUILD = "kuis-live-workspace-20261222-01";
+const FRONTEND_COMMIT = "2679f4b9bb7f5e4269c111d6464826195dcab39e";
+const FRONTEND_BUILD = "hasil-akhir-warmstone-20261222-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
