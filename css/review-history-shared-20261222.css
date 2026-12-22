@@ -1,0 +1,23 @@
+/* The session-history review uses the same reading width as the result review page. */
+@media (min-width: 900px) {
+  #riwayatdetail {
+    max-width: 820px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #riwayatdetail {
+    max-width: 1040px;
+  }
+}
+
+#riwayatdetail #rd-review-soal {
+  width: 100%;
+  min-width: 0;
+}
+
+#riwayatdetail #rd-review-soal .track-review,
+#riwayatdetail #rd-review-soal .slide-review {
+  min-width: 0;
+  width: 100%;
+}
