@@ -3150,14 +3150,13 @@ function hasilRinci(soal, jawab, poin, mode) {
   const p = Math.round((poin / n) * 100);
   const C = 2 * Math.PI * 52;
   $('hasil-ring').innerHTML = `<svg viewBox="0 0 128 128" aria-hidden="true"><circle class="dasar" cx="64" cy="64" r="52"/><circle class="isi ${p >= 75 ? 't' : p >= 50 ? 's' : 'r'}" cx="64" cy="64" r="52" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p / 100)).toFixed(1)}"/></svg><b>${p}%</b>`;
-  $('hasil-ket').textContent = `${mode === 'tryout' ? 'Tryout' : 'Santai'} · ${n} soal`;
+  $('hasil-ket').textContent = `${mode === 'tryout' ? 'Try Out' : 'Latihan'} · ${n} soal`;
   const w = (v) => `${(v / n) * 100}%`;
   const mp = {};
   soal.forEach((s, k) => { const m = s.mataPelajaran; mp[m] = mp[m] || { n: 0, b: 0 }; mp[m].n++; mp[m].b = tambahSkor(mp[m].b, skorJawaban(s, jawab[k])); });
   const baris = Object.entries(mp).map(([m, x]) => { const q = Math.round((x.b / x.n) * 100); return `<div class="hbar"><span class="nm">${esc(namaMapel(m))}</span><div class="tr"><div class="fl ${q < 50 ? 'lv-rendah' : q < 75 ? 'lv-sedang' : 'lv-tinggi'}" style="width:${Math.max(2, q)}%"></div></div><span class="nilai">${q}% <span class="muted">· ${angkaSkor(x.b)}/${x.n}</span></span></div>`; }).join('');
   const komposisiBar = `<div class="komposisi" aria-hidden="true"><span class="seg-benar" style="width:${w(benar)}"></span><span class="seg-parsial" style="width:${w(parsial)}"></span><span class="seg-salah" style="width:${w(salah)}"></span><span class="seg-kosong" style="width:${w(kosong)}"></span></div>`;
-  if (mode === 'tryout') {
-    $('hasil-rinci').innerHTML = `<section class="hasil-bagian hasil-komposisi" aria-labelledby="judul-komposisi">
+  $('hasil-rinci').innerHTML = `<section class="hasil-bagian hasil-komposisi" aria-labelledby="judul-komposisi">
       <p class="label" id="judul-komposisi">Komposisi jawaban</p>
       ${komposisiBar}
       <div class="komposisi-rincian" aria-label="Rincian komposisi jawaban">
@@ -3171,12 +3170,6 @@ function hasilRinci(soal, jawab, poin, mode) {
       <p class="label" id="judul-akurasi-mapel">Akurasi per mata pelajaran</p>
       <div class="hasil-mapel-list">${baris}</div>
     </section>`;
-  } else {
-    $('hasil-rinci').innerHTML = `<p class="label" style="margin-top:0">Komposisi jawaban</p>
-      ${komposisiBar}
-      <div class="legenda besar"><span><i class="seg-benar"></i>Benar ${benar}</span><span>Parsial ${parsial}</span><span><i class="seg-salah"></i>Salah ${salah}</span><span><i class="seg-kosong"></i>Kosong ${kosong}</span></div>
-      <p class="label">Akurasi per mata pelajaran</p>${baris}`;
-  }
 }
 async function simpanHasilTryoutPaket(soal, jawab, poin, benar, mulai, durasi) {
   const akun = AkunApp.sesi();
