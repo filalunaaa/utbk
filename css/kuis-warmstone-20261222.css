@@ -1,0 +1,427 @@
+/* Nalarine live question workspace — warm-stone. Scope: #kuis only. */
+body[data-hal="kuis"] {
+  --practice-canvas: var(--dash-canvas, #F9F8F6);
+  --practice-dot: var(--dash-dot, #E5E4E0);
+  --practice-surface: var(--dash-surface, #FFFFFF);
+  --practice-stone: var(--dash-stone, #F2F0EC);
+  --practice-line: var(--dash-line, #EAE7E1);
+  --practice-ink: var(--dash-ink, #141413);
+  --practice-muted: var(--dash-muted, #6E6D68);
+  --practice-accent: var(--dash-accent, #3B556E);
+  background-color: var(--practice-canvas) !important;
+  background-image: radial-gradient(var(--practice-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--practice-ink) !important;
+}
+html:has(body[data-hal="kuis"]) {
+  min-height: 100%;
+  background-color: var(--dash-canvas, #F9F8F6) !important;
+  background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  background-attachment: fixed !important;
+}
+body[data-hal="kuis"] main.container { min-height: 100vh; background: transparent !important; }
+:root[data-theme="dark"] body[data-hal="kuis"] {
+  --practice-canvas: #0B1326;
+  --practice-dot: rgba(220,226,232,.09);
+  --practice-surface: #111B33;
+  --practice-stone: #17263A;
+  --practice-line: #314258;
+  --practice-ink: #E7EEF8;
+  --practice-muted: #AFC0D5;
+  --practice-accent: #B8CBE2;
+  background-color: var(--practice-canvas) !important;
+  color: var(--practice-ink) !important;
+}
+:root[data-theme="dark"]:has(body[data-hal="kuis"]) {
+  background-color: #0B1326 !important;
+  background-image: radial-gradient(rgba(220,226,232,.09) 1px, transparent 1px) !important;
+}
+
+#kuis {
+  width: 100%;
+  max-width: min(1120px, calc(var(--w-soal, 980px) + 56px));
+  margin: 0 auto;
+  padding: 0 0 28px;
+  color: var(--practice-ink);
+}
+#kuis .ex-head,
+#kuis .ex-head *,
+#kuis .ex-prog,
+#kuis .ex-question-main,
+#kuis .ex-question-main * {
+  box-sizing: border-box;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+
+/* Sticky toolbar: identity, mode, timer and exit. */
+#kuis .ex-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  margin: 0 0 18px;
+  padding: 9px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--practice-line);
+  background: var(--practice-canvas);
+}
+#kuis .ex-kiri, #kuis .ex-kanan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#kuis .ex-kiri .brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+#kuis .ex-kiri .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#kuis .ex-logo {
+  color: var(--practice-ink);
+  font: 600 16px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#kuis .ex-mode {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 9px;
+  border: 1px solid var(--practice-line);
+  border-radius: 7px;
+  background: var(--practice-stone);
+  color: var(--practice-muted);
+  font: 500 11px/1.2 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+#kuis .ex-status {
+  color: var(--practice-muted);
+  font: 400 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#kuis .ex-kanan .timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--practice-line);
+  border-radius: 8px;
+  background: var(--practice-surface);
+  color: var(--practice-ink);
+  font: 500 14px/1 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#kuis .ex-kanan .timer.hampir { border-color: #E5D6B6; background: #F8F1DF; color: #75510D; }
+#kuis .ex-kanan .timer.habis { border-color: #E8C9CE; background: #FBECEE; color: #A52B3C; }
+#kuis #btn-keluar-ujian, #kuis .naro-sidebar-toggle {
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--practice-line);
+  border-radius: 8px;
+  background: var(--practice-surface);
+  color: var(--practice-ink);
+  font: 500 12px/1.2 "Fredoka", system-ui, sans-serif;
+  box-shadow: none !important;
+}
+#kuis #btn-keluar-ujian:hover, #kuis .naro-sidebar-toggle:hover {
+  border-color: color-mix(in srgb, var(--practice-ink) 24%, var(--practice-line));
+  background: var(--practice-stone);
+}
+#kuis #btn-keluar-ujian svg {
+  width: 15px; height: 15px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Progress is outside the question paper, not inside an oversized card. */
+#kuis .ex-card {
+  min-width: 0; padding: 0; overflow: visible; border: 0; border-radius: 0;
+  background: transparent; color: var(--practice-ink); box-shadow: none !important;
+}
+#kuis .ex-prog {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 0 7px; color: var(--practice-muted);
+  font: 500 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+#kuis .progress {
+  height: 4px; margin: 0 0 18px; overflow: hidden; border: 0;
+  border-radius: 999px; background: var(--practice-stone);
+}
+#kuis .progress-bar {
+  height: 100%; border: 0; border-radius: 999px;
+  background: var(--practice-ink); transition: width 180ms ease;
+}
+#kuis .ex-workspace { min-width: 0; }
+#kuis .ex-question-main {
+  width: 100%; max-width: 100%; min-width: 0; margin: 0 auto;
+  padding: 24px 28px 0;
+  border: 1px solid var(--practice-line); border-radius: 16px;
+  background: var(--practice-surface); color: var(--practice-ink); box-shadow: none;
+}
+
+/* Report control stays secondary to the question. */
+#kuis .lapor-soal-row { min-height: 28px; margin: 0 0 8px; justify-content: flex-end; }
+#kuis .btn-lapor-icon {
+  width: 28px; height: 28px; border: 1px solid #D9A8A8; border-radius: 8px;
+  background: transparent; color: #A34444;
+  font: 500 15px/1 "Fredoka", system-ui, sans-serif;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+#kuis .btn-lapor-icon:hover { border-color: #A34444; background: #FBECEE; color: #A34444; }
+#kuis .baris-info {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  min-width: 0; margin: 0 0 12px; color: var(--practice-muted);
+}
+#kuis #info-nomor {
+  color: var(--practice-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the question navigator collapsible and fully functional. */
+#kuis .ex-detail { margin: 0 0 8px; }
+#kuis .ex-detail summary {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px;
+  padding: 6px 10px; border: 1px solid var(--practice-line); border-radius: 8px;
+  background: var(--practice-surface); color: var(--practice-muted);
+  font: 500 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+  cursor: pointer; list-style-position: inside;
+}
+#kuis .ex-detail summary:hover {
+  border-color: color-mix(in srgb, var(--practice-ink) 25%, var(--practice-line));
+  background: var(--practice-stone); color: var(--practice-ink);
+}
+#kuis .ex-detail[open] summary { margin-bottom: 5px; border-color: var(--practice-ink); color: var(--practice-ink); }
+#kuis .ex-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px; max-height: 176px; padding: 8px 0 12px; overflow: auto;
+  border-bottom: 1px solid var(--practice-line);
+}
+#kuis .ex-nav button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; min-height: 36px; padding: 0;
+  border: 1px solid var(--practice-line); border-radius: 8px;
+  background: var(--practice-surface); color: var(--practice-muted);
+  font: 500 12px/1 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+#kuis .ex-nav button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--practice-ink) 30%, var(--practice-line));
+  background: var(--practice-stone); color: var(--practice-ink);
+}
+/* Try Out only marks answered; it must never expose correctness. */
+#kuis .ex-nav button.status-terjawab {
+  border-color: var(--practice-line) !important;
+  background: var(--practice-stone) !important;
+  color: var(--practice-ink) !important;
+}
+#kuis .ex-nav button.status-benar { border-color: #B8D6C4 !important; background: #EAF4EE !important; color: #16734A !important; }
+#kuis .ex-nav button.status-salah { border-color: #E5C1C8 !important; background: #FBECEE !important; color: #A52B3C !important; }
+#kuis .ex-nav button.status-parsial { border-color: #E5D6B6 !important; background: #F8F1DF !important; color: #75510D !important; }
+#kuis .ex-nav button.aktif {
+  border-color: var(--practice-ink) !important;
+  background: var(--practice-ink) !important;
+  color: var(--practice-surface) !important;
+}
+#kuis .ex-nav button:disabled { opacity: .42; cursor: not-allowed; }
+
+/* Reading area and real question content. */
+#kuis .teks-soal {
+  margin: 20px 0 22px; color: var(--practice-ink);
+  font-size: var(--fs-soal, 1.08rem) !important;
+  line-height: var(--lh-soal, 1.75) !important;
+  overflow-x: auto; overflow-wrap: anywhere;
+}
+#kuis .teks-soal p { margin: 0 0 12px; }
+#kuis .teks-soal p:last-child { margin-bottom: 0; }
+#kuis .teks-soal img, #kuis .opsi-isi img, #kuis .feedback img {
+  display: block; max-width: 100%; height: auto;
+}
+#kuis .teks-soal table, #kuis .feedback table { max-width: 100%; }
+#kuis mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+/* Options: neutral until selected; semantics appear only after Latihan evaluation. */
+#kuis .opsi-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#kuis #opsi-list .opsi {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0;
+  min-height: 54px; padding: 11px 14px;
+  border: 1px solid var(--practice-line); border-radius: 10px;
+  background: var(--practice-surface); color: var(--practice-ink);
+  font: 400 14px/1.55 "Fredoka", system-ui, sans-serif !important;
+  text-align: left; box-shadow: none; cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+#kuis #opsi-list .opsi:hover:not(.nonaktif) {
+  border-color: color-mix(in srgb, var(--practice-ink) 30%, var(--practice-line));
+  background: var(--practice-stone);
+}
+#kuis #opsi-list .opsi.terpilih {
+  border-color: var(--practice-ink); background: var(--practice-stone);
+  color: var(--practice-ink); box-shadow: inset 0 0 0 1px var(--practice-ink);
+}
+#kuis #opsi-list .opsi .huruf {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; flex: 0 0 32px;
+  border: 1px solid var(--practice-line); border-radius: 8px;
+  background: var(--practice-stone); color: var(--practice-muted);
+  font: 500 12px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#kuis #opsi-list .opsi.terpilih .huruf {
+  border-color: var(--practice-ink); background: var(--practice-ink); color: var(--practice-surface);
+}
+#kuis #opsi-list .opsi .cek {
+  width: 20px; height: 20px; flex: 0 0 20px;
+  border: 1px solid var(--practice-line); border-radius: 6px;
+  background: var(--practice-surface);
+}
+#kuis #opsi-list .opsi.terpilih .cek { border-color: var(--practice-ink); background: var(--practice-ink); }
+#kuis #opsi-list .opsi.benar { border-color: #B8D6C4; background: #EAF4EE; color: #174F37; }
+#kuis #opsi-list .opsi.salah { border-color: #E5C1C8; background: #FBECEE; color: #8F2535; }
+#kuis #opsi-list .opsi.parsial { border-color: #E5D6B6; background: #F8F1DF; color: #75510D; }
+#kuis #opsi-list .opsi.nonaktif { opacity: .66; cursor: default; }
+#kuis #opsi-list .opsi:focus-visible,
+#kuis .ex-nav button:focus-visible,
+#kuis .ex-detail summary:focus-visible { outline: 2px solid var(--practice-accent); outline-offset: 2px; }
+#kuis .opsi-isi { min-width: 0; flex: 1 1 auto; }
+
+/* Numeric answer. */
+#kuis .isian { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+#kuis .isian-input {
+  width: min(240px, 100%); min-height: 46px; padding: 10px 13px;
+  border: 1px solid var(--practice-line); border-radius: 8px;
+  background: var(--practice-surface); color: var(--practice-ink);
+  font: 500 16px/1.3 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0; text-align: left; box-shadow: none;
+}
+#kuis .isian-input:focus {
+  border-color: var(--practice-accent);
+  outline: 2px solid color-mix(in srgb, var(--practice-accent) 15%, transparent);
+  outline-offset: 1px; box-shadow: none !important;
+}
+#kuis .isian p { margin: 0; color: var(--practice-muted); font: 400 12px/1.5 "Fredoka", system-ui, sans-serif !important; }
+
+/* Save, feedback and persistent action bar. */
+#kuis .btn-koleksi {
+  min-height: 36px; margin: 8px 0 0; padding: 7px 10px;
+  border: 1px solid var(--practice-line); border-radius: 8px;
+  background: var(--practice-surface); color: var(--practice-muted);
+  font: 400 12px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#kuis .btn-koleksi:hover { border-color: var(--practice-ink); background: var(--practice-stone); color: var(--practice-ink); }
+#kuis .btn-koleksi.is-saved { border-color: var(--practice-line); background: var(--practice-stone); color: var(--practice-ink); }
+#kuis .feedback {
+  margin: 16px 0 0; padding: 15px 16px;
+  border: 1px solid var(--practice-line); border-radius: 12px;
+  background: var(--practice-stone); color: var(--practice-ink);
+  font: 400 13px/1.6 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#kuis .feedback strong { display: block; margin-bottom: 5px; font: 600 14px/1.4 "Fredoka", system-ui, sans-serif !important; }
+#kuis .feedback.benar { border-color: #B8D6C4; background: #EAF4EE; color: #174F37; }
+#kuis .feedback.salah { border-color: #E5C1C8; background: #FBECEE; color: #8F2535; }
+#kuis .ex-foot {
+  position: sticky; bottom: 0; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 22px -28px 0; padding: 13px 28px calc(13px + env(safe-area-inset-bottom,0px));
+  border: 0; border-top: 1px solid var(--practice-line);
+  border-radius: 0 0 15px 15px; background: var(--practice-surface);
+}
+#kuis .ex-foot .btn {
+  min-width: 112px; min-height: 42px; padding: 9px 16px;
+  border: 1px solid var(--practice-line); border-radius: 8px;
+  font: 500 13px/1.25 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#kuis .ex-foot .btn-secondary { background: var(--practice-surface); color: var(--practice-ink); }
+#kuis .ex-foot .btn-primary {
+  border-color: var(--practice-ink) !important;
+  background: var(--practice-ink) !important;
+  color: var(--practice-surface) !important;
+}
+#kuis .ex-foot .btn-primary:hover:not(:disabled) { border-color: #30302D !important; background: #30302D !important; }
+#kuis .ex-foot .btn:disabled { opacity: .42; cursor: not-allowed; }
+#kuis .ex-pos {
+  color: var(--practice-muted);
+  font: 400 12px/1.2 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* NARO remains its existing independent workspace. */
+#kuis .naro-ai-panel { border-color: var(--practice-line); background: var(--practice-surface); }
+
+/* Dark mode keeps the same interaction hierarchy. */
+:root[data-theme="dark"] #kuis .ex-head { border-bottom-color: var(--practice-line); background: var(--practice-canvas); }
+:root[data-theme="dark"] #kuis .ex-mode,
+:root[data-theme="dark"] #kuis .ex-detail summary,
+:root[data-theme="dark"] #kuis .btn-koleksi,
+:root[data-theme="dark"] #kuis .ex-foot .btn-secondary {
+  border-color: var(--practice-line); background: var(--practice-surface); color: var(--practice-ink);
+}
+:root[data-theme="dark"] #kuis .ex-detail summary:hover,
+:root[data-theme="dark"] #kuis .btn-koleksi:hover { background: var(--practice-stone); }
+:root[data-theme="dark"] #kuis #opsi-list .opsi {
+  border-color: var(--practice-line); background: var(--practice-surface); color: var(--practice-ink);
+}
+:root[data-theme="dark"] #kuis #opsi-list .opsi.terpilih { border-color: var(--practice-ink); background: var(--practice-stone); color: var(--practice-ink); }
+:root[data-theme="dark"] #kuis #opsi-list .opsi .huruf { border-color: var(--practice-line); background: var(--practice-stone); color: var(--practice-ink); }
+:root[data-theme="dark"] #kuis #opsi-list .opsi.terpilih .huruf { border-color: var(--practice-ink); background: var(--practice-ink); color: var(--practice-surface); }
+:root[data-theme="dark"] #kuis .ex-nav button.status-terjawab { border-color: var(--practice-line) !important; background: var(--practice-stone) !important; color: var(--practice-ink) !important; }
+:root[data-theme="dark"] #kuis .ex-nav button.status-benar { border-color: #2F6850 !important; background: #1C352C !important; color: #B6D7C5 !important; }
+:root[data-theme="dark"] #kuis .ex-nav button.status-salah { border-color: #74424D !important; background: #3D252D !important; color: #EAB4BC !important; }
+:root[data-theme="dark"] #kuis .ex-nav button.status-parsial { border-color: #725E36 !important; background: #3A321F !important; color: #E4C38E !important; }
+:root[data-theme="dark"] #kuis .ex-nav button.aktif { border-color: #E7EEF8 !important; background: #E7EEF8 !important; color: #17263A !important; }
+:root[data-theme="dark"] #kuis .ex-foot .btn-primary { border-color: #E7EEF8 !important; background: #E7EEF8 !important; color: #17263A !important; }
+
+@media (max-width: 760px) {
+  #kuis { max-width: 100%; padding-bottom: 18px; }
+  #kuis .ex-head { min-height: 56px; gap: 8px; margin-bottom: 14px; }
+  #kuis .ex-kiri, #kuis .ex-kanan { gap: 6px; }
+  #kuis .ex-kiri .brand-mark { width: 27px; height: 27px; flex-basis: 27px; }
+  #kuis .ex-logo { font-size: 14px; }
+  #kuis .ex-mode { min-height: 25px; padding: 4px 7px; font-size: 10px !important; }
+  #kuis .ex-kanan .timer { min-height: 34px; padding: 6px 8px; font-size: 12px !important; }
+  #kuis #btn-keluar-ujian, #kuis .naro-sidebar-toggle { min-height: 34px; padding: 6px 8px; font-size: 11px !important; }
+  #kuis .ex-prog { font-size: 11px !important; }
+  #kuis .progress { margin-bottom: 14px; }
+  #kuis .ex-question-main { padding: 18px 16px 0; border-radius: 13px; }
+  #kuis .teks-soal { margin: 17px 0 18px; font-size: var(--fs-soal, 1.04rem) !important; }
+  #kuis #opsi-list .opsi { min-height: 50px; gap: 9px; padding: 10px 11px; font-size: 13px !important; }
+  #kuis #opsi-list .opsi .huruf { width: 29px; height: 29px; flex-basis: 29px; }
+  #kuis .ex-foot {
+    margin: 18px -16px 0;
+    padding: 11px 16px calc(11px + env(safe-area-inset-bottom,0px));
+    gap: 8px;
+  }
+  #kuis .ex-foot .btn { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 8px 10px; }
+  #kuis .ex-pos { flex: 0 0 auto; min-width: 42px; text-align: center; font-size: 11px !important; }
+}
+@media (max-width: 480px) {
+  #kuis .ex-logo, #kuis .ex-status { display: none; }
+  #kuis .ex-kanan { gap: 5px; }
+  #kuis .ex-kanan .timer { min-height: 32px; padding: 5px 7px; font-size: 11px !important; }
+  #kuis #btn-keluar-ujian { min-height: 32px; padding: 5px 7px; }
+  #kuis #btn-keluar-ujian span { font-size: 10px; }
+  #kuis .ex-question-main { padding: 16px 13px 0; }
+  #kuis .ex-foot { margin: 16px -13px 0; padding-left: 13px; padding-right: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kuis .progress-bar, #kuis .ex-nav button, #kuis .btn-lapor-icon, #kuis #opsi-list .opsi {
+    transition: none !important;
+  }
+}
