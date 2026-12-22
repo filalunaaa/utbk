@@ -3336,73 +3336,94 @@ function bukaEditorSoalReview(id) {
 let filterReview = 'semua'; // 'semua' | 'benar' | 'salah' | 'kosong'
 // Isi halaman review sesuai filter yang dipilih (tanpa mengubah posisi scroll)
 // Isi halaman review: filter di atas, lalu soal bisa digeser kanan-kiri
-function renderReviewIsi() {
-  const { soal, jawab } = sesi;
-  const status = soal.map((s, k) => (jawab[k] === null || jawab[k] === undefined || (Array.isArray(jawab[k]) && !jawab[k].length) ? 'kosong' : jawabBenar(s, jawab[k]) ? 'benar' : skorJawaban(s, jawab[k]) > 0 ? 'parsial' : 'salah'));
-  const hitung = { semua: soal.length, benar: 0, parsial: 0, salah: 0, kosong: 0 };
-  status.forEach((st) => hitung[st]++);
+function htmlReviewViewer(items, filter) {
+  const hitung = { semua: items.length, benar: 0, parsial: 0, salah: 0, kosong: 0 };
+  items.forEach((item) => { if (Object.prototype.hasOwnProperty.call(hitung, item.st)) hitung[item.st]++; });
   const label = { semua: 'Semua', benar: 'Benar', parsial: 'Parsial', salah: 'Salah', kosong: 'Kosong' };
   const chips = Object.keys(label).map((k) =>
-    `<label class="chip"><input type="radio" name="filter-review" value="${k}" ${k === filterReview ? 'checked' : ''}><span>${label[k]} (${hitung[k]})</span></label>`).join('');
-  const daftar = soal
-    .map((s, k) => ({ s, k, st: status[k] }))
-    .filter((x) => filterReview === 'semua' || x.st === filterReview);
-  const jawabanKamu = (s, j) => (j === null || j === undefined ? 'Tidak dijawab' : adaIsian(s) ? esc(j) : (s.opsi.map((o, x) => (dipilih(s, j, x) ? labelOpsi(x) : null)).filter(Boolean).join(', ') || '-'));
-  const slide = daftar.map(({ s, k, st }) => {
-    const [kelasBadge, teksBadge] = st === 'benar' ? ['benar', 'Benar'] : st === 'parsial' ? ['parsial', 'Kurang lengkap'] : st === 'salah' ? ['salah', 'Salah'] : ['kosong', 'Kosong'];
-    const opsi = opsiReviewHTML(s, jawab[k]);
+    `<label class="chip"><input type="radio" name="filter-review" value="${k}" ${k === filter ? 'checked' : ''}><span>${label[k]} (${hitung[k]})</span></label>`).join('');
+  const daftar = items.filter((item) => filter === 'semua' || item.st === filter);
+  const namaStatus = { benar: 'Benar', parsial: 'Kurang lengkap', salah: 'Salah', kosong: 'Kosong' };
+  const slide = daftar.map(({ s, j, st, k, sumber }) => {
+    const badge = namaStatus[st] || 'Tidak tersedia';
+    if (!s) {
+      return `<div class="slide-review" data-nomor="${k + 1}">
+        <div class="card" style="margin-bottom:0">
+          <div class="rev-meta"><span class="badge ${st}">${badge}</span><span class="no">Soal ${k + 1}</span></div>
+          <div class="rev-body"><div class="feedback rev-pembahasan"><strong>Soal tidak tersedia</strong><div>Soal ini sudah dihapus dari bank, jadi pembahasannya tidak tersedia.</div></div></div>
+        </div>
+      </div>`;
+    }
+    const tingkat = String(s.tingkatKesulitan || '').toLowerCase();
+    const badgeTingkat = ['mudah', 'sedang', 'sulit'].includes(tingkat)
+      ? `<span class="badge kosong tk-${esc(tingkat)}">${esc(tingkat)}</span>` : '';
     return `<div class="slide-review" data-nomor="${k + 1}">
       <div class="card" style="margin-bottom:0">
-        <div class="rev-meta"><span class="badge ${kelasBadge}">${teksBadge}</span><span class="no">Soal ${k + 1}</span><span class="pill-mapel" title="${esc(namaMapel(s.mataPelajaran || ''))}">${esc(s.mataPelajaran || 'Soal')}</span><span class="muted">${esc(s.topik || 'Topik belum diatur')}</span>${['mudah','sedang','sulit'].includes(String(s.tingkatKesulitan || '').toLowerCase()) ? `<span class="badge kosong tk-${esc(String(s.tingkatKesulitan).toLowerCase())}">${esc(String(s.tingkatKesulitan).toLowerCase())}</span>` : ''}</div>
+        <div class="rev-meta"><span class="badge ${st}">${badge}</span><span class="no">Soal ${k + 1}</span><span class="pill-mapel" title="${esc(namaMapel(s.mataPelajaran || ''))}">${esc(s.mataPelajaran || 'Soal')}</span><span class="muted">${esc(s.topik || 'Topik belum diatur')}</span>${badgeTingkat}</div>
         <div class="rev-body">
           <div><p class="rev-sub">Soal</p><div class="teks-soal">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div></div>
           <div><p class="rev-sub">Jawaban</p>
-            <p class="rev-ket"><span>Jawabanmu: <b>${jawabanKamu(s, jawab[k])}</b></span><span>Jawaban benar: <b>${esc(kunciHuruf(s))}</b></span></p>
-            <div class="opsi-list">${opsi}</div></div>
+            <p class="rev-ket"><span>Jawabanmu: <b>${teksJawabanmu(s, j)}</b></span><span>Jawaban benar: <b>${esc(kunciHuruf(s))}</b></span></p>
+            <div class="opsi-list">${opsiReviewHTML(s, j)}</div></div>
           <div class="feedback rev-pembahasan"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
-          ${aksiSoalReviewHTML(s, sesi.sumberSoal && sesi.sumberSoal[k] ? sesi.sumberSoal[k] : sumberSoalObjek(s), k + 1)}
+          ${aksiSoalReviewHTML(s, sumber || sumberSoalObjek(s), k + 1)}
         </div>
       </div>
     </div>`;
   }).join('');
   const nomor = `<div class="nomor-rev" id="nav-nomor" aria-label="Loncat ke soal">${daftar.map((x, i) => `<button type="button" class="${x.st}" data-goto="${i}" aria-label="Soal ${x.k + 1}">${x.k + 1}</button>`).join('')}</div>`;
-  const kosong = '<p class="muted">Tidak ada soal di kategori ini.</p>';
-  $('daftar-review').innerHTML =
-    `<div class="card" style="margin-bottom:12px"><p class="label" style="margin-top:0">Tampilkan</p>
-      <div class="pilihan">${chips}</div></div>` +
-    (daftar.length ? `
-      ${nomor}
+  return `<div class="card" style="margin-bottom:12px"><p class="label" style="margin-top:0">Tampilkan</p><div class="pilihan">${chips}</div></div>`
+    + (daftar.length ? `${nomor}
       <div class="navigasi-review">
         <button class="btn btn-secondary btn-kecil" id="rev-prev" aria-label="Soal sebelumnya">&lsaquo;</button>
         <span class="muted" id="rev-info"></span>
         <button class="btn btn-secondary btn-kecil" id="rev-next" aria-label="Soal berikutnya">&rsaquo;</button>
       </div>
-      <div class="track-review" id="track-review">${slide}</div>` : kosong);
-  if (daftar.length) {
-    const tr = $('track-review');
-    tr.addEventListener('scroll', perbaruiInfoReview, { passive: true });
-    perbaruiInfoReview();
+      <div class="track-review" id="track-review">${slide}</div>` : '<p class="muted">Tidak ada soal di kategori ini.</p>');
+}
+
+function renderReviewViewer(root, items, filter) {
+  if (!root) return;
+  root.innerHTML = htmlReviewViewer(items, filter);
+  const tr = root.querySelector('#track-review');
+  if (tr) {
+    tr.addEventListener('scroll', () => perbaruiInfoReview(root), { passive: true });
+    perbaruiInfoReview(root);
   }
+}
+
+function renderReviewIsi() {
+  const { soal, jawab } = sesi;
+  const items = soal.map((s, k) => {
+    const j = jawab[k];
+    const st = j === null || j === undefined || (Array.isArray(j) && !j.length)
+      ? 'kosong' : jawabBenar(s, j) ? 'benar' : skorJawaban(s, j) > 0 ? 'parsial' : 'salah';
+    return { s, j, st, k, sumber: sesi.sumberSoal && sesi.sumberSoal[k] };
+  });
+  renderReviewViewer($('daftar-review'), items, filterReview);
   rumus($('review'));
 }
-function perbaruiInfoReview() {
-  const tr = $('track-review');
+function perbaruiInfoReview(root = $('daftar-review')) {
+  const tr = root && root.querySelector('#track-review');
   if (!tr || !tr.children.length) return;
   const idx = Math.min(tr.children.length - 1, Math.max(0, Math.round(tr.scrollLeft / (tr.clientWidth || 1))));
-  $('rev-info').textContent = `Nomor ${tr.children[idx].dataset.nomor} · ${idx + 1} dari ${tr.children.length}`;
-  document.querySelectorAll('#nav-nomor button').forEach((x, i) => x.classList.toggle('aktif', i === idx));
-  $('rev-prev').disabled = idx === 0;
-  $('rev-next').disabled = idx === tr.children.length - 1;
+  const info = root.querySelector('#rev-info');
+  const prev = root.querySelector('#rev-prev');
+  const next = root.querySelector('#rev-next');
+  if (info) info.textContent = `Nomor ${tr.children[idx].dataset.nomor} · ${idx + 1} dari ${tr.children.length}`;
+  root.querySelectorAll('#nav-nomor button').forEach((x, i) => x.classList.toggle('aktif', i === idx));
+  if (prev) prev.disabled = idx === 0;
+  if (next) next.disabled = idx === tr.children.length - 1;
 }
-function geserReview(arah) {
-  const tr = $('track-review');
+function geserReview(arah, root = $('daftar-review')) {
+  const tr = root && root.querySelector('#track-review');
   if (!tr) return;
   tr.scrollBy({ left: arah * tr.clientWidth, behavior: 'smooth' });
 }
 function renderReview() {
   renderReviewIsi();
   tampil('review');
-  perbaruiInfoReview();
+  perbaruiInfoReview($('daftar-review'));
 }
 
 // ---------- Riwayat sesi: kartu per sesi, dibuka untuk melihat soal, kunci, pembahasan, dan perubahan statistik ----------
@@ -3572,9 +3593,10 @@ function riwayatSesiHTML() {
 }
 function bukaDetailSesi(id) {
   posisiStat = window.scrollY;
-  rdState = { id, m: filterSesiMapel, filter: 'semua', batas: 12 };
+  rdState = { id, m: filterSesiMapel, filter: 'semua' };
   renderDetailSesi();
   tampil('riwayatdetail');
+  perbaruiInfoReview($('rd-review-soal'));
 }
 function renderDetailSesi() {
   const peta = petaSoal();
@@ -3609,43 +3631,22 @@ function renderDetailSesi() {
   const perubahan = tabelPerubahan('Perubahan per topik', topikUrut)
     + (a.mapel.length > 1 ? tabelPerubahan('Per mata pelajaran', a.mapel, namaMapel) : '');
   const daftar = daftarItem(e, peta, rdState.m);
-  const hitung = { semua: daftar.length, benar: 0, parsial: 0, salah: 0, kosong: 0 };
-  daftar.forEach((o) => hitung[o.s0]++);
-  const label = { semua: 'Semua', benar: 'Benar', parsial: 'Parsial', salah: 'Salah', kosong: 'Kosong' };
-  const chips = Object.keys(label).map((k) => `<label class="chip"><input type="radio" name="filter-rd" value="${k}" ${k === rdState.filter ? 'checked' : ''}><span>${label[k]} (${hitung[k]})</span></label>`).join('');
-  const petak = daftar.map((o) => `<button type="button" class="petak ${o.s0}" data-no="${o.i}" aria-label="Soal ${o.i + 1}">${o.i + 1}</button>`).join('');
-  const tampilDaftar = daftar.filter((o) => rdState.filter === 'semua' || o.s0 === rdState.filter);
-  const kartuSoal = tampilDaftar.slice(0, rdState.batas).map((o) => {
-    const { r, i, s0 } = o;
-    const s = peta.get(r.id);
-    const lb = { benar: 'Benar', parsial: 'Kurang lengkap', salah: 'Salah', kosong: 'Kosong' }[s0];
-    if (!s) return `<div class="sx ${s0}" id="sx-${i}"><div class="sx-isi" style="padding-top:12px"><span class="sx-no" style="display:inline-flex">${i + 1}</span> <span class="muted">Soal ini sudah dihapus dari bank, jadi pembahasannya tidak tersedia.</span></div></div>`;
-    return `<details class="sx ${s0}" id="sx-${i}">
-      <summary><span class="sx-no">${i + 1}</span><span class="sx-prev">${esc(previewTeks(s.soal))}</span><span class="badge ${s0}" style="margin:0">${lb}</span></summary>
-      <div class="sx-isi">
-        <div class="teks-soal" style="margin-top:4px">${konten(s.soal, s.gambarSoal, 'Gambar soal', s.grafik, s.visual, s.visualBlocks)}</div>
-        ${s.topik ? `<span class="pill-topik">${esc(s.topik)}</span>` : ''}
-        <p class="rev-sub" style="margin-top:14px">Pilihan jawaban</p>
-        <div class="opsi-list">${opsiReviewHTML(s, kosongJ(r.j) ? null : r.j)}</div>
-        <p class="rev-ket" style="margin:12px 0"><span>Jawabanmu: <b>${teksJawabanmu(s, r.j)}</b></span><span>Kunci: <b>${esc(kunciHuruf(s))}</b></span></p>
-        <div class="feedback rev-pembahasan"><strong>Pembahasan</strong><div>${konten(s.pembahasan, s.gambarPembahasan, 'Gambar pembahasan')}</div></div>
-        ${aksiSoalReviewHTML(s, sumberSoalObjek(s), i + 1)}
-      </div></details>`;
-  }).join('');
-  const daftarSoalHorizontal = `<div class="sx-list-horizontal">${kartuSoal || '<p class="muted">Tidak ada soal di kategori ini.</p>'}</div>`;
-  const lagi = tampilDaftar.length > rdState.batas
-    ? `<div class="aksi-kecil"><button class="btn btn-secondary btn-kecil" data-rd="lagi">Tampilkan lebih banyak (${tampilDaftar.length - rdState.batas} lagi)</button></div>` : '';
-  const dur = !rdState.m && e.mode === 'tryout' && e.d ? ' &middot; ' + format(e.d) : '';
+  const itemsReview = daftar.map(({ r, i, s0 }) => ({
+    s: peta.get(r.id) || null,
+    j: r.j,
+    st: s0,
+    k: i,
+    sumber: peta.has(r.id) ? sumberSoalObjek(peta.get(r.id)) : ''
+  }));
+  const dur = !rdState.m && e.mode === 'tryout' && e.d ? ' · ' + format(e.d) : '';
   $('rd-isi').innerHTML = `${kembali}
     <div class="card sx-hero ${kelasSkor(st.p)}" style="margin-top:12px">
       <div class="sx-hero-atas">${ringSesi(st.p, 84)}
         <div><span class="sx-mode">${e.mode === 'tryout' ? 'Ngebut' : 'Santai'}</span><h2>${tglPenuh}</h2><p class="muted" style="margin:2px 0 0">${st.n} soal${dur}</p></div></div>
       <div class="sx-tags" style="margin-top:12px">${rdState.m ? `<span class="sx-tag">${esc(namaMapel(rdState.m))}</span>` : tagMapel(a, 6)}</div>
       <div class="sx-lgd"><span><i class="benar"></i><b>${angkaSkor(st.b)}</b> poin</span><span><i class="salah"></i><b>${st.s}</b> salah</span>${st.k ? `<span><i class="kosong"></i><b>${st.k}</b> kosong</span>` : ''}</div>
-      <div class="gm-petak">${petak}</div>
     </div>
-    <div class="pilihan" style="margin-bottom:12px">${chips}</div>
-    ${daftarSoalHorizontal}${lagi}
+    <div id="rd-review-soal"></div>
     <section class="card sx-perubahan" aria-labelledby="sx-perubahan-judul">
       <header class="sx-perubahan-kepala">
         <h3 id="sx-perubahan-judul">Perubahan statistik</h3>
@@ -3653,6 +3654,7 @@ function renderDetailSesi() {
       </header>
       ${perubahan}
     </section>`;
+  renderReviewViewer($('rd-review-soal'), itemsReview, rdState.filter);
   rumus($('riwayat-detail'));
 }
 
@@ -3870,21 +3872,21 @@ $('riwayat-detail').addEventListener('click', (e) => {
   if (lapor) { const s = petaSoal().get(String(lapor.dataset.laporSoal)); if (s) bukaModalLaporanSoal(s, lapor.dataset.sumberSoal, Number(lapor.dataset.nomorSoal)); return; }
   const edit = e.target.closest('[data-edit-soal-review]');
   if (edit) { bukaEditorSoalReview(edit.dataset.editSoalReview); return; }
-  const pt = e.target.closest('.petak');
-  if (pt) {
-    let el = document.getElementById('sx-' + pt.dataset.no);
-    if (!el) { rdState.filter = 'semua'; rdState.batas = 1e9; renderDetailSesi(); el = document.getElementById('sx-' + pt.dataset.no); }
-    if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (e.target.closest('#rev-prev')) { geserReview(-1, $('rd-review-soal')); return; }
+  if (e.target.closest('#rev-next')) { geserReview(1, $('rd-review-soal')); return; }
+  const goto = e.target.closest('#nav-nomor [data-goto]');
+  if (goto) {
+    const tr = $('rd-review-soal').querySelector('#track-review');
+    if (tr) tr.scrollTo({ left: Number(goto.dataset.goto) * tr.clientWidth, behavior: 'smooth' });
     return;
   }
   const t = e.target.closest('[data-rd]');
   if (!t) return;
   if (t.dataset.rd === 'kembali') { tampil('statistik'); window.scrollTo(0, posisiStat); }
-  else if (t.dataset.rd === 'lagi') { rdState.batas += 12; renderDetailSesi(); }
 });
 $('riwayat-detail').addEventListener('change', (e) => {
-  if (e.target.name !== 'filter-rd') return;
-  rdState.filter = e.target.value; rdState.batas = 12; renderDetailSesi();
+  if (e.target.name !== 'filter-review') return;
+  rdState.filter = e.target.value; renderDetailSesi();
 });
 
 // ---------- Riwayat pengerjaan per topik ----------
