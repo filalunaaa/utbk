@@ -649,3 +649,26 @@ body[data-hal="riwayatdetail"] {
   position: relative;
   z-index: 1;
 }
+
+
+/* Active selection must not replace its underlying answer-status color. */
+#riwayatdetail #rd-review-soal .nomor-rev button.benar.aktif {
+  border-color: var(--rd-status-correct) !important;
+  background: var(--rd-status-correct-bg) !important;
+  color: var(--rd-status-correct) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.parsial.aktif {
+  border-color: var(--rd-status-partial) !important;
+  background: var(--rd-status-partial-bg) !important;
+  color: var(--rd-status-partial) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.salah.aktif {
+  border-color: var(--rd-status-wrong) !important;
+  background: var(--rd-status-wrong-bg) !important;
+  color: var(--rd-status-wrong) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.kosong.aktif {
+  border-color: var(--rd-line) !important;
+  background: var(--rd-raised) !important;
+  color: var(--rd-muted) !important;
+}
