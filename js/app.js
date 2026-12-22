@@ -6798,60 +6798,117 @@ function renderProfil(mengedit = false) {
   const sesi = AkunApp.sesi();
   const kartu = $('kartu-profil');
   const linkPublik = p && p.username ? `${location.origin}${location.pathname}#/u/${p.username}` : '';
-  const akun = `<div class="card full"><p class="panel-judul">Akun</p>${akunHTML(sesi)}</div>`;
+  const akun = `<section class="pf-account-card full" aria-labelledby="pf-account-title">
+    <header class="pf-section-head">
+      <div><h2 id="pf-account-title">Akun</h2><p>Alamat masuk dan penyimpanan data belajarmu</p></div>
+    </header>
+    ${akunHTML(sesi)}
+  </section>`;
+
   if (p && !mengedit) {
-    const baris = (a, v) => `<dt>${a}</dt><dd>${v}</dd>`;
-    const tgl = p.tanggalLahir ? `${esc(formatTgl(p.tanggalLahir))} (${umurDari(p.tanggalLahir)} tahun)` : '-';
-    kartu.innerHTML = `<div class="profil-grid">
-      <div class="card"><p class="panel-judul">Identitas</p>
-        <div class="profil-hero"><div class="avatar">${avatarIsi(p.nama)}</div>
-          <div style="min-width:0"><h2 style="margin:0">${esc(p.nama)}</h2><p class="muted" style="margin:0">${esc(p.username ? '@' + p.username : labelStatus(p.statusPendidikan))}</p></div></div>
-        ${p.deskripsi ? `<p style="margin:14px 0 0">${esc(p.deskripsi)}</p>` : ''}
-        <div class="chips-info"><span class="badge ${p.publik ? 'benar' : 'kosong'}">${p.publik ? 'Profil publik' : 'Profil privat'}</span>${p.publik && !p.tampilkanStatistik ? '<span class="badge kosong">Statistik disembunyikan</span>' : ''}</div>
-        ${p.publik && linkPublik ? `<p class="muted" style="margin:12px 0 0">Link profil: <a href="${linkPublik}" target="_blank" rel="noopener" style="word-break:break-all">${esc(linkPublik)}</a></p>` : ''}
+    const baris = (label, value) => `<div class="pf-detail-row"><dt>${label}</dt><dd>${value}</dd></div>`;
+    const tgl = p.tanggalLahir ? `${esc(formatTgl(p.tanggalLahir))} · ${umurDari(p.tanggalLahir)} tahun` : '-';
+    const mahasiswa = ['mahasiswa', 'alumni'].includes(p.statusPendidikan);
+    const akademik = [
+      baris('Status pendidikan', esc(labelStatus(p.statusPendidikan))),
+      mahasiswa
+        ? baris('Perguruan tinggi', esc(p.sekolah || '-')) + baris('Program studi', esc(p.jurusan || '-')) + baris('Angkatan', esc(p.angkatan || '-'))
+        : baris('Sekolah', esc(p.sekolah || '-')) + baris('Jurusan sekolah', esc(p.jurusan || '-')) + baris('Target PTN dan prodi', esc(p.target || '-'))
+    ].join('');
+    kartu.innerHTML = `<div class="pf-page pf-page-view">
+      <header class="pf-page-head">
+        <div><p class="pf-eyebrow">Akun kamu</p><h1>Profil</h1><p>Identitas dan informasi akademik yang tersimpan di akunmu</p></div>
+        <button class="btn btn-primary" type="button" data-profil="ubah">Ubah profil</button>
+      </header>
+
+      <section class="pf-overview" aria-labelledby="pf-overview-name">
+        <div class="avatar pf-overview-avatar">${avatarIsi(p.nama)}</div>
+        <div class="pf-overview-copy">
+          <h2 id="pf-overview-name">${esc(p.nama)}</h2>
+          <p class="pf-username">${esc(p.username ? '@' + p.username : labelStatus(p.statusPendidikan))}</p>
+          ${p.deskripsi ? `<p class="pf-description">${esc(p.deskripsi)}</p>` : ''}
+          <div class="pf-visibility-row">
+            <span class="pf-visibility ${p.publik ? 'is-public' : 'is-private'}"><i aria-hidden="true"></i>${p.publik ? 'Profil publik' : 'Profil privat'}</span>
+            ${p.publik && !p.tampilkanStatistik ? '<span class="pf-visibility-note">Statistik disembunyikan</span>' : ''}
+          </div>
+          ${p.publik && linkPublik ? `<a class="pf-public-link" href="${linkPublik}" target="_blank" rel="noopener">Buka halaman profil publik <span aria-hidden="true">↗</span></a>` : ''}
+        </div>
+      </section>
+
+      <div class="pf-info-grid">
+        <section class="pf-info-card" aria-labelledby="pf-academic-title">
+          <header class="pf-section-head"><div><h2 id="pf-academic-title">Informasi akademik</h2><p>Jenjang dan tujuan pendidikan</p></div></header>
+          <dl class="pf-details">${akademik}</dl>
+        </section>
+        <section class="pf-info-card" aria-labelledby="pf-personal-title">
+          <header class="pf-section-head"><div><h2 id="pf-personal-title">Informasi pribadi</h2><p>Hanya terlihat olehmu</p></div></header>
+          <dl class="pf-details">${baris('Tanggal lahir', tgl)}${baris('Kota domisili', esc(p.kota || '-'))}</dl>
+        </section>
       </div>
-      <div class="card"><p class="panel-judul">Informasi akademik</p>
-        <dl class="info-profil">${baris('Status', esc(labelStatus(p.statusPendidikan)))}${['mahasiswa', 'alumni'].includes(p.statusPendidikan) ? baris('Perguruan tinggi', esc(p.sekolah || '-')) + baris('Program studi', esc(p.jurusan || '-')) + baris('Angkatan', esc(p.angkatan || '-')) : baris('Sekolah', esc(p.sekolah || '-')) + baris('Jurusan sekolah', esc(p.jurusan || '-')) + baris('Target PTN dan prodi', esc(p.target || '-'))}</dl></div>
-      <div class="card full"><p class="panel-judul">Informasi pribadi (hanya terlihat olehmu)</p>
-        <dl class="info-profil">${baris('Tanggal lahir', tgl)}${baris('Kota domisili', esc(p.kota || '-'))}</dl></div>
+
       ${akun}
-    </div>
-    <div class="profil-aksi"><button class="btn btn-primary" data-profil="ubah">Ubah profil</button><button class="btn btn-secondary" data-profil="kembali">Kembali</button></div>`;
+      <footer class="pf-page-foot">
+        <button class="btn btn-secondary" type="button" data-profil="kembali">Kembali</button>
+      </footer>
+    </div>`;
     return;
   }
+
   const v = (k) => (p && p[k] ? esc(p[k]) : '');
   const hariIni = new Date().toISOString().slice(0, 10);
-  const fld = (lab, html, full) => `<div${full ? ' class="full"' : ''}><p class="label">${lab}</p>${html}</div>`;
+  const fld = (lab, html, full) => `<div class="pf-field${full ? ' full' : ''}"><p class="label">${lab}</p>${html}</div>`;
   const opt = (daftar, kunci) => daftar.map(([val, lab]) => `<option value="${val}" ${p && p[kunci] === val ? 'selected' : ''}>${lab}</option>`).join('');
-  kartu.innerHTML = `<h2 style="margin:0 0 4px">${p ? 'Ubah profil' : 'Buat profil'}</h2>
-    <p class="muted" style="margin:0 0 16px">Tanda * wajib diisi.</p>
-    <div class="profil-grid">
-      <div class="card full"><p class="panel-judul">Identitas</p>${pilihanAvatarHTML()}
-        <div class="form-grid">
-          ${fld('Nama lengkap *', `<input class="input" id="pf-nama" maxlength="50" value="${v('nama')}">`)}
-          ${fld('Username (untuk link profil publik)', `<input class="input" id="pf-username" maxlength="20" placeholder="huruf kecil, angka, atau _ (3-20 karakter)" value="${v('username')}">`)}
-          ${fld('Deskripsi singkat (opsional, maks 300 karakter)', `<textarea class="input" id="pf-deskripsi" maxlength="300" rows="3" >${v('deskripsi')}</textarea>`, true)}
-        </div></div>
-      <div class="card"><p class="panel-judul">Informasi akademik</p>
-        ${fld('Status pendidikan sekarang *', `<select class="input" id="pf-status">${opt(PROFIL_STATUS, 'statusPendidikan')}</select>`)}
-        <div class="form-grid full" id="pf-akademik-fields"></div>
-      </div>
-      <div class="card"><p class="panel-judul">Informasi pribadi dan privasi</p>
-        ${fld('Tanggal lahir', `<input class="input" type="date" id="pf-tgl" max="${hariIni}" value="${v('tanggalLahir')}">`)}
-        ${fld('Kota domisili (opsional)', `<input class="input" id="pf-kota" maxlength="40" value="${v('kota')}">`)}
-        <p class="label">Privasi profil publik</p>
-        <label class="chip"><input type="checkbox" id="pf-publik" ${p && p.publik ? 'checked' : ''}><span>Tampilkan profil di link publik</span></label>
-        <label class="chip" style="margin-top:6px"><input type="checkbox" id="pf-statistik" ${p && p.tampilkanStatistik ? 'checked' : ''}><span>Tampilkan statistik</span></label>
-        <p class="muted" style="margin-top:8px">Tanggal lahir, sekolah, dan kota tidak pernah ditampilkan ke orang lain.</p>
-      </div>
+  kartu.innerHTML = `<div class="pf-page pf-page-edit">
+    <header class="pf-page-head">
+      <div><p class="pf-eyebrow">Akun kamu</p><h1>${p ? 'Ubah profil' : 'Buat profil'}</h1><p>Perbarui identitas dan informasi pendidikanmu</p></div>
+    </header>
+
+    <div class="pf-edit-grid">
+      <section class="pf-edit-card pf-edit-identity full" aria-labelledby="pf-edit-identity-title">
+        <header class="pf-section-head"><div><h2 id="pf-edit-identity-title">Identitas</h2><p>Nama, username, dan foto yang tampil di akunmu</p></div></header>
+        <div class="pf-identity-edit-layout">
+          <div class="pf-avatar-editor">${pilihanAvatarHTML()}</div>
+          <div class="pf-edit-fields">
+            ${fld('Nama lengkap *', `<input class="input" id="pf-nama" maxlength="50" value="${v('nama')}">`)}
+            ${fld('Username untuk link profil publik', `<input class="input" id="pf-username" maxlength="20" placeholder="Huruf kecil, angka, atau _ (3–20 karakter)" value="${v('username')}">`)}
+            ${fld('Deskripsi singkat (opsional)', `<textarea class="input" id="pf-deskripsi" maxlength="300" rows="3">${v('deskripsi')}</textarea>`, true)}
+          </div>
+        </div>
+      </section>
+
+      <section class="pf-edit-card" aria-labelledby="pf-edit-academic-title">
+        <header class="pf-section-head"><div><h2 id="pf-edit-academic-title">Informasi akademik</h2><p>Sesuaikan dengan status pendidikan sekarang</p></div></header>
+        <div class="pf-edit-fields">
+          ${fld('Status pendidikan sekarang *', `<select class="input" id="pf-status">${opt(PROFIL_STATUS, 'statusPendidikan')}</select>`)}
+          <div class="pf-field-grid" id="pf-akademik-fields"></div>
+        </div>
+      </section>
+
+      <section class="pf-edit-card" aria-labelledby="pf-edit-personal-title">
+        <header class="pf-section-head"><div><h2 id="pf-edit-personal-title">Informasi pribadi dan privasi</h2><p>Atur informasi yang tersimpan dan dapat dilihat orang lain</p></div></header>
+        <div class="pf-edit-fields">
+          ${fld('Tanggal lahir', `<input class="input" type="date" id="pf-tgl" max="${hariIni}" value="${v('tanggalLahir')}">`)}
+          ${fld('Kota domisili (opsional)', `<input class="input" id="pf-kota" maxlength="40" value="${v('kota')}">`)}
+          <div class="pf-privacy-options">
+            <p class="label">Privasi profil publik</p>
+            <label class="pf-check-row"><input type="checkbox" id="pf-publik" ${p && p.publik ? 'checked' : ''}><span><b>Tampilkan profil di link publik</b><small>Orang lain dapat melihat halaman profil publikmu</small></span></label>
+            <label class="pf-check-row"><input type="checkbox" id="pf-statistik" ${p && p.tampilkanStatistik ? 'checked' : ''}><span><b>Tampilkan statistik</b><small>Izinkan statistik belajar tampil di profil publik</small></span></label>
+          </div>
+          <p class="pf-private-note">Tanggal lahir, sekolah, dan kota tidak ditampilkan di halaman profil publik.</p>
+        </div>
+      </section>
+
       ${akun}
     </div>
-    <div class="profil-aksi">
-      <button class="btn btn-primary" data-profil="simpan">Simpan profil</button>
-      ${p ? '<button class="btn btn-secondary" data-profil="batal">Batal</button>' : ''}
-      <button class="btn btn-secondary" data-profil="kembali">Kembali</button>
-    </div>
-    <p class="pesan" id="pesan-profil"></p>`;
+
+    <footer class="pf-form-actions">
+      <button class="btn btn-primary" type="button" data-profil="simpan">Simpan profil</button>
+      ${p ? '<button class="btn btn-secondary" type="button" data-profil="batal">Batal</button>' : ''}
+      <button class="btn btn-secondary" type="button" data-profil="kembali">Kembali</button>
+    </footer>
+    <p class="pesan" id="pesan-profil"></p>
+  </div>`;
+
   const statusAkademik = (p && p.statusPendidikan) || 'murid';
   $('pf-akademik-fields').innerHTML = htmlBidangAkademik(p, statusAkademik);
   pasangInteraksiComboboxProfil();
