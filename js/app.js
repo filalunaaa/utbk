@@ -3336,12 +3336,12 @@ function bukaEditorSoalReview(id) {
 let filterReview = 'semua'; // 'semua' | 'benar' | 'salah' | 'kosong'
 // Isi halaman review sesuai filter yang dipilih (tanpa mengubah posisi scroll)
 // Isi halaman review: filter di atas, lalu soal bisa digeser kanan-kiri
-function htmlReviewViewer(items, filter) {
+function htmlReviewViewer(items, filter, filterName = 'filter-review') {
   const hitung = { semua: items.length, benar: 0, parsial: 0, salah: 0, kosong: 0 };
   items.forEach((item) => { if (Object.prototype.hasOwnProperty.call(hitung, item.st)) hitung[item.st]++; });
   const label = { semua: 'Semua', benar: 'Benar', parsial: 'Parsial', salah: 'Salah', kosong: 'Kosong' };
   const chips = Object.keys(label).map((k) =>
-    `<label class="chip"><input type="radio" name="filter-review" value="${k}" ${k === filter ? 'checked' : ''}><span>${label[k]} (${hitung[k]})</span></label>`).join('');
+    `<label class="chip"><input type="radio" name="${filterName}" value="${k}" ${k === filter ? 'checked' : ''}><span>${label[k]} (${hitung[k]})</span></label>`).join('');
   const daftar = items.filter((item) => filter === 'semua' || item.st === filter);
   const namaStatus = { benar: 'Benar', parsial: 'Kurang lengkap', salah: 'Salah', kosong: 'Kosong' };
   const slide = daftar.map(({ s, j, st, k, sumber }) => {
@@ -3382,9 +3382,9 @@ function htmlReviewViewer(items, filter) {
       <div class="track-review" id="track-review">${slide}</div>` : '<p class="muted">Tidak ada soal di kategori ini.</p>');
 }
 
-function renderReviewViewer(root, items, filter) {
+function renderReviewViewer(root, items, filter, filterName = 'filter-review') {
   if (!root) return;
-  root.innerHTML = htmlReviewViewer(items, filter);
+  root.innerHTML = htmlReviewViewer(items, filter, filterName);
   const tr = root.querySelector('#track-review');
   if (tr) {
     tr.addEventListener('scroll', () => perbaruiInfoReview(root), { passive: true });
@@ -3654,7 +3654,7 @@ function renderDetailSesi() {
       </header>
       ${perubahan}
     </section>`;
-  renderReviewViewer($('rd-review-soal'), itemsReview, rdState.filter);
+  renderReviewViewer($('rd-review-soal'), itemsReview, rdState.filter, 'filter-review-history');
   rumus($('riwayat-detail'));
 }
 
@@ -3885,7 +3885,7 @@ $('riwayat-detail').addEventListener('click', (e) => {
   if (t.dataset.rd === 'kembali') { tampil('statistik'); window.scrollTo(0, posisiStat); }
 });
 $('riwayat-detail').addEventListener('change', (e) => {
-  if (e.target.name !== 'filter-review') return;
+  if (e.target.name !== 'filter-review-history') return;
   rdState.filter = e.target.value; renderDetailSesi();
 });
 
