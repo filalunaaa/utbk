@@ -3602,11 +3602,17 @@ function renderDetailSesi() {
   const peta = petaSoal();
   const A = analisisSesi(RiwayatSesi.ambil(), peta, rdState.m);
   const a = A.find((x) => x.e.id === rdState.id);
-  const kembali = '<button type="button" class="btn btn-secondary btn-kecil" data-rd="kembali">&larr; Kembali ke riwayat</button>';
-  if (!a) { $('rd-isi').innerHTML = kembali + '<p class="muted" style="margin-top:12px">Sesi tidak ditemukan.</p>'; return; }
+  const kembali = '<button type="button" class="rd-back" data-rd="kembali"><span aria-hidden="true">←</span>Kembali ke riwayat</button>';
+  if (!a) {
+    $('rd-isi').innerHTML = `${kembali}<div class="rd-empty"><h2>Sesi tidak ditemukan</h2><p>Data sesi ini mungkin sudah tidak tersedia.</p></div>`;
+    return;
+  }
   const { e, st } = a;
-  const tglPenuh = new Date(e.t).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  // Perubahan statistik dalam tabel komparatif.
+  const tglPenuh = new Date(e.t).toLocaleString('id-ID', {
+    day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+
+  // Perubahan statistik dibanding sesi sebelumnya.
   const barisPerubahan = (t, lab) => `<tr class="sx-perubahan-baris ${t.d === null ? 'baru' : t.d > 0 ? 'naik' : t.d < 0 ? 'turun' : 'tetap'}">
     <th scope="row"><span class="sx-perubahan-nama">${esc(lab(t.nm))}</span></th>
     <td>${t.p0 === null ? '—' : t.p0 + '%'}</td>
@@ -3614,7 +3620,7 @@ function renderDetailSesi() {
     <td class="sx-perubahan-selisih">${t.d === null ? '—' : (t.d > 0 ? '+' : '') + t.d + ' poin'}</td>
   </tr>`;
   const tabelPerubahan = (judul, arr, lab = (x) => x) => arr.length ? `<div class="sx-perubahan-tabel-wrap">
-    <h4>${judul}<span>${arr.length} data</span></h4>
+    <h3>${judul}<span>${arr.length} data</span></h3>
     <div class="sx-perubahan-scroll">
       <table class="sx-perubahan-tabel">
         <thead><tr><th scope="col">Topik / mata pelajaran</th><th scope="col">Sebelumnya</th><th scope="col">Sekarang</th><th scope="col">Perubahan</th></tr></thead>
@@ -3630,6 +3636,7 @@ function renderDetailSesi() {
   ];
   const perubahan = tabelPerubahan('Perubahan per topik', topikUrut)
     + (a.mapel.length > 1 ? tabelPerubahan('Per mata pelajaran', a.mapel, namaMapel) : '');
+
   const daftar = daftarItem(e, peta, rdState.m);
   const itemsReview = daftar.map(({ r, i, s0 }) => ({
     s: peta.get(r.id) || null,
@@ -3638,22 +3645,72 @@ function renderDetailSesi() {
     k: i,
     sumber: peta.has(r.id) ? sumberSoalObjek(peta.get(r.id)) : ''
   }));
-  const dur = !rdState.m && e.mode === 'tryout' && e.d ? ' · ' + format(e.d) : '';
+  const komposisi = {
+    benar: daftar.filter((o) => o.s0 === 'benar').length,
+    parsial: daftar.filter((o) => o.s0 === 'parsial').length,
+    salah: daftar.filter((o) => o.s0 === 'salah').length,
+    kosong: daftar.filter((o) => o.s0 === 'kosong').length
+  };
+  const durasi = !rdState.m && e.mode === 'tryout' && e.d ? format(e.d) : '';
+  const mataPelajaran = rdState.m
+    ? `<span class="rd-subject">${esc(namaMapel(rdState.m))}</span>`
+    : tagMapel(a, 6);
+  const modeLabel = e.mode === 'tryout' ? 'Try Out' : 'Latihan';
+
   $('rd-isi').innerHTML = `${kembali}
-    <div class="card sx-hero ${kelasSkor(st.p)}" style="margin-top:12px">
-      <div class="sx-hero-atas">${ringSesi(st.p, 84)}
-        <div><span class="sx-mode">${e.mode === 'tryout' ? 'Ngebut' : 'Santai'}</span><h2>${tglPenuh}</h2><p class="muted" style="margin:2px 0 0">${st.n} soal${dur}</p></div></div>
-      <div class="sx-tags" style="margin-top:12px">${rdState.m ? `<span class="sx-tag">${esc(namaMapel(rdState.m))}</span>` : tagMapel(a, 6)}</div>
-      <div class="sx-lgd"><span><i class="benar"></i><b>${angkaSkor(st.b)}</b> poin</span><span><i class="salah"></i><b>${st.s}</b> salah</span>${st.k ? `<span><i class="kosong"></i><b>${st.k}</b> kosong</span>` : ''}</div>
-    </div>
-    <div id="rd-review-soal"></div>
-    <section class="card sx-perubahan" aria-labelledby="sx-perubahan-judul">
-      <header class="sx-perubahan-kepala">
-        <h3 id="sx-perubahan-judul">Perubahan statistik</h3>
-        <p>${a.d === null ? 'Ini sesi pertama, belum ada pembanding.' : `Akurasi ${deltaHTML(a.d)} poin dibanding sesi sebelumnya.`}</p>
+    <header class="rd-page-heading">
+      <div>
+        <p class="rd-eyebrow">Riwayat sesi</p>
+        <h1>Detail sesi</h1>
+        <p class="rd-heading-date">${tglPenuh}</p>
+      </div>
+      <span class="rd-mode-label">${modeLabel}</span>
+    </header>
+
+    <section class="rd-summary" aria-labelledby="rd-summary-title">
+      <div class="rd-summary-top">
+        <div class="rd-summary-copy">
+          <h2 id="rd-summary-title">Ringkasan hasil</h2>
+          <p>${st.n} soal${durasi ? ` <span aria-hidden="true">·</span> ${durasi}` : ''}</p>
+          <div class="rd-subjects" aria-label="Mata pelajaran">${mataPelajaran}</div>
+        </div>
+        <div class="rd-accuracy">
+          ${ringSesi(st.p, 96)}
+          <span>Akurasi</span>
+        </div>
+      </div>
+
+      <div class="rd-score-row">
+        <div class="rd-points">
+          <span>Poin diperoleh</span>
+          <strong>${angkaSkor(st.b)}<small> / ${angkaSkor(st.n)}</small></strong>
+        </div>
+        <div class="rd-composition" aria-label="Komposisi jawaban">
+          <div class="rd-composition-item benar"><span>Benar</span><strong>${komposisi.benar}</strong></div>
+          <div class="rd-composition-item parsial"><span>Parsial</span><strong>${komposisi.parsial}</strong></div>
+          <div class="rd-composition-item salah"><span>Salah</span><strong>${komposisi.salah}</strong></div>
+          <div class="rd-composition-item kosong"><span>Kosong</span><strong>${komposisi.kosong}</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rd-review-section" aria-labelledby="rd-review-title">
+      <header class="rd-section-heading">
+        <div><h2 id="rd-review-title">Review soal</h2><p>Periksa jawaban, kunci, dan pembahasan dari sesi ini</p></div>
       </header>
-      ${perubahan}
+      <div id="rd-review-soal" class="rd-review-viewer"></div>
+    </section>
+
+    <section class="rd-changes" aria-labelledby="sx-perubahan-judul">
+      <header class="rd-section-heading rd-changes-heading">
+        <div>
+          <h2 id="sx-perubahan-judul">Perubahan statistik</h2>
+          <p>${a.d === null ? 'Ini sesi pertama, belum ada sesi sebelumnya untuk dibandingkan.' : `Akurasi keseluruhan ${deltaHTML(a.d)} poin dibanding sesi sebelumnya.`}</p>
+        </div>
+      </header>
+      ${perubahan || '<p class="rd-no-changes">Belum ada data topik atau mata pelajaran untuk dibandingkan.</p>'}
     </section>`;
+
   renderReviewViewer($('rd-review-soal'), itemsReview, rdState.filter, 'filter-review-history');
   rumus($('riwayat-detail'));
 }
