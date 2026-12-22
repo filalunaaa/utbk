@@ -604,3 +604,48 @@ body[data-hal="riwayatdetail"] main.container {
     padding: 10px 9px;
   }
 }
+
+
+/* Keep each question number's answer status visible; selection is a separate outline. */
+body[data-hal="riwayatdetail"] {
+  --rd-status-correct: #39815D;
+  --rd-status-correct-bg: rgba(57, 129, 93, .12);
+  --rd-status-partial: #98702D;
+  --rd-status-partial-bg: rgba(180, 139, 67, .15);
+  --rd-status-wrong: #A64852;
+  --rd-status-wrong-bg: rgba(182, 94, 103, .13);
+}
+:root[data-theme="dark"] body[data-hal="riwayatdetail"] {
+  --rd-status-correct: #79C59A;
+  --rd-status-correct-bg: rgba(75, 150, 112, .2);
+  --rd-status-partial: #D8B36D;
+  --rd-status-partial-bg: rgba(180, 139, 67, .2);
+  --rd-status-wrong: #E08A93;
+  --rd-status-wrong-bg: rgba(182, 94, 103, .2);
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.benar {
+  border-color: var(--rd-status-correct) !important;
+  background: var(--rd-status-correct-bg) !important;
+  color: var(--rd-status-correct) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.parsial {
+  border-color: var(--rd-status-partial) !important;
+  background: var(--rd-status-partial-bg) !important;
+  color: var(--rd-status-partial) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.salah {
+  border-color: var(--rd-status-wrong) !important;
+  background: var(--rd-status-wrong-bg) !important;
+  color: var(--rd-status-wrong) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.kosong {
+  border-color: var(--rd-line) !important;
+  background: var(--rd-raised) !important;
+  color: var(--rd-muted) !important;
+}
+#riwayatdetail #rd-review-soal .nomor-rev button.aktif {
+  outline: 2px solid var(--rd-ink);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
