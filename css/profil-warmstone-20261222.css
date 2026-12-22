@@ -1,0 +1,555 @@
+/* Profile page — warm-stone, clear hierarchy, and readable account details. */
+body[data-hal="profil"] {
+  --pf-canvas: var(--dash-canvas, #F9F8F6);
+  --pf-dot: var(--dash-dot, #E5E4E0);
+  --pf-surface: var(--dash-surface, #FFFFFF);
+  --pf-raised: var(--dash-stone, #F2F0EC);
+  --pf-line: var(--dash-line, #EAE7E1);
+  --pf-ink: var(--dash-ink, #141413);
+  --pf-muted: var(--dash-muted, #6E6D68);
+  --pf-accent: var(--dash-accent, #3B556E);
+  background-color: var(--pf-canvas) !important;
+  background-image: radial-gradient(var(--pf-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--pf-ink) !important;
+}
+html:has(body[data-hal="profil"]) {
+  min-height: 100%;
+  background-color: var(--dash-canvas, #F9F8F6) !important;
+  background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  background-attachment: fixed !important;
+}
+body[data-hal="profil"] main.container {
+  min-height: 100vh;
+  background: transparent !important;
+}
+:root[data-theme="dark"] body[data-hal="profil"] {
+  --pf-canvas: #0B1326;
+  --pf-dot: rgba(220, 226, 232, .09);
+  --pf-surface: #111B33;
+  --pf-raised: #17263A;
+  --pf-line: #314258;
+  --pf-ink: #E7EEF8;
+  --pf-muted: #AFC0D5;
+  --pf-accent: #B8CBE2;
+  background-color: var(--pf-canvas) !important;
+  background-image: radial-gradient(var(--pf-dot) 1px, transparent 1px) !important;
+}
+:root[data-theme="dark"]:has(body[data-hal="profil"]) {
+  background-color: #0B1326 !important;
+  background-image: radial-gradient(rgba(220, 226, 232, .09) 1px, transparent 1px) !important;
+}
+
+#profil {
+  width: 100%;
+  max-width: 1080px !important;
+  margin-inline: auto;
+  padding: 8px 0 44px;
+  color: var(--pf-ink);
+}
+#profil #kartu-profil { width: 100%; min-width: 0; }
+#profil .pf-page,
+#profil .pf-page *,
+#profil .pf-page *::before,
+#profil .pf-page *::after {
+  box-sizing: border-box;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+#profil .pf-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  color: var(--pf-ink);
+}
+#profil .pf-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+}
+#profil .pf-eyebrow {
+  margin: 0 0 5px;
+  color: var(--pf-muted);
+  font: 400 13px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-page-head h1 {
+  margin: 0;
+  color: var(--pf-ink);
+  font: 500 clamp(26px, 3vw, 32px)/1.15 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#profil .pf-page-head > div > p:last-child {
+  margin: 6px 0 0;
+  color: var(--pf-muted);
+  font: 400 13px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-page .btn {
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font: 500 13px/1.2 "Fredoka", system-ui, sans-serif !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#profil .pf-page .btn-primary {
+  border: 1px solid var(--pf-ink) !important;
+  background: var(--pf-ink) !important;
+  color: var(--pf-surface) !important;
+}
+#profil .pf-page .btn-primary:hover { opacity: .88; }
+#profil .pf-page .btn-secondary {
+  border: 1px solid var(--pf-line) !important;
+  background: var(--pf-surface) !important;
+  color: var(--pf-ink) !important;
+}
+#profil .pf-page .btn-secondary:hover { background: var(--pf-raised) !important; }
+#profil .pf-page button:focus-visible,
+#profil .pf-page a:focus-visible,
+#profil .pf-page input:focus-visible,
+#profil .pf-page select:focus-visible,
+#profil .pf-page textarea:focus-visible,
+#profil .pf-page summary:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 2px;
+}
+
+/* Read mode: one identity moment, then compact factual sections. */
+#profil .pf-overview {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--pf-line);
+  border-radius: 16px;
+  background: var(--pf-surface);
+}
+#profil .pf-overview-avatar {
+  display: grid;
+  place-items: center;
+  width: 92px !important;
+  height: 92px !important;
+  flex: 0 0 92px;
+  overflow: hidden;
+  border: 1px solid var(--pf-line);
+  border-radius: 50% !important;
+  background: var(--pf-raised);
+  color: var(--pf-ink);
+  font: 500 30px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-overview-copy { min-width: 0; }
+#profil .pf-overview-copy h2 {
+  margin: 0;
+  color: var(--pf-ink);
+  font: 500 clamp(22px, 2.3vw, 27px)/1.2 "Fredoka", system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+#profil .pf-username {
+  margin: 4px 0 0;
+  color: var(--pf-muted);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-description {
+  max-width: 680px;
+  margin: 12px 0 0;
+  color: var(--pf-ink);
+  font: 400 14px/1.55 "Fredoka", system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+#profil .pf-visibility-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 13px;
+}
+#profil .pf-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--pf-muted);
+  font: 400 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-visibility i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--pf-muted);
+}
+#profil .pf-visibility.is-public i { background: #39815D; }
+#profil .pf-visibility-note {
+  color: var(--pf-muted);
+  font: 400 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-public-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 12px;
+  color: var(--pf-accent);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pf-accent) 35%, transparent);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+#profil .pf-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+#profil .pf-info-card,
+#profil .pf-account-card,
+#profil .pf-edit-card {
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--pf-line);
+  border-radius: 14px;
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+}
+#profil .pf-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--pf-line);
+}
+#profil .pf-section-head h2 {
+  margin: 0;
+  color: var(--pf-ink);
+  font: 500 17px/1.3 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#profil .pf-section-head p {
+  margin: 4px 0 0;
+  color: var(--pf-muted);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+#profil .pf-detail-row {
+  display: grid;
+  grid-template-columns: minmax(105px, .8fr) minmax(0, 1.2fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--pf-line);
+}
+#profil .pf-detail-row:first-child { padding-top: 2px; }
+#profil .pf-detail-row:last-child { padding-bottom: 2px; border-bottom: 0; }
+#profil .pf-detail-row dt {
+  margin: 0;
+  color: var(--pf-muted);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-detail-row dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--pf-ink);
+  font: 400 13px/1.45 "Fredoka", system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+
+/* Account actions remain available without competing with profile information. */
+#profil .pf-account-card { width: 100%; }
+#profil .pf-account-card .akun-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#profil .pf-account-card .akun-box > p {
+  margin: 0 !important;
+  color: var(--pf-muted);
+  font: 400 13px/1.5 "Fredoka", system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+#profil .pf-account-card .akun-box > p.label {
+  color: var(--pf-ink) !important;
+  font: 500 14px/1.3 "Fredoka", system-ui, sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+#profil .pf-account-card .akun-box strong { color: var(--pf-ink); font-weight: 500; }
+#profil .pf-account-card .aksi { display: flex; gap: 8px; margin: 2px 0 0; }
+#profil .pf-account-card .btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  margin: 2px 0;
+  padding: 9px 14px;
+  border: 1px solid var(--pf-line);
+  border-radius: 8px;
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  font: 500 13px/1.2 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-account-card .btn-google svg { width: 18px; height: 18px; }
+#profil .pf-account-card .opsi-email {
+  width: min(100%, 440px);
+  color: var(--pf-ink);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-account-card .opsi-email summary {
+  width: fit-content;
+  margin: 4px 0 8px;
+  color: var(--pf-muted);
+  cursor: pointer;
+}
+#profil .pf-account-card .opsi-email .input {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Edit mode: identity, academics and privacy get distinct working areas. */
+#profil .pf-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+#profil .pf-edit-card.full,
+#profil .pf-edit-grid > .full { grid-column: 1 / -1; }
+#profil .pf-edit-card .pf-section-head { margin-bottom: 16px; }
+#profil .pf-identity-edit-layout {
+  display: grid;
+  grid-template-columns: minmax(160px, .7fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 24px;
+}
+#profil .pf-avatar-editor { min-width: 0; }
+#profil .pf-avatar-editor > .label,
+#profil .pf-privacy-options > .label,
+#profil .pf-field > .label {
+  margin: 0 0 7px !important;
+  color: var(--pf-muted) !important;
+  font: 400 12px/1.35 "Fredoka", system-ui, sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+#profil .pf-avatar-editor .av-baris {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+#profil .pf-avatar-editor #pf-av-prev {
+  width: 76px !important;
+  height: 76px !important;
+  border: 1px solid var(--pf-line);
+  background: var(--pf-raised);
+}
+#profil .pf-avatar-editor .av-baris > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px !important;
+}
+#profil .pf-avatar-editor .av-baris .btn {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 11px !important;
+}
+#profil .pf-avatar-editor .pilih-avatar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 36px));
+  gap: 7px;
+  margin-top: 12px;
+}
+#profil .pf-avatar-editor .pilih-av {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--pf-line);
+  border-radius: 50%;
+  background: var(--pf-raised);
+  color: var(--pf-muted);
+  cursor: pointer;
+}
+#profil .pf-avatar-editor .pilih-av.aktif {
+  border: 2px solid var(--pf-ink);
+  background: var(--pf-surface);
+}
+#profil .pf-avatar-editor .pesan { margin: 8px 0 0; font-size: 12px; }
+#profil .pf-edit-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+#profil .pf-field { min-width: 0; }
+#profil .pf-field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+#profil .pf-field-grid > .full { grid-column: 1 / -1; }
+#profil .pf-page-edit .input,
+#profil .pf-page-edit input.input,
+#profil .pf-page-edit select.input,
+#profil .pf-page-edit textarea.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--pf-line) !important;
+  border-radius: 8px !important;
+  background: var(--pf-surface) !important;
+  color: var(--pf-ink) !important;
+  box-shadow: none !important;
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-page-edit textarea.input {
+  min-height: 88px;
+  resize: vertical;
+}
+#profil .pf-page-edit .input::placeholder { color: var(--pf-muted); opacity: .8; }
+#profil .pf-page-edit .input:focus {
+  border-color: var(--pf-ink) !important;
+  outline: 2px solid color-mix(in srgb, var(--pf-ink) 14%, transparent);
+  outline-offset: 1px;
+}
+#profil .pf-page-edit select.input option {
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+}
+#profil .pf-privacy-options {
+  display: grid;
+  gap: 9px;
+  margin-top: 2px;
+}
+#profil .pf-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--pf-line);
+  border-radius: 8px;
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  cursor: pointer;
+}
+#profil .pf-check-row input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 2px 0 0;
+  accent-color: var(--pf-ink);
+}
+#profil .pf-check-row span { display: grid; gap: 3px; min-width: 0; }
+#profil .pf-check-row b {
+  color: var(--pf-ink);
+  font: 500 13px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-check-row small {
+  color: var(--pf-muted);
+  font: 400 11px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-private-note {
+  margin: 0;
+  color: var(--pf-muted);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-combobox { position: relative; min-width: 0; }
+#profil .pf-combobox-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--pf-line);
+  border-radius: 9px;
+  background: var(--pf-surface);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+#profil .pf-combobox-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--pf-line);
+  background: transparent;
+  color: var(--pf-ink);
+  text-align: left;
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#profil .pf-combobox-option:hover,
+#profil .pf-combobox-option.is-active { background: var(--pf-raised); }
+#profil .pf-combobox-option svg { width: 16px; height: 16px; flex: 0 0 16px; }
+#profil .pf-combobox-empty { padding: 12px; color: var(--pf-muted); font-size: 12px; }
+#profil .pf-form-actions,
+#profil .pf-page-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+#profil .pf-form-actions .btn { min-width: 108px; }
+#profil .pf-page .pesan { color: var(--pf-muted); font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important; }
+
+/* Mobile is a stacked reading order, not a compressed desktop grid. */
+@media (max-width: 760px) {
+  #profil { padding: 4px 0 32px; }
+  #profil .pf-page { gap: 16px; }
+  #profil .pf-page-head { align-items: flex-start; }
+  #profil .pf-info-grid,
+  #profil .pf-edit-grid { grid-template-columns: minmax(0, 1fr); }
+  #profil .pf-edit-card.full,
+  #profil .pf-edit-grid > .full { grid-column: auto; }
+  #profil .pf-identity-edit-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #profil .pf-avatar-editor .av-baris { flex-direction: row; align-items: center; }
+  #profil .pf-avatar-editor .pilih-avatar { grid-template-columns: repeat(6, 36px); }
+  #profil .pf-overview { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 18px; }
+  #profil .pf-overview-avatar { width: 72px !important; height: 72px !important; flex-basis: 72px; font-size: 24px !important; }
+  #profil .pf-info-card,
+  #profil .pf-account-card,
+  #profil .pf-edit-card { padding: 18px; }
+}
+@media (max-width: 480px) {
+  #profil .pf-page-head { flex-direction: column; align-items: stretch; gap: 12px; }
+  #profil .pf-page-head > .btn { align-self: flex-start; }
+  #profil .pf-overview { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
+  #profil .pf-overview-avatar { width: 64px !important; height: 64px !important; }
+  #profil .pf-detail-row { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 10px 0; }
+  #profil .pf-account-card .akun-box { align-items: stretch; }
+  #profil .pf-account-card .btn-google { width: 100%; }
+  #profil .pf-form-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #profil .pf-form-actions .btn { width: 100%; }
+  #profil .pf-form-actions .btn-primary { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #profil .pf-page * { transition: none !important; }
+}
