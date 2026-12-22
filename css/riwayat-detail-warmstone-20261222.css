@@ -562,3 +562,45 @@ body[data-hal="riwayatdetail"] main.container {
 @media (prefers-reduced-motion: reduce) {
   #riwayatdetail * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+
+/* Override the legacy table selectors with the stronger page-scoped specificity. */
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-scroll {
+  border-color: var(--rd-line);
+  border-radius: 9px;
+}
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel {
+  color: var(--rd-ink);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel th,
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel td {
+  border-bottom-color: var(--rd-line);
+  color: var(--rd-ink);
+  font: inherit;
+  padding: 11px 12px;
+}
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel thead th {
+  background: var(--rd-raised);
+  color: var(--rd-muted);
+  font: 500 11px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel tbody th {
+  color: var(--rd-ink);
+  font: 500 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-nama {
+  color: var(--rd-ink);
+}
+#riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-selisih {
+  font: 500 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+@media (max-width: 600px) {
+  #riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel {
+    min-width: 470px;
+  }
+  #riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel th,
+  #riwayatdetail #riwayat-detail .rd-changes .sx-perubahan-tabel td {
+    padding: 10px 9px;
+  }
+}
