@@ -5558,8 +5558,8 @@ function renderUjianUI() {
   const { soal, jawab, kunci, i, mode } = sesi, n = soal.length;
   document.body.dataset.mode = mode;
   $('timer').classList.toggle('sembunyi', PengaturanApp.ambil().tampilTimer === false);
-  $('ex-mode').textContent = sesi.paketTryoutId ? 'TRYOUT' : mode === 'tryout' ? 'MODE NGEBUT' : 'MODE SANTAI';
-  $('ex-prog').textContent = `SOAL ${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  $('ex-mode').textContent = sesi.paketTryoutId ? 'Try Out' : mode === 'tryout' ? 'Mode Ngebut' : 'Mode Santai';
+  $('ex-prog').textContent = `Soal ${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
   $('ex-pct').textContent = Math.round(((i + 1) / n) * 100) + '%';
   $('ex-pos').textContent = `${i + 1} / ${n}`;
   const sudah = (k) => (mode === 'latihan' ? kunci[k] : jawab[k] !== null && jawab[k] !== undefined);
@@ -5571,18 +5571,11 @@ function renderUjianUI() {
     const skor = skorJawaban(soal[k], jawab[k]);
     return skor === 1 ? 'status-benar' : skor > 0 ? 'status-parsial' : 'status-salah';
   };
-  const gayaStatusNavigasi = (status) => {
-    if (status === 'status-terjawab') return 'background:var(--primary);border:2px solid var(--primary);color:#fff;';
-    if (status === 'status-benar') return 'background:#ecfdf3;border:2px solid #16a34a;color:#15803d;';
-    if (status === 'status-salah') return 'background:#fff1f2;border:2px solid #e11d48;color:#be123c;';
-    if (status === 'status-parsial') return 'background:#fff7d6;border:2px solid #b7791f;color:#8a5a00;';
-    return '';
-  };
   $('ex-status').textContent = `${soal.filter((s, k) => sudah(k)).length}/${n} terjawab`;
   $('ex-nav').innerHTML = soal.map((s, k) => {
     const status = statusNavigasi(k);
     const labelStatus = status === 'status-terjawab' ? 'sudah dijawab' : status === 'status-benar' ? 'benar' : status === 'status-parsial' ? 'parsial' : status === 'status-salah' ? 'salah' : 'kosong';
-    return `<button type="button" data-k="${k}" class="${[k === i ? 'aktif' : '', status].filter(Boolean).join(' ')}" style="${gayaStatusNavigasi(status)}" aria-label="Soal ${k + 1}, ${labelStatus}"${k === i ? ' aria-current="true"' : ''}${mode === 'latihan' && k > i && !kunci[k - 1] ? ' disabled' : ''}>${k + 1}</button>`;
+    return `<button type="button" data-k="${k}" class="${[k === i ? 'aktif' : '', status].filter(Boolean).join(' ')}" aria-label="Soal ${k + 1}, ${labelStatus}"${k === i ? ' aria-current="true"' : ''}${mode === 'latihan' && k > i && !kunci[k - 1] ? ' disabled' : ''}>${k + 1}</button>`;
   }).join('');
   document.querySelectorAll('#opsi-list .opsi').forEach((o) => {
     o.tabIndex = mode === 'latihan' && kunci[i] ? -1 : 0; o.setAttribute('role', adaGanda(soal[i]) ? 'checkbox' : 'radio');
