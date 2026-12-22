@@ -1,0 +1,564 @@
+/* Session detail — align with Nalarine's warm-stone result language. */
+body[data-hal="riwayatdetail"] {
+  --rd-canvas: var(--dash-canvas, #F9F8F6);
+  --rd-dot: var(--dash-dot, #E5E4E0);
+  --rd-surface: var(--dash-surface, #FFFFFF);
+  --rd-raised: var(--dash-stone, #F2F0EC);
+  --rd-line: var(--dash-line, #EAE7E1);
+  --rd-ink: var(--dash-ink, #141413);
+  --rd-muted: var(--dash-muted, #6E6D68);
+  --rd-accent: var(--dash-accent, #3B556E);
+  background-color: var(--rd-canvas) !important;
+  background-image: radial-gradient(var(--rd-dot) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  color: var(--rd-ink) !important;
+}
+html:has(body[data-hal="riwayatdetail"]) {
+  min-height: 100%;
+  background-color: var(--dash-canvas, #F9F8F6) !important;
+  background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  background-attachment: fixed !important;
+}
+body[data-hal="riwayatdetail"] main.container {
+  min-height: 100vh;
+  background: transparent !important;
+}
+:root[data-theme="dark"] body[data-hal="riwayatdetail"] {
+  --rd-canvas: #0B1326;
+  --rd-dot: rgba(220,226,232,.09);
+  --rd-surface: #111B33;
+  --rd-raised: #17263A;
+  --rd-line: #314258;
+  --rd-ink: #E7EEF8;
+  --rd-muted: #AFC0D5;
+  --rd-accent: #B8CBE2;
+  background-color: var(--rd-canvas) !important;
+  background-image: radial-gradient(var(--rd-dot) 1px, transparent 1px) !important;
+}
+:root[data-theme="dark"]:has(body[data-hal="riwayatdetail"]) {
+  background-color: #0B1326 !important;
+  background-image: radial-gradient(rgba(220,226,232,.09) 1px, transparent 1px) !important;
+}
+
+#riwayatdetail,
+#riwayatdetail *,
+#riwayatdetail *::before,
+#riwayatdetail *::after {
+  box-sizing: border-box;
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
+#riwayatdetail {
+  width: 100%;
+  max-width: 1120px !important;
+  margin-inline: auto;
+  padding: 8px 0 40px;
+  color: var(--rd-ink);
+}
+#riwayatdetail #riwayat-detail,
+#riwayatdetail #rd-isi {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#riwayatdetail #rd-isi {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Back navigation stays quiet and clearly separate from the session content. */
+#riwayatdetail .rd-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0 0 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--rd-line);
+  border-radius: 8px;
+  background: var(--rd-surface);
+  color: var(--rd-ink);
+  font: 500 13px/1.2 "Fredoka", system-ui, sans-serif !important;
+  cursor: pointer;
+}
+#riwayatdetail .rd-back span {
+  font: 400 18px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-back:hover { background: var(--rd-raised); }
+#riwayatdetail .rd-back:focus-visible,
+#riwayatdetail .rd-review-viewer button:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: 2px;
+}
+
+/* Page identity and the session date sit outside the result summary. */
+#riwayatdetail .rd-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+}
+#riwayatdetail .rd-eyebrow {
+  margin: 0 0 5px;
+  color: var(--rd-muted);
+  font: 500 13px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-page-heading h1 {
+  margin: 0;
+  color: var(--rd-ink);
+  font: 600 clamp(24px, 3vw, 30px)/1.15 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#riwayatdetail .rd-heading-date {
+  margin: 6px 0 0;
+  color: var(--rd-muted);
+  font: 400 14px/1.4 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+#riwayatdetail .rd-mode-label {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid var(--rd-line);
+  border-radius: 7px;
+  background: var(--rd-surface);
+  color: var(--rd-muted);
+  font: 500 12px/1.2 "Fredoka", system-ui, sans-serif !important;
+}
+
+/* One calm surface holds the score, mode context and answer composition. */
+#riwayatdetail .rd-summary {
+  min-width: 0;
+  padding: 24px 28px 0;
+  border: 1px solid var(--rd-line);
+  border-radius: 16px;
+  background: var(--rd-surface);
+  color: var(--rd-ink);
+}
+#riwayatdetail .rd-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rd-line);
+}
+#riwayatdetail .rd-summary-copy { min-width: 0; }
+#riwayatdetail .rd-summary-copy h2 {
+  margin: 0;
+  color: var(--rd-ink);
+  font: 500 19px/1.3 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#riwayatdetail .rd-summary-copy > p {
+  margin: 5px 0 0;
+  color: var(--rd-muted);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+#riwayatdetail .rd-subjects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+#riwayatdetail .rd-subjects .sx-tag,
+#riwayatdetail .rd-subject {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 9px;
+  border: 1px solid var(--rd-line);
+  border-radius: 6px;
+  background: var(--rd-raised);
+  color: var(--rd-muted);
+  font: 400 11px/1.25 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#riwayatdetail .rd-accuracy {
+  display: flex;
+  flex: 0 0 112px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+#riwayatdetail .rd-accuracy > span:last-child {
+  color: var(--rd-muted);
+  font: 400 11px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-accuracy .sx-ring {
+  width: 96px !important;
+  height: 96px !important;
+}
+#riwayatdetail .rd-accuracy .sx-ring circle { stroke-width: 4; }
+#riwayatdetail .rd-accuracy .sx-ring .d { stroke: var(--rd-raised); }
+#riwayatdetail .rd-accuracy .sx-ring.t .i { stroke: #4B9670; }
+#riwayatdetail .rd-accuracy .sx-ring.s .i { stroke: #B48B43; }
+#riwayatdetail .rd-accuracy .sx-ring.r .i { stroke: #B65E67; }
+#riwayatdetail .rd-accuracy .sx-ring b {
+  color: var(--rd-ink);
+  font: 500 20px/1 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+#riwayatdetail .rd-accuracy .sx-ring b small {
+  color: var(--rd-muted);
+  font: 400 10px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-score-row {
+  display: grid;
+  grid-template-columns: minmax(145px, .7fr) minmax(0, 1.8fr);
+  align-items: stretch;
+  gap: 22px;
+  padding: 18px 0 20px;
+}
+#riwayatdetail .rd-points {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding-right: 20px;
+  border-right: 1px solid var(--rd-line);
+}
+#riwayatdetail .rd-points > span,
+#riwayatdetail .rd-composition-item > span {
+  color: var(--rd-muted);
+  font: 400 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-points strong {
+  color: var(--rd-ink);
+  font: 500 30px/1.1 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+#riwayatdetail .rd-points strong small {
+  color: var(--rd-muted);
+  font: 400 13px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-composition {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+}
+#riwayatdetail .rd-composition-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 14px;
+  border-right: 1px solid var(--rd-line);
+}
+#riwayatdetail .rd-composition-item:first-child { padding-left: 0; }
+#riwayatdetail .rd-composition-item:last-child { padding-right: 0; border-right: 0; }
+#riwayatdetail .rd-composition-item strong {
+  color: var(--rd-ink);
+  font: 500 22px/1 "Fredoka", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+#riwayatdetail .rd-composition-item.benar strong { color: #39815D; }
+#riwayatdetail .rd-composition-item.parsial strong { color: #98702D; }
+#riwayatdetail .rd-composition-item.salah strong { color: #A64852; }
+#riwayatdetail .rd-composition-item.kosong strong { color: var(--rd-muted); }
+
+/* Shared review viewer, now placed into the same page rhythm as the summary. */
+#riwayatdetail .rd-review-section { min-width: 0; }
+#riwayatdetail .rd-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+#riwayatdetail .rd-section-heading h2 {
+  margin: 0;
+  color: var(--rd-ink);
+  font: 500 19px/1.3 "Fredoka", system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#riwayatdetail .rd-section-heading p {
+  margin: 4px 0 0;
+  color: var(--rd-muted);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-review-viewer { min-width: 0; }
+#riwayatdetail .rd-review-viewer > .card:first-child {
+  margin: 0 0 12px !important;
+  padding: 13px 16px !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 12px !important;
+  background: var(--rd-surface) !important;
+  box-shadow: none !important;
+}
+#riwayatdetail .rd-review-viewer > .card:first-child .label {
+  margin: 0 0 8px !important;
+  color: var(--rd-muted) !important;
+  font: 500 12px/1.25 "Fredoka", system-ui, sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+#riwayatdetail .rd-review-viewer .pilihan { gap: 6px; }
+#riwayatdetail .rd-review-viewer .chip span {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid var(--rd-line);
+  border-radius: 7px;
+  background: var(--rd-raised);
+  color: var(--rd-muted);
+  font: 400 12px/1.2 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-review-viewer .chip:has(input:checked) span {
+  border-color: var(--rd-ink);
+  background: var(--rd-ink);
+  color: var(--rd-surface);
+}
+#riwayatdetail .rd-review-viewer .nomor-rev {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+#riwayatdetail .rd-review-viewer .nomor-rev button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rd-line);
+  border-radius: 7px;
+  background: var(--rd-surface);
+  color: var(--rd-ink);
+  font: 500 12px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-review-viewer .nomor-rev button.aktif {
+  border-color: var(--rd-ink);
+  background: var(--rd-ink);
+  color: var(--rd-surface);
+}
+#riwayatdetail .rd-review-viewer .navigasi-review { margin: 0 0 10px; }
+#riwayatdetail .rd-review-viewer .navigasi-review .btn {
+  min-width: 40px;
+  min-height: 38px;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 8px !important;
+  background: var(--rd-surface) !important;
+  color: var(--rd-ink) !important;
+  box-shadow: none !important;
+}
+#riwayatdetail .rd-review-viewer .navigasi-review .btn:disabled { opacity: .35; }
+#riwayatdetail .rd-review-viewer .rev-meta { gap: 7px; margin-bottom: 16px; }
+#riwayatdetail .rd-review-viewer .rev-sub {
+  margin: 0 0 8px;
+  color: var(--rd-muted);
+  font: 500 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#riwayatdetail .rd-review-viewer .rev-ket {
+  gap: 8px 16px;
+  color: var(--rd-muted);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-review-viewer .rev-ket b {
+  color: var(--rd-ink);
+  font-weight: 500;
+}
+#riwayatdetail .rd-review-viewer .slide-review > .card {
+  margin: 0 !important;
+  padding: 22px 24px !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 14px !important;
+  background: var(--rd-surface) !important;
+  color: var(--rd-ink) !important;
+  box-shadow: none !important;
+}
+#riwayatdetail .rd-review-viewer .teks-soal,
+#riwayatdetail .rd-review-viewer .opsi-list,
+#riwayatdetail .rd-review-viewer .feedback {
+  color: var(--rd-ink);
+}
+#riwayatdetail .rd-review-viewer .feedback {
+  border-color: var(--rd-line);
+  background: var(--rd-raised);
+}
+#riwayatdetail .rd-review-viewer .feedback > strong {
+  color: var(--rd-ink);
+  font: 500 13px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-review-viewer .aksi-soal-review { margin-top: 12px; }
+
+/* The comparison is a supporting analysis, not another oversized hero. */
+#riwayatdetail .rd-changes {
+  min-width: 0;
+  margin-top: 4px;
+  padding: 22px 24px;
+  border: 1px solid var(--rd-line);
+  border-radius: 14px;
+  background: var(--rd-surface);
+  color: var(--rd-ink);
+}
+#riwayatdetail .rd-changes-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rd-line);
+}
+#riwayatdetail .rd-changes .sx-perubahan-tabel-wrap { margin-top: 18px; min-width: 0; }
+#riwayatdetail .rd-changes .sx-perubahan-tabel-wrap h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  color: var(--rd-ink);
+  font: 500 14px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-changes .sx-perubahan-tabel-wrap h3 span {
+  color: var(--rd-muted);
+  font: 400 11px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-changes .sx-perubahan-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rd-line);
+  border-radius: 9px;
+}
+#riwayatdetail .rd-changes .sx-perubahan-tabel {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  color: var(--rd-ink);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-changes .sx-perubahan-tabel th,
+#riwayatdetail .rd-changes .sx-perubahan-tabel td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--rd-line);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+#riwayatdetail .rd-changes .sx-perubahan-tabel thead th {
+  background: var(--rd-raised);
+  color: var(--rd-muted);
+  font-weight: 500;
+}
+#riwayatdetail .rd-changes .sx-perubahan-tabel thead th:first-child,
+#riwayatdetail .rd-changes .sx-perubahan-tabel tbody th { text-align: left; }
+#riwayatdetail .rd-changes .sx-perubahan-tabel tbody th {
+  color: var(--rd-ink);
+  font-weight: 500;
+}
+#riwayatdetail .rd-changes .sx-perubahan-baris:last-child th,
+#riwayatdetail .rd-changes .sx-perubahan-baris:last-child td { border-bottom: 0; }
+#riwayatdetail .rd-changes .sx-perubahan-selisih { font-weight: 500; }
+#riwayatdetail .rd-changes .sx-perubahan-baris.naik .sx-perubahan-selisih { color: #39815D; }
+#riwayatdetail .rd-changes .sx-perubahan-baris.turun .sx-perubahan-selisih { color: #A64852; }
+#riwayatdetail .rd-changes .sx-perubahan-baris.baru .sx-perubahan-selisih { color: var(--rd-muted); }
+#riwayatdetail .rd-no-changes {
+  margin: 16px 0 0;
+  color: var(--rd-muted);
+  font: 400 13px/1.5 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-empty {
+  padding: 28px 24px;
+  border: 1px solid var(--rd-line);
+  border-radius: 14px;
+  background: var(--rd-surface);
+}
+#riwayatdetail .rd-empty h2 {
+  margin: 0;
+  color: var(--rd-ink);
+  font: 500 20px/1.3 "Fredoka", system-ui, sans-serif !important;
+}
+#riwayatdetail .rd-empty p {
+  margin: 6px 0 0;
+  color: var(--rd-muted);
+  font: 400 13px/1.5 "Fredoka", system-ui, sans-serif !important;
+}
+
+/* Dark theme changes only surface tones; status colors keep their meaning. */
+:root[data-theme="dark"] #riwayatdetail .rd-accuracy .sx-ring.t .i { stroke: #79B392; }
+:root[data-theme="dark"] #riwayatdetail .rd-accuracy .sx-ring.s .i { stroke: #D0B172; }
+:root[data-theme="dark"] #riwayatdetail .rd-accuracy .sx-ring.r .i { stroke: #D58C94; }
+:root[data-theme="dark"] #riwayatdetail .rd-composition-item.benar strong { color: #91C5A7; }
+:root[data-theme="dark"] #riwayatdetail .rd-composition-item.parsial strong { color: #D5B77B; }
+:root[data-theme="dark"] #riwayatdetail .rd-composition-item.salah strong { color: #E0A0A7; }
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .feedback { background: var(--rd-raised); }
+:root[data-theme="dark"] #riwayatdetail .rd-back,
+:root[data-theme="dark"] #riwayatdetail .rd-mode-label,
+:root[data-theme="dark"] #riwayatdetail .rd-summary,
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer > .card:first-child,
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .slide-review > .card,
+:root[data-theme="dark"] #riwayatdetail .rd-changes,
+:root[data-theme="dark"] #riwayatdetail .rd-empty {
+  border-color: var(--rd-line) !important;
+  background: var(--rd-surface) !important;
+  color: var(--rd-ink) !important;
+}
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .chip span { background: var(--rd-raised); }
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .chip:has(input:checked) span {
+  border-color: var(--rd-ink);
+  background: var(--rd-ink);
+  color: var(--rd-surface);
+}
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .nomor-rev button.aktif,
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .navigasi-review .btn:enabled {
+  border-color: var(--rd-line) !important;
+  background: var(--rd-raised) !important;
+  color: var(--rd-ink) !important;
+}
+:root[data-theme="dark"] #riwayatdetail .rd-review-viewer .nomor-rev button.aktif {
+  border-color: var(--rd-ink) !important;
+  background: var(--rd-ink) !important;
+  color: var(--rd-surface) !important;
+}
+
+@media (max-width: 760px) {
+  #riwayatdetail { max-width: 100%; padding: 4px 0 28px; }
+  #riwayatdetail #rd-isi { gap: 16px; }
+  #riwayatdetail .rd-page-heading { align-items: flex-start; gap: 10px; }
+  #riwayatdetail .rd-page-heading h1 { font-size: 24px !important; }
+  #riwayatdetail .rd-heading-date { font-size: 12px !important; }
+  #riwayatdetail .rd-summary { padding: 18px 18px 0; border-radius: 14px; }
+  #riwayatdetail .rd-summary-top { gap: 10px; padding-bottom: 16px; }
+  #riwayatdetail .rd-accuracy { flex-basis: 88px; }
+  #riwayatdetail .rd-accuracy .sx-ring { width: 76px !important; height: 76px !important; }
+  #riwayatdetail .rd-accuracy .sx-ring b { font-size: 17px !important; }
+  #riwayatdetail .rd-score-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0 16px;
+  }
+  #riwayatdetail .rd-points {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rd-line);
+  }
+  #riwayatdetail .rd-points strong { font-size: 24px !important; }
+  #riwayatdetail .rd-composition-item { padding: 2px 8px; }
+  #riwayatdetail .rd-composition-item:first-child { padding-left: 0; }
+  #riwayatdetail .rd-composition-item:last-child { padding-right: 0; }
+  #riwayatdetail .rd-composition-item strong { font-size: 20px !important; }
+  #riwayatdetail .rd-review-viewer > .card:first-child { padding: 12px !important; }
+  #riwayatdetail .rd-review-viewer .slide-review > .card { padding: 18px 16px !important; }
+  #riwayatdetail .rd-changes { padding: 18px 16px; }
+  #riwayatdetail .rd-changes .sx-perubahan-tabel { min-width: 470px; }
+}
+@media (max-width: 420px) {
+  #riwayatdetail .rd-summary-top { align-items: center; }
+  #riwayatdetail .rd-accuracy { flex-basis: 72px; }
+  #riwayatdetail .rd-accuracy .sx-ring { width: 66px !important; height: 66px !important; }
+  #riwayatdetail .rd-accuracy .sx-ring b { font-size: 15px !important; }
+  #riwayatdetail .rd-composition-item > span { font-size: 11px !important; }
+  #riwayatdetail .rd-composition-item strong { font-size: 18px !important; }
+  #riwayatdetail .rd-mode-label { padding: 6px 8px; font-size: 11px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #riwayatdetail * { scroll-behavior: auto !important; transition: none !important; }
+}
