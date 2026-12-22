@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "b136b85a02f14cbfefe73f6cdfcbe661c2167d7f";
-const FRONTEND_BUILD = "review-history-shared-20261222-01";
+const FRONTEND_COMMIT = "7868c1f45127bbd749298caf36115cbeb84f0154";
+const FRONTEND_BUILD = "riwayat-detail-warmstone-20261222-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
