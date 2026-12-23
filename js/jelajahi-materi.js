@@ -312,7 +312,7 @@
   var MATERI_PEMBELAJARAN={
     'pk.bilangan-dan-operasi': String.raw`<p>Bilangan muncul hampir di setiap jenis soal matematika. Kadang kamu diminta menghitung selisih dua nilai, kadang membandingkan bagian dari suatu jumlah, dan kadang mencari perubahan harga setelah diskon. Angkanya bisa ditulis sebagai bilangan bulat, pecahan, desimal, persentase, rasio, atau bentuk pangkat. Bentuk penulisannya berbeda, tetapi beberapa di antaranya dapat menyatakan nilai yang sama.</p>
 
-<p>Hal yang sering membuat soal terasa sulit bukan hitungannya saja. Kita perlu mengenali hubungan antarangka lebih dulu. Setelah hubungan itu terlihat, pilihan operasi biasanya menjadi lebih jelas. Misalnya, menghitung $25\\%$ dari $240$ dapat dilakukan dengan mengalikan $240$ dengan $0{,}25$. Namun, karena $25\\%=\\frac{1}{4}$, kita juga bisa langsung membagi $240$ menjadi empat bagian. Kedua cara menghasilkan $60$.</p>
+<p>Hal yang sering membuat soal terasa sulit bukan hitungannya saja. Kita perlu mengenali hubungan antarangka lebih dulu. Setelah hubungan itu terlihat, pilihan operasi biasanya menjadi lebih jelas. Misalnya, menghitung $25\%$ dari $240$ dapat dilakukan dengan mengalikan $240$ dengan $0{,}25$. Namun, karena $25\%=\frac{1}{4}$, kita juga bisa langsung membagi $240$ menjadi empat bagian. Kedua cara menghasilkan $60$.</p>
 
 <h4>Cakupan materi</h4>
 <p>Rumpun Bilangan dan Operasi memuat empat kelompok bahasan. Keempatnya sering muncul sendiri-sendiri, tetapi dalam satu soal bisa juga saling berkaitan.</p>
@@ -327,7 +327,7 @@
 <h4>Mengenal bilangan dan nilai tempat</h4>
 <p>Bilangan adalah lambang yang kita gunakan untuk menyatakan jumlah, ukuran, urutan, atau perubahan. Angka $8$ dapat menyatakan delapan buku, suhu delapan derajat, atau jarak delapan kilometer. Angkanya sama, tetapi benda atau ukuran yang dibicarakan berbeda. Satuan dan konteks soal membantu kita mengetahui arti angka tersebut.</p>
 <p>Bilangan yang sering digunakan dalam soal antara lain bilangan asli, bilangan cacah, bilangan bulat, pecahan, dan desimal. Bilangan asli dimulai dari $1,2,3,$ dan seterusnya. Bilangan cacah memuat bilangan asli beserta nol. Bilangan bulat mencakup bilangan negatif, nol, dan positif, seperti $-5,-2,0,3,$ dan $9$.</p>
-<p>Pecahan dan desimal digunakan ketika nilai yang dibicarakan tidak harus berupa bilangan bulat. Contohnya, setengah meter dapat ditulis sebagai $\\frac{1}{2}$ meter atau $0{,}5$ meter. Persentase adalah cara menyatakan bagian dari seratus. Jadi, $40\\%$ sama dengan $\\frac{40}{100}$ atau $0{,}4$.</p>
+<p>Pecahan dan desimal digunakan ketika nilai yang dibicarakan tidak harus berupa bilangan bulat. Contohnya, setengah meter dapat ditulis sebagai $\frac{1}{2}$ meter atau $0{,}5$ meter. Persentase adalah cara menyatakan bagian dari seratus. Jadi, $40\%$ sama dengan $\frac{40}{100}$ atau $0{,}4$.</p>
 <p>Nilai tempat juga penting, terutama saat bekerja dengan desimal. Pada bilangan $3{,}47$, angka $3$ menunjukkan tiga satuan, angka $4$ menunjukkan empat persepuluh, dan angka $7$ menunjukkan tujuh perseratus. Artinya,</p>
 <p>$$3{,}47=3+0{,}4+0{,}07.$$</p>
 <p>Angka yang sama dapat memiliki nilai berbeda ketika posisinya berubah. Angka $5$ pada $5{,}2$ bernilai lima satuan, sedangkan angka $5$ pada $2{,}5$ bernilai lima persepuluh. Memahami nilai tempat akan membantu saat menjumlahkan, mengurangkan, atau membandingkan bilangan desimal.</p>
@@ -354,8 +354,8 @@
 <ul>
 <li><strong>Penjumlahan</strong> menggabungkan dua nilai. Jika ada $4$ buku lalu mendapat $3$ buku lagi, jumlahnya menjadi $4+3=7$ buku.</li>
 <li><strong>Pengurangan</strong> mencari selisih atau menunjukkan pengambilan suatu nilai. Jika ada $7$ buku dan $3$ di antaranya diberikan, sisanya $7-3=4$ buku.</li>
-<li><strong>Perkalian</strong> dapat dibaca sebagai penjumlahan berulang. Tiga kelompok yang masing-masing berisi empat benda berjumlah $3\\times4=12$ benda.</li>
-<li><strong>Pembagian</strong> dapat berarti membagi suatu jumlah menjadi kelompok sama banyak, atau mencari berapa kali suatu nilai termuat dalam nilai lain. Sebanyak $12$ benda yang dibagi rata kepada $3$ orang menghasilkan $12\\div3=4$ benda per orang.</li>
+<li><strong>Perkalian</strong> dapat dibaca sebagai penjumlahan berulang. Tiga kelompok yang masing-masing berisi empat benda berjumlah $3\times4=12$ benda.</li>
+<li><strong>Pembagian</strong> dapat berarti membagi suatu jumlah menjadi kelompok sama banyak, atau mencari berapa kali suatu nilai termuat dalam nilai lain. Sebanyak $12$ benda yang dibagi rata kepada $3$ orang menghasilkan $12\div3=4$ benda per orang.</li>
 </ul>
 <p>Untuk penjumlahan bilangan berlainan tanda, lihat besar nilainya terlebih dahulu. Misalnya, $-9+4$. Nilai negatifnya lebih besar daripada nilai positifnya, sehingga hasil tetap negatif. Selisihnya adalah $9-4=5$. Jadi, $-9+4=-5$.</p>
 <p>Jika kedua bilangan memiliki tanda yang sama, jumlahkan nilai angkanya lalu pertahankan tandanya. Contohnya, $-6+(-3)=-9$. Jika tandanya berbeda, kurangkan nilai angkanya dan gunakan tanda dari bilangan yang nilai angkanya lebih besar.</p>
@@ -370,21 +370,21 @@
 <tr><td>Negatif</td><td>Positif</td><td>Negatif</td></tr>
 </tbody>
 </table>
-<p>Contohnya, $(-6)\\times(-2)=12$, sedangkan $(-6)\\times2=-12$. Aturan ini juga berlaku untuk pembagian, selama pembaginya bukan nol. Pembagian dengan nol tidak memiliki hasil yang terdefinisi. Jadi, $8\\div0$ bukan nol dan bukan delapan; operasi tersebut memang tidak dapat dilakukan.</p>
+<p>Contohnya, $(-6)\times(-2)=12$, sedangkan $(-6)\times2=-12$. Aturan ini juga berlaku untuk pembagian, selama pembaginya bukan nol. Pembagian dengan nol tidak memiliki hasil yang terdefinisi. Jadi, $8\div0$ bukan nol dan bukan delapan; operasi tersebut memang tidak dapat dilakukan.</p>
 
 <h4>Urutan operasi hitung</h4>
 <p>Ketika satu soal memuat beberapa operasi sekaligus, kita tidak boleh mengerjakannya sembarangan dari kiri ke kanan. Ada urutan yang harus diikuti supaya setiap orang memperoleh hasil yang sama. Kerjakan tanda kurung lebih dulu, lalu pangkat dan akar, kemudian perkalian atau pembagian, dan terakhir penjumlahan atau pengurangan.</p>
 <p>Perhatikan contoh berikut.</p>
-<p>$$18-2\\times(3+4)$$</p>
-<p>Bagian di dalam kurung dikerjakan lebih dulu. Hasilnya $3+4=7$. Setelah itu, lakukan perkalian: $2\\times7=14$. Terakhir, hitung pengurangannya, yaitu $18-14=4$.</p>
+<p>$$18-2\times(3+4)$$</p>
+<p>Bagian di dalam kurung dikerjakan lebih dulu. Hasilnya $3+4=7$. Setelah itu, lakukan perkalian: $2\times7=14$. Terakhir, hitung pengurangannya, yaitu $18-14=4$.</p>
 <p>Hasilnya bukan $112$, sebab kita tidak boleh mengerjakan $18-2$ terlebih dahulu. Tanda kurung dan urutan operasi menentukan bagian mana yang harus dihitung lebih awal.</p>
 <p>Ada satu hal yang sering tertukar: perkalian tidak selalu harus dikerjakan sebelum pembagian. Keduanya memiliki tingkat prioritas yang sama. Jika muncul berurutan, kerjakan dari kiri ke kanan. Hal yang sama berlaku untuk penjumlahan dan pengurangan.</p>
-<p>Misalnya, $24\\div6\\times2$. Kita hitung pembagian lebih dulu karena letaknya di sebelah kiri: $24\\div6=4$. Setelah itu, $4\\times2=8$. Jika justru mengalikan $6\\times2$ lebih dulu, hasilnya akan keliru.</p>
+<p>Misalnya, $24\div6\times2$. Kita hitung pembagian lebih dulu karena letaknya di sebelah kiri: $24\div6=4$. Setelah itu, $4\times2=8$. Jika justru mengalikan $6\times2$ lebih dulu, hasilnya akan keliru.</p>
 
 <h4>Pecahan dan cara menghitungnya</h4>
-<p>Pecahan menyatakan bagian dari satu keseluruhan atau hasil pembagian dua bilangan. Bentuk umumnya adalah $\\frac{a}{b}$, dengan $a$ sebagai pembilang dan $b$ sebagai penyebut. Pembilang menunjukkan berapa bagian yang sedang dibicarakan, sedangkan penyebut menunjukkan berapa bagian sama besar yang membentuk satu keseluruhan. Penyebut tidak boleh bernilai nol.</p>
-<p>Pada pecahan $\\frac{3}{4}$, satu keseluruhan dibagi menjadi empat bagian yang sama besar, lalu tiga bagian diambil. Pecahan itu tidak berarti tiga dibagi empat benda secara terpisah; ia menyatakan tiga dari empat bagian yang ukurannya sama.</p>
-<p>Dua pecahan dapat terlihat berbeda, tetapi nilainya sama. Contohnya, $\\frac{1}{2}$ dan $\\frac{2}{4}$. Pecahan pertama membagi satu keseluruhan menjadi dua bagian dan mengambil satu bagian. Pecahan kedua membaginya menjadi empat bagian dan mengambil dua bagian. Bagian yang diambil tetap setengah dari keseluruhan.</p>
+<p>Pecahan menyatakan bagian dari satu keseluruhan atau hasil pembagian dua bilangan. Bentuk umumnya adalah $\frac{a}{b}$, dengan $a$ sebagai pembilang dan $b$ sebagai penyebut. Pembilang menunjukkan berapa bagian yang sedang dibicarakan, sedangkan penyebut menunjukkan berapa bagian sama besar yang membentuk satu keseluruhan. Penyebut tidak boleh bernilai nol.</p>
+<p>Pada pecahan $\frac{3}{4}$, satu keseluruhan dibagi menjadi empat bagian yang sama besar, lalu tiga bagian diambil. Pecahan itu tidak berarti tiga dibagi empat benda secara terpisah; ia menyatakan tiga dari empat bagian yang ukurannya sama.</p>
+<p>Dua pecahan dapat terlihat berbeda, tetapi nilainya sama. Contohnya, $\frac{1}{2}$ dan $\frac{2}{4}$. Pecahan pertama membagi satu keseluruhan menjadi dua bagian dan mengambil satu bagian. Pecahan kedua membaginya menjadi empat bagian dan mengambil dua bagian. Bagian yang diambil tetap setengah dari keseluruhan.</p>
 <figure style="margin:20px 0 22px">
 <svg viewBox="0 0 600 126" role="img" aria-label="Perbandingan visual pecahan satu per dua dan dua per empat yang memiliki luas sama" style="display:block;width:100%;height:auto">
 <g font-family="IBM Plex Sans, sans-serif" fill="#141413" font-size="14">
@@ -406,66 +406,66 @@
 </svg>
 <figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Mengubah banyaknya potongan tidak selalu mengubah nilai pecahan. Yang penting adalah bagian dari keseluruhan yang diambil.</figcaption>
 </figure>
-<p>Karena nilainya sama, pembilang dan penyebut boleh dikalikan atau dibagi dengan bilangan yang sama, selama bilangan tersebut bukan nol. Misalnya, $\\frac{2}{3}=\\frac{4}{6}$ karena pembilang dan penyebut sama-sama dikalikan dua. Cara ini disebut mencari pecahan senilai.</p>
-<p>Jika pembilang dan penyebut masih memiliki pembagi yang sama, pecahan dapat disederhanakan. Pada $\\frac{12}{18}$, keduanya dapat dibagi enam sehingga menjadi $\\frac{2}{3}$. Nilainya tidak berubah; hanya penulisannya yang lebih ringkas.</p>
+<p>Karena nilainya sama, pembilang dan penyebut boleh dikalikan atau dibagi dengan bilangan yang sama, selama bilangan tersebut bukan nol. Misalnya, $\frac{2}{3}=\frac{4}{6}$ karena pembilang dan penyebut sama-sama dikalikan dua. Cara ini disebut mencari pecahan senilai.</p>
+<p>Jika pembilang dan penyebut masih memiliki pembagi yang sama, pecahan dapat disederhanakan. Pada $\frac{12}{18}$, keduanya dapat dibagi enam sehingga menjadi $\frac{2}{3}$. Nilainya tidak berubah; hanya penulisannya yang lebih ringkas.</p>
 <p><strong>Penjumlahan dan pengurangan pecahan</strong> membutuhkan penyebut yang sama. Alasannya sederhana: kita hanya boleh menjumlahkan bagian yang ukurannya sama. Setengah kue dan sepertiga kue belum bisa dijumlahkan dengan menjumlahkan angka atas dan bawah begitu saja. Kita perlu mengubah keduanya menjadi bagian dengan ukuran yang sama.</p>
 <p>Contohnya:</p>
-<p>$$\\frac{1}{2}+\\frac{1}{3}=\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}.$$</p>
+<p>$$\frac{1}{2}+\frac{1}{3}=\frac{3}{6}+\frac{2}{6}=\frac{5}{6}.$$</p>
 <p>Setengah sama dengan tiga perenam, sedangkan sepertiga sama dengan dua perenam. Setelah ukuran bagiannya sama, lima perenam tinggal diperoleh dengan menjumlahkan pembilangnya. Penyebut tetap enam karena ukuran tiap potongan tidak berubah.</p>
-<p>Untuk <strong>perkalian pecahan</strong>, kalikan pembilang dengan pembilang dan penyebut dengan penyebut. Misalnya, $\\frac{2}{3}\\times\\frac{3}{5}=\\frac{6}{15}=\\frac{2}{5}$. Hasilnya kemudian dapat disederhanakan.</p>
-<p>Untuk <strong>pembagian pecahan</strong>, balik pecahan pembagi, lalu ubah operasi menjadi perkalian. Contohnya, $\\frac{2}{3}\\div\\frac{4}{5}$ menjadi $\\frac{2}{3}\\times\\frac{5}{4}=\\frac{10}{12}=\\frac{5}{6}$. Pecahan yang dibalik adalah pecahan setelah tanda bagi, bukan pecahan pertama.</p>
-<p>Jika sebuah pecahan memiliki bilangan bulat, ubah dulu ke pecahan biasa sebelum melakukan operasi. Misalnya, $1\\frac{1}{2}$ sama dengan $\\frac{3}{2}$, sebab satu utuh sama dengan dua per dua. Jadi, $1\\frac{1}{2}+\\frac{1}{4}=\\frac{3}{2}+\\frac{1}{4}=\\frac{6}{4}+\\frac{1}{4}=\\frac{7}{4}$.</p>
+<p>Untuk <strong>perkalian pecahan</strong>, kalikan pembilang dengan pembilang dan penyebut dengan penyebut. Misalnya, $\frac{2}{3}\times\frac{3}{5}=\frac{6}{15}=\frac{2}{5}$. Hasilnya kemudian dapat disederhanakan.</p>
+<p>Untuk <strong>pembagian pecahan</strong>, balik pecahan pembagi, lalu ubah operasi menjadi perkalian. Contohnya, $\frac{2}{3}\div\frac{4}{5}$ menjadi $\frac{2}{3}\times\frac{5}{4}=\frac{10}{12}=\frac{5}{6}$. Pecahan yang dibalik adalah pecahan setelah tanda bagi, bukan pecahan pertama.</p>
+<p>Jika sebuah pecahan memiliki bilangan bulat, ubah dulu ke pecahan biasa sebelum melakukan operasi. Misalnya, $1\frac{1}{2}$ sama dengan $\frac{3}{2}$, sebab satu utuh sama dengan dua per dua. Jadi, $1\frac{1}{2}+\frac{1}{4}=\frac{3}{2}+\frac{1}{4}=\frac{6}{4}+\frac{1}{4}=\frac{7}{4}$.</p>
 
 <h4>Desimal dan nilai tempat</h4>
-<p>Desimal adalah cara menulis bilangan yang memiliki bagian di bawah satu satuan. Tanda koma memisahkan bagian bilangan bulat dan bagian pecahannya. Contohnya, $2{,}75$ berarti dua satuan, tujuh persepuluh, dan lima perseratus. Bilangan itu juga dapat ditulis sebagai $2+\\frac{7}{10}+\\frac{5}{100}$.</p>
+<p>Desimal adalah cara menulis bilangan yang memiliki bagian di bawah satu satuan. Tanda koma memisahkan bagian bilangan bulat dan bagian pecahannya. Contohnya, $2{,}75$ berarti dua satuan, tujuh persepuluh, dan lima perseratus. Bilangan itu juga dapat ditulis sebagai $2+\frac{7}{10}+\frac{5}{100}$.</p>
 <p>Saat menjumlahkan atau mengurangkan desimal, sejajarkan tanda komanya. Dengan begitu, satuan bertemu satuan, persepuluh bertemu persepuluh, dan perseratus bertemu perseratus. Contoh:</p>
 <p>$$3{,}45+1{,}2=3{,}45+1{,}20=4{,}65.$$</p>
 <p>Angka nol di belakang desimal boleh ditambahkan untuk membantu perhitungan. Nilai $1{,}2$ sama dengan $1{,}20$ karena keduanya menyatakan satu satuan dan dua persepuluh.</p>
-<p>Pada perkalian desimal, kalikan angkanya seolah-olah belum memiliki koma. Setelah itu, tempatkan kembali koma dengan menghitung jumlah angka di belakang koma dari kedua bilangan. Sebagai contoh, $2{,}4\\times0{,}5$. Hitung $24\\times5=120$. Kedua bilangan memiliki dua angka di belakang koma jika ditulis sebagai $2{,}4$ dan $0{,}5$, sehingga hasilnya $1{,}20$ atau $1{,}2$.</p>
+<p>Pada perkalian desimal, kalikan angkanya seolah-olah belum memiliki koma. Setelah itu, tempatkan kembali koma dengan menghitung jumlah angka di belakang koma dari kedua bilangan. Sebagai contoh, $2{,}4\times0{,}5$. Hitung $24\times5=120$. Kedua bilangan memiliki dua angka di belakang koma jika ditulis sebagai $2{,}4$ dan $0{,}5$, sehingga hasilnya $1{,}20$ atau $1{,}2$.</p>
 <p>Ada cara yang lebih mudah untuk memahami contoh itu. Mengalikan dengan $0{,}5$ sama artinya dengan mengambil setengah. Setengah dari $2{,}4$ adalah $1{,}2$. Cara membaca makna desimal seperti ini sering membantu kita memeriksa hasil hitungan.</p>
-<p>Pembagian desimal bisa disederhanakan dengan mengubah pembagi menjadi bilangan bulat. Jika $4{,}8\\div0{,}6$, kalikan kedua bilangan dengan sepuluh. Hasilnya menjadi $48\\div6=8$. Nilai pembagian tidak berubah karena bilangan yang dibagi dan pembaginya sama-sama dikalikan dengan faktor yang sama.</p>
+<p>Pembagian desimal bisa disederhanakan dengan mengubah pembagi menjadi bilangan bulat. Jika $4{,}8\div0{,}6$, kalikan kedua bilangan dengan sepuluh. Hasilnya menjadi $48\div6=8$. Nilai pembagian tidak berubah karena bilangan yang dibagi dan pembaginya sama-sama dikalikan dengan faktor yang sama.</p>
 
 <h4>Rasio dan perbandingan</h4>
 <p>Rasio atau perbandingan menunjukkan hubungan antara dua besaran. Penulisan $2:3$ dibaca dua banding tiga. Artinya, setiap dua bagian pada besaran pertama berpasangan dengan tiga bagian pada besaran kedua. Rasio tidak langsung memberi tahu jumlah sebenarnya; ia menunjukkan hubungan atau susunan bagian.</p>
 <p>Misalnya, sebuah kelas memiliki perbandingan siswa laki-laki dan perempuan sebesar $2:3$. Artinya, jika jumlah siswa laki-laki dibagi menjadi dua bagian sama besar, jumlah siswa perempuan setara dengan tiga bagian yang ukurannya sama. Jumlah bagian seluruhnya adalah $2+3=5$ bagian.</p>
-<p>Jika jumlah siswa di kelas tersebut $30$ orang, satu bagian berisi $30\\div5=6$ orang. Siswa laki-laki berjumlah $2\\times6=12$ orang, sedangkan siswa perempuan berjumlah $3\\times6=18$ orang. Jumlah keduanya kembali menjadi $30$ orang. Pemeriksaan ini penting karena rasio harus tetap sesuai dengan jumlah keseluruhan.</p>
+<p>Jika jumlah siswa di kelas tersebut $30$ orang, satu bagian berisi $30\div5=6$ orang. Siswa laki-laki berjumlah $2\times6=12$ orang, sedangkan siswa perempuan berjumlah $3\times6=18$ orang. Jumlah keduanya kembali menjadi $30$ orang. Pemeriksaan ini penting karena rasio harus tetap sesuai dengan jumlah keseluruhan.</p>
 <p>Urutan besaran juga tidak boleh tertukar. Rasio siswa laki-laki terhadap perempuan sebesar $2:3$ berbeda dari rasio perempuan terhadap laki-laki, yaitu $3:2$. Sebelum menghitung, periksa lagi besaran mana yang disebut lebih dulu.</p>
 <p><strong>Perbandingan senilai</strong> terjadi ketika dua besaran berubah dengan arah yang sama dan dengan faktor pengali yang sama. Contohnya, jika harga satu kilogram apel adalah Rp20.000, harga dua kilogram menjadi Rp40.000 dan harga tiga kilogram menjadi Rp60.000. Jumlah apel bertambah dua kali, harga totalnya juga bertambah dua kali, selama harga per kilogram tetap.</p>
 <p>Perbandingan senilai dapat ditulis sebagai hubungan antara dua pecahan yang nilainya sama. Jika $3$ kilogram buah berharga Rp45.000, maka $5$ kilogram buah dengan harga per kilogram yang sama berharga:</p>
-<p>$$\\frac{45.000}{3}=15.000\\text{ rupiah per kg}$$</p>
-<p>$$5\\times15.000=75.000\\text{ rupiah}.$$</p>
+<p>$$\frac{45.000}{3}=15.000\text{ rupiah per kg}$$</p>
+<p>$$5\times15.000=75.000\text{ rupiah}.$$</p>
 <p><strong>Perbandingan berbalik nilai</strong> terjadi ketika satu besaran bertambah, sedangkan besaran pasangannya berkurang, dengan hasil kali keduanya tetap. Contoh yang sering digunakan adalah jumlah pekerja dan waktu untuk menyelesaikan pekerjaan yang sama. Jika empat pekerja menyelesaikan pekerjaan dalam enam hari, delapan pekerja dapat menyelesaikannya dalam tiga hari, dengan asumsi kemampuan setiap pekerja sama dan mereka bekerja dalam kondisi yang sama.</p>
 <p>Perhatikan bahwa hubungan berbalik nilai tidak berlaku untuk semua keadaan. Jika jumlah pekerja ditambah, pekerjaan belum tentu selesai lebih cepat apabila alat, ruang kerja, atau pembagian tugas justru menjadi penghambat. Dalam soal matematika, asumsi biasanya dibuat sederhana. Tetap baca keterangannya sebelum memilih perbandingan senilai atau berbalik nilai.</p>
 
 <h4>Persentase dalam perhitungan</h4>
-<p>Persentase menyatakan banyaknya bagian dari seratus. Tanda persen (%) berarti “per seratus”. Jadi, $15\\%$ sama dengan $\\frac{15}{100}$ atau $0{,}15$. Begitu juga $50\\%=\\frac{1}{2}$, $25\\%=\\frac{1}{4}$, dan $10\\%=\\frac{1}{10}$.</p>
-<p>Untuk mencari $x\\%$ dari suatu nilai, ubah persentase menjadi pecahan per seratus, lalu kalikan dengan nilai tersebut. Misalnya, $20\\%$ dari $150$ adalah $\\frac{20}{100}\\times150=30$. Hasilnya tiga puluh, bukan dua puluh, karena yang dicari adalah dua puluh persen dari seratus lima puluh.</p>
-<p>Persentase sering muncul dalam soal harga. Sebuah barang berharga Rp80.000 mendapat diskon $15\\%$. Besar diskonnya adalah:</p>
-<p>$$15\\%\\times80.000=0{,}15\\times80.000=12.000.$$</p>
+<p>Persentase menyatakan banyaknya bagian dari seratus. Tanda persen (%) berarti “per seratus”. Jadi, $15\%$ sama dengan $\frac{15}{100}$ atau $0{,}15$. Begitu juga $50\%=\frac{1}{2}$, $25\%=\frac{1}{4}$, dan $10\%=\frac{1}{10}$.</p>
+<p>Untuk mencari $x\%$ dari suatu nilai, ubah persentase menjadi pecahan per seratus, lalu kalikan dengan nilai tersebut. Misalnya, $20\%$ dari $150$ adalah $\frac{20}{100}\times150=30$. Hasilnya tiga puluh, bukan dua puluh, karena yang dicari adalah dua puluh persen dari seratus lima puluh.</p>
+<p>Persentase sering muncul dalam soal harga. Sebuah barang berharga Rp80.000 mendapat diskon $15\%$. Besar diskonnya adalah:</p>
+<p>$$15\%\times80.000=0{,}15\times80.000=12.000.$$</p>
 <p>Harga yang dibayar adalah harga awal dikurangi diskon, yaitu Rp80.000 − Rp12.000 = Rp68.000. Diskon Rp12.000 bukan harga akhirnya; angka itu hanya jumlah potongan harga.</p>
-<p>Kesalahan yang cukup sering terjadi adalah memakai nilai dasar yang salah. Ketika harga naik $20\\%$, kenaikan dihitung dari harga sebelum naik. Jika harga awal Rp100.000, kenaikannya Rp20.000 dan harga baru menjadi Rp120.000.</p>
-<p>Sekarang, jika harga baru itu turun lagi $20\\%$, penurunannya dihitung dari Rp120.000, bukan dari harga awal. Dua puluh persen dari Rp120.000 adalah Rp24.000. Harga akhirnya menjadi Rp96.000. Jadi, kenaikan $20\\%$ yang disusul penurunan $20\\%$ tidak mengembalikan harga ke nilai semula.</p>
+<p>Kesalahan yang cukup sering terjadi adalah memakai nilai dasar yang salah. Ketika harga naik $20\%$, kenaikan dihitung dari harga sebelum naik. Jika harga awal Rp100.000, kenaikannya Rp20.000 dan harga baru menjadi Rp120.000.</p>
+<p>Sekarang, jika harga baru itu turun lagi $20\%$, penurunannya dihitung dari Rp120.000, bukan dari harga awal. Dua puluh persen dari Rp120.000 adalah Rp24.000. Harga akhirnya menjadi Rp96.000. Jadi, kenaikan $20\%$ yang disusul penurunan $20\%$ tidak mengembalikan harga ke nilai semula.</p>
 <p>Untuk perubahan persentase, gunakan nilai awal sebagai pembanding. Rumusnya adalah:</p>
-<p>$$\\text{Persentase perubahan}=\\frac{\\text{nilai akhir}-\\text{nilai awal}}{\\text{nilai awal}}\\times100\\%.$$</p>
+<p>$$\text{Persentase perubahan}=\frac{\text{nilai akhir}-\text{nilai awal}}{\text{nilai awal}}\times100\%.$$</p>
 <p>Hasil positif menunjukkan kenaikan, sedangkan hasil negatif menunjukkan penurunan. Nilai awal berada di penyebut karena kita sedang mengukur seberapa besar perubahan dibandingkan keadaan sebelum berubah.</p>
 
 <h4>Pangkat dan bentuk akar</h4>
-<p>Pangkat adalah cara singkat menuliskan perkalian berulang dengan bilangan yang sama. Pada $2^4$, angka $2$ disebut bilangan pokok, sedangkan angka $4$ menunjukkan berapa kali bilangan pokok dikalikan dengan dirinya sendiri. Jadi, $2^4=2\\times2\\times2\\times2=16$.</p>
-<p>Jika bilangan pokoknya sama, ada beberapa aturan yang membuat perhitungan lebih singkat. Saat dua bentuk berpangkat dikalikan, pangkatnya dijumlahkan: $a^m\\times a^n=a^{m+n}$. Contohnya, $2^3\\times2^2=2^{3+2}=2^5=32$.</p>
-<p>Saat bentuk berpangkat dengan bilangan pokok sama dibagi, pangkatnya dikurangkan: $a^m\\div a^n=a^{m-n}$, dengan syarat $a\\neq0$. Contohnya, $5^4\\div5^2=5^{4-2}=5^2=25$. Aturan tersebut berlaku karena dua faktor $5$ yang sama dapat dicoret dari pembilang dan penyebut.</p>
-<p>Jika suatu bentuk berpangkat dipangkatkan lagi, kedua pangkat dikalikan: $(a^m)^n=a^{m\\times n}$. Misalnya, $(2^2)^3=2^6=64$. Hasilnya bukan $2^5$, karena bentuk tersebut berarti $2^2$ dikalikan sebanyak tiga kali.</p>
-<p>Pangkat nol memiliki nilai satu untuk setiap bilangan pokok selain nol: $a^0=1$. Sementara itu, pangkat negatif menunjukkan kebalikan dari pangkat positifnya. Misalnya, $2^{-3}=\\frac{1}{2^3}=\\frac{1}{8}$. Tanda negatif pada pangkat tidak berarti hasilnya selalu negatif.</p>
-<p>Bentuk akar membalik proses pemangkatan. Jika $8^2=64$, maka $\\sqrt{64}=8$. Simbol akar kuadrat menanyakan bilangan tidak negatif yang jika dikalikan dengan dirinya sendiri menghasilkan angka di dalam akar. Karena $8\\times8=64$, akar kuadrat utama dari $64$ adalah $8$.</p>
-<p>Akar juga dapat disederhanakan dengan mencari faktor kuadrat sempurna. Misalnya, $\\sqrt{72}$. Angka $72$ dapat ditulis sebagai $36\\times2$. Karena $\\sqrt{36}=6$, hasilnya menjadi $6\\sqrt{2}$. Cara ini membantu memisahkan bagian yang bisa dikeluarkan dari akar.</p>
-<p>Jangan menerapkan akar pada penjumlahan seolah-olah tanda akar dapat dibagikan ke setiap suku. Secara umum, $\\sqrt{a+b}$ tidak sama dengan $\\sqrt{a}+\\sqrt{b}$. Contohnya, $\\sqrt{9+16}=\\sqrt{25}=5$, sedangkan $\\sqrt9+\\sqrt{16}=3+4=7$. Hasilnya berbeda.</p>
+<p>Pangkat adalah cara singkat menuliskan perkalian berulang dengan bilangan yang sama. Pada $2^4$, angka $2$ disebut bilangan pokok, sedangkan angka $4$ menunjukkan berapa kali bilangan pokok dikalikan dengan dirinya sendiri. Jadi, $2^4=2\times2\times2\times2=16$.</p>
+<p>Jika bilangan pokoknya sama, ada beberapa aturan yang membuat perhitungan lebih singkat. Saat dua bentuk berpangkat dikalikan, pangkatnya dijumlahkan: $a^m\times a^n=a^{m+n}$. Contohnya, $2^3\times2^2=2^{3+2}=2^5=32$.</p>
+<p>Saat bentuk berpangkat dengan bilangan pokok sama dibagi, pangkatnya dikurangkan: $a^m\div a^n=a^{m-n}$, dengan syarat $a\neq0$. Contohnya, $5^4\div5^2=5^{4-2}=5^2=25$. Aturan tersebut berlaku karena dua faktor $5$ yang sama dapat dicoret dari pembilang dan penyebut.</p>
+<p>Jika suatu bentuk berpangkat dipangkatkan lagi, kedua pangkat dikalikan: $(a^m)^n=a^{m\times n}$. Misalnya, $(2^2)^3=2^6=64$. Hasilnya bukan $2^5$, karena bentuk tersebut berarti $2^2$ dikalikan sebanyak tiga kali.</p>
+<p>Pangkat nol memiliki nilai satu untuk setiap bilangan pokok selain nol: $a^0=1$. Sementara itu, pangkat negatif menunjukkan kebalikan dari pangkat positifnya. Misalnya, $2^{-3}=\frac{1}{2^3}=\frac{1}{8}$. Tanda negatif pada pangkat tidak berarti hasilnya selalu negatif.</p>
+<p>Bentuk akar membalik proses pemangkatan. Jika $8^2=64$, maka $\sqrt{64}=8$. Simbol akar kuadrat menanyakan bilangan tidak negatif yang jika dikalikan dengan dirinya sendiri menghasilkan angka di dalam akar. Karena $8\times8=64$, akar kuadrat utama dari $64$ adalah $8$.</p>
+<p>Akar juga dapat disederhanakan dengan mencari faktor kuadrat sempurna. Misalnya, $\sqrt{72}$. Angka $72$ dapat ditulis sebagai $36\times2$. Karena $\sqrt{36}=6$, hasilnya menjadi $6\sqrt{2}$. Cara ini membantu memisahkan bagian yang bisa dikeluarkan dari akar.</p>
+<p>Jangan menerapkan akar pada penjumlahan seolah-olah tanda akar dapat dibagikan ke setiap suku. Secara umum, $\sqrt{a+b}$ tidak sama dengan $\sqrt{a}+\sqrt{b}$. Contohnya, $\sqrt{9+16}=\sqrt{25}=5$, sedangkan $\sqrt9+\sqrt{16}=3+4=7$. Hasilnya berbeda.</p>
 
 <h4>Contoh penerapan beberapa konsep</h4>
-<p>Sebuah wadah dapat menampung $1{,}5$ liter air. Saat ini, wadah tersebut terisi hingga $\\frac{2}{3}$ kapasitasnya. Berapa liter air yang dibutuhkan untuk mengisi $12$ wadah dengan tingkat pengisian yang sama?</p>
-<p>Informasi yang perlu digunakan ada dua: kapasitas satu wadah adalah $1{,}5$ liter, dan bagian yang terisi adalah $\\frac{2}{3}$. Kita cari dulu isi satu wadah. Jangan langsung mengalikan $12$ dengan $1{,}5$, sebab angka $1{,}5$ liter adalah kapasitas penuh, sedangkan setiap wadah hanya terisi dua pertiga.</p>
-<p>Ubah $1{,}5$ menjadi pecahan agar mudah dikalikan. Nilainya sama dengan $\\frac{3}{2}$. Isi air dalam satu wadah adalah:</p>
-<p>$$\\frac{2}{3}\\times1{,}5=\\frac{2}{3}\\times\\frac{3}{2}=1\\text{ liter}.$$</p>
-<p>Setelah mengetahui isi satu wadah, barulah kita menghitung kebutuhan untuk $12$ wadah. Setiap wadah berisi satu liter, sehingga total air yang diperlukan adalah $12\\times1=12$ liter.</p>
-<p>Jawabannya masuk akal: kapasitas penuh dua belas wadah adalah $12\\times1{,}5=18$ liter. Karena wadah hanya diisi dua pertiga, jumlah airnya harus lebih kecil daripada $18$ liter. Hasil $12$ liter memenuhi syarat tersebut.</p>
+<p>Sebuah wadah dapat menampung $1{,}5$ liter air. Saat ini, wadah tersebut terisi hingga $\frac{2}{3}$ kapasitasnya. Berapa liter air yang dibutuhkan untuk mengisi $12$ wadah dengan tingkat pengisian yang sama?</p>
+<p>Informasi yang perlu digunakan ada dua: kapasitas satu wadah adalah $1{,}5$ liter, dan bagian yang terisi adalah $\frac{2}{3}$. Kita cari dulu isi satu wadah. Jangan langsung mengalikan $12$ dengan $1{,}5$, sebab angka $1{,}5$ liter adalah kapasitas penuh, sedangkan setiap wadah hanya terisi dua pertiga.</p>
+<p>Ubah $1{,}5$ menjadi pecahan agar mudah dikalikan. Nilainya sama dengan $\frac{3}{2}$. Isi air dalam satu wadah adalah:</p>
+<p>$$\frac{2}{3}\times1{,}5=\frac{2}{3}\times\frac{3}{2}=1\text{ liter}.$$</p>
+<p>Setelah mengetahui isi satu wadah, barulah kita menghitung kebutuhan untuk $12$ wadah. Setiap wadah berisi satu liter, sehingga total air yang diperlukan adalah $12\times1=12$ liter.</p>
+<p>Jawabannya masuk akal: kapasitas penuh dua belas wadah adalah $12\times1{,}5=18$ liter. Karena wadah hanya diisi dua pertiga, jumlah airnya harus lebih kecil daripada $18$ liter. Hasil $12$ liter memenuhi syarat tersebut.</p>
 <p>Contoh ini memperlihatkan mengapa urutan berpikir penting. Kita menentukan bagian yang terisi, mencari isi satu wadah, lalu mengalikan dengan jumlah wadah. Setiap langkah menjawab satu pertanyaan, sehingga tidak ada angka yang digunakan tanpa memahami artinya.</p>
 
 <h4>Strategi menyelesaikan soal Pengetahuan Kuantitatif</h4>
@@ -477,17 +477,17 @@
 <li><strong>Kerjakan langkah yang diperlukan.</strong> Tidak semua informasi harus diproses dalam satu operasi. Selesaikan bagian yang belum diketahui terlebih dahulu, lalu gunakan hasilnya untuk langkah berikutnya.</li>
 <li><strong>Periksa hasilnya.</strong> Lihat kembali satuannya dan bandingkan dengan perkiraan. Jika yang dicari adalah bagian dari suatu jumlah, hasilnya biasanya tidak lebih besar dari keseluruhan. Jika menghitung harga setelah diskon, hasilnya harus lebih kecil daripada harga awal.</li>
 </ol>
-<p>Contoh pemilihan bentuk: jika soal menanyakan $25\\%$ dari $240$, kamu tidak perlu menghitung perkalian desimal yang panjang. Karena $25\\%=\\frac{1}{4}$, cukup hitung $240\\div4=60$. Cara cepat ini bukan trik tanpa alasan; ia berasal dari kesetaraan antara persen dan pecahan.</p>
+<p>Contoh pemilihan bentuk: jika soal menanyakan $25\%$ dari $240$, kamu tidak perlu menghitung perkalian desimal yang panjang. Karena $25\%=\frac{1}{4}$, cukup hitung $240\div4=60$. Cara cepat ini bukan trik tanpa alasan; ia berasal dari kesetaraan antara persen dan pecahan.</p>
 
 <h4>Kesalahan yang sering terjadi</h4>
 <p>Kesalahan dalam operasi bilangan sering muncul karena sebuah aturan dihafal tanpa memahami apa yang sedang dihitung. Beberapa kekeliruan berikut perlu diperhatikan saat berlatih.</p>
 <ul>
-<li><strong>Menjumlahkan pembilang dan penyebut sekaligus.</strong> Penjumlahan $\\frac{1}{2}+\\frac{1}{3}$ bukan $\\frac{2}{5}$. Kedua pecahan harus diubah menjadi bagian dengan penyebut yang sama terlebih dahulu.</li>
-<li><strong>Mengabaikan urutan operasi.</strong> Pada $18-2\\times7$, perkalian dikerjakan sebelum pengurangan. Hasilnya $4$, bukan $112$.</li>
+<li><strong>Menjumlahkan pembilang dan penyebut sekaligus.</strong> Penjumlahan $\frac{1}{2}+\frac{1}{3}$ bukan $\frac{2}{5}$. Kedua pecahan harus diubah menjadi bagian dengan penyebut yang sama terlebih dahulu.</li>
+<li><strong>Mengabaikan urutan operasi.</strong> Pada $18-2\times7$, perkalian dikerjakan sebelum pengurangan. Hasilnya $4$, bukan $112$.</li>
 <li><strong>Menganggap dua tanda negatif selalu menghasilkan negatif.</strong> Pada perkalian dan pembagian, dua bilangan negatif menghasilkan nilai positif. Pada penjumlahan, aturan tandanya berbeda.</li>
 <li><strong>Mengubah rasio tanpa menjaga urutan.</strong> Rasio siswa laki-laki terhadap perempuan tidak sama dengan rasio perempuan terhadap laki-laki. Periksa nama besaran sebelum menuliskan perbandingan.</li>
 <li><strong>Menghitung persen dari nilai yang keliru.</strong> Kenaikan dan penurunan berturut-turut menggunakan nilai terbaru sebagai dasar perhitungan berikutnya, bukan selalu nilai awal.</li>
-<li><strong>Menganggap pangkat negatif sebagai hasil negatif.</strong> Pangkat negatif menunjukkan kebalikan. Contohnya, $3^{-2}=\\frac{1}{9}$, bukan $-9$.</li>
+<li><strong>Menganggap pangkat negatif sebagai hasil negatif.</strong> Pangkat negatif menunjukkan kebalikan. Contohnya, $3^{-2}=\frac{1}{9}$, bukan $-9$.</li>
 <li><strong>Lupa memeriksa satuan.</strong> Angka $2$ liter tidak dapat langsung dijumlahkan dengan $50$ mililiter sebelum satuannya disamakan.</li>
 </ul>
 <p>Jika hasil terasa aneh, jangan langsung mengulang seluruh perhitungan. Kembali ke langkah yang mengubah bentuk bilangan atau menentukan operasi. Sering kali letak kesalahannya ada di sana.</p>
