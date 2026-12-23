@@ -847,7 +847,7 @@ body[data-hal="kuis"] .container{padding-top:0}
 .ex-nav button.terjawab{background:var(--primary-soft);border-color:var(--primary);color:var(--accent)}
 .ex-nav button.aktif{background:var(--primary);border-color:var(--primary);color:#fff}
 .ex-nav button:disabled{opacity:.4;cursor:not-allowed}
-.teks-soal{font-size:1.08rem;line-height:1.75;margin:16px 0 20px;overflow-x:auto;overflow-wrap:anywhere}
+.teks-soal{font-size:1.08rem;line-height:1.75;margin:16px 0 20px;min-width:0;max-width:100%;overflow-wrap:anywhere}
 .teks-soal img,.opsi-isi img{max-width:100%;height:auto}
 .teks-soal table{max-width:100%}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
@@ -11429,7 +11429,11 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
   width: fit-content;
   max-width: 100%;
   margin: 12px auto !important;
-  padding: 0 .25em;
+  /* Short formulas remain centered by the auto margins. If an equation is
+     wider than its container, align its start edge instead of cropping both ends. */
+  text-align: left !important;
+  /* Extra vertical room protects radicals, accents, and tall fractions. */
+  padding: .4em .25em .5em;
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
