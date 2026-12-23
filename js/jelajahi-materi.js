@@ -322,7 +322,171 @@
     if(window.MathJax&&typeof window.MathJax.typesetPromise==='function')render();
     else{var script=document.getElementById('MathJax-script');if(script)script.addEventListener('load',render,{once:true})}
   }
-  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;typesetMateri(target)}}
+
+  // ---------- Lab Interaktif: eksperimen pecahan ----------
+  // Bagian dapat dipilih satu per satu; perubahan penyebut mempertahankan
+  // proporsi pilihan agar pengguna dapat mengamati pecahan senilai.
+  function mountLabPecahan(root){
+    if(!root||root.dataset.labReady==='1')return;
+    root.dataset.labReady='1';
+    var state={den:4,units:1,mode:'bar',selected:{0:true,1:true,2:true},dragging:false};
+    root.innerHTML=
+      '<div class="mt-lab-heading"><div><h3 id="mt-lab-title">Lab interaktif: Rakit pecahan</h3><p>Ambil atau lepaskan bagian, ubah cara membaginya, lalu amati nilai yang terbentuk. Tidak ada satu susunan yang wajib kamu ikuti.</p></div><button type="button" class="mt-lab-reset" data-lab-action="reset">Reset eksperimen</button></div>'+
+      '<div class="mt-lab-layout">'+
+        '<div class="mt-lab-stage">'+
+          '<div class="mt-lab-mode" role="group" aria-label="Bentuk visual eksperimen">'+
+            '<button type="button" data-lab-mode="bar" aria-pressed="true">Batang</button>'+
+            '<button type="button" data-lab-mode="circle" aria-pressed="false">Lingkaran</button>'+
+            '<button type="button" data-lab-mode="line" aria-pressed="false">Garis bilangan</button>'+
+          '</div>'+
+          '<div class="mt-lab-board" data-lab-board></div>'+
+          '<p class="mt-lab-hint" data-lab-hint>Ketuk bagian untuk mengambilnya atau melepaskannya kembali. Kamu bisa membuat pecahan sendiri.</p>'+
+        '</div>'+
+        '<aside class="mt-lab-controls" aria-label="Pengaturan eksperimen">'+
+          '<div class="mt-lab-control"><div class="mt-lab-control-label"><label for="mt-lab-den">Potongan per satu utuh</label><output data-lab-den-value>4 bagian</output></div><input id="mt-lab-den" data-lab-den type="range" min="2" max="12" step="1" value="4"><div class="mt-lab-range-label"><span>2 bagian</span><span>12 bagian</span></div></div>'+
+          '<div class="mt-lab-control"><div class="mt-lab-control-label"><label for="mt-lab-units">Jumlah satu utuh</label><output data-lab-units-value>1 utuh</output></div><input id="mt-lab-units" data-lab-units type="range" min="1" max="3" step="1" value="1"><div class="mt-lab-range-label"><span>1 utuh</span><span>3 utuh</span></div></div>'+
+          '<div class="mt-lab-actions"><button type="button" data-lab-action="fill">Pilih semua bagian</button><button type="button" data-lab-action="clear">Kosongkan</button></div>'+
+          '<div class="mt-lab-result" data-lab-result aria-live="polite"></div>'+
+        '</aside>'+
+      '</div>';
+
+    function has(i){return Object.prototype.hasOwnProperty.call(state.selected,String(i))}
+    function selectedCount(){return Object.keys(state.selected).length}
+    function gcd(a,b){while(b){var t=b;b=a%b;a=t}return a||1}
+    function decimal(v){var s=(v).toFixed(3).replace(/0+$/,'').replace(/\\.$/,'');return s.replace('.',',')}
+    function setFirst(count){state.selected={};var max=state.units*state.den;count=Math.max(0,Math.min(max,count));for(var i=0;i<count;i++)state.selected[i]=true}
+    function resultMarkup(){
+      var count=selectedCount(),den=state.den,div=gcd(count,den),simpleN=count/div,simpleD=den/div;
+      var frac=count+'/'+den,shortFrac=simpleD===1?String(simpleN):simpleN+'/'+simpleD;
+      var expression=frac;
+      if(shortFrac!==frac)expression+=' = '+shortFrac;
+      if(count>den){var whole=Math.floor(count/den),rem=count%den;expression+=' = '+whole+(rem?' '+rem+'/'+den:'')}
+      expression+=' = '+decimal(count/den)+' = '+decimal(count/den*100)+'%';
+      return '<div class="mt-lab-result-top"><span>Bagian yang kamu pilih</span><strong>'+count+' dari '+(state.units*den)+' bagian</strong></div>'+
+        '<div class="mt-lab-value"><span>Nilai pecahan</span><strong>'+shortFrac+(count>den?' bagian':'')+'</strong></div>'+
+        '<div class="mt-lab-equation">'+expression+'</div>'+
+        '<p>Satu potongan bernilai <b>1/'+den+'</b>. Total nilai bertambah atau berkurang setiap kali kamu memilih satu bagian.</p>';
+    }
+    function barBoard(){
+      var out='<div class="mt-lab-bars">';
+      for(var u=0;u<state.units;u++){
+        out+='<div class="mt-lab-unit"><span class="mt-lab-unit-label">Utuh '+(u+1)+'</span><div class="mt-lab-pieces" style="--lab-den:'+state.den+'">';
+        for(var p=0;p<state.den;p++){
+          var index=u*state.den+p,on=has(index);
+          out+='<button type="button" class="mt-lab-piece'+(on?' is-selected':'')+'" data-lab-piece="'+index+'" aria-pressed="'+on+'" aria-label="Utuh '+(u+1)+', bagian '+(p+1)+', '+(on?'dipilih':'belum dipilih')+'"><span>'+(p+1)+'</span></button>';
+        }
+        out+='</div></div>';
+      }
+      return out+'</div>';
+    }
+    function circleBoard(){
+      var out='<div class="mt-lab-circles">';
+      for(var u=0;u<state.units;u++){
+        out+='<div class="mt-lab-circle-unit"><span class="mt-lab-unit-label">Utuh '+(u+1)+'</span><svg viewBox="0 0 140 140" role="group" aria-label="Lingkaran utuh '+(u+1)+' dibagi menjadi '+state.den+' bagian">';
+        for(var p=0;p<state.den;p++){
+          var index=u*state.den+p,a0=-Math.PI/2+(Math.PI*2*p/state.den),a1=-Math.PI/2+(Math.PI*2*(p+1)/state.den);
+          var x0=70+55*Math.cos(a0),y0=70+55*Math.sin(a0),x1=70+55*Math.cos(a1),y1=70+55*Math.sin(a1);
+          var path='M 70 70 L '+x0.toFixed(3)+' '+y0.toFixed(3)+' A 55 55 0 0 1 '+x1.toFixed(3)+' '+y1.toFixed(3)+' Z';
+          var on=has(index);
+          out+='<path class="mt-lab-wedge'+(on?' is-selected':'')+'" d="'+path+'" data-lab-piece="'+index+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="Utuh '+(u+1)+', bagian '+(p+1)+', '+(on?'dipilih':'belum dipilih')+'"></path>';
+        }
+        out+='</svg></div>';
+      }
+      return out+'</div>';
+    }
+    function lineBoard(){
+      var count=selectedCount(),max=state.units*state.den,x0=24,x1=376,y=43,step=(x1-x0)/max;
+      var out='<div class="mt-lab-numberline-wrap"><svg class="mt-lab-numberline" viewBox="0 0 400 100" data-lab-line role="slider" tabindex="0" aria-label="Geser penanda untuk mengatur nilai pecahan" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+count+'"><line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" class="mt-lab-axis"></line>';
+      for(var i=0;i<=max;i++){
+        var x=x0+step*i,whole=i%state.den===0;
+        out+='<line x1="'+x.toFixed(2)+'" y1="'+(whole?31:36)+'" x2="'+x.toFixed(2)+'" y2="'+(whole?55:50)+'" class="mt-lab-tick'+(whole?' is-whole':'')+'"></line>';
+        if(whole)out+='<text x="'+x.toFixed(2)+'" y="72" text-anchor="middle" class="mt-lab-tick-label">'+(i/state.den)+'</text>';
+      }
+      var marker=x0+step*count;
+      out+='<line x1="'+x0+'" y1="43" x2="'+marker.toFixed(2)+'" y2="43" class="mt-lab-filled-line"></line><circle cx="'+marker.toFixed(2)+'" cy="43" r="8" class="mt-lab-marker"></circle></svg><p>Seret titik pada garis untuk mengatur banyak bagian yang dipilih. Setiap langkah mewakili 1/'+state.den+'.</p></div>';
+      return out;
+    }
+    function draw(){
+      var board=root.querySelector('[data-lab-board]');
+      if(!board)return;
+      board.innerHTML=state.mode==='circle'?circleBoard():state.mode==='line'?lineBoard():barBoard();
+      root.querySelector('[data-lab-result]').innerHTML=resultMarkup();
+      root.querySelector('[data-lab-den-value]').textContent=state.den+' bagian';
+      root.querySelector('[data-lab-units-value]').textContent=state.units+' utuh';
+      root.querySelector('[data-lab-den]').value=state.den;
+      root.querySelector('[data-lab-units]').value=state.units;
+      root.querySelectorAll('[data-lab-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.labMode===state.mode))});
+      root.querySelector('[data-lab-hint]').textContent=state.mode==='line'?'Seret titik pada garis bilangan untuk mengatur banyak bagian yang dipilih.':state.mode==='circle'?'Pilih setiap irisan lingkaran untuk mengambil atau mengembalikannya.':'Ketuk bagian pada batang untuk mengambilnya atau melepaskannya kembali.';
+    }
+    function changeDen(next){
+      next=Math.max(2,Math.min(12,Number(next)||4));
+      var old=state.den;
+      if(next!==old){
+        var oldSelected=state.selected,updated={};
+        for(var u=0;u<state.units;u++){
+          var chosen=0;
+          for(var p=0;p<old;p++)if(oldSelected[u*old+p])chosen++;
+          var mapped=Math.round(chosen/old*next);
+          for(var j=0;j<mapped;j++)updated[u*next+j]=true;
+        }
+        state.den=next;state.selected=updated;
+      }
+      draw();
+    }
+    root.addEventListener('input',function(e){
+      if(e.target.matches('[data-lab-den]'))changeDen(e.target.value);
+      else if(e.target.matches('[data-lab-units]')){
+        var next=Math.max(1,Math.min(3,Number(e.target.value)||1));
+        if(next<state.units){var max=next*state.den;Object.keys(state.selected).forEach(function(k){if(Number(k)>=max)delete state.selected[k]})}
+        state.units=next;draw();
+      }
+    });
+    root.addEventListener('click',function(e){
+      var mode=e.target.closest('[data-lab-mode]');
+      if(mode){state.mode=mode.dataset.labMode;draw();return}
+      var action=e.target.closest('[data-lab-action]');
+      if(action){
+        if(action.dataset.labAction==='fill'){state.selected={};for(var i=0;i<state.units*state.den;i++)state.selected[i]=true}
+        else if(action.dataset.labAction==='clear')state.selected={};
+        else if(action.dataset.labAction==='reset'){state.den=4;state.units=1;state.mode='bar';state.selected={0:true,1:true,2:true};}
+        draw();return;
+      }
+      var piece=e.target.closest('[data-lab-piece]');
+      if(piece){var index=Number(piece.dataset.labPiece);if(has(index))delete state.selected[index];else state.selected[index]=true;draw()}
+    });
+    root.addEventListener('keydown',function(e){
+      var piece=e.target.closest('[data-lab-piece]');
+      if(piece&&piece.tagName.toLowerCase()==='path'&&(e.key==='Enter'||e.key===' ')){
+        e.preventDefault();var index=Number(piece.dataset.labPiece);if(has(index))delete state.selected[index];else state.selected[index]=true;draw();return;
+      }
+      if(e.target.matches('[data-lab-line]')&&['ArrowLeft','ArrowRight','Home','End'].indexOf(e.key)>-1){
+        e.preventDefault();
+        var count=selectedCount(),max=state.units*state.den;
+        if(e.key==='ArrowLeft')count=Math.max(0,count-1);
+        if(e.key==='ArrowRight')count=Math.min(max,count+1);
+        if(e.key==='Home')count=0;
+        if(e.key==='End')count=max;
+        setFirst(count);draw();
+      }
+    });
+    function setFromPointer(e){
+      var svg=root.querySelector('[data-lab-line]');if(!svg)return;
+      var rect=svg.getBoundingClientRect(),x=(e.clientX-rect.left)/Math.max(1,rect.width)*400;
+      var ratio=Math.max(0,Math.min(1,(x-24)/352));
+      setFirst(Math.round(ratio*state.units*state.den));draw();
+    }
+    root.addEventListener('pointerdown',function(e){
+      var svg=e.target.closest('[data-lab-line]');if(!svg)return;
+      state.dragging=true;setFromPointer(e);
+      if(svg.setPointerCapture&&e.pointerId!==undefined){try{svg.setPointerCapture(e.pointerId)}catch(err){}}
+    });
+    root.addEventListener('pointermove',function(e){if(state.dragging)setFromPointer(e)});
+    root.addEventListener('pointerup',function(){state.dragging=false});
+    root.addEventListener('pointercancel',function(){state.dragging=false});
+    draw();
+  }
+
+  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;typesetMateri(target)}if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(el.querySelector('[data-materi-lab]'))}
 
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
@@ -339,6 +503,7 @@
       h+='<section class="card mt-lesson" data-materi-id="'+esc(n.id)+'" aria-labelledby="mt-lesson-title">'
         +'<header class="mt-lesson-header"><h4 id="mt-lesson-title">Materi pembelajaran</h4></header>'
         +'<article class="mt-lesson-content" data-materi-content="'+esc(n.id)+'" aria-label="Teks materi '+esc(n.nama)+'"></article>'
+        +(n.id==='pk.bilangan-dan-operasi'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
         +'</section>';
     }
     h+=statCard(n);
