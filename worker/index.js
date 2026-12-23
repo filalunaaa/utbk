@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "42dc91a02f04922aa99ed560971b756c2bba3359";
-const FRONTEND_BUILD = "naro-search-single-border-20261223-02";
+const FRONTEND_COMMIT = "cf1c6b6c0c7076e7f47843ffbea4bf9712b190ad";
+const FRONTEND_BUILD = "fredoka-interface-numerals-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
