@@ -19,3 +19,28 @@
     object-position: center 50% !important;
   }
 }
+
+/* Mobile sidebar drawer: use the same readable wordmark scale across every menu. */
+@media (max-width: 899px) {
+  body .sidebar .sidebar-head {
+    min-height: 56px !important;
+    gap: 8px !important;
+  }
+
+  body .sidebar .sidebar-head .brand.brand-link {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+  }
+
+  body .sidebar .sidebar-head .brand-logo {
+    display: block !important;
+    width: min(184px, 100%) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 46px !important;
+    aspect-ratio: 4 / 1 !important;
+    object-fit: cover !important;
+    object-position: center 50% !important;
+  }
+}
