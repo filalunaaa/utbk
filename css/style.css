@@ -2294,7 +2294,7 @@ h3{font-size:1.05rem;font-weight:600}
 p{line-height:1.65}
 small,.muted{color:var(--muted)}
 code{
-  font-family:"Fredoka","SFMono-Regular",Consolas, system-ui, sans-serif;
+  font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
 }
 .angka,.skor,.timer,.hero-hari,.sum-card b,.stat-tile strong,.gm-skor,.tile-waktu .angka{
   font-family:"Fredoka",system-ui,sans-serif;
@@ -2639,7 +2639,7 @@ main.container{
 .gr-tip {
   border-radius: 3px;
   padding: 5px 7px;
-  font-family: "IBM Plex Mono", system-ui, sans-serif;
+  font-family: "Fredoka", system-ui, sans-serif;
   font-size: .72rem;
   box-shadow: none;
 }
@@ -2769,7 +2769,7 @@ main.container{
   border-radius:3px;
   background:transparent;
   color:var(--primary);
-  font-family:"IBM Plex Mono", system-ui, sans-serif;
+  font-family:"Fredoka", system-ui, sans-serif;
   font-size:.72rem;
   font-weight:500;
 }
@@ -2889,7 +2889,7 @@ main.container{
 .set-ik svg{width:17px;height:17px;stroke-width:1.7}
 .set-tx b{font-size:.9rem;font-weight:600}
 .set-tx small{font-size:.78rem}
-.set-pn{font-family:"IBM Plex Mono", system-ui, sans-serif;font-size:1.1rem}
+.set-pn{font-family:"Fredoka", system-ui, sans-serif;font-size:1.1rem}
 .set-panel .card{padding:20px 0;border:0;border-top:1px solid var(--border);border-radius:0;background:transparent}
 .set-balik{margin:0 0 12px;color:var(--accent);font-size:.84rem}
 .set-jdl{font-size:1.4rem;font-weight:600}
@@ -2939,7 +2939,7 @@ main.container{
   border-radius:2px;
   background:#fff;
   color:#627187;
-  font-family:"IBM Plex Mono", system-ui, sans-serif;
+  font-family:"Fredoka", system-ui, sans-serif;
   font-size:.78rem;
 }
 .ex-nav button.terjawab{border-color:#9FB3CC;background:#EEF2F7;color:var(--primary)}
@@ -2962,7 +2962,7 @@ main.container{
   border-radius:2px;
   background:#F4F6F8;
   color:#506177;
-  font-family:"IBM Plex Mono", system-ui, sans-serif;
+  font-family:"Fredoka", system-ui, sans-serif;
   font-size:.78rem;
 }
 .opsi.terpilih{border-color:var(--primary);border-left:3px solid var(--primary);background:#F0F4F8}
@@ -2975,7 +2975,7 @@ main.container{
   background:#fff;
 }
 .ex-foot .btn{min-height:42px;border-radius:3px}
-.ex-pos{font-family:"IBM Plex Mono", system-ui, sans-serif;font-size:.8rem}
+.ex-pos{font-family:"Fredoka", system-ui, sans-serif;font-size:.8rem}
 @media(max-width:520px){
   .ex-card{padding:14px 12px 0}
   .ex-foot{margin:14px -12px 0;padding-inline:12px}
@@ -2995,7 +2995,7 @@ main.container{
 #hasil .skor{font-size:3rem;font-weight:500;color:var(--primary)}
 .ring{width:112px;height:112px}
 .ring .dasar,.ring .isi{stroke-width:7}
-.ring b{font-family:"IBM Plex Mono", system-ui, sans-serif;font-size:1.3rem;font-weight:500}
+.ring b{font-family:"Fredoka", system-ui, sans-serif;font-size:1.3rem;font-weight:500}
 #hasil-rinci{border-top:1px solid var(--border);padding-top:16px}
 #hasil .aksi{display:flex;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border)}
 #hasil .aksi .btn{flex:0 1 auto}
@@ -3025,7 +3025,7 @@ main.container{
 #statistik>.card>h2{padding-bottom:14px;border-bottom:1px solid var(--border);font-size:1.55rem}
 .stat-baris{margin:0;padding:12px 0;border-bottom:1px solid var(--pytago-grid)}
 .stat-judul{gap:14px;font-size:.84rem}
-.stat-judul span:last-child{font-family:"IBM Plex Mono", system-ui, sans-serif;font-size:.76rem;color:#647184}
+.stat-judul span:last-child{font-family:"Fredoka", system-ui, sans-serif;font-size:.76rem;color:#647184}
 .stat-baris .progress{margin:8px 0 0}
 .mapel-pivot{margin:0;border-bottom:1px solid var(--border)}
 .mapel-pivot>summary{padding:0}
@@ -3184,7 +3184,7 @@ table.pivot td.kunci,table.pivot td.kuat{border-radius:0}
 .ob-wrap{max-width:760px;margin:0 auto;padding:22px 22px 36px}
 .ob-atas{padding:0 0 15px;border-bottom:1px solid var(--border)}
 .ob-logo{font-size:.95rem;font-weight:600;color:var(--primary)}
-.ob-langkah{font-family:"IBM Plex Mono", system-ui, sans-serif;font-size:.73rem;color:#748196}
+.ob-langkah{font-family:"Fredoka", system-ui, sans-serif;font-size:.73rem;color:#748196}
 .ob-bar{height:3px;margin:0;background:#E1E6EC}
 .ob-bar i{background:var(--primary)}
 .ob-panggung{max-width:640px;margin:36px auto 0}
@@ -5788,7 +5788,7 @@ padding:0 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;b
 .ng-zoom-button:hover:not(:disabled){background:var(--bg);border-color:var(--muted)}
 .ng-zoom-button:focus-visible,.ng-zoom-viewport:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
 .ng-zoom-button:disabled{opacity:.42;cursor:not-allowed}
-.ng-zoom-level{min-width:45px;text-align:center;font:500 .72rem "IBM Plex Mono", system-ui, sans-serif;font-variant-numeric:tabular-nums;color:var(--muted)}
+.ng-zoom-level{min-width:45px;text-align:center;font:500 .72rem "Fredoka", system-ui, sans-serif;font-variant-numeric:tabular-nums;color:var(--muted)}
 .ng-zoom-viewport{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-x pan-y;border-radius:4px}
 .ng-zoom-stage{position:relative;width:max-content;max-width:none;margin:0 auto;min-width:0;min-height:1px}
 .ng-zoom-stage>img{display:block;max-width:none;height:auto;margin:0;border-radius:4px}
@@ -8395,7 +8395,7 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
 .wl-copy{position:relative;z-index:1;min-width:0;max-width:560px;padding:0 0 10px}
 .wl-eyebrow{
   display:flex;align-items:center;gap:11px;margin:0 0 24px;
-  color:#52647C;font:500 12px/18px "IBM Plex Mono", system-ui, sans-serif;letter-spacing:0;
+  color:#52647C;font:500 12px/18px "Fredoka", system-ui, sans-serif;letter-spacing:0;
 }
 .wl-eyebrow::before{
   content:"";display:block;width:9px;height:9px;flex:0 0 9px;
@@ -8465,9 +8465,9 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
 .wl-preview-head{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid rgba(255,255,255,.2);
-  color:#F7FAFF;font:500 12px/18px "IBM Plex Mono", system-ui, sans-serif;
+  color:#F7FAFF;font:500 12px/18px "Fredoka", system-ui, sans-serif;
 }
-.wl-preview-meta{color:#AFC8EE;font:400 11px/18px "IBM Plex Mono", system-ui, sans-serif}
+.wl-preview-meta{color:#AFC8EE;font:400 11px/18px "Fredoka", system-ui, sans-serif}
 .wl-preview-question{
   max-width:640px;margin:0;color:#fff!important;
   font:500 clamp(17px,1.55vw,20px)/1.48 "Instrument Sans",Arial,sans-serif;
@@ -8491,7 +8491,7 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
 }
 .wl-pattern-step:not(.wl-pattern-next) .wl-dot-row:last-child .wl-dot{background:#8FB8FF}
 .wl-pattern-value{
-  color:#DCE9FB;font:500 13px/18px "IBM Plex Mono", system-ui, sans-serif;
+  color:#DCE9FB;font:500 13px/18px "Fredoka", system-ui, sans-serif;
   font-variant-numeric:tabular-nums;
 }
 .wl-pattern-next .wl-dot-triangle{height:132px}
@@ -8503,7 +8503,7 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
 .wl-pattern-logic{
   display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,18px);
   max-width:700px;margin:0 auto 22px;color:#AFCBFA;
-  font:500 12px/18px "IBM Plex Mono", system-ui, sans-serif;font-variant-numeric:tabular-nums;
+  font:500 12px/18px "Fredoka", system-ui, sans-serif;font-variant-numeric:tabular-nums;
 }
 .wl-pattern-logic i{display:block;width:clamp(10px,2vw,28px);height:1px;background:rgba(255,255,255,.24)}
 .wl-logic-label{margin-right:auto;color:#B7C8E2;font:400 11px/18px "Instrument Sans",Arial,sans-serif}
@@ -8517,7 +8517,7 @@ html.welcome-on #naro-sidebar-toggle{display:none!important}
   background:transparent;color:#fff;font:500 15px/20px "Instrument Sans",Arial,sans-serif;
 }
 .wl-preview-option:first-child{border-left:0}
-.wl-preview-option .wl-preview-option-letter{color:#174b87;font:400 11px/1 "IBM Plex Mono", system-ui, sans-serif}
+.wl-preview-option .wl-preview-option-letter{color:#174b87;font:400 11px/1 "Fredoka", system-ui, sans-serif}
 .wl-preview-option strong{font-weight:600}
 @media(max-width:1080px){
   .wl-hero{grid-template-columns:minmax(290px,.88fr) minmax(0,1.12fr);gap:38px}
