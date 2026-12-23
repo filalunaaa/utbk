@@ -1119,6 +1119,249 @@
     draw();
   }
 
+
+  // ---------- Lab Aljabar: eksperimen bentuk, persamaan, fungsi, dan barisan ----------
+  function mountLabAljabar(root){
+    if(!root||root.dataset.labReady==='1')return;
+    root.dataset.labReady='1';
+    var defaults={tab:'expression',a:2,x:3,b:4,ea:2,eb:4,ec:10,m:2,k:1,lx:2,qa:1,qb:-2,qc:-3,seq:'arithmetic',first:2,diff:3,ratio:2,count:6};
+    var state={};
+    Object.keys(defaults).forEach(function(k){state[k]=defaults[k]});
+    root.innerHTML=
+      '<div class="mt-lab-heading"><h3 id="mt-lab-title">Lab Aljabar</h3>'+
+      '<button type="button" class="mt-lab-reset" data-ma-action="reset" aria-label="Reset semua eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button></div>'+
+      '<p class="ma-intro">Ubah nilai variabel dan koefisien. Amati bagaimana bentuk aljabar, penyelesaian, grafik, dan pola bilangan ikut berubah.</p>'+
+      '<div class="ma-tabs" role="tablist" aria-label="Pilih eksperimen Aljabar">'+
+        '<button type="button" role="tab" class="ma-tab" data-ma-tab="expression" aria-selected="true">Bentuk aljabar</button>'+
+        '<button type="button" role="tab" class="ma-tab" data-ma-tab="equation" aria-selected="false">Persamaan</button>'+
+        '<button type="button" role="tab" class="ma-tab" data-ma-tab="linear" aria-selected="false">Fungsi linear</button>'+
+        '<button type="button" role="tab" class="ma-tab" data-ma-tab="quadratic" aria-selected="false">Fungsi kuadrat</button>'+
+        '<button type="button" role="tab" class="ma-tab" data-ma-tab="sequence" aria-selected="false">Barisan</button>'+
+      '</div>'+
+      '<div class="mt-lab-layout ma-layout">'+
+        '<section class="mt-lab-workbench" aria-label="Visual eksperimen">'+
+          '<div class="mt-lab-workbench-head"><span class="ma-board-title" data-ma-title>Bentuk aljabar</span></div>'+
+          '<div class="mt-lab-board ma-board" data-ma-board></div>'+
+          '<div class="ma-observation" data-ma-note aria-live="polite"></div>'+
+        '</section>'+
+        '<aside class="mt-lab-controls ma-controls" data-ma-controls aria-label="Kendali eksperimen"></aside>'+
+      '</div>';
+
+    var controls=root.querySelector('[data-ma-controls]');
+    var board=root.querySelector('[data-ma-board]');
+    var note=root.querySelector('[data-ma-note]');
+    function fmt(value){
+      var n=Number(value);
+      if(!Number.isFinite(n))return '—';
+      if(Math.abs(n)<0.0000001)n=0;
+      return String(Number(n.toFixed(2))).replace('.',',');
+    }
+    function term(value,variable,first){
+      if(value===0)return '';
+      var body=(Math.abs(value)===1&&variable?'':fmt(Math.abs(value)))+variable;
+      return first?(value<0?'−':'')+body:(value<0?' − ':' + ')+body;
+    }
+    function expression(coef,variable,constant){
+      var out=term(coef,variable,true);
+      if(!out)out='0';
+      if(constant)out+=(constant<0?' − ':' + ')+fmt(Math.abs(constant));
+      return out;
+    }
+    function metric(label,value){
+      return '<div class="ma-metric"><span>'+label+'</span><strong>'+value+'</strong></div>';
+    }
+    function slider(key,label,min,max,step,value,unit){
+      return '<div class="mt-lab-control ma-control"><div class="mt-lab-control-label">'+
+        '<label for="ma-'+key+'">'+label+'</label><output data-ma-value="'+key+'" for="ma-'+key+'">'+fmt(value)+(unit?' '+unit:'')+'</output></div>'+
+        '<input id="ma-'+key+'" type="range" data-ma-param="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></div>';
+    }
+    function controlMarkup(){
+      var out='';
+      if(state.tab==='expression'){
+        out+=slider('a','Koefisien a',-5,5,1,state.a,'');
+        out+=slider('x','Nilai x',-5,5,1,state.x,'');
+        out+=slider('b','Konstanta b',-10,10,1,state.b,'');
+        out+='<p class="ma-control-hint">Coba ubah x, lalu perhatikan nilai ax. Konstanta b tidak ikut berubah.</p>';
+      }else if(state.tab==='equation'){
+        out+=slider('ea','Koefisien a',-5,5,1,state.ea,'');
+        out+=slider('eb','Konstanta b',-10,10,1,state.eb,'');
+        out+=slider('ec','Ruas kanan c',-10,10,1,state.ec,'');
+        out+='<p class="ma-control-hint">Persamaan yang diuji berbentuk ax + b = c. Coba juga nilai a = 0 untuk melihat kasus khusus.</p>';
+      }else if(state.tab==='linear'){
+        out+=slider('m','Gradien m',-4,4,0.5,state.m,'');
+        out+=slider('k','Titik potong k',-8,8,1,state.k,'');
+        out+=slider('lx','Nilai x',-5,5,1,state.lx,'');
+        out+='<p class="ma-control-hint">Gradien mengatur kemiringan garis. Nilai k menentukan titik potong garis dengan sumbu y.</p>';
+      }else if(state.tab==='quadratic'){
+        out+=slider('qa','Koefisien a',-2,2,0.25,state.qa,'');
+        out+=slider('qb','Koefisien b',-6,6,1,state.qb,'');
+        out+=slider('qc','Konstanta c',-6,6,1,state.qc,'');
+        out+='<p class="ma-control-hint">Koefisien a mengatur arah buka parabola. Nilai b dan c ikut menentukan letaknya.</p>';
+      }else{
+        out+='<div class="ma-sequence-mode" role="group" aria-label="Jenis barisan">'+
+          '<button type="button" data-ma-seq="arithmetic" aria-pressed="'+(state.seq==='arithmetic')+'">Aritmetika</button>'+
+          '<button type="button" data-ma-seq="geometric" aria-pressed="'+(state.seq==='geometric')+'">Geometri</button></div>';
+        out+=slider('first','Suku pertama',-5,5,1,state.first,'');
+        out+=state.seq==='arithmetic'?slider('diff','Beda',-4,4,1,state.diff,''):slider('ratio','Rasio',-2,2,0.25,state.ratio,'');
+        out+=slider('count','Banyak suku',3,8,1,state.count,'suku');
+        out+='<p class="ma-control-hint">Ubah suku pertama, beda atau rasio, dan banyak suku. Batang menunjukkan nilai setiap suku.</p>';
+      }
+      return out;
+    }
+    function expressionBoard(){
+      var ax=state.a*state.x,total=ax+state.b;
+      return '<div class="ma-expression"><div class="ma-formula">'+expression(state.a,'x',state.b)+
+        ' <span>untuk x = '+fmt(state.x)+'</span></div>'+
+        '<div class="ma-term-grid">'+
+          '<div class="ma-term-card"><span>Bagian ax</span><strong>'+fmt(ax)+'</strong><small>'+fmt(state.a)+' × '+fmt(state.x)+'</small></div>'+
+          '<div class="ma-term-operator" aria-hidden="true">+</div>'+
+          '<div class="ma-term-card"><span>Konstanta b</span><strong>'+fmt(state.b)+'</strong><small>Nilai tetap</small></div>'+
+        '</div><div class="ma-equals"><span>'+fmt(state.a)+' × '+fmt(state.x)+' + '+fmt(state.b)+'</span><strong>= '+fmt(total)+'</strong></div>'+
+        '<div class="ma-metrics">'+metric('Hasil bentuk aljabar',fmt(total))+metric('Perubahan hasil saat x naik 1',fmt(state.a))+'</div></div>';
+    }
+    function equationBoard(){
+      var a=state.ea,b=state.eb,c=state.ec;
+      var html='<div class="ma-formula">'+expression(a,'x',b)+' = '+fmt(c)+'</div>';
+      if(a===0){
+        return '<div class="ma-equation">'+html+
+          '<p class="ma-solution-state">'+(b===c?'Semua nilai x memenuhi persamaan ini.':'Tidak ada nilai x yang memenuhi persamaan ini.')+'</p>'+
+          '<p class="ma-explain">'+(b===c?'Karena suku x bernilai nol dan kedua ruas sama, pernyataan ini selalu benar.':'Karena koefisien x nol, nilai x tidak berpengaruh. Kedua ruas berbeda sehingga persamaan tidak dapat dipenuhi.')+'</p></div>';
+      }
+      var num=c-b,x=num/a;
+      return '<div class="ma-equation">'+html+
+        '<ol class="ma-equation-steps">'+
+          '<li><span>Kurangi kedua ruas dengan '+fmt(b)+'</span><strong>'+fmt(a)+'x = '+fmt(num)+'</strong></li>'+
+          '<li><span>Bagi kedua ruas dengan '+fmt(a)+'</span><strong>x = '+fmt(num)+' ÷ '+fmt(a)+'</strong></li>'+
+          '<li class="is-answer"><span>Nilai x yang memenuhi</span><strong>x = '+fmt(x)+'</strong></li>'+
+        '</ol><p class="ma-explain">Pemeriksaan: '+fmt(a)+' × '+fmt(x)+' + '+fmt(b)+' = '+fmt(c)+'. Kedua ruas bernilai sama.</p></div>';
+    }
+    function chartSvg(path,label){
+      var x0=48,x1=552,y0=18,y1=164;
+      function px(x){return x0+(x+5)/10*(x1-x0)}
+      function py(y){return y0+(10-y)/20*(y1-y0)}
+      var grid='';
+      for(var x=-5;x<=5;x++){
+        grid+='<line x1="'+px(x)+'" y1="'+y0+'" x2="'+px(x)+'" y2="'+y1+'" class="ma-grid-line"></line>';
+        if(x)grid+='<text x="'+px(x)+'" y="184" text-anchor="middle" class="ma-axis-label">'+x+'</text>';
+      }
+      for(var y=-10;y<=10;y+=5){
+        grid+='<line x1="'+x0+'" y1="'+py(y)+'" x2="'+x1+'" y2="'+py(y)+'" class="ma-grid-line"></line>';
+        if(y)grid+='<text x="38" y="'+(py(y)+4)+'" text-anchor="end" class="ma-axis-label">'+y+'</text>';
+      }
+      grid+='<line x1="'+x0+'" y1="'+py(0)+'" x2="'+x1+'" y2="'+py(0)+'" class="ma-axis"></line>'+
+        '<line x1="'+px(0)+'" y1="'+y0+'" x2="'+px(0)+'" y2="'+y1+'" class="ma-axis"></line>'+
+        '<text x="561" y="'+(py(0)+4)+'" class="ma-axis-name">x</text><text x="'+(px(0)+8)+'" y="14" class="ma-axis-name">y</text>';
+      return '<svg class="ma-graph" viewBox="0 0 600 194" role="img" aria-label="'+label+'">'+
+        '<defs><clipPath id="ma-plot-clip"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"></rect></clipPath></defs>'+
+        grid+'<path d="'+path+'" class="ma-curve" clip-path="url(#ma-plot-clip)"></path></svg>';
+    }
+    function linearBoard(){
+      var m=state.m,k=state.k,x=state.lx,y=m*x+k,path='';
+      for(var i=0;i<=100;i++){
+        var xx=-5+i/10,yy=m*xx+k;
+        path+=(i?' L ':'M ')+(48+(xx+5)/10*504).toFixed(2)+' '+(18+(10-yy)/20*146).toFixed(2);
+      }
+      return '<div class="ma-function"><div class="ma-formula">y = '+expression(m,'x',k)+'</div>'+
+        chartSvg(path,'Grafik fungsi linear')+
+        '<div class="ma-metrics">'+metric('Saat x = '+fmt(x),'y = '+fmt(y))+metric('Gradien',fmt(m))+metric('Potong sumbu y','(0; '+fmt(k)+')')+'</div></div>';
+    }
+    function quadraticBoard(){
+      var a=state.qa,b=state.qb,c=state.qc,path='',disc=b*b-4*a*c,formula='',info='',description='';
+      if(a===0){
+        formula='y = '+expression(b,'x',c);
+        for(var i=0;i<=100;i++){
+          var lx=-5+i/10,ly=b*lx+c;
+          path+=(i?' L ':'M ')+(48+(lx+5)/10*504).toFixed(2)+' '+(18+(10-ly)/20*146).toFixed(2);
+        }
+        info=metric('Jenis grafik','Garis lurus')+metric('Gradien',fmt(b))+metric('Potong sumbu y',fmt(c));
+        description='Saat a = 0, suku x² hilang sehingga grafik berubah menjadi garis lurus.';
+      }else{
+        formula='y = '+term(a,'x²',true)+(b?(b<0?' − ':' + ')+fmt(Math.abs(b))+'x':'')+(c?(c<0?' − ':' + ')+fmt(Math.abs(c)):'');
+        for(var j=0;j<=100;j++){
+          var qx=-5+j/10,qy=a*qx*qx+b*qx+c;
+          path+=(j?' L ':'M ')+(48+(qx+5)/10*504).toFixed(2)+' '+(18+(10-qy)/20*146).toFixed(2);
+        }
+        var vx=-b/(2*a),vy=a*vx*vx+b*vx+c,roots=disc>=0;
+        info=metric('Diskriminan',fmt(disc))+metric('Titik puncak','('+fmt(vx)+'; '+fmt(vy)+')')+
+          metric('Akar real',roots?(fmt((-b-Math.sqrt(disc))/(2*a))+' dan '+fmt((-b+Math.sqrt(disc))/(2*a))):'Tidak ada');
+        description=(a>0?'Parabola terbuka ke atas. ':'Parabola terbuka ke bawah. ')+
+          (disc>0?'Grafik memotong sumbu x di dua titik.':disc===0?'Grafik menyentuh sumbu x di satu titik.':'Grafik tidak memotong sumbu x.');
+      }
+      return '<div class="ma-function"><div class="ma-formula">'+formula+'</div>'+
+        chartSvg(path,'Grafik fungsi kuadrat')+'<div class="ma-metrics">'+info+'</div><p class="ma-explain">'+description+'</p></div>';
+    }
+    function sequenceBoard(){
+      var vals=[],sum=0;
+      for(var i=0;i<state.count;i++){
+        var v=state.seq==='arithmetic'?state.first+i*state.diff:state.first*Math.pow(state.ratio,i);
+        vals.push(v);sum+=v;
+      }
+      var max=Math.max(1,...vals.map(function(v){return Math.abs(v)})),base=126,out='',barW=42,gap=24;
+      vals.forEach(function(v,i){
+        var x=38+i*(barW+gap),h=Math.max(2,Math.abs(v)*78/max),y=v>=0?base-h:base;
+        out+='<rect class="ma-sequence-bar'+(v<0?' is-negative':'')+'" x="'+x+'" y="'+y.toFixed(2)+'" width="'+barW+'" height="'+h.toFixed(2)+'"></rect>'+
+          '<text x="'+(x+barW/2)+'" y="'+(v>=0?Math.max(13,y-7):Math.min(154,y+h+14))+'" text-anchor="middle" class="ma-bar-value">'+fmt(v)+'</text>'+
+          '<text x="'+(x+barW/2)+'" y="178" text-anchor="middle" class="ma-axis-label">U'+(i+1)+'</text>';
+      });
+      var next=state.seq==='arithmetic'?state.first+state.count*state.diff:state.first*Math.pow(state.ratio,state.count);
+      return '<div class="ma-sequence"><div class="ma-formula">'+(state.seq==='arithmetic'?'Barisan aritmetika':'Barisan geometri')+'</div>'+
+        '<svg class="ma-sequence-chart" viewBox="0 0 600 190" role="img" aria-label="Diagram batang nilai setiap suku"><line x1="20" y1="'+base+'" x2="580" y2="'+base+'" class="ma-axis"></line>'+out+'</svg>'+
+        '<p class="ma-sequence-values">'+vals.map(fmt).join(', ')+'</p>'+
+        '<div class="ma-metrics">'+metric('Suku berikutnya',fmt(next))+metric('Jumlah '+state.count+' suku',fmt(sum))+
+          metric(state.seq==='arithmetic'?'Beda tetap':'Rasio tetap',fmt(state.seq==='arithmetic'?state.diff:state.ratio))+'</div></div>';
+    }
+    function renderBoard(){
+      var titles={expression:'Nilai bentuk aljabar',equation:'Keseimbangan kedua ruas',linear:'Gradien dan titik potong',quadratic:'Bentuk dan akar parabola',sequence:'Pola barisan bilangan'};
+      root.querySelector('[data-ma-title]').textContent=titles[state.tab];
+      if(state.tab==='expression')board.innerHTML=expressionBoard();
+      else if(state.tab==='equation')board.innerHTML=equationBoard();
+      else if(state.tab==='linear')board.innerHTML=linearBoard();
+      else if(state.tab==='quadratic')board.innerHTML=quadraticBoard();
+      else board.innerHTML=sequenceBoard();
+      var descriptions={
+        expression:'Koefisien a mengalikan x. Konstanta b ditambahkan sebagai nilai tetap. Mengubah x akan mengubah ax, tetapi tidak mengubah b.',
+        equation:'Operasi yang dilakukan pada satu ruas harus dilakukan juga pada ruas lainnya. Dengan begitu, kesetaraan persamaan tetap terjaga.',
+        linear:'Gradien positif membuat garis naik dari kiri ke kanan. Gradien negatif membuatnya turun. Nilai k mengatur titik potong sumbu y.',
+        quadratic:'Koefisien a menentukan arah buka parabola. Diskriminan menunjukkan apakah persamaan memiliki dua, satu, atau tidak memiliki akar real.',
+        sequence:'Pada barisan aritmetika, selisih suku berurutan tetap. Pada barisan geometri, perbandingan suku berurutan tetap.'
+      };
+      note.textContent=descriptions[state.tab];
+    }
+    function updateControls(){
+      controls.querySelectorAll('[data-ma-param]').forEach(function(input){
+        var output=controls.querySelector('[data-ma-value="'+input.dataset.maParam+'"]');
+        if(output)output.textContent=fmt(state[input.dataset.maParam])+(input.dataset.maParam==='count'?' suku':'');
+      });
+      controls.querySelectorAll('[data-ma-seq]').forEach(function(button){
+        button.setAttribute('aria-pressed',String(button.dataset.maSeq===state.seq));
+      });
+    }
+    function draw(rebuild){
+      if(rebuild){
+        controls.innerHTML=controlMarkup();
+        root.querySelectorAll('[data-ma-tab]').forEach(function(button){
+          button.setAttribute('aria-selected',String(button.dataset.maTab===state.tab));
+        });
+      }
+      renderBoard();updateControls();
+    }
+    root.addEventListener('input',function(e){
+      var input=e.target.closest('[data-ma-param]');
+      if(!input)return;
+      state[input.dataset.maParam]=Number(input.value);
+      renderBoard();updateControls();
+    });
+    root.addEventListener('click',function(e){
+      var tab=e.target.closest('[data-ma-tab]');
+      if(tab){state.tab=tab.dataset.maTab;draw(true);return}
+      var seq=e.target.closest('[data-ma-seq]');
+      if(seq){state.seq=seq.dataset.maSeq;draw(true);return}
+      var reset=e.target.closest('[data-ma-action="reset"]');
+      if(reset){Object.keys(defaults).forEach(function(k){state[k]=defaults[k]});draw(true)}
+    });
+    draw(true);
+  }
+
   function susunSegmenMateri(target){
     if(!target||target.dataset.segmented==='1')return;
     var nodes=Array.prototype.slice.call(target.childNodes),sections=[];
@@ -1181,7 +1424,7 @@
       target.querySelectorAll('.mt-lesson-segment').forEach(function(segment){segment.open=shouldOpen});
     });
   }
-  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;susunSegmenMateri(target);typesetMateri(target)}if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(el.querySelector('[data-materi-lab]'))}
+  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;susunSegmenMateri(target);typesetMateri(target)}if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(el.querySelector('[data-materi-lab]'));else if(n.id==='pk.aljabar')mountLabAljabar(el.querySelector('[data-materi-lab]'))}
 
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
@@ -1198,7 +1441,7 @@
       h+='<section class="card mt-lesson" data-materi-id="'+esc(n.id)+'" aria-labelledby="mt-lesson-title">'
         +'<header class="mt-lesson-header"><h4 id="mt-lesson-title">Materi pembelajaran</h4></header>'
         +'<article class="mt-lesson-content" data-materi-content="'+esc(n.id)+'" aria-label="Teks materi '+esc(n.nama)+'"></article>'
-        +(n.id==='pk.bilangan-dan-operasi'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
+        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
         +'</section>';
     }
     h+=statCard(n);
