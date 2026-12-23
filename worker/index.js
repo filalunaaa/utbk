@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "cc0bc9d94496e167304e441be6b27e09b698fe40";
-const FRONTEND_BUILD = "statistik-chart-beranda-20261223-01";
+const FRONTEND_COMMIT = "c10a504e179dda47636ef2968b33b122939dcccc";
+const FRONTEND_BUILD = "naro-chat-warmstone-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
