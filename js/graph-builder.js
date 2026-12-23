@@ -1835,7 +1835,9 @@
               return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
             });
             var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-            if (luminance > 0.179) {
+            var whiteContrast = 1.05 / (luminance + 0.05);
+            var darkContrast = (luminance + 0.05) / (0.014 + 0.05);
+            if (darkContrast > whiteContrast) {
               textColor = '#172033';
               outlineColor = 'rgba(255, 255, 255, 0.78)';
             }
