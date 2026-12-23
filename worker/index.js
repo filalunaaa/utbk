@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "8494b89eb5aeee00c91318b5c8b0d7092bd7ad01";
-const FRONTEND_BUILD = "bank-pie-slice-category-labels-20261223-04";
+const FRONTEND_COMMIT = "2e77c4ed0baf3099a8efb5fae4c3d553dae50da4";
+const FRONTEND_BUILD = "bank-pie-slice-category-labels-20261223-05";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
