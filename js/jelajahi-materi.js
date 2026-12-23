@@ -307,6 +307,69 @@
     sinkronKontrolStatistik();
     lukisStat(idx[mt.sel]||idx['s:'+mt.s])});
   var _rs=null;window.addEventListener('resize',function(){clearTimeout(_rs);_rs=setTimeout(function(){if(!$('materi').hidden){sinkronKontrolStatistik();lukisStat(idx[mt.sel]||idx['s:'+mt.s])}},150)});
+  // Materi disusun sesuai tingkat taksonomi. Rumpun berisi pengantar dan hubungan antartopik;
+  // uraian yang lebih rinci akan ditempatkan pada halaman topik dan subtopik masing-masing.
+  var MATERI_PEMBELAJARAN={
+    'pk.bilangan-dan-operasi':[
+      '<p>Bilangan dipakai untuk menyatakan banyaknya sesuatu, ukuran, perubahan, dan perbandingan. Dalam soal Pengetahuan Kuantitatif, bilangan bisa muncul sebagai bilangan bulat, pecahan, desimal, persentase, rasio, atau bentuk pangkat. Tantangannya bukan sekadar menghitung, melainkan mengenali hubungan antarangka lalu memilih operasi yang paling tepat.</p>',
+      '<h4>Cakupan pembelajaran</h4>',
+      '<ol>',
+      '<li><strong>Operasi Bilangan.</strong> Mengolah bilangan bulat, pecahan, dan desimal melalui penjumlahan, pengurangan, perkalian, pembagian, serta operasi campuran.</li>',
+      '<li><strong>Rasio dan Perbandingan.</strong> Membandingkan dua besaran, memahami perbandingan senilai dan berbalik nilai, lalu menggunakan proporsi untuk mencari nilai yang belum diketahui.</li>',
+      '<li><strong>Persentase.</strong> Menyatakan bagian dari keseluruhan dalam bentuk per seratus dan menggunakannya untuk menghitung diskon, kenaikan, penurunan, atau perubahan nilai.</li>',
+      '<li><strong>Pangkat dan Bentuk Akar.</strong> Menyederhanakan perkalian berulang, menggunakan sifat-sifat pangkat, serta memahami hubungan antara pangkat dan akar.</li>',
+      '</ol>',
+      '<p>Keempat topik ini saling terhubung. Pecahan dapat diubah menjadi desimal atau persen; rasio dapat dinyatakan sebagai pecahan; dan operasi hitung menjadi alat untuk menyelesaikan semuanya.</p>',
+      '<h4>1. Kenali bentuk bilangannya</h4>',
+      '<p>Bilangan bulat mencakup bilangan negatif, nol, dan positif, misalnya −4, 0, dan 7. Pecahan menyatakan bagian dari suatu keseluruhan, misalnya 3/4. Desimal adalah cara lain menuliskan pecahan, misalnya 0,75 = 3/4. Memilih bentuk yang tepat dapat membuat perhitungan jauh lebih sederhana.</p>',
+      '<p>Contohnya, menghitung 25% dari 240 sering lebih mudah dengan mengubah 25% menjadi 1/4, sehingga hasilnya 240 ÷ 4 = 60.</p>',
+      '<h4>2. Pahami operasi dan tandanya</h4>',
+      '<p>Penjumlahan menggabungkan nilai, pengurangan mencari selisih, perkalian dapat dipahami sebagai penjumlahan berulang, sedangkan pembagian membagi suatu jumlah menjadi bagian yang sama atau membandingkan berapa kali suatu nilai termuat di dalam nilai lain.</p>',
+      '<p>Pada perkalian dan pembagian, tanda sejenis menghasilkan positif, sedangkan tanda berbeda menghasilkan negatif. Jadi, (−6) × (−2) = 12, tetapi (−6) × 2 = −12. Untuk penjumlahan bilangan berlainan tanda, bandingkan nilai mutlaknya: −9 + 4 = −5 karena nilai negatifnya lebih besar.</p>',
+      '<h4>3. Ikuti urutan operasi</h4>',
+      '<p>Operasi campuran tidak dikerjakan sembarang dari kiri ke kanan. Kerjakan tanda kurung terlebih dahulu, kemudian pangkat atau akar, lalu perkalian dan pembagian dari kiri ke kanan, terakhir penjumlahan dan pengurangan dari kiri ke kanan.</p>',
+      '<p>Contoh: 18 − 2 × (3 + 4). Selesaikan kurung menjadi 7, hitung perkalian 2 × 7 = 14, lalu kurangkan: 18 − 14 = <strong>4</strong>.</p>',
+      '<h4>4. Operasi pecahan dan desimal</h4>',
+      '<p>Untuk menjumlahkan atau mengurangkan pecahan, samakan penyebutnya terlebih dahulu. Untuk perkalian, kalikan pembilang dengan pembilang dan penyebut dengan penyebut. Untuk pembagian, kalikan pecahan pertama dengan kebalikan pecahan kedua.</p>',
+      '<p>Misalnya, 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Sementara itu, 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6. Sederhanakan hasil akhir selama pembilang dan penyebut masih memiliki faktor persekutuan.</p>',
+      '<p>Pada desimal, perhatikan nilai tempat. Saat menjumlahkan atau mengurangkan, sejajarkan tanda koma. Saat mengalikan, hitung seperti bilangan bulat terlebih dahulu, lalu tentukan banyak angka di belakang koma pada hasilnya. Contoh: 2,4 × 0,5 = 1,20 = 1,2.</p>',
+      '<h4>5. Hubungkan rasio dan persentase</h4>',
+      '<p>Rasio 2 : 3 berarti setiap 2 bagian dari besaran pertama berpasangan dengan 3 bagian dari besaran kedua. Rasio hanya dapat dibandingkan dengan benar ketika satuan dan urutan besaran jelas. Pada perbandingan senilai, ketika satu besaran dikalikan faktor tertentu, besaran pasangannya ikut dikalikan faktor yang sama. Pada perbandingan berbalik nilai, hasil kali kedua besaran tetap.</p>',
+      '<p>Persentase berarti bagian per seratus. Karena itu, 15% = 15/100 = 0,15. Jika sebuah barang seharga Rp80.000 mendapat diskon 15%, besar diskonnya adalah 0,15 × Rp80.000 = Rp12.000. Harga setelah diskon menjadi Rp80.000 − Rp12.000 = <strong>Rp68.000</strong>.</p>',
+      '<p>Perhatikan dasar persentasenya. Kenaikan 20% lalu penurunan 20% tidak mengembalikan nilai ke angka semula, karena persentase kedua dihitung dari nilai yang sudah berubah.</p>',
+      '<h4>6. Gunakan sifat pangkat dan bentuk akar</h4>',
+      '<p>Pangkat menyatakan perkalian berulang. Contohnya, 2³ = 2 × 2 × 2 = 8. Untuk bilangan pokok yang sama, perkalian pangkat menjumlahkan eksponen: 2³ × 2² = 2⁵ = 32. Pembagian pangkat dengan bilangan pokok sama mengurangkan eksponen, selama bilangan pokok tidak nol.</p>',
+      '<p>Bentuk akar merupakan kebalikan dari pemangkatan tertentu. Karena 9² = 81, maka √81 = 9. Jangan menjumlahkan akar secara langsung seperti bilangan biasa; sederhanakan bentuknya terlebih dahulu bila memungkinkan.</p>',
+      '<h4>Contoh terpadu</h4>',
+      '<p>Sebuah wadah berkapasitas 1,5 liter diisi air hingga 2/3 bagian. Berapa liter air yang diperlukan untuk mengisi 12 wadah dengan tingkat pengisian yang sama?</p>',
+      '<p>Isi satu wadah adalah 2/3 × 1,5 = 2/3 × 3/2 = 1 liter. Untuk 12 wadah, jumlah airnya 12 × 1 = <strong>12 liter</strong>.</p>',
+      '<p>Urutan berpikirnya penting: tentukan bagian yang terisi, hitung isi satu wadah, baru kalikan dengan jumlah wadah. Dengan begitu, angka 1,5 liter tidak langsung dikalikan 12 seolah-olah semua wadah terisi penuh.</p>',
+      '<h4>Strategi saat mengerjakan soal</h4>',
+      '<ul>',
+      '<li><strong>Identifikasi besaran.</strong> Catat apa yang diketahui, apa yang ditanyakan, dan satuan yang digunakan.</li>',
+      '<li><strong>Pilih representasi.</strong> Ubah pecahan, desimal, atau persen ke bentuk yang membuat perhitungan lebih mudah.</li>',
+      '<li><strong>Tentukan hubungan.</strong> Putuskan apakah situasinya membutuhkan operasi hitung, rasio, persentase, atau kombinasi beberapa konsep.</li>',
+      '<li><strong>Hitung seperlunya.</strong> Sederhanakan pecahan dan hindari langkah panjang yang tidak membantu.</li>',
+      '<li><strong>Periksa kewajaran.</strong> Perkiraan kasar dapat mendeteksi hasil yang terlalu besar, terlalu kecil, atau salah satuan.</li>',
+      '</ul>',
+      '<h4>Kesalahan yang perlu dihindari</h4>',
+      '<ul>',
+      '<li>Mengerjakan semua operasi dari kiri ke kanan tanpa mengikuti prioritas operasi.</li>',
+      '<li>Menjumlahkan pembilang dan penyebut pecahan secara langsung, misalnya menganggap 1/2 + 1/3 = 2/5.</li>',
+      '<li>Menghitung persentase tanpa memastikan nilai dasar yang dikenai persentase.</li>',
+      '<li>Membalik urutan rasio atau mencampur satuan sebelum membandingkan dua besaran.</li>',
+      '<li>Menganggap hasil hitungan pasti benar tanpa memeriksa kembali makna dan kewajarannya.</li>',
+      '</ul>',
+      '<p><strong>Inti materi:</strong> kuasai arti bilangan dan hubungan antarbesaran sebelum mengejar kecepatan. Ketika bentuk angka berubah, nilai yang diwakilinya tetap sama; pilih bentuk yang paling memudahkanmu menyelesaikan soal.</p>'
+    ].join('')
+  };
+  function tampilkanMateri(n,el){
+    var target=el.querySelector('[data-materi-content]');
+    if(!target)return;
+    var isi=MATERI_PEMBELAJARAN[n.id];
+    if(isi)target.innerHTML=isi;
+  }
+
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
     var h='<button type="button" class="mt-balik" id="mt-balik">&lsaquo; Kembali ke daftar materi</button><div class="card"><div class="mt-crumb">'+crumbHTML(n)+'</div>'
@@ -330,7 +393,7 @@
       return '<li><button type="button" class="mt-anak" data-pilih="'+k.id+'" data-buka="1"><span class="mt-anak-nama">'+esc(k.type==='umum'?'Belum diklasifikasikan':k.nama)+'</span><span class="mt-badge st-'+kk.status+'">'+STATUS[kk.status]+'</span><span class="mt-anak-meta">'+(kk.soal?kk.uniq+'/'+kk.soal+' soal dikerjakan'+(kk.n?' · akurasi '+kk.acc+'% ('+kk.n+' percobaan)':''):'Belum ada soal')+'</span>'+(kk.soal?'<span class="progress"><span class="progress-bar" style="width:'+kk.cov+'%"></span></span>':'')+'</button></li>'}).join('')+'</ul></div>'}
     else if(n.type==='topik')h+='<div class="card"><p class="muted" style="margin:0">Subtopik untuk topik ini belum disusun.</p></div>';
     h+='<div class="card mt-cara"><details><summary>Cara status dihitung</summary><ul><li><b>Belum Dipelajari</b>: ada soal, belum pernah dikerjakan.</li><li><b>Berkembang</b>: sudah dikerjakan dan akurasinya cukup, tetapi belum memenuhi kriteria Dikuasai.</li><li><b>Perlu Penguatan</b>: minimal '+MIN_PERLU+' percobaan dengan akurasi di bawah '+AKU_PERLU+'%.</li><li><b>Dikuasai</b>: minimal '+MIN_KUASAI+' percobaan, akurasi '+AKU_KUASAI+'% ke atas, pada minimal '+MIN_UNIK+' soal berbeda.</li><li>Soal unik dan percobaan dihitung terpisah: mengulang soal yang sama menambah percobaan, bukan soal unik.</li></ul></details></div>';
-    el.innerHTML=h;sinkronKontrolStatistik();lukisStat(n)}
+    el.innerHTML=h;tampilkanMateri(n,el);sinkronKontrolStatistik();lukisStat(n)}
   var STF=[['belum','Belum dipelajari'],['data','Belum cukup data'],['sedang','Berkembang'],['perlu','Perlu penguatan'],['dikuasai','Dikuasai']];
   function filterUI(){
     var st=STF.map(function(f){return '<button type="button" class="flt-btn" data-st="'+f[0]+'" aria-pressed="'+(mt.st===f[0])+'"><span class="flt-dot" aria-hidden="true"></span>'+f[1]+'</button>'}).join('');
