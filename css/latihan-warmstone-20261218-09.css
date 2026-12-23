@@ -38,7 +38,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
 }
 
 #setup,
-#setup * {
+#setup *:not(mjx-container):not(mjx-container *) {
   box-sizing: border-box;
 }
 #setup {
