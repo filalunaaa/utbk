@@ -11399,8 +11399,8 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 }
 
 
-/* MathJax: keep question and explanation formulas within their reading column.
-   Long expressions remain readable through horizontal scrolling instead of clipping. */
+/* MathJax layout: center when it fits, safe-start when it needs scrolling.
+   Vertical breathing room keeps tall radicals and accents from being clipped. */
 .konten,
 .feedback,
 .teks-soal,
@@ -11409,34 +11409,42 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
   min-width: 0;
   max-width: 100%;
 }
-.konten mjx-container,
-.feedback mjx-container,
-.teks-soal mjx-container,
-.opsi-isi mjx-container,
-.rev-pembahasan mjx-container {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-}
 .konten mjx-container:not([display="true"]),
 .feedback mjx-container:not([display="true"]),
 .teks-soal mjx-container:not([display="true"]),
 .opsi-isi mjx-container:not([display="true"]),
 .rev-pembahasan mjx-container:not([display="true"]) {
   display: inline-block;
-  vertical-align: middle;
+  vertical-align: baseline;
   max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .16em 0 .24em;
+  -webkit-overflow-scrolling: touch;
 }
 .konten mjx-container[display="true"],
 .feedback mjx-container[display="true"],
 .teks-soal mjx-container[display="true"],
 .opsi-isi mjx-container[display="true"],
 .rev-pembahasan mjx-container[display="true"] {
-  display: block;
-  width: max-content;
+  display: flex !important;
+  align-items: center;
+  justify-content: safe center;
+  width: 100%;
   max-width: 100%;
-  margin: 10px 0 !important;
-  padding: 2px 0 5px;
+  margin: 12px 0 !important;
+  padding: .34em 0 .42em;
   box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.konten mjx-container[display="true"] > mjx-math,
+.feedback mjx-container[display="true"] > mjx-math,
+.teks-soal mjx-container[display="true"] > mjx-math,
+.opsi-isi mjx-container[display="true"] > mjx-math,
+.rev-pembahasan mjx-container[display="true"] > mjx-math {
+  flex: 0 0 auto;
+  max-width: none;
+  margin: 0;
 }
