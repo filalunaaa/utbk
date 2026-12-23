@@ -2545,16 +2545,12 @@
     var baseWidth = 0;
     var baseHeight = 0;
     var lastViewportWidth = 0;
-    var panX = 0;
-    var panY = 0;
     var pinchStartDistance = 0;
     var pinchStartScale = 1;
     var observer = null;
 
     function measureBase() {
       var available = viewport.clientWidth || frame.clientWidth || 1;
-      panX = 0;
-      panY = 0;
       target.style.transform = '';
       target.style.transformOrigin = '';
       if (kind === 'image') {
@@ -2622,8 +2618,11 @@
       var rect = viewport.getBoundingClientRect();
       var focusX = focalPoint ? focalPoint.x - rect.left : viewport.clientWidth / 2;
       var focusY = focalPoint ? focalPoint.y - rect.top : viewport.clientHeight / 2;
-      var logicalX = (viewport.scrollLeft + focusX - (kind === 'graph' ? panX : 0)) / old;
-      var logicalY = (viewport.scrollTop + focusY - (kind === 'graph' ? panY : 0)) / old;
+      // Zoom dan pan sama-sama memakai koordinat scroll viewport. Jangan
+      // menggabungkan translate pada elemen dengan scroll offset karena akan
+      // menggeser bidang dua kali dan membuat tepinya terpotong.
+      var logicalX = (viewport.scrollLeft + focusX) / old;
+      var logicalY = (viewport.scrollTop + focusY) / old;
       scale = next;
 
       var width = baseWidth * scale;
@@ -2639,10 +2638,8 @@
         // menghasilkan ruang kosong panjang di bawah gambar.
         target.style.width = baseWidth + 'px';
         target.style.height = baseHeight + 'px';
-        panX = focusX - logicalX * scale;
-        panY = focusY - logicalY * scale;
         target.style.transformOrigin = 'top left';
-        target.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + scale + ')';
+        target.style.transform = 'scale(' + scale + ')';
       } else {
         target.style.transform = '';
         target.style.width = width + 'px';
@@ -2835,8 +2832,6 @@
           y: event.clientY,
           scrollLeft: viewport.scrollLeft,
           scrollTop: viewport.scrollTop,
-          panX: panX,
-          panY: panY,
           moved: false
         };
         if (pointerType === 'touch') touchPan = start;
@@ -2850,15 +2845,10 @@
         if (!start.moved && Math.hypot(dx, dy) < 3) return false;
         start.moved = true;
         frame.classList.add('is-panning');
-        if (kind === 'graph') {
-          panX = start.panX + dx;
-          panY = start.panY + dy;
-          target.style.transformOrigin = 'top left';
-          target.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + scale + ')';
-        } else {
-          viewport.scrollLeft = start.scrollLeft - dx;
-          viewport.scrollTop = start.scrollTop - dy;
-        }
+        // Gunakan scroll viewport untuk menggeser semua visual. Dengan
+        // transformasi scale saja, area gulir tetap sama dengan ukuran stage.
+        viewport.scrollLeft = start.scrollLeft - dx;
+        viewport.scrollTop = start.scrollTop - dy;
         event.preventDefault();
         return true;
       }
@@ -2917,8 +2907,6 @@
             y: remaining.clientY,
             scrollLeft: viewport.scrollLeft,
             scrollTop: viewport.scrollTop,
-            panX: panX,
-            panY: panY,
             moved: false
           };
         } else if (!ids.length) touchPan = null;
