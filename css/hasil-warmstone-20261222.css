@@ -38,7 +38,10 @@ body[data-hal="hasil"] main.container { min-height: 100vh; background: transpare
   background-image: radial-gradient(rgba(220,226,232,.09) 1px, transparent 1px) !important;
 }
 
-#hasil, #hasil *, #hasil *::before, #hasil *::after {
+#hasil,
+#hasil *:not(mjx-container):not(mjx-container *),
+#hasil *:not(mjx-container):not(mjx-container *)::before,
+#hasil *:not(mjx-container):not(mjx-container *)::after {
   box-sizing: border-box;
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
