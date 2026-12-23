@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "0b040d3c6ab6d136a2697a670c2d4985d75e2b4a";
-const FRONTEND_BUILD = "bank-3d-surface-hit-pan-20261223-01";
+const FRONTEND_COMMIT = "1a1868d675495bfb43211c7b48865e5ce0c2173d";
+const FRONTEND_BUILD = "bank-3d-zoom-fixed-height-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
