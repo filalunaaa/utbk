@@ -17,7 +17,7 @@
   font-family: "Fredoka", system-ui, -apple-system, sans-serif;
 }
 #pengaturan,
-#pengaturan * { box-sizing: border-box; }
+#pengaturan *:not(mjx-container):not(mjx-container *) { box-sizing: border-box; }
 body[data-hal="pengaturan"] {
   background-color: var(--dash-canvas, #F9F8F6) !important;
   background-image: radial-gradient(var(--dash-dot, #E5E4E0) 1px, transparent 1px) !important;
@@ -388,9 +388,9 @@ body[data-hal="pengaturan"] .toast-neon {
 /* The app's global body * font rule is !important. Match that priority locally,
    so every settings label/control uses the same type family rather than a mix. */
 #pengaturan,
-#pengaturan *,
-#pengaturan *::before,
-#pengaturan *::after {
+#pengaturan *:not(mjx-container):not(mjx-container *),
+#pengaturan *:not(mjx-container):not(mjx-container *)::before,
+#pengaturan *:not(mjx-container):not(mjx-container *)::after {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 
@@ -728,7 +728,7 @@ html[data-theme="dark"]:has(body[data-hal="pengaturan"]) body[data-hal="pengatur
 
 /* The listbox is rendered as a portal, so scope it by its source marker. */
 body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan,
-body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan * {
+body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan *:not(mjx-container):not(mjx-container *) {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengaturan {
