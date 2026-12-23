@@ -1216,7 +1216,7 @@
 <g fill="#141413">
 <circle cx="430" cy="130" r="4.5"/><circle cx="230" cy="50" r="4.5"/>
 <text x="442" y="122" font-family="IBM Plex Sans, sans-serif" font-size="13">A (3, 2)</text>
-<text x="166" y="42" font-family="IBM Plex Sans, sans-serif" font-size="13">B (−2, 3)</text>
+<text x="166" y="42" font-family="IBM Plex Sans, sans-serif" font-size="13">B (−2, 4)</text>
 <text x="575" y="214" font-family="IBM Plex Sans, sans-serif" font-size="13">x</text>
 <text x="320" y="20" font-family="IBM Plex Sans, sans-serif" font-size="13">y</text>
 <text x="322" y="225" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
