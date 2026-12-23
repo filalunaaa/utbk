@@ -3718,55 +3718,262 @@ function renderDetailSesi() {
 // ---------- Statistik ----------
 // ---------- Grafik statistik (dari riwayat pengerjaan asli) ----------
 let periodeStat = '30';
-function garisHTML(data, semuaData = data) {
-  const per = {};
-  semuaData.forEach((r) => { const k = new Date(r.t).toLocaleDateString('sv-SE'); per[k] = per[k] || { n: 0, b: 0 }; per[k].n++; per[k].b = tambahSkor(per[k].b, skorRiwayat(r)); });
-  const kum = {};
-  let kumN = 0, kumB = 0;
-  Object.keys(per).sort().forEach((k) => {
-    kumN += per[k].n;
-    kumB = tambahSkor(kumB, per[k].b);
-    kum[k] = { n: kumN, b: kumB, v: Math.round((kumB / kumN) * 100) };
+let metrikStat = 'akurasi';
+
+// Statistik dan Beranda memakai satu model kumulatif: rentang mengubah tanggal
+// yang terlihat, bukan mengatur ulang total sebelum rentang tersebut.
+function dataGrafikStat() {
+  const semuaData = Riwayat.ambil()
+    .filter((r) => r && Number.isFinite(r.t))
+    .sort((a, b) => a.t - b.t);
+  const akhir = new Date();
+  akhir.setHours(0, 0, 0, 0);
+  let awal = new Date(akhir);
+  if (periodeStat === 'all') {
+    if (semuaData.length) {
+      awal = new Date(semuaData[0].t);
+      awal.setHours(0, 0, 0, 0);
+    }
+  } else {
+    awal.setDate(awal.getDate() - (Number(periodeStat) - 1));
+  }
+
+  const per = Object.create(null);
+  semuaData.forEach((r) => {
+    const key = kunciTgl(new Date(r.t));
+    const item = per[key] || (per[key] = { n: 0, b: 0 });
+    item.n++;
+    item.b = tambahSkor(item.b, skorRiwayat(r));
   });
-  const hari = [...new Set(data.map((r) => new Date(r.t).toLocaleDateString('sv-SE')))].sort();
-  const W = 600, H = 200, L = 36, R = 14, T = 12, B = 26;
-  const x = (i) => (hari.length === 1 ? L + (W - L - R) / 2 : L + (i * (W - L - R)) / (hari.length - 1));
-  const y = (v) => +(T + (H - T - B) * (1 - v / 100)).toFixed(1);
-  const pts = hari.map((k, i) => { const v = kum[k].v; return { k, v, n: kum[k].n, b: kum[k].b, X: +x(i).toFixed(1), Y: y(v) }; });
-  const tgl = (k) => new Date(k + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
-  const grid = [0, 50, 100].map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
-  const garis = pts.length > 1 ? `<polyline class="garis" points="${pts.map((q) => q.X + ',' + q.Y).join(' ')}"/>` : '';
-  const titik = pts.map((q) => `<circle class="titik" cx="${q.X}" cy="${q.Y}" r="4"><title>${tgl(q.k)}: kumulatif ${q.v}% (${q.n} soal, ${angkaSkor(q.b)} poin benar)</title></circle>`).join('');
-  const sumbu = `<text x="${pts[0].X}" y="${H - 6}" text-anchor="${pts.length > 1 ? 'start' : 'middle'}">${tgl(pts[0].k)}</text>` +
-    (pts.length > 1 ? `<text x="${pts[pts.length - 1].X}" y="${H - 6}" text-anchor="end">${tgl(pts[pts.length - 1].k)}</text>` : '');
-  return `<svg class="grafik-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik akurasi harian">${grid}${garis}${titik}${sumbu}</svg>` +
-    (pts.length === 1 ? '<p class="muted" style="margin:6px 0 0">Latihan di minimal 2 hari berbeda diperlukan untuk melihat tren.</p>' : '');
+
+  const mulai = awal.getTime();
+  let kumN = 0, kumB = 0;
+  semuaData.forEach((r) => {
+    if (r.t < mulai) {
+      kumN++;
+      kumB = tambahSkor(kumB, skorRiwayat(r));
+    }
+  });
+
+  const pts = [];
+  for (let d = new Date(awal); d <= akhir; d.setDate(d.getDate() + 1)) {
+    const item = per[kunciTgl(d)] || { n: 0, b: 0 };
+    kumN += item.n;
+    kumB = tambahSkor(kumB, item.b);
+    pts.push({
+      d: new Date(d),
+      n: kumN,
+      b: kumB,
+      acc: kumN ? Math.round((kumB / kumN) * 100) : null,
+      hariN: item.n
+    });
+  }
+  return { pts, total: semuaData.length, awal, akhir };
 }
+
+function labelRentangStatGrafik(awal, akhir) {
+  const fmt = (d) => d.toLocaleDateString('id-ID', {
+    day: 'numeric', month: 'short'
+  }).replace(/\./g, '');
+  return fmt(awal) + ' – ' + fmt(akhir);
+}
+
+function gambarGrafikStat() {
+  const el = $('grafik-stat-plot');
+  if (!el) return;
+  const { pts, total, awal, akhir } = dataGrafikStat();
+  const range = $('stat-date-range');
+  if (range) range.textContent = labelRentangStatGrafik(awal, akhir);
+  const title = $('stat-graph-title');
+  if (title) title.textContent = metrikStat === 'jumlah' ? 'Soal dikerjakan' : 'Akurasi';
+
+  if (!total) {
+    el.innerHTML = '<div class="gr-kosong"><b>Belum ada riwayat belajar.</b><p>Kerjakan soal untuk melihat perkembanganmu di sini.</p></div>';
+    return;
+  }
+
+  const metric = metrikStat;
+  const nilai = (p) => metric === 'jumlah' ? p.n : p.acc;
+  const ada = pts.filter((p) => nilai(p) !== null);
+  if (!ada.length) {
+    el.innerHTML = '<div class="gr-kosong"><b>Belum ada pengerjaan di periode ini.</b><p>Pilih rentang waktu yang lebih panjang untuk melihat perkembanganmu.</p></div>';
+    return;
+  }
+
+  const W = Math.max(260, el.clientWidth || 320);
+  const H = Math.max(220, Math.min(320, Math.round(W * 0.34)));
+  const pl = 34, pr = 10, pt = 14, pb = 28;
+  const ymax = metric === 'akurasi'
+    ? 100
+    : Math.max(4, Math.ceil(Math.max(...pts.map((p) => p.n)) * 1.15));
+  const X = (i) => pl + (pts.length === 1 ? (W - pl - pr) / 2 : (i * (W - pl - pr)) / (pts.length - 1));
+  const Y = (v) => pt + (H - pt - pb) * (1 - v / ymax);
+  const indeks = pts.map((p, i) => i).filter((i) => nilai(pts[i]) !== null);
+
+  let path = '';
+  indeks.forEach((i, k) => {
+    const x = X(i), y = Y(nilai(pts[i]));
+    if (!k) path = 'M' + x + ' ' + y;
+    else {
+      const px = X(indeks[k - 1]);
+      const py = Y(nilai(pts[indeks[k - 1]]));
+      const mx = (px + x) / 2;
+      path += ' C' + mx + ' ' + py + ' ' + mx + ' ' + y + ' ' + x + ' ' + y;
+    }
+  });
+
+  const dasar = H - pb;
+  const area = indeks.length > 1
+    ? path + ' L' + X(indeks[indeks.length - 1]) + ' ' + dasar +
+      ' L' + X(indeks[0]) + ' ' + dasar + ' Z'
+    : '';
+
+  let grid = '';
+  for (let g = 0; g <= 4; g++) {
+    const value = (ymax * g) / 4;
+    const y = Y(value);
+    grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y +
+      '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>' +
+      '<text x="' + (pl - 6) + '" y="' + (y + 4) +
+      '" text-anchor="end" font-size="10.5" fill="var(--muted)">' +
+      Math.round(value) + (metric === 'akurasi' ? '%' : '') + '</text>';
+  }
+
+  const langkah = Math.ceil(pts.length / Math.max(2, Math.floor((W - pl - pr) / 62)));
+  let labelTanggal = '';
+  pts.forEach((p, i) => {
+    if (i % langkah !== 0 && i !== pts.length - 1) return;
+    const label = p.d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }).replace(/\./g, '');
+    labelTanggal += '<text x="' + X(i) + '" y="' + (H - 8) +
+      '" text-anchor="' + (i === pts.length - 1 ? 'end' : 'middle') +
+      '" font-size="10.5" fill="var(--muted)">' + label + '</text>';
+  });
+
+  const dots = pts.length <= 45
+    ? indeks.map((i) => '<circle cx="' + X(i) + '" cy="' + Y(nilai(pts[i])) +
+      '" r="3.5" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>').join('')
+    : '';
+
+  el.innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H +
+      '" role="img" aria-label="Grafik ' +
+      (metric === 'jumlah' ? 'jumlah soal dikerjakan' : 'akurasi kumulatif') + ' per hari">' +
+      grid +
+      (area
+        ? '<defs><linearGradient id="stat-gr-area-gradient" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="var(--primary)" stop-opacity=".18"/>' +
+          '<stop offset="58%" stop-color="var(--primary)" stop-opacity=".08"/>' +
+          '<stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>' +
+          '</linearGradient></defs><path d="' + area + '" fill="url(#stat-gr-area-gradient)"/>'
+        : '') +
+      (path ? '<path d="' + path + '" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '') +
+      dots + labelTanggal +
+      '<circle id="stat-gr-hov" r="5" fill="var(--primary)" stroke="#fff" stroke-width="2" display="none"/>' +
+    '</svg><div class="gr-tip" id="stat-gr-tip" hidden></div>';
+
+  const svg = el.querySelector('svg');
+  const tip = $('stat-gr-tip');
+  const hover = $('stat-gr-hov');
+  const tunjuk = (event) => {
+    const rect = svg.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * W;
+    let best = 0, bestDistance = Infinity;
+    pts.forEach((p, i) => {
+      const distance = Math.abs(X(i) - x);
+      if (distance < bestDistance) { bestDistance = distance; best = i; }
+    });
+    const p = pts[best];
+    const date = p.d.toLocaleDateString('id-ID', {
+      weekday: 'short', day: 'numeric', month: 'short'
+    });
+    tip.innerHTML = '<b>' + date + '</b><br>' +
+      (p.n
+        ? 'Kumulatif: ' + p.n + ' soal · ' + p.acc + '% akurat (' +
+          angkaSkor(p.b) + ' poin benar)'
+        : 'Belum ada pengerjaan') +
+      (p.hariN ? '<br>Hari itu: +' + p.hariN + ' soal' : '');
+    tip.hidden = false;
+    const value = nilai(p);
+    if (value !== null) {
+      hover.setAttribute('cx', X(best));
+      hover.setAttribute('cy', Y(value));
+      hover.removeAttribute('display');
+    } else hover.setAttribute('display', 'none');
+    const px = (X(best) / W) * rect.width;
+    tip.style.left = Math.min(Math.max(px, 70), rect.width - 70) + 'px';
+  };
+  svg.addEventListener('pointermove', tunjuk);
+  svg.addEventListener('pointerdown', tunjuk);
+  svg.addEventListener('pointerleave', () => {
+    tip.hidden = true;
+    hover.setAttribute('display', 'none');
+  });
+}
+
 function grafikStatHTML() {
-  const batas = periodeStat === 'all' ? 0 : Date.now() - Number(periodeStat) * 864e5;
-  const semuaData = Riwayat.ambil().filter((r) => r && Number.isFinite(r.t)).sort((a, b) => a.t - b.t);
-  const data = semuaData.filter((r) => r.t >= batas);
-  const chip = (v, l) => `<label class="chip"><input type="radio" name="periode-stat" value="${v}" ${periodeStat === v ? 'checked' : ''}><span>${l}</span></label>`;
-  const kepala = `<div class="grafik-kepala"><span class="stat-period-label">Rentang waktu</span><div class="pilihan seg-r" role="radiogroup" aria-label="Periode">${chip('7', '7 hari')}${chip('30', '30 hari')}${chip('all', 'Semua')}</div></div>`;
-  if (!data.length) return kepala + '<div class="state-kosong"><strong>Belum ada data pada periode ini</strong><p class="muted">Kerjakan soal untuk melihat grafik perkembanganmu.</p></div>';
+  const button = (attr, value, label, active) =>
+    '<button type="button" ' + attr + '="' + value + '" aria-pressed="' +
+    String(active) + '">' + label + '</button>';
+  const kontrolPeriode =
+    '<div class="seg" id="stat-gr-periode" role="group" aria-label="Periode">' +
+    button('data-stat-period', '7', '7 Hari', periodeStat === '7') +
+    button('data-stat-period', '30', '30 Hari', periodeStat === '30') +
+    button('data-stat-period', 'all', 'Semua Waktu', periodeStat === 'all') +
+    '</div>';
+  const kontrolMetrik =
+    '<div class="seg" id="stat-gr-metrik" role="group" aria-label="Metrik">' +
+    button('data-stat-metric', 'jumlah', 'Soal Dikerjakan', metrikStat === 'jumlah') +
+    button('data-stat-metric', 'akurasi', 'Akurasi', metrikStat === 'akurasi') +
+    '</div>';
+
   const kel = (kunci) => {
-    const o = {};
-    semuaData.forEach((r) => { const k = r[kunci]; if (!k) return; o[k] = o[k] || { n: 0, b: 0 }; o[k].n++; o[k].b = tambahSkor(o[k].b, skorRiwayat(r)); });
-    return o;
+    const hasil = {};
+    Riwayat.ambil().forEach((r) => {
+      const key = r && r[kunci];
+      if (!key) return;
+      hasil[key] = hasil[key] || { n: 0, b: 0 };
+      hasil[key].n++;
+      hasil[key].b = tambahSkor(hasil[key].b, skorRiwayat(r));
+    });
+    return hasil;
   };
   const pct = (x) => Math.round((x.b / x.n) * 100);
-  const topik = Object.entries(kel('topik')).map(([nm, x]) => ({ nm, ...x, p: pct(x) })).sort((a, b) => a.p - b.p || b.n - a.n).slice(0, 8);
-  const bar = topik.map((t) => `<div class="hbar"><span class="nm" title="${esc(t.nm)}">${esc(t.nm)}</span><div class="tr"><div class="fl ${t.p < 50 ? 'lv-rendah' : t.p < 75 ? 'lv-sedang' : 'lv-tinggi'}" style="width:${Math.max(2, t.p)}%"></div></div><span class="nilai">${t.p}% <span class="muted">· ${t.n}</span></span></div>`).join('');
+  const topik = Object.entries(kel('topik'))
+    .map(([nm, x]) => ({ nm, ...x, p: pct(x) }))
+    .sort((a, b) => a.p - b.p || b.n - a.n)
+    .slice(0, 8);
+  const bar = topik.map((t) =>
+    '<div class="hbar"><span class="nm" title="' + esc(t.nm) + '">' + esc(t.nm) +
+    '</span><div class="tr"><div class="fl ' +
+    (t.p < 50 ? 'lv-rendah' : t.p < 75 ? 'lv-sedang' : 'lv-tinggi') +
+    '" style="width:' + Math.max(2, t.p) + '%"></div></div><span class="nilai">' +
+    t.p + '% <span class="muted">· ' + t.n + '</span></span></div>'
+  ).join('');
   const mp = kel('mapel');
   const banding = ['PK', 'PM'].map((m) => {
     const x = mp[m];
-    return `<div><span class="muted">${esc(namaMapel(m))}</span><div class="pct">${x ? pct(x) + '%' : '-'}</div><div class="tr"><div class="fl" style="width:${x ? pct(x) : 0}%"></div></div><span class="muted">${x ? x.n + ' soal' : 'Belum dikerjakan'}</span></div>`;
+    return '<div><span class="muted">' + esc(namaMapel(m)) +
+      '</span><div class="pct">' + (x ? pct(x) + '%' : '-') +
+      '</div><div class="tr"><div class="fl" style="width:' +
+      (x ? pct(x) : 0) + '%"></div></div><span class="muted">' +
+      (x ? x.n + ' soal' : 'Belum dikerjakan') + '</span></div>';
   }).join('');
-  return kepala + `<div class="grafik-grid">
-    <div class="grafik-kartu lebar"><h3>Akurasi harian</h3>${garisHTML(data, semuaData)}</div>
-    <div class="grafik-kartu"><h3>Akurasi per topik (terlemah dulu)</h3>${bar}<div class="legenda"><span><i class="lv-rendah"></i>&lt; 50%</span><span><i class="lv-sedang"></i>50-74%</span><span><i class="lv-tinggi"></i>&ge; 75%</span></div></div>
-    <div class="grafik-kartu"><h3>Perbandingan Pengetahuan Kuantitatif dan Penalaran Matematika</h3><div class="bandingan">${banding}</div></div>
-  </div>`;
+
+  return '<div class="grafik-grid">' +
+    '<div class="grafik-kartu lebar stat-grafik-utama">' +
+      '<div class="gr-head"><h3 id="stat-graph-title">Akurasi</h3>' +
+        '<span class="date-range-pill" id="stat-date-range" aria-live="polite"></span></div>' +
+      '<div class="gr-ctrl">' + kontrolPeriode + kontrolMetrik + '</div>' +
+      '<div class="grafik" id="grafik-stat-plot" aria-live="polite"></div>' +
+    '</div>' +
+    '<div class="grafik-kartu"><h3>Akurasi per topik (terlemah dulu)</h3>' +
+      bar + '<div class="legenda"><span><i class="lv-rendah"></i>&lt; 50%</span>' +
+      '<span><i class="lv-sedang"></i>50-74%</span>' +
+      '<span><i class="lv-tinggi"></i>&ge; 75%</span></div></div>' +
+    '<div class="grafik-kartu"><h3>Perbandingan Pengetahuan Kuantitatif dan Penalaran Matematika</h3>' +
+      '<div class="bandingan">' + banding + '</div></div>' +
+  '</div>';
 }
 // Warna solid untuk bar statistik sesuai level nilai (tanpa gradasi)
 function warnaLevel(p) { return p < 50 ? 'var(--salah)' : p < 75 ? 'var(--warning)' : 'var(--benar)'; }
@@ -3908,12 +4115,25 @@ function renderStatistik() {
     `<div class="ringkasan-bank stat-overview" aria-label="Ringkasan hasil latihan">${[['Soal dikerjakan', d.total, ''], ['Poin diperoleh', angkaSkor(d.benar), 'benar'], ['Poin belum diperoleh', angkaSkor(d.total - d.benar), 'salah'], ['Akurasi', (d.total ? Math.round((d.benar / d.total) * 100) : 0) + '%', '']].map(([a, v, w]) => `<div class="stat-tile"><span>${a}</span><strong${w ? ` class="stat-value-${w}"` : ''}>${v}</strong></div>`).join('')}</div>`);
   tampil('statistik');
   rumus($('isi-statistik'));
+  gambarGrafikStat();
 }
 
-$('isi-statistik').addEventListener('change', (e) => {
-  if (e.target.name === 'periode-stat') { periodeStat = e.target.value; $('grafik-stat').innerHTML = grafikStatHTML(); }
+$('isi-statistik').addEventListener('click', (e) => {
+  const periode = e.target.closest('button[data-stat-period]');
+  const metrik = e.target.closest('button[data-stat-metric]');
+  if (!periode && !metrik) return;
+  if (periode) {
+    periodeStat = periode.dataset.statPeriod;
+    document.querySelectorAll('#stat-gr-periode button').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b === periode)));
+  }
+  if (metrik) {
+    metrikStat = metrik.dataset.statMetric;
+    document.querySelectorAll('#stat-gr-metrik button').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b === metrik)));
+  }
+  gambarGrafikStat();
 });
-
 
 // Riwayat sesi: buka pembahasan, urutan, filter mapel, dan tombol "lebih banyak"
 $('isi-statistik').addEventListener('click', (e) => {
