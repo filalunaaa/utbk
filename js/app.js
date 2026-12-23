@@ -3911,6 +3911,14 @@ function gambarGrafikStat() {
   });
 }
 
+let timerResizeGrafikStat = null;
+window.addEventListener('resize', () => {
+  clearTimeout(timerResizeGrafikStat);
+  timerResizeGrafikStat = setTimeout(() => {
+    if (document.body.dataset.hal === 'statistik') gambarGrafikStat();
+  }, 150);
+});
+
 function grafikStatHTML() {
   const button = (attr, value, label, active) =>
     '<button type="button" ' + attr + '="' + value + '" aria-pressed="' +
