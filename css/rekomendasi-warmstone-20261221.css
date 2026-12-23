@@ -62,12 +62,12 @@ body[data-hal="rekomendasi"] .topbar {
 body[data-hal="rekomendasi"] .mobile-page-name {color:var(--rek-ink)!important}
 body[data-hal="rekomendasi"] .mobile-menu-toggle {background:transparent!important;color:var(--rek-ink)!important}
 
-#rekomendasi,#rekomendasi * {box-sizing:border-box}
+#rekomendasi,#rekomendasi *:not(mjx-container):not(mjx-container *) {box-sizing:border-box}
 /* Font page-local: stylesheet global memaksa Plus Jakarta Sans pada seluruh body dengan !important. */
 #rekomendasi,
-#rekomendasi *,
-#rekomendasi *::before,
-#rekomendasi *::after {
+#rekomendasi *:not(mjx-container):not(mjx-container *),
+#rekomendasi *:not(mjx-container):not(mjx-container *)::before,
+#rekomendasi *:not(mjx-container):not(mjx-container *)::after {
   font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
 }
 #rekomendasi {
