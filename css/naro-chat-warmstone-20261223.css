@@ -57,6 +57,8 @@ body[data-hal="kuis"] {
 #naro-ai-panel .naro-chat-shell,
 #naro-ai-panel .naro-chat-shell * {
   box-sizing: border-box;
+}
+#naro-ai-panel .naro-chat-shell {
   font-family: "Fredoka", system-ui, sans-serif !important;
 }
 #naro-ai-panel .naro-chat-shell {
@@ -274,10 +276,23 @@ body[data-hal="kuis"] {
 #naro-ai-panel .naro-chat-bubble ul,
 #naro-ai-panel .naro-chat-bubble ol { margin: 7px 0 9px !important; padding-left: 21px !important; }
 #naro-ai-panel .naro-chat-bubble li { margin: 3px 0 !important; }
-#naro-ai-panel .naro-chat-bubble mjx-container {
+/* Inline math keeps MathJax's native glyph and radical geometry. */
+#naro-ai-panel .naro-chat-bubble mjx-container:not([display="true"]) {
   max-width: 100%;
+}
+/* Only display equations need horizontal panning. Preserve vertical room for
+   roots and tall delimiters instead of clipping the glyph box. */
+#naro-ai-panel .naro-chat-bubble mjx-container[display="true"] {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: .4em .25em .5em;
+  box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 #naro-ai-panel .naro-chat-bubble code {
   padding: 1px 4px;
