@@ -2616,6 +2616,8 @@
     var maxScale = 3;
     var baseWidth = 0;
     var baseHeight = 0;
+    var panOriginX = 0;
+    var panOriginY = 0;
     var lastViewportWidth = 0;
     var pinchStartDistance = 0;
     var pinchStartScale = 1;
@@ -2634,6 +2636,13 @@
         target.style.width = baseWidth + 'px';
         target.style.height = 'auto';
       } else {
+        // Diagram ditempatkan secara absolut di dalam ruang gerak virtual.
+        // Ruang kosong di sekelilingnya memberi rentang pan bahkan pada zoom 100%.
+        stage.style.position = 'relative';
+        target.style.position = 'absolute';
+        target.style.left = '0px';
+        target.style.top = '0px';
+        target.style.margin = '0';
         target.style.width = '100%';
         target.style.height = '';
         baseWidth = Math.max(1, available);
@@ -2644,16 +2653,24 @@
         // sehingga scrollHeight akan membuat kontainer terkunci pada tinggi layar penuh.
         baseHeight = Math.max(180, rectGraph.height);
         target.style.height = baseHeight + 'px';
+        panOriginX = baseWidth;
+        panOriginY = baseHeight;
+        target.style.left = panOriginX + 'px';
+        target.style.top = panOriginY + 'px';
+        stage.style.width = (baseWidth + panOriginX * 2) + 'px';
+        stage.style.height = (baseHeight + panOriginY * 2) + 'px';
         var plot = target.querySelector('.ng-plot');
         if (plot) plot.style.maxHeight = 'none';
+        viewport.scrollLeft = baseWidth;
+        viewport.scrollTop = baseHeight;
       }
       target.style.maxWidth = 'none';
       target.style.maxHeight = 'none';
-      stage.style.width = baseWidth + 'px';
-      stage.style.height = baseHeight + 'px';
-      if (kind === 'graph') {
-        // Pertahankan tinggi normal semua grafik 2D/3D; pembesaran hanya
-        // menambah area gulir di dalam viewport, bukan tinggi layout induk.
+      if (kind === 'image') {
+        stage.style.width = baseWidth + 'px';
+        stage.style.height = baseHeight + 'px';
+      } else {
+        // Tinggi viewport tetap; tambahan ruang hanya berada di dalam area gulir.
         viewport.style.height = baseHeight + 'px';
         viewport.style.maxHeight = baseHeight + 'px';
         viewport.style.overflow = 'auto';
@@ -2693,14 +2710,19 @@
       // Zoom dan pan sama-sama memakai koordinat scroll viewport. Jangan
       // menggabungkan translate pada elemen dengan scroll offset karena akan
       // menggeser bidang dua kali dan membuat tepinya terpotong.
-      var logicalX = (viewport.scrollLeft + focusX) / old;
-      var logicalY = (viewport.scrollTop + focusY) / old;
+      var logicalX = (viewport.scrollLeft + focusX - panOriginX * old) / old;
+      var logicalY = (viewport.scrollTop + focusY - panOriginY * old) / old;
       scale = next;
 
       var width = baseWidth * scale;
       var height = baseHeight * scale;
-      stage.style.width = width + 'px';
-      stage.style.height = height + 'px';
+      stage.style.width = (width + panOriginX * 2 * scale) + 'px';
+      stage.style.height = (height + panOriginY * 2 * scale) + 'px';
+      if (kind === 'graph') {
+        target.style.position = 'absolute';
+        target.style.left = (panOriginX * scale) + 'px';
+        target.style.top = (panOriginY * scale) + 'px';
+      }
       target.style.maxWidth = 'none';
       target.style.maxHeight = 'none';
 
@@ -2721,8 +2743,8 @@
       var plot = kind === 'graph' ? target.querySelector('.ng-plot') : null;
       if (plot) plot.style.maxHeight = 'none';
       window.requestAnimationFrame(function () {
-        viewport.scrollLeft = Math.max(0, logicalX * scale - focusX);
-        viewport.scrollTop = Math.max(0, logicalY * scale - focusY);
+        viewport.scrollLeft = Math.max(0, panOriginX * scale + logicalX * scale - focusX);
+        viewport.scrollTop = Math.max(0, panOriginY * scale + logicalY * scale - focusY);
       });
       if (kind === 'graph') {
         chartInstances.forEach(function (chart) {
@@ -2756,8 +2778,23 @@
         if (active) {
           target.style.width = baseWidth + 'px';
           target.style.height = baseHeight + 'px';
-          stage.style.width = baseWidth + 'px';
-          stage.style.height = baseHeight + 'px';
+          if (kind === 'graph') {
+            // Pusatkan grafik pada viewport fullscreen, sambil menyisakan
+            // ruang pan yang sama ke kiri/kanan dan atas/bawah.
+            panOriginX = baseWidth + Math.max(0, (viewport.clientWidth - baseWidth) / 2);
+            panOriginY = baseHeight + Math.max(0, (viewport.clientHeight - baseHeight) / 2);
+            target.style.position = 'absolute';
+            target.style.left = panOriginX + 'px';
+            target.style.top = panOriginY + 'px';
+            target.style.margin = '0';
+            stage.style.position = 'relative';
+            stage.style.width = (baseWidth + panOriginX * 2) + 'px';
+            stage.style.height = (baseHeight + panOriginY * 2) + 'px';
+            viewport.style.overflow = 'auto';
+          } else {
+            stage.style.width = baseWidth + 'px';
+            stage.style.height = baseHeight + 'px';
+          }
         } else {
           // Saat kembali ke halaman soal, lepaskan ukuran inline fullscreen
           // lalu ukur ulang dari aturan layout normal (mobile/desktop).
@@ -2767,8 +2804,8 @@
           stage.style.height = '';
           measureBase();
         }
-        viewport.scrollLeft = 0;
-        viewport.scrollTop = 0;
+        viewport.scrollLeft = kind === 'graph' ? baseWidth : 0;
+        viewport.scrollTop = kind === 'graph' ? baseHeight : 0;
         updateControls();
 
         chartInstances.forEach(function (chart) {
