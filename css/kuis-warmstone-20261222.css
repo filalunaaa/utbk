@@ -51,6 +51,12 @@ body[data-hal="kuis"] main.container { min-height: 100vh; background: transparen
 #kuis .ex-question-main,
 #kuis .ex-question-main * {
   box-sizing: border-box;
+}
+/* Use Fredoka on the content root. MathJax descendants must retain their
+   own generated TeX font classes for extensible radicals and delimiters. */
+#kuis .ex-head,
+#kuis .ex-prog,
+#kuis .ex-question-main {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 
@@ -243,10 +249,11 @@ body[data-hal="kuis"] main.container { min-height: 100vh; background: transparen
 
 /* Reading area and real question content. */
 #kuis .teks-soal {
+  min-width: 0; max-width: 100%;
   margin: 20px 0 22px; color: var(--practice-ink);
   font-size: var(--fs-soal, 1.08rem) !important;
   line-height: var(--lh-soal, 1.75) !important;
-  overflow-x: auto; overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
 }
 #kuis .teks-soal p { margin: 0 0 12px; }
 #kuis .teks-soal p:last-child { margin-bottom: 0; }
