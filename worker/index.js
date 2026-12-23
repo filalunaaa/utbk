@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "cbc18a21df7917f12439f84fecf656f55feeba38";
-const FRONTEND_BUILD = "mathjax-wide-equation-left-align-20261223-10";
+const FRONTEND_COMMIT = "5aeab3c144475b36df5e53cb9aa21be5f23e9278";
+const FRONTEND_BUILD = "mathjax-native-radical-fonts-20261223-11";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
