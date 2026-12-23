@@ -111,7 +111,7 @@ body[data-hal="koleksi"] main.container {
 }
 #koleksi .koleksi-status-tab b {
   color: inherit;
-  font: 500 12px/1 "Fredoka", ui-monospace, system-ui, sans-serif;
+  font: 500 12px/1 "Fredoka", system-ui, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 #koleksi .koleksi-status-tab[aria-pressed="true"] {
@@ -737,7 +737,7 @@ body[data-hal="koleksi"] main.container {
   background: transparent !important;
   box-shadow: none !important;
   color: var(--koleksi-muted);
-  font: 500 12px/1.35 "Fredoka", ui-monospace, system-ui, sans-serif !important;
+  font: 500 12px/1.35 "Fredoka", system-ui, system-ui, sans-serif !important;
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
