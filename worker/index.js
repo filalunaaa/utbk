@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "cc776f4bde5eea903d3a8f75181ce4af74525800";
-const FRONTEND_BUILD = "menu-inputs-except-ranges-20261223-01";
+const FRONTEND_COMMIT = "4fa64cf78f25cc36957aae6ca73c3d718fe79849";
+const FRONTEND_BUILD = "aljabar-human-encyclopedic-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
