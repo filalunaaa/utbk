@@ -493,6 +493,414 @@
 <p>Jika hasil terasa aneh, jangan langsung mengulang seluruh perhitungan. Kembali ke langkah yang mengubah bentuk bilangan atau menentukan operasi. Sering kali letak kesalahannya ada di sana.</p>
 
 <p><strong>Inti materi:</strong> operasi bilangan menjadi lebih mudah ketika kamu memahami arti setiap angka dan hubungan di antara angka-angka tersebut. Pecahan, desimal, persentase, rasio, pangkat, dan akar bukan kumpulan aturan yang berdiri sendiri. Semuanya adalah cara berbeda untuk menyatakan atau mengolah nilai. Pahami situasinya, pilih bentuk yang paling sesuai, hitung dengan urutan yang benar, lalu periksa apakah hasilnya masuk akal.</p>`
+    'pk.aljabar': String.raw`<p>Aljabar adalah bagian dari matematika yang menggunakan huruf, angka, dan tanda operasi untuk menyatakan hubungan antarbesaran. Huruf dipakai ketika suatu nilai belum diketahui, dapat berubah, atau mewakili banyak kemungkinan sekaligus. Karena itu, aljabar tidak sekadar mengganti angka dengan huruf. Aljabar membantu kita menuliskan suatu hubungan secara ringkas, lalu menggunakannya untuk mencari nilai yang belum diketahui atau memahami bagaimana satu besaran bergantung pada besaran lain.</p>
+
+<p>Misalnya, harga satu buku adalah Rp8.000. Jika seseorang membeli beberapa buku, total harganya bergantung pada banyak buku yang dibeli. Kita dapat memakai huruf $n$ untuk menyatakan jumlah buku. Total harga dalam rupiah menjadi $8.000n$. Bentuk ini tetap benar untuk satu buku, tiga buku, sepuluh buku, atau jumlah lainnya. Kita tidak perlu menulis perhitungan baru setiap kali jumlah buku berubah.</p>
+
+<p>Di dalam rumpun Aljabar, hubungan seperti itu dikembangkan menjadi beberapa bentuk. Ada bentuk aljabar yang hanya menyatakan suatu nilai, seperti $3x+5$. Ada persamaan yang menyatakan dua bentuk bernilai sama, seperti $3x+5=20$. Ada pula pertidaksamaan yang membandingkan dua nilai, misalnya $3x+5&gt;20$. Perbedaan kecil pada tanda tersebut mengubah pertanyaan yang harus dijawab.</p>
+
+<h4>Huruf, variabel, koefisien, dan suku</h4>
+<p>Sebuah bentuk aljabar tersusun dari beberapa bagian. Huruf yang mewakili suatu nilai disebut <strong>variabel</strong>. Angka yang mengalikan variabel disebut <strong>koefisien</strong>, sedangkan angka yang berdiri sendiri disebut <strong>konstanta</strong>. Bagian-bagian yang dipisahkan oleh tanda tambah atau kurang disebut <strong>suku</strong>.</p>
+
+<p>Ambil bentuk $4x+7$. Huruf $x$ adalah variabel karena nilainya belum ditentukan. Angka $4$ merupakan koefisien dari $x$. Angka $7$ adalah konstanta. Bentuk tersebut memiliki dua suku, yaitu $4x$ dan $7$. Jika $x=3$, nilainya menjadi $4(3)+7=19$.</p>
+
+<table>
+<thead><tr><th>Bagian</th><th>Contoh pada $-5x+2y-8$</th><th>Artinya</th></tr></thead>
+<tbody>
+<tr><td>Variabel</td><td>$x$ dan $y$</td><td>Huruf yang mewakili nilai.</td></tr>
+<tr><td>Koefisien</td><td>$-5$ dan $2$</td><td>Angka yang mengalikan variabel.</td></tr>
+<tr><td>Konstanta</td><td>$-8$</td><td>Angka yang tidak memuat variabel.</td></tr>
+<tr><td>Suku</td><td>$-5x$, $2y$, dan $-8$</td><td>Bagian yang dipisahkan oleh tanda tambah atau kurang.</td></tr>
+</tbody>
+</table>
+
+<p>Tanda negatif merupakan bagian dari suku. Pada bentuk $-5x+2y-8$, suku pertama bernilai $-5x$, bukan hanya $5x$. Hal yang sama berlaku untuk suku terakhir, yaitu $-8$. Memperhatikan tanda sejak awal akan mengurangi kesalahan saat menjumlahkan atau mengurangkan bentuk aljabar.</p>
+
+<p>Koefisien yang tidak ditulis tetap memiliki nilai. Bentuk $x$ sebenarnya sama dengan $1x$, sedangkan $-x$ sama dengan $-1x$. Pada $y^2$, koefisiennya adalah $1$ dan pangkat variabelnya adalah $2$. Pangkat menunjukkan berapa kali variabel dikalikan dengan dirinya sendiri: $y^2=y\times y$. Jadi, $y^2$ berbeda dari $2y$. Yang pertama berarti $y$ dikalikan dengan $y$, sedangkan yang kedua berarti dua kali nilai $y$.</p>
+
+<h4>Menyederhanakan bentuk aljabar</h4>
+<p>Dalam sebuah bentuk aljabar, suku-suku yang sejenis dapat digabungkan. Suku sejenis adalah suku yang memiliki variabel dan pangkat variabel yang sama. Koefisiennya boleh berbeda, tetapi bagian variabelnya harus benar-benar cocok.</p>
+
+<p>Contohnya, $3x$ dan $5x$ merupakan suku sejenis. Keduanya sama-sama memuat $x$ berpangkat satu. Karena itu, $3x+5x=8x$. Cara memahaminya sama seperti menjumlahkan tiga benda dengan lima benda sejenis: jumlahnya menjadi delapan benda. Sebaliknya, $3x$ tidak dapat langsung digabungkan dengan $5y$ karena jenis variabelnya berbeda.</p>
+
+<p>Perhatikan bentuk berikut:</p>
+<p>$$7a+3b-2a+5-4b.$$</p>
+<p>Kelompokkan suku yang sejenis. Suku yang memuat $a$ adalah $7a$ dan $-2a$. Suku yang memuat $b$ adalah $3b$ dan $-4b$. Konstanta yang tersisa adalah $5$. Hasilnya:</p>
+<p>$$\begin{aligned}7a-2a+3b-4b+5&=5a-b+5.\end{aligned}$$</p>
+
+<p>Perlu dibedakan antara $x^2$ dan $x$. Keduanya bukan suku sejenis karena pangkat variabelnya berbeda. Jadi, $4x^2+3x-2x^2$ dapat disederhanakan menjadi $2x^2+3x$, bukan $5x^2$. Kita hanya menggabungkan bagian yang memang sejenis.</p>
+
+<p>Menyederhanakan bentuk aljabar juga sering melibatkan tanda kurung. Jika ada tanda tambah di depan kurung, isi kurung dapat ditulis kembali tanpa mengubah tanda setiap suku. Contohnya, $5x+(2x-3)=5x+2x-3=7x-3$. Jika tanda di depan kurung berupa pengurangan, tanda semua suku di dalam kurung berubah. Karena itu, $5x-(2x-3)=5x-2x+3=3x+3$.</p>
+
+<p>Kesalahan pada bagian ini biasanya terjadi karena hanya mengubah tanda suku pertama. Padahal, tanda pengurangan berlaku untuk seluruh isi kurung. Bentuk $-(a-b+c)$ harus menjadi $-a+b-c$, bukan $-a-b+c$.</p>
+
+<h4>Operasi penjumlahan dan pengurangan bentuk aljabar</h4>
+<p>Penjumlahan dan pengurangan bentuk aljabar mengikuti aturan suku sejenis. Jika suku-sukunya belum sejenis, biarkan tetap terpisah. Jangan memaksakan dua suku berbeda menjadi satu suku hanya karena keduanya memiliki angka atau huruf.</p>
+
+<p>Misalnya, sebuah persegi panjang memiliki panjang $(3x+2)$ cm dan lebar $(x+4)$ cm. Kelilingnya adalah dua kali jumlah panjang dan lebar. Kita tulis lebih dulu hubungan yang sesuai:</p>
+<p>$$K=2\big((3x+2)+(x+4)\big).$$</p>
+<p>Di dalam kurung, suku yang memuat $x$ dapat digabungkan, begitu pula konstantanya. Hasilnya $2(4x+6)$, kemudian dikalikan dua menjadi $8x+12$ cm. Menulis hubungan sebelum menghitung membuat kita tahu mengapa setiap bagian muncul.</p>
+
+<p>Pada pengurangan, berhati-hatilah ketika menghilangkan tanda kurung. Contohnya:</p>
+<p>$$\begin{aligned}(6x+5)-(2x-3)&=6x+5-2x+3\\&=4x+8.\end{aligned}$$</p>
+<p>Pengurangan terhadap $(2x-3)$ mengubah $2x$ menjadi $-2x$ dan $-3$ menjadi $+3$. Setelah itu, barulah suku sejenis digabungkan.</p>
+
+<h4>Perkalian dan pembagian bentuk aljabar</h4>
+<p>Perkalian bentuk aljabar memakai sifat distributif. Sifat ini berarti sebuah faktor di luar kurung dikalikan dengan setiap suku di dalam kurung. Sebagai contoh, $3(x+4)$ sama dengan $3x+12$. Angka $3$ mengalikan $x$ dan juga mengalikan $4$.</p>
+
+<p>Jika kedua faktor sama-sama memiliki dua suku, setiap suku pada faktor pertama harus dikalikan dengan setiap suku pada faktor kedua. Misalnya:</p>
+<p>$$\begin{aligned}(2x+3)(x-4)&=2x(x)+2x(-4)+3(x)+3(-4)\\&=2x^2-8x+3x-12\\&=2x^2-5x-12.\end{aligned}$$</p>
+<p>Hasil perkalian pertama adalah $2x^2$, sebab $2x$ dikalikan dengan $x$. Dua hasil di tengah sama-sama memuat $x$, sehingga dapat digabungkan menjadi $-5x$. Terakhir, perkalian $3$ dengan $-4$ menghasilkan $-12$.</p>
+
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 600 238" role="img" aria-label="Model luas untuk perkalian bentuk aljabar x ditambah 2 dikalikan x ditambah 3" style="display:block;width:100%;height:auto">
+<g font-family="IBM Plex Sans, sans-serif" fill="#141413" font-size="15" text-anchor="middle">
+<text x="250" y="20">x</text><text x="430" y="20">2</text>
+<text x="75" y="92">x</text><text x="75" y="184">3</text>
+</g>
+<g stroke="#8B8982" stroke-width="1.4">
+<rect x="130" y="35" width="240" height="92" fill="#E7E4DE"/>
+<rect x="370" y="35" width="120" height="92" fill="#D8D3CA"/>
+<rect x="130" y="127" width="240" height="72" fill="#D8D3CA"/>
+<rect x="370" y="127" width="120" height="72" fill="#BEB8AD"/>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" fill="#141413" font-size="17" text-anchor="middle">
+<text x="250" y="86">x²</text><text x="430" y="86">2x</text>
+<text x="250" y="170">3x</text><text x="430" y="170">6</text>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" fill="#6E6D68" font-size="12">
+<text x="130" y="222">Lebar total: x + 2</text><text x="370" y="222">Tinggi total: x + 3</text>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Luas seluruh persegi panjang adalah jumlah luas empat bagian: $x^2+2x+3x+6$. Itulah alasan $(x+2)(x+3)=x^2+5x+6$.</figcaption>
+</figure>
+
+<p>Pembagian bentuk aljabar dapat dilakukan jika pembilang dan penyebut memiliki faktor yang sama. Misalnya, $\frac{6x^2+9x}{3x}$. Kedua suku di pembilang dapat dibagi dengan $3x$, sehingga hasilnya $2x+3$, dengan syarat $x\neq0$. Syarat tersebut diperlukan karena pembagian dengan nol tidak diperbolehkan.</p>
+
+<p>Jangan mencoret bagian yang hanya tampak sama tanpa mengubah bentuk menjadi perkalian faktor. Pada pecahan $\frac{x+3}{x}$, huruf $x$ tidak bisa dicoret begitu saja karena pembilang merupakan penjumlahan, bukan hasil perkalian $x$ dengan faktor lain. Bentuk tersebut berbeda dari $\frac{x(x+3)}{x}$ yang dapat disederhanakan menjadi $x+3$, dengan syarat $x\neq0$.</p>
+
+<h4>Pemfaktoran bentuk aljabar</h4>
+<p>Pemfaktoran adalah proses menulis suatu bentuk penjumlahan atau pengurangan sebagai perkalian beberapa faktor. Proses ini merupakan kebalikan dari menguraikan perkalian dengan sifat distributif. Bentuk $3x+12$, misalnya, dapat ditulis sebagai $3(x+4)$ karena angka $3$ merupakan faktor yang dimiliki kedua suku.</p>
+
+<p>Langkah pertama yang baik adalah mencari faktor persekutuan terbesar. Pada $8x^2+12x$, kedua suku sama-sama memiliki faktor $4x$. Jika faktor tersebut dikeluarkan, hasilnya:</p>
+<p>$$8x^2+12x=4x(2x+3).$$</p>
+<p>Periksa kembali dengan mengalikan $4x$ ke dalam kurung. Hasilnya kembali menjadi $8x^2+12x$. Pemeriksaan ini memastikan bahwa pemfaktoran tidak mengubah nilai bentuk semula.</p>
+
+<p>Bentuk kuadrat sederhana seperti $x^2+5x+6$ dapat difaktorkan dengan mencari dua bilangan yang hasil kalinya $6$ dan jumlahnya $5$. Bilangan tersebut adalah $2$ dan $3$. Maka:</p>
+<p>$$x^2+5x+6=(x+2)(x+3).$$</p>
+<p>Alasannya dapat dilihat dari perkalian kembali. Hasil perkalian $(x+2)(x+3)$ adalah $x^2+3x+2x+6$, lalu dua suku tengah digabungkan menjadi $5x$. Cara ini bekerja karena koefisien $x^2$ pada bentuk tersebut adalah $1$.</p>
+
+<p>Ada pula bentuk selisih dua kuadrat. Bentuk $a^2-b^2$ dapat diuraikan menjadi $(a-b)(a+b)$. Contohnya, $x^2-25=(x-5)(x+5)$ karena $25=5^2$. Jika kedua faktor dikalikan kembali, suku tengahnya saling menghapus: $5x-5x=0$.</p>
+
+<p>Untuk bentuk kuadrat dengan koefisien awal bukan satu, prosesnya membutuhkan perhatian lebih. Contohnya $2x^2+7x+3$. Bentuk ini dapat ditulis sebagai $(2x+1)(x+3)$. Perkalian kembali menghasilkan $2x^2+6x+x+3$, sehingga suku tengahnya menjadi $7x$. Tidak semua bentuk kuadrat dapat difaktorkan menggunakan bilangan bulat. Jika pasangan faktor tidak ditemukan, rumus kuadrat dapat digunakan untuk mencari akarnya.</p>
+
+<h4>Identitas aljabar</h4>
+<p>Identitas aljabar adalah kesamaan yang berlaku untuk semua nilai variabel yang diperbolehkan. Identitas berbeda dari persamaan yang hanya benar untuk nilai tertentu. Misalnya, $x+2=7$ hanya benar ketika $x=5$, sedangkan $(x+2)^2=x^2+4x+4$ benar untuk setiap nilai $x$.</p>
+
+<p>Beberapa identitas yang sering digunakan adalah:</p>
+<table>
+<thead><tr><th>Bentuk perkalian</th><th>Hasil penguraian</th></tr></thead>
+<tbody>
+<tr><td>$(a+b)^2$</td><td>$a^2+2ab+b^2$</td></tr>
+<tr><td>$(a-b)^2$</td><td>$a^2-2ab+b^2$</td></tr>
+<tr><td>$(a+b)(a-b)$</td><td>$a^2-b^2$</td></tr>
+</tbody>
+</table>
+
+<p>Identitas kuadrat jumlah berasal dari perkalian dua bentuk yang sama: $(a+b)(a+b)$. Setiap suku pada kurung pertama dikalikan dengan setiap suku pada kurung kedua. Hasilnya $a^2+ab+ab+b^2$. Dua suku tengah sama-sama bernilai $ab$, sehingga menjadi $2ab$.</p>
+
+<p>Bagian tengah ini penting. Bentuk $(a+b)^2$ bukan $a^2+b^2$. Sebagai contoh, jika $a=2$ dan $b=3$, maka $(2+3)^2=25$, sedangkan $2^2+3^2=13$. Nilainya jelas berbeda karena dua hasil perkalian silang, yaitu $ab$ dan $ab$, tidak boleh dihilangkan.</p>
+
+<p>Identitas dapat mempercepat perhitungan. Untuk mencari $49^2$, kita dapat menulis $49=50-1$. Maka $49^2=(50-1)^2=50^2-2(50)(1)+1^2=2.401$. Cara ini memanfaatkan angka yang lebih mudah dihitung, tetapi hasilnya tetap tepat.</p>
+
+<h4>Persamaan linear satu variabel</h4>
+<p>Persamaan menyatakan bahwa dua bentuk memiliki nilai yang sama. Tanda sama dengan bukan perintah untuk langsung menghitung dari kiri ke kanan, melainkan tanda bahwa nilai di kedua sisi harus seimbang. Menyelesaikan persamaan berarti mencari nilai variabel yang membuat kesamaan itu benar.</p>
+
+<p>Pada persamaan linear satu variabel, variabel berpangkat satu dan hanya ada satu nilai yang belum diketahui. Contohnya $3x+5=20$. Kita ingin mengetahui nilai $x$ yang membuat ruas kiri sama dengan $20$. Kurangi kedua ruas dengan $5$, sehingga $3x=15$. Setelah itu, bagi kedua ruas dengan $3$. Hasilnya $x=5$.</p>
+
+<p>Mengapa operasi harus dilakukan pada kedua ruas? Karena persamaan menyatakan dua nilai yang sama. Jika satu ruas dikurangi lima, ruas lainnya juga harus dikurangi lima agar kesamaannya tetap terjaga. Prinsip ini sama seperti timbangan seimbang: perubahan pada satu sisi harus diimbangi dengan perubahan yang sama pada sisi lain.</p>
+
+<p>Contoh dengan tanda kurung:</p>
+<p>$$3(2x-1)=2x+13.$$</p>
+<p>Kalikan $3$ ke setiap suku di dalam kurung, sehingga $6x-3=2x+13$. Kurangi kedua ruas dengan $2x$. Kita memperoleh $4x-3=13$. Tambahkan $3$ pada kedua ruas sehingga $4x=16$. Terakhir, bagi dengan $4$ dan diperoleh $x=4$.</p>
+
+<p>Nilai tersebut sebaiknya diperiksa dengan menggantinya ke persamaan awal. Ruas kiri menjadi $3(2(4)-1)=3(7)=21$. Ruas kanan menjadi $2(4)+13=21$. Kedua ruas sama, berarti $x=4$ benar.</p>
+
+<p>Persamaan juga dapat memuat pecahan. Misalnya, $\frac{x}{3}+2=5$. Kurangi kedua ruas dengan $2$ sehingga $\frac{x}{3}=3$. Kalikan kedua ruas dengan $3$ dan diperoleh $x=9$. Cara lain adalah mengalikan seluruh persamaan dengan penyebut yang sama sejak awal. Tujuannya untuk menghilangkan pecahan agar perhitungan lebih ringkas.</p>
+
+<p>Ada persamaan yang tidak memiliki satu jawaban saja. Bentuk $2x+4=2x+4$ benar untuk setiap nilai $x$, sehingga semua bilangan real menjadi penyelesaiannya. Sebaliknya, $2x+4=2x+7$ tidak mungkin benar karena setelah kedua ruas dikurangi $2x$, kita memperoleh $4=7$. Tidak ada nilai $x$ yang dapat membuat pernyataan tersebut benar.</p>
+
+<h4>Sistem persamaan linear dua variabel</h4>
+<p>Sistem persamaan linear dua variabel (SPLDV) terdiri dari dua persamaan yang memuat dua variabel, biasanya $x$ dan $y$. Penyelesaiannya adalah pasangan nilai $(x,y)$ yang memenuhi kedua persamaan sekaligus. Satu persamaan saja biasanya belum cukup untuk menentukan dua nilai yang belum diketahui.</p>
+
+<p>Misalnya, sebuah soal menghasilkan hubungan berikut:</p>
+<p>$$\begin{aligned}2x+y&=11\\x-y&=1.\end{aligned}$$</p>
+<p>Dari persamaan kedua, kita tahu bahwa $x-y=1$. Jika kedua persamaan dijumlahkan, suku $+y$ dan $-y$ saling menghapus. Hasilnya $3x=12$, sehingga $x=4$. Masukkan nilai itu ke persamaan kedua: $4-y=1$, maka $y=3$.</p>
+<p>Pasangan $(4,3)$ memenuhi persamaan pertama karena $2(4)+3=11$. Pasangan itu juga memenuhi persamaan kedua karena $4-3=1$. Kedua pemeriksaan diperlukan; nilai yang hanya memenuhi salah satu persamaan belum menjadi penyelesaian sistem.</p>
+
+<p>Ada dua cara yang sering digunakan untuk menyelesaikan SPLDV. <strong>Substitusi</strong> berarti mengganti salah satu variabel dengan bentuk yang setara dari persamaan lain. <strong>Eliminasi</strong> berarti menggabungkan persamaan agar salah satu variabel hilang. Keduanya berangkat dari sifat bahwa persamaan dapat diubah tanpa menghilangkan pasangan penyelesaiannya.</p>
+
+<p>Pada metode substitusi, jika dari satu persamaan diperoleh $y=x-1$, bentuk tersebut dapat dimasukkan ke persamaan lain. Pada metode eliminasi, kita dapat menjumlahkan atau mengurangkan kedua persamaan setelah koefisien salah satu variabel dibuat sama atau berlawanan. Pilih cara yang membuat angka lebih sederhana. Tidak ada keharusan memakai satu metode untuk semua soal.</p>
+
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 600 300" role="img" aria-label="Grafik dua garis yang berpotongan pada titik empat koma tiga sebagai penyelesaian sistem persamaan linear dua variabel" style="display:block;width:100%;height:auto">
+<g stroke="#E7E3DC" stroke-width="1">
+<path d="M70 30V250 M140 30V250 M210 30V250 M280 30V250 M350 30V250 M420 30V250 M490 30V250"/>
+<path d="M70 30H490 M70 85H490 M70 140H490 M70 195H490 M70 250H490"/>
+</g>
+<g stroke="#8B8982" stroke-width="1.6">
+<path d="M70 250H510 M70 265V20"/>
+</g>
+<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
+<text x="70" y="268">0</text><text x="140" y="268">1</text><text x="210" y="268">2</text><text x="280" y="268">3</text><text x="350" y="268">4</text><text x="420" y="268">5</text><text x="490" y="268">6</text>
+<text x="55" y="254">0</text><text x="55" y="199">1</text><text x="55" y="144">2</text><text x="55" y="89">3</text><text x="55" y="34">4</text>
+<text x="520" y="254">x</text><text x="78" y="18">y</text>
+</g>
+<path d="M70 30 L350 85 L490 112.5" fill="none" stroke="#141413" stroke-width="2.5"/>
+<path d="M70 195 L350 85 L490 30" fill="none" stroke="#77756F" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="350" cy="85" r="5.5" fill="#141413"/>
+<path d="M350 85 L385 52" stroke="#141413" stroke-width="1.2"/>
+<text x="390" y="48" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">(4, 3)</text>
+<text x="180" y="59" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">Garis 1</text>
+<text x="180" y="224" fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="12">Garis 2</text>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Titik potong kedua garis menunjukkan pasangan nilai yang memenuhi kedua persamaan. Pada contoh ini, titik tersebut adalah $(4,3)$.</figcaption>
+</figure>
+
+<h4>Sistem persamaan linear tiga variabel</h4>
+<p>Sistem persamaan linear tiga variabel (SPLTV) memuat tiga variabel, misalnya $x$, $y$, dan $z$, yang dihubungkan oleh beberapa persamaan. Dalam bentuk soal cerita, ketiga variabel dapat mewakili tiga jenis barang, tiga harga, atau tiga jumlah yang belum diketahui. Kita mencari nilai yang memenuhi semua persamaan secara bersamaan.</p>
+
+<p>Perhatikan sistem berikut:</p>
+<p>$$\begin{aligned}x+y+z&=6\\x-y+z&=2\\x+y-z&=4.\end{aligned}$$</p>
+<p>Kurangkan persamaan kedua dari persamaan pertama. Suku $x$ dan $z$ hilang, tersisa $2y=4$, sehingga $y=2$. Selanjutnya, kurangkan persamaan ketiga dari persamaan pertama. Kita memperoleh $2z=2$, jadi $z=1$. Masukkan kedua nilai itu ke persamaan pertama: $x+2+1=6$, maka $x=3$.</p>
+<p>Hasilnya adalah $(x,y,z)=(3,2,1)$. Periksa ke tiga persamaan: $3+2+1=6$, $3-2+1=2$, dan $3+2-1=4$. Semua benar. Pada soal yang angkanya lebih rumit, kita dapat mengeliminasi satu variabel terlebih dahulu, lalu menyelesaikan sistem dua variabel yang tersisa.</p>
+
+<h4>Pertidaksamaan linear</h4>
+<p>Pertidaksamaan membandingkan dua nilai dengan tanda $&lt;$, $&gt;$, $\le$, atau $\ge$. Tanda $&lt;$ berarti lebih kecil, sedangkan $&gt;$ berarti lebih besar. Tanda $\le$ dan $\ge$ juga memasukkan nilai yang sama dengan batasnya. Karena itu, pertidaksamaan biasanya memiliki lebih dari satu penyelesaian.</p>
+
+<p>Contohnya, $x+3&gt;7$. Kurangi kedua ruas dengan $3$, sehingga $x&gt;4$. Artinya, setiap bilangan yang lebih besar dari empat memenuhi pertidaksamaan tersebut. Nilai $5$, $6$, atau $10$ benar, sedangkan $4$ tidak termasuk karena tandanya meminta nilai yang lebih besar, bukan sama dengan empat.</p>
+
+<p>Aturan paling penting muncul ketika kedua ruas dikalikan atau dibagi dengan bilangan negatif. Arah tanda pertidaksamaan harus dibalik. Misalnya, $-2x\le4$. Jika kedua ruas dibagi dengan $-2$, tandanya berubah menjadi $x\ge-2$. Perubahan arah ini bukan aturan yang harus dihafal tanpa alasan. Mengalikan atau membagi bilangan negatif membalik urutan pada garis bilangan: $2$ lebih besar daripada $1$, tetapi $-2$ lebih kecil daripada $-1$.</p>
+
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 600 118" role="img" aria-label="Garis bilangan untuk x lebih besar atau sama dengan minus dua, titik penuh pada minus dua dan arah ke kanan" style="display:block;width:100%;height:auto">
+<line x1="55" y1="48" x2="545" y2="48" stroke="#8B8982" stroke-width="2"/>
+<path d="M545 48 l-11 -6 v12 z" fill="#8B8982"/>
+<g stroke="#8B8982" stroke-width="1.4">
+<path d="M80 39v18 M150 39v18 M220 34v28 M290 39v18 M360 39v18 M430 39v18 M500 39v18"/>
+</g>
+<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">
+<text x="80" y="80">−5</text><text x="150" y="80">−4</text><text x="220" y="80">−3</text><text x="290" y="80">−2</text><text x="360" y="80">−1</text><text x="430" y="80">0</text><text x="500" y="80">1</text>
+</g>
+<path d="M290 48H530" stroke="#141413" stroke-width="4" stroke-linecap="round"/>
+<circle cx="290" cy="48" r="7" fill="#141413"/>
+<text x="300" y="18" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">x ≥ −2</text>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Titik penuh berarti nilai batas ikut menjadi penyelesaian. Garis ke kanan menunjukkan semua nilai yang lebih besar daripada −2.</figcaption>
+</figure>
+
+<p>Pada pertidaksamaan yang memuat dua variabel, seperti $2x+y\le10$, penyelesaian ditunjukkan oleh suatu daerah pada bidang koordinat. Garis $2x+y=10$ menjadi batasnya. Daerah di salah satu sisi garis memenuhi pertidaksamaan, sedangkan daerah di sisi lain tidak. Jika tandanya $\le$ atau $\ge$, garis batas ikut dihitung. Jika tandanya $&lt;$ atau $&gt;$, garis batas tidak termasuk.</p>
+
+<p>Program linear menggunakan beberapa pertidaksamaan untuk membatasi pilihan yang mungkin. Misalnya, jumlah dua jenis barang tidak boleh melebihi kapasitas tertentu, dan jumlah tiap barang tidak mungkin negatif. Semua batas tersebut membentuk daerah penyelesaian. Jika soal meminta nilai maksimum atau minimum, nilai yang dicari diperiksa pada titik-titik sudut daerah tersebut. Cara ini membantu menentukan pilihan terbaik tanpa mencoba setiap kemungkinan satu per satu.</p>
+
+<h4>Persamaan kuadrat</h4>
+<p>Persamaan kuadrat adalah persamaan yang memuat variabel berpangkat tertinggi dua. Bentuk umumnya:</p>
+<p>$$ax^2+bx+c=0,\qquad a\neq0.$$</p>
+<p>Huruf $a$, $b$, dan $c$ adalah koefisien atau konstanta yang nilainya tetap dalam satu persamaan. Koefisien $a$ tidak boleh nol. Jika $a=0$, suku $x^2$ hilang dan persamaan tersebut bukan lagi persamaan kuadrat.</p>
+
+<p>Persamaan kuadrat dapat memiliki dua akar berbeda, satu akar kembar, atau tidak memiliki akar real. Akar adalah nilai variabel yang membuat persamaan bernilai nol. Salah satu cara mencarinya adalah pemfaktoran. Ambil contoh:</p>
+<p>$$x^2-5x+6=0.$$</p>
+<p>Kita cari dua bilangan yang hasil kalinya $6$ dan jumlahnya $-5$. Bilangan tersebut adalah $-2$ dan $-3$. Maka persamaan dapat ditulis menjadi $(x-2)(x-3)=0$. Hasil kali dua faktor akan bernilai nol jika salah satu faktornya nol. Karena itu, $x-2=0$ atau $x-3=0$. Akar-akarnya adalah $x=2$ dan $x=3$.</p>
+
+<p>Jika pemfaktoran tidak mudah ditemukan, gunakan rumus kuadrat:</p>
+<p>$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$</p>
+<p>Rumus ini dapat digunakan untuk semua persamaan kuadrat dengan $a\neq0$. Tanda $\pm$ berarti ada dua kemungkinan perhitungan: satu menggunakan penjumlahan, satu lagi menggunakan pengurangan.</p>
+
+<p>Misalnya, $2x^2-3x-2=0$. Koefisiennya adalah $a=2$, $b=-3$, dan $c=-2$. Masukkan ke rumus:</p>
+<p>$$\begin{aligned}x&=\frac{-(-3)\pm\sqrt{(-3)^2-4(2)(-2)}}{2(2)}\\&=\frac{3\pm\sqrt{9+16}}{4}\\&=\frac{3\pm5}{4}.\end{aligned}$$</p>
+<p>Dengan tanda tambah diperoleh $x=2$. Dengan tanda kurang diperoleh $x=-\frac{1}{2}$. Kedua nilai tersebut merupakan akar persamaan. Substitusi ke persamaan awal dapat digunakan untuk memeriksa kebenarannya.</p>
+
+<h4>Diskriminan persamaan kuadrat</h4>
+<p>Bagian $b^2-4ac$ di dalam akar rumus kuadrat disebut <strong>diskriminan</strong>, biasanya ditulis $D$. Jadi, $D=b^2-4ac$. Nilai diskriminan memberi tahu jenis akar persamaan sebelum kita menghitung akar satu per satu.</p>
+
+<table>
+<thead><tr><th>Nilai diskriminan</th><th>Keadaan akar real</th><th>Artinya pada grafik</th></tr></thead>
+<tbody>
+<tr><td>$D&gt;0$</td><td>Dua akar real berbeda.</td><td>Grafik memotong sumbu $x$ di dua titik.</td></tr>
+<tr><td>$D=0$</td><td>Satu akar real kembar.</td><td>Grafik menyentuh sumbu $x$ di satu titik.</td></tr>
+<tr><td>$D&lt;0$</td><td>Tidak ada akar real.</td><td>Grafik tidak memotong sumbu $x$.</td></tr>
+</tbody>
+</table>
+
+<p>Hubungan tersebut muncul dari rumus kuadrat. Jika $D$ positif, akar dari $D$ merupakan bilangan real positif sehingga rumus menghasilkan dua nilai yang berbeda. Jika $D$ nol, bagian akar hilang dan kedua hasil menyatu menjadi satu nilai. Jika $D$ negatif, akar kuadratnya bukan bilangan real, sehingga persamaan tidak memiliki akar real.</p>
+
+<p>Contoh: pada $x^2-5x+6=0$, nilai $a=1$, $b=-5$, dan $c=6$. Diskriminannya adalah $D=(-5)^2-4(1)(6)=25-24=1$. Karena hasilnya positif, persamaan memiliki dua akar real berbeda. Kita sebelumnya menemukan kedua akar tersebut, yaitu $2$ dan $3$.</p>
+
+<h4>Hubungan akar dan koefisien</h4>
+<p>Akar persamaan kuadrat juga memiliki hubungan langsung dengan koefisiennya. Jika akar-akar persamaan $ax^2+bx+c=0$ adalah $x_1$ dan $x_2$, maka:</p>
+<p>$$x_1+x_2=-\frac{b}{a},\qquad x_1x_2=\frac{c}{a}.$$</p>
+<p>Hubungan ini berguna ketika soal menanyakan jumlah atau hasil kali akar tanpa meminta kita menyelesaikan persamaan secara lengkap. Tanda negatif pada jumlah akar perlu diperhatikan. Jumlah akar bukan $\frac{b}{a}$, melainkan $-\frac{b}{a}$.</p>
+
+<p>Pada persamaan $x^2-5x+6=0$, koefisiennya $a=1$, $b=-5$, dan $c=6$. Jumlah akar adalah $-(-5)/1=5$, sedangkan hasil kali akar adalah $6/1=6$. Akar yang sudah ditemukan, yaitu $2$ dan $3$, memang memiliki jumlah lima dan hasil kali enam.</p>
+
+<p>Hubungan ini juga dapat digunakan untuk menyusun persamaan baru. Jika jumlah dua akar adalah $7$ dan hasil kalinya $10$, persamaan kuadrat dengan koefisien $a=1$ dapat ditulis sebagai $x^2-7x+10=0$. Bentuk ini berasal dari $(x-x_1)(x-x_2)$, lalu hasil perkaliannya disederhanakan.</p>
+
+<h4>Fungsi dan cara membacanya</h4>
+<p>Fungsi adalah aturan yang memasangkan setiap nilai masukan dengan tepat satu nilai keluaran. Masukan biasanya ditulis sebagai $x$, sedangkan keluarannya ditulis sebagai $f(x)$. Notasi $f(x)$ dibaca “f dari x”. Notasi ini bukan berarti $f$ dikalikan $x$; ia menunjukkan nilai keluaran fungsi ketika masukannya adalah $x$.</p>
+
+<p>Misalnya, $f(x)=2x+3$. Aturannya adalah mengalikan masukan dengan dua, lalu menambahkan tiga. Jika masukannya $4$, maka $f(4)=2(4)+3=11$. Jika masukannya $0$, hasilnya $f(0)=3$. Satu aturan yang sama dapat digunakan untuk banyak nilai masukan.</p>
+
+<p>Dalam pembahasan fungsi, ada tiga istilah yang sering muncul. <strong>Domain</strong> adalah kumpulan nilai yang boleh menjadi masukan. <strong>Kodomain</strong> adalah kumpulan nilai keluaran yang ditetapkan sebagai tujuan. <strong>Range</strong> adalah nilai keluaran yang benar-benar dihasilkan dari masukan pada domain tersebut. Ketiganya tidak selalu sama.</p>
+
+<p>Fungsi $f(x)=x^2$ dengan domain bilangan real menghasilkan keluaran yang tidak pernah negatif. Masukan $2$ menghasilkan $4$, begitu juga masukan $-2$. Nilai keluaran yang mungkin adalah nol dan semua bilangan positif. Inilah range fungsi tersebut jika domainnya semua bilangan real.</p>
+
+<p>Syarat utama sebuah hubungan disebut fungsi adalah satu masukan tidak boleh memiliki dua keluaran berbeda. Dua masukan yang berbeda boleh saja menghasilkan keluaran yang sama. Contoh tadi menunjukkan bahwa $2$ dan $-2$ sama-sama menghasilkan $4$. Hal itu tidak membuatnya gagal menjadi fungsi.</p>
+
+<h4>Fungsi linear dan grafik garis</h4>
+<p>Fungsi linear memiliki bentuk umum $f(x)=mx+c$ atau $y=mx+c$. Grafiknya berupa garis lurus. Koefisien $m$ menunjukkan kemiringan garis, sedangkan $c$ menunjukkan titik potong garis dengan sumbu $y$. Jika $m$ positif, garis naik dari kiri ke kanan. Jika $m$ negatif, garis turun. Jika $m=0$, keluarannya tetap dan grafiknya mendatar.</p>
+
+<p>Misalnya, $f(x)=2x+1$. Ketika $x=0$, diperoleh $y=1$, sehingga garis memotong sumbu $y$ di titik $(0,1)$. Setiap kali $x$ bertambah satu, nilai $y$ bertambah dua. Karena itu, titik-titik seperti $(1,3)$, $(2,5)$, dan $(3,7)$ berada pada garis yang sama.</p>
+
+<p>Kemiringan garis dapat dihitung dari dua titik. Jika titiknya $(x_1,y_1)$ dan $(x_2,y_2)$, kemiringan adalah perubahan nilai $y$ dibagi perubahan nilai $x$:</p>
+<p>$$m=\frac{y_2-y_1}{x_2-x_1},\qquad x_2\neq x_1.$$</p>
+<p>Jika diketahui titik $(1,3)$ dan $(3,7)$, kemiringannya adalah $\frac{7-3}{3-1}=\frac{4}{2}=2$. Setelah nilai kemiringan diketahui, masukkan salah satu titik untuk mencari konstanta. Dari $3=2(1)+c$, diperoleh $c=1$. Maka persamaan garisnya adalah $y=2x+1$.</p>
+
+<h4>Fungsi kuadrat dan bentuk grafiknya</h4>
+<p>Fungsi kuadrat memiliki bentuk umum $f(x)=ax^2+bx+c$ dengan $a\neq0$. Grafik fungsi kuadrat berbentuk parabola, yaitu kurva yang terbuka ke atas atau ke bawah. Jika $a$ positif, parabola terbuka ke atas. Jika $a$ negatif, parabola terbuka ke bawah.</p>
+
+<p>Contohnya, $f(x)=x^2-4x+3$. Untuk mengetahui titik potong dengan sumbu $x$, cari nilai $x$ yang membuat $f(x)=0$. Bentuk tersebut dapat difaktorkan menjadi $(x-1)(x-3)=0$, sehingga titik potongnya berada pada $x=1$ dan $x=3$. Pada sumbu koordinat, titiknya adalah $(1,0)$ dan $(3,0)$.</p>
+
+<p>Parabola memiliki satu titik puncak. Pada contoh ini, bentuk fungsi dapat diubah menjadi:</p>
+<p>$$x^2-4x+3=(x-2)^2-1.$$</p>
+<p>Dari bentuk tersebut terlihat bahwa titik puncaknya adalah $(2,-1)$. Karena koefisien $x^2$ positif, titik ini merupakan nilai paling rendah pada grafik. Sumbu simetrinya adalah garis $x=2$, yaitu garis yang membagi parabola menjadi dua bagian yang saling mencerminkan.</p>
+
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 600 320" role="img" aria-label="Grafik fungsi kuadrat y sama dengan x kuadrat dikurangi empat x ditambah tiga, dengan akar satu dan tiga serta titik puncak dua koma minus satu" style="display:block;width:100%;height:auto">
+<g stroke="#E7E3DC" stroke-width="1">
+<path d="M80 30V275 M150 30V275 M220 30V275 M290 30V275 M360 30V275 M430 30V275 M500 30V275"/>
+<path d="M80 45H520 M80 90H520 M80 135H520 M80 180H520 M80 225H520 M80 270H520"/>
+</g>
+<g stroke="#8B8982" stroke-width="1.5">
+<path d="M65 180H535 M290 285V22"/>
+</g>
+<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
+<text x="150" y="197">−2</text><text x="220" y="197">−1</text><text x="290" y="197">0</text><text x="360" y="197">1</text><text x="430" y="197">2</text><text x="500" y="197">3</text>
+<text x="50" y="184">0</text><text x="50" y="139">1</text><text x="50" y="94">2</text><text x="50" y="49">3</text><text x="50" y="229">−1</text>
+<text x="545" y="184">x</text><text x="300" y="20">y</text>
+</g>
+<path d="M220 45 Q325 300 430 225 Q500 150 500 45" fill="none" stroke="#141413" stroke-width="2.7" opacity="0"/>
+<path d="M150 45 Q220 180 290 225 Q360 270 430 225 Q500 180 535 135" fill="none" stroke="#141413" stroke-width="2.7"/>
+<circle cx="360" cy="180" r="5" fill="#141413"/><circle cx="500" cy="180" r="5" fill="#141413"/>
+<circle cx="430" cy="225" r="5.5" fill="#141413"/>
+<text x="365" y="166" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(1, 0)</text>
+<text x="465" y="166" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(3, 0)</text>
+<text x="440" y="244" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(2, −1)</text>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Grafik menunjukkan dua akar pada $x=1$ dan $x=3$, serta titik puncak pada $(2,-1)$. Sumbu simetrinya berada di tengah kedua akar.</figcaption>
+</figure>
+
+<p>Grafik membantu melihat hubungan antara akar dan bentuk parabola. Akar adalah titik ketika grafik bertemu sumbu $x$. Titik puncak menunjukkan nilai maksimum atau minimum fungsi. Sumbu simetri melewati titik puncak dan membagi grafik menjadi dua bagian yang sama bentuknya.</p>
+
+<h4>Fungsi komposisi</h4>
+<p>Komposisi fungsi berarti menggunakan hasil dari satu fungsi sebagai masukan untuk fungsi lain. Jika ada dua fungsi $f$ dan $g$, komposisi $f(g(x))$ dibaca “f dari g dari x”. Kerjakan fungsi yang berada di bagian dalam terlebih dahulu, baru masukkan hasilnya ke fungsi luar.</p>
+
+<p>Misalnya, $f(x)=2x+1$ dan $g(x)=x^2$. Untuk mencari $f(g(3))$, hitung lebih dulu $g(3)=3^2=9$. Setelah itu, masukkan sembilan ke fungsi $f$: $f(9)=2(9)+1=19$. Jadi, $f(g(3))=19$.</p>
+
+<p>Urutannya berpengaruh. Jika yang diminta adalah $g(f(3))$, hitung $f(3)$ terlebih dahulu. Hasilnya $7$, kemudian masukkan ke $g$: $g(7)=49$. Hasil $f(g(3))$ dan $g(f(3))$ tidak harus sama. Itulah sebabnya urutan penulisan komposisi tidak boleh ditukar.</p>
+
+<h4>Fungsi invers</h4>
+<p>Fungsi invers adalah aturan yang mengembalikan keluaran menjadi masukan semula. Jika fungsi awal mengubah suatu bilangan melalui langkah tertentu, fungsi invers melakukan langkah yang membalik proses tersebut. Notasinya adalah $f^{-1}(x)$, bukan $\frac{1}{f(x)}$. Pangkat $-1$ pada notasi ini menunjukkan invers fungsi, bukan kebalikan pecahan dari nilai fungsi.</p>
+
+<p>Ambil fungsi $f(x)=2x+3$. Fungsi ini mengalikan masukan dengan dua lalu menambahkan tiga. Untuk membaliknya, kurangi hasil dengan tiga terlebih dahulu, kemudian bagi dua. Maka inversnya adalah $f^{-1}(x)=\frac{x-3}{2}$.</p>
+
+<p>Langkah aljabarnya dapat ditulis dengan mengganti $f(x)$ menjadi $y$: $y=2x+3$. Tukar posisi $x$ dan $y$, sehingga $x=2y+3$. Kurangi kedua ruas dengan tiga, lalu bagi dengan dua. Hasilnya $y=\frac{x-3}{2}$. Itulah bentuk fungsi invers.</p>
+
+<p>Tidak semua fungsi memiliki invers yang juga berupa fungsi pada seluruh domain awalnya. Fungsi kuadrat $f(x)=x^2$ memberi keluaran yang sama untuk masukan $2$ dan $-2$. Jika keluaran $4$ dikembalikan, kita tidak dapat menentukan apakah masukannya semula $2$ atau $-2$. Agar memiliki invers fungsi, domain dapat dibatasi, misalnya hanya pada $x\ge0$. Dengan batas tersebut, setiap keluaran memiliki satu masukan.</p>
+
+<h4>Pola bilangan dan barisan</h4>
+<p>Pola bilangan adalah susunan bilangan yang mengikuti aturan tertentu. Barisan adalah daftar bilangan yang urutannya diperhatikan. Setiap bilangan pada barisan disebut suku. Contohnya, $2,5,8,11,14,\ldots$ merupakan barisan dengan pola bertambah tiga setiap langkah.</p>
+
+<p>Untuk memahami pola, jangan hanya melihat dua suku pertama. Periksa hubungan beberapa suku berikutnya. Selisih yang sama menunjukkan kemungkinan barisan aritmetika. Perbandingan atau rasio yang sama menunjukkan kemungkinan barisan geometri. Ada juga pola yang bertambah dengan selisih berubah, seperti $1,4,9,16,\ldots$, yaitu bilangan kuadrat.</p>
+
+<p>Pola kuadrat tersebut dapat ditulis sebagai $U_n=n^2$. Huruf $U_n$ menyatakan suku ke-$n$. Suku pertama diperoleh dengan memasukkan $n=1$, suku kedua dengan $n=2$, dan seterusnya. Notasi ini berguna ketika soal menanyakan suku yang letaknya jauh tanpa harus menuliskan seluruh suku sebelumnya.</p>
+
+<h4>Barisan aritmetika</h4>
+<p>Barisan aritmetika adalah barisan yang selisih antara dua suku berurutan selalu sama. Selisih tetap tersebut disebut beda dan biasanya ditulis $d$. Pada barisan $4,7,10,13,\ldots$, bedanya adalah $3$ karena setiap suku bertambah tiga dari suku sebelumnya.</p>
+
+<p>Rumus suku ke-$n$ adalah:</p>
+<p>$$U_n=a+(n-1)d.$$</p>
+<p>Huruf $a$ menyatakan suku pertama, $d$ adalah beda, dan $n$ menunjukkan posisi suku yang dicari. Mengapa menggunakan $n-1$? Dari suku pertama ke suku kedua hanya ada satu kali penambahan beda. Dari suku pertama ke suku kedelapan ada tujuh kali penambahan. Jadi, jumlah penambahan yang dilakukan selalu satu lebih sedikit daripada nomor suku.</p>
+
+<p>Pada barisan $4,7,10,13,\ldots$, suku pertama $a=4$ dan beda $d=3$. Suku kedelapan adalah:</p>
+<p>$$U_8=4+(8-1)(3)=4+21=25.$$</p>
+<p>Rumus ini lebih singkat daripada menuliskan delapan suku satu per satu, tetapi tetap berasal dari pola pertambahannya.</p>
+
+<h4>Deret aritmetika</h4>
+<p>Deret adalah hasil penjumlahan suku-suku suatu barisan. Barisan $4,7,10,13$ menyatakan urutan bilangan. Deretnya adalah $4+7+10+13$. Perbedaan istilah ini penting karena rumus mencari suku tidak sama dengan rumus mencari jumlah beberapa suku.</p>
+
+<p>Jumlah $n$ suku pertama barisan aritmetika dapat dihitung dengan:</p>
+<p>$$S_n=\frac{n}{2}(a+U_n).$$</p>
+<p>Rumus ini memasangkan suku pertama dengan suku terakhir, suku kedua dengan suku sebelum terakhir, dan seterusnya. Setiap pasangan memiliki jumlah yang sama. Jumlah seluruh pasangan kemudian dikalikan dengan banyak pasangan.</p>
+
+<p>Untuk barisan $4,7,10,13,16,19,22,25$, jumlah delapan suku pertama adalah:</p>
+<p>$$S_8=\frac{8}{2}(4+25)=4(29)=116.$$</p>
+<p>Hasil ini sama dengan penjumlahan delapan suku tersebut satu per satu. Rumus hanya mengatur perhitungan agar lebih ringkas.</p>
+
+<h4>Barisan geometri</h4>
+<p>Barisan geometri adalah barisan yang perbandingan antara dua suku berurutan selalu sama. Perbandingan tetap ini disebut rasio dan biasanya ditulis $r$. Contohnya, $3,6,12,24,\ldots$ memiliki rasio $2$, karena setiap suku diperoleh dengan mengalikan suku sebelumnya dengan dua.</p>
+
+<p>Rumus suku ke-$n$ barisan geometri adalah:</p>
+<p>$$U_n=ar^{n-1}.$$</p>
+<p>Huruf $a$ menunjukkan suku pertama, sedangkan $r$ adalah rasio. Pangkat $n-1$ digunakan karena dari suku pertama ke suku kedua hanya perlu satu kali perkalian dengan rasio.</p>
+
+<p>Untuk barisan $3,6,12,24,\ldots$, suku pertama $a=3$ dan rasionya $r=2$. Suku keenam adalah $U_6=3(2^{5})=96$. Kita tidak perlu menghitung dan menulis semua suku jika posisi yang diminta cukup jauh.</p>
+
+<h4>Deret geometri</h4>
+<p>Deret geometri adalah penjumlahan suku-suku barisan geometri. Jumlah $n$ suku pertama, untuk $r\neq1$, dapat dihitung dengan:</p>
+<p>$$S_n=a\frac{r^n-1}{r-1}.$$</p>
+<p>Rumus lain yang bernilai sama adalah $S_n=a\frac{1-r^n}{1-r}$. Pilih bentuk yang paling mudah digunakan sesuai tanda rasionya. Jika $r=1$, setiap suku bernilai sama dengan $a$, sehingga jumlahnya cukup $S_n=na$.</p>
+
+<p>Pada barisan $3,6,12,24,48,96$, suku pertama $a=3$ dan rasio $r=2$. Jumlah enam suku pertama adalah:</p>
+<p>$$S_6=3\frac{2^6-1}{2-1}=3(63)=189.$$</p>
+<p>Hasilnya sama dengan $3+6+12+24+48+96=189$. Pemeriksaan dengan penjumlahan langsung dapat membantu ketika baru pertama kali menggunakan rumus deret.</p>
+
+<h4>Mengubah soal cerita menjadi bentuk aljabar</h4>
+<p>Soal cerita sering memberikan hubungan dalam bentuk kalimat, bukan persamaan. Tugas kita adalah menerjemahkan informasi tersebut menjadi hubungan matematika. Mulailah dengan menentukan apa yang belum diketahui, beri nama pada nilai tersebut, lalu tulis hubungan antarbesaran berdasarkan cerita.</p>
+
+<p>Contohnya, harga dua pensil dan satu buku adalah Rp11.000. Harga satu pensil dan satu buku lainnya adalah Rp8.000, dengan jenis buku yang sama. Misalkan harga pensil adalah $p$ dan harga buku adalah $b$. Informasi pertama menjadi $2p+b=11.000$. Informasi kedua menjadi $p+b=8.000$. Kurangkan persamaan kedua dari yang pertama, sehingga diperoleh $p=3.000$. Masukkan kembali ke persamaan kedua: $3.000+b=8.000$, jadi $b=5.000$.</p>
+
+<p>Dalam soal seperti ini, penamaan variabel harus jelas. Jika $p$ dipakai untuk harga pensil, jangan tiba-tiba mengartikannya sebagai jumlah pensil di tengah penyelesaian. Periksa juga satuannya. Jika variabel menyatakan harga dalam rupiah, hasil akhirnya pun harus berupa harga dalam rupiah.</p>
+
+<p>Beberapa kata dalam soal memberi petunjuk hubungan, tetapi tidak selalu berarti operasi tertentu. Kata “selisih” biasanya mengarah pada pengurangan, “jumlah” dapat merujuk pada penjumlahan, dan “dua kali” menunjukkan perkalian dengan dua. Meski demikian, susunan kalimat tetap perlu dibaca utuh. “Lima kurang dari suatu bilangan” berarti $x-5$, sedangkan “suatu bilangan kurang dari lima” berarti $5-x$.</p>
+
+<h4>Kesalahan yang sering terjadi dalam aljabar</h4>
+<p>Banyak kesalahan aljabar bukan berasal dari perhitungan panjang, melainkan dari perubahan bentuk yang kurang teliti. Beberapa hal berikut perlu diperiksa saat mengerjakan soal.</p>
+<ul>
+<li><strong>Menggabungkan suku yang tidak sejenis.</strong> Bentuk $3x+2y$ tidak dapat diubah menjadi $5xy$ atau $5x$. Variabelnya berbeda, sehingga kedua suku tetap ditulis terpisah.</li>
+<li><strong>Melupakan satu suku ketika membuka kurung.</strong> Pada $-2(x-3)$, angka $-2$ harus mengalikan $x$ dan $-3$. Hasilnya $-2x+6$.</li>
+<li><strong>Menganggap $(a+b)^2=a^2+b^2$.</strong> Ada dua perkalian silang. Bentuk yang benar adalah $a^2+2ab+b^2$.</li>
+<li><strong>Mencoret suku pada pecahan penjumlahan.</strong> Faktor hanya dapat dicoret jika bentuknya berupa faktor perkalian. Pada $\frac{x+2}{x}$, suku $x$ tidak boleh dicoret dengan penyebut.</li>
+<li><strong>Mengubah tanda pertidaksamaan secara sembarangan.</strong> Arah tanda hanya dibalik ketika kedua ruas dikalikan atau dibagi dengan bilangan negatif.</li>
+<li><strong>Menerima nilai yang hanya memenuhi satu persamaan.</strong> Pada sistem persamaan, pasangan penyelesaian harus memenuhi seluruh persamaan yang diberikan.</li>
+<li><strong>Lupa memeriksa nilai yang membuat penyebut nol.</strong> Jika ada variabel di penyebut, nilai yang membuat penyebut sama dengan nol harus dikeluarkan dari domain atau penyelesaian.</li>
+<li><strong>Menyamakan barisan dan deret.</strong> Barisan adalah urutan suku, sedangkan deret adalah penjumlahan suku-suku tersebut. Karena yang dicari berbeda, rumusnya juga berbeda.</li>
+</ul>
+
+<h4>Langkah berpikir saat mengerjakan soal aljabar</h4>
+<p>Aljabar menjadi lebih mudah ketika setiap langkah memiliki tujuan. Sebelum menghitung, baca apa yang sebenarnya diminta. Apakah soal meminta bentuk yang lebih sederhana, nilai variabel, akar persamaan, pasangan penyelesaian, nilai fungsi, atau jumlah beberapa suku? Jenis pertanyaan menentukan cara yang paling tepat.</p>
+
+<ol>
+<li><strong>Tentukan apa yang belum diketahui.</strong> Gunakan variabel yang jelas. Jika ada dua atau tiga besaran yang belum diketahui, beri nama yang berbeda dan tulis arti masing-masing.</li>
+<li><strong>Catat hubungan yang diberikan.</strong> Ubah kalimat, tabel, atau informasi angka menjadi bentuk aljabar, persamaan, pertidaksamaan, atau fungsi. Jangan langsung melakukan operasi sebelum hubungan itu jelas.</li>
+<li><strong>Pilih cara yang paling sederhana.</strong> Suku sejenis dapat digabungkan, faktor yang sama dapat dikeluarkan, dan sistem persamaan dapat diselesaikan dengan eliminasi atau substitusi. Pilih langkah yang mengurangi pekerjaan, bukan menambahnya.</li>
+<li><strong>Jaga kesetaraan setiap langkah.</strong> Pada persamaan, lakukan operasi yang sama pada kedua ruas. Pada pertidaksamaan, perhatikan perubahan arah ketika mengalikan atau membagi dengan bilangan negatif.</li>
+<li><strong>Periksa hasil dalam bentuk awal.</strong> Masukkan kembali nilai yang ditemukan ke persamaan atau aturan semula. Untuk soal cerita, periksa satuan dan apakah hasilnya masuk akal menurut keadaan yang dijelaskan.</li>
+</ol>
+
+<p>Misalnya, jika hasil perhitungan menyatakan jumlah barang adalah $-3$ buah, ada alasan untuk memeriksa kembali model atau perhitungannya. Jumlah barang tidak mungkin negatif dalam konteks tersebut. Sebaliknya, jika variabel menyatakan perubahan saldo, nilai negatif dapat saja masuk akal. Arti hasil selalu bergantung pada apa yang diwakili variabel.</p>
+
+<p><strong>Inti materi:</strong> aljabar memberi cara untuk menuliskan hubungan dengan lebih ringkas. Bentuk aljabar digunakan untuk mewakili nilai, persamaan untuk mencari nilai yang belum diketahui, pertidaksamaan untuk menyatakan batas, dan fungsi untuk menggambarkan hubungan masukan serta keluaran. Persamaan kuadrat, grafik, dan barisan kemudian memperluas cara kita membaca hubungan tersebut. Memahami arti setiap bentuk akan membuat rumus lebih mudah dipilih dan langkah penyelesaian lebih mudah diperiksa.</p>`
+
   };
   function typesetMateri(target){
     if(!target)return;
