@@ -1065,21 +1065,22 @@
 <p>$$L=\pi r^2.$$</p>
 <p>Simbol $\pi$ dibaca pi. Nilainya tidak dapat ditulis sebagai pecahan desimal yang berakhir, tetapi dalam perhitungan sekolah sering digunakan pendekatan $3{,}14$ atau $\frac{22}{7}$. Pilih pendekatan yang sesuai dengan angka pada soal. Jika jari-jari kelipatan tujuh, pecahan $\frac{22}{7}$ sering membuat perhitungan lebih singkat.</p>
 <figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 220" role="img" aria-label="Lingkaran dengan pusat, jari-jari, diameter, dan busur" style="display:block;width:100%;height:auto">
-<circle cx="180" cy="108" r="78" fill="#F2F0EC" stroke="#141413" stroke-width="2.2"/>
-<path d="M102 108H258" stroke="#A8A298" stroke-width="1.8"/>
-<path d="M180 108L235 53" stroke="#141413" stroke-width="2.3"/>
-<path d="M180 108L258 108" stroke="#141413" stroke-width="2.3"/>
-<path d="M180 108A30 30 0 0 1 201 87" fill="none" stroke="#A8A298" stroke-width="1.5"/>
-<circle cx="180" cy="108" r="3.5" fill="#141413"/>
-<path d="M102 108l8 -4v8z M258 108l-8 -4v8z" fill="#A8A298"/>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="14">
-<text x="166" y="126">Pusat</text><text x="210" y="70">r</text><text x="180" y="98" text-anchor="middle"> </text><text x="180" y="137" text-anchor="middle">d = 2r</text>
-<text x="330" y="68" font-size="16">Jari-jari</text><text x="330" y="91">Garis dari pusat ke tepi.</text>
-<text x="330" y="126" font-size="16">Diameter</text><text x="330" y="149">Garis melalui pusat yang</text><text x="330" y="169">menghubungkan dua titik tepi.</text>
+<svg viewBox="0 0 620 220" role="img" aria-label="Lingkaran dengan titik pusat O, jari-jari r, diameter d, dan busur pada keliling" style="display:block;width:100%;height:auto">
+<circle cx="170" cy="108" r="75" fill="#F2F0EC" stroke="#141413" stroke-width="2.2"/>
+<path d="M95 108H245" stroke="#141413" stroke-width="2"/>
+<path d="M170 108L223.03 54.97" stroke="#141413" stroke-width="2.3"/>
+<path d="M223.03 54.97A75 75 0 0 1 245 108" fill="none" stroke="#2E7D5B" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M95 108l8 -4v8z M245 108l-8 -4v8z" fill="#141413"/>
+<circle cx="170" cy="108" r="3.5" fill="#141413"/>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">
+<text x="157" y="126">O</text><text x="202" y="73">r</text><text x="188" y="101">d</text>
+<text x="262" y="78" fill="#2E7D5B">Busur</text>
+<text x="170" y="199" text-anchor="middle">Diameter d = 2r</text>
+<text x="320" y="58" font-size="16">Jari-jari</text><text x="320" y="81">Ruas garis dari pusat ke keliling.</text>
+<text x="320" y="116" font-size="16">Diameter</text><text x="320" y="139">Ruas garis yang melalui pusat</text><text x="320" y="159">dan menghubungkan dua titik</text><text x="320" y="179">pada keliling.</text>
 </g>
 </svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Diameter selalu dua kali jari-jari. Keduanya diukur sebagai garis lurus, bukan sepanjang lengkungan.</figcaption>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Jari-jari menghubungkan pusat dengan keliling. Diameter melewati pusat, sedangkan busur merupakan bagian lengkung dari keliling.</figcaption>
 </figure>
 <p>Misalnya, sebuah roda memiliki diameter $70$ cm. Kelilingnya adalah $\pi\times70$. Dengan $\pi=\frac{22}{7}$, diperoleh $220$ cm. Artinya, satu putaran penuh membuat titik pada tepi roda menempuh jarak sekitar $220$ cm jika roda menggelinding tanpa selip.</p>
 <p>Luas lingkaran dengan jari-jari $7$ cm adalah $\frac{22}{7}\times7^2=154\text{ cm}^2$. Perhatikan bahwa keliling memakai satu faktor panjang, sedangkan luas memakai kuadrat jari-jari. Jangan memasukkan diameter ke rumus luas tanpa mengubahnya menjadi jari-jari atau memakai bentuk rumus yang setara.</p>
@@ -1104,25 +1105,30 @@
 <p>Bangun ruang memiliki tiga ukuran: panjang, lebar, dan tinggi. Bangun ini menempati ruang sehingga dapat memiliki volume. Permukaannya tersusun dari satu atau beberapa bidang. Bidang pembatas disebut sisi, pertemuan dua sisi disebut rusuk, dan pertemuan beberapa rusuk disebut titik sudut.</p>
 <p>Kubus dan balok memiliki sisi-sisi datar. Tabung, kerucut, dan bola memiliki permukaan lengkung. Prisma dan limas juga tersusun dari bidang datar, tetapi bentuk alas dan susunan sisinya berbeda. Mengenali alas, tinggi tegak, serta bentuk sisi membantu kita memilih rumus yang tepat.</p>
 <figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 230" role="img" aria-label="Sketsa bangun ruang kubus, prisma segitiga, tabung, dan kerucut" style="display:block;width:100%;height:auto">
-<g fill="#F2F0EC" stroke="#141413" stroke-width="2" stroke-linejoin="round">
-<path d="M48 92L95 65L142 92L95 119Z M48 92V150L95 177V119 M95 119L142 92V150L95 177Z"/>
-<path d="M205 145L230 101L255 145Z M245 123L270 79L295 123Z M205 145L245 123 M230 101L270 79 M255 145L295 123"/>
-
+<svg viewBox="0 0 620 230" role="img" aria-label="Sketsa kubus, prisma segitiga, tabung, dan kerucut dengan garis bagian belakang alas ditampilkan putus-putus" style="display:block;width:100%;height:auto">
+<g stroke="#141413" stroke-width="2" stroke-linejoin="round">
+<path d="M48 92L95 65L142 92L95 119Z M48 92V150L95 177V119 M95 119L142 92V150L95 177Z" fill="#F2F0EC"/>
+<path d="M205 145L230 101L255 145Z M245 123L270 79L295 123Z M205 145L245 123 M230 101L270 79 M255 145L295 123" fill="#F2F0EC"/>
+</g>
+<g fill="#F2F0EC" stroke="none">
 <path d="M355 90C355 70 445 70 445 90V153C445 173 355 173 355 153Z"/>
-<path d="M355 90C355 110 445 110 445 90" fill="none"/>
 <path d="M505 153L548 74L591 153Z"/>
-<ellipse cx="548" cy="153" rx="43" ry="13" fill="#F2F0EC"/>
+<ellipse cx="548" cy="153" rx="43" ry="13"/>
 </g>
-<g fill="none" stroke="#A8A298" stroke-width="1.4" stroke-dasharray="4 4">
-<path d="M355 90C355 110 445 110 445 90" />
-<path d="M505 153A43 13 0 0 1 591 153"/>
+<g fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+<path d="M355 90C355 70 445 70 445 90C445 110 355 110 355 90 M355 90V153 M445 90V153 M355 153C355 173 445 173 445 153"/>
+<path d="M505 153L548 74L591 153"/>
 </g>
+<g fill="none" stroke="#A8A298" stroke-width="1.5" stroke-dasharray="4 4">
+<path d="M445 153C445 140 355 140 355 153"/>
+<path d="M505 153C505 146 591 146 591 153"/>
+</g>
+<path d="M505 153C505 160 591 160 591 153" fill="none" stroke="#141413" stroke-width="2"/>
 <g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
 <text x="95" y="207">Kubus</text><text x="249" y="207">Prisma segitiga</text><text x="400" y="207">Tabung</text><text x="548" y="207">Kerucut</text>
 </g>
 </svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Setiap bangun ruang memiliki alas, tinggi, dan permukaan dengan bentuk yang berbeda.</figcaption>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pada tabung dan kerucut, garis belakang alas yang tertutup ditunjukkan putus-putus; garis depan alas terlihat utuh.</figcaption>
 </figure>
 <p>Satu hal yang perlu dibedakan sejak awal adalah tinggi bangun dan garis miring pada sisinya. Tinggi bangun biasanya diukur tegak lurus dari bidang alas ke bidang atas atau ke titik puncak. Pada kerucut dan limas, tinggi tegak berbeda dari tinggi sisi atau garis pelukis yang berada pada permukaan miring.</p>
 
