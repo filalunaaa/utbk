@@ -1210,13 +1210,14 @@
     }
     function expressionBoard(){
       var ax=state.a*state.x,total=ax+state.b;
+      var operation=fmt(state.a)+' × '+fmt(state.x)+(state.b<0?' − '+fmt(Math.abs(state.b)):' + '+fmt(state.b));
       return '<div class="ma-expression"><div class="ma-formula">'+expression(state.a,'x',state.b)+
         ' <span>untuk x = '+fmt(state.x)+'</span></div>'+
         '<div class="ma-term-grid">'+
           '<div class="ma-term-card"><span>Bagian ax</span><strong>'+fmt(ax)+'</strong><small>'+fmt(state.a)+' × '+fmt(state.x)+'</small></div>'+
           '<div class="ma-term-operator" aria-hidden="true">+</div>'+
           '<div class="ma-term-card"><span>Konstanta b</span><strong>'+fmt(state.b)+'</strong><small>Nilai tetap</small></div>'+
-        '</div><div class="ma-equals"><span>'+fmt(state.a)+' × '+fmt(state.x)+' + '+fmt(state.b)+'</span><strong>= '+fmt(total)+'</strong></div>'+
+        '</div><div class="ma-equals"><span>'+operation+'</span><strong>= '+fmt(total)+'</strong></div>'+
         '<div class="ma-metrics">'+metric('Hasil bentuk aljabar',fmt(total))+metric('Perubahan hasil saat x naik 1',fmt(state.a))+'</div></div>';
     }
     function equationBoard(){
@@ -1227,10 +1228,10 @@
           '<p class="ma-solution-state">'+(b===c?'Semua nilai x memenuhi persamaan ini.':'Tidak ada nilai x yang memenuhi persamaan ini.')+'</p>'+
           '<p class="ma-explain">'+(b===c?'Karena suku x bernilai nol dan kedua ruas sama, pernyataan ini selalu benar.':'Karena koefisien x nol, nilai x tidak berpengaruh. Kedua ruas berbeda sehingga persamaan tidak dapat dipenuhi.')+'</p></div>';
       }
-      var num=c-b,x=num/a;
+      var num=c-b,x=num/a,undo=b<0?'Tambahkan kedua ruas dengan '+fmt(Math.abs(b)):'Kurangi kedua ruas dengan '+fmt(b);
       return '<div class="ma-equation">'+html+
         '<ol class="ma-equation-steps">'+
-          '<li><span>Kurangi kedua ruas dengan '+fmt(b)+'</span><strong>'+fmt(a)+'x = '+fmt(num)+'</strong></li>'+
+          '<li><span>'+undo+'</span><strong>'+fmt(a)+'x = '+fmt(num)+'</strong></li>'+
           '<li><span>Bagi kedua ruas dengan '+fmt(a)+'</span><strong>x = '+fmt(num)+' ÷ '+fmt(a)+'</strong></li>'+
           '<li class="is-answer"><span>Nilai x yang memenuhi</span><strong>x = '+fmt(x)+'</strong></li>'+
         '</ol><p class="ma-explain">Pemeriksaan: '+fmt(a)+' × '+fmt(x)+' + '+fmt(b)+' = '+fmt(c)+'. Kedua ruas bernilai sama.</p></div>';
