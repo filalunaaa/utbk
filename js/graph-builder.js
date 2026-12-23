@@ -464,7 +464,7 @@
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
     var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!editorPreview;
     var help=document.createElement('span');help.className='ng-solid-help';
-    help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
+    help.textContent='Sentuh bangun ruang untuk memutar. Geser area kosong di sekelilingnya untuk menggeser tampilan.';
     var resetButton=document.createElement('button');resetButton.type='button';
     resetButton.className='btn btn-secondary btn-kecil';resetButton.setAttribute('data-solid-reset','');
     resetButton.textContent='Atur ulang sudut';
@@ -477,7 +477,7 @@
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
-    var geo=solidGeometry(g),viewGeo=makeEditedSolidGeometry(geo,g),dragging=null;
+    var geo=solidGeometry(g),viewGeo=makeEditedSolidGeometry(geo,g),dragging=null,solidHitPolygons=[],solidHitSegments=[];
     var savedConfigView=g.tampilanAwal?{
       mode:g.tampilanAwal,rotation:g.rotasiTampilanAwal,zoom:g.zoomTampilanAwal,
       panX:g.geserTampilanAwal&&g.geserTampilanAwal.x,panY:g.geserTampilanAwal&&g.geserTampilanAwal.y,
@@ -1105,6 +1105,7 @@
     modelRadius=Math.max(.001,modelRadius);
 
     function render(){
+      solidHitPolygons=[];solidHitSegments=[];
       persistEditorViewState();
       var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
       var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
@@ -1265,6 +1266,7 @@
         capPoints=cutPoints.map(projectLocal);
         faceItems.push({points:capPoints,faceIndex:-1,depth:capPoints.reduce(function(sum,p){return sum+p.z;},0)/capPoints.length});
       }
+      solidHitPolygons=faceItems.filter(function(item){return item.points&&item.points.length>=3;}).map(function(item){return item.points.map(function(point){return{x:point.x,y:point.y};});});
       faceItems.sort(function(a,b){return a.depth-b.depth;}).forEach(function(item,index){
         var poly=item.points;if(poly.length<3)return;
         ctx.beginPath();ctx.moveTo(poly[0].x,poly[0].y);for(var q=1;q<poly.length;q++)ctx.lineTo(poly[q].x,poly[q].y);ctx.closePath();
@@ -1289,6 +1291,7 @@
         var originalA=geo.vertices[edge[0]],originalB=geo.vertices[edge[1]],clipped=clipEdge(originalA,originalB);
         if(!clipped)return;
         var a=projectLocal(clipped[0]),b=projectLocal(clipped[1]),depth=(a.z+b.z)/2;
+        solidHitSegments.push({a:{x:a.x,y:a.y},b:{x:b.x,y:b.y}});
         ctx.strokeStyle=g.warnaRusuk&&validSolidColor(g.warnaRusuk[edgeIndex])?g.warnaRusuk[edgeIndex]:(geo.edgeColors&&validSolidColor(geo.edgeColors[edgeIndex])?geo.edgeColors[edgeIndex]:'#2456a6');
         ctx.lineWidth=1.8;ctx.setLineDash(depth<0?[6,5]:[]);
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
@@ -1517,7 +1520,7 @@
     viewSelect.addEventListener('change',function(){
       displayMode=viewSelect.value;canvas.setAttribute('data-view',displayMode);canvas.style.cursor='grab';
       netControls.hidden=displayMode!=='net';
-      if(displayMode==='3d')help.textContent='Geser mouse atau jari ke segala arah untuk rotasi bebas 360° (termasuk diagonal dan roll).';
+      if(displayMode==='3d')help.textContent='Sentuh bangun ruang untuk memutar. Geser area kosong di sekelilingnya untuk menggeser tampilan.';
       else if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
       else help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
       if(editorPreview)help.textContent+=' Mode yang aktif saat disimpan akan menjadi tampilan awal siswa.';
@@ -1549,6 +1552,18 @@
       (edges||[]).forEach(function(edge){var d=distanceToScreenSegment(point,edge.a,edge.b);if(d<bestDistance){bestDistance=d;best=edge;}});
       return best;
     }
+    canvas.__ngSolidHitTest=function(clientX,clientY,pointerType){
+      if(displayMode!=='3d')return true;
+      var rect=canvas.getBoundingClientRect();
+      if(!rect.width||!rect.height)return false;
+      var point={x:clientX-rect.left,y:clientY-rect.top};
+      for(var i=solidHitPolygons.length-1;i>=0;i--){if(pointInPolygon(point,solidHitPolygons[i]))return true;}
+      var tolerance=pointerType==='touch'?14:9;
+      for(var j=0;j<solidHitSegments.length;j++){
+        if(distanceToScreenSegment(point,solidHitSegments[j].a,solidHitSegments[j].b)<=tolerance)return true;
+      }
+      return false;
+    };
     function selectEditorComponent(kind,index){
       if(!editorPreview||!editorRoot||!Number.isInteger(index)||index<0)return;
       var selector=editorRoot.querySelector(kind==='face'?'[data-ng-solid-face-select]':'[data-ng-solid-edge-select]');
@@ -1558,7 +1573,9 @@
     canvas.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
       if(displayMode==='3d'){
+        if(canvas.__ngSolidHitTest&&!canvas.__ngSolidHitTest(e.clientX,e.clientY,e.pointerType))return;
         dragging={id:e.pointerId,last:pointerToTrackball(e.clientX,e.clientY)};
+        if(e.pointerType==='mouse')canvas.style.cursor='grabbing';
       }else{
         var rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
         var faceHit=editorPreview?(displayMode==='net'?(function(){for(var i=netViewState.screenPolygons.length-1;i>=0;i--){var p=netViewState.screenPolygons[i];if(p.faceIndex>=0&&pointInPolygon({x:x,y:y},p.points))return{faceIndex:p.faceIndex,sourceFaceIndex:p.sourceFaceIndex};}return null;})():hitProjectionFace(x,y)):null;
@@ -1576,7 +1593,11 @@
     });
     canvas.addEventListener('pointermove',function(e){
       if(displayMode==='3d'){
-        if(!dragging||dragging.id!==e.pointerId)return;
+        if(!dragging||dragging.id!==e.pointerId){
+          if(e.pointerType==='mouse')canvas.style.cursor=canvas.__ngSolidHitTest&&canvas.__ngSolidHitTest(e.clientX,e.clientY,'mouse')?'grab':'move';
+          return;
+        }
+        if(e.pointerType==='mouse')canvas.style.cursor='grabbing';
         var next=pointerToTrackball(e.clientX,e.clientY);applyTrackballDelta(dragging.last,next);dragging.last=next;
       }else{
         if(!netDrag||netDrag.id!==e.pointerId)return;
@@ -1595,7 +1616,10 @@
       render();e.preventDefault();
     });
     function stop(e){
-      if(dragging&&(!e||e.pointerId==null||e.pointerId===dragging.id))dragging=null;
+      if(dragging&&(!e||e.pointerId==null||e.pointerId===dragging.id)){
+        dragging=null;
+        if(e&&e.pointerType==='mouse')canvas.style.cursor=canvas.__ngSolidHitTest&&canvas.__ngSolidHitTest(e.clientX,e.clientY,'mouse')?'grab':'move';
+      }
       if(netDrag&&(!e||e.pointerId==null||e.pointerId===netDrag.id)){
         var completed=netDrag;netDrag=null;
         if(!completed.moved){
