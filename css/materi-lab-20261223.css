@@ -1,4 +1,4 @@
-/* Nalarine Lab — fraction workbench, aligned with current warm-neutral material tokens */
+/* Nalarine Lab — one focused workspace, with the existing warm-neutral palette */
 #materi .mt-lab {
   --lab-ink: var(--dash-ink, #141413);
   --lab-muted: var(--dash-muted, #6E6D68);
@@ -7,522 +7,129 @@
   --lab-stone: var(--dash-stone, #F2F0EC);
   --lab-line: var(--dash-line, #EAE7E1);
   --lab-paper: var(--dash-surface, #FFFFFF);
-  margin: 34px 0 4px;
-  padding-top: 25px;
+  margin: 32px 0 4px;
+  padding-top: 24px;
   border-top: 1px solid var(--lab-line);
   color: var(--lab-ink);
   font-family: "Fredoka", system-ui, sans-serif;
 }
 #materi .mt-lab,
 #materi .mt-lab * { box-sizing: border-box; }
-
-#materi .mt-lab-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 22px;
-  margin-bottom: 21px;
-}
-#materi .mt-lab-heading-copy { min-width: 0; }
-#materi .mt-lab-kicker,
-#materi .mt-lab-workbench-head > span,
-#materi .mt-lab-controls-heading,
-#materi .mt-lab-result-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--lab-muted);
-  font: 500 10px/1.35 "IBM Plex Mono", monospace;
-  letter-spacing: .055em;
-}
-#materi .mt-lab-kicker { margin-bottom: 9px; }
-#materi .mt-lab-kicker-mark {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lab-accent);
-}
-#materi .mt-lab-kicker-index { margin-left: 5px; color: #99958D; }
-#materi .mt-lab-heading h3 {
-  margin: 0 0 6px;
-  color: var(--lab-ink);
-  font: 600 23px/1.2 "Fredoka", system-ui, sans-serif;
-  letter-spacing: -.025em;
-}
-#materi .mt-lab-heading p {
-  max-width: 66ch;
-  margin: 0;
-  color: var(--lab-muted);
-  font: 400 14px/1.65 "Fredoka", system-ui, sans-serif;
-}
+#materi .mt-lab-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+#materi .mt-lab-heading h3 { margin: 0; color: var(--lab-ink); font: 600 24px/1.2 "Fredoka", system-ui, sans-serif; }
 #materi .mt-lab-reset {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 0 3px;
-  border: 0;
-  border-bottom: 1px solid var(--lab-line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--lab-muted);
-  font: 500 12px/1.2 "Fredoka", system-ui, sans-serif;
-  cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease;
+  display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0;
+  border: 0; border-radius: 0; background: transparent; color: var(--lab-muted);
+  font: 500 13px/1.2 "Fredoka", system-ui, sans-serif; cursor: pointer; transition: color 140ms ease;
 }
 #materi .mt-lab-reset svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-#materi .mt-lab-reset:hover { color: var(--lab-ink); border-color: var(--lab-ink); }
-
+#materi .mt-lab-reset:hover { color: var(--lab-ink); }
 #materi .mt-lab-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(218px, .78fr);
-  gap: 24px;
-  align-items: stretch;
+  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(224px, .8fr); gap: 0; align-items: stretch;
+  padding: 20px 22px; border: 1px solid var(--lab-line); border-radius: 14px; background: var(--lab-canvas);
 }
-#materi .mt-lab-workbench {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  padding: 15px 18px 12px;
-  border: 1px solid var(--lab-line);
-  border-radius: 12px;
-  background: var(--lab-canvas);
-}
-#materi .mt-lab-workbench-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  min-width: 0;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--lab-line);
-}
-#materi .mt-lab-workbench-head > span { white-space: nowrap; }
-#materi .mt-lab-workbench-head i,
-#materi .mt-lab-controls-heading i,
-#materi .mt-lab-result-head i { color: #AAA59C; font-style: normal; }
-
-#materi .mt-lab-mode {
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 0 17px;
-  min-width: 0;
-}
+#materi .mt-lab-workbench { display: flex; min-width: 0; flex-direction: column; padding: 0 24px 0 0; border: 0; border-radius: 0; background: transparent; }
+#materi .mt-lab-workbench-head { display: flex; align-items: center; justify-content: flex-start; min-width: 0; }
+#materi .mt-lab-mode { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; min-width: 0; }
 #materi .mt-lab-mode button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  margin: 0;
-  padding: 2px 0 5px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--lab-muted);
-  font: 500 12px/1.2 "Fredoka", system-ui, sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: none;
-  transition: color 140ms ease;
+  position: relative; display: inline-flex; align-items: center; min-height: 32px; margin: 0; padding: 2px 0 6px;
+  border: 0; border-radius: 0; background: transparent; color: var(--lab-muted);
+  font: 500 14px/1.2 "Fredoka", system-ui, sans-serif; white-space: nowrap; cursor: pointer; box-shadow: none; transition: color 140ms ease;
 }
-#materi .mt-lab-mode button::after {
-  position: absolute;
-  right: 0;
-  bottom: -13px;
-  left: 0;
-  height: 2px;
-  background: transparent;
-  content: "";
-}
-#materi .mt-lab-mode button[aria-pressed="true"] {
-  color: var(--lab-ink);
-  font-weight: 600;
-}
+#materi .mt-lab-mode button::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: transparent; content: ""; }
+#materi .mt-lab-mode button[aria-pressed="true"] { color: var(--lab-ink); font-weight: 600; }
 #materi .mt-lab-mode button[aria-pressed="true"]::after { background: var(--lab-ink); }
 #materi .mt-lab-mode button:hover { color: var(--lab-ink); }
-#materi .mt-lab-mode-index {
-  color: #A39E95;
-  font: 10px/1 "IBM Plex Mono", monospace;
-}
-#materi .mt-lab-mode button[aria-pressed="true"] .mt-lab-mode-index { color: var(--lab-accent); }
-
-#materi .mt-lab-board {
-  display: flex;
-  min-width: 0;
-  min-height: 238px;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 22px 3px 17px;
-}
-#materi .mt-lab-bars {
-  display: grid;
-  width: 100%;
-  gap: 19px;
-}
-#materi .mt-lab-unit { min-width: 0; }
-#materi .mt-lab-unit-label {
-  display: block;
-  margin: 0 0 8px;
-  color: var(--lab-muted);
-  font: 500 11px/1.4 "IBM Plex Sans", sans-serif;
-  letter-spacing: .01em;
-}
-#materi .mt-lab-pieces {
-  display: grid;
-  grid-template-columns: repeat(var(--lab-den), minmax(24px, 1fr));
-  gap: 4px;
-  width: 100%;
-  min-width: max-content;
-}
-#materi .mt-lab-unit { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #C9C3B9 transparent; }
+#materi .mt-lab-board { display: flex; min-width: 0; min-height: 252px; flex: 1 1 auto; align-items: center; justify-content: center; overflow: hidden; padding: 30px 0 20px; }
+#materi .mt-lab-bars { display: grid; width: 100%; gap: 18px; }
+#materi .mt-lab-unit { min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #C9C3B9 transparent; }
+#materi .mt-lab-unit-label { display: block; margin: 0 0 8px; color: var(--lab-muted); font: 500 13px/1.35 "Fredoka", system-ui, sans-serif; }
+#materi .mt-lab-pieces { display: grid; grid-template-columns: repeat(var(--lab-den), minmax(24px, 1fr)); gap: 4px; width: 100%; min-width: max-content; }
 #materi .mt-lab-piece {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  min-height: 76px;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 8px 7px;
-  border: 1px solid #D8D3CA;
-  border-radius: 3px;
-  background: var(--lab-paper);
-  color: #827D74;
-  font: 500 11px/1 "IBM Plex Mono", monospace;
-  cursor: pointer;
-  touch-action: manipulation;
+  position: relative; display: flex; min-width: 0; min-height: 84px; align-items: flex-end; justify-content: flex-start; padding: 8px;
+  border: 1px solid #D8D3CA; border-radius: 3px; background: var(--lab-paper); color: #827D74;
+  font: 500 13px/1 "Fredoka", system-ui, sans-serif; cursor: pointer; touch-action: manipulation;
   transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
 }
 #materi .mt-lab-piece:hover { border-color: var(--lab-ink); color: var(--lab-ink); }
-#materi .mt-lab-piece.is-selected {
-  border-color: var(--lab-ink);
-  background: var(--lab-ink);
-  color: var(--lab-paper);
-}
+#materi .mt-lab-piece.is-selected { border-color: var(--lab-ink); background: var(--lab-ink); color: var(--lab-paper); }
+#materi .mt-lab-circles { display: flex; width: 100%; flex-wrap: wrap; justify-content: center; gap: 20px 28px; }
+#materi .mt-lab-circle-unit { display: grid; justify-items: center; gap: 6px; }
+#materi .mt-lab-circle-unit .mt-lab-unit-label { text-align: center; }
+#materi .mt-lab-circle-unit svg { display: block; width: min(164px, 28vw); height: auto; overflow: visible; }
+#materi .mt-lab-wedge { fill: #E7E3DC; stroke: var(--lab-canvas); stroke-width: 2.5; cursor: pointer; transition: fill 120ms ease; }
+#materi .mt-lab-wedge:hover { fill: #C9C3B9; }
+#materi .mt-lab-wedge.is-selected { fill: var(--lab-ink); }
+#materi .mt-lab-numberline-wrap { width: 100%; }
+#materi .mt-lab-numberline { display: block; width: 100%; max-width: 560px; margin: 20px auto; overflow: visible; cursor: ew-resize; touch-action: pan-y; }
+#materi .mt-lab-axis { stroke: #A8A298; stroke-width: 1.6; stroke-linecap: round; }
+#materi .mt-lab-tick { stroke: #B5AFA5; stroke-width: 1.1; }
+#materi .mt-lab-tick.is-whole { stroke: var(--lab-ink); stroke-width: 1.7; }
+#materi .mt-lab-tick-label { fill: var(--lab-muted); font: 13px "Fredoka", system-ui, sans-serif; }
+#materi .mt-lab-filled-line { stroke: var(--lab-ink); stroke-width: 3.2; stroke-linecap: round; }
+#materi .mt-lab-marker { fill: var(--lab-paper); stroke: var(--lab-ink); stroke-width: 3.2; }
+#materi .mt-lab-controls { display: flex; min-width: 0; flex-direction: column; gap: 20px; padding: 0 0 0 24px; border-left: 1px solid var(--lab-line); }
+#materi .mt-lab-control { display: grid; gap: 8px; }
+#materi .mt-lab-control-label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 500 14px/1.3 "Fredoka", system-ui, sans-serif; }
+#materi .mt-lab-control-label label { color: var(--lab-ink); }
+#materi .mt-lab-control-label output { color: var(--lab-ink); font: 500 14px/1.2 "Fredoka", system-ui, sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#materi .mt-lab-control input[type="range"] { width: 100%; height: 22px; min-height: 22px; margin: 0; padding: 0; border: 0; appearance: none; background: transparent; cursor: ew-resize; }
+#materi .mt-lab-control input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 0; background: #D8D3CA; }
+#materi .mt-lab-control input[type="range"]::-moz-range-track { height: 3px; border-radius: 0; background: #D8D3CA; }
+#materi .mt-lab-control input[type="range"]::-webkit-slider-thumb { width: 13px; height: 13px; margin-top: -5px; border: 2px solid var(--lab-paper); border-radius: 50%; appearance: none; background: var(--lab-ink); box-shadow: 0 0 0 1px var(--lab-ink); }
+#materi .mt-lab-control input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--lab-paper); border-radius: 50%; background: var(--lab-ink); box-shadow: 0 0 0 1px var(--lab-ink); }
+#materi .mt-lab-control input[type="range"]:focus-visible,
 #materi .mt-lab-piece:focus-visible,
 #materi .mt-lab-wedge:focus-visible,
 #materi .mt-lab-numberline:focus-visible,
 #materi .mt-lab-mode button:focus-visible,
 #materi .mt-lab-reset:focus-visible,
-#materi .mt-lab-actions button:focus-visible {
-  outline: 2px solid var(--lab-accent);
-  outline-offset: 3px;
-}
-#materi .mt-lab-circles {
-  display: flex;
-  width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px 25px;
-}
-#materi .mt-lab-circle-unit {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-}
-#materi .mt-lab-circle-unit .mt-lab-unit-label { text-align: center; }
-#materi .mt-lab-circle-unit svg {
-  display: block;
-  width: min(150px, 28vw);
-  height: auto;
-  overflow: visible;
-}
-#materi .mt-lab-wedge {
-  fill: #E7E3DC;
-  stroke: var(--lab-canvas);
-  stroke-width: 2.5;
-  cursor: pointer;
-  transition: fill 120ms ease;
-}
-#materi .mt-lab-wedge:hover { fill: #C9C3B9; }
-#materi .mt-lab-wedge.is-selected { fill: var(--lab-ink); }
-#materi .mt-lab-numberline-wrap { width: 100%; }
-#materi .mt-lab-numberline {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  margin: 26px auto 8px;
-  overflow: visible;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-#materi .mt-lab-axis { stroke: #A8A298; stroke-width: 1.6; stroke-linecap: round; }
-#materi .mt-lab-tick { stroke: #B5AFA5; stroke-width: 1.1; }
-#materi .mt-lab-tick.is-whole { stroke: var(--lab-ink); stroke-width: 1.7; }
-#materi .mt-lab-tick-label { fill: var(--lab-muted); font: 12px "IBM Plex Mono", monospace; }
-#materi .mt-lab-filled-line { stroke: var(--lab-ink); stroke-width: 3.2; stroke-linecap: round; }
-#materi .mt-lab-marker { fill: var(--lab-paper); stroke: var(--lab-ink); stroke-width: 3.2; }
-#materi .mt-lab-numberline-wrap p {
-  margin: 8px 0 0;
-  color: var(--lab-muted);
-  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
-  text-align: center;
-}
-#materi .mt-lab-hint-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding-top: 11px;
-  border-top: 1px solid var(--lab-line);
-}
-#materi .mt-lab-hint-mark {
-  flex: 0 0 auto;
-  color: var(--lab-accent);
-  font: 500 15px/1.35 "IBM Plex Mono", monospace;
-}
-#materi .mt-lab-hint {
-  margin: 0;
-  color: var(--lab-muted);
-  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
-}
-
-#materi .mt-lab-controls {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 19px;
-  padding: 3px 0 0 20px;
-  border-left: 1px solid var(--lab-line);
-}
-#materi .mt-lab-controls-heading {
-  justify-content: space-between;
-  padding: 0 0 11px;
-  border-bottom: 1px solid var(--lab-line);
-}
-#materi .mt-lab-controls-heading > span:last-child { color: #A39E95; font-size: 9px; }
-#materi .mt-lab-control { display: grid; gap: 9px; }
-#materi .mt-lab-control-label {
-  display: grid;
-  grid-template-columns: 17px minmax(0,1fr) auto;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 12px;
-}
-#materi .mt-lab-control-index {
-  color: #A39E95;
-  font: 10px/1 "IBM Plex Mono", monospace;
-}
-#materi .mt-lab-control-label label { color: var(--lab-ink); }
-#materi .mt-lab-control-label output {
-  color: var(--lab-ink);
-  font: 600 12px/1.2 "IBM Plex Mono", monospace;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-#materi .mt-lab-control input[type="range"] {
-  width: 100%;
-  height: 20px;
-  min-height: 20px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  appearance: none;
-  background: transparent;
-  cursor: ew-resize;
-}
-#materi .mt-lab-control input[type="range"]::-webkit-slider-runnable-track {
-  height: 3px;
-  border-radius: 0;
-  background: #D8D3CA;
-}
-#materi .mt-lab-control input[type="range"]::-moz-range-track {
-  height: 3px;
-  border-radius: 0;
-  background: #D8D3CA;
-}
-#materi .mt-lab-control input[type="range"]::-webkit-slider-thumb {
-  width: 13px;
-  height: 13px;
-  margin-top: -5px;
-  border: 2px solid var(--lab-paper);
-  border-radius: 50%;
-  appearance: none;
-  background: var(--lab-ink);
-  box-shadow: 0 0 0 1px var(--lab-ink);
-}
-#materi .mt-lab-control input[type="range"]::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--lab-paper);
-  border-radius: 50%;
-  background: var(--lab-ink);
-  box-shadow: 0 0 0 1px var(--lab-ink);
-}
-#materi .mt-lab-control input[type="range"]:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 4px; }
-#materi .mt-lab-range-label {
-  display: flex;
-  justify-content: space-between;
-  color: #979187;
-  font: 10px/1.3 "IBM Plex Sans", sans-serif;
-}
-#materi .mt-lab-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  padding: 12px 0 15px;
-  border-top: 1px solid var(--lab-line);
-  border-bottom: 1px solid var(--lab-line);
-}
-#materi .mt-lab-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 26px;
-  padding: 2px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--lab-muted);
-  font: 500 11px/1.3 "Fredoka", system-ui, sans-serif;
-  cursor: pointer;
-  transition: color 130ms ease;
-}
-#materi .mt-lab-actions button > span {
-  color: var(--lab-accent);
-  font: 500 15px/1 "IBM Plex Mono", monospace;
-}
+#materi .mt-lab-actions button:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 3px; }
+#materi .mt-lab-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; border: 0; }
+#materi .mt-lab-actions button { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 0; border: 0; border-radius: 0; background: transparent; color: var(--lab-muted); font: 500 13px/1.3 "Fredoka", system-ui, sans-serif; cursor: pointer; transition: color 130ms ease; }
 #materi .mt-lab-actions button:hover { color: var(--lab-ink); }
-
-#materi .mt-lab-result {
-  margin-top: auto;
-  padding: 2px 0 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-#materi .mt-lab-result-head {
-  justify-content: space-between;
-  margin-bottom: 13px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--lab-line);
-}
-#materi .mt-lab-live {
-  color: #47745B;
-  font: 500 9px/1 "IBM Plex Mono", monospace;
-  letter-spacing: .04em;
-}
-#materi .mt-lab-result-main {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-}
-#materi .mt-lab-result-primary { display: grid; gap: 2px; }
-#materi .mt-lab-result-primary strong {
-  color: var(--lab-ink);
-  font: 600 clamp(27px, 3vw, 34px)/1.05 "Fredoka", system-ui, sans-serif;
-  letter-spacing: -.035em;
-  font-variant-numeric: tabular-nums;
-}
-#materi .mt-lab-result-primary > span {
-  color: var(--lab-muted);
-  font: 400 11px/1.3 "Fredoka", system-ui, sans-serif;
-}
-#materi .mt-lab-piece-count {
-  color: var(--lab-muted);
-  font: 10px/1.35 "IBM Plex Mono", monospace;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-#materi .mt-lab-result-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 15px;
-  padding: 11px 0;
-  border-top: 1px solid var(--lab-line);
-  border-bottom: 1px solid var(--lab-line);
-}
+#materi .mt-lab-result { margin-top: auto; padding: 4px 0 0; border: 0; border-radius: 0; background: transparent; }
+#materi .mt-lab-result-main { display: flex; align-items: center; }
+#materi .mt-lab-result-primary { display: grid; }
+#materi .mt-lab-result-primary strong { color: var(--lab-ink); font: 600 clamp(32px, 3.2vw, 40px)/1.05 "Fredoka", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#materi .mt-lab-result-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; padding: 0; border: 0; }
 #materi .mt-lab-result-metrics > div { display: grid; gap: 4px; }
-#materi .mt-lab-result-metrics > div + div { padding-left: 12px; border-left: 1px solid var(--lab-line); }
-#materi .mt-lab-result-metrics span {
-  color: var(--lab-muted);
-  font: 400 11px/1.25 "Fredoka", system-ui, sans-serif;
-}
-#materi .mt-lab-result-metrics strong {
-  color: var(--lab-ink);
-  font: 600 15px/1.2 "IBM Plex Mono", monospace;
-  font-variant-numeric: tabular-nums;
-}
-#materi .mt-lab-result > p {
-  margin: 11px 0 0;
-  color: var(--lab-muted);
-  font: 400 11px/1.55 "Fredoka", system-ui, sans-serif;
-}
-#materi .mt-lab-equation {
-  display: grid;
-  gap: 4px;
-  margin-top: 12px;
-}
-#materi .mt-lab-equation > span {
-  color: #99948B;
-  font: 10px/1.3 "IBM Plex Mono", monospace;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-#materi .mt-lab-equation-math {
-  color: var(--lab-ink);
-  font: 400 14px/1.65 "IBM Plex Sans", system-ui, sans-serif;
-  overflow-wrap: anywhere;
-}
-#materi .mt-lab-equation-math mjx-container {
-  max-width: 100%;
-  margin: 0 !important;
-}
-#materi .mt-lab-result-primary strong mjx-container {
-  font-size: 1.08em !important;
-}
-#materi .mt-lab-piece-count mjx-container,
-#materi .mt-lab-result-metrics strong mjx-container {
-  font-size: 1em !important;
-}
-#materi .mt-lab-numberline-wrap > p mjx-container {
-  color: var(--lab-ink);
-  font-size: 1em !important;
-}
-
+#materi .mt-lab-result-metrics span { color: var(--lab-muted); font: 400 12px/1.25 "Fredoka", system-ui, sans-serif; }
+#materi .mt-lab-result-metrics strong { color: var(--lab-ink); font: 500 19px/1.2 "Fredoka", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#materi .mt-lab-equation-math { margin-top: 14px; color: var(--lab-ink); font: 500 17px/1.45 "Fredoka", system-ui, sans-serif; overflow-wrap: anywhere; }
+#materi .mt-lab-equation-math mjx-container { max-width: 100%; margin: 0 !important; }
+#materi .mt-lab-result-primary strong mjx-container { font-size: 1.08em !important; }
+#materi .mt-lab-result-metrics strong mjx-container { font-size: 1em !important; }
+#materi .mt-lab-numberline-wrap mjx-container { font-size: 1em !important; }
+/* CHTML can use the lab's Fredoka family for rendered numerals as well. */
+#materi .mt-lab mjx-container[jax="CHTML"],
+#materi .mt-lab mjx-container[jax="CHTML"] * { font-family: "Fredoka", system-ui, sans-serif !important; }
 @media (max-width: 850px) {
-  #materi .mt-lab-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  #materi .mt-lab-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    align-items: start;
-    gap: 16px 20px;
-    padding: 17px 0 0;
-    border-top: 1px solid var(--lab-line);
-    border-left: 0;
-  }
-  #materi .mt-lab-controls-heading,
+  #materi .mt-lab-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px 20px; }
+  #materi .mt-lab-workbench { padding: 0; }
+  #materi .mt-lab-board { min-height: 224px; padding: 24px 0 8px; }
+  #materi .mt-lab-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 18px 20px; padding: 0; border-left: 0; }
   #materi .mt-lab-actions,
   #materi .mt-lab-result { grid-column: 1 / -1; }
-  #materi .mt-lab-controls-heading { margin-bottom: -2px; }
   #materi .mt-lab-result { margin-top: 0; }
 }
 @media (max-width: 560px) {
-  #materi .mt-lab { margin-top: 28px; padding-top: 21px; }
-  #materi .mt-lab-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
-  #materi .mt-lab-heading h3 { font-size: 21px; }
-  #materi .mt-lab-reset { min-height: 31px; }
-  #materi .mt-lab-layout { gap: 15px; }
-  #materi .mt-lab-workbench { padding: 12px 11px 10px; border-radius: 9px; }
-  #materi .mt-lab-workbench-head { align-items: flex-start; flex-direction: column; gap: 9px; }
-  #materi .mt-lab-mode { width: 100%; justify-content: space-between; gap: 8px; }
-  #materi .mt-lab-mode button { font-size: 11px; }
-  #materi .mt-lab-mode button::after { bottom: -13px; }
-  #materi .mt-lab-board { min-height: 190px; padding: 19px 0 14px; }
+  #materi .mt-lab { margin-top: 28px; padding-top: 20px; }
+  #materi .mt-lab-heading { margin-bottom: 12px; }
+  #materi .mt-lab-heading h3 { font-size: 22px; }
+  #materi .mt-lab-layout { gap: 18px; padding: 14px 13px; border-radius: 11px; }
+  #materi .mt-lab-mode { width: 100%; justify-content: space-between; gap: 6px; }
+  #materi .mt-lab-mode button { min-height: 32px; font-size: 12px; }
+  #materi .mt-lab-board { min-height: 188px; padding: 20px 0 6px; }
   #materi .mt-lab-piece { min-height: 60px; padding: 6px 5px; }
-  #materi .mt-lab-circle-unit svg { width: min(118px, 31vw); }
-  #materi .mt-lab-controls { gap: 15px 12px; }
-  #materi .mt-lab-control-label { grid-template-columns: 14px minmax(0,1fr); gap: 5px; }
-  #materi .mt-lab-control-label output { grid-column: 2; font-size: 11px; }
-  #materi .mt-lab-control input[type="range"] { margin-top: 1px; }
-  #materi .mt-lab-actions { gap: 8px 15px; }
-  #materi .mt-lab-result-primary strong { font-size: 29px; }
+  #materi .mt-lab-circle-unit svg { width: min(122px, 31vw); }
+  #materi .mt-lab-controls { gap: 16px 12px; }
+  #materi .mt-lab-control-label { align-items: flex-start; flex-direction: column; gap: 3px; }
+  #materi .mt-lab-control-label output { font-size: 13px; }
+  #materi .mt-lab-actions { gap: 8px 16px; }
+  #materi .mt-lab-result-primary strong { font-size: 34px; }
+  #materi .mt-lab-result-metrics strong { font-size: 18px; }
+  #materi .mt-lab-equation-math { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #materi .mt-lab-reset,
@@ -531,20 +138,12 @@
   #materi .mt-lab-wedge,
   #materi .mt-lab-piece { transition: none; }
 }
-
-/* Pointer/touch selection should not leave a square focus ring around SVG slices or range controls.
-   Keyboard focus remains visible through the :focus-visible rules above. */
 #materi .mt-lab.mt-lab-pointer-active [data-lab-piece]:focus,
 #materi .mt-lab.mt-lab-pointer-active [data-lab-den]:focus,
 #materi .mt-lab.mt-lab-pointer-active [data-lab-units]:focus,
 #materi .mt-lab.mt-lab-pointer-active [data-lab-line]:focus,
 #materi .mt-lab.mt-lab-pointer-active [data-lab-mode]:focus,
 #materi .mt-lab.mt-lab-pointer-active [data-lab-action]:focus,
-#materi .mt-lab.mt-lab-pointer-active .mt-lab-reset:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
+#materi .mt-lab.mt-lab-pointer-active .mt-lab-reset:focus { outline: none !important; box-shadow: none !important; }
 #materi .mt-lab [data-lab-piece],
-#materi .mt-lab input[type="range"] {
-  -webkit-tap-highlight-color: transparent;
-}
+#materi .mt-lab input[type="range"] { -webkit-tap-highlight-color: transparent; }
