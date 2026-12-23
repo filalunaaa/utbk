@@ -50,7 +50,7 @@ html.welcome-on body {
   overflow: hidden;
 }
 #welcome.auth-screen,
-#welcome.auth-screen * { box-sizing: border-box; }
+#welcome.auth-screen *:not(mjx-container):not(mjx-container *) { box-sizing: border-box; }
 #welcome.auth-screen,
 #welcome.auth-screen button,
 #welcome.auth-screen input,
@@ -390,8 +390,8 @@ html.welcome-on #welcome.auth-screen,
   background-repeat: repeat !important;
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
-html.welcome-on #welcome.auth-screen *,
-:root[data-theme="dark"] #welcome.auth-screen * {
+html.welcome-on #welcome.auth-screen *:not(mjx-container):not(mjx-container *),
+:root[data-theme="dark"] #welcome.auth-screen *:not(mjx-container):not(mjx-container *) {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 html.welcome-on #welcome.auth-screen .auth-brand span,
