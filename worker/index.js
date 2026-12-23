@@ -318,6 +318,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.pathname === "/api/__lab-asset-check" && request.method === "GET") {
+      const probe = await fetchRepoStaticAsset("/js/jelajahi-materi.js", "?v=nalarine-lab-source-probe");
+      if (!probe) return Response.json({ error: "Asset unavailable", build: FRONTEND_BUILD, commit: FRONTEND_COMMIT }, { status: 503 });
+      const body = await probe.text();
+      return Response.json({
+        build: FRONTEND_BUILD,
+        commit: FRONTEND_COMMIT,
+        source: probe.headers.get("X-Nalarine-Asset-Source"),
+        servedBuild: probe.headers.get("X-Nalarine-Build"),
+        length: body.length,
+        hasAlgebraLab: body.includes("function mountLabAljabar"),
+        hasCorrectSequenceScale: body.includes("base=96,out=''") && body.includes("Math.abs(v)*54/max"),
+        hasOldSequenceScale: body.includes("base=126,out=''") || body.includes("Math.abs(v)*78/max")
+      }, { headers: { "Cache-Control": "no-store" } });
+    }
+
     // Social preview: both legacy .jpg and canonical .png URLs map to the JPEG asset.
     if (url.pathname === "/og-image.jpg" || url.pathname === "/og-image.png") {
       const assetUrl = new URL(request.url);
