@@ -1,0 +1,23 @@
+/* Graph pan at 100%: keep the scrollable movement area invisible but usable. */
+.ng-zoomable-graph .ng-zoom-viewport {
+  scrollbar-width: none !important;
+  overscroll-behavior: contain;
+}
+
+.ng-zoomable-graph .ng-zoom-viewport::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.ng-zoomable-graph:fullscreen .ng-zoom-viewport,
+.ng-zoomable-graph.ng-fullscreen-fallback .ng-zoom-viewport {
+  display: block !important;
+  overflow: auto !important;
+}
+
+.ng-zoomable-graph:fullscreen .ng-zoom-stage,
+.ng-zoomable-graph.ng-fullscreen-fallback .ng-zoom-stage {
+  max-width: none !important;
+  margin: 0 !important;
+}
