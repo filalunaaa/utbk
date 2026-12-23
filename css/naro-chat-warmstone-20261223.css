@@ -265,7 +265,7 @@ body[data-hal="kuis"] {
 #naro-ai-panel .naro-chat-message-meta {
   padding: 0 3px !important;
   color: var(--naro-muted) !important;
-  font: 400 10px/1.25 "IBM Plex Mono", ui-monospace, monospace !important;
+  font: 400 10px/1.25 "Fredoka", ui-monospace, system-ui, sans-serif !important;
   font-variant-numeric: tabular-nums;
 }
 #naro-ai-panel .naro-chat-bubble p { margin: 0 0 9px !important; }
@@ -461,7 +461,7 @@ body[data-hal="kuis"] {
   border-radius: 6px;
   background: var(--naro-raised) !important;
   color: var(--naro-muted) !important;
-  font: 400 10px/1 "IBM Plex Mono", ui-monospace, monospace !important;
+  font: 400 10px/1 "Fredoka", ui-monospace, system-ui, sans-serif !important;
 }
 #naro-ai-panel .naro-history-close {
   width: 34px !important;
@@ -506,7 +506,7 @@ body[data-hal="kuis"] {
 #naro-ai-panel .naro-history-group-label {
   padding: 12px 8px 5px !important;
   color: var(--naro-muted) !important;
-  font: 400 10px/1.3 "IBM Plex Mono", ui-monospace, monospace !important;
+  font: 400 10px/1.3 "Fredoka", ui-monospace, system-ui, sans-serif !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
