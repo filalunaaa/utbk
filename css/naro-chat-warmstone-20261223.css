@@ -55,7 +55,7 @@ body[data-hal="kuis"] {
   }
 }
 #naro-ai-panel .naro-chat-shell,
-#naro-ai-panel .naro-chat-shell * {
+#naro-ai-panel .naro-chat-shell *:not(mjx-container):not(mjx-container *) {
   box-sizing: border-box;
 }
 #naro-ai-panel .naro-chat-shell {
