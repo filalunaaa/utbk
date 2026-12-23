@@ -1124,6 +1124,7 @@
   function mountLabAljabar(root){
     if(!root||root.dataset.labReady==='1')return;
     root.dataset.labReady='1';
+    root.classList.add('mt-algebra-lab');
     var defaults={tab:'expression',a:2,x:3,b:4,ea:2,eb:4,ec:10,m:2,k:1,lx:2,qa:1,qb:-2,qc:-3,seq:'arithmetic',first:2,diff:3,ratio:2,count:6};
     var state={};
     Object.keys(defaults).forEach(function(k){state[k]=defaults[k]});
@@ -1228,13 +1229,15 @@
           '<p class="ma-solution-state">'+(b===c?'Semua nilai x memenuhi persamaan ini.':'Tidak ada nilai x yang memenuhi persamaan ini.')+'</p>'+
           '<p class="ma-explain">'+(b===c?'Karena suku x bernilai nol dan kedua ruas sama, pernyataan ini selalu benar.':'Karena koefisien x nol, nilai x tidak berpengaruh. Kedua ruas berbeda sehingga persamaan tidak dapat dipenuhi.')+'</p></div>';
       }
-      var num=c-b,x=num/a,undo=b<0?'Tambahkan kedua ruas dengan '+fmt(Math.abs(b)):'Kurangi kedua ruas dengan '+fmt(b);
+      var num=c-b,x=num/a,approx=Number(x.toFixed(4)),undo=b<0?'Tambahkan kedua ruas dengan '+fmt(Math.abs(b)):'Kurangi kedua ruas dengan '+fmt(b);
+      var checked=a*approx+b;
+      var xText=String(approx).replace('.',',');
       return '<div class="ma-equation">'+html+
         '<ol class="ma-equation-steps">'+
           '<li><span>'+undo+'</span><strong>'+fmt(a)+'x = '+fmt(num)+'</strong></li>'+
           '<li><span>Bagi kedua ruas dengan '+fmt(a)+'</span><strong>x = '+fmt(num)+' ÷ '+fmt(a)+'</strong></li>'+
-          '<li class="is-answer"><span>Nilai x yang memenuhi</span><strong>x = '+fmt(x)+'</strong></li>'+
-        '</ol><p class="ma-explain">Pemeriksaan: '+fmt(a)+' × '+fmt(x)+' + '+fmt(b)+' = '+fmt(c)+'. Kedua ruas bernilai sama.</p></div>';
+          '<li class="is-answer"><span>Nilai x</span><strong>x ≈ '+xText+'</strong></li>'+
+        '</ol><p class="ma-explain">Pemeriksaan dengan nilai pendekatan: '+fmt(a)+' × '+xText+' + '+fmt(b)+' ≈ '+fmt(checked)+'. Ruas kanan = '+fmt(c)+'.</p></div>';
     }
     function chartSvg(path,label){
       var x0=48,x1=552,y0=18,y1=164;
