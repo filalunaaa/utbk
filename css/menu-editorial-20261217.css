@@ -339,7 +339,7 @@ main.container {
 }
 
 :is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) .input,
-:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+:is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="range"]),
 :is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) select,
 :is(#menu, #materi, #setup, #tryout, #profil, #pengaturan, #rekomendasi, #laporan-admin, #bank, #koleksi, #riwayatdetail, #statistik) textarea {
   border-radius: 4px !important;
