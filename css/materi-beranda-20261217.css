@@ -35,7 +35,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
   color: var(--materi-accent) !important;
   stroke: var(--materi-accent) !important;
 }
-#materi, #materi * { box-sizing: border-box; }
+#materi, #materi *:not(mjx-container):not(mjx-container *) { box-sizing: border-box; }
 #materi {
   width: 100%;
   max-width: 1180px;
@@ -510,7 +510,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
 
 /* Beranda typography: keep every material label in the same family. */
 #materi,
-#materi * {
+#materi *:not(mjx-container):not(mjx-container *) {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 #materi .mt-head h2 {
@@ -807,7 +807,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
    type scale and chart treatment used by #menu.
    ========================================================================== */
 #materi,
-#materi * {
+#materi *:not(mjx-container):not(mjx-container *) {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 
