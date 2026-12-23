@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "2c506ea591050cc831c1de2b8ed202e64eb31665";
-const FRONTEND_BUILD = "aljabar-lab-20261223-03";
+const FRONTEND_COMMIT = "22af21dafeaa35aac8fdd32a623f0cb387949afd";
+const FRONTEND_BUILD = "aljabar-lab-20261223-04";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
@@ -318,21 +318,6 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/__lab-asset-check" && request.method === "GET") {
-      const probe = await fetchRepoStaticAsset("/js/jelajahi-materi.js", "?v=nalarine-lab-source-probe");
-      if (!probe) return Response.json({ error: "Asset unavailable", build: FRONTEND_BUILD, commit: FRONTEND_COMMIT }, { status: 503 });
-      const body = await probe.text();
-      return Response.json({
-        build: FRONTEND_BUILD,
-        commit: FRONTEND_COMMIT,
-        source: probe.headers.get("X-Nalarine-Asset-Source"),
-        servedBuild: probe.headers.get("X-Nalarine-Build"),
-        length: body.length,
-        hasAlgebraLab: body.includes("function mountLabAljabar"),
-        hasCorrectSequenceScale: body.includes("base=96,out=''") && body.includes("Math.abs(v)*54/max"),
-        hasOldSequenceScale: body.includes("base=126,out=''") || body.includes("Math.abs(v)*78/max")
-      }, { headers: { "Cache-Control": "no-store" } });
-    }
 
     // Social preview: both legacy .jpg and canonical .png URLs map to the JPEG asset.
     if (url.pathname === "/og-image.jpg" || url.pathname === "/og-image.png") {
