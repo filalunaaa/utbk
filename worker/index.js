@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "455406a8820a7cc18de39a7b50726afc7a75f189";
-const FRONTEND_BUILD = "mathjax-native-chtml-subtree-20261223-15";
+const FRONTEND_COMMIT = "6139e61331bada3a9ec8ce5dcef735cad627b5b2";
+const FRONTEND_BUILD = "lab-slider-transparent-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
