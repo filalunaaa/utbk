@@ -47,6 +47,8 @@ body[data-hal="tryout"] .bottomnav .nav-link.nl.aktif svg {
 #tryout,
 #tryout * {
   box-sizing: border-box;
+}
+#tryout {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 
