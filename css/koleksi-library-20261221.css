@@ -111,7 +111,7 @@ body[data-hal="koleksi"] main.container {
 }
 #koleksi .koleksi-status-tab b {
   color: inherit;
-  font: 500 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+  font: 500 12px/1 "Fredoka", ui-monospace, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 #koleksi .koleksi-status-tab[aria-pressed="true"] {
@@ -465,7 +465,7 @@ body[data-hal="koleksi"] main.container {
 }
 #koleksi .koleksi-status-option:hover:not([aria-pressed="true"]) { background:var(--koleksi-stone); color:var(--koleksi-ink); }
 #koleksi .koleksi-status-option[aria-pressed="true"] { background:var(--koleksi-ink); color:var(--koleksi-surface); font-weight:600; }
-#koleksi .koleksi-status-option b { color:inherit; font:500 12px/1 "IBM Plex Mono",monospace!important; font-variant-numeric:tabular-nums; }
+#koleksi .koleksi-status-option b { color:inherit; font:500 12px/1 "Fredoka", system-ui, sans-serif!important; font-variant-numeric:tabular-nums; }
 #koleksi .koleksi-filter-fields { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:13px!important; }
 #koleksi .koleksi-filter-fields label { display:grid; gap:6px; min-width:0; color:var(--koleksi-muted); font:500 12px/1.3 "Fredoka",system-ui,sans-serif; }
 #koleksi .koleksi-filter-reset {
@@ -535,7 +535,7 @@ body[data-hal="koleksi"] main.container {
 #koleksi .koleksi-index {
  display:inline-flex; align-items:center; justify-content:center; flex:0 0 30px; width:30px; height:30px;
  border:1px solid var(--koleksi-line); border-radius:8px; color:var(--koleksi-muted);
- font:500 11px/1 "IBM Plex Mono",monospace!important; font-variant-numeric:tabular-nums;
+ font:500 11px/1 "Fredoka", system-ui, sans-serif!important; font-variant-numeric:tabular-nums;
 }
 #koleksi .koleksi-card-ident { flex:1 1 auto; min-width:0; padding-top:1px; }
 #koleksi .koleksi-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:7px; min-width:0; color:var(--koleksi-muted); font:400 12px/1.45 "Fredoka",system-ui,sans-serif; }
@@ -737,7 +737,7 @@ body[data-hal="koleksi"] main.container {
   background: transparent !important;
   box-shadow: none !important;
   color: var(--koleksi-muted);
-  font: 500 12px/1.35 "IBM Plex Mono", ui-monospace, monospace !important;
+  font: 500 12px/1.35 "Fredoka", ui-monospace, system-ui, sans-serif !important;
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
