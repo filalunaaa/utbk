@@ -740,7 +740,7 @@ main.container {
 #bank .stat-tile strong,
 #laporan-admin .stat-tile strong {
   color: var(--menu-ink) !important;
-  font: 500 26px/1.2 "IBM Plex Mono", monospace !important;
+  font: 500 26px/1.2 "Fredoka", system-ui, sans-serif !important;
 }
 
 :is(#statistik, #riwayatdetail, #koleksi, #bank, #laporan-admin) :is(.mapel-pivot, .riwayat-topik, .kartu-soal, .bank-item, .laporan-item) {
