@@ -726,7 +726,19 @@
       summary.textContent=section.title;
       var body=document.createElement('div');
       body.className='mt-lesson-segment-body';
-      section.nodes.forEach(function(node){body.appendChild(node)});
+      section.nodes.forEach(function(node){
+        if(node.nodeType===1&&node.tagName==='TABLE'){
+          var scroll=document.createElement('div');
+          scroll.className='mt-lesson-table-scroll';
+          scroll.setAttribute('role','region');
+          scroll.setAttribute('aria-label','Tabel materi. Gulir mendatar untuk membaca semua kolom.');
+          scroll.tabIndex=0;
+          scroll.appendChild(node);
+          body.appendChild(scroll);
+          return;
+        }
+        body.appendChild(node);
+      });
       details.appendChild(summary);
       details.appendChild(body);
       target.appendChild(details);
