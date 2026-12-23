@@ -42,9 +42,9 @@ body[data-hal="riwayatdetail"] main.container {
 }
 
 #riwayatdetail,
-#riwayatdetail *,
-#riwayatdetail *::before,
-#riwayatdetail *::after {
+#riwayatdetail *:not(mjx-container):not(mjx-container *),
+#riwayatdetail *:not(mjx-container):not(mjx-container *)::before,
+#riwayatdetail *:not(mjx-container):not(mjx-container *)::after {
   box-sizing: border-box;
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
