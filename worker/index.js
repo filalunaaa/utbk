@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "968b1fb1a4d7cfcda37d4275df79a2efc0b130a7";
-const FRONTEND_BUILD = "topic-reading-layout-20261223-01";
+const FRONTEND_COMMIT = "634c4bdc315e34930386abd490e7c6ae3073bf66";
+const FRONTEND_BUILD = "rumpun-reading-layout-20261223-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
