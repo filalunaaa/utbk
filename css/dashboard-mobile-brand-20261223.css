@@ -1,11 +1,12 @@
-/* Dashboard mobile wordmark — scale with viewport while preserving its 4:1 crop. */
+/* Shared mobile wordmark sizing for every app menu, not only Beranda. */
 @media (max-width: 899px) {
-  body[data-hal="menu"] .topbar .brand.brand-link {
+  body .topbar .brand.brand-link {
+    display: inline-flex !important;
     flex: 0 0 auto !important;
     min-width: 0 !important;
   }
 
-  body[data-hal="menu"] .topbar .brand.brand-link .brand-logo {
+  body .topbar .brand.brand-link .brand-logo {
     display: block !important;
     width: min(42vw, 168px) !important;
     min-width: 120px !important;
