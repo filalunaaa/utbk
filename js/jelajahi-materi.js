@@ -452,6 +452,15 @@
         state.units=next;draw();
       }
     });
+    // Hilangkan ring fokus yang hanya berasal dari pointer/touch.
+    // Fokus keyboard tetap memakai :focus-visible agar navigasi aksesibel.
+    root.addEventListener('pointerdown',function(){
+      root.classList.add('mt-lab-pointer-active');
+    },true);
+    root.addEventListener('keydown',function(){
+      root.classList.remove('mt-lab-pointer-active');
+    },true);
+
     root.addEventListener('click',function(e){
       var mode=e.target.closest('[data-lab-mode]');
       if(mode){state.mode=mode.dataset.labMode;draw();return}
