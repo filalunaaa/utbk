@@ -35,7 +35,7 @@
     var base = { versi: 1, judul: 'Grafik baru' };
     if (type === 'bar') return Object.assign(base, { jenis: 'bar', sumbuX: 'Kategori', sumbuY: 'Nilai', namaDataset: 'Jumlah', kategori: [{ nama: 'A', nilai: 5 }, { nama: 'B', nilai: 8 }, { nama: 'C', nilai: 3 }] });
     if (type === 'line') return Object.assign(base, { jenis: 'line', sumbuX: 'Waktu', sumbuY: 'Nilai', kategori: ['Jan', 'Feb', 'Mar'], datasets: [{ nama: 'Dataset 1', nilai: [4, 7, 5] }] });
-    if (type === 'pie') return Object.assign(base, { jenis: 'pie', kategori: [{ nama: 'Kategori A', nilai: 40 }, { nama: 'Kategori B', nilai: 35 }, { nama: 'Kategori C', nilai: 25 }] });
+    if (type === 'pie') return Object.assign(base, { jenis: 'pie', kategori: [{ nama: 'Kategori A', nilai: 40 }, { nama: 'Kategori B', nilai: 35 }, { nama: 'Kategori C', nilai: 25 }], tampilkanNamaKategori: true });
     if (type === 'bangun-ruang') return Object.assign(base, { jenis: 'bangun_ruang', bentuk: 'kubus', sisi: 5, panjang: 6, lebar: 4, tinggi: 5, alas: 4, tinggiAlas: 3, panjangPrisma: 6, panjangAlas: 5, lebarAlas: 4, jariJari: 3, jumlahSisi: 5, labelUkuran: true });
     if (type === 'bangun-datar') return Object.assign(base, { jenis: 'bangun_datar', bentuk: 'persegi_panjang', panjang: 8, lebar: 5, alas: 8, tinggi: 6, sisi: 6, diagonal: 8, jariJari: 4, labelUkuran: true, tandaKongruen: true });
     if (type === 'geometry-2d') return Object.assign(base, { jenis: 'geometry_scene', sceneWidth: 1000, sceneHeight: 620, selectedId: 'geo-1', objects: [
@@ -1789,6 +1789,70 @@
         tooltip: { enabled: true }
       }
     };
+    var pieCategoryLabelPlugin = {
+      id: 'nalarinePieCategoryLabels',
+      afterDatasetsDraw: function (chart) {
+        var settings = chart.options.plugins && chart.options.plugins.nalarinePieCategoryLabels;
+        if (!settings || settings.display !== true || chart.config.type !== 'pie') return;
+        var meta = chart.getDatasetMeta(0);
+        var dataset = chart.data.datasets[0];
+        if (!meta || !Array.isArray(meta.data) || !dataset) return;
+
+        var ctx = chart.ctx;
+        var colors = dataset.backgroundColor;
+        ctx.save();
+        meta.data.forEach(function (arc, index) {
+          var name = String(chart.data.labels[index] || '').trim();
+          var start = Number(arc && arc.startAngle);
+          var end = Number(arc && arc.endAngle);
+          var outerRadius = Number(arc && arc.outerRadius);
+          var innerRadius = Number(arc && arc.innerRadius) || 0;
+          if (!name || !Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(outerRadius) || outerRadius <= 0) return;
+
+          var angle = Math.abs(end - start);
+          var radius = innerRadius + (outerRadius - innerRadius) * 0.52;
+          var availableWidth = 2 * radius * Math.sin(Math.min(Math.PI, angle) / 2);
+          if (angle < 0.22 || availableWidth < 24) return;
+
+          var fontSize = Math.max(11, Math.min(13, Math.round(outerRadius * 0.12)));
+          ctx.font = '600 ' + fontSize + 'px Fredoka, sans-serif';
+          if (ctx.measureText(name).width + 10 > availableWidth) return;
+
+          var point = typeof arc.getCenterPoint === 'function'
+            ? arc.getCenterPoint()
+            : {
+                x: arc.x + Math.cos((start + end) / 2) * radius,
+                y: arc.y + Math.sin((start + end) / 2) * radius
+              };
+          var background = Array.isArray(colors) ? colors[index] : colors;
+          var match = String(background || '').match(/^#([0-9a-f]{6})$/i);
+          var textColor = '#ffffff';
+          var outlineColor = 'rgba(15, 23, 42, 0.42)';
+          if (match) {
+            var hex = match[1];
+            var channels = [0, 2, 4].map(function (offset) {
+              var value = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+              return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+            });
+            var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            if (luminance > 0.179) {
+              textColor = '#172033';
+              outlineColor = 'rgba(255, 255, 255, 0.78)';
+            }
+          }
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = outlineColor;
+          ctx.fillStyle = textColor;
+          ctx.strokeText(name, point.x, point.y);
+          ctx.fillText(name, point.x, point.y);
+        });
+        ctx.restore();
+      }
+    };
     if (g.jenis === 'bar') {
       type = 'bar';
       labels = g.kategori.map(function (x) { return x.nama; });
@@ -1803,7 +1867,8 @@
       type = 'pie';
       labels = g.kategori.map(function (x) { return x.nama; });
       datasets = [{ label: g.judul || 'Proporsi', data: g.kategori.map(function (x) { return Number(x.nilai); }), backgroundColor: g.kategori.map(function (_, i) { return paletteColor(i); }), borderColor: cssColor('--card', '#fff'), borderWidth: 2 }];
-      options.plugins.legend.position = 'right';
+      options.plugins.legend.position = 'bottom';
+      options.plugins.nalarinePieCategoryLabels = { display: g.tampilkanNamaKategori !== false };
     }
     if (type !== 'pie') {
       options.scales = {
@@ -1812,7 +1877,12 @@
       };
     }
     try {
-      var chart = new window.Chart(canvas.getContext('2d'), { type: type, data: { labels: labels, datasets: datasets }, options: options });
+      var chart = new window.Chart(canvas.getContext('2d'), {
+        type: type,
+        data: { labels: labels, datasets: datasets },
+        options: options,
+        plugins: type === 'pie' ? [pieCategoryLabelPlugin] : []
+      });
       chartInstances.add(chart);
     } catch (e) {
       node.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>';
@@ -3750,6 +3820,8 @@
       html += '<div class="ng-subtitle">Dataset garis</div><div id="ng-dataset-list">' + rowInputs(g.datasets, 'line-dataset') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-dataset">+ Tambah dataset</button><p class="ng-help">Jumlah nilai setiap dataset harus sama dengan jumlah kategori. Contoh: 3, 5, 7.</p>';
     } else if (g.jenis === 'pie') {
       html += '<div class="ng-subtitle">Kategori dan nilai</div><div id="ng-row-list">' + rowInputs(g.kategori, 'pie') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-kategori">+ Tambah kategori</button>';
+      html += '<label class="ng-check"><input type="checkbox" data-ng-field="tampilkanNamaKategori" ' + (g.tampilkanNamaKategori !== false ? 'checked' : '') + '> Tampilkan nama kategori di dalam irisan</label>';
+      html += '<p class="ng-help">Label pada irisan yang terlalu kecil akan disembunyikan agar tidak bertumpuk. Nama lengkap tetap tersedia di legenda.</p>';
     } else if (g.jenis === 'fungsi') {
       html += '<div class="ng-subtitle">Persamaan fungsi</div><div id="ng-row-list">' + rowInputs(g.fungsi, 'fungsi') + '</div><button type="button" class="btn btn-secondary btn-kecil" data-ng-action="add-fungsi">+ Tambah fungsi</button><p class="ng-help">Gunakan x sebagai variabel. Operator yang didukung: +, −, ×, ÷, pangkat (^), serta sqrt, abs, sin, cos, tan, exp, log. Contoh: 2*x+3 atau x^2-4.</p>';
     } else if (g.jenis === 'koordinat') {
@@ -3854,6 +3926,8 @@
     } else if (type === 'pie') {
       g.jenis = 'pie';
       g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="pie"]')).map(function (r) { return { nama: r.querySelector('[data-ng-key="nama"]').value.trim(), nilai: (r.querySelector('[data-ng-key="nilai"]').value.trim() === '' ? NaN : Number(r.querySelector('[data-ng-key="nilai"]').value)) }; });
+      var pieLabelToggle = editorRoot.querySelector('[data-ng-field="tampilkanNamaKategori"]');
+      g.tampilkanNamaKategori = pieLabelToggle ? pieLabelToggle.checked : (draft || {}).tampilkanNamaKategori !== false;
     } else if (type === 'line') {
       g.jenis = 'line'; g.sumbuX = val('sumbuX'); g.sumbuY = val('sumbuY');
       g.kategori = Array.prototype.slice.call(editorRoot.querySelectorAll('[data-ng-row="line-category"]')).map(function (r) { return r.querySelector('[data-ng-key="nama"]').value.trim(); });
@@ -4021,7 +4095,7 @@
         renderEditor();
       } else if (e.target.matches('[data-ng-field="bentuk"]')) {
         var current=readEditorForm()||clone(draft)||blank(editorRoot.querySelector('[data-ng-type]').value);current.bentuk=e.target.value;draft=current;renderEditor();
-      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"], [data-ng-field="labelTitik2D"]')) drawEditorPreview();
+      } else if (e.target.matches('[data-ng-field="hubungkan"], [data-ng-field="labelUkuran"], [data-ng-field="tandaKongruen"], [data-ng-field="labelTitik"], [data-ng-field="labelTitik2D"], [data-ng-field="tampilkanNamaKategori"]')) drawEditorPreview();
     });
     editorRoot.addEventListener('input', function (e) {
       if(e.target.matches('[data-ng-component-key]')){draft=readEditorForm();drawEditorPreview();return;}
