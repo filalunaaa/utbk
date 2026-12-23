@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "f3dfaad1ab3749f576318a423094d3efd8765e56";
-const FRONTEND_BUILD = "aljabar-lab-focus-ring-specificity-fix-20261223-01";
+const FRONTEND_COMMIT = "7697e63d478f695f9bf4edb218c4358fb25a38c8";
+const FRONTEND_BUILD = "geometri-encyclopedic-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
