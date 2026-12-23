@@ -62,7 +62,7 @@ body[data-hal="statistik"] .mobile-menu-toggle {
 }
 
 #statistik,
-#statistik * {
+#statistik *:not(mjx-container):not(mjx-container *) {
   box-sizing:border-box;
   font-family:"Fredoka",system-ui,-apple-system,sans-serif !important;
 }
