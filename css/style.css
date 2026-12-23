@@ -11448,3 +11448,15 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
   max-width: none;
   margin: 0;
 }
+
+/* Fredoka applies to mathematical numerals only. Stretchy operators such as
+   radicals and overbars keep MathJax's own math font and glyph construction. */
+.konten mjx-container[jax="CHTML"] mjx-mn,
+.feedback mjx-container[jax="CHTML"] mjx-mn,
+.teks-soal mjx-container[jax="CHTML"] mjx-mn,
+.opsi-isi mjx-container[jax="CHTML"] mjx-mn,
+.rev-pembahasan mjx-container[jax="CHTML"] mjx-mn,
+#materi .mt-lab mjx-container[jax="CHTML"] mjx-mn {
+  font-family: "Fredoka", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+}
