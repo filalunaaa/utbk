@@ -2810,9 +2810,14 @@
         return [activeTouchPoints[ids[0]], activeTouchPoints[ids[1]]];
       }
       function isEditorObjectDrag(event) {
-        return !!(event.target && event.target.closest &&
-          ((editorRoot && editorRoot.contains(target) && event.target.closest('[data-geo-index]')) ||
-           event.target.closest('.ng-solid-canvas')));
+        if (!event.target || !event.target.closest) return false;
+        if (editorRoot && editorRoot.contains(target) && event.target.closest('[data-geo-index]')) return true;
+        var solidCanvas = event.target.closest('.ng-solid-canvas');
+        if (!solidCanvas) return false;
+        // Saat 3D aktif, canvas hanya mengambil gesture yang dimulai di bidang/rusuk objek.
+        // Area kosong di dalam canvas tetap menjadi area geser viewport luar.
+        if (typeof solidCanvas.__ngSolidHitTest !== 'function') return true;
+        return solidCanvas.__ngSolidHitTest(event.clientX, event.clientY, event.pointerType);
       }
       function beginPan(event, pointerType) {
         var start = {
