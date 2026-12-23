@@ -437,7 +437,7 @@ body[data-hal="koleksi"] main.container {
    !important prevents the shared IBM Plex control rules from leaking into
    Collection filters and buttons. */
 #koleksi,
-#koleksi * {
+#koleksi *:not(mjx-container):not(mjx-container *) {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 
@@ -664,8 +664,8 @@ body[data-hal="koleksi"] main.container {
 #koleksi .koleksi-explanation .konten {
   width: 100%;
 }
-#koleksi .koleksi-question .konten > *,
-#koleksi .koleksi-explanation .konten > * {
+#koleksi .koleksi-question .konten > *:not(mjx-container),
+#koleksi .koleksi-explanation .konten > *:not(mjx-container) {
   max-width: 100%;
   box-sizing: border-box;
 }
