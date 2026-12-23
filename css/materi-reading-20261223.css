@@ -94,3 +94,130 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* Expandable textbook sections — one disclosure per topic segment */
+#materi .mt-lesson-content {
+  min-height: 0;
+}
+#materi .mt-lesson-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0 0 8px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+  color: var(--materi-muted, #6E6D68);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#materi .mt-lesson-tools > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+#materi .mt-lesson-tools button {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--materi-ink, #141413);
+  font: 500 12px/1.4 "Fredoka", system-ui, sans-serif;
+  text-decoration: underline;
+  text-decoration-color: #A7A7A2;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+#materi .mt-lesson-tools button:hover {
+  text-decoration-color: currentColor;
+}
+#materi .mt-lesson-segment {
+  margin: 0;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+}
+#materi .mt-lesson-segment > summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 3px;
+  color: var(--materi-ink, #141413);
+  font: 500 17px/1.4 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+  list-style: none;
+  outline-offset: 4px;
+}
+#materi .mt-lesson-segment > summary::-webkit-details-marker {
+  display: none;
+}
+#materi .mt-lesson-segment > summary::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#materi .mt-lesson-segment[open] > summary::before {
+  transform: rotate(45deg);
+}
+#materi .mt-lesson-segment > summary:hover {
+  color: #0A2C6E;
+}
+#materi .mt-lesson-segment > summary:focus-visible,
+#materi .mt-lesson-tools button:focus-visible {
+  outline: 2px solid #8CA6D8;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#materi .mt-lesson-segment-body {
+  max-width: 76ch;
+  padding: 1px 0 18px 19px;
+  color: var(--materi-ink, #141413);
+}
+#materi .mt-lesson-segment-body > :first-child {
+  margin-top: 0;
+}
+#materi .mt-lesson-segment-body > :last-child {
+  margin-bottom: 0;
+}
+#materi .mt-lesson-segment-body p {
+  margin: 0 0 14px;
+  line-height: 1.85;
+}
+#materi .mt-lesson-segment-body ul,
+#materi .mt-lesson-segment-body ol {
+  margin: 8px 0 16px;
+  padding-left: 24px;
+}
+#materi .mt-lesson-segment-body li {
+  margin: 0 0 7px;
+  padding-left: 2px;
+}
+@media (max-width: 620px) {
+  #materi .mt-lesson-tools {
+    align-items: flex-start;
+  }
+  #materi .mt-lesson-segment > summary {
+    min-height: 46px;
+    gap: 10px;
+    padding: 11px 2px;
+    font-size: 16px;
+  }
+  #materi .mt-lesson-segment-body {
+    padding-left: 17px;
+    padding-bottom: 16px;
+  }
+  #materi .mt-lesson-segment-body p {
+    line-height: 1.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #materi .mt-lesson-segment > summary::before {
+    transition: none;
+  }
+}
