@@ -16,8 +16,8 @@
 }
 html.ob-on #onboarding{display:block}
 html.ob-on body{overflow:hidden;background-color:#fff!important;background-image:radial-gradient(#d7e3f4 1.25px,transparent 1.25px)!important;background-size:20px 20px!important}
-#onboarding,#onboarding *{box-sizing:border-box}
-#onboarding *{font-family:"Fredoka",system-ui,-apple-system,sans-serif!important}
+#onboarding,#onboarding *:not(mjx-container):not(mjx-container *){box-sizing:border-box}
+#onboarding *:not(mjx-container):not(mjx-container *){font-family:"Fredoka",system-ui,-apple-system,sans-serif!important}
 #onboarding button,#onboarding input,#onboarding textarea{font:inherit}
 #onboarding button{-webkit-tap-highlight-color:transparent}
 #onboarding button:focus-visible,#onboarding input:focus-visible,#onboarding textarea:focus-visible{outline:2px solid rgba(59,85,110,.35);outline-offset:2px}
