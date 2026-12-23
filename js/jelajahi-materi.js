@@ -1017,7 +1017,7 @@
 <g stroke-width="1.6" stroke-linejoin="round">
 <path d="M140 160L80 160L80 100L140 100Z" fill="#EAE7E1" stroke="#A8A298"/>
 <path d="M140 160L140 240L220 240L220 160Z" fill="#D8D3CA" stroke="#A8A298"/>
-<path d="M140 100L220 160L280 80L200 40Z" fill="#F2F0EC" stroke="#A8A298"/>
+<path d="M140 100L220 160L280 80L200 20Z" fill="#F2F0EC" stroke="#A8A298"/>
 </g>
 <path d="M140 100L140 160L220 160Z" fill="#FFFFFF" stroke="#141413" stroke-width="2.2" stroke-linejoin="round"/>
 <path d="M140 144H156V160" fill="none" stroke="#141413" stroke-width="1.5"/>
@@ -1195,7 +1195,7 @@
 
 <h4>Koordinat Kartesius</h4>
 <p>Bidang koordinat Kartesius digunakan untuk menunjukkan letak titik dengan dua bilangan. Garis mendatar disebut sumbu-$x$, sedangkan garis tegak disebut sumbu-$y$. Keduanya bertemu pada titik asal, yaitu $(0,0)$. Nilai pertama pada pasangan berurutan $(x,y)$ menunjukkan posisi mendatar, sedangkan nilai kedua menunjukkan posisi tegak.</p>
-<p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,4)$ berada dua satuan ke kiri dan empat satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
+<p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,3)$ berada dua satuan ke kiri dan tiga satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
 <figure style="margin:20px 0 22px">
 <svg viewBox="0 0 620 310" role="img" aria-label="Bidang koordinat Kartesius dengan titik A pada 3,2 dan B pada minus 2,4" style="display:block;width:100%;height:auto">
 <g stroke="#E5E1D8" stroke-width="1">
