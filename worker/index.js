@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "cf3a8fa07fdd161b586005463df6170e0372f959";
-const FRONTEND_BUILD = "proportional-mobile-wordmark-20261223-01";
+const FRONTEND_COMMIT = "ac87ff0362895bd9a84ba6cc0265a7db51b705de";
+const FRONTEND_BUILD = "graph-pan-base-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
