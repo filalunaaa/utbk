@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "a615551c08f3341e544b52851a9073333cb5d81c";
-const FRONTEND_BUILD = "fredoka-math-safe-compact-lab-20261223-06";
+const FRONTEND_COMMIT = "d148ce78c3334ff7dabdaba0a152886622fae0ee";
+const FRONTEND_BUILD = "mathjax-native-layout-safe-20261223-07";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
