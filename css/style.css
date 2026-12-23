@@ -11397,3 +11397,46 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
   box-sizing: border-box;
   overflow: auto;
 }
+
+
+/* MathJax: keep question and explanation formulas within their reading column.
+   Long expressions remain readable through horizontal scrolling instead of clipping. */
+.konten,
+.feedback,
+.teks-soal,
+.opsi-isi,
+.rev-pembahasan {
+  min-width: 0;
+  max-width: 100%;
+}
+.konten mjx-container,
+.feedback mjx-container,
+.teks-soal mjx-container,
+.opsi-isi mjx-container,
+.rev-pembahasan mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.konten mjx-container:not([display="true"]),
+.feedback mjx-container:not([display="true"]),
+.teks-soal mjx-container:not([display="true"]),
+.opsi-isi mjx-container:not([display="true"]),
+.rev-pembahasan mjx-container:not([display="true"]) {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+.konten mjx-container[display="true"],
+.feedback mjx-container[display="true"],
+.teks-soal mjx-container[display="true"],
+.opsi-isi mjx-container[display="true"],
+.rev-pembahasan mjx-container[display="true"] {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 10px 0 !important;
+  padding: 2px 0 5px;
+  box-sizing: border-box;
+}
