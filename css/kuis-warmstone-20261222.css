@@ -425,3 +425,22 @@ body[data-hal="kuis"] main.container { min-height: 100vh; background: transparen
     transition: none !important;
   }
 }
+
+
+/* Current question: solid black selection; keep the numeral legible above the fill. */
+#kuis #ex-nav.ex-nav button.aktif,
+#kuis #ex-nav.ex-nav button.aktif.status-terjawab,
+#kuis #ex-nav.ex-nav button.aktif.status-benar,
+#kuis #ex-nav.ex-nav button.aktif.status-salah,
+#kuis #ex-nav.ex-nav button.aktif.status-parsial {
+  position: relative;
+  z-index: 2;
+  border-color: #141413 !important;
+  background: #141413 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  outline: none;
+  transform: scale(1.08);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
