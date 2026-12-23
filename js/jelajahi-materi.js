@@ -492,7 +492,7 @@
 </ul>
 <p>Jika hasil terasa aneh, jangan langsung mengulang seluruh perhitungan. Kembali ke langkah yang mengubah bentuk bilangan atau menentukan operasi. Sering kali letak kesalahannya ada di sana.</p>
 
-<p><strong>Inti materi:</strong> operasi bilangan menjadi lebih mudah ketika kamu memahami arti setiap angka dan hubungan di antara angka-angka tersebut. Pecahan, desimal, persentase, rasio, pangkat, dan akar bukan kumpulan aturan yang berdiri sendiri. Semuanya adalah cara berbeda untuk menyatakan atau mengolah nilai. Pahami situasinya, pilih bentuk yang paling sesuai, hitung dengan urutan yang benar, lalu periksa apakah hasilnya masuk akal.</p>`
+<p><strong>Inti materi:</strong> operasi bilangan menjadi lebih mudah ketika kamu memahami arti setiap angka dan hubungan di antara angka-angka tersebut. Pecahan, desimal, persentase, rasio, pangkat, dan akar bukan kumpulan aturan yang berdiri sendiri. Semuanya adalah cara berbeda untuk menyatakan atau mengolah nilai. Pahami situasinya, pilih bentuk yang paling sesuai, hitung dengan urutan yang benar, lalu periksa apakah hasilnya masuk akal.</p>`,
     'pk.aljabar': String.raw`<p>Aljabar adalah bagian dari matematika yang menggunakan huruf, angka, dan tanda operasi untuk menyatakan hubungan antarbesaran. Huruf dipakai ketika suatu nilai belum diketahui, dapat berubah, atau mewakili banyak kemungkinan sekaligus. Karena itu, aljabar tidak sekadar mengganti angka dengan huruf. Aljabar membantu kita menuliskan suatu hubungan secara ringkas, lalu menggunakannya untuk mencari nilai yang belum diketahui atau memahami bagaimana satu besaran bergantung pada besaran lain.</p>
 
 <p>Misalnya, harga satu buku adalah Rp8.000. Jika seseorang membeli beberapa buku, total harganya bergantung pada banyak buku yang dibeli. Kita dapat memakai huruf $n$ untuk menyatakan jumlah buku. Total harga dalam rupiah menjadi $8.000n$. Bentuk ini tetap benar untuk satu buku, tiga buku, sepuluh buku, atau jumlah lainnya. Kita tidak perlu menulis perhitungan baru setiap kali jumlah buku berubah.</p>
@@ -646,21 +646,21 @@
 <svg viewBox="0 0 600 300" role="img" aria-label="Grafik dua garis yang berpotongan pada titik empat koma tiga sebagai penyelesaian sistem persamaan linear dua variabel" style="display:block;width:100%;height:auto">
 <g stroke="#E7E3DC" stroke-width="1">
 <path d="M70 30V250 M140 30V250 M210 30V250 M280 30V250 M350 30V250 M420 30V250 M490 30V250"/>
-<path d="M70 30H490 M70 85H490 M70 140H490 M70 195H490 M70 250H490"/>
+<path d="M70 30H490 M70 74H490 M70 118H490 M70 162H490 M70 206H490 M70 250H490"/>
 </g>
 <g stroke="#8B8982" stroke-width="1.6">
 <path d="M70 250H510 M70 265V20"/>
 </g>
 <g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
 <text x="70" y="268">0</text><text x="140" y="268">1</text><text x="210" y="268">2</text><text x="280" y="268">3</text><text x="350" y="268">4</text><text x="420" y="268">5</text><text x="490" y="268">6</text>
-<text x="55" y="254">0</text><text x="55" y="199">1</text><text x="55" y="144">2</text><text x="55" y="89">3</text><text x="55" y="34">4</text>
+<text x="55" y="254">0</text><text x="55" y="210">1</text><text x="55" y="166">2</text><text x="55" y="122">3</text><text x="55" y="78">4</text><text x="55" y="34">5</text>
 <text x="520" y="254">x</text><text x="78" y="18">y</text>
 </g>
-<path d="M70 30 L350 85 L490 112.5" fill="none" stroke="#141413" stroke-width="2.5"/>
-<path d="M70 195 L350 85 L490 30" fill="none" stroke="#77756F" stroke-width="2.5" stroke-dasharray="6 4"/>
-<circle cx="350" cy="85" r="5.5" fill="#141413"/>
-<path d="M350 85 L385 52" stroke="#141413" stroke-width="1.2"/>
-<text x="390" y="48" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">(4, 3)</text>
+<path d="M280 30 L490 294" fill="none" stroke="#141413" stroke-width="2.5"/>
+<path d="M140 250 L490 30" fill="none" stroke="#77756F" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="350" cy="118" r="5.5" fill="#141413"/>
+<path d="M350 118 L385 84" stroke="#141413" stroke-width="1.2"/>
+<text x="390" y="80" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">(4, 3)</text>
 <text x="180" y="59" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">Garis 1</text>
 <text x="180" y="224" fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="12">Garis 2</text>
 </svg>
@@ -777,19 +777,18 @@
 <figure style="margin:20px 0 22px">
 <svg viewBox="0 0 600 320" role="img" aria-label="Grafik fungsi kuadrat y sama dengan x kuadrat dikurangi empat x ditambah tiga, dengan akar satu dan tiga serta titik puncak dua koma minus satu" style="display:block;width:100%;height:auto">
 <g stroke="#E7E3DC" stroke-width="1">
-<path d="M80 30V275 M150 30V275 M220 30V275 M290 30V275 M360 30V275 M430 30V275 M500 30V275"/>
+<path d="M80 30V275 M150 30V275 M220 30V275 M290 30V275 M360 30V275 M430 30V275 M500 30V275 M570 30V275"/>
 <path d="M80 45H520 M80 90H520 M80 135H520 M80 180H520 M80 225H520 M80 270H520"/>
 </g>
 <g stroke="#8B8982" stroke-width="1.5">
-<path d="M65 180H535 M290 285V22"/>
+<path d="M65 180H585 M290 285V22"/>
 </g>
 <g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
-<text x="150" y="197">−2</text><text x="220" y="197">−1</text><text x="290" y="197">0</text><text x="360" y="197">1</text><text x="430" y="197">2</text><text x="500" y="197">3</text>
+<text x="150" y="197">−2</text><text x="220" y="197">−1</text><text x="290" y="197">0</text><text x="360" y="197">1</text><text x="430" y="197">2</text><text x="500" y="197">3</text><text x="570" y="197">4</text>
 <text x="50" y="184">0</text><text x="50" y="139">1</text><text x="50" y="94">2</text><text x="50" y="49">3</text><text x="50" y="229">−1</text>
 <text x="545" y="184">x</text><text x="300" y="20">y</text>
 </g>
-<path d="M220 45 Q325 300 430 225 Q500 150 500 45" fill="none" stroke="#141413" stroke-width="2.7" opacity="0"/>
-<path d="M150 45 Q220 180 290 225 Q360 270 430 225 Q500 180 535 135" fill="none" stroke="#141413" stroke-width="2.7"/>
+<path d="M290 45 Q430 405 570 45" fill="none" stroke="#141413" stroke-width="2.7"/>
 <circle cx="360" cy="180" r="5" fill="#141413"/><circle cx="500" cy="180" r="5" fill="#141413"/>
 <circle cx="430" cy="225" r="5.5" fill="#141413"/>
 <text x="365" y="166" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(1, 0)</text>
