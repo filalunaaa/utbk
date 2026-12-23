@@ -465,11 +465,25 @@
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-#materi .mt-lab-equation code {
+#materi .mt-lab-equation-math {
   color: var(--lab-ink);
-  font: 11px/1.6 "IBM Plex Mono", monospace;
-  white-space: normal;
+  font: 400 14px/1.65 "IBM Plex Sans", system-ui, sans-serif;
   overflow-wrap: anywhere;
+}
+#materi .mt-lab-equation-math mjx-container {
+  max-width: 100%;
+  margin: 0 !important;
+}
+#materi .mt-lab-result-primary strong mjx-container {
+  font-size: 1.08em !important;
+}
+#materi .mt-lab-piece-count mjx-container,
+#materi .mt-lab-result-metrics strong mjx-container {
+  font-size: 1em !important;
+}
+#materi .mt-lab-numberline-wrap > p mjx-container {
+  color: var(--lab-ink);
+  font-size: 1em !important;
 }
 
 @media (max-width: 850px) {
