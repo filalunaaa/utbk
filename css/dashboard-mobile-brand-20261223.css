@@ -1,0 +1,20 @@
+/* Dashboard mobile wordmark — scale with viewport while preserving its 4:1 crop. */
+@media (max-width: 899px) {
+  body[data-hal="menu"] .topbar .brand.brand-link {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+
+  body[data-hal="menu"] .topbar .brand.brand-link .brand-logo {
+    display: block !important;
+    width: min(42vw, 168px) !important;
+    min-width: 120px !important;
+    max-width: calc(100vw - 160px) !important;
+    height: min(10.5vw, 42px) !important;
+    min-height: 30px !important;
+    max-height: 42px !important;
+    flex: 0 0 auto !important;
+    object-fit: cover !important;
+    object-position: center 50% !important;
+  }
+}
