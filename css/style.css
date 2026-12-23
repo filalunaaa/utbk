@@ -8690,6 +8690,8 @@ body[data-hal="menu"] .dash-gear {
 #menu.dashboard-page,
 #menu.dashboard-page * {
   box-sizing: border-box;
+}
+#menu.dashboard-page {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
 #menu.dashboard-page {
