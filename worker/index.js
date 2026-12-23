@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "644f8a2360002cac61617fdaa4cfbed5e71f2333";
-const FRONTEND_BUILD = "lab-slider-transparent-20261223-02";
+const FRONTEND_COMMIT = "cc776f4bde5eea903d3a8f75181ce4af74525800";
+const FRONTEND_BUILD = "menu-inputs-except-ranges-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
