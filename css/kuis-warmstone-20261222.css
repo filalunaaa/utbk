@@ -46,10 +46,10 @@ body[data-hal="kuis"] main.container { min-height: 100vh; background: transparen
   color: var(--practice-ink);
 }
 #kuis .ex-head,
-#kuis .ex-head *,
+#kuis .ex-head *:not(mjx-container):not(mjx-container *),
 #kuis .ex-prog,
 #kuis .ex-question-main,
-#kuis .ex-question-main * {
+#kuis .ex-question-main *:not(mjx-container):not(mjx-container *) {
   box-sizing: border-box;
 }
 /* Use Fredoka on the content root. MathJax descendants must retain their
