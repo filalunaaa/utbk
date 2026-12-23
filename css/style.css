@@ -11378,3 +11378,17 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 @media(prefers-reduced-motion:reduce){
   
 }
+
+
+/* 3D solid inside a zoom viewport: keep one outer frame, not a second canvas box. */
+.ng-zoom-stage .ng-solid-canvas {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ng-zoomable-graph.is-panning .ng-zoom-viewport,
+.ng-zoomable-graph.is-panning .ng-zoom-stage,
+.ng-zoomable-graph.is-panning .ng-solid-canvas {
+  cursor: grabbing !important;
+}
