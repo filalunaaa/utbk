@@ -572,23 +572,17 @@
     function selectedCount(){return Object.keys(state.selected).length}
     function gcd(a,b){while(b){var t=b;b=a%b;a=t}return a||1}
     function decimal(v){var s=(v).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
-    function texFraction(n,d){return d===1?String(n):'\\frac{'+n+'}{'+d+'}'}
-    function texDecimal(v){return decimal(v).replace(',', '{,}')}
+    function texNumber(value){return '\\text{'+String(value)+'}'}
+    function texFraction(n,d){return d===1?texNumber(n):'\\frac{'+texNumber(n)+'}{'+texNumber(d)+'}'}
+    function texDecimal(v){return texNumber(decimal(v))}
     function texInline(value){return '\\('+value+'\\)'}
     function setFirst(count){state.selected={};var max=state.units*state.den;count=Math.max(0,Math.min(max,count));for(var i=0;i<count;i++)state.selected[i]=true}
     function resultMarkup(){
       var count=selectedCount(),den=state.den,div=gcd(count,den),simpleN=count/div,simpleD=den/div;
-      var frac=texFraction(count,den),shortFrac=texFraction(simpleN,simpleD);
-      var expression=frac;
-      if(shortFrac!==frac)expression+=' = '+shortFrac;
-      if(count>den){
-        var whole=Math.floor(count/den),rem=count%den;
-        expression+=' = '+(rem?whole+'\\, '+texFraction(rem,den):String(whole));
-      }
-      expression+=' = '+texDecimal(count/den)+' = '+texDecimal(count/den*100)+'\\%';
+      var shortFrac=texFraction(simpleN,simpleD);
+      var percent=texDecimal(count/den*100)+'\\%';
       return '<div class="mt-lab-result-main"><div class="mt-lab-result-primary"><strong>'+texInline(shortFrac)+'</strong></div></div>'+
-        '<div class="mt-lab-result-metrics"><div><span>Desimal</span><strong>'+texInline(texDecimal(count/den))+'</strong></div><div><span>Persentase</span><strong>'+texInline(texDecimal(count/den*100)+'\\%')+'</strong></div></div>'+
-        '<div class="mt-lab-equation-math">'+texInline(expression)+'</div>';
+        '<div class="mt-lab-result-metrics"><div><span>Desimal</span><strong>'+texInline(texDecimal(count/den))+'</strong></div><div><span>Persentase</span><strong>'+texInline(percent)+'</strong></div></div>';
     }
     function barBoard(){
       var out='<div class="mt-lab-bars">';
