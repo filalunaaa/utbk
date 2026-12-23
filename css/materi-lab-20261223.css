@@ -103,7 +103,7 @@
 #materi .mt-lab-control input[type="range"]::-moz-range-track { height: 3px; border-radius: 0; background: #D8D3CA; }
 #materi .mt-lab-control input[type="range"]::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.5px; border: 2px solid var(--lab-paper); border-radius: 50%; appearance: none; background: var(--lab-ink); box-shadow: 0 0 0 1px var(--lab-ink); }
 #materi .mt-lab-control input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--lab-paper); border-radius: 50%; background: var(--lab-ink); box-shadow: 0 0 0 1px var(--lab-ink); }
-#materi .mt-lab-control input[type="range"]:focus-visible,
+#materi .mt-lab-control:not(.ma-control) input[type="range"]:focus-visible,
 #materi .mt-lab-piece:focus-visible,
 #materi .mt-lab-wedge:focus-visible,
 #materi .mt-lab-numberline:focus-visible,
@@ -336,7 +336,8 @@
 #materi .mt-algebra-lab .ma-tab:focus-visible,
 #materi .mt-algebra-lab .ma-sequence-mode button:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 3px; }
 /* Slider keyboard focus: no blue frame around the track; signal focus on the thumb instead. */
-#materi .mt-algebra-lab .ma-control input:focus-visible { outline: none !important; box-shadow: none !important; }
+#materi .mt-algebra-lab .mt-lab-control.ma-control input[type="range"]:focus,
+#materi .mt-algebra-lab .mt-lab-control.ma-control input[type="range"]:focus-visible { outline: none !important; outline-offset: 0 !important; box-shadow: none !important; }
 #materi .mt-algebra-lab .ma-control input:focus-visible::-webkit-slider-thumb { transform: scale(1.18); }
 #materi .mt-algebra-lab .ma-control input:focus-visible::-moz-range-thumb { transform: scale(1.18); }
 #materi .mt-algebra-lab.mt-lab-pointer-active .ma-tab:focus,
