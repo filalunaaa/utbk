@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "27890f0bc46f373281f3c694ad1cf3d077b47060";
-const FRONTEND_BUILD = "table-render-scroll-20261223-01";
+const FRONTEND_COMMIT = "9003a69b9552f72ff8be6de63bf469ce813be3b1";
+const FRONTEND_BUILD = "lab-latex-mathjax-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
