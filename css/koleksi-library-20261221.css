@@ -669,22 +669,23 @@ body[data-hal="koleksi"] main.container {
   max-width: 100%;
   box-sizing: border-box;
 }
+/* Keep inline MathJax in the text line; do not create a clipping scrollport. */
 #koleksi .koleksi-question .konten mjx-container:not([display="true"]),
 #koleksi .koleksi-explanation .konten mjx-container:not([display="true"]) {
-  display: inline-block;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: middle;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-inline: contain;
 }
 #koleksi .koleksi-question .konten mjx-container[display="true"],
 #koleksi .koleksi-explanation .konten mjx-container[display="true"] {
   display: block;
+  width: fit-content;
   max-width: 100%;
+  margin: 12px auto;
+  padding: .4em .25em .5em;
+  box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-inline: contain;
 }
