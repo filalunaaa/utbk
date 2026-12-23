@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "c535e9155da3ab31a13381022008597b23adb20c";
-const FRONTEND_BUILD = "geometri-diagram-corrected-20261223-01";
+const FRONTEND_COMMIT = "8124e62dbe07d33e97fbf793ee83a09e76177ed0";
+const FRONTEND_BUILD = "geometri-diagram-corrected-20261223-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
