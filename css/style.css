@@ -11399,13 +11399,15 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 }
 
 
-/* MathJax layout: center when it fits, safe-start when it needs scrolling.
-   Vertical breathing room keeps tall radicals and accents from being clipped. */
+/* MathJax layout: keep CHTML's own glyph and baseline layout intact.
+   A max-content grid track centers short equations and falls back to the
+   left edge when a long equation needs horizontal scrolling. */
 .konten,
 .feedback,
 .teks-soal,
 .opsi-isi,
-.rev-pembahasan {
+.rev-pembahasan,
+#materi .mt-lesson-content {
   min-width: 0;
   max-width: 100%;
 }
@@ -11413,50 +11415,72 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 .feedback mjx-container:not([display="true"]),
 .teks-soal mjx-container:not([display="true"]),
 .opsi-isi mjx-container:not([display="true"]),
-.rev-pembahasan mjx-container:not([display="true"]) {
+.rev-pembahasan mjx-container:not([display="true"]),
+#materi .mt-lesson-content mjx-container:not([display="true"]) {
   display: inline-block;
-  vertical-align: baseline;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: .16em 0 .24em;
+  padding: .34em .04em .48em;
   -webkit-overflow-scrolling: touch;
 }
 .konten mjx-container[display="true"],
 .feedback mjx-container[display="true"],
 .teks-soal mjx-container[display="true"],
 .opsi-isi mjx-container[display="true"],
-.rev-pembahasan mjx-container[display="true"] {
-  display: flex !important;
-  align-items: center;
+.rev-pembahasan mjx-container[display="true"],
+#materi .mt-lesson-content mjx-container[display="true"] {
+  display: grid !important;
+  grid-template-columns: max-content;
   justify-content: safe center;
+  align-content: center;
   width: 100%;
   max-width: 100%;
+  min-width: 0;
   margin: 12px 0 !important;
-  padding: .34em 0 .42em;
+  padding: .58em .25em .68em;
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-inline: contain;
   -webkit-overflow-scrolling: touch;
 }
 .konten mjx-container[display="true"] > mjx-math,
 .feedback mjx-container[display="true"] > mjx-math,
 .teks-soal mjx-container[display="true"] > mjx-math,
 .opsi-isi mjx-container[display="true"] > mjx-math,
-.rev-pembahasan mjx-container[display="true"] > mjx-math {
-  flex: 0 0 auto;
+.rev-pembahasan mjx-container[display="true"] > mjx-math,
+#materi .mt-lesson-content mjx-container[display="true"] > mjx-math {
   max-width: none;
   margin: 0;
 }
 
-/* Fredoka applies to mathematical numerals only. Stretchy operators such as
-   radicals and overbars keep MathJax's own math font and glyph construction. */
+/* Fredoka is used for ordinary mathematical numerals. Numbers inside roots
+   keep MathJax's measured math font so the radical and its roof stay aligned. */
 .konten mjx-container[jax="CHTML"] mjx-mn,
 .feedback mjx-container[jax="CHTML"] mjx-mn,
 .teks-soal mjx-container[jax="CHTML"] mjx-mn,
 .opsi-isi mjx-container[jax="CHTML"] mjx-mn,
 .rev-pembahasan mjx-container[jax="CHTML"] mjx-mn,
+#materi .mt-lesson-content mjx-container[jax="CHTML"] mjx-mn,
 #materi .mt-lab mjx-container[jax="CHTML"] mjx-mn {
   font-family: "Fredoka", system-ui, sans-serif !important;
   font-weight: 500 !important;
+}
+.konten mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+.konten mjx-container[jax="CHTML"] mjx-mroot mjx-mn,
+.feedback mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+.feedback mjx-container[jax="CHTML"] mjx-mroot mjx-mn,
+.teks-soal mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+.teks-soal mjx-container[jax="CHTML"] mjx-mroot mjx-mn,
+.opsi-isi mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+.opsi-isi mjx-container[jax="CHTML"] mjx-mroot mjx-mn,
+.rev-pembahasan mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+.rev-pembahasan mjx-container[jax="CHTML"] mjx-mroot mjx-mn,
+#materi .mt-lesson-content mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+#materi .mt-lesson-content mjx-container[jax="CHTML"] mjx-mroot mjx-mn,
+#materi .mt-lab mjx-container[jax="CHTML"] mjx-msqrt mjx-mn,
+#materi .mt-lab mjx-container[jax="CHTML"] mjx-mroot mjx-mn {
+  font-family: inherit !important;
+  font-weight: inherit !important;
 }
