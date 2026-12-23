@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "ad8c9e55603f4ad2c096a97a4940888b342ce634";
-const FRONTEND_BUILD = "aljabar-lab-20261223-05";
+const FRONTEND_COMMIT = "25221469fc7a088c65a6dbee97a64fafa3310ac6";
+const FRONTEND_BUILD = "aljabar-lab-no-panel-divider-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
