@@ -1,0 +1,154 @@
+/* Statistik trend chart — reuse Beranda's curve, area fill, points and controls. */
+#statistik .grafik-kartu.stat-grafik-utama {
+  min-width: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--stat-line);
+  border-radius: 14px;
+  background: var(--stat-surface);
+}
+#statistik .stat-grafik-utama .gr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+#statistik .stat-grafik-utama .gr-head h3 {
+  margin: 0;
+  color: var(--stat-ink);
+  font: 500 14px/1.35 "Fredoka", system-ui, sans-serif !important;
+}
+#statistik .stat-grafik-utama .date-range-pill {
+  flex: 0 0 auto;
+  color: var(--stat-muted);
+  font: 400 11px/1.35 "Fredoka", system-ui, sans-serif !important;
+  white-space: nowrap;
+}
+#statistik .stat-grafik-utama .gr-ctrl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+#statistik .stat-grafik-utama .gr-ctrl .seg {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 9px;
+  background: var(--stat-stone);
+  scrollbar-width: none;
+}
+#statistik .stat-grafik-utama .gr-ctrl .seg::-webkit-scrollbar { display: none; }
+#statistik .stat-grafik-utama .gr-ctrl .seg button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0 !important;
+  border-radius: 7px;
+  background: transparent !important;
+  color: var(--stat-muted) !important;
+  font: 500 11px/1.2 "Fredoka", system-ui, sans-serif !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+#statistik .stat-grafik-utama .gr-ctrl .seg button:hover:not([aria-pressed="true"]) {
+  background: rgba(20, 20, 19, .06) !important;
+  color: var(--stat-ink) !important;
+}
+#statistik .stat-grafik-utama .gr-ctrl .seg button[aria-pressed="true"] {
+  border-radius: 7px;
+  background: var(--stat-ink) !important;
+  color: var(--stat-surface) !important;
+  font-weight: 600 !important;
+}
+#statistik .stat-grafik-utama .gr-ctrl .seg button:focus-visible {
+  outline: 2px solid var(--stat-accent);
+  outline-offset: 2px;
+}
+#statistik .stat-grafik-utama .gr-ctrl .seg button::before,
+#statistik .stat-grafik-utama .gr-ctrl .seg button::after {
+  content: none !important;
+  display: none !important;
+}
+#statistik #grafik-stat-plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 220px;
+}
+#statistik #grafik-stat-plot svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#statistik #grafik-stat-plot .gr-tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  max-width: calc(100% - 12px);
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--stat-ink);
+  color: var(--stat-surface);
+  font: 400 11px/1.4 "IBM Plex Mono", monospace !important;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+#statistik #grafik-stat-plot .gr-kosong {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 22px 12px;
+  color: var(--stat-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif !important;
+}
+#statistik #grafik-stat-plot .gr-kosong p {
+  max-width: 36rem;
+  margin: 5px 0 0;
+  color: var(--stat-muted);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif !important;
+}
+
+:root[data-theme="dark"] #statistik .stat-grafik-utama .gr-ctrl .seg button:hover:not([aria-pressed="true"]) {
+  background: rgba(231, 238, 248, .08) !important;
+}
+@media (max-width: 760px) {
+  #statistik .grafik-kartu.stat-grafik-utama { padding: 15px 14px 13px; }
+  #statistik .stat-grafik-utama .gr-ctrl { align-items: flex-start; gap: 8px; }
+  #statistik .stat-grafik-utama .gr-ctrl .seg { max-width: 100%; }
+  #statistik .stat-grafik-utama .gr-ctrl .seg button {
+    min-height: 32px;
+    padding-inline: 9px;
+    font-size: 10px !important;
+  }
+  #statistik #grafik-stat-plot { min-height: 220px; }
+}
+@media (max-width: 420px) {
+  #statistik .stat-grafik-utama .gr-head { align-items: flex-start; }
+  #statistik .stat-grafik-utama .date-range-pill { font-size: 10px !important; }
+  #statistik .stat-grafik-utama .gr-ctrl { flex-direction: column; }
+  #statistik .stat-grafik-utama .gr-ctrl .seg { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #statistik .stat-grafik-utama .gr-ctrl .seg button { transition: none !important; }
+}
