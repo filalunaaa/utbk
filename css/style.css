@@ -11392,3 +11392,8 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 .ng-zoomable-graph.is-panning .ng-solid-canvas {
   cursor: grabbing !important;
 }
+/* 3D solid zoom stays inside its original layout height. */
+.ng-zoomable-solid .ng-zoom-viewport {
+  box-sizing: border-box;
+  overflow: auto;
+}
