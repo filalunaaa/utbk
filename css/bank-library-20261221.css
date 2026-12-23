@@ -24,7 +24,7 @@ body[data-hal="bank"] {
   background-size: 20px 20px !important; color:var(--bank-ink)!important;
 }
 body[data-hal="bank"] main.container { background:transparent!important; }
-#bank,#bank * { box-sizing:border-box; }
+#bank,#bank *:not(mjx-container):not(mjx-container *) { box-sizing:border-box; }
 #bank,#bank button,#bank input,#bank select,#bank textarea {
   font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
 }
