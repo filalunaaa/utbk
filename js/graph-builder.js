@@ -2481,6 +2481,13 @@
     var frame = document.createElement('div');
     frame.className = 'ng-zoomable ng-zoomable-' + kind + (kind === 'graph' ? ' ng-zoomable-pan-enabled' : '');
     frame.dataset.ngZoomAttached = '1';
+    // Bangun ruang memakai viewport dengan tinggi tetap. Area yang diperbesar
+    // tetap bisa digeser, tetapi tidak menambah tinggi kolom/form soal.
+    var isSolidGraph = kind === 'graph' && (
+      (target.matches && target.matches('.ng-solid-canvas')) ||
+      !!target.querySelector('.ng-solid-canvas')
+    );
+    if (isSolidGraph) frame.classList.add('ng-zoomable-solid');
 
     var toolbar = document.createElement('div');
     toolbar.className = 'ng-zoom-toolbar';
@@ -2581,6 +2588,13 @@
       target.style.maxHeight = 'none';
       stage.style.width = baseWidth + 'px';
       stage.style.height = baseHeight + 'px';
+      if (isSolidGraph) {
+        // Tinggi viewport mengikuti ukuran normal bangun ruang, bukan tinggi
+        // stage yang nantinya membesar 1.25x–3x saat zoom.
+        viewport.style.height = baseHeight + 'px';
+        viewport.style.maxHeight = baseHeight + 'px';
+        viewport.style.overflow = 'auto';
+      }
       lastViewportWidth = available;
       if (inkTools) inkTools.sync();
     }
