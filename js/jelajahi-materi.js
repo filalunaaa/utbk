@@ -495,14 +495,46 @@
 <p><strong>Inti materi:</strong> operasi bilangan menjadi lebih mudah ketika kamu memahami arti setiap angka dan hubungan di antara angka-angka tersebut. Pecahan, desimal, persentase, rasio, pangkat, dan akar bukan kumpulan aturan yang berdiri sendiri. Semuanya adalah cara berbeda untuk menyatakan atau mengolah nilai. Pahami situasinya, pilih bentuk yang paling sesuai, hitung dengan urutan yang benar, lalu periksa apakah hasilnya masuk akal.</p>`
   };
   function typesetMateri(target){
-    var render=function(){
-      if(!target.isConnected||!window.MathJax||typeof window.MathJax.typesetPromise!=='function')return;
-      Promise.resolve(window.MathJax.startup&&window.MathJax.startup.promise)
-        .then(function(){if(!target.isConnected)return;if(window.MathJax.typesetClear)window.MathJax.typesetClear([target]);return window.MathJax.typesetPromise([target])})
-        .catch(function(err){console.warn('MathJax gagal merender materi:',err)});
+    if(!target)return;
+    var mathjax=window.MathJax;
+    if(!mathjax||typeof mathjax.typesetPromise!=='function'){
+      var script=document.getElementById('MathJax-script');
+      if(script&&target.dataset.mathjaxWaiting!=='1'){
+        target.dataset.mathjaxWaiting='1';
+        script.addEventListener('load',function(){
+          delete target.dataset.mathjaxWaiting;
+          typesetMateri(target);
+        },{once:true});
+      }
+      return;
+    }
+    if(target.dataset.mathjaxRunning==='1'){
+      target.dataset.mathjaxPending='1';
+      return;
+    }
+    target.dataset.mathjaxRunning='1';
+    var proses=function(){
+      if(!target.isConnected)return Promise.resolve();
+      var mj=window.MathJax;
+      if(!mj||typeof mj.typesetPromise!=='function')return Promise.resolve();
+      if(mj.typesetClear)mj.typesetClear([target]);
+      return mj.typesetPromise([target]).then(function(){
+        if(target.dataset.mathjaxPending==='1'){
+          delete target.dataset.mathjaxPending;
+          return proses();
+        }
+      });
     };
-    if(window.MathJax&&typeof window.MathJax.typesetPromise==='function')render();
-    else{var script=document.getElementById('MathJax-script');if(script)script.addEventListener('load',render,{once:true})}
+    Promise.resolve(mathjax.startup&&mathjax.startup.promise)
+      .then(proses)
+      .catch(function(err){console.warn('MathJax gagal merender materi:',err)})
+      .then(function(){
+        delete target.dataset.mathjaxRunning;
+        if(target.isConnected&&target.dataset.mathjaxPending==='1'){
+          delete target.dataset.mathjaxPending;
+          typesetMateri(target);
+        }
+      });
   }
 
   // ---------- Lab Interaktif: eksperimen pecahan ----------
@@ -546,19 +578,25 @@
     function selectedCount(){return Object.keys(state.selected).length}
     function gcd(a,b){while(b){var t=b;b=a%b;a=t}return a||1}
     function decimal(v){var s=(v).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
+    function texFraction(n,d){return d===1?String(n):'\\frac{'+n+'}{'+d+'}'}
+    function texDecimal(v){return decimal(v).replace(',', '{,}')}
+    function texInline(value){return '\\('+value+'\\)'}
     function setFirst(count){state.selected={};var max=state.units*state.den;count=Math.max(0,Math.min(max,count));for(var i=0;i<count;i++)state.selected[i]=true}
     function resultMarkup(){
       var count=selectedCount(),den=state.den,div=gcd(count,den),simpleN=count/div,simpleD=den/div;
-      var frac=count+'/'+den,shortFrac=simpleD===1?String(simpleN):simpleN+'/'+simpleD;
+      var frac=texFraction(count,den),shortFrac=texFraction(simpleN,simpleD);
       var expression=frac;
       if(shortFrac!==frac)expression+=' = '+shortFrac;
-      if(count>den){var whole=Math.floor(count/den),rem=count%den;expression+=' = '+whole+(rem?' '+rem+'/'+den:'')}
-      expression+=' = '+decimal(count/den)+' = '+decimal(count/den*100)+'%';
+      if(count>den){
+        var whole=Math.floor(count/den),rem=count%den;
+        expression+=' = '+(rem?whole+'\\, '+texFraction(rem,den):String(whole));
+      }
+      expression+=' = '+texDecimal(count/den)+' = '+texDecimal(count/den*100)+'\\%';
       return '<div class="mt-lab-result-head"><span>03 <i>/</i> HASIL PENGAMATAN</span><span class="mt-lab-live">LIVE</span></div>'+
-        '<div class="mt-lab-result-main"><div class="mt-lab-result-primary"><strong>'+shortFrac+'</strong><span>nilai pecahan</span></div><span class="mt-lab-piece-count">'+count+' / '+(state.units*den)+' potongan</span></div>'+
-        '<div class="mt-lab-result-metrics"><div><span>Desimal</span><strong>'+decimal(count/den)+'</strong></div><div><span>Persentase</span><strong>'+decimal(count/den*100)+'%</strong></div></div>'+
-        '<p>Satu potongan bernilai <b>1/'+den+'</b>. Ubah pilihanmu untuk melihat nilai yang ikut berubah.</p>'+
-        '<div class="mt-lab-equation"><span>Kesetaraan</span><code>'+expression+'</code></div>';
+        '<div class="mt-lab-result-main"><div class="mt-lab-result-primary"><strong>'+texInline(shortFrac)+'</strong><span>nilai pecahan</span></div><span class="mt-lab-piece-count">'+texInline(texFraction(count,state.units*den))+' potongan</span></div>'+
+        '<div class="mt-lab-result-metrics"><div><span>Desimal</span><strong>'+texInline(texDecimal(count/den))+'</strong></div><div><span>Persentase</span><strong>'+texInline(texDecimal(count/den*100)+'\\%')+'</strong></div></div>'+
+        '<p>Satu potongan bernilai '+texInline(texFraction(1,den))+'. Ubah pilihanmu untuk melihat nilai yang ikut berubah.</p>'+
+        '<div class="mt-lab-equation"><span>Kesetaraan</span><div class="mt-lab-equation-math">'+texInline(expression)+'</div></div>';
     }
     function barBoard(){
       var out='<div class="mt-lab-bars">';
@@ -596,7 +634,7 @@
         if(whole)out+='<text x="'+x.toFixed(2)+'" y="72" text-anchor="middle" class="mt-lab-tick-label">'+(i/state.den)+'</text>';
       }
       var marker=x0+step*count;
-      out+='<line x1="'+x0+'" y1="43" x2="'+marker.toFixed(2)+'" y2="43" class="mt-lab-filled-line"></line><circle cx="'+marker.toFixed(2)+'" cy="43" r="8" class="mt-lab-marker"></circle></svg><p>Seret titik pada garis untuk mengatur banyak bagian yang dipilih. Setiap langkah mewakili 1/'+state.den+'.</p></div>';
+      out+='<line x1="'+x0+'" y1="43" x2="'+marker.toFixed(2)+'" y2="43" class="mt-lab-filled-line"></line><circle cx="'+marker.toFixed(2)+'" cy="43" r="8" class="mt-lab-marker"></circle></svg><p>Seret titik pada garis untuk mengatur banyak bagian yang dipilih. Setiap langkah mewakili '+texInline(texFraction(1,state.den))+'.</p></div>';
       return out;
     }
     function draw(){
@@ -610,6 +648,7 @@
       root.querySelector('[data-lab-units]').value=state.units;
       root.querySelectorAll('[data-lab-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.labMode===state.mode))});
       root.querySelector('[data-lab-hint]').textContent=state.mode==='line'?'Seret titik pada garis bilangan untuk mengatur banyak bagian yang dipilih.':state.mode==='circle'?'Pilih setiap irisan lingkaran untuk mengambil atau mengembalikannya.':'Ketuk bagian pada batang untuk mengambilnya atau melepaskannya kembali.';
+      typesetMateri(root);
     }
     function changeDen(next){
       next=Math.max(2,Math.min(12,Number(next)||4));
