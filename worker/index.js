@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e254f18279e0706c52e42fad924798b44ec37283";
-const FRONTEND_BUILD = "bank-zoom-scroll-pan-no-clipping-20261223-03";
+const FRONTEND_COMMIT = "8494b89eb5aeee00c91318b5c8b0d7092bd7ad01";
+const FRONTEND_BUILD = "bank-pie-slice-category-labels-20261223-04";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
