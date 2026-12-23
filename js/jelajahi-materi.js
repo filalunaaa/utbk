@@ -353,7 +353,7 @@
     function has(i){return Object.prototype.hasOwnProperty.call(state.selected,String(i))}
     function selectedCount(){return Object.keys(state.selected).length}
     function gcd(a,b){while(b){var t=b;b=a%b;a=t}return a||1}
-    function decimal(v){var s=(v).toFixed(3).replace(/0+$/,'').replace(/\\.$/,'');return s.replace('.',',')}
+    function decimal(v){var s=(v).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
     function setFirst(count){state.selected={};var max=state.units*state.den;count=Math.max(0,Math.min(max,count));for(var i=0;i<count;i++)state.selected[i]=true}
     function resultMarkup(){
       var count=selectedCount(),den=state.den,div=gcd(count,den),simpleN=count/div,simpleD=den/div;
@@ -478,7 +478,7 @@
     root.addEventListener('pointerdown',function(e){
       var svg=e.target.closest('[data-lab-line]');if(!svg)return;
       state.dragging=true;setFromPointer(e);
-      if(svg.setPointerCapture&&e.pointerId!==undefined){try{svg.setPointerCapture(e.pointerId)}catch(err){}}
+      if(root.setPointerCapture&&e.pointerId!==undefined){try{root.setPointerCapture(e.pointerId)}catch(err){}}
     });
     root.addEventListener('pointermove',function(e){if(state.dragging)setFromPointer(e)});
     root.addEventListener('pointerup',function(){state.dragging=false});
