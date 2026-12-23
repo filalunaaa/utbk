@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "ae3eba76711112f861401efe12c9297e49f0cf96";
-const FRONTEND_BUILD = "bilangan-operasi-latex-20261223-02";
+const FRONTEND_COMMIT = "de4add8e214d2f25c9c81ee7c263a25ebd33ac8a";
+const FRONTEND_BUILD = "bilangan-operasi-latex-20261223-03";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
