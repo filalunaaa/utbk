@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "f78d04255aabceeba92800784828f149d677a389";
-const FRONTEND_BUILD = "sidebar-wordmark-all-menus-20261223-03";
+const FRONTEND_COMMIT = "968b1fb1a4d7cfcda37d4275df79a2efc0b130a7";
+const FRONTEND_BUILD = "topic-reading-layout-20261223-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
