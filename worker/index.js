@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "816498e9380da8e7ee587e727b2e7be8b39e9566";
-const FRONTEND_BUILD = "wiki-expandable-sections-20261223-01";
+const FRONTEND_COMMIT = "aa0bd0b4e8032ff16afbdc46a2806b5c93d789bf";
+const FRONTEND_BUILD = "wiki-expandable-sections-20261223-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
