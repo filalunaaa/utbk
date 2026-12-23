@@ -79,7 +79,7 @@
 #materi .mt-lab-tick-label { fill: var(--lab-muted); font: 13px "Fredoka", system-ui, sans-serif; }
 #materi .mt-lab-filled-line { stroke: var(--lab-ink); stroke-width: 3.2; stroke-linecap: round; }
 #materi .mt-lab-marker { fill: var(--lab-paper); stroke: var(--lab-ink); stroke-width: 3.2; }
-#materi .mt-lab-controls { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 0 0 0 16px; border-left: 1px solid var(--lab-line); }
+#materi .mt-lab-controls { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 0 0 0 16px; border: 0; }
 #materi .mt-lab-control { display: grid; min-width: 0; gap: 4px; }
 /* Keep the range controls visually open; only the track itself carries a surface. */
 #materi .mt-lab-controls,
@@ -143,7 +143,7 @@
   #materi .mt-lab-board { min-height: 144px; padding: 12px 0 4px; }
   #materi .mt-lab-controls {
     display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start;
-    gap: 12px 14px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--lab-line);
+    gap: 12px 14px; padding: 12px 0 0; border: 0;
   }
   #materi .mt-lab-actions,
   #materi .mt-lab-result { grid-column: 1 / -1; }
