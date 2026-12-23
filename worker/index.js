@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "cf1c6b6c0c7076e7f47843ffbea4bf9712b190ad";
-const FRONTEND_BUILD = "fredoka-interface-numerals-20261223-01";
+const FRONTEND_COMMIT = "974db16af8c2ae0b70b9ecbefc1b1c9649f4ec66";
+const FRONTEND_BUILD = "fredoka-ui-numerals-20261223-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
