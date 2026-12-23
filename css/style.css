@@ -1,6 +1,6 @@
 /* NALARIN - MAIN STYLESHEET */
 :root{--primary:#1068f8;--primary-dark:#0a4fc4;--primary-soft:#eaf2ff;--text:#10244d;--muted:#43536f;--bg:#ffffff;--card:#ffffff;--border:#e1e7f3;--benar:#16a34a;--benar-soft:#ecfdf3;--salah:#e11d48;--salah-soft:#fff1f2;--warning:#b7791f;--warning-soft:#fff7d6;--accent:#0a56d6;--hover:#d9e7ff;--radius:12px;--shadow:none;}
-*{box-sizing:border-box;margin:0;padding:0}
+*:not(mjx-container):not(mjx-container *){box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:url("../assets/nalarin-math-bg.webp");background-position:0 0;background-size:480px 320px;background-repeat:repeat;background-attachment:fixed;color:var(--text);line-height:1.6}
 h2{font-size:1.25rem;margin-bottom:8px}
@@ -1481,7 +1481,8 @@ textarea.ob-input{resize:vertical;min-height:84px;line-height:1.45}
 .ng-function-equations{gap:10px 18px;margin-top:12px;color:var(--text);font-size:.9rem;align-items:center}
 .ng-function-equation{min-height:28px;gap:8px!important;max-width:100%;flex-wrap:wrap}
 .ng-function-equation i{flex:0 0 18px}
-.ng-function-equation mjx-container{margin:0!important;font-size:1.02em!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ng-function-equation mjx-container:not([display="true"]){margin:0!important;font-size:1.02em!important;max-width:100%;overflow:visible}
+.ng-function-equation mjx-container[display="true"]{margin:0!important;font-size:1.02em!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
 .ng-function-description{display:inline-flex;align-items:center;font-size:.78em;color:var(--muted);font-style:normal;font-weight:600;white-space:normal}
 @media(max-width:430px){.ng-function-equations{justify-content:flex-start;gap:8px 14px}.ng-function-equation{font-size:.88rem}}
 @media(max-width:760px){.ng-editor-layout{grid-template-columns:minmax(0,1fr)}.ng-preview-wrap{position:static}.ng-canvas-wrap{height:250px}}
@@ -1998,7 +1999,13 @@ body.mode-tamu .bottomnav{display:none!important}
 /* Latar ilustrasi matematika hanya untuk tema terang. */
 :root[data-theme="dark"] body{background-image:url("../assets/nalarin-math-bg-dark.webp");background-position:0 0;background-size:480px 320px;background-repeat:repeat;background-attachment:fixed}
 /* Tipografi global Pytago: samakan font pada seluruh elemen, termasuk kontrol form dan konten soal. */
-body, body *, body *::before, body *::after{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+/* Keep MathJax's generated TeX fonts intact while normal UI inherits the site family. */
+body,
+body *:not(mjx-container):not(mjx-container *),
+body *:not(mjx-container):not(mjx-container *)::before,
+body *:not(mjx-container):not(mjx-container *)::after {
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+}
 
 /* Riwayat sesi: peta nomor dan kumpulan soal menggunakan navigasi horizontal. */
 .gm-petak{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 9px;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -2270,7 +2277,7 @@ body.kty-terbuka{overflow:hidden}
   --pytago-ink-soft:#34445A;
   color-scheme:light;
 }
-*{box-sizing:border-box}
+*:not(mjx-container):not(mjx-container *){box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{
   background:var(--bg)!important;
@@ -7530,7 +7537,8 @@ padding:0 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;b
 .naro-chat-bubble ul,.naro-chat-bubble ol{margin:6px 0 8px;padding-left:22px}
 .naro-chat-bubble li{margin:3px 0;padding-left:2px}
 .naro-chat-bubble code{padding:1px 5px;border-radius:5px;background:#eef2f7;color:#334155;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
-.naro-chat-bubble mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.naro-chat-bubble mjx-container:not([display="true"]){max-width:100%;overflow:visible}
+.naro-chat-bubble mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 
 
 /* NARO conversational multi-bubble rhythm */
