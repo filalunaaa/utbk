@@ -107,7 +107,7 @@
   border-radius: 8px;
   background: var(--stat-ink);
   color: var(--stat-surface);
-  font: 400 11px/1.4 "IBM Plex Mono", monospace !important;
+  font: 400 11px/1.4 "Fredoka", system-ui, sans-serif !important;
   white-space: nowrap;
   pointer-events: none;
   transform: translateX(-50%);
