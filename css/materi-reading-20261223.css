@@ -53,14 +53,63 @@
   max-width: 100%;
   height: auto;
 }
+/* Tabel materi: struktur tetap berupa tabel, sementara pembungkus menangani
+   gulir mendatar pada layar yang lebih sempit. */
+#materi .mt-lesson-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  margin: 18px 0 22px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 8px;
+  background: var(--materi-surface, #FFFFFF);
+}
+#materi .mt-lesson-table-scroll:focus-visible {
+  outline: 2px solid var(--materi-ink, #141413);
+  outline-offset: 3px;
+}
 #materi .mt-lesson-content table {
   display: table !important;
   width: 100%;
-  max-width: 100%;
+  min-width: 560px;
+  max-width: none;
+  margin: 0;
+  border: 0;
   border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
 }
-#materi .mt-lesson-content pre,
-#materi .mt-lesson-content table { overflow-wrap: anywhere; }
+#materi .mt-lesson-content th,
+#materi .mt-lesson-content td {
+  padding: 10px 12px;
+  border-right: 1px solid var(--materi-line, #EAE7E1);
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#materi .mt-lesson-content th:last-child,
+#materi .mt-lesson-content td:last-child { border-right: 0; }
+#materi .mt-lesson-content thead th {
+  background: #F4F3F0;
+  color: var(--materi-ink, #141413);
+  font-weight: 500;
+}
+#materi .mt-lesson-content tbody tr:last-child td { border-bottom: 0; }
+#materi .mt-lesson-content tbody tr:nth-child(even) td { background: #FAF9F7; }
+#materi .mt-lesson-content th:nth-child(1),
+#materi .mt-lesson-content td:nth-child(1) { width: 24%; }
+#materi .mt-lesson-content th:nth-child(2),
+#materi .mt-lesson-content td:nth-child(2) { width: 22%; }
+#materi .mt-lesson-content th:nth-child(3),
+#materi .mt-lesson-content td:nth-child(3) { width: 54%; }
+#materi .mt-lesson-content pre { overflow-wrap: anywhere; }
 #materi .mt-lesson-content mjx-container { max-width: 100%; }
 
 @media (max-width: 899px) {
@@ -87,10 +136,12 @@
     margin-top: 20px;
     font-size: 16px;
   }
+  #materi .mt-lesson-table-scroll {
+    margin-top: 16px;
+    margin-bottom: 20px;
+  }
   #materi .mt-lesson-content table {
-    display: block !important;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
+    min-width: 560px;
+    font-size: 14px;
   }
 }
