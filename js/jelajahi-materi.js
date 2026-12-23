@@ -994,7 +994,7 @@
 <path d="M425 150L490 72L575 150Z"/>
 </g>
 <g stroke="#A8A298" stroke-width="1.6">
-<path d="M83 105l7 4 M153 109l7 -4"/>
+<path d="M83 105l7 4 M153 109l7 -4 M116 150v-10"/>
 <path d="M277 97l8 4 M327 97l8 -4"/>
 </g>
 <g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
@@ -1107,8 +1107,8 @@
 <svg viewBox="0 0 620 230" role="img" aria-label="Sketsa bangun ruang kubus, prisma segitiga, tabung, dan kerucut" style="display:block;width:100%;height:auto">
 <g fill="#F2F0EC" stroke="#141413" stroke-width="2" stroke-linejoin="round">
 <path d="M48 92L95 65L142 92L95 119Z M48 92V150L95 177V119 M95 119L142 92V150L95 177Z"/>
-<path d="M205 112L249 88L293 112L249 137Z M205 112V160L249 185V137 M249 137L293 112V160L249 185Z"/>
-<path d="M205 112L249 88L293 112" fill="none"/>
+<path d="M205 145L230 101L255 145Z M245 123L270 79L295 123Z M205 145L245 123 M230 101L270 79 M255 145L295 123"/>
+
 <path d="M355 90C355 70 445 70 445 90V153C445 173 355 173 355 153Z"/>
 <path d="M355 90C355 110 445 110 445 90" fill="none"/>
 <path d="M505 153L548 74L591 153Z"/>
@@ -1119,7 +1119,7 @@
 <path d="M505 153A43 13 0 0 1 591 153"/>
 </g>
 <g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
-<text x="95" y="207">Kubus</text><text x="249" y="207">Prisma</text><text x="400" y="207">Tabung</text><text x="548" y="207">Kerucut</text>
+<text x="95" y="207">Kubus</text><text x="249" y="207">Prisma segitiga</text><text x="400" y="207">Tabung</text><text x="548" y="207">Kerucut</text>
 </g>
 </svg>
 <figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Setiap bangun ruang memiliki alas, tinggi, dan permukaan dengan bentuk yang berbeda.</figcaption>
@@ -1197,29 +1197,29 @@
 <p>Bidang koordinat Kartesius digunakan untuk menunjukkan letak titik dengan dua bilangan. Garis mendatar disebut sumbu-$x$, sedangkan garis tegak disebut sumbu-$y$. Keduanya bertemu pada titik asal, yaitu $(0,0)$. Nilai pertama pada pasangan berurutan $(x,y)$ menunjukkan posisi mendatar, sedangkan nilai kedua menunjukkan posisi tegak.</p>
 <p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,3)$ berada dua satuan ke kiri dan tiga satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
 <figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 310" role="img" aria-label="Bidang koordinat Kartesius dengan titik A pada 3,2 dan B pada minus 2,4" style="display:block;width:100%;height:auto">
+<svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan titik A pada 3,2 dan B pada minus 2,4" style="display:block;width:100%;height:auto">
 <g stroke="#E5E1D8" stroke-width="1">
 <path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
-<path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550"/>
+<path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550 M70 290H550"/>
 </g>
 <g stroke="#141413" stroke-width="1.8">
-<path d="M70 170H565 M310 282V24"/>
+<path d="M70 210H565 M310 322V24"/>
 <path d="M565 170l-8 -4v8z M310 24l-4 8h8z" fill="#141413"/>
 </g>
 <g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
-<text x="230" y="188">−2</text><text x="270" y="188">−1</text><text x="350" y="188">1</text><text x="390" y="188">2</text><text x="430" y="188">3</text><text x="470" y="188">4</text><text x="510" y="188">5</text>
-<text x="294" y="134">1</text><text x="294" y="94">2</text><text x="294" y="54">3</text><text x="294" y="214">−1</text><text x="294" y="254">−2</text>
+<text x="230" y="228">−2</text><text x="270" y="228">−1</text><text x="350" y="228">1</text><text x="390" y="228">2</text><text x="430" y="228">3</text><text x="470" y="228">4</text><text x="510" y="228">5</text>
+<text x="294" y="174">1</text><text x="294" y="134">2</text><text x="294" y="94">3</text><text x="294" y="54">4</text><text x="294" y="254">−1</text><text x="294" y="294">−2</text>
 </g>
 <g stroke="#A8A298" stroke-dasharray="4 4" stroke-width="1.3">
-<path d="M430 90V170H310 M230 50V170H310"/>
+<path d="M430 130V210H310 M230 50V210H310"/>
 </g>
 <g fill="#141413">
-<circle cx="430" cy="90" r="4.5"/><circle cx="230" cy="50" r="4.5"/>
-<text x="442" y="82" font-family="IBM Plex Sans, sans-serif" font-size="13">A (3, 2)</text>
+<circle cx="430" cy="130" r="4.5"/><circle cx="230" cy="50" r="4.5"/>
+<text x="442" y="122" font-family="IBM Plex Sans, sans-serif" font-size="13">A (3, 2)</text>
 <text x="166" y="42" font-family="IBM Plex Sans, sans-serif" font-size="13">B (−2, 3)</text>
-<text x="575" y="174" font-family="IBM Plex Sans, sans-serif" font-size="13">x</text>
+<text x="575" y="214" font-family="IBM Plex Sans, sans-serif" font-size="13">x</text>
 <text x="320" y="20" font-family="IBM Plex Sans, sans-serif" font-size="13">y</text>
-<text x="322" y="185" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
+<text x="322" y="225" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
 </g>
 </svg>
 <figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Koordinat dibaca mendatar lebih dulu, kemudian tegak. Titik A berada di kanan dan di atas titik asal.</figcaption>
