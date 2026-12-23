@@ -1297,9 +1297,9 @@
         var v=state.seq==='arithmetic'?state.first+i*state.diff:state.first*Math.pow(state.ratio,i);
         vals.push(v);sum+=v;
       }
-      var max=Math.max(1,...vals.map(function(v){return Math.abs(v)})),base=126,out='',barW=42,gap=24;
+      var max=Math.max(1,...vals.map(function(v){return Math.abs(v)})),base=96,out='',barW=42,gap=24;
       vals.forEach(function(v,i){
-        var x=38+i*(barW+gap),h=Math.max(2,Math.abs(v)*78/max),y=v>=0?base-h:base;
+        var x=38+i*(barW+gap),h=Math.max(2,Math.abs(v)*54/max),y=v>=0?base-h:base;
         out+='<rect class="ma-sequence-bar'+(v<0?' is-negative':'')+'" x="'+x+'" y="'+y.toFixed(2)+'" width="'+barW+'" height="'+h.toFixed(2)+'"></rect>'+
           '<text x="'+(x+barW/2)+'" y="'+(v>=0?Math.max(13,y-7):Math.min(154,y+h+14))+'" text-anchor="middle" class="ma-bar-value">'+fmt(v)+'</text>'+
           '<text x="'+(x+barW/2)+'" y="178" text-anchor="middle" class="ma-axis-label">U'+(i+1)+'</text>';
