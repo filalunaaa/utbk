@@ -517,3 +517,20 @@
   #materi .mt-lab-wedge,
   #materi .mt-lab-piece { transition: none; }
 }
+
+/* Pointer/touch selection should not leave a square focus ring around SVG slices or range controls.
+   Keyboard focus remains visible through the :focus-visible rules above. */
+#materi .mt-lab.mt-lab-pointer-active [data-lab-piece]:focus,
+#materi .mt-lab.mt-lab-pointer-active [data-lab-den]:focus,
+#materi .mt-lab.mt-lab-pointer-active [data-lab-units]:focus,
+#materi .mt-lab.mt-lab-pointer-active [data-lab-line]:focus,
+#materi .mt-lab.mt-lab-pointer-active [data-lab-mode]:focus,
+#materi .mt-lab.mt-lab-pointer-active [data-lab-action]:focus,
+#materi .mt-lab.mt-lab-pointer-active .mt-lab-reset:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+#materi .mt-lab [data-lab-piece],
+#materi .mt-lab input[type="range"] {
+  -webkit-tap-highlight-color: transparent;
+}
