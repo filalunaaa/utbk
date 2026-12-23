@@ -32,7 +32,7 @@
   let accountReady = false;
   let sidebarOpen = true;
   let historyDrawerOpen = false;
-  let sidebarWidth = 350;
+  let sidebarWidth = 390;
   let mobileChatOpen = false;
   let resizePointer = null;
   let deleteConfirmationOpen = false;
@@ -497,9 +497,9 @@
 
     const copy = document.createElement("div");
     const title = document.createElement("strong");
-    title.textContent = "Halo! Aku NARO.";
+    title.textContent = "Apa yang ingin kamu pahami?";
     const description = document.createElement("p");
-    description.textContent = "Tanyakan bagian soal yang belum kamu pahami. Kita bahas langkah demi langkah.";
+    description.textContent = "Tanyakan bagian soal yang sedang kamu kerjakan. NARO akan merujuk pada konteks soal aktif untuk membantu menelusuri langkahnya.";
 
     copy.append(title, description);
     welcome.append(copy);
