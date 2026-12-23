@@ -334,8 +334,11 @@
   font: 400 12px/1.6 "IBM Plex Sans", system-ui, sans-serif; overflow-wrap: anywhere;
 }
 #materi .mt-algebra-lab .ma-tab:focus-visible,
-#materi .mt-algebra-lab .ma-sequence-mode button:focus-visible,
-#materi .mt-algebra-lab .ma-control input:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 3px; }
+#materi .mt-algebra-lab .ma-sequence-mode button:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 3px; }
+/* Slider keyboard focus: no blue frame around the track; signal focus on the thumb instead. */
+#materi .mt-algebra-lab .ma-control input:focus-visible { outline: none !important; box-shadow: none !important; }
+#materi .mt-algebra-lab .ma-control input:focus-visible::-webkit-slider-thumb { transform: scale(1.18); }
+#materi .mt-algebra-lab .ma-control input:focus-visible::-moz-range-thumb { transform: scale(1.18); }
 #materi .mt-algebra-lab.mt-lab-pointer-active .ma-tab:focus,
 #materi .mt-algebra-lab.mt-lab-pointer-active .ma-sequence-mode button:focus { outline: none !important; box-shadow: none !important; }
 @media (max-width: 850px) {
