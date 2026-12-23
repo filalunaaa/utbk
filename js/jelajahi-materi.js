@@ -546,30 +546,24 @@
     var state={den:4,units:1,mode:'bar',selected:{0:true,1:true,2:true},dragging:false};
     root.innerHTML=
       '<div class="mt-lab-heading">'+
-        '<div class="mt-lab-heading-copy">'+
-          '<div class="mt-lab-kicker"><span class="mt-lab-kicker-mark"></span><span>LAB MATEMATIKA</span><span class="mt-lab-kicker-index">01 / BILANGAN</span></div>'+
-          '<h3 id="mt-lab-title">Rakit pecahan</h3>'+
-          '<p>Susun bagian, ubah pembagiannya, lalu amati bagaimana satu nilai dapat ditulis dalam beberapa bentuk.</p>'+
-        '</div>'+
-        '<button type="button" class="mt-lab-reset" data-lab-action="reset"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Ulangi eksperimen</span></button>'+
+        '<h3 id="mt-lab-title">Rakit pecahan</h3>'+
+        '<button type="button" class="mt-lab-reset" data-lab-action="reset" aria-label="Reset eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button>'+
       '</div>'+
       '<div class="mt-lab-layout">'+
-        '<div class="mt-lab-workbench">'+
-          '<div class="mt-lab-workbench-head"><span>01 <i>/</i> RUANG EKSPERIMEN</span>'+
+        '<section class="mt-lab-workbench" aria-label="Ruang eksperimen">'+
+          '<div class="mt-lab-workbench-head">'+
             '<div class="mt-lab-mode" role="group" aria-label="Bentuk representasi pecahan">'+
-              '<button type="button" data-lab-mode="bar" aria-pressed="true"><span class="mt-lab-mode-index">01</span><span>Batang</span></button>'+
-              '<button type="button" data-lab-mode="circle" aria-pressed="false"><span class="mt-lab-mode-index">02</span><span>Lingkaran</span></button>'+
-              '<button type="button" data-lab-mode="line" aria-pressed="false"><span class="mt-lab-mode-index">03</span><span>Garis bilangan</span></button>'+
+              '<button type="button" data-lab-mode="bar" aria-pressed="true">Batang</button>'+
+              '<button type="button" data-lab-mode="circle" aria-pressed="false">Lingkaran</button>'+
+              '<button type="button" data-lab-mode="line" aria-pressed="false">Garis bilangan</button>'+
             '</div>'+
           '</div>'+
           '<div class="mt-lab-board" data-lab-board></div>'+
-          '<div class="mt-lab-hint-row"><span class="mt-lab-hint-mark">↳</span><p class="mt-lab-hint" data-lab-hint>Sentuh bagian untuk mengambil atau melepaskannya. Susunan awal ini bebas kamu ubah.</p></div>'+
-        '</div>'+
-        '<aside class="mt-lab-controls" aria-label="Kendali variabel eksperimen">'+
-          '<div class="mt-lab-controls-heading"><span>02 <i>/</i> KENDALI VARIABEL</span><span>ATUR</span></div>'+
-          '<div class="mt-lab-control"><div class="mt-lab-control-label"><span class="mt-lab-control-index">A</span><label for="mt-lab-den">Potongan dalam satu utuh</label><output data-lab-den-value>4 bagian</output></div><input id="mt-lab-den" data-lab-den type="range" min="2" max="12" step="1" value="4"><div class="mt-lab-range-label"><span>2 bagian</span><span>12 bagian</span></div></div>'+
-          '<div class="mt-lab-control"><div class="mt-lab-control-label"><span class="mt-lab-control-index">B</span><label for="mt-lab-units">Jumlah benda utuh</label><output data-lab-units-value>1 utuh</output></div><input id="mt-lab-units" data-lab-units type="range" min="1" max="3" step="1" value="1"><div class="mt-lab-range-label"><span>1 utuh</span><span>3 utuh</span></div></div>'+
-          '<div class="mt-lab-actions" aria-label="Perintah cepat"><button type="button" data-lab-action="fill"><span aria-hidden="true">＋</span> Ambil semua</button><button type="button" data-lab-action="clear"><span aria-hidden="true">−</span> Lepaskan semua</button></div>'+
+        '</section>'+
+        '<aside class="mt-lab-controls" aria-label="Kendali eksperimen">'+
+          '<div class="mt-lab-control"><div class="mt-lab-control-label"><label for="mt-lab-den">Bagian per utuh</label><output data-lab-den-value>4 bagian</output></div><input id="mt-lab-den" data-lab-den type="range" min="2" max="12" step="1" value="4"></div>'+
+          '<div class="mt-lab-control"><div class="mt-lab-control-label"><label for="mt-lab-units">Jumlah utuh</label><output data-lab-units-value>1 utuh</output></div><input id="mt-lab-units" data-lab-units type="range" min="1" max="3" step="1" value="1"></div>'+
+          '<div class="mt-lab-actions" aria-label="Perintah cepat"><button type="button" data-lab-action="fill">Ambil semua</button><button type="button" data-lab-action="clear">Lepaskan semua</button></div>'+
           '<div class="mt-lab-result" data-lab-result aria-live="polite"></div>'+
         '</aside>'+
       '</div>';
@@ -592,11 +586,9 @@
         expression+=' = '+(rem?whole+'\\, '+texFraction(rem,den):String(whole));
       }
       expression+=' = '+texDecimal(count/den)+' = '+texDecimal(count/den*100)+'\\%';
-      return '<div class="mt-lab-result-head"><span>03 <i>/</i> HASIL PENGAMATAN</span><span class="mt-lab-live">LIVE</span></div>'+
-        '<div class="mt-lab-result-main"><div class="mt-lab-result-primary"><strong>'+texInline(shortFrac)+'</strong><span>nilai pecahan</span></div><span class="mt-lab-piece-count">'+texInline(texFraction(count,state.units*den))+' potongan</span></div>'+
+      return '<div class="mt-lab-result-main"><div class="mt-lab-result-primary"><strong>'+texInline(shortFrac)+'</strong></div></div>'+
         '<div class="mt-lab-result-metrics"><div><span>Desimal</span><strong>'+texInline(texDecimal(count/den))+'</strong></div><div><span>Persentase</span><strong>'+texInline(texDecimal(count/den*100)+'\\%')+'</strong></div></div>'+
-        '<p>Satu potongan bernilai '+texInline(texFraction(1,den))+'. Ubah pilihanmu untuk melihat nilai yang ikut berubah.</p>'+
-        '<div class="mt-lab-equation"><span>Kesetaraan</span><div class="mt-lab-equation-math">'+texInline(expression)+'</div></div>';
+        '<div class="mt-lab-equation-math">'+texInline(expression)+'</div>';
     }
     function barBoard(){
       var out='<div class="mt-lab-bars">';
@@ -634,7 +626,7 @@
         if(whole)out+='<text x="'+x.toFixed(2)+'" y="72" text-anchor="middle" class="mt-lab-tick-label">'+(i/state.den)+'</text>';
       }
       var marker=x0+step*count;
-      out+='<line x1="'+x0+'" y1="43" x2="'+marker.toFixed(2)+'" y2="43" class="mt-lab-filled-line"></line><circle cx="'+marker.toFixed(2)+'" cy="43" r="8" class="mt-lab-marker"></circle></svg><p>Seret titik pada garis untuk mengatur banyak bagian yang dipilih. Setiap langkah mewakili '+texInline(texFraction(1,state.den))+'.</p></div>';
+      out+='<line x1="'+x0+'" y1="43" x2="'+marker.toFixed(2)+'" y2="43" class="mt-lab-filled-line"></line><circle cx="'+marker.toFixed(2)+'" cy="43" r="8" class="mt-lab-marker"></circle></svg></div>';
       return out;
     }
     function draw(){
@@ -647,7 +639,6 @@
       root.querySelector('[data-lab-den]').value=state.den;
       root.querySelector('[data-lab-units]').value=state.units;
       root.querySelectorAll('[data-lab-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.labMode===state.mode))});
-      root.querySelector('[data-lab-hint]').textContent=state.mode==='line'?'Seret titik pada garis bilangan untuk mengatur banyak bagian yang dipilih.':state.mode==='circle'?'Pilih setiap irisan lingkaran untuk mengambil atau mengembalikannya.':'Ketuk bagian pada batang untuk mengambilnya atau melepaskannya kembali.';
       typesetMateri(root);
     }
     function changeDen(next){
