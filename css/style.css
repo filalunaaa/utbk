@@ -8235,14 +8235,9 @@ padding:0 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;b
   overflow-wrap: anywhere;
   word-break: normal;
 }
+/* Inline formulas keep MathJax's native baseline and vertical alignment. */
 .opsi-isi mjx-container:not([display="true"]) {
-  display: inline-block;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: middle;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-inline: contain;
 }
 .opsi-isi mjx-container[display="true"] {
   display: block;
@@ -11399,9 +11394,8 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
 }
 
 
-/* MathJax layout: keep CHTML's own glyph and baseline layout intact.
-   A max-content grid track centers short equations and falls back to the
-   left edge when a long equation needs horizontal scrolling. */
+/* MathJax layout: retain native inline metrics and center display math by its
+   natural width. Only genuinely wide display equations become scrollable. */
 .konten,
 .feedback,
 .teks-soal,
@@ -11411,48 +11405,54 @@ body .sidebar .side-nav .nav-link.nl:focus-visible {
   min-width: 0;
   max-width: 100%;
 }
+
+/* Do not add padding, scrolling, or vertical alignment to inline CHTML.
+   Those properties alter the line box and make every formula appear raised. */
 .konten mjx-container:not([display="true"]),
 .feedback mjx-container:not([display="true"]),
 .teks-soal mjx-container:not([display="true"]),
 .opsi-isi mjx-container:not([display="true"]),
 .rev-pembahasan mjx-container:not([display="true"]),
 #materi .mt-lesson-content mjx-container:not([display="true"]) {
-  display: inline-block;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: .34em .04em .48em;
-  -webkit-overflow-scrolling: touch;
 }
+
+/* Intrinsic width centers short equations; max-width constrains long ones.
+   The scroll track stays hidden unless a user needs to pan an oversized formula. */
 .konten mjx-container[display="true"],
 .feedback mjx-container[display="true"],
 .teks-soal mjx-container[display="true"],
 .opsi-isi mjx-container[display="true"],
 .rev-pembahasan mjx-container[display="true"],
 #materi .mt-lesson-content mjx-container[display="true"] {
-  display: grid !important;
-  grid-template-columns: max-content;
-  justify-content: safe center;
-  align-content: center;
-  width: 100%;
+  display: block !important;
+  width: fit-content;
   max-width: 100%;
-  min-width: 0;
-  margin: 12px 0 !important;
-  padding: .58em .25em .68em;
+  margin: 12px auto !important;
+  padding: 0 .25em;
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
 }
-.konten mjx-container[display="true"] > mjx-math,
-.feedback mjx-container[display="true"] > mjx-math,
-.teks-soal mjx-container[display="true"] > mjx-math,
-.opsi-isi mjx-container[display="true"] > mjx-math,
-.rev-pembahasan mjx-container[display="true"] > mjx-math,
-#materi .mt-lesson-content mjx-container[display="true"] > mjx-math {
-  max-width: none;
-  margin: 0;
+.konten mjx-container[display="true"]::-webkit-scrollbar,
+.feedback mjx-container[display="true"]::-webkit-scrollbar,
+.teks-soal mjx-container[display="true"]::-webkit-scrollbar,
+.opsi-isi mjx-container[display="true"]::-webkit-scrollbar,
+.rev-pembahasan mjx-container[display="true"]::-webkit-scrollbar,
+#materi .mt-lesson-content mjx-container[display="true"]::-webkit-scrollbar,
+mjx-container[display="true"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scroll tracks on any other display equation too, without changing
+   MathJax's glyph sizing, line box, or baseline. */
+mjx-container[display="true"] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 /* Fredoka is used for ordinary mathematical numerals. Numbers inside roots
