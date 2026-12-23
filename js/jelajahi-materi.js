@@ -899,7 +899,452 @@
 <p>Misalnya, jika hasil perhitungan menyatakan jumlah barang adalah $-3$ buah, ada alasan untuk memeriksa kembali model atau perhitungannya. Jumlah barang tidak mungkin negatif dalam konteks tersebut. Sebaliknya, jika variabel menyatakan perubahan saldo, nilai negatif dapat saja masuk akal. Arti hasil selalu bergantung pada apa yang diwakili variabel.</p>
 
 <p><strong>Inti materi:</strong> aljabar memberi cara untuk menuliskan hubungan dengan lebih ringkas. Bentuk aljabar digunakan untuk mewakili nilai, persamaan untuk mencari nilai yang belum diketahui, pertidaksamaan untuk menyatakan batas, dan fungsi untuk menggambarkan hubungan masukan serta keluaran. Persamaan kuadrat, grafik, dan barisan kemudian memperluas cara kita membaca hubungan tersebut. Memahami arti setiap bentuk akan membuat rumus lebih mudah dipilih dan langkah penyelesaian lebih mudah diperiksa.</p>`
+,
+    'pk.geometri-dan-pengukuran': String.raw`<p>Geometri mempelajari bentuk, ukuran, posisi, dan hubungan antara benda-benda di ruang. Kita memakainya ketika menghitung luas lantai, menentukan panjang pagar, membaca denah, memperkirakan isi sebuah wadah, atau mencari jarak dua tempat pada peta. Pengukuran membuat pembahasan bentuk menjadi lebih dekat dengan keadaan nyata: panjang dinyatakan dengan satuan panjang, luas dengan satuan persegi, dan isi ruang dengan satuan kubik.</p>
 
+<p>Kesulitan dalam soal geometri biasanya bukan karena rumusnya terlalu banyak. Masalah sering muncul ketika kita belum mengenali apa yang sedang diukur. Garis di sekeliling taman adalah keliling, sedangkan bagian permukaan tanah yang ditutupi rumput adalah luas. Banyak air yang dapat ditampung bak berkaitan dengan volume. Ketiganya memakai ukuran yang berbeda, meskipun berasal dari benda yang sama.</p>
+
+<p>Karena itu, pelajari bentuk dan maknanya lebih dulu. Setelah tahu bagian mana yang diketahui dan apa yang ditanyakan, rumus akan lebih mudah dipilih. Perhitungan juga dapat diperiksa melalui gambar, satuan, dan perkiraan hasilnya.</p>
+
+<h4>Cakupan materi Geometri dan Pengukuran</h4>
+<p>Materi ini disusun mengikuti kelompok bahasan Pengetahuan Kuantitatif. Ada bagian yang membahas bentuk dua dimensi, ada yang membahas benda tiga dimensi, dan ada pula yang menghubungkan ukuran dengan posisi atau skala.</p>
+<ol>
+<li><strong>Bangun datar.</strong> Segitiga, segiempat, poligon, lingkaran, keliling, luas, serta bangun gabungan.</li>
+<li><strong>Bangun ruang.</strong> Kubus, balok, prisma, limas, tabung, kerucut, dan bola, termasuk volume serta luas permukaannya.</li>
+<li><strong>Geometri koordinat.</strong> Titik pada bidang Kartesius, jarak antartitik, dan perubahan posisi melalui transformasi.</li>
+<li><strong>Kesebangunan dan kekongruenan.</strong> Hubungan ukuran sisi, sudut, dan bentuk dua bangun.</li>
+<li><strong>Pengukuran.</strong> Satuan panjang, luas, volume, dan kapasitas serta cara mengubah satuannya.</li>
+<li><strong>Trigonometri dasar.</strong> Perbandingan sisi pada segitiga siku-siku sebagai materi pengayaan.</li>
+</ol>
+<p>Kelompok-kelompok ini saling berhubungan. Jarak pada bidang koordinat, misalnya, dapat dihitung memakai Teorema Pythagoras. Kesebangunan membantu menentukan tinggi benda yang sulit diukur langsung. Sementara itu, luas dan volume dipakai ketika ukuran bangun diterapkan pada benda nyata.</p>
+
+<h4>Titik, garis, ruas garis, dan sudut</h4>
+<p>Titik menunjukkan letak. Titik tidak memiliki panjang maupun lebar; ia hanya menandai suatu posisi. Garis berbeda dari ruas garis. Garis memanjang tanpa batas ke dua arah, sedangkan ruas garis memiliki dua ujung sehingga panjangnya dapat diukur. Ada pula sinar garis, yaitu bagian garis yang memiliki satu titik pangkal dan terus memanjang ke satu arah.</p>
+<p>Hubungan antara dua garis dapat membantu kita membaca gambar. Dua garis sejajar tidak berpotongan meskipun diperpanjang. Dua garis tegak lurus berpotongan dan membentuk sudut siku-siku, yaitu sudut sebesar $90^\\circ$. Garis yang berpotongan belum tentu tegak lurus; besar sudutnya bisa berbeda.</p>
+<p>Sudut terbentuk ketika dua sinar garis bertemu pada satu titik pangkal. Titik tersebut disebut titik sudut, sedangkan kedua sinar menjadi kaki sudut. Besar sudut mengukur seberapa jauh satu kaki berputar dari kaki yang lain. Satuan yang paling sering dipakai adalah derajat ($^\\circ$).</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 190" role="img" aria-label="Ilustrasi sudut lancip, siku-siku, tumpul, dan lurus" style="display:block;width:100%;height:auto">
+<g stroke="#141413" stroke-width="2.5" stroke-linecap="round" fill="none">
+<path d="M65 145H145 M65 145L125 75"/>
+<path d="M205 145H285 M205 145V65"/>
+<path d="M345 145H425 M345 145L300 65"/>
+<path d="M485 145H565 M485 145H405"/>
+</g>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
+<text x="105" y="175">Lancip</text><text x="245" y="175">Siku-siku</text><text x="385" y="175">Tumpul</text><text x="525" y="175">Lurus</text>
+<text x="92" y="127">kurang dari 90°</text><text x="245" y="127">90°</text><text x="380" y="127">lebih dari 90°</text><text x="525" y="127">180°</text>
+</g>
+<g fill="none" stroke="#A8A298" stroke-width="1.6">
+<path d="M91 145A26 26 0 0 0 82 125"/><path d="M205 117H233V145"/><path d="M319 145A26 26 0 0 1 332 122"/><path d="M459 145A26 26 0 0 0 511 145"/>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Jenis sudut dibedakan berdasarkan besar putarannya. Gambar hanya menunjukkan bentuk umum, bukan ukuran yang harus diukur dari layar.</figcaption>
+</figure>
+<p>Sudut kurang dari $90^\\circ$ disebut sudut lancip. Sudut tepat $90^\\circ$ disebut sudut siku-siku. Sudut yang lebih dari $90^\\circ$ tetapi kurang dari $180^\\circ$ disebut sudut tumpul. Sudut sebesar $180^\\circ$ disebut sudut lurus, sedangkan satu putaran penuh besarnya $360^\\circ$.</p>
+<p>Dua sudut yang jumlahnya $90^\\circ$ disebut saling berpenyiku. Jika jumlahnya $180^\\circ$, keduanya saling berpelurus. Sudut bertolak belakang, yaitu sudut yang saling berhadapan ketika dua garis berpotongan, selalu sama besar. Pada dua garis sejajar yang dipotong garis lain, sudut sehadap dan sudut dalam berseberangan juga sama besar. Hubungan ini sering dipakai untuk mencari sudut yang belum diketahui tanpa mengukur gambar.</p>
+<p>Misalnya, dua sudut berpelurus masing-masing besarnya $(3x+10)^\\circ$ dan $(2x+20)^\\circ$. Karena jumlahnya $180^\\circ$, diperoleh $3x+10+2x+20=180$. Jadi $5x=150$ dan $x=30$. Sudut pertama adalah $100^\\circ$, sedangkan sudut kedua $80^\\circ$. Jumlah keduanya tepat $180^\\circ$.</p>
+
+<h4>Besaran dan satuan pengukuran</h4>
+<p>Pengukuran membandingkan suatu besaran dengan satuan yang disepakati. Panjang meja dapat dinyatakan dalam sentimeter atau meter. Luas lantai dinyatakan dalam meter persegi. Kapasitas botol dapat dinyatakan dalam liter atau mililiter. Angka saja belum cukup; satuannya memberi tahu ukuran apa yang sedang dibicarakan.</p>
+<p>Satuan panjang dalam sistem metrik tersusun bertingkat. Setiap turun satu tingkat menuju satuan yang lebih kecil, nilainya dikalikan sepuluh. Setiap naik satu tingkat menuju satuan yang lebih besar, nilainya dibagi sepuluh.</p>
+<table>
+<thead><tr><th>Satuan</th><th>Hubungan dengan meter</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>1 kilometer (km)</td><td>1.000 meter</td><td>2 km = 2.000 m</td></tr>
+<tr><td>1 hektometer (hm)</td><td>100 meter</td><td>3 hm = 300 m</td></tr>
+<tr><td>1 dekameter (dam)</td><td>10 meter</td><td>4 dam = 40 m</td></tr>
+<tr><td>1 meter (m)</td><td>1 meter</td><td>1 m = 100 cm</td></tr>
+<tr><td>1 desimeter (dm)</td><td>0,1 meter</td><td>1 dm = 10 cm</td></tr>
+<tr><td>1 sentimeter (cm)</td><td>0,01 meter</td><td>1 cm = 10 mm</td></tr>
+<tr><td>1 milimeter (mm)</td><td>0,001 meter</td><td>1.000 mm = 1 m</td></tr>
+</tbody>
+</table>
+<p>Perhatikan perbedaan antara satuan panjang, luas, dan volume. Panjang hanya mengukur satu arah. Luas mengukur permukaan, sehingga satuannya berbentuk persegi, seperti $\\text{cm}^2$ atau $\\text{m}^2$. Volume mengukur ruang yang ditempati benda, sehingga satuannya berbentuk kubik, seperti $\\text{cm}^3$ atau $\\text{m}^3$.</p>
+<p>Perbedaan pangkat satuan itu membuat faktor konversinya juga berbeda. Satu meter sama dengan $100$ sentimeter. Namun, satu meter persegi sama dengan $10.000$ sentimeter persegi, bukan $100$. Sebab, $1\\text{ m}^2$ berarti persegi berukuran $1\\text{ m}\\times1\\text{ m}$, sedangkan setiap sisinya setara dengan $100$ cm. Jadi luasnya menjadi $100\\times100=10.000\\text{ cm}^2$.</p>
+<p>Untuk volume, faktor konversi bertingkat tiga. Karena $1\\text{ m}=100\\text{ cm}$, maka $1\\text{ m}^3=100\\times100\\times100=1.000.000\\text{ cm}^3$. Mengubah satuan kubik tanpa memperhatikan tiga dimensi adalah salah satu sumber kesalahan yang cukup umum.</p>
+
+<h4>Keliling dan luas bangun datar</h4>
+<p>Bangun datar adalah bentuk dua dimensi. Bangun ini memiliki panjang dan lebar, tetapi tidak memiliki ketebalan. Dua ukuran yang sering diminta adalah keliling dan luas. Keliling mengukur panjang seluruh batas bangun. Luas mengukur besar daerah yang berada di dalam batas tersebut.</p>
+<p>Jika sebuah taman berbentuk persegi panjang memiliki panjang $8$ meter dan lebar $5$ meter, panjang pagar yang mengelilinginya adalah $2(8+5)=26$ meter. Rumput yang menutupi permukaan taman memiliki luas $8\\times5=40$ meter persegi. Angka $26$ dan $40$ menjawab dua pertanyaan yang berbeda, sehingga satuannya pun berbeda.</p>
+<table>
+<thead><tr><th>Bangun datar</th><th>Keliling</th><th>Luas</th></tr></thead>
+<tbody>
+<tr><td>Persegi, sisi $s$</td><td>$4s$</td><td>$s^2$</td></tr>
+<tr><td>Persegi panjang, panjang $p$, lebar $l$</td><td>$2(p+l)$</td><td>$p\\times l$</td></tr>
+<tr><td>Jajar genjang, sisi $a,b$</td><td>$2(a+b)$</td><td>alas $\\times$ tinggi</td></tr>
+<tr><td>Segitiga, sisi $a,b,c$</td><td>$a+b+c$</td><td>$\\frac12\\times$ alas $\\times$ tinggi</td></tr>
+<tr><td>Trapesium, sisi sejajar $a,b$</td><td>Jumlah seluruh sisi</td><td>$\\frac12(a+b)\\times$ tinggi</td></tr>
+<tr><td>Belah ketupat, sisi $s$</td><td>$4s$</td><td>$\\frac12d_1d_2$</td></tr>
+<tr><td>Layang-layang</td><td>Jumlah seluruh sisi</td><td>$\\frac12d_1d_2$</td></tr>
+<tr><td>Lingkaran, jari-jari $r$</td><td>$2\\pi r$</td><td>$\\pi r^2$</td></tr>
+</tbody>
+</table>
+<p>Rumus luas jajar genjang memakai alas dan tinggi yang tegak lurus terhadap alas. Sisi miringnya bukan tinggi. Jika alasnya $10$ cm dan tinggi tegaknya $6$ cm, luasnya $60\\text{ cm}^2$. Panjang sisi miring tidak perlu dimasukkan ke rumus luas, meskipun tetap dipakai ketika menghitung keliling.</p>
+<p>Rumus trapesium memakai jumlah dua sisi yang sejajar, kemudian dikalikan setengah tinggi. Tinggi diukur tegak lurus terhadap kedua sisi sejajar tersebut. Sisi miring bukan pengganti tinggi. Hal ini penting karena trapesium yang tampak miring tetap mempunyai jarak tegak lurus antara dua sisi sejajarnya.</p>
+
+<h4>Segitiga dan sifat-sifatnya</h4>
+<p>Segitiga memiliki tiga sisi, tiga titik sudut, dan tiga sudut. Jumlah ketiga sudut dalam segitiga selalu $180^\\circ$. Jika dua sudut sudah diketahui, sudut ketiga dapat dicari dengan mengurangkan jumlah keduanya dari $180^\\circ$.</p>
+<p>Segitiga dapat dikelompokkan berdasarkan panjang sisi atau besar sudutnya. Berdasarkan sisi, ada segitiga sama sisi, sama kaki, dan sembarang. Segitiga sama sisi memiliki tiga sisi sama panjang, sehingga ketiga sudutnya juga sama besar, masing-masing $60^\\circ$. Segitiga sama kaki memiliki dua sisi sama panjang dan dua sudut alas yang sama besar. Segitiga sembarang memiliki panjang sisi yang tidak sama satu sama lain.</p>
+<p>Berdasarkan sudutnya, segitiga dibagi menjadi segitiga lancip, siku-siku, dan tumpul. Segitiga lancip mempunyai tiga sudut kurang dari $90^\\circ$. Segitiga siku-siku memiliki satu sudut $90^\\circ$. Segitiga tumpul memiliki satu sudut lebih dari $90^\\circ$.</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 206" role="img" aria-label="Tiga jenis segitiga berdasarkan panjang sisi: sama sisi, sama kaki, dan sembarang" style="display:block;width:100%;height:auto">
+<g fill="none" stroke="#141413" stroke-width="2.2" stroke-linejoin="round">
+<path d="M55 150L120 38L185 150Z"/>
+<path d="M250 150L305 38L360 150Z"/>
+<path d="M425 150L490 72L575 150Z"/>
+</g>
+<g stroke="#A8A298" stroke-width="1.6">
+<path d="M83 105l7 4 M153 109l7 -4"/>
+<path d="M277 97l8 4 M327 97l8 -4"/>
+</g>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
+<text x="120" y="178">Sama sisi</text><text x="305" y="178">Sama kaki</text><text x="500" y="178">Sembarang</text>
+<text x="120" y="197">3 sisi sama panjang</text><text x="305" y="197">2 sisi sama panjang</text><text x="500" y="197">Panjang sisi berbeda</text>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pengelompokan berdasarkan sisi melihat kesamaan panjang, bukan kemiringan gambar.</figcaption>
+</figure>
+<p>Luas segitiga diperoleh dari setengah hasil kali alas dan tinggi. Mengapa ada faktor setengah? Dua segitiga yang sama dapat disusun menjadi sebuah jajar genjang dengan alas dan tinggi yang sama. Luas setiap segitiga berarti setengah luas jajar genjang tersebut.</p>
+<p>Contohnya, segitiga memiliki alas $12$ cm dan tinggi $7$ cm. Luasnya adalah $\\frac12\\times12\\times7=42\\text{ cm}^2$. Tinggi $7$ cm harus merupakan jarak tegak lurus dari titik puncak ke garis alas, bukan sembarang sisi miring.</p>
+<p>Panjang sisi segitiga juga memiliki batas. Jumlah panjang dua sisi mana pun harus lebih besar daripada panjang sisi ketiga. Jika sebuah segitiga memiliki dua sisi $4$ cm dan $7$ cm, sisi ketiganya harus lebih dari $3$ cm dan kurang dari $11$ cm. Sisi sepanjang $12$ cm tidak mungkin membentuk segitiga dengan dua sisi tersebut.</p>
+
+<h4>Teorema Pythagoras</h4>
+<p>Teorema Pythagoras berlaku pada segitiga siku-siku. Jika $a$ dan $b$ adalah dua sisi yang membentuk sudut siku-siku, sedangkan $c$ adalah sisi di hadapan sudut siku-siku, maka berlaku:</p>
+<p>$$a^2+b^2=c^2.$$</p>
+<p>Sisi $c$ disebut hipotenusa atau sisi miring. Sisi ini selalu menjadi sisi terpanjang pada segitiga siku-siku. Jangan menentukan hipotenusa hanya berdasarkan posisi gambar. Cari sudut $90^\\circ$ terlebih dahulu, lalu perhatikan sisi yang berada tepat di hadapannya.</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 250" role="img" aria-label="Segitiga siku-siku dengan sisi 3, 4, dan 5 serta persegi pada setiap sisinya" style="display:block;width:100%;height:auto">
+<g stroke="#141413" stroke-width="2" fill="none" stroke-linejoin="round">
+<path d="M115 188L115 92L243 188Z"/>
+<path d="M115 188L19 188L19 60L115 60Z" opacity="0"/>
+</g>
+<g fill="#EAE7E1" stroke="#A8A298" stroke-width="1.4">
+<path d="M115 188L19 188L19 92L115 92Z" opacity="0"/>
+<path d="M115 188L19 188L115 60Z" opacity="0"/>
+</g>
+<g fill="none" stroke-width="1.8">
+<path d="M115 188L115 92L243 188Z" stroke="#141413"/>
+<path d="M115 188L19 188L19 92L115 92Z" stroke="#A8A298" opacity="0"/>
+<path d="M115 188L19 188L19 92Z" stroke="#A8A298" opacity="0"/>
+<path d="M115 92L19 92L19 188L115 188" stroke="#A8A298" opacity="0"/>
+<path d="M115 188L19 188" stroke="#A8A298" opacity="0"/>
+</g>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="14">
+<text x="94" y="142" text-anchor="end">3</text><text x="180" y="211" text-anchor="middle">4</text><text x="189" y="132">5</text>
+<text x="310" y="72" font-size="16">3² + 4² = 5²</text>
+<text x="310" y="104">9 + 16 = 25</text>
+<text x="310" y="136">Luas persegi pada kedua</text>
+<text x="310" y="157">sisi pendek berjumlah sama</text>
+<text x="310" y="178">dengan luas persegi pada</text>
+<text x="310" y="199">sisi miring.</text>
+</g>
+<path d="M115 170H133V188" fill="none" stroke="#A8A298" stroke-width="1.6"/>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pada segitiga 3–4–5, kuadrat kedua sisi yang lebih pendek berjumlah sama dengan kuadrat sisi miring.</figcaption>
+</figure>
+<p>Misalnya, dua sisi siku-siku sebuah segitiga panjangnya $6$ cm dan $8$ cm. Sisi miringnya memenuhi $c^2=6^2+8^2=36+64=100$. Karena panjang sisi tidak negatif, $c=10$ cm.</p>
+<p>Jika yang diketahui adalah hipotenusa dan satu sisi siku-siku, gunakan pengurangan. Contohnya, hipotenusa $13$ cm dan salah satu sisi $5$ cm. Sisi lainnya memenuhi $b^2=13^2-5^2=169-25=144$, sehingga $b=12$ cm.</p>
+<p>Beberapa kelompok bilangan sering muncul sebagai sisi segitiga siku-siku, misalnya $3,4,5$; $5,12,13$; dan $8,15,17$. Kelompok seperti ini disebut tripel Pythagoras. Mengenalinya dapat mempercepat hitungan, tetapi rumusnya tetap menjadi dasar pemeriksaan.</p>
+<p>Teorema ini juga membantu menghitung jarak diagonal. Jika seseorang berjalan $9$ meter ke timur lalu $12$ meter ke utara, jarak lurus dari titik awal ke titik akhir adalah $\\sqrt{9^2+12^2}=15$ meter. Jarak berjalan sebenarnya adalah $21$ meter, sedangkan jarak lurusnya $15$ meter. Pertanyaannya menentukan ukuran mana yang harus dicari.</p>
+
+<h4>Segiempat dan hubungan sisi-sisinya</h4>
+<p>Segiempat adalah poligon yang memiliki empat sisi. Jumlah sudut dalamnya selalu $360^\\circ$. Bentuk segiempat dapat memiliki sifat yang berbeda, sehingga jangan memakai rumus satu jenis untuk jenis lain hanya karena keduanya mempunyai empat sisi.</p>
+<p><strong>Persegi</strong> memiliki empat sisi sama panjang dan empat sudut siku-siku. <strong>Persegi panjang</strong> memiliki dua pasang sisi berhadapan yang sama panjang dan empat sudut siku-siku. <strong>Jajar genjang</strong> memiliki dua pasang sisi berhadapan yang sejajar dan sama panjang. Sudut-sudut yang berhadapan sama besar, sedangkan dua sudut berdekatan jumlahnya $180^\\circ$.</p>
+<p><strong>Belah ketupat</strong> memiliki empat sisi sama panjang. Sisi-sisi yang berhadapan sejajar dan sudut yang berhadapan sama besar. Kedua diagonalnya saling tegak lurus dan saling membagi dua, tetapi panjang kedua diagonal tidak harus sama. <strong>Layang-layang</strong> memiliki dua pasang sisi berdekatan yang masing-masing sama panjang. Diagonalnya juga saling tegak lurus, tetapi hanya satu diagonal yang membagi diagonal lainnya menjadi dua bagian sama panjang.</p>
+<p><strong>Trapesium</strong> memiliki sepasang sisi sejajar. Pada trapesium sama kaki, kedua sisi miring sama panjang dan sudut-sudut pada masing-masing sisi sejajar sama besar. Trapesium siku-siku mempunyai dua sudut siku-siku. Mengenali jenisnya membantu membaca sifat sudut dan panjang sisi.</p>
+<p>Contoh: sebuah belah ketupat mempunyai diagonal $10$ cm dan $24$ cm. Luasnya adalah $\\frac12\\times10\\times24=120\\text{ cm}^2$. Setengah dari diagonalnya membentuk segitiga siku-siku dengan panjang kaki $5$ cm dan $12$ cm. Sisi belah ketupat menjadi hipotenusa, sehingga panjangnya $\\sqrt{5^2+12^2}=13$ cm. Kelilingnya $4\\times13=52$ cm.</p>
+<p>Contoh ini menunjukkan bahwa satu gambar dapat memuat beberapa hubungan. Diagonal dipakai untuk menghitung luas, sedangkan Pythagoras dipakai untuk mencari sisi. Setelah sisi diketahui, keliling dapat dihitung.</p>
+
+<h4>Poligon atau segi banyak</h4>
+<p>Poligon adalah bangun datar tertutup yang dibentuk oleh ruas-ruas garis. Segitiga merupakan poligon dengan tiga sisi, segiempat memiliki empat sisi, segilima lima sisi, dan seterusnya. Lingkaran bukan poligon karena batasnya bukan rangkaian ruas garis lurus.</p>
+<p>Poligon beraturan memiliki semua sisi sama panjang dan semua sudut dalam sama besar. Contohnya adalah segilima beraturan dan segienam beraturan. Pada poligon tidak beraturan, panjang sisi atau besar sudutnya dapat berbeda.</p>
+<p>Jumlah sudut dalam poligon dengan $n$ sisi dapat dihitung dengan:</p>
+<p>$$S=(n-2)\\times180^\\circ.$$</p>
+<p>Rumus tersebut berasal dari pembagian poligon menjadi beberapa segitiga. Dari satu titik sudut, kita dapat menarik diagonal ke titik-titik sudut yang tidak bersebelahan. Poligon dengan $n$ sisi terbagi menjadi $n-2$ segitiga. Karena jumlah sudut setiap segitiga $180^\\circ$, jumlah sudut dalam poligon menjadi $(n-2)\\times180^\\circ$.</p>
+<p>Untuk segilima, jumlah sudut dalamnya $(5-2)\\times180^\\circ=540^\\circ$. Jika segilima itu beraturan, setiap sudut dalamnya $540^\\circ\\div5=108^\\circ$. Untuk segienam beraturan, setiap sudut dalamnya $720^\\circ\\div6=120^\\circ$.</p>
+<p>Jumlah satu sudut luar pada setiap titik sudut, jika diambil dengan arah yang sama, selalu $360^\\circ$. Karena itu, setiap sudut luar poligon beraturan dengan $n$ sisi besarnya $360^\\circ\\div n$. Segienam beraturan, misalnya, memiliki sudut luar $60^\\circ$.</p>
+<p>Jumlah diagonal poligon dengan $n$ sisi adalah $\\frac{n(n-3)}{2}$. Dari satu titik sudut, ada $n-3$ diagonal yang dapat dibuat karena titik itu tidak dapat dihubungkan ke dirinya sendiri atau dua titik tetangganya. Setelah dihitung dari seluruh titik, setiap diagonal terhitung dua kali. Itulah sebabnya hasilnya dibagi dua.</p>
+
+<h4>Lingkaran, jari-jari, dan diameter</h4>
+<p>Lingkaran adalah kumpulan titik pada bidang yang memiliki jarak sama dari satu titik pusat. Jarak dari pusat ke tepi disebut jari-jari, ditulis $r$. Garis lurus yang melewati pusat dan menghubungkan dua titik pada lingkaran disebut diameter, ditulis $d$. Hubungan keduanya adalah $d=2r$.</p>
+<p>Keliling lingkaran merupakan panjang garis lengkung yang membatasi daerah lingkaran. Luas lingkaran mengukur seluruh daerah di dalam batas tersebut. Rumusnya:</p>
+<p>$$K=2\\pi r=\\pi d$$</p>
+<p>$$L=\\pi r^2.$$</p>
+<p>Simbol $\\pi$ dibaca pi. Nilainya tidak dapat ditulis sebagai pecahan desimal yang berakhir, tetapi dalam perhitungan sekolah sering digunakan pendekatan $3{,}14$ atau $\\frac{22}{7}$. Pilih pendekatan yang sesuai dengan angka pada soal. Jika jari-jari kelipatan tujuh, pecahan $\\frac{22}{7}$ sering membuat perhitungan lebih singkat.</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 220" role="img" aria-label="Lingkaran dengan pusat, jari-jari, diameter, dan busur" style="display:block;width:100%;height:auto">
+<circle cx="180" cy="108" r="78" fill="#F2F0EC" stroke="#141413" stroke-width="2.2"/>
+<path d="M102 108H258" stroke="#A8A298" stroke-width="1.8"/>
+<path d="M180 108L235 53" stroke="#141413" stroke-width="2.3"/>
+<path d="M180 108L258 108" stroke="#141413" stroke-width="2.3"/>
+<path d="M180 108A30 30 0 0 1 201 87" fill="none" stroke="#A8A298" stroke-width="1.5"/>
+<circle cx="180" cy="108" r="3.5" fill="#141413"/>
+<path d="M102 108l8 -4v8z M258 108l-8 -4v8z" fill="#A8A298"/>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="14">
+<text x="166" y="126">Pusat</text><text x="210" y="70">r</text><text x="180" y="98" text-anchor="middle"> </text><text x="180" y="137" text-anchor="middle">d = 2r</text>
+<text x="330" y="68" font-size="16">Jari-jari</text><text x="330" y="91">Garis dari pusat ke tepi.</text>
+<text x="330" y="126" font-size="16">Diameter</text><text x="330" y="149">Garis melalui pusat yang</text><text x="330" y="169">menghubungkan dua titik tepi.</text>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Diameter selalu dua kali jari-jari. Keduanya diukur sebagai garis lurus, bukan sepanjang lengkungan.</figcaption>
+</figure>
+<p>Misalnya, sebuah roda memiliki diameter $70$ cm. Kelilingnya adalah $\\pi\\times70$. Dengan $\\pi=\\frac{22}{7}$, diperoleh $220$ cm. Artinya, satu putaran penuh membuat titik pada tepi roda menempuh jarak sekitar $220$ cm jika roda menggelinding tanpa selip.</p>
+<p>Luas lingkaran dengan jari-jari $7$ cm adalah $\\frac{22}{7}\\times7^2=154\\text{ cm}^2$. Perhatikan bahwa keliling memakai satu faktor panjang, sedangkan luas memakai kuadrat jari-jari. Jangan memasukkan diameter ke rumus luas tanpa mengubahnya menjadi jari-jari atau memakai bentuk rumus yang setara.</p>
+
+<h4>Busur, tali busur, dan juring</h4>
+<p>Bagian lengkung dari lingkaran disebut busur. Garis lurus yang menghubungkan dua titik pada lingkaran disebut tali busur. Diameter merupakan tali busur terpanjang karena melewati pusat. Daerah yang dibatasi dua jari-jari dan sebuah busur disebut juring.</p>
+<p>Jika sudut pusat juring adalah $\\theta$, maka bagian keliling dan luasnya sebanding dengan sudut pusat terhadap satu putaran penuh. Satu lingkaran memiliki sudut pusat $360^\\circ$. Karena itu:</p>
+<p>$$\\text{Panjang busur}=\\frac{\\theta}{360^\\circ}\\times2\\pi r$$</p>
+<p>$$\\text{Luas juring}=\\frac{\\theta}{360^\\circ}\\times\\pi r^2.$$</p>
+<p>Misalnya, juring memiliki sudut pusat $90^\\circ$ dan jari-jari $14$ cm. Sudut $90^\\circ$ adalah seperempat dari $360^\\circ$. Jadi panjang busurnya seperempat keliling lingkaran, yaitu $\\frac14\\times2\\times\\frac{22}{7}\\times14=22$ cm. Luasnya seperempat luas lingkaran, yaitu $\\frac14\\times\\frac{22}{7}\\times14^2=154\\text{ cm}^2$.</p>
+<p>Juring tidak sama dengan tembereng. Juring dibatasi oleh dua jari-jari dan busur, sedangkan tembereng dibatasi oleh tali busur dan busur. Perbedaan batas ini membuat cara menghitung luasnya juga berbeda.</p>
+
+<h4>Bangun gabungan dan daerah yang diarsir</h4>
+<p>Soal geometri tidak selalu menyajikan satu bentuk sederhana. Ada gambar yang tersusun dari beberapa persegi panjang, setengah lingkaran, segitiga, atau bentuk lain. Cara yang aman adalah memecah bangun menjadi bagian-bagian yang rumusnya sudah dikenal, lalu menjumlahkan atau mengurangkan hasil sesuai daerah yang ditanyakan.</p>
+<p>Untuk keliling bangun gabungan, hitung hanya garis yang menjadi batas luar. Garis yang berada di dalam bangun dan menjadi pertemuan dua bagian tidak ikut dihitung. Untuk luas, seluruh bagian yang termasuk daerah harus dijumlahkan. Jika ada lubang atau daerah yang tidak diarsir, luasnya dikurangkan.</p>
+<p>Misalnya, sebuah bentuk terdiri dari persegi panjang berukuran $12$ cm kali $8$ cm dan sebuah setengah lingkaran yang menempel pada salah satu sisi pendeknya. Diameter setengah lingkaran adalah $8$ cm, sehingga jari-jarinya $4$ cm. Luas gabungan adalah:</p>
+<p>$$12\\times8+\\frac12\\pi(4)^2=96+8\\pi\\text{ cm}^2.$$</p>
+<p>Keliling luarnya tidak memasukkan sisi sepanjang $8$ cm yang menjadi garis pertemuan persegi panjang dan setengah lingkaran. Yang dihitung adalah tiga sisi persegi panjang yang terlihat serta busur setengah lingkaran. Jadi kelilingnya $12+12+8+\\pi\\times4=32+4\\pi$ cm.</p>
+<p>Sebelum menghitung, tandai garis mana yang menjadi batas luar dan daerah mana yang benar-benar diminta. Dua langkah ini lebih berguna daripada langsung memasukkan semua ukuran ke rumus.</p>
+
+<h4>Mengenal bangun ruang</h4>
+<p>Bangun ruang memiliki tiga ukuran: panjang, lebar, dan tinggi. Bangun ini menempati ruang sehingga dapat memiliki volume. Permukaannya tersusun dari satu atau beberapa bidang. Bidang pembatas disebut sisi, pertemuan dua sisi disebut rusuk, dan pertemuan beberapa rusuk disebut titik sudut.</p>
+<p>Kubus dan balok memiliki sisi-sisi datar. Tabung, kerucut, dan bola memiliki permukaan lengkung. Prisma dan limas juga tersusun dari bidang datar, tetapi bentuk alas dan susunan sisinya berbeda. Mengenali alas, tinggi tegak, serta bentuk sisi membantu kita memilih rumus yang tepat.</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 230" role="img" aria-label="Sketsa bangun ruang kubus, prisma segitiga, tabung, dan kerucut" style="display:block;width:100%;height:auto">
+<g fill="#F2F0EC" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+<path d="M48 92L95 65L142 92L95 119Z M48 92V150L95 177V119 M95 119L142 92V150L95 177Z"/>
+<path d="M205 112L249 88L293 112L249 137Z M205 112V160L249 185V137 M249 137L293 112V160L249 185Z"/>
+<path d="M205 112L249 88L293 112" fill="none"/>
+<path d="M355 90C355 70 445 70 445 90V153C445 173 355 173 355 153Z"/>
+<path d="M355 90C355 110 445 110 445 90" fill="none"/>
+<path d="M505 153L548 74L591 153Z"/>
+<ellipse cx="548" cy="153" rx="43" ry="13" fill="#F2F0EC"/>
+</g>
+<g fill="none" stroke="#A8A298" stroke-width="1.4" stroke-dasharray="4 4">
+<path d="M355 90C355 110 445 110 445 90" />
+<path d="M505 153A43 13 0 0 1 591 153"/>
+</g>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
+<text x="95" y="207">Kubus</text><text x="249" y="207">Prisma</text><text x="400" y="207">Tabung</text><text x="548" y="207">Kerucut</text>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Setiap bangun ruang memiliki alas, tinggi, dan permukaan dengan bentuk yang berbeda.</figcaption>
+</figure>
+<p>Satu hal yang perlu dibedakan sejak awal adalah tinggi bangun dan garis miring pada sisinya. Tinggi bangun biasanya diukur tegak lurus dari bidang alas ke bidang atas atau ke titik puncak. Pada kerucut dan limas, tinggi tegak berbeda dari tinggi sisi atau garis pelukis yang berada pada permukaan miring.</p>
+
+<h4>Kubus dan balok</h4>
+<p>Kubus memiliki enam sisi berbentuk persegi yang sama besar. Semua rusuknya sama panjang. Jika panjang rusuknya $s$, luas satu sisi adalah $s^2$. Karena ada enam sisi, luas permukaannya $6s^2$. Volume kubus adalah hasil kali tiga rusuk yang saling tegak lurus, yaitu $s^3$.</p>
+<p>Balok memiliki enam sisi berbentuk persegi panjang. Sisi-sisi yang berhadapan sama ukuran. Jika panjang, lebar, dan tingginya berturut-turut $p$, $l$, dan $t$, maka volumenya $p\\times l\\times t$. Luas permukaannya adalah jumlah luas tiga pasang sisi:</p>
+<p>$$L_p=2(pl+pt+lt).$$</p>
+<p>Contoh: sebuah balok berukuran panjang $12$ cm, lebar $5$ cm, dan tinggi $4$ cm. Volumenya $12\\times5\\times4=240\\text{ cm}^3$. Luas permukaannya $2(12\\times5+12\\times4+5\\times4)=2(60+48+20)=256\\text{ cm}^2$.</p>
+<p>Diagonal juga dapat ditemukan dengan Teorema Pythagoras. Diagonal bidang pada sisi persegi panjang berukuran $p$ kali $l$ adalah $\\sqrt{p^2+l^2}$. Diagonal ruang balok yang menghubungkan dua titik sudut berhadapan adalah $\\sqrt{p^2+l^2+t^2}$. Untuk kubus, diagonal bidangnya $s\\sqrt2$ dan diagonal ruangnya $s\\sqrt3$.</p>
+<p>Jangan tertukar antara diagonal bidang dan diagonal ruang. Diagonal bidang berada pada satu sisi, sedangkan diagonal ruang melintasi bagian dalam bangun. Karena melibatkan satu ukuran tambahan, panjang diagonal ruang balok umumnya lebih besar daripada diagonal bidang pada salah satu sisinya.</p>
+
+<h4>Prisma dan limas</h4>
+<p>Prisma memiliki dua alas yang sejajar, sama bentuk, dan sama ukuran. Sisi-sisi yang menghubungkan kedua alas membentuk bidang tegak. Nama prisma mengikuti bentuk alasnya, misalnya prisma segitiga atau prisma segilima. Pada prisma tegak, rusuk tegaknya tegak lurus terhadap alas.</p>
+<p>Volume prisma dihitung dengan mengalikan luas alas dan tinggi prisma:</p>
+<p>$$V=L_{alas}\\times t.$$</p>
+<p>Untuk prisma tegak, luas permukaannya dapat dihitung dengan menjumlahkan dua alas dan seluruh sisi tegak. Jika keliling alasnya $K_{alas}$, luas selimutnya adalah $K_{alas}\\times t$. Maka:</p>
+<p>$$L_p=2L_{alas}+K_{alas}\\times t.$$</p>
+<p>Contoh: prisma segitiga memiliki alas segitiga dengan luas $24\\text{ cm}^2$ dan keliling $24$ cm. Tinggi prisma $10$ cm. Volumenya $24\\times10=240\\text{ cm}^3$. Jika prisma itu tegak, luas selimutnya $24\\times10=240\\text{ cm}^2$, sehingga luas permukaan totalnya $240+2(24)=288\\text{ cm}^2$.</p>
+<p>Limas memiliki satu alas dan sisi-sisi tegak berbentuk segitiga yang bertemu pada satu titik puncak. Nama limas juga mengikuti bentuk alasnya. Limas segiempat memiliki alas segiempat, sedangkan limas segitiga memiliki alas segitiga.</p>
+<p>Volume limas adalah sepertiga hasil kali luas alas dan tinggi tegaknya:</p>
+<p>$$V=\\frac13L_{alas}\\times t.$$</p>
+<p>Faktor sepertiga bukan berarti semua limas harus memiliki bentuk sisi yang sama. Faktor itu berlaku karena hubungan volume limas dengan prisma yang memiliki alas dan tinggi sama. Luas permukaan limas diperoleh dengan menjumlahkan luas alas dan seluruh sisi segitiganya. Tinggi segitiga pada sisi miring perlu dihitung sesuai bidang masing-masing; jangan otomatis memakai tinggi tegak limas.</p>
+<p>Misalnya, limas memiliki luas alas $90\\text{ cm}^2$ dan tinggi tegak $12$ cm. Volumenya $\\frac13\\times90\\times12=360\\text{ cm}^3$. Untuk mencari luas permukaan, informasi tinggi tegak saja belum cukup jika panjang sisi-sisi tegak atau tinggi segitiga pada bidang sisinya belum diketahui.</p>
+
+<h4>Tabung</h4>
+<p>Tabung memiliki dua alas berbentuk lingkaran yang sama besar dan sejajar. Selimutnya berupa bidang lengkung. Jika selimut tabung dibuka dan dibentangkan, bentuknya menjadi persegi panjang. Panjang persegi panjang itu sama dengan keliling lingkaran alas, sedangkan lebarnya sama dengan tinggi tabung.</p>
+<p>Jika jari-jari alasnya $r$ dan tinggi tabungnya $t$, luas selimut tabung adalah $2\\pi rt$. Karena tabung tertutup memiliki dua lingkaran sebagai alas dan tutup, luas permukaan totalnya:</p>
+<p>$$L_p=2\\pi r^2+2\\pi rt=2\\pi r(r+t).$$</p>
+<p>Volume tabung sama dengan luas alas dikalikan tinggi:</p>
+<p>$$V=\\pi r^2t.$$</p>
+<p>Contoh: tabung memiliki jari-jari $7$ cm dan tinggi $10$ cm. Dengan $\\pi=\\frac{22}{7}$, volumenya adalah $\\frac{22}{7}\\times7^2\\times10=1.540\\text{ cm}^3$. Luas selimutnya $2\\times\\frac{22}{7}\\times7\\times10=440\\text{ cm}^2$. Luas permukaan totalnya $440+2(154)=748\\text{ cm}^2$.</p>
+<p>Perhatikan apakah soal meminta tabung tertutup atau tanpa tutup. Jika tabung tidak memiliki tutup, luas permukaannya hanya terdiri dari satu lingkaran alas dan selimut. Jadi, rumusnya menjadi $\\pi r^2+2\\pi rt$. Bentuk benda yang dijelaskan soal menentukan bagian permukaan mana yang dihitung.</p>
+
+<h4>Kerucut</h4>
+<p>Kerucut memiliki satu alas berbentuk lingkaran dan satu titik puncak. Jarak tegak lurus dari puncak ke pusat alas disebut tinggi kerucut, ditulis $t$. Garis dari puncak ke tepi alas pada permukaan kerucut disebut garis pelukis, ditulis $s$. Keduanya bukan ukuran yang sama.</p>
+<p>Jika kerucut tegak, jari-jari alas, tinggi, dan garis pelukis membentuk segitiga siku-siku. Karena itu berlaku:</p>
+<p>$$s=\\sqrt{r^2+t^2}.$$</p>
+<p>Luas selimut kerucut adalah $\\pi rs$. Luas permukaan totalnya merupakan luas selimut ditambah luas alas, yaitu $\\pi rs+\\pi r^2$. Volume kerucut adalah sepertiga volume tabung yang memiliki alas dan tinggi sama:</p>
+<p>$$V=\\frac13\\pi r^2t.$$</p>
+<p>Misalnya, kerucut memiliki jari-jari $6$ cm dan tinggi $8$ cm. Garis pelukisnya $\\sqrt{6^2+8^2}=10$ cm. Luas selimutnya $\\pi\\times6\\times10=60\\pi\\text{ cm}^2$, sedangkan luas permukaan totalnya $60\\pi+36\\pi=96\\pi\\text{ cm}^2$. Volumenya $\\frac13\\pi\\times36\\times8=96\\pi\\text{ cm}^3$.</p>
+<p>Kesalahan yang perlu dihindari adalah menggunakan garis pelukis sebagai tinggi pada rumus volume. Volume memakai tinggi tegak $t$, sedangkan luas selimut memakai garis pelukis $s$. Keduanya dapat muncul dalam satu soal, tetapi memiliki peran berbeda.</p>
+
+<h4>Bola</h4>
+<p>Bola adalah bangun ruang yang seluruh titik pada permukaannya memiliki jarak sama dari satu titik pusat. Jarak tersebut adalah jari-jari $r$. Bola tidak memiliki rusuk, titik sudut, atau alas datar. Contoh benda yang mendekati bentuk bola adalah kelereng dan bola permainan.</p>
+<p>Luas permukaan bola dan volumenya dihitung dengan rumus:</p>
+<p>$$L_p=4\\pi r^2$$</p>
+<p>$$V=\\frac43\\pi r^3.$$</p>
+<p>Jika jari-jari bola $3$ cm, luas permukaannya $4\\pi\\times3^2=36\\pi\\text{ cm}^2$. Volumenya $\\frac43\\pi\\times3^3=36\\pi\\text{ cm}^3$. Angka hasilnya sama dalam bentuk koefisien $\\pi$, tetapi satuannya berbeda: luas memakai sentimeter persegi dan volume memakai sentimeter kubik.</p>
+<p>Jika soal membahas setengah bola, periksa apakah yang dimaksud hanya luas sisi lengkung atau luas seluruh permukaan termasuk bidang lingkaran yang dipotong. Luas sisi lengkung setengah bola adalah $2\\pi r^2$. Jika bidang datarnya ikut dihitung, tambahkan luas lingkaran $\\pi r^2$, sehingga totalnya $3\\pi r^2$.</p>
+<p>Volume setengah bola adalah setengah volume bola, yaitu $\\frac23\\pi r^3$. Untuk benda yang berupa setengah bola padat, volume ini berlaku langsung. Jangan mencampur luas permukaan dengan volume hanya karena keduanya memakai jari-jari yang sama.</p>
+
+<h4>Jaring-jaring dan luas permukaan</h4>
+<p>Jaring-jaring adalah susunan bidang datar yang dapat dilipat menjadi bangun ruang. Jaring-jaring kubus terdiri dari enam persegi. Jaring-jaring balok terdiri dari enam persegi panjang. Jaring-jaring tabung terdiri dari dua lingkaran dan satu persegi panjang, sedangkan jaring-jaring kerucut terdiri dari satu lingkaran dan satu juring.</p>
+<p>Jaring-jaring membantu memahami luas permukaan. Ketika bangun ruang dibuka, seluruh bidang pembatasnya terlihat. Luas permukaan berarti jumlah luas semua bidang yang menyusun kulit luar bangun tersebut. Bidang yang saling bertemu pada rusuk tetap dihitung masing-masing satu kali, karena keduanya merupakan bagian dari permukaan yang berbeda.</p>
+<p>Misalnya, kotak tanpa tutup berbentuk balok memiliki panjang $10$ cm, lebar $6$ cm, dan tinggi $4$ cm. Luas permukaannya bukan rumus balok tertutup. Kotak itu memiliki alas, dua sisi panjang, dan dua sisi lebar, sehingga luas karton yang dibutuhkan adalah $10\\times6+2(10\\times4)+2(6\\times4)=60+80+48=188\\text{ cm}^2$.</p>
+<p>Pada soal kemasan, kardus, atau bahan pelapis, periksa bagian mana yang tertutup. Jika ada sisi yang terbuka, luas sisi itu tidak dimasukkan. Jika bahan harus dilipat atau disambung, soal dapat menambahkan kebutuhan lipatan, tetapi hal tersebut harus dinyatakan dalam informasi soal.</p>
+
+<h4>Volume dan kapasitas</h4>
+<p>Volume menyatakan banyaknya ruang yang ditempati suatu benda atau ruang yang dapat diisi. Kapasitas sering dipakai untuk menyatakan banyaknya cairan atau bahan yang dapat ditampung wadah. Volume benda dan kapasitas wadah dapat menggunakan satuan yang saling berhubungan, misalnya liter dan sentimeter kubik.</p>
+<p>Hubungan yang penting untuk diingat adalah:</p>
+<ul>
+<li>$1\\text{ cm}^3=1\\text{ mL}$.</li>
+<li>$1\\text{ dm}^3=1\\text{ L}$.</li>
+<li>$1\\text{ m}^3=1.000\\text{ L}$.</li>
+<li>$1\\text{ L}=1.000\\text{ mL}$.</li>
+</ul>
+<p>Karena $1$ liter sama dengan $1.000$ mililiter, wadah berkapasitas $2{,}5$ liter dapat menampung $2.500$ mL. Jika sebuah akuarium memiliki volume $120.000\\text{ cm}^3$, kapasitas ruangnya setara dengan $120.000$ mL atau $120$ liter, dengan asumsi seluruh ruang dapat diisi air hingga batas yang dihitung.</p>
+<p>Contoh lain: bak berbentuk balok berukuran panjang $80$ cm, lebar $50$ cm, dan tinggi $60$ cm. Volume maksimumnya adalah $80\\times50\\times60=240.000\\text{ cm}^3$. Karena $1.000\\text{ cm}^3=1$ liter, kapasitasnya $240$ liter.</p>
+<p>Dalam keadaan nyata, bak mungkin tidak diisi sampai tepi. Jika air hanya mencapai tinggi $45$ cm, volume airnya harus dihitung memakai tinggi air tersebut, bukan tinggi penuh bak. Hasilnya $80\\times50\\times45=180.000\\text{ cm}^3=180$ liter. Tinggi wadah dan tinggi isi merupakan dua informasi yang berbeda.</p>
+
+<h4>Koordinat Kartesius</h4>
+<p>Bidang koordinat Kartesius digunakan untuk menunjukkan letak titik dengan dua bilangan. Garis mendatar disebut sumbu-$x$, sedangkan garis tegak disebut sumbu-$y$. Keduanya bertemu pada titik asal, yaitu $(0,0)$. Nilai pertama pada pasangan berurutan $(x,y)$ menunjukkan posisi mendatar, sedangkan nilai kedua menunjukkan posisi tegak.</p>
+<p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,4)$ berada dua satuan ke kiri dan empat satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 310" role="img" aria-label="Bidang koordinat Kartesius dengan titik A pada 3,2 dan B pada minus 2,4" style="display:block;width:100%;height:auto">
+<g stroke="#E5E1D8" stroke-width="1">
+<path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
+<path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550"/>
+</g>
+<g stroke="#141413" stroke-width="1.8">
+<path d="M70 170H565 M310 282V24"/>
+<path d="M565 170l-8 -4v8z M310 24l-4 8h8z" fill="#141413"/>
+</g>
+<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
+<text x="230" y="188">−2</text><text x="270" y="188">−1</text><text x="350" y="188">1</text><text x="390" y="188">2</text><text x="430" y="188">3</text><text x="470" y="188">4</text><text x="510" y="188">5</text>
+<text x="294" y="134">1</text><text x="294" y="94">2</text><text x="294" y="54">3</text><text x="294" y="214">−1</text><text x="294" y="254">−2</text>
+</g>
+<g stroke="#A8A298" stroke-dasharray="4 4" stroke-width="1.3">
+<path d="M430 90V170H310 M230 50V170H310"/>
+</g>
+<g fill="#141413">
+<circle cx="430" cy="90" r="4.5"/><circle cx="230" cy="50" r="4.5"/>
+<text x="442" y="82" font-family="IBM Plex Sans, sans-serif" font-size="13">A (3, 2)</text>
+<text x="166" y="42" font-family="IBM Plex Sans, sans-serif" font-size="13">B (−2, 3)</text>
+<text x="575" y="174" font-family="IBM Plex Sans, sans-serif" font-size="13">x</text>
+<text x="320" y="20" font-family="IBM Plex Sans, sans-serif" font-size="13">y</text>
+<text x="322" y="185" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Koordinat dibaca mendatar lebih dulu, kemudian tegak. Titik A berada di kanan dan di atas titik asal.</figcaption>
+</figure>
+<p>Bidang koordinat terbagi menjadi empat kuadran. Kuadran I berada di kanan atas dan memiliki $x$ serta $y$ positif. Kuadran II berada di kiri atas, sehingga $x$ negatif dan $y$ positif. Kuadran III berada di kiri bawah dan kedua koordinat negatif. Kuadran IV berada di kanan bawah, dengan $x$ positif dan $y$ negatif. Titik yang berada tepat pada sumbu tidak termasuk kuadran.</p>
+<p>Koordinat sering dipakai untuk membaca denah dan grafik. Namun, posisi titik tidak selalu menunjukkan ukuran sebenarnya jika skala gambar tidak diberikan. Pada bidang koordinat matematika, jarak satu satuan pada sumbu-$x$ dan sumbu-$y$ biasanya dianggap sama, kecuali soal menyatakan pengaturan lain.</p>
+
+<h4>Jarak antara dua titik</h4>
+<p>Jarak mendatar antara dua titik dapat diperoleh dari selisih koordinat-$x$, sedangkan jarak tegak dari selisih koordinat-$y$. Jika kedua titik tidak berada pada satu garis mendatar atau tegak, jarak lurusnya membentuk sisi miring segitiga siku-siku. Teorema Pythagoras kemudian dapat digunakan.</p>
+<p>Untuk titik $A(x_1,y_1)$ dan $B(x_2,y_2)$, jaraknya adalah:</p>
+<p>$$AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$</p>
+<p>Contoh: titik $A(2,1)$ dan $B(8,9)$. Selisih koordinat mendatarnya adalah $8-2=6$, sedangkan selisih koordinat tegaknya $9-1=8$. Maka jarak kedua titik:</p>
+<p>$$AB=\\sqrt{6^2+8^2}=\\sqrt{100}=10.$$</p>
+<p>Tanda selisih tidak perlu selalu positif saat ditulis, karena selisih tersebut dikuadratkan. Namun, menuliskan urutan titik secara konsisten akan membantu mengurangi kekeliruan. Jarak juga tidak pernah bernilai negatif.</p>
+<p>Jika yang diminta adalah jarak perjalanan pada dua ruas jalan yang saling tegak lurus, jumlahkan panjang kedua ruas. Jika yang diminta jarak lurus antara titik awal dan akhir, gunakan rumus jarak. Dua situasi ini menghasilkan nilai berbeda ketika perjalanan membentuk sudut.</p>
+
+<h4>Transformasi geometri</h4>
+<p>Transformasi geometri adalah perubahan posisi, arah, atau ukuran suatu bangun pada bidang. Bentuknya dapat digeser, dicerminkan, diputar, atau diperbesar maupun diperkecil. Setiap titik pada bangun mengikuti aturan perubahan yang sama, sehingga hubungan antartitik tetap dapat dilacak.</p>
+<p><strong>Translasi</strong> menggeser bangun tanpa memutar atau mengubah ukurannya. Jika setiap titik digeser $a$ satuan mendatar dan $b$ satuan tegak, koordinat $(x,y)$ berubah menjadi $(x+a,y+b)$. Contohnya, titik $(2,-1)$ yang digeser tiga satuan ke kanan dan dua satuan ke atas menjadi $(5,1)$.</p>
+<p><strong>Refleksi</strong> mencerminkan titik terhadap garis tertentu. Refleksi terhadap sumbu-$x$ mengubah $(x,y)$ menjadi $(x,-y)$. Terhadap sumbu-$y$ menjadi $(-x,y)$. Terhadap titik asal menjadi $(-x,-y)$. Pencerminan terhadap garis $y=x$ menukar koordinat menjadi $(y,x)$.</p>
+<p><strong>Rotasi</strong> memutar bangun terhadap pusat tertentu. Untuk rotasi berpusat di titik asal, aturan yang sering digunakan adalah: $90^\\circ$ berlawanan arah jarum jam mengubah $(x,y)$ menjadi $(-y,x)$; $180^\\circ$ mengubahnya menjadi $(-x,-y)$; dan $270^\\circ$ berlawanan arah jarum jam menjadi $(y,-x)$. Arah putaran perlu diperhatikan karena rotasi searah jarum jam menghasilkan aturan yang berbeda.</p>
+<p><strong>Dilatasi</strong> mengubah ukuran bangun terhadap satu pusat dengan faktor skala $k$. Jika pusatnya titik asal, koordinat $(x,y)$ menjadi $(kx,ky)$. Untuk $k$ lebih besar dari satu, jarak titik terhadap pusat bertambah. Jika $0<k<1$, bangun mengecil. Bentuk dan besar sudut tetap, sedangkan panjang sisi berubah dengan faktor $k$.</p>
+<p>Perubahan panjang dan luas pada dilatasi tidak memakai faktor yang sama. Panjang menjadi $k$ kali, sedangkan luas menjadi $k^2$ kali. Pada bangun ruang yang sebangun, volume menjadi $k^3$ kali. Perbedaan pangkat ini muncul karena luas melibatkan dua ukuran panjang, sementara volume melibatkan tiga ukuran panjang.</p>
+
+<h4>Perbandingan sisi dan skala</h4>
+<p>Perbandingan menyatakan hubungan antara dua ukuran. Dalam geometri, perbandingan sering digunakan untuk membandingkan sisi bangun, menentukan panjang yang belum diketahui, atau membaca skala denah dan peta. Pastikan ukuran yang dibandingkan sejenis dan menggunakan satuan yang sama.</p>
+<p>Skala peta adalah perbandingan jarak pada gambar dengan jarak sebenarnya. Skala $1:100.000$ berarti satu satuan panjang pada peta mewakili $100.000$ satuan yang sama di lapangan. Jika jarak dua kota pada peta adalah $3$ cm, jarak sebenarnya $3\\times100.000=300.000$ cm atau $3$ km.</p>
+<p>Untuk mengubah jarak sebenarnya kembali menjadi jarak pada peta, bagi jarak sebenarnya dengan penyebut skala. Misalnya, jalan sepanjang $8$ km digambar pada peta berskala $1:200.000$. Ubah dahulu $8$ km menjadi $800.000$ cm. Panjang pada peta adalah $800.000\\div200.000=4$ cm.</p>
+<p>Kesalahan yang sering terjadi adalah mencampur satuan. Skala tidak mengubah sentimeter menjadi kilometer dengan sendirinya. Samakan satuan terlebih dahulu, lakukan perbandingan, lalu ubah ke satuan yang diminta.</p>
+
+<h4>Kesebangunan</h4>
+<p>Dua bangun disebut sebangun jika bentuknya sama, meskipun ukurannya dapat berbeda. Syaratnya, sudut-sudut yang bersesuaian sama besar dan perbandingan panjang sisi-sisi yang bersesuaian tetap. Bangun yang sebangun dapat tampak seperti hasil pembesaran atau pengecilan satu sama lain.</p>
+<p>Misalnya, dua segitiga memiliki sudut-sudut bersesuaian sebesar $40^\\circ$, $60^\\circ$, dan $80^\\circ$. Jika sisi-sisi segitiga pertama adalah $3$, $4$, dan $5$ cm, sedangkan segitiga kedua $6$, $8$, dan $10$ cm, semua sisi segitiga kedua dua kali sisi pertama. Kedua segitiga sebangun dengan faktor skala $2$.</p>
+<figure style="margin:20px 0 22px">
+<svg viewBox="0 0 620 220" role="img" aria-label="Dua segitiga sebangun dengan sisi berkorespondensi dalam perbandingan dua banding satu" style="display:block;width:100%;height:auto">
+<g fill="#F2F0EC" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+<path d="M55 170L55 110L135 170Z"/>
+<path d="M290 170L290 70L430 170Z"/>
+</g>
+<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">
+<text x="43" y="143" text-anchor="end">3</text><text x="95" y="188" text-anchor="middle">4</text><text x="101" y="128">5</text>
+<text x="275" y="125" text-anchor="end">6</text><text x="360" y="188" text-anchor="middle">8</text><text x="377" y="112">10</text>
+<text x="190" y="65" text-anchor="middle" font-size="15">Faktor skala = 2</text>
+<text x="190" y="92" text-anchor="middle">3 → 6, 4 → 8, 5 → 10</text>
+</g>
+</svg>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Semua sisi bersesuaian dikalikan faktor yang sama. Bentuk dan sudutnya tetap.</figcaption>
+</figure>
+<p>Jika diketahui satu sisi yang bersesuaian, sisi lainnya dapat dicari melalui perbandingan. Contohnya, dua bangun sebangun memiliki sisi bersesuaian $5$ cm dan $15$ cm. Faktor skala dari bangun kecil ke besar adalah $15\\div5=3$. Jika sisi lain pada bangun kecil panjangnya $7$ cm, sisi pasangannya pada bangun besar adalah $7\\times3=21$ cm.</p>
+<p>Perbandingan luas dua bangun sebangun adalah kuadrat faktor skalanya. Jika panjang sisi menjadi tiga kali, luas menjadi sembilan kali. Perbandingan volumenya pada bangun ruang sebangun menjadi pangkat tiga faktor skala, yaitu dua puluh tujuh kali. Jangan mengalikan luas atau volume hanya dengan faktor panjang.</p>
+<p>Kesebangunan dapat digunakan pada situasi yang tidak mudah diukur langsung. Tinggi tiang dapat diperkirakan dari panjang bayangannya jika dibandingkan dengan benda lain yang tinggi dan bayangannya diketahui. Cara ini bekerja ketika sinar matahari dapat dianggap sejajar, sehingga sudut datang cahaya sama dan segitiga yang terbentuk sebangun.</p>
+<p>Misalnya, tongkat setinggi $1{,}5$ m memiliki bayangan $2$ m. Pada waktu yang sama, sebuah tiang memiliki bayangan $12$ m. Perbandingan tinggi terhadap bayangan sama, sehingga tinggi tiang adalah $\\frac{1{,}5}{2}\\times12=9$ m.</p>
+
+<h4>Kekongruenan</h4>
+<p>Dua bangun disebut kongruen jika bentuk dan ukurannya sama. Sisi-sisi yang bersesuaian mempunyai panjang sama dan sudut-sudut yang bersesuaian juga sama besar. Kedua bangun dapat dipindahkan, diputar, atau dicerminkan hingga tepat saling menutupi.</p>
+<p>Kesebangunan dan kekongruenan sama-sama membandingkan bentuk. Perbedaannya ada pada ukuran. Bangun sebangun boleh memiliki ukuran berbeda selama faktor perbandingan sisinya tetap. Bangun kongruen harus memiliki ukuran yang sama, sehingga faktor skalanya satu.</p>
+<p>Pada segitiga, kekongruenan dapat dibuktikan melalui beberapa kriteria. <strong>SSS</strong> berarti ketiga pasang sisi bersesuaian sama panjang. <strong>SAS</strong> berarti dua sisi dan sudut apitnya sama. <strong>ASA</strong> berarti dua sudut dan sisi di antara keduanya sama. Ada pula kriteria segitiga siku-siku yang memakai hipotenusa dan satu sisi siku-siku yang sama panjang.</p>
+<p>Contoh: dua segitiga memiliki sisi-sisi bersesuaian sepanjang $5$ cm, $7$ cm, dan $9$ cm. Karena ketiga pasang sisinya sama panjang, kedua segitiga kongruen menurut kriteria SSS. Tidak diperlukan perhitungan sudut tambahan untuk membuktikan kekongruenannya.</p>
+<p>Jangan menyimpulkan dua bangun kongruen hanya karena gambarnya tampak sama. Gambar dapat dibuat tidak sesuai skala. Gunakan informasi panjang dan sudut yang diberikan, lalu periksa apakah syarat kongruen benar-benar terpenuhi.</p>
+
+<h4>Trigonometri dasar pada segitiga siku-siku</h4>
+<p>Trigonometri mempelajari hubungan antara sudut dan perbandingan sisi. Pada tingkat dasar, pembahasannya dapat dimulai dari segitiga siku-siku. Tiga perbandingan yang sering digunakan adalah sinus, kosinus, dan tangen. Ketiganya membandingkan panjang sisi terhadap sudut lancip yang sedang diperhatikan.</p>
+<p>Untuk satu sudut $\\theta$, sisi di hadapannya disebut sisi depan. Sisi yang menempel pada sudut tersebut selain hipotenusa disebut sisi samping. Sisi terpanjang yang berada di hadapan sudut siku-siku adalah hipotenusa. Maka:</p>
+<p>$$\\sin\\theta=\\frac{\\text{sisi depan}}{\\text{hipotenusa}}$$</p>
+<p>$$\\cos\\theta=\\frac{\\text{sisi samping}}{\\text{hipotenusa}}$$</p>
+<p>$$\\tan\\theta=\\frac{\\text{sisi depan}}{\\text{sisi samping}}.$$</p>
+<p>Nama depan dan samping bergantung pada sudut yang dipilih. Jika sudut yang diperhatikan berpindah ke sudut lancip lainnya, sisi depan dan samping bertukar. Hipotenusa tetap sama karena selalu berhadapan dengan sudut $90^\\circ$.</p>
+<p>Contoh: sebuah segitiga siku-siku memiliki sisi depan terhadap sudut $\\theta$ sepanjang $3$ cm, sisi samping $4$ cm, dan hipotenusa $5$ cm. Nilai sinusnya $\\frac35$, kosinusnya $\\frac45$, dan tangennya $\\frac34$. Ketiga nilai tersebut merupakan perbandingan, bukan panjang baru.</p>
+<p>Untuk sudut istimewa, nilai perbandingan trigonometri dapat dipelajari dari segitiga khusus. Segitiga siku-siku sama kaki memiliki dua sudut lancip $45^\\circ$, sehingga sisi-sisi siku-sikunya sama panjang. Segitiga $30^\\circ$–$60^\\circ$–$90^\\circ$ memiliki perbandingan sisi $1:\\sqrt3:2$, dengan sisi terpendek berada di hadapan sudut $30^\\circ$.</p>
+<table>
+<thead><tr><th>Sudut</th><th>$\\sin$</th><th>$\\cos$</th><th>$\\tan$</th></tr></thead>
+<tbody>
+<tr><td>$30^\\circ$</td><td>$\\frac12$</td><td>$\\frac{\\sqrt3}{2}$</td><td>$\\frac{\\sqrt3}{3}$</td></tr>
+<tr><td>$45^\\circ$</td><td>$\\frac{\\sqrt2}{2}$</td><td>$\\frac{\\sqrt2}{2}$</td><td>$1$</td></tr>
+<tr><td>$60^\\circ$</td><td>$\\frac{\\sqrt3}{2}$</td><td>$\\frac12$</td><td>$\\sqrt3$</td></tr>
+</tbody>
+</table>
+<p>Trigonometri berguna untuk menentukan tinggi atau jarak yang tidak mudah diukur langsung. Jika jarak mendatar ke kaki menara diketahui dan sudut elevasi ke puncaknya dapat diukur, tangen dapat dipakai untuk mencari tinggi relatif terhadap posisi pengamat. Pastikan tinggi mata pengamat diperhitungkan jika pengukuran dilakukan dari atas permukaan tanah.</p>
+
+<h4>Memilih rumus dari informasi soal</h4>
+<p>Dalam soal geometri, rumus yang tepat bergantung pada bentuk dan ukuran yang diketahui. Jangan mulai dari menghafal semua rumus sekaligus. Periksa bentuk gambar, tandai data yang tersedia, lalu tentukan apa yang ditanyakan.</p>
+<p>Beberapa petunjuk dapat membantu. Jika soal menanyakan panjang pagar atau pita yang mengelilingi bangun, yang dicari adalah keliling. Jika soal menanyakan banyak ubin untuk menutup lantai, yang dicari berkaitan dengan luas. Jika soal menanyakan banyak air yang dapat mengisi wadah, gunakan volume atau kapasitas.</p>
+<p>Perhatikan juga ukuran yang belum diketahui. Untuk segitiga siku-siku, Pythagoras dapat mencari sisi yang hilang. Untuk bangun sebangun, gunakan faktor skala. Untuk dua titik pada bidang koordinat, gunakan rumus jarak. Jika bangun ruang memiliki alas dan tinggi, tentukan apakah bentuknya prisma, limas, tabung, atau kerucut sebelum memasukkan angka.</p>
+<p>Jika satu soal menggabungkan beberapa konsep, pecah menjadi pertanyaan kecil. Hitung ukuran yang belum diketahui terlebih dahulu. Setelah itu, gunakan hasilnya untuk menghitung luas, keliling, atau volume. Menuliskan satuan pada setiap langkah membantu menemukan kesalahan sebelum jawaban akhir diperoleh.</p>
+
+<h4>Kesalahan yang sering terjadi</h4>
+<p>Kesalahan geometri sering berasal dari salah membaca bentuk atau satuan, bukan dari operasi hitungnya. Hal-hal berikut perlu diperiksa ketika hasil terasa tidak masuk akal.</p>
+<ul>
+<li><strong>Menganggap keliling sama dengan luas.</strong> Keliling mengukur batas bangun dan memakai satuan panjang. Luas mengukur daerah di dalamnya dan memakai satuan persegi.</li>
+<li><strong>Menggunakan sisi miring sebagai tinggi.</strong> Pada segitiga, jajar genjang, dan trapesium, tinggi adalah jarak tegak lurus terhadap alas atau sisi sejajar yang dipakai.</li>
+<li><strong>Tertukar antara jari-jari dan diameter.</strong> Diameter dua kali jari-jari. Jika rumus memakai $r$, jangan langsung memasukkan diameter.</li>
+<li><strong>Menganggap semua segiempat memiliki rumus luas yang sama.</strong> Persegi, jajar genjang, trapesium, belah ketupat, dan layang-layang memiliki sifat dan rumus yang berbeda.</li>
+<li><strong>Menggunakan tinggi miring pada volume kerucut atau limas.</strong> Volume memakai tinggi tegak. Garis pelukis kerucut atau tinggi sisi limas dipakai ketika menghitung luas sisi miring.</li>
+<li><strong>Menghitung semua sisi kotak yang tidak tertutup.</strong> Periksa apakah benda memiliki tutup atau ada sisi yang terbuka. Luas permukaan mengikuti bentuk benda yang dijelaskan.</li>
+<li><strong>Mengubah satuan luas seperti satuan panjang.</strong> Dari meter persegi ke sentimeter persegi, faktor konversinya dikuadratkan. Untuk volume, faktor tersebut dipangkatkan tiga.</li>
+<li><strong>Mencampur jarak rute dan jarak lurus.</strong> Menjumlahkan ruas jalan berbeda dengan mencari jarak dua titik menggunakan Pythagoras.</li>
+<li><strong>Mengalikan luas dengan faktor skala panjang.</strong> Pada bangun sebangun, luas berubah menurut kuadrat faktor skala, bukan faktor skala itu sendiri.</li>
+<li><strong>Menyimpulkan bentuk dari gambar yang tidak berskala.</strong> Ukuran harus diambil dari keterangan soal, bukan diperkirakan dengan melihat panjang garis di layar.</li>
+</ul>
+<p>Ketika menemukan kesalahan, periksa kembali nama ukuran yang sedang dicari, satuan, dan bagian gambar yang digunakan. Biasanya, ketiga hal itu cukup untuk menemukan letak kekeliruan.</p>
+
+<h4>Langkah berpikir saat mengerjakan soal geometri</h4>
+<p>Mulailah dengan membaca apa yang diminta. Apakah soal menanyakan panjang, besar sudut, luas, keliling, volume, kapasitas, atau jarak? Kata-kata tersebut menunjukkan jenis hasil yang perlu dicari.</p>
+<ol>
+<li><strong>Kenali bentuknya.</strong> Tentukan apakah gambar berupa segitiga, segiempat, lingkaran, bangun gabungan, atau bangun ruang. Periksa tanda sudut siku-siku, garis sejajar, sisi sama panjang, dan titik pusat.</li>
+<li><strong>Tulis ukuran beserta satuannya.</strong> Pisahkan panjang, lebar, tinggi, jari-jari, diameter, dan sudut. Jangan menggabungkan ukuran yang belum sejenis.</li>
+<li><strong>Gambar ulang jika diperlukan.</strong> Tambahkan garis tinggi, diagonal, atau garis bantu. Pada bangun ruang, tandai alas dan tinggi tegaknya. Gambar bantu tidak perlu indah; yang penting hubungan ukurannya jelas.</li>
+<li><strong>Pilih hubungan yang sesuai.</strong> Gunakan rumus luas atau keliling untuk bangun datar, Pythagoras untuk segitiga siku-siku, skala untuk peta, dan rumus volume untuk bangun ruang.</li>
+<li><strong>Hitung secara bertahap.</strong> Cari ukuran yang belum diketahui sebelum menghitung bagian berikutnya. Simpan satuan pada setiap hasil agar tidak tertukar.</li>
+<li><strong>Periksa kewajaran jawaban.</strong> Luas harus bernilai positif dan sesuai dengan ukuran bangun. Volume sebuah wadah tidak boleh melebihi kapasitasnya. Panjang sisi segitiga harus memenuhi ketentuan pembentukan segitiga.</li>
+</ol>
+<p>Contoh penerapan: sebuah taman berbentuk persegi panjang berukuran $18$ m kali $12$ m. Di salah satu sudutnya terdapat kolam berbentuk persegi dengan sisi $4$ m. Jika bagian selain kolam akan ditanami rumput, luas rumput adalah luas taman dikurangi luas kolam.</p>
+<p>Luas taman adalah $18\\times12=216\\text{ m}^2$. Luas kolam adalah $4\\times4=16\\text{ m}^2$. Jadi luas yang ditanami rumput adalah $216-16=200\\text{ m}^2$. Jika yang ditanyakan panjang pagar di sekeliling taman, kolam tidak mengubah keliling luar. Pagar tetap mengelilingi taman berukuran $18$ m kali $12$ m, sehingga panjangnya $2(18+12)=60$ m.</p>
+<p>Satu gambar dapat menghasilkan dua pertanyaan yang berbeda. Rumput berkaitan dengan luas daerah, sedangkan pagar berkaitan dengan batas luar. Memahami maksud soal lebih penting daripada sekadar mengenali angka yang tersedia.</p>
+
+<h4>Kesimpulan</h4>
+<p><strong>Inti materi:</strong> geometri membantu kita memahami bentuk, posisi, ukuran, dan ruang. Bangun datar membahas keliling serta luas, sedangkan bangun ruang membahas volume dan luas permukaan. Koordinat menunjukkan letak dan jarak. Kesebangunan serta kekongruenan menjelaskan hubungan ukuran dan bentuk. Pengukuran memastikan setiap hasil memakai satuan yang tepat, sementara trigonometri dasar menghubungkan sudut dengan perbandingan sisi.</p>
+<p>Rumus akan lebih mudah diingat ketika kamu memahami apa yang dihitung. Keliling adalah panjang batas, luas adalah besar permukaan, dan volume adalah ruang yang ditempati atau ditampung. Tandai bagian gambar yang relevan, pilih hubungan yang sesuai, hitung dengan satuan yang benar, lalu periksa apakah hasilnya masuk akal. Itulah kebiasaan yang membuat soal geometri lebih mudah diurai.</p>`
   };
   function typesetMateri(target){
     if(!target)return;
