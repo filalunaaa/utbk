@@ -29,7 +29,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "d8aae50c15c8eb7935da9b0bfb62fc4de59dd381";
+const FRONTEND_COMMIT = "34004164ff3685c40345f0e471223dbb80ef5c7b";
 const FRONTEND_BUILD = "lab-layout-fredoka-20261223-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
