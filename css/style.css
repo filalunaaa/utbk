@@ -1285,7 +1285,7 @@ html.welcome-on body{overflow:hidden}
 #onboarding{display:none;position:fixed;inset:0;z-index:2100;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f8fafc;color:#10244d;--ob-blue:#1068f8;--ob-navy:#082868;--ob-muted:#5f6b85;--ob-line:#dbe8fb;--ob-soft:#eef5ff;--ob-yellow:#ffd666;--ob-err:#c62848}
 html.ob-on #onboarding{display:block}
 html.ob-on body{overflow:hidden}
-#onboarding *{box-sizing:border-box}
+#onboarding *:not(mjx-container):not(mjx-container *){box-sizing:border-box}
 .ob-wrap{min-height:100%;min-height:100dvh;max-width:560px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column}
 .ob-atas{display:flex;align-items:center;gap:12px;min-height:40px}
 .ob-progres{flex:1;display:flex;gap:6px}
@@ -8696,7 +8696,7 @@ body[data-hal="menu"] .dash-gear {
 }
 
 #menu.dashboard-page,
-#menu.dashboard-page * {
+#menu.dashboard-page *:not(mjx-container):not(mjx-container *) {
   box-sizing: border-box;
 }
 #menu.dashboard-page {
