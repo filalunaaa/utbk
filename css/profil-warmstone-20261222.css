@@ -50,9 +50,9 @@ body[data-hal="profil"] main.container {
 }
 #profil #kartu-profil { width: 100%; min-width: 0; }
 #profil .pf-page,
-#profil .pf-page *,
-#profil .pf-page *::before,
-#profil .pf-page *::after {
+#profil .pf-page *:not(mjx-container):not(mjx-container *),
+#profil .pf-page *:not(mjx-container):not(mjx-container *)::before,
+#profil .pf-page *:not(mjx-container):not(mjx-container *)::after {
   box-sizing: border-box;
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
