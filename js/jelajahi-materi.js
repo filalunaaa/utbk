@@ -1131,12 +1131,12 @@
       '<div class="mt-lab-heading"><h3 id="mt-lab-title">Lab Aljabar</h3>'+
       '<button type="button" class="mt-lab-reset" data-ma-action="reset" aria-label="Reset semua eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button></div>'+
       '<p class="ma-intro">Ubah nilai variabel dan koefisien. Amati bagaimana bentuk aljabar, penyelesaian, grafik, dan pola bilangan ikut berubah.</p>'+
-      '<div class="ma-tabs" role="tablist" aria-label="Pilih eksperimen Aljabar">'+
-        '<button type="button" role="tab" class="ma-tab" data-ma-tab="expression" aria-selected="true">Bentuk aljabar</button>'+
-        '<button type="button" role="tab" class="ma-tab" data-ma-tab="equation" aria-selected="false">Persamaan</button>'+
-        '<button type="button" role="tab" class="ma-tab" data-ma-tab="linear" aria-selected="false">Fungsi linear</button>'+
-        '<button type="button" role="tab" class="ma-tab" data-ma-tab="quadratic" aria-selected="false">Fungsi kuadrat</button>'+
-        '<button type="button" role="tab" class="ma-tab" data-ma-tab="sequence" aria-selected="false">Barisan</button>'+
+      '<div class="ma-tabs" role="group" aria-label="Pilih eksperimen Aljabar">'+
+        '<button type="button" class="ma-tab" data-ma-tab="expression" aria-pressed="true">Bentuk aljabar</button>'+
+        '<button type="button" class="ma-tab" data-ma-tab="equation" aria-pressed="false">Persamaan</button>'+
+        '<button type="button" class="ma-tab" data-ma-tab="linear" aria-pressed="false">Fungsi linear</button>'+
+        '<button type="button" class="ma-tab" data-ma-tab="quadratic" aria-pressed="false">Fungsi kuadrat</button>'+
+        '<button type="button" class="ma-tab" data-ma-tab="sequence" aria-pressed="false">Barisan</button>'+
       '</div>'+
       '<div class="mt-lab-layout ma-layout">'+
         '<section class="mt-lab-workbench" aria-label="Visual eksperimen">'+
@@ -1340,7 +1340,7 @@
       if(rebuild){
         controls.innerHTML=controlMarkup();
         root.querySelectorAll('[data-ma-tab]').forEach(function(button){
-          button.setAttribute('aria-selected',String(button.dataset.maTab===state.tab));
+          button.setAttribute('aria-pressed',String(button.dataset.maTab===state.tab));
         });
       }
       renderBoard();updateControls();
