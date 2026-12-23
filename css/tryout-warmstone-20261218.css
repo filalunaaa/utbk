@@ -45,7 +45,7 @@ body[data-hal="tryout"] .bottomnav .nav-link.nl.aktif svg {
 }
 
 #tryout,
-#tryout * {
+#tryout *:not(mjx-container):not(mjx-container *) {
   box-sizing: border-box;
 }
 #tryout {
