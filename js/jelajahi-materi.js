@@ -486,7 +486,57 @@
     draw();
   }
 
-  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;typesetMateri(target)}if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(el.querySelector('[data-materi-lab]'))}
+  function susunSegmenMateri(target){
+    if(!target||target.dataset.segmented==='1')return;
+    var nodes=Array.prototype.slice.call(target.childNodes),sections=[];
+    var current={title:'Pengantar',nodes:[]};
+    function simpan(){if(current.nodes.length)sections.push(current)}
+    nodes.forEach(function(node){
+      if(node.nodeType===1&&node.tagName==='H4'){
+        simpan();
+        current={title:String(node.textContent||'Bagian materi').trim(),nodes:[]};
+        return;
+      }
+      if(node.nodeType===1&&node.tagName==='P'){
+        var strong=node.querySelector('strong');
+        if(strong&&String(strong.textContent||'').trim().indexOf('Inti materi:')===0){
+          simpan();
+          current={title:'Kesimpulan',nodes:[node]};
+          return;
+        }
+      }
+      current.nodes.push(node);
+    });
+    simpan();
+    if(!sections.length)return;
+    target.dataset.segmented='1';
+    target.textContent='';
+    var tools=document.createElement('div');
+    tools.className='mt-lesson-tools';
+    tools.innerHTML='<span>'+sections.length+' bagian materi</span><div><button type="button" data-materi-segments="open">Buka semua</button><button type="button" data-materi-segments="close">Tutup semua</button></div>';
+    target.appendChild(tools);
+    sections.forEach(function(section,index){
+      var details=document.createElement('details');
+      details.className='mt-lesson-segment';
+      details.open=true;
+      details.dataset.segment=String(index+1);
+      var summary=document.createElement('summary');
+      summary.textContent=section.title;
+      var body=document.createElement('div');
+      body.className='mt-lesson-segment-body';
+      section.nodes.forEach(function(node){body.appendChild(node)});
+      details.appendChild(summary);
+      details.appendChild(body);
+      target.appendChild(details);
+    });
+    target.addEventListener('click',function(e){
+      var button=e.target.closest('[data-materi-segments]');
+      if(!button||!target.contains(button))return;
+      var shouldOpen=button.dataset.materiSegments==='open';
+      target.querySelectorAll('.mt-lesson-segment').forEach(function(segment){segment.open=shouldOpen});
+    });
+  }
+  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;susunSegmenMateri(target);typesetMateri(target)}if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(el.querySelector('[data-materi-lab]'))}
 
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
