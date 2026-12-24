@@ -1005,23 +1005,63 @@
 <p>Segitiga memiliki tiga sisi, tiga titik sudut, dan tiga sudut. Jumlah ketiga sudut dalam segitiga selalu $180^\circ$. Jika dua sudut sudah diketahui, sudut ketiga dapat dicari dengan mengurangkan jumlah keduanya dari $180^\circ$.</p>
 <p>Segitiga dapat dikelompokkan berdasarkan panjang sisi atau besar sudutnya. Berdasarkan sisi, ada segitiga sama sisi, sama kaki, dan sembarang. Segitiga sama sisi memiliki tiga sisi sama panjang, sehingga ketiga sudutnya juga sama besar, masing-masing $60^\circ$. Segitiga sama kaki memiliki dua sisi sama panjang dan dua sudut alas yang sama besar. Segitiga sembarang memiliki panjang sisi yang tidak sama satu sama lain.</p>
 <p>Berdasarkan sudutnya, segitiga dibagi menjadi segitiga lancip, siku-siku, dan tumpul. Segitiga lancip mempunyai tiga sudut kurang dari $90^\circ$. Segitiga siku-siku memiliki satu sudut $90^\circ$. Segitiga tumpul memiliki satu sudut lebih dari $90^\circ$.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 206" role="img" aria-label="Tiga jenis segitiga berdasarkan panjang sisi: sama sisi, sama kaki, dan sembarang" style="display:block;width:100%;height:auto">
-<g fill="none" stroke="#141413" stroke-width="2.2" stroke-linejoin="round">
-<path d="M55 150L120 38L185 150Z"/>
-<path d="M250 150L305 38L360 150Z"/>
-<path d="M425 150L490 72L575 150Z"/>
-</g>
-<g stroke="#A8A298" stroke-width="1.6">
-<path d="M83 105l7 4 M153 109l7 -4 M116 150v-10"/>
-<path d="M277 97l8 4 M327 97l8 -4"/>
-</g>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
-<text x="120" y="178">Sama sisi</text><text x="305" y="178">Sama kaki</text><text x="500" y="178">Sembarang</text>
-<text x="120" y="197">3 sisi sama panjang</text><text x="305" y="197">2 sisi sama panjang</text><text x="500" y="197">Panjang sisi berbeda</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pengelompokan berdasarkan sisi melihat kesamaan panjang, bukan kemiringan gambar.</figcaption>
+<figure class="mt-triangle-figure mt-triangle-angle-figure" aria-label="Tiga jenis segitiga berdasarkan besar sudut">
+<div class="mt-triangle-grid">
+  <div class="mt-triangle-item">
+    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga lancip dengan ketiga sudut kurang dari 90 derajat">
+      <path class="mt-triangle-shape" d="M38 126L182 126L108 28Z"/>
+      <path class="mt-triangle-angle-mark" d="M51 126A13 13 0 0 0 45 115 M169 126A13 13 0 0 1 174 115 M99 40A15 15 0 0 1 117 40"/>
+      <circle class="mt-triangle-vertex" cx="38" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="182" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="108" cy="28" r="3"/>
+    </svg>
+    <div class="mt-triangle-copy"><strong>Segitiga lancip</strong><span>Ketiga sudutnya kurang dari 90°</span></div>
+  </div>
+  <div class="mt-triangle-item">
+    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga siku-siku dengan satu sudut tepat 90 derajat">
+      <path class="mt-triangle-shape" d="M42 126L42 34L178 126Z"/>
+      <path class="mt-triangle-angle-mark" d="M42 108H60V126"/>
+      <circle class="mt-triangle-vertex" cx="42" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="42" cy="34" r="3"/><circle class="mt-triangle-vertex" cx="178" cy="126" r="3"/>
+    </svg>
+    <div class="mt-triangle-copy"><strong>Segitiga siku-siku</strong><span>Satu sudutnya tepat 90°</span></div>
+  </div>
+  <div class="mt-triangle-item">
+    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga tumpul dengan satu sudut lebih dari 90 derajat">
+      <path class="mt-triangle-shape" d="M22 126L192 126L88 42Z"/>
+      <path class="mt-triangle-angle-mark" d="M104 55A22 22 0 0 1 108 77"/>
+      <circle class="mt-triangle-vertex" cx="22" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="192" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="88" cy="42" r="3"/>
+    </svg>
+    <div class="mt-triangle-copy"><strong>Segitiga tumpul</strong><span>Satu sudutnya lebih dari 90°</span></div>
+  </div>
+</div>
+<figcaption class="mt-triangle-caption">Penanda hijau menunjukkan sudut yang menjadi ciri setiap jenis segitiga.</figcaption>
+</figure>
+<figure class="mt-triangle-figure mt-triangle-side-figure" aria-label="Tiga jenis segitiga berdasarkan panjang sisi">
+<div class="mt-triangle-grid">
+  <div class="mt-triangle-item">
+    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sama sisi dengan tiga sisi sama panjang">
+      <path class="mt-triangle-shape" d="M110 22L36 150L184 150Z"/>
+      <path class="mt-triangle-equal-mark" d="M66 89L77 95 M143 95L154 89 M104 150L116 150"/>
+      <circle class="mt-triangle-vertex" cx="110" cy="22" r="3"/><circle class="mt-triangle-vertex" cx="36" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="184" cy="150" r="3"/>
+    </svg>
+    <div class="mt-triangle-copy"><strong>Sama sisi</strong><span>Ketiga sisinya sama panjang</span></div>
+  </div>
+  <div class="mt-triangle-item">
+    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sama kaki dengan dua sisi sama panjang">
+      <path class="mt-triangle-shape" d="M110 22L54 150L166 150Z"/>
+      <path class="mt-triangle-equal-mark" d="M76 91L87 96 M133 96L144 91"/>
+      <circle class="mt-triangle-vertex" cx="110" cy="22" r="3"/><circle class="mt-triangle-vertex" cx="54" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="166" cy="150" r="3"/>
+    </svg>
+    <div class="mt-triangle-copy"><strong>Sama kaki</strong><span>Dua sisinya sama panjang</span></div>
+  </div>
+  <div class="mt-triangle-item">
+    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sembarang dengan ketiga sisi berbeda panjang">
+      <path class="mt-triangle-shape" d="M30 150L190 150L76 28Z"/>
+      <path class="mt-triangle-equal-mark" d="M108 150L108 140 M48 85L58 91 M130 75L139 69"/>
+      <circle class="mt-triangle-vertex" cx="30" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="190" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="76" cy="28" r="3"/>
+    </svg>
+    <div class="mt-triangle-copy"><strong>Sembarang</strong><span>Ketiga sisinya berbeda panjang</span></div>
+  </div>
+</div>
+<figcaption class="mt-triangle-caption">Tanda garis kecil pada sisi menunjukkan sisi-sisi yang sama panjang. Bentuk gambar dapat berubah, tetapi tanda kesamaan panjang tetap menjadi acuannya.</figcaption>
 </figure>
 <p>Luas segitiga diperoleh dari setengah hasil kali alas dan tinggi. Mengapa ada faktor setengah? Dua segitiga yang sama dapat disusun menjadi sebuah jajar genjang dengan alas dan tinggi yang sama. Luas setiap segitiga berarti setengah luas jajar genjang tersebut.</p>
 <p>Contohnya, segitiga memiliki alas $12$ cm dan tinggi $7$ cm. Luasnya adalah $\frac12\times12\times7=42\text{ cm}^2$. Tinggi $7$ cm harus merupakan jarak tegak lurus dari titik puncak ke garis alas, bukan sembarang sisi miring.</p>
