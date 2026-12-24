@@ -1055,7 +1055,7 @@
   <div class="mt-triangle-item">
     <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sembarang dengan ketiga sisi berbeda panjang">
       <path class="mt-triangle-shape" d="M30 150L190 150L76 28Z"/>
-      <path class="mt-triangle-equal-mark" d="M108 150L108 140 M48 85L58 91 M130 75L139 69"/>
+      <path class="mt-triangle-equal-mark" d="M108 150L108 140 M48 85L58 91 M54 75L64 81 M130 75L139 69 M137 84L146 78 M144 93L153 87"/>
       <circle class="mt-triangle-vertex" cx="30" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="190" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="76" cy="28" r="3"/>
     </svg>
     <div class="mt-triangle-copy"><strong>Sembarang</strong><span>Ketiga sisinya berbeda panjang</span></div>
