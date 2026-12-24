@@ -922,23 +922,42 @@
 <p>Titik menunjukkan letak. Titik tidak memiliki panjang maupun lebar; ia hanya menandai suatu posisi. Garis berbeda dari ruas garis. Garis memanjang tanpa batas ke dua arah, sedangkan ruas garis memiliki dua ujung sehingga panjangnya dapat diukur. Ada pula sinar garis, yaitu bagian garis yang memiliki satu titik pangkal dan terus memanjang ke satu arah.</p>
 <p>Hubungan antara dua garis dapat membantu kita membaca gambar. Dua garis sejajar tidak berpotongan meskipun diperpanjang. Dua garis tegak lurus berpotongan dan membentuk sudut siku-siku, yaitu sudut sebesar $90^\circ$. Garis yang berpotongan belum tentu tegak lurus; besar sudutnya bisa berbeda.</p>
 <p>Sudut terbentuk ketika dua sinar garis bertemu pada satu titik pangkal. Titik tersebut disebut titik sudut, sedangkan kedua sinar menjadi kaki sudut. Besar sudut mengukur seberapa jauh satu kaki berputar dari kaki yang lain. Satuan yang paling sering dipakai adalah derajat ($^\circ$).</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 190" role="img" aria-label="Ilustrasi sudut lancip, siku-siku, tumpul, dan lurus" style="display:block;width:100%;height:auto">
-<g stroke="#141413" stroke-width="2.5" stroke-linecap="round" fill="none">
-<path d="M65 145H145 M65 145L125 75"/>
-<path d="M205 145H285 M205 145V65"/>
-<path d="M345 145H425 M345 145L300 65"/>
-<path d="M485 145H565 M485 145H405"/>
-</g>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
-<text x="105" y="175">Lancip</text><text x="245" y="175">Siku-siku</text><text x="385" y="175">Tumpul</text><text x="525" y="175">Lurus</text>
-<text x="92" y="127">kurang dari 90°</text><text x="245" y="127">90°</text><text x="380" y="127">lebih dari 90°</text><text x="525" y="127">180°</text>
-</g>
-<g fill="none" stroke="#A8A298" stroke-width="1.6">
-<path d="M91 145A26 26 0 0 0 82 125"/><path d="M205 117H233V145"/><path d="M319 145A26 26 0 0 1 332 122"/><path d="M459 145A26 26 0 0 0 511 145"/>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Jenis sudut dibedakan berdasarkan besar putarannya. Gambar hanya menunjukkan bentuk umum, bukan ukuran yang harus diukur dari layar.</figcaption>
+<figure class="mt-angle-figure">
+  <div class="mt-angle-grid">
+    <div class="mt-angle-item">
+      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut lancip, kurang dari 90 derajat">
+        <path class="mt-angle-rays" d="M110 112H198 M110 112L155 34"/>
+        <path class="mt-angle-mark" d="M134 112A24 24 0 0 0 122 91"/>
+        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
+      </svg>
+      <div class="mt-angle-copy"><strong>Lancip</strong><span>Kurang dari 90°</span></div>
+    </div>
+    <div class="mt-angle-item">
+      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut siku-siku, tepat 90 derajat">
+        <path class="mt-angle-rays" d="M110 112H198 M110 112V25"/>
+        <path class="mt-angle-mark" d="M134 112V88H110"/>
+        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
+      </svg>
+      <div class="mt-angle-copy"><strong>Siku-siku</strong><span>Tepat 90°</span></div>
+    </div>
+    <div class="mt-angle-item">
+      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut tumpul, lebih dari 90 derajat dan kurang dari 180 derajat">
+        <path class="mt-angle-rays" d="M110 112H198 M110 112L32 67"/>
+        <path class="mt-angle-mark" d="M134 112A24 24 0 0 0 89 100"/>
+        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
+      </svg>
+      <div class="mt-angle-copy"><strong>Tumpul</strong><span>Lebih dari 90° dan kurang dari 180°</span></div>
+    </div>
+    <div class="mt-angle-item">
+      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut lurus, tepat 180 derajat">
+        <path class="mt-angle-rays" d="M22 112H198"/>
+        <path class="mt-angle-mark" d="M134 112A24 24 0 0 0 86 112"/>
+        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
+      </svg>
+      <div class="mt-angle-copy"><strong>Lurus</strong><span>Tepat 180°</span></div>
+    </div>
+  </div>
+  <figcaption class="mt-angle-caption">Jenis sudut dibedakan berdasarkan besar putarannya. Gambar menunjukkan bentuk umum; ukuran sudut tidak ditentukan dengan mengukur tampilan di layar.</figcaption>
 </figure>
 <p>Sudut kurang dari $90^\circ$ disebut sudut lancip. Sudut tepat $90^\circ$ disebut sudut siku-siku. Sudut yang lebih dari $90^\circ$ tetapi kurang dari $180^\circ$ disebut sudut tumpul. Sudut sebesar $180^\circ$ disebut sudut lurus, sedangkan satu putaran penuh besarnya $360^\circ$.</p>
 <p>Dua sudut yang jumlahnya $90^\circ$ disebut saling berpenyiku. Jika jumlahnya $180^\circ$, keduanya saling berpelurus. Sudut bertolak belakang, yaitu sudut yang saling berhadapan ketika dua garis berpotongan, selalu sama besar. Pada dua garis sejajar yang dipotong garis lain, sudut sehadap dan sudut dalam berseberangan juga sama besar. Hubungan ini sering dipakai untuk mencari sudut yang belum diketahui tanpa mengukur gambar.</p>
