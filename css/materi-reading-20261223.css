@@ -217,3 +217,83 @@
   #materi .mt-lesson-content .mt-angle-item svg { width: 100%; margin: 0; }
   #materi .mt-lesson-content .mt-angle-copy { font-size: 14px; }
 }
+
+
+/* Klasifikasi segitiga: contoh sudut dan sisi ditampilkan terpisah agar tanda
+   geometri terbaca tanpa bergantung pada teks kecil di dalam SVG. */
+#materi .mt-lesson-content .mt-triangle-figure {
+  width: 100%;
+  max-width: 760px;
+  margin: 22px 0 26px;
+}
+#materi .mt-lesson-content .mt-triangle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#materi .mt-lesson-content .mt-triangle-item {
+  min-width: 0;
+  padding: 12px 12px 14px;
+  border: 1px solid #EAE7E1;
+  border-radius: 10px;
+  background: #FAF9F7;
+}
+#materi .mt-lesson-content .mt-triangle-item svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto 8px;
+  overflow: visible;
+}
+#materi .mt-lesson-content .mt-triangle-shape {
+  fill: #FFFFFF;
+  stroke: #141413;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#materi .mt-lesson-content .mt-triangle-angle-mark,
+#materi .mt-lesson-content .mt-triangle-equal-mark {
+  fill: none;
+  stroke: #2E7D5B;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#materi .mt-lesson-content .mt-triangle-vertex { fill: #141413; }
+#materi .mt-lesson-content .mt-triangle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #141413;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#materi .mt-lesson-content .mt-triangle-copy strong { font-weight: 500; }
+#materi .mt-lesson-content .mt-triangle-copy span { color: #525252; }
+#materi .mt-lesson-content .mt-triangle-caption {
+  display: block;
+  margin-top: 10px;
+  color: #6E6D68;
+  font-size: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 620px) {
+  #materi .mt-lesson-content .mt-triangle-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #materi .mt-lesson-content .mt-triangle-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+  }
+  #materi .mt-lesson-content .mt-triangle-item svg {
+    width: 100%;
+    margin: 0;
+  }
+  #materi .mt-lesson-content .mt-triangle-copy { font-size: 14px; }
+}
