@@ -300,6 +300,30 @@
 #materi .mt-algebra-lab .ma-sequence-chart {
   display: block; width: 100%; height: auto; overflow: visible;
 }
+
+/* Algebra function graphs use the same fixed-plane, centered zoom control as Bangun Datar. */
+#materi .mt-algebra-lab .ma-graph-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#materi .mt-algebra-lab .ma-graph-frame .ma-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  cursor: default;
+  touch-action: pan-y;
+}
+#materi .mt-algebra-lab .ma-graph-frame:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 3px;
+}
+
 #materi .mt-algebra-lab .ma-grid-line { stroke: #E6E2DB; stroke-width: 1; }
 #materi .mt-algebra-lab .ma-axis { stroke: #8F8A81; stroke-width: 1.5; }
 #materi .mt-algebra-lab .ma-axis-label {
