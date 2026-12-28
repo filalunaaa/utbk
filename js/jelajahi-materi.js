@@ -2033,7 +2033,7 @@
     }
     function renderBoard(updateExisting){
       var result=state.tab==='plane'?planeResult():state.tab==='solid'?solidResult():coordinateResult();
-      if(updateExisting&&state.tab==='solid'&&currentGraphNode&&document.documentElement.contains(currentGraphNode)&&
+      if(updateExisting&&currentGraphNode&&document.documentElement.contains(currentGraphNode)&&
         window.NalarineGraph&&typeof window.NalarineGraph.updateGraph==='function'&&
         window.NalarineGraph.updateGraph(currentGraphNode,result.graph)){
         var metricsNode=board.querySelector('.mg-metrics');
@@ -2080,7 +2080,7 @@
       var input=event.target.closest('[data-mg-param]');
       if(!input||!root.contains(input))return;
       state[input.dataset.mgParam]=Number(input.value);
-      renderBoard(state.tab==='solid');updateValues();
+      renderBoard(true);updateValues();
     });
     root.addEventListener('change',function(event){
       var select=event.target.closest('[data-mg-select]');
