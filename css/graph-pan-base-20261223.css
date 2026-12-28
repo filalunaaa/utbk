@@ -26,3 +26,37 @@
 .ng-zoomable-graph .ng-zoom-viewport {
   touch-action: none;
 }
+
+/* Bangun Datar: one integrated zoom control, anchored over a stationary canvas. */
+.ng-planar-toolbar{
+  position:absolute;top:8px;right:8px;z-index:3;
+  display:flex;justify-content:flex-end;pointer-events:none;
+}
+.ng-planar-zoom-group{
+  display:inline-flex;align-items:center;gap:0;overflow:hidden;
+  border:1px solid var(--border);border-radius:6px;
+  background:var(--card);color:var(--text);pointer-events:auto;
+}
+.ng-planar-zoom-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:30px;height:28px;padding:0 8px;border:0;
+  background:transparent;color:var(--text);
+  font:500 13px "IBM Plex Sans",Arial,sans-serif;cursor:pointer;
+}
+.ng-planar-zoom-button:hover:not(:disabled){background:var(--bg)}
+.ng-planar-zoom-button:disabled{opacity:.42;cursor:not-allowed}
+.ng-planar-zoom-level{
+  min-width:44px;padding:0 4px;text-align:center;
+  color:var(--muted);font:500 11px "Fredoka",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.ng-planar-zoom-reset{
+  min-width:0;border-left:1px solid var(--border);
+  font-size:11px;padding:0 9px;
+}
+.ng-planar-zoom-button:focus-visible{outline:1px solid var(--focus);outline-offset:-2px}
+@media(max-width:560px){
+  .ng-planar-toolbar{top:6px;right:6px}
+  .ng-planar-zoom-button{min-width:32px;height:30px}
+  .ng-planar-zoom-reset{padding:0 8px}
+}
