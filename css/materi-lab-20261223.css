@@ -369,3 +369,41 @@
   #materi .mt-algebra-lab .ma-tab,
   #materi .mt-algebra-lab .ma-sequence-mode button { transition: none; }
 }
+
+
+/* Give function graphs the full workbench width; keep their controls beneath the plot. */
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus {
+  grid-template-columns: minmax(0, 1fr);
+}
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus .mt-lab-workbench {
+  padding-right: 0;
+}
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus .ma-board {
+  min-height: 0;
+  padding: 16px 0 8px;
+}
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus .ma-function {
+  width: 100%;
+  min-width: 0;
+}
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus .ma-graph {
+  width: 100%;
+  max-width: none;
+}
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus .ma-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 20px;
+  padding: 12px 0 0;
+}
+#materi .mt-algebra-lab .ma-layout.ma-graph-focus .ma-control-hint {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+@media (max-width: 560px) {
+  #materi .mt-algebra-lab .ma-layout.ma-graph-focus .ma-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
