@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "b61ed6459bbd61d7851e133b3d6b7f317134749b";
-const FRONTEND_BUILD = "geometry-zoom-integrated-20261228-11";
+const FRONTEND_COMMIT = "ba652bc3095b59b2838b37a243a0ee4579198f3d";
+const FRONTEND_BUILD = "algebra-centered-zoom-20261228-12";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
