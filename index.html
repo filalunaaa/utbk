@@ -565,7 +565,102 @@ window.MathJax = {
     <p class="set-to-note">Try Out akan selesai otomatis ketika waktu habis. Batas waktu tetap berlaku meskipun timer disembunyikan.</p>
   </section>
 </section>
-</div><div class="set-panel" data-isi="tampilan" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Tampilan dan Aksesibilitas</h2><div class="card"><p class="label" style="margin-top:0">Tema</p><div class="pilihan"><label class="chip"><input type="radio" name="tema" value="terang"><span>Terang</span></label><label class="chip"><input type="radio" name="tema" value="gelap"><span>Gelap</span></label><label class="chip"><input type="radio" name="tema" value="sistem" checked><span>Ikuti perangkat</span></label></div><p class="label">Ukuran teks</p><div class="pilihan"><label class="chip"><input type="radio" name="s-ukuranTeks" data-set="ukuranTeks" value="kecil"><span>Kecil</span></label><label class="chip"><input type="radio" name="s-ukuranTeks" data-set="ukuranTeks" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="s-ukuranTeks" data-set="ukuranTeks" value="besar"><span>Besar</span></label></div><p class="label">Animasi</p><div class="pilihan"><label class="chip"><input type="radio" name="s-animasi" data-set="animasi" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="s-animasi" data-set="animasi" value="kurang"><span>Kurangi animasi</span></label></div><p class="muted" style="margin-top:6px">Pengaturan perangkat &ldquo;kurangi gerakan&rdquo; tetap dihormati.</p></div><div class="card"><h3 class="kartu-judul">Tampilan soal</h3><p class="label" style="margin-top:0">Ukuran teks soal</p><div class="pilihan"><label class="chip"><input type="radio" name="s-ukuranSoal" data-set="ukuranSoal" value="kecil"><span>Kecil</span></label><label class="chip"><input type="radio" name="s-ukuranSoal" data-set="ukuranSoal" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="s-ukuranSoal" data-set="ukuranSoal" value="besar"><span>Besar</span></label></div><p class="label">Jarak antarbaris</p><div class="pilihan"><label class="chip"><input type="radio" name="s-jarakBaris" data-set="jarakBaris" value="rapat"><span>Rapat</span></label><label class="chip"><input type="radio" name="s-jarakBaris" data-set="jarakBaris" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="s-jarakBaris" data-set="jarakBaris" value="lega"><span>Lega</span></label></div><p class="label">Lebar area baca</p><div class="pilihan"><label class="chip"><input type="radio" name="s-lebarSoal" data-set="lebarSoal" value="sempit"><span>Sempit</span></label><label class="chip"><input type="radio" name="s-lebarSoal" data-set="lebarSoal" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="s-lebarSoal" data-set="lebarSoal" value="lebar"><span>Lebar</span></label></div><div class="set-pratinjau teks-soal">Pratinjau: Jika $x+2=5$, maka nilai $x$ adalah 3.</div></div></div><div class="set-panel" data-isi="privasi" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Privasi</h2><div class="card"><h3 class="kartu-judul">Profil publik</h3><p class="muted">Orang lain bisa melihat profilmu lewat link. Username wajib diisi di halaman profil.</p><div class="pilihan"><label class="chip"><input type="checkbox" id="pubatur-publik"><span>Tampilkan profil</span></label><label class="chip"><input type="checkbox" id="pubatur-statistik"><span>Tampilkan statistik</span></label></div></div><div class="card"><h3 class="kartu-judul">Apa yang dilihat orang lain?</h3><ul class="set-info"><li><b>Terlihat:</b> nama, username, avatar, dan statistik hanya jika kamu mengaktifkannya.</li><li><b>Tidak pernah ditampilkan:</b> tanggal lahir, sekolah atau kampus, kota, email, dan data akun.</li></ul><p class="muted">Pembatasan ini dijaga di server lewat fungsi profil publik, bukan hanya disembunyikan di tampilan.</p></div></div><div class="set-panel" data-isi="data" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Data dan Penyimpanan</h2><div class="card"><h3 class="kartu-judul">Status sinkronisasi</h3><p id="set-sinkron" class="muted"></p><button class="btn btn-secondary btn-kecil" id="set-sinkron-btn">Sinkronkan sekarang</button></div>
+</div><div class="set-panel" data-isi="tampilan" hidden>
+<button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button>
+<h2 class="set-jdl">Tampilan dan Aksesibilitas</h2>
+<p class="set-appearance-intro">Atur tampilan aplikasi dan kenyamanan membaca soal sesuai kebutuhanmu.</p>
+<section class="card set-appearance-card" aria-label="Pengaturan tampilan dan aksesibilitas">
+  <section class="set-appearance-section" aria-labelledby="set-appearance-ui-title">
+    <header class="set-appearance-section-head">
+      <h3 id="set-appearance-ui-title">Tampilan aplikasi</h3>
+      <p>Pengaturan ini berlaku untuk antarmuka Nalarine.</p>
+    </header>
+    <div class="set-appearance-list">
+      <div class="set-appearance-row">
+        <div class="set-appearance-copy">
+          <h4 id="set-theme-label">Tema</h4>
+          <p id="set-theme-desc">Pilih tampilan terang, gelap, atau ikuti pengaturan perangkat.</p>
+        </div>
+        <div class="set-appearance-control pilihan" role="radiogroup" aria-labelledby="set-theme-label" aria-describedby="set-theme-desc">
+          <label class="chip"><input type="radio" id="set-theme-light" name="tema" value="terang"><span>Terang</span></label>
+          <label class="chip"><input type="radio" id="set-theme-dark" name="tema" value="gelap"><span>Gelap</span></label>
+          <label class="chip"><input type="radio" id="set-theme-system" name="tema" value="sistem" checked><span>Ikuti perangkat</span></label>
+        </div>
+      </div>
+      <div class="set-appearance-row">
+        <div class="set-appearance-copy">
+          <h4 id="set-ui-text-label">Ukuran teks</h4>
+          <p id="set-ui-text-desc">Atur ukuran tulisan pada menu dan bagian antarmuka lainnya.</p>
+        </div>
+        <div class="set-appearance-control pilihan" role="radiogroup" aria-labelledby="set-ui-text-label" aria-describedby="set-ui-text-desc">
+          <label class="chip"><input type="radio" name="s-ukuranTeks" data-set="ukuranTeks" value="kecil"><span>Kecil</span></label>
+          <label class="chip"><input type="radio" name="s-ukuranTeks" data-set="ukuranTeks" value="normal"><span>Normal</span></label>
+          <label class="chip"><input type="radio" name="s-ukuranTeks" data-set="ukuranTeks" value="besar"><span>Besar</span></label>
+        </div>
+      </div>
+      <div class="set-appearance-row">
+        <div class="set-appearance-copy">
+          <h4 id="set-motion-label">Animasi</h4>
+          <p id="set-motion-desc">Kurangi gerakan dan transisi jika kamu ingin tampilan yang lebih tenang.</p>
+        </div>
+        <div class="set-appearance-control pilihan" role="radiogroup" aria-labelledby="set-motion-label" aria-describedby="set-motion-desc">
+          <label class="chip"><input type="radio" name="s-animasi" data-set="animasi" value="normal"><span>Normal</span></label>
+          <label class="chip"><input type="radio" name="s-animasi" data-set="animasi" value="kurang"><span>Kurangi animasi</span></label>
+        </div>
+      </div>
+    </div>
+    <p class="set-appearance-note">Pengaturan perangkat “kurangi gerakan” tetap dihormati.</p>
+  </section>
+  <section class="set-appearance-section set-appearance-reading" aria-labelledby="set-appearance-reading-title">
+    <header class="set-appearance-section-head">
+      <h3 id="set-appearance-reading-title">Tampilan soal</h3>
+      <p>Sesuaikan teks dan ruang baca saat mengerjakan soal.</p>
+    </header>
+    <div class="set-appearance-list">
+      <div class="set-appearance-row">
+        <div class="set-appearance-copy">
+          <h4 id="set-question-size-label">Ukuran teks soal</h4>
+          <p id="set-question-size-desc">Perbesar atau perkecil tulisan pada soal.</p>
+        </div>
+        <div class="set-appearance-control pilihan" role="radiogroup" aria-labelledby="set-question-size-label" aria-describedby="set-question-size-desc">
+          <label class="chip"><input type="radio" name="s-ukuranSoal" data-set="ukuranSoal" value="kecil"><span>Kecil</span></label>
+          <label class="chip"><input type="radio" name="s-ukuranSoal" data-set="ukuranSoal" value="normal"><span>Normal</span></label>
+          <label class="chip"><input type="radio" name="s-ukuranSoal" data-set="ukuranSoal" value="besar"><span>Besar</span></label>
+        </div>
+      </div>
+      <div class="set-appearance-row">
+        <div class="set-appearance-copy">
+          <h4 id="set-line-height-label">Jarak antarbaris</h4>
+          <p id="set-line-height-desc">Atur jarak antarbaris agar teks lebih rapat atau lega.</p>
+        </div>
+        <div class="set-appearance-control pilihan" role="radiogroup" aria-labelledby="set-line-height-label" aria-describedby="set-line-height-desc">
+          <label class="chip"><input type="radio" name="s-jarakBaris" data-set="jarakBaris" value="rapat"><span>Rapat</span></label>
+          <label class="chip"><input type="radio" name="s-jarakBaris" data-set="jarakBaris" value="normal"><span>Normal</span></label>
+          <label class="chip"><input type="radio" name="s-jarakBaris" data-set="jarakBaris" value="lega"><span>Lega</span></label>
+        </div>
+      </div>
+      <div class="set-appearance-row">
+        <div class="set-appearance-copy">
+          <h4 id="set-reading-width-label">Lebar area baca</h4>
+          <p id="set-reading-width-desc">Atur lebar kolom soal agar sesuai dengan cara membaca yang nyaman.</p>
+        </div>
+        <div class="set-appearance-control pilihan" role="radiogroup" aria-labelledby="set-reading-width-label" aria-describedby="set-reading-width-desc">
+          <label class="chip"><input type="radio" name="s-lebarSoal" data-set="lebarSoal" value="sempit"><span>Sempit</span></label>
+          <label class="chip"><input type="radio" name="s-lebarSoal" data-set="lebarSoal" value="normal"><span>Normal</span></label>
+          <label class="chip"><input type="radio" name="s-lebarSoal" data-set="lebarSoal" value="lebar"><span>Lebar</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="set-appearance-preview">
+      <div class="set-appearance-preview-copy">
+        <h4>Pratinjau soal</h4>
+        <p>Perubahan ukuran teks dan jarak antarbaris terlihat di sini.</p>
+      </div>
+      <div class="set-pratinjau teks-soal" aria-label="Contoh tampilan teks soal">Jika $x+2=5$, maka nilai $x$ adalah 3.</div>
+    </div>
+  </section>
+</section>
+</div><div class="set-panel" data-isi="privasi" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Privasi</h2><div class="card"><h3 class="kartu-judul">Profil publik</h3><p class="muted">Orang lain bisa melihat profilmu lewat link. Username wajib diisi di halaman profil.</p><div class="pilihan"><label class="chip"><input type="checkbox" id="pubatur-publik"><span>Tampilkan profil</span></label><label class="chip"><input type="checkbox" id="pubatur-statistik"><span>Tampilkan statistik</span></label></div></div><div class="card"><h3 class="kartu-judul">Apa yang dilihat orang lain?</h3><ul class="set-info"><li><b>Terlihat:</b> nama, username, avatar, dan statistik hanya jika kamu mengaktifkannya.</li><li><b>Tidak pernah ditampilkan:</b> tanggal lahir, sekolah atau kampus, kota, email, dan data akun.</li></ul><p class="muted">Pembatasan ini dijaga di server lewat fungsi profil publik, bukan hanya disembunyikan di tampilan.</p></div></div><div class="set-panel" data-isi="data" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Data dan Penyimpanan</h2><div class="card"><h3 class="kartu-judul">Status sinkronisasi</h3><p id="set-sinkron" class="muted"></p><button class="btn btn-secondary btn-kecil" id="set-sinkron-btn">Sinkronkan sekarang</button></div>
 <div class="card"><h3 class="kartu-judul">Ekspor data</h3><p class="muted">Berisi riwayat pengerjaanmu: tanggal, topik, mapel, status, dan jawaban. Tidak memuat email atau data profil.</p><div class="aksi aksi-kiri"><button class="btn btn-secondary btn-kecil" id="set-csv">Ekspor CSV</button><button class="btn btn-secondary btn-kecil" id="set-pdf">Laporan PDF</button></div><p class="muted" id="set-ekspor-msg" style="margin-top:8px"></p></div>
 <div class="card"><h3 class="kartu-judul">Reset statistik</h3><p class="muted">Menghapus statistik, riwayat, dan analisis pilihan jawaban. Bank soal, profil, dan pengaturan tidak dihapus.</p><button class="btn btn-secondary btn-kecil" id="set-reset">Reset statistik</button></div>
 <div class="card"><h3 class="kartu-judul">Hapus data lokal</h3><p class="muted">Menghapus data yang tersimpan di perangkat ini: statistik, riwayat, bank soal, profil, dan pengaturan. Akunmu tidak dihapus, dan jika masuk dengan akun, data bisa diunduh lagi dari server saat sinkronisasi.</p><button class="btn btn-secondary btn-kecil" id="set-lokal">Hapus data lokal</button></div>
