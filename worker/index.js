@@ -29,7 +29,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e958bd03fe792b2556ef1a73a712ac2e969f31ce";
+const FRONTEND_COMMIT = "c685a1d3a2544d0c6803d4b4378f9eff426e99ac";
 const FRONTEND_BUILD = "about-settings-hidden-fix-20261228-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
