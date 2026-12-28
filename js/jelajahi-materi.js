@@ -1781,13 +1781,13 @@
       grid+='<line x1="'+x0+'" y1="'+graphY(0)+'" x2="'+x1+'" y2="'+graphY(0)+'" class="ma-axis"></line>'+
         '<line x1="'+graphX(0)+'" y1="'+y0+'" x2="'+graphX(0)+'" y2="'+y1+'" class="ma-axis"></line>'+
         '<text x="561" y="'+(graphY(0)+4)+'" class="ma-axis-name">x</text><text x="'+(graphX(0)+8)+'" y="14" class="ma-axis-name">y</text>';
-      var clipId='ma-plot-clip-'+(++graphSvgSequence),zoomPercent=Math.round((graphZoom[state.tab]||1)*100);
+      var clipId='ma-plot-clip-'+(++graphSvgSequence),zoomValue=graphZoom[state.tab]||1,zoomPercent=Math.round(zoomValue*100);
       var toolbar='<div class="ng-planar-toolbar" role="group" aria-label="Kontrol zoom grafik">'+
         '<div class="ng-planar-zoom-group">'+
-          '<button type="button" class="ng-planar-zoom-button" data-ma-graph-zoom="out" aria-label="Perkecil grafik" title="Perkecil grafik">−</button>'+
+          '<button type="button" class="ng-planar-zoom-button" data-ma-graph-zoom="out" aria-label="Perkecil grafik" title="Perkecil grafik"'+(zoomValue<=.351?' disabled':'')+'>−</button>'+
           '<span class="ng-planar-zoom-level" aria-live="polite" aria-atomic="true">'+zoomPercent.toLocaleString("id-ID")+'%</span>'+
-          '<button type="button" class="ng-planar-zoom-button" data-ma-graph-zoom="in" aria-label="Perbesar grafik" title="Perbesar grafik">+</button>'+
-          '<button type="button" class="ng-planar-zoom-button ng-planar-zoom-reset" data-ma-graph-zoom="reset" aria-label="Kembalikan tampilan awal grafik" title="Kembalikan tampilan awal grafik">Reset</button>'+
+          '<button type="button" class="ng-planar-zoom-button" data-ma-graph-zoom="in" aria-label="Perbesar grafik" title="Perbesar grafik"'+(zoomValue>=4.999?' disabled':'')+'>+</button>'+
+          '<button type="button" class="ng-planar-zoom-button ng-planar-zoom-reset" data-ma-graph-zoom="reset" aria-label="Kembalikan tampilan awal grafik" title="Kembalikan tampilan awal grafik"'+(Math.abs(zoomValue-1)<.001?' disabled':'')+'>Reset</button>'+
         '</div></div>';
       return '<div class="ma-graph-frame" data-ma-graph-frame="'+state.tab+'" tabindex="0" role="group" aria-label="'+label+'; gunakan roda mouse atau tombol zoom untuk mengubah skala">'+toolbar+
         '<svg class="ma-graph" viewBox="0 0 600 552" role="img" aria-label="'+label+'">'+
