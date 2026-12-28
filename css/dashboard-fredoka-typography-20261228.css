@@ -1,0 +1,9 @@
+/* Beranda typography: the site-wide !important reset assigns Plus Jakarta Sans
+   directly to every descendant, so the dashboard's root font alone cannot cascade.
+   Keep Fredoka consistent across all Beranda UI while preserving MathJax's TeX fonts. */
+#menu.dashboard-page,
+#menu.dashboard-page *:not(mjx-container):not(mjx-container *),
+#menu.dashboard-page *:not(mjx-container):not(mjx-container *)::before,
+#menu.dashboard-page *:not(mjx-container):not(mjx-container *)::after {
+  font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
+}
