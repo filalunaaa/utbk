@@ -1723,15 +1723,16 @@
       x.clearRect(0,0,c.width,c.height);
       var cx=c.width/2,cy=c.height/2,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
       x.save();x.translate(view.panX,view.panY);x.translate(cx,cy);x.scale(view.zoom,view.zoom);x.translate(-cx,-cy);
-      var gridStep=S;
+      var rawGridUnit=40/(S*view.zoom),gridPower=Math.pow(10,Math.floor(Math.log10(rawGridUnit))),gridRatio=rawGridUnit/gridPower;
+      var gridUnit=(gridRatio<=1?1:gridRatio<=2?2:gridRatio<=5?5:10)*gridPower,gridStep=S*gridUnit;
       x.save();x.lineWidth=1/view.zoom;x.strokeStyle='#e8edf4';
       for(var gx=cx%gridStep;gx<c.width;gx+=gridStep){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,c.height);x.stroke();}
       for(var gy=cy%gridStep;gy<c.height;gy+=gridStep){x.beginPath();x.moveTo(0,gy);x.lineTo(c.width,gy);x.stroke();}
       x.strokeStyle='#8b929c';x.lineWidth=1.5/view.zoom;x.beginPath();x.moveTo(0,cy);x.lineTo(c.width,cy);x.moveTo(cx,0);x.lineTo(cx,c.height);x.stroke();
       x.fillStyle='#667085';x.font=(13/view.zoom)+'px Arial';x.textAlign='center';x.textBaseline='top';
-      for(var tx=-Math.floor(cx/gridStep);tx<=Math.floor(cx/gridStep);tx++){if(tx){var txp=cx+tx*gridStep;x.fillText(String(tx),txp+2,cy+5);}}
+      for(var tx=-Math.floor(cx/gridStep);tx<=Math.floor(cx/gridStep);tx++){if(tx){var txp=cx+tx*gridStep;x.fillText((tx*gridUnit).toLocaleString('id-ID',{maximumFractionDigits:4}),txp+2,cy+5);}}
       x.textAlign='right';x.textBaseline='middle';
-      for(var ty=-Math.floor(cy/gridStep);ty<=Math.floor(cy/gridStep);ty++){if(ty){var typ=cy-ty*gridStep;x.fillText(String(ty),cx-7,typ);}}
+      for(var ty=-Math.floor(cy/gridStep);ty<=Math.floor(cy/gridStep);ty++){if(ty){var typ=cy-ty*gridStep;x.fillText((ty*gridUnit).toLocaleString('id-ID',{maximumFractionDigits:4}),cx-7,typ);}}
       x.restore();
     function poly(v){p=v;for(var i=0;i<v.length;i++)e.push([i,(i+1)%v.length]);}function cm(v){return Number(v).toLocaleString('id-ID')+' cm';}
     if(b==='persegi'){var a=Number(g.sisi)*S/2;poly([[-a,-a],[a,-a],[a,a],[-a,a]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)],[2,cm(g.sisi)],[3,cm(g.sisi)]];m=[0,1,2,3];}
