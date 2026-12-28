@@ -1657,6 +1657,7 @@
     var controls=root.querySelector('[data-ma-controls]');
     var board=root.querySelector('[data-ma-board]');
     var note=root.querySelector('[data-ma-note]');
+    var layout=root.querySelector('.ma-layout');
     function fmt(value){
       var n=Number(value);
       if(!Number.isFinite(n))return '—';
@@ -1821,6 +1822,8 @@
           metric(state.seq==='arithmetic'?'Beda tetap':'Rasio tetap',fmt(state.seq==='arithmetic'?state.diff:state.ratio))+'</div></div>';
     }
     function renderBoard(){
+      var graphFocus=state.tab==='linear'||state.tab==='quadratic';
+      layout.classList.toggle('ma-graph-focus',graphFocus);
       var titles={expression:'Nilai bentuk aljabar',equation:'Keseimbangan kedua ruas',linear:'Gradien dan titik potong',quadratic:'Bentuk dan akar parabola',sequence:'Pola barisan bilangan'};
       root.querySelector('[data-ma-title]').textContent=titles[state.tab];
       if(state.tab==='expression')board.innerHTML=expressionBoard();
