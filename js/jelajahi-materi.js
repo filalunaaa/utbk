@@ -1892,7 +1892,7 @@
     var defaults={
       tab:'plane',plane:'persegi',side:6,length:8,width:5,base:6,height:4,radius:4,
       solid:'kubus',edge:5,depth:4,solidWidth:6,solidHeight:5,prismBase:6,prismHeight:4,prismLength:8,
-      xA:-3,yA:-2,xB:4,yB:3
+      xA:-3,yA:-3,xB:3,yB:3
     };
     var state={};
     Object.keys(defaults).forEach(function(key){state[key]=defaults[key]});
