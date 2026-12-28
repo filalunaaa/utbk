@@ -1193,3 +1193,154 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     font-size: 11px;
   }
 }
+
+/* Pengaturan Try Out — separate the per-question limit from timer behavior. */
+#pengaturan .set-panel[data-isi="tryout"] {
+  max-width: 900px !important;
+}
+#pengaturan .set-to-intro {
+  max-width: 650px;
+  margin: -7px 0 20px;
+  color: var(--set-muted);
+  font: 400 13px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-panel[data-isi="tryout"] .set-to-card {
+  display: block;
+  padding: 22px 24px !important;
+}
+#pengaturan .set-to-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+#pengaturan .set-to-section-copy {
+  min-width: 0;
+}
+#pengaturan .set-to-section-head h3 {
+  margin: 0;
+  color: var(--set-ink);
+  font: 500 16px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-to-section-head p {
+  max-width: 590px;
+  margin: 4px 0 0;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-to-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+#pengaturan #pilih-waktu-set .chip {
+  display: block;
+  min-width: 0;
+}
+#pengaturan #pilih-waktu-set .chip span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid var(--set-line);
+  border-radius: 8px;
+  background: var(--set-surface);
+  color: var(--set-muted);
+  font: 400 13px/1.25 "Fredoka", system-ui, sans-serif;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+#pengaturan #pilih-waktu-set .chip:hover span {
+  border-color: color-mix(in srgb, var(--set-ink) 28%, var(--set-line));
+  color: var(--set-ink);
+}
+#pengaturan #pilih-waktu-set .chip input:checked + span {
+  border-color: var(--set-ink);
+  background: var(--set-ink);
+  color: var(--set-surface);
+  font-weight: 500;
+}
+#pengaturan #pilih-waktu-set .chip input:focus-visible + span {
+  outline: 2px solid var(--set-accent);
+  outline-offset: 3px;
+}
+#pengaturan .set-to-section + .set-to-section {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-to-list {
+  margin-top: 12px;
+}
+#pengaturan .set-to-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--set-line);
+  color: var(--set-ink);
+  cursor: pointer;
+}
+#pengaturan .set-to-row-copy {
+  display: block;
+  min-width: 0;
+}
+#pengaturan .set-to-row-copy b {
+  display: block;
+  color: var(--set-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-to-row-copy small {
+  display: block;
+  max-width: 590px;
+  margin-top: 4px;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-to-row > .sw {
+  justify-self: end;
+  margin: 0;
+}
+#pengaturan .set-to-note {
+  margin: 8px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--set-line);
+  color: var(--set-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+@media (max-width: 640px) {
+  #pengaturan .set-panel[data-isi="tryout"] .set-to-card {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-to-intro {
+    margin: -5px 0 16px;
+    font-size: 12px;
+  }
+  #pengaturan .set-to-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  #pengaturan .set-to-section + .set-to-section {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  #pengaturan .set-to-row {
+    gap: 12px;
+    padding: 14px 0;
+  }
+  #pengaturan .set-to-row-copy small {
+    font-size: 11.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pengaturan #pilih-waktu-set .chip span {
+    transition: none;
+  }
+}
