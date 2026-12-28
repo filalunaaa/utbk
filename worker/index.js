@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "c685a1d3a2544d0c6803d4b4378f9eff426e99ac";
-const FRONTEND_BUILD = "about-settings-hidden-fix-20261228-01";
+const FRONTEND_COMMIT = "f3998c985f9eb51c143e9ec8a091064c6224b20a";
+const FRONTEND_BUILD = "dashboard-fredoka-typography-20261228-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
