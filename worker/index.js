@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "10b587c4f95af5ba6516cb30873df2a69e1143a6";
-const FRONTEND_BUILD = "cartesian-graph-white-canvas-20261228-01";
+const FRONTEND_COMMIT = "55c25e62c6272ed4d2e5261aa13fc5a93fd199ec";
+const FRONTEND_BUILD = "cartesian-right-triangle-shading-20261228-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
