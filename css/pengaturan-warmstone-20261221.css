@@ -1819,7 +1819,9 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
 /* About: app identity first, reference information in native disclosure rows. */
 #pengaturan .set-about-panel {
   max-width: 840px !important;
-  display: block !important;
+}
+#pengaturan .set-about-panel[hidden] {
+  display: none !important;
 }
 #pengaturan .set-panel[data-isi="tentang"] .set-about-identity {
   padding: 24px !important;
