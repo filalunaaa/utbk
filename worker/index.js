@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "18ba6cae0ab7a6826553110690d19acd2473e7f1";
-const FRONTEND_BUILD = "geometry-lab-aspect-expanded-20261228-06";
+const FRONTEND_COMMIT = "22aacad281f64407f50e503e54d1545dca42aa63";
+const FRONTEND_BUILD = "geometry-desmos-navigation-20261228-07";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
