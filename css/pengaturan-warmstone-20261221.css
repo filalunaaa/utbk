@@ -840,3 +840,198 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     background: #111B33;
   }
 }
+
+
+/* Account and Profile — one identity surface, one clear profile action, one session row. */
+#pengaturan .set-panel[data-isi="akun"] .set-akun-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 24px !important;
+}
+#pengaturan .set-akun-identitas {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 2px 0 22px;
+}
+#pengaturan .set-akun-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px !important;
+  height: 64px !important;
+  flex: 0 0 64px !important;
+  overflow: hidden;
+  border: 1px solid var(--set-line);
+  border-radius: 50% !important;
+  background: var(--set-stone);
+  color: var(--set-ink);
+  font: 500 22px/1 "Fredoka", system-ui, sans-serif !important;
+}
+#pengaturan .set-akun-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+#pengaturan .set-akun-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+#pengaturan .set-akun-identitas-teks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+#pengaturan .set-akun-eyebrow {
+  color: var(--set-muted);
+  font: 400 12px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-akun-identitas-teks #set-nama {
+  display: block;
+  max-width: 100%;
+  color: var(--set-ink);
+  font: 500 18px/1.3 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-akun-identitas-teks #set-user {
+  display: block;
+  max-width: 100%;
+  color: var(--set-muted);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-akun-kelola {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 17px 0;
+  border: 0;
+  border-top: 1px solid var(--set-line);
+  border-bottom: 1px solid var(--set-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--set-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+#pengaturan .set-akun-kelola:hover {
+  background: color-mix(in srgb, var(--set-stone) 70%, transparent);
+}
+#pengaturan .set-akun-kelola:focus-visible {
+  outline: 2px solid var(--set-accent);
+  outline-offset: 3px;
+}
+#pengaturan .set-akun-kelola-teks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+#pengaturan .set-akun-kelola-teks b {
+  color: var(--set-ink);
+  font: 500 14px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-akun-kelola-teks small {
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-akun-kelola > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: var(--set-muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#pengaturan .set-akun-sesi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 18px 0 0;
+}
+#pengaturan .set-akun-sesi-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+#pengaturan .set-akun-sesi-info > b {
+  color: var(--set-ink);
+  font: 500 13px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-akun-sesi-info > small {
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#pengaturan #set-akun-aksi {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin: 0;
+}
+#pengaturan #set-akun-aksi:empty { display: none; }
+#pengaturan #set-akun-aksi .btn {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--set-line);
+  border-radius: 8px;
+  background: var(--set-surface);
+  color: var(--set-ink);
+  font: 500 12px/1.3 "Fredoka", system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#pengaturan #set-akun-aksi .btn:hover {
+  border-color: color-mix(in srgb, var(--set-ink) 22%, var(--set-line));
+  background: var(--set-stone);
+}
+@media (max-width: 560px) {
+  #pengaturan .set-panel[data-isi="akun"] .set-akun-card {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-akun-identitas {
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+  #pengaturan .set-akun-avatar {
+    width: 56px !important;
+    height: 56px !important;
+    flex-basis: 56px !important;
+    font-size: 19px !important;
+  }
+  #pengaturan .set-akun-identitas-teks #set-nama {
+    font-size: 16px;
+  }
+  #pengaturan .set-akun-sesi {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+  }
+  #pengaturan #set-akun-aksi {
+    width: 100%;
+  }
+  #pengaturan #set-akun-aksi .btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}
