@@ -1812,22 +1812,26 @@
         var v=state.seq==='arithmetic'?state.first+i*state.diff:state.first*Math.pow(state.ratio,i);
         vals.push(v);sum+=v;
       }
-      var max=Math.max(1,...vals.map(function(v){return Math.abs(v)})),base=96,out='',barW=42,gap=24;
+      var chartWidth=720,chartHeight=392,plotLeft=28,plotRight=692,plotWidth=plotRight-plotLeft;
+      var max=Math.max(1,...vals.map(function(v){return Math.abs(v)})),base=192,out='';
+      var barW=Math.min(84,plotWidth/(state.count+2)),gap=(plotWidth-state.count*barW)/(state.count+1);
       vals.forEach(function(v,i){
-        var x=38+i*(barW+gap),h=Math.max(2,Math.abs(v)*54/max),y=v>=0?base-h:base;
-        out+='<rect class="ma-sequence-bar'+(v<0?' is-negative':'')+'" x="'+x+'" y="'+y.toFixed(2)+'" width="'+barW+'" height="'+h.toFixed(2)+'"></rect>'+
-          '<text x="'+(x+barW/2)+'" y="'+(v>=0?Math.max(13,y-7):Math.min(154,y+h+14))+'" text-anchor="middle" class="ma-bar-value">'+fmt(v)+'</text>'+
-          '<text x="'+(x+barW/2)+'" y="178" text-anchor="middle" class="ma-axis-label">U'+(i+1)+'</text>';
+        var x=plotLeft+gap+(barW+gap)*i,h=Math.max(3,Math.abs(v)*126/max),y=v>=0?base-h:base;
+        var labelY=v>=0?Math.max(38,y-12):Math.min(344,y+h+18);
+        out+='<rect class="ma-sequence-bar'+(v<0?' is-negative':'')+'" x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+barW.toFixed(2)+'" height="'+h.toFixed(2)+'"></rect>'+
+          '<text x="'+(x+barW/2).toFixed(2)+'" y="'+labelY.toFixed(2)+'" text-anchor="middle" class="ma-bar-value">'+fmt(v)+'</text>'+
+          '<text x="'+(x+barW/2).toFixed(2)+'" y="372" text-anchor="middle" class="ma-axis-label">U'+(i+1)+'</text>';
       });
       var next=state.seq==='arithmetic'?state.first+state.count*state.diff:state.first*Math.pow(state.ratio,state.count);
       return '<div class="ma-sequence"><div class="ma-formula">'+(state.seq==='arithmetic'?'Barisan aritmetika':'Barisan geometri')+'</div>'+
-        '<svg class="ma-sequence-chart" viewBox="0 0 600 190" role="img" aria-label="Diagram batang nilai setiap suku"><line x1="20" y1="'+base+'" x2="580" y2="'+base+'" class="ma-axis"></line>'+out+'</svg>'+
+        '<svg class="ma-sequence-chart" viewBox="0 0 '+chartWidth+' '+chartHeight+'" role="img" aria-label="Diagram batang nilai setiap suku">'+
+        '<line x1="'+plotLeft+'" y1="'+base+'" x2="'+plotRight+'" y2="'+base+'" class="ma-axis"></line>'+out+'</svg>'+
         '<p class="ma-sequence-values">'+vals.map(fmt).join(', ')+'</p>'+
         '<div class="ma-metrics">'+metric('Suku berikutnya',fmt(next))+metric('Jumlah '+state.count+' suku',fmt(sum))+
           metric(state.seq==='arithmetic'?'Beda tetap':'Rasio tetap',fmt(state.seq==='arithmetic'?state.diff:state.ratio))+'</div></div>';
     }
     function renderBoard(){
-      var graphFocus=state.tab==='linear'||state.tab==='quadratic';
+      var graphFocus=state.tab==='linear'||state.tab==='quadratic'||state.tab==='sequence';
       layout.classList.toggle('ma-graph-focus',graphFocus);
       var titles={expression:'Nilai bentuk aljabar',equation:'Keseimbangan kedua ruas',linear:'Gradien dan titik potong',quadratic:'Bentuk dan akar parabola',sequence:'Pola barisan bilangan'};
       root.querySelector('[data-ma-title]').textContent=titles[state.tab];
