@@ -1708,7 +1708,7 @@
     else if(b==='jajar_genjang'||b==='trapesium'){var base=Number(g.alas)*S,ht=Number(g.tinggi)*S,top=b==='trapesium'?base*.58:base,off=base*.18;poly([[-base/2,-ht/2],[base/2,-ht/2],[top/2+off,ht/2],[-top/2+off,ht/2]]);d=[[0,cm(g.alas)],[2,cm(g.sisi||g.alas)]];m=[0,2];e[3]=[3,0];}
     else if(b==='belah_ketupat'||b==='layang_layang'){var diag=Number(g.diagonal)*S/2,side=Number(g.sisi)*S/2;poly([[0,-diag],[side,0],[0,diag],[-side,0]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)]];if(b==='belah_ketupat')m=[0,1,2,3];}
     else {var r=Number(g.jariJari)*S;if(b==='lingkaran'||b==='setengah_lingkaran'){
-      var circleFit=Math.min(1,(c.width-160)/(2*r),(c.height-160)/(2*r));r*=Math.max(.1,circleFit);
+      var circleFit=Math.min(2.5,(c.width-200)/(2*r),(c.height-180)/(2*r));r*=Math.max(.1,circleFit);
       x.beginPath();if(b==='lingkaran'){x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}else{x.arc(cx,cy,r,Math.PI,0);x.lineTo(cx-r,cy);x.closePath();x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}x.setLineDash([8,7]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();x.setLineDash([]);if(g.labelUkuran!==false){x.fillStyle='#172b4d';x.font='bold 20px Arial';x.fillText('r = '+cm(g.jariJari),cx+10,cy-12);}return;}poly([[-r,0],[r,0],[0,-r]]);d=[[0,'r = '+cm(g.jariJari)]];}
     // Pusatkan bangun pada centroid poligonnya, bukan hanya pada koordinat
     // awal canvas; ini juga menyeimbangkan segitiga siku-siku dan trapesium.
@@ -1721,7 +1721,7 @@
     if(Math.abs(twiceArea)>1e-8){centroidX/=3*twiceArea;centroidY/=3*twiceArea;}
     else{centroidX=(minX+maxX)/2;centroidY=(minY+maxY)/2;}
     var spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
-    var fitScale=Math.max(.1,Math.min(1,(c.width-160)/spanX,(c.height-160)/spanY));
+    var fitScale=Math.max(.1,Math.min(2.5,(c.width-200)/spanX,(c.height-180)/spanY));
     var q=p.map(function(v){return{x:cx+(v[0]-centroidX)*fitScale,y:cy-(v[1]-centroidY)*fitScale};});x.fillStyle='rgba(37,99,235,.08)';x.beginPath();x.moveTo(q[0].x,q[0].y);q.slice(1).forEach(function(v){x.lineTo(v.x,v.y);});x.closePath();x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;e.forEach(function(v){x.beginPath();x.moveTo(q[v[0]].x,q[v[0]].y);x.lineTo(q[v[1]].x,q[v[1]].y);x.stroke();});
     x.setLineDash([9,7]);x.strokeStyle='#64748b';x.lineWidth=2;if(p.length===4){x.beginPath();x.moveTo(q[0].x,q[0].y);x.lineTo(q[2].x,q[2].y);x.stroke();}x.setLineDash([]);
     if(g.labelTitik2D!==false){
@@ -3551,6 +3551,10 @@
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
+      // Lab Geometri menampilkan bidang gambar langsung pada area kerjanya.
+      // Hindari viewport pan/drag eksternal di sini; rotasi model 3D tetap
+      // ditangani oleh hit-test pada objek, bukan dengan menggeser seluruh kanvas.
+      if (area.closest && area.closest('.mt-geometry-lab')) return;
       if (area.__ngInteractiveGraph) attachFunctionViewport(area);
       else if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
     });
