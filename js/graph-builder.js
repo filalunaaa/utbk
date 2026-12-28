@@ -475,7 +475,7 @@
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
     var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=controlsEnabled?0:-1;canvas.style.cursor=controlsEnabled?'grab':'default';
     var requestedCanvasHeight=Number(g.tinggiKanvas);
-    if(Number.isFinite(requestedCanvasHeight)&&requestedCanvasHeight>=280&&requestedCanvasHeight<=520)canvas.style.height=requestedCanvasHeight+'px';
+    if(Number.isFinite(requestedCanvasHeight)&&requestedCanvasHeight>=280&&requestedCanvasHeight<=680)canvas.style.height=requestedCanvasHeight+'px';
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
     wrap.appendChild(canvas);box.appendChild(wrap);box.appendChild(caption);
     var ctx=canvas.getContext('2d');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
@@ -1122,7 +1122,7 @@
     function render(){
       solidHitPolygons=[];solidHitSegments=[];
       persistEditorViewState();
-      var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||340),dpr=Math.min(2,window.devicePixelRatio||1);
+      var rect=canvas.getBoundingClientRect(),w=Math.max(240,rect.width||600),h=Math.max(220,rect.height||560),dpr=Math.min(2,window.devicePixelRatio||1);
       var cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
       if(displayMode!=='3d'){
@@ -1696,7 +1696,7 @@
   }
 
   function drawPlanarGeometry(box,g){
-    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=900;c.height=520;c.style.cssText='display:block;width:100%;height:auto;max-height:440px;background:transparent;border:0;border-radius:0;box-shadow:none';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
+    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=1000;c.height=680;c.style.cssText='display:block;width:100%;height:auto;max-height:none;background:transparent;border:0;border-radius:0;box-shadow:none';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
     function updatePlanar(nextGraph){
       if(nextGraph)g=nextGraph;
       x.clearRect(0,0,c.width,c.height);
@@ -1709,7 +1709,7 @@
     else if(b==='belah_ketupat'||b==='layang_layang'){var diag=Number(g.diagonal)*S/2,side=Number(g.sisi)*S/2;poly([[0,-diag],[side,0],[0,diag],[-side,0]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)]];if(b==='belah_ketupat')m=[0,1,2,3];}
     else {var r=Number(g.jariJari)*S;if(b==='lingkaran'||b==='setengah_lingkaran'){
       var circleFit=Math.min(2.5,(c.width-200)/(2*r),(c.height-180)/(2*r));r*=Math.max(.1,circleFit);
-      x.beginPath();if(b==='lingkaran'){x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}else{x.arc(cx,cy,r,Math.PI,0);x.lineTo(cx-r,cy);x.closePath();x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}x.setLineDash([8,7]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();x.setLineDash([]);if(g.labelUkuran!==false){x.fillStyle='#172b4d';x.font='bold 20px Arial';x.fillText('r = '+cm(g.jariJari),cx+10,cy-12);}return;}poly([[-r,0],[r,0],[0,-r]]);d=[[0,'r = '+cm(g.jariJari)]];}
+      x.beginPath();if(b==='lingkaran'){x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}else{x.arc(cx,cy,r,Math.PI,0);x.lineTo(cx-r,cy);x.closePath();x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}x.setLineDash([8,7]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();x.setLineDash([]);if(g.labelUkuran!==false){x.fillStyle='#172b4d';x.font='bold 22px Arial';x.fillText('r = '+cm(g.jariJari),cx+12,cy-14);}return;}poly([[-r,0],[r,0],[0,-r]]);d=[[0,'r = '+cm(g.jariJari)]];}
     // Pusatkan bangun pada centroid poligonnya, bukan hanya pada koordinat
     // awal canvas; ini juga menyeimbangkan segitiga siku-siku dan trapesium.
     var twiceArea=0,centroidX=0,centroidY=0,minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
@@ -1730,13 +1730,13 @@
         var name=String(planarNames[index]||String.fromCharCode(65+index));
         if(!name.trim())return;
         var vx=point.x-cx,vy=point.y-cy,dist=Math.hypot(vx,vy)||1;
-        x.font='bold 19px Arial';x.fillStyle='#102a43';x.textAlign='center';x.textBaseline='middle';
+        x.font='bold 21px Arial';x.fillStyle='#102a43';x.textAlign='center';x.textBaseline='middle';
         x.fillText(name,point.x+(vx/dist)*20,point.y+(vy/dist)*20);
       });
     }
-    if(g.labelUkuran!==false)d.forEach(function(v){var z=e[v[0]],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1;x.font='bold 19px Arial';x.fillStyle='#172b4d';x.textAlign='center';x.fillText(v[1],(u.x+t.x)/2-dy/n*22,(u.y+t.y)/2+dx/n*22);});
+    if(g.labelUkuran!==false)d.forEach(function(v){var z=e[v[0]],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1;x.font='bold 21px Arial';x.fillStyle='#172b4d';x.textAlign='center';x.fillText(v[1],(u.x+t.x)/2-dy/n*22,(u.y+t.y)/2+dx/n*22);});
     if(g.tandaKongruen!==false)m.forEach(function(i){var z=e[i],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1,mx=(u.x+t.x)/2,my=(u.y+t.y)/2;x.beginPath();x.moveTo(mx-dy/n*8,my+dx/n*8);x.lineTo(mx+dy/n*8,my-dx/n*8);x.strokeStyle='#0f766e';x.lineWidth=2.5;x.stroke();});
-    x.fillStyle='#64748b';x.font='16px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,495);
+    x.fillStyle='#64748b';x.font='18px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,c.height-25);
     }
     updatePlanar();
     return updatePlanar;
@@ -2162,7 +2162,7 @@
   }
 
   function plotSvg(g) {
-    var width = 680, height = 390, left = 58, right = 22, top = 22, bottom = 48;
+    var width = 760, height = 560, left = 64, right = 26, top = 26, bottom = 54;
     var hasLiveView = Array.isArray(g.__viewX) && Array.isArray(g.__viewY);
     var defaultRanges = hasLiveView ? null : graphViewRanges(g);
     var xRange = hasLiveView ? g.__viewX : defaultRanges.x;
