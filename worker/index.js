@@ -29,7 +29,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "bd168b4dbc91e26393fb8c78f668970298e6e555";
+const FRONTEND_COMMIT = "0079ce024d1d8d06c339bcf57e0a2a64ab708a6f";
 const FRONTEND_BUILD = "learning-preferences-redesign-20261228-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
