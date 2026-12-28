@@ -1688,7 +1688,10 @@
 
   function drawPlanarGeometry(box,g){
     var c=document.createElement('canvas'),x=c.getContext('2d');c.width=900;c.height=520;c.style.cssText='display:block;width:100%;height:auto;max-height:440px;background:transparent;border:0;border-radius:0;box-shadow:none';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
-    var cx=450,cy=250,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
+    function updatePlanar(nextGraph){
+      if(nextGraph)g=nextGraph;
+      x.clearRect(0,0,c.width,c.height);
+      var cx=450,cy=250,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
     function poly(v){p=v;for(var i=0;i<v.length;i++)e.push([i,(i+1)%v.length]);}function cm(v){return Number(v).toLocaleString('id-ID')+' cm';}
     if(b==='persegi'){var a=Number(g.sisi)*S/2;poly([[-a,-a],[a,-a],[a,a],[-a,a]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)],[2,cm(g.sisi)],[3,cm(g.sisi)]];m=[0,1,2,3];}
     else if(b==='persegi_panjang'){var w=Number(g.panjang)*S/2,h=Number(g.lebar)*S/2;poly([[-w,-h],[w,-h],[w,h],[-w,h]]);d=[[0,cm(g.panjang)],[1,cm(g.lebar)],[2,cm(g.panjang)],[3,cm(g.lebar)]];m=[0,2];}
@@ -1711,6 +1714,9 @@
     if(g.labelUkuran!==false)d.forEach(function(v){var z=e[v[0]],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1;x.font='bold 19px Arial';x.fillStyle='#172b4d';x.textAlign='center';x.fillText(v[1],(u.x+t.x)/2-dy/n*22,(u.y+t.y)/2+dx/n*22);});
     if(g.tandaKongruen!==false)m.forEach(function(i){var z=e[i],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1,mx=(u.x+t.x)/2,my=(u.y+t.y)/2;x.beginPath();x.moveTo(mx-dy/n*8,my+dx/n*8);x.lineTo(mx+dy/n*8,my-dx/n*8);x.strokeStyle='#0f766e';x.lineWidth=2.5;x.stroke();});
     x.fillStyle='#64748b';x.font='16px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,495);
+    }
+    updatePlanar();
+    return updatePlanar;
   }
 
   /* Kanvas geometri 2D bebas: model scene tersimpan terpisah dari SVG renderer. */
@@ -1779,12 +1785,15 @@
   function updateGraph(node,g){
     if(!node||!g)return false;
     var next=normalize(g),error=validation(next);
-    if(error||next.jenis!=='bangun_ruang'||typeof node.__ngUpdateSolidGraph!=='function')return false;
+    if(error)return false;
+    var update=node.__ngUpdateGeometryGraph;
+    if(typeof update!=='function')return false;
     try{
+      if(update(next)===false)return false;
       node.setAttribute('data-ng-graph',encodeURIComponent(JSON.stringify(next)));
-      return node.__ngUpdateSolidGraph(next)!==false;
+      return true;
     }catch(error){
-      console.warn('Pembaruan geometri 3D gagal:',error&&error.message||'Gagal memperbarui model');
+      console.warn('Pembaruan visual geometri gagal:',error&&error.message||'Gagal memperbarui visual');
       return false;
     }
   }
@@ -3694,14 +3703,14 @@
   function drawGraph(node, g) {
     var title = g.judul ? '<div class="ng-visual-title">' + esc(g.judul) + '</div>' : '';
     node.classList.add('ng-visualisasi');
-    node.__ngUpdateSolidGraph=null;
+    node.__ngUpdateGeometryGraph=null;
     node.innerHTML = title + '<div class="ng-canvas-wrap"></div>';
     var box = node.querySelector('.ng-canvas-wrap');
     if (g.jenis === 'bangun_ruang') {
       var editorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
-      node.__ngUpdateSolidGraph=drawSolidGeometry(box,g,editorPreview,!!g.labControls);
+      node.__ngUpdateGeometryGraph=drawSolidGeometry(box,g,editorPreview,!!g.labControls);
     } else if (g.jenis === 'bangun_datar') {
-      drawPlanarGeometry(box,g);
+      node.__ngUpdateGeometryGraph=drawPlanarGeometry(box,g);
     } else if (g.jenis === 'geometry_scene') {
       drawGeometryScene(box,g,!!(editorRoot&&node.closest&&node.closest('#ng-preview')));
     } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
@@ -3710,6 +3719,13 @@
       try {
         box.innerHTML = plotSvg(g);
         if (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan') box.__ngInteractiveGraph = g;
+        if (g.jenis === 'koordinat') {
+          node.__ngUpdateGeometryGraph=function(nextGraph){
+            box.innerHTML=plotSvg(nextGraph);
+            typesetGraphMath(box);
+            return true;
+          };
+        }
       } catch (e) { box.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>'; }
     }
     typesetGraphMath(box);
