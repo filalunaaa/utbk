@@ -3722,7 +3722,6 @@
         if (g.jenis === 'koordinat') {
           node.__ngUpdateGeometryGraph=function(nextGraph){
             box.innerHTML=plotSvg(nextGraph);
-            typesetGraphMath(box);
             return true;
           };
         }
