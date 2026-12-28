@@ -1344,3 +1344,157 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     transition: none;
   }
 }
+
+/* Tampilan dan Aksesibilitas — keep app settings and reading settings in one clear hierarchy. */
+#pengaturan .set-panel[data-isi="tampilan"] {
+  max-width: 900px !important;
+}
+#pengaturan .set-appearance-intro {
+  max-width: 650px;
+  margin: -7px 0 20px;
+  color: var(--set-muted);
+  font: 400 13px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-panel[data-isi="tampilan"] .set-appearance-card {
+  display: block !important;
+  padding: 22px 24px !important;
+}
+#pengaturan .set-appearance-section-head {
+  margin: 0;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--set-line);
+}
+#pengaturan .set-appearance-section-head h3 {
+  margin: 0;
+  color: var(--set-ink);
+  font: 500 16px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-appearance-section-head p {
+  margin: 4px 0 0;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-appearance-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#pengaturan .set-appearance-row {
+  display: grid;
+  grid-template-columns: minmax(190px, .72fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 28px;
+  min-width: 0;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--set-line);
+}
+#pengaturan .set-appearance-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+#pengaturan .set-appearance-copy h4,
+#pengaturan .set-appearance-preview-copy h4 {
+  margin: 0;
+  color: var(--set-ink);
+  font: 500 14px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-appearance-copy p,
+#pengaturan .set-appearance-preview-copy p {
+  margin: 0;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-appearance-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  min-width: 0;
+}
+#pengaturan .set-appearance-control .chip {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+}
+#pengaturan .set-appearance-control .chip span {
+  min-height: 40px;
+  padding: 6px 2px 8px;
+}
+#pengaturan .set-appearance-note {
+  margin: 12px 0 0;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-appearance-reading {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-appearance-preview {
+  display: grid;
+  grid-template-columns: minmax(190px, .72fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 28px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-appearance-preview-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+#pengaturan .set-appearance-preview .set-pratinjau {
+  width: 100%;
+  max-width: var(--w-soal, 780px);
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  color: var(--set-ink);
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+@media (max-width: 640px) {
+  #pengaturan .set-panel[data-isi="tampilan"] .set-appearance-card {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-appearance-intro {
+    margin: -5px 0 16px;
+    font-size: 12px;
+  }
+  #pengaturan .set-appearance-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 15px 0;
+  }
+  #pengaturan .set-appearance-control {
+    gap: 4px 16px;
+  }
+  #pengaturan .set-appearance-note {
+    margin-top: 10px;
+  }
+  #pengaturan .set-appearance-reading {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  #pengaturan .set-appearance-preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  #pengaturan .set-appearance-preview .set-pratinjau {
+    max-width: 100%;
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pengaturan .set-appearance-control .chip span {
+    transition: none;
+  }
+}
