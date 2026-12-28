@@ -1815,3 +1815,161 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     max-width: none;
   }
 }
+
+/* About: app identity first, reference information in native disclosure rows. */
+#pengaturan .set-about-panel {
+  max-width: 840px !important;
+  display: block !important;
+}
+#pengaturan .set-panel[data-isi="tentang"] .set-about-identity {
+  padding: 24px !important;
+}
+#pengaturan .set-about-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+#pengaturan .set-about-brand .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  overflow: hidden;
+  border: 1px solid var(--set-line);
+  border-radius: 10px;
+  background: var(--set-surface);
+}
+#pengaturan .set-about-brand .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#pengaturan .set-about-brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+#pengaturan .set-about-name {
+  color: var(--set-ink);
+  font: 500 19px/1.25 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-about-tagline {
+  color: var(--set-muted);
+  font: 400 13px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-about-version {
+  margin-top: 3px;
+  color: var(--set-muted);
+  font: 400 12px/1.4 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#pengaturan .set-about-description {
+  max-width: 64ch;
+  margin: 20px 0 0 !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--set-line);
+  color: var(--set-muted);
+  font: 400 13px/1.65 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-panel[data-isi="tentang"] .set-about-info {
+  padding: 4px 24px !important;
+}
+#pengaturan .set-about-detail {
+  padding: 14px 0;
+}
+#pengaturan .set-about-detail summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  list-style: none;
+  color: var(--set-ink);
+  font: 500 14px/1.4 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#pengaturan .set-about-detail summary::-webkit-details-marker {
+  display: none;
+}
+#pengaturan .set-about-detail summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--set-muted);
+  font: 400 18px/1 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-about-detail[open] summary::after {
+  content: "−";
+}
+#pengaturan .set-about-detail summary:focus-visible {
+  outline: 2px solid var(--set-accent);
+  outline-offset: 4px;
+}
+#pengaturan .set-about-detail > p {
+  max-width: 72ch;
+  margin: 10px 0 2px;
+  color: var(--set-muted);
+  font: 400 12px/1.7 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-about-detail > .set-info {
+  margin: 12px 0 2px;
+  padding-left: 20px;
+}
+#pengaturan .set-about-detail > .set-info li {
+  margin-bottom: 9px;
+  padding-left: 2px;
+  color: var(--set-muted);
+  font: 400 12px/1.65 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-about-detail > .set-info li:last-child {
+  margin-bottom: 0;
+}
+#pengaturan .set-about-detail > .set-info b {
+  color: var(--set-ink);
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  #pengaturan .set-panel[data-isi="tentang"] .set-about-identity {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-about-brand {
+    gap: 12px;
+  }
+  #pengaturan .set-about-brand .brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  #pengaturan .set-about-name {
+    font-size: 18px;
+  }
+  #pengaturan .set-about-tagline {
+    font-size: 12px;
+  }
+  #pengaturan .set-about-description {
+    margin-top: 16px !important;
+    padding-top: 14px;
+  }
+  #pengaturan .set-panel[data-isi="tentang"] .set-about-info {
+    padding: 2px 16px !important;
+  }
+  #pengaturan .set-about-detail {
+    padding: 12px 0;
+  }
+  #pengaturan .set-about-detail summary {
+    min-height: 40px;
+  }
+  #pengaturan .set-about-detail > .set-info {
+    padding-left: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pengaturan .set-about-detail summary::after {
+    transition: none;
+  }
+}
