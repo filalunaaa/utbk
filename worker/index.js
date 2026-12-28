@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e5c4cd379a908d06aa354beb6670c2d5312f5811";
-const FRONTEND_BUILD = "geometry-all-tabs-inplace-20261228-01";
+const FRONTEND_COMMIT = "4a21ca5d68c565ed934ddd2984eda50dda295cb7";
+const FRONTEND_BUILD = "geometry-centered-all-tabs-20261228-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
