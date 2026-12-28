@@ -1278,8 +1278,8 @@
 <text x="230" y="228">−2</text><text x="270" y="228">−1</text><text x="350" y="228">1</text><text x="390" y="228">2</text><text x="430" y="228">3</text><text x="470" y="228">4</text><text x="510" y="228">5</text>
 <text x="294" y="174">1</text><text x="294" y="134">2</text><text x="294" y="94">3</text><text x="294" y="54">4</text><text x="294" y="254">−1</text><text x="294" y="294">−2</text>
 </g>
-<g stroke="#A8A298" stroke-dasharray="4 4" stroke-width="1.3">
-<path d="M430 130V210H310 M230 50V210H310"/>
+<g fill="none" stroke="#A8A298" stroke-dasharray="4 4" stroke-width="1.3">
+<path class="mt-kartesius-projection" fill="none" d="M430 130V210H310 M230 50V210H310"/>
 </g>
 <g fill="#141413">
 <circle cx="430" cy="130" r="4.5"/><circle cx="230" cy="50" r="4.5"/>
