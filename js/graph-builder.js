@@ -3275,6 +3275,8 @@
       if (inkTools) inkTools.sync();
     }
 
+    if(!isFunctionGraph)target.__ngRefreshCoordinateViewport=function(nextGraph){graph=nextGraph;renderPlot();};
+
     function updateControls() {
       var percentage = Math.round((initialSpanX / (view.x[1] - view.x[0])) * 100);
       percentage = Math.max(1, Math.min(999999, percentage));
@@ -3302,13 +3304,13 @@
       if (!p) {
         var rect = svg.getBoundingClientRect();
         p = {
-          x: (clientX - rect.left) * 680 / Math.max(1, rect.width),
-          y: (clientY - rect.top) * 390 / Math.max(1, rect.height)
+          x: (clientX - rect.left) * 760 / Math.max(1, rect.width),
+          y: (clientY - rect.top) * 560 / Math.max(1, rect.height)
         };
       }
       return {
-        x: Math.max(0, Math.min(1, (p.x - 58) / (680 - 58 - 22))),
-        y: Math.max(0, Math.min(1, (p.y - 22) / (390 - 22 - 48)))
+        x: Math.max(0, Math.min(1, (p.x - 64) / (760 - 64 - 26))),
+        y: Math.max(0, Math.min(1, (p.y - 26) / (560 - 26 - 54)))
       };
     }
 
@@ -3335,8 +3337,8 @@
       var svg = target.querySelector('.ng-plot');
       if (!svg) return;
       var rect = svg.getBoundingClientRect();
-      var plotPixelWidth = Math.max(1, rect.width * (600 / 680));
-      var plotPixelHeight = Math.max(1, rect.height * (320 / 390));
+      var plotPixelWidth = Math.max(1, rect.width * (670 / 760));
+      var plotPixelHeight = Math.max(1, rect.height * (480 / 560));
       var spanX = startView.x[1] - startView.x[0];
       var spanY = startView.y[1] - startView.y[0];
       var shiftX = -dx / plotPixelWidth * spanX;
@@ -3579,10 +3581,12 @@
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
-      // Lab Geometri menampilkan bidang gambar langsung pada area kerjanya.
-      // Hindari viewport pan/drag eksternal di sini; rotasi model 3D tetap
-      // ditangani oleh hit-test pada objek, bukan dengan menggeser seluruh kanvas.
-      if (area.closest && area.closest('.mt-geometry-lab')) return;
+      // Tab Koordinat memakai navigasi koordinat; bidang 2D dan model 3D
+      // memiliki gestur tersendiri agar kotak visual tidak pernah ikut bergeser.
+      if (area.closest && area.closest('.mt-geometry-lab')) {
+        if(area.__ngInteractiveGraph&&area.__ngInteractiveGraph.jenis==='koordinat')attachFunctionViewport(area);
+        return;
+      }
       if (area.__ngInteractiveGraph) attachFunctionViewport(area);
       else if (!area.querySelector('.ng-gagal')) attachZoom(area, 'graph');
     });
