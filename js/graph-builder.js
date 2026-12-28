@@ -10,6 +10,7 @@
   var editorMode = 'off';
   var nextSvgId = 0;
   var solidEditorViewMemory = null;
+  var solidLabViewMemory = null;
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -484,7 +485,7 @@
       panX:g.geserTampilanAwal&&g.geserTampilanAwal.x,panY:g.geserTampilanAwal&&g.geserTampilanAwal.y,
       netProgress:g.progresJaringAwal,faceOffsets:g.posisiBidangJaringAwal
     }:null;
-    var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:savedConfigView;
+    var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:(labControls&&solidLabViewMemory?solidLabViewMemory:savedConfigView);
     var validViewModes=['3d','front','back','right','left','top','bottom','all','net'];
     var displayMode=savedView&&validViewModes.indexOf(savedView.mode)>=0?savedView.mode:'3d';
     var netViewState={zoom:savedView&&Number.isFinite(savedView.zoom)?savedView.zoom:1,panX:savedView&&Number.isFinite(savedView.panX)?savedView.panX:0,panY:savedView&&Number.isFinite(savedView.panY)?savedView.panY:0,
@@ -1053,7 +1054,7 @@
       quaternionFromAxisAngle([0,0,1],.68)
     ));
     var rotation=savedView&&Array.isArray(savedView.rotation)&&savedView.rotation.length===4?normalizeQuaternion(savedView.rotation):initialRotation.slice();
-    function persistEditorViewState(){if(!editorPreview)return;solidEditorViewMemory={mode:displayMode,rotation:rotation.slice(),zoom:netViewState.zoom,panX:netViewState.panX,panY:netViewState.panY,selectedFace:netViewState.selectedFace,selectedSourceFace:netViewState.selectedSourceFace,selectedSourceEdge:netViewState.selectedSourceEdge,faceOffsets:clone(netViewState.faceOffsets),netProgress:netProgress};}
+    function persistEditorViewState(){if(!controlsEnabled)return;var view={mode:displayMode,rotation:rotation.slice(),zoom:netViewState.zoom,panX:netViewState.panX,panY:netViewState.panY,selectedFace:netViewState.selectedFace,selectedSourceFace:netViewState.selectedSourceFace,selectedSourceEdge:netViewState.selectedSourceEdge,faceOffsets:clone(netViewState.faceOffsets),netProgress:netProgress};if(editorPreview)solidEditorViewMemory=view;else solidLabViewMemory=view;}
     function rotateByAxis(axis,angle){
       rotation=normalizeQuaternion(quaternionMultiply(quaternionFromAxisAngle(axis,angle),rotation));
     }
@@ -1626,8 +1627,8 @@
         if(!completed.moved){
           if(editorPreview&&completed.sourceEdgeIndex>=0)selectEditorComponent('edge',completed.sourceEdgeIndex);
           else if(editorPreview&&completed.sourceFaceIndex>=0)selectEditorComponent('face',completed.sourceFaceIndex);
-          else if(editorPreview)persistEditorViewState();
-        }else if(editorPreview)persistEditorViewState();
+          else if(controlsEnabled)persistEditorViewState();
+        }else if(controlsEnabled)persistEditorViewState();
       }
     }
     canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
