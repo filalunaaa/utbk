@@ -1999,7 +1999,7 @@
       return {graph:g,metrics:metric('Keliling',fmt(perimeter)+' cm')+metric('Luas',fmt(area)+' cm²'),note:description};
     }
     function solidResult(){
-      var g={versi:1,jenis:'bangun_ruang',judul:'Bangun ruang · ukuran dalam cm',labControls:true,tinggiKanvas:420,labelUkuran:true};
+      var g={versi:1,jenis:'bangun_ruang',judul:'Bangun ruang · ukuran dalam cm',labControls:true,tinggiKanvas:480,labelUkuran:true};
       var volume=0,surface=0,description='';
       if(state.solid==='kubus'){
         var a=state.edge;g.bentuk='kubus';g.sisi=a;
