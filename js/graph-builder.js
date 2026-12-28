@@ -459,10 +459,11 @@
     if(b==='bola')d.push('r = '+g.jariJari);
     return (labels[b]||'Bangun ruang')+(g.labelUkuran!==false?' · '+d.join(' · '):'');
   }
-  function drawSolidGeometry(box,g,editorPreview){
+  function drawSolidGeometry(box,g,editorPreview,labControls){
     box.style.height='auto';
+    var controlsEnabled=!!(editorPreview||labControls);
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
-    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!editorPreview;
+    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!controlsEnabled;
     var help=document.createElement('span');help.className='ng-solid-help';
     help.textContent='Sentuh bangun ruang untuk memutar. Geser area kosong di sekelilingnya untuk menggeser tampilan.';
     var resetButton=document.createElement('button');resetButton.type='button';
@@ -471,7 +472,7 @@
     toolbar.appendChild(help);toolbar.appendChild(resetButton);
     if(box.parentNode)box.parentNode.insertBefore(toolbar,box);
     var wrap=document.createElement('div');wrap.className='ng-solid-wrap';
-    var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=editorPreview?0:-1;canvas.style.cursor=editorPreview?'grab':'default';
+    var canvas=document.createElement('canvas');canvas.className='ng-solid-canvas';canvas.tabIndex=controlsEnabled?0:-1;canvas.style.cursor=controlsEnabled?'grab':'default';
     var requestedCanvasHeight=Number(g.tinggiKanvas);
     if(Number.isFinite(requestedCanvasHeight)&&requestedCanvasHeight>=280&&requestedCanvasHeight<=520)canvas.style.height=requestedCanvasHeight+'px';
     var caption=document.createElement('div');caption.className='ng-solid-caption';caption.textContent=solidCaption(g);
@@ -543,7 +544,7 @@
     netControls.hidden=displayMode!=='net';
     if(displayMode==='net')help.textContent='Jaring-jaring 3D: geser untuk rotasi bebas semua sumbu · Alt + geser untuk menggeser · Shift + geser bidang untuk memisahkan · scroll untuk zoom.';
     else if(displayMode!=='3d')help.textContent='Klik bidang/rusuk untuk memilihnya · geser untuk menggeser proyeksi · scroll untuk zoom.';
-    canvas.setAttribute('data-view',displayMode);canvas.style.cursor=editorPreview?'grab':'default';
+    canvas.setAttribute('data-view',displayMode);canvas.style.cursor=controlsEnabled?'grab':'default';
     if(editorPreview)help.textContent+=' Mode yang aktif saat disimpan akan menjadi tampilan awal siswa.';
     function stopNetAnimation(){
       if(netAnimationFrame){window.cancelAnimationFrame(netAnimationFrame);netAnimationFrame=0;}
@@ -1639,7 +1640,7 @@
     },{passive:false});
     canvas.addEventListener('dblclick',function(){if(editorPreview&&displayMode==='3d')resetRotation();});
     canvas.addEventListener('keydown',function(e){
-      if(!editorPreview||displayMode!=='3d')return;
+      if(!controlsEnabled||displayMode!=='3d')return;
       var step=.12,changed=true;
       if(e.key==='ArrowLeft')rotateByAxis([0,1,0],step);
       else if(e.key==='ArrowRight')rotateByAxis([0,1,0],-step);
@@ -3655,7 +3656,8 @@
     node.innerHTML = title + '<div class="ng-canvas-wrap"></div>';
     var box = node.querySelector('.ng-canvas-wrap');
     if (g.jenis === 'bangun_ruang') {
-      drawSolidGeometry(box, g, !!(editorRoot&&node.closest&&node.closest('#ng-preview')));
+      var editorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
+      drawSolidGeometry(box,g,editorPreview,!!g.labControls);
     } else if (g.jenis === 'bangun_datar') {
       drawPlanarGeometry(box,g);
     } else if (g.jenis === 'geometry_scene') {
