@@ -874,12 +874,16 @@
         framePoints=worldPoints.slice();
       }
       if(!framePoints.length)framePoints=worldPoints.slice();
-      var center=[0,0,0];
+      var minFrame=[Infinity,Infinity,Infinity],maxFrame=[-Infinity,-Infinity,-Infinity];
       framePoints.forEach(function(point){
-        center[0]+=point[0]/framePoints.length;
-        center[1]+=point[1]/framePoints.length;
-        center[2]+=point[2]/framePoints.length;
+        for(var axis=0;axis<3;axis++){
+          minFrame[axis]=Math.min(minFrame[axis],point[axis]);
+          maxFrame[axis]=Math.max(maxFrame[axis],point[axis]);
+        }
       });
+      // Pusat jaring-jaring dihitung dari batas terluar seluruh bidang,
+      // bukan rata-rata vertex yang bias karena setiap bidang punya jumlah titik berbeda.
+      var center=minFrame.map(function(value,axis){return(value+maxFrame[axis])/2;});
       var radius=0;
       framePoints.forEach(function(point){
         radius=Math.max(radius,Math.hypot(point[0]-center[0],point[1]-center[1],point[2]-center[2]));
@@ -1096,11 +1100,16 @@
     function updateModelBounds(){
       modelCenter=[0,0,0];modelRadius=0;
       if(geo.vertices.length){
+        var minBounds=[Infinity,Infinity,Infinity],maxBounds=[-Infinity,-Infinity,-Infinity];
         geo.vertices.forEach(function(v){
-          modelCenter[0]+=v[0]/geo.vertices.length;
-          modelCenter[1]+=v[1]/geo.vertices.length;
-          modelCenter[2]+=v[2]/geo.vertices.length;
+          for(var axis=0;axis<3;axis++){
+            minBounds[axis]=Math.min(minBounds[axis],Number(v[axis]));
+            maxBounds[axis]=Math.max(maxBounds[axis],Number(v[axis]));
+          }
         });
+        // Pusat rentang ruang (bounding-box center) tetap berada di tengah
+        // meskipun tinggi bangun tidak simetris terhadap bidang alas.
+        modelCenter=minBounds.map(function(value,axis){return(value+maxBounds[axis])/2;});
         geo.vertices.forEach(function(v){
           var dx=v[0]-modelCenter[0],dy=v[1]-modelCenter[1],dz=v[2]-modelCenter[2];
           modelRadius=Math.max(modelRadius,Math.sqrt(dx*dx+dy*dy+dz*dz));
@@ -1169,7 +1178,7 @@
       }
       var rotated=geo.vertices.map(rotatePoint);
       var scale=Math.min((w-88)/(2*modelRadius),(h-82)/(2*modelRadius))*.9*netViewState.zoom;
-      var cx=w/2,baseY=h/2+8;
+      var cx=w/2,baseY=h/2;
       function projectLocal(v){
         var p=rotatePoint(v);
         return{x:cx+p.x*scale,y:baseY-p.y*scale,z:p.z};
@@ -1691,15 +1700,29 @@
     function updatePlanar(nextGraph){
       if(nextGraph)g=nextGraph;
       x.clearRect(0,0,c.width,c.height);
-      var cx=450,cy=250,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
+      var cx=c.width/2,cy=c.height/2,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
     function poly(v){p=v;for(var i=0;i<v.length;i++)e.push([i,(i+1)%v.length]);}function cm(v){return Number(v).toLocaleString('id-ID')+' cm';}
     if(b==='persegi'){var a=Number(g.sisi)*S/2;poly([[-a,-a],[a,-a],[a,a],[-a,a]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)],[2,cm(g.sisi)],[3,cm(g.sisi)]];m=[0,1,2,3];}
     else if(b==='persegi_panjang'){var w=Number(g.panjang)*S/2,h=Number(g.lebar)*S/2;poly([[-w,-h],[w,-h],[w,h],[-w,h]]);d=[[0,cm(g.panjang)],[1,cm(g.lebar)],[2,cm(g.panjang)],[3,cm(g.lebar)]];m=[0,2];}
     else if(b.indexOf('segitiga_')===0){var base=Number(b==='segitiga_sama_sisi'?g.sisi:g.alas)*S,ht=(b==='segitiga_sama_sisi'?Math.sqrt(3)*base/2:Number(g.tinggi)*S);poly([[-base/2,-ht/2],[base/2,-ht/2],[-base/2,ht/2]]);d=[[0,cm(b==='segitiga_sama_sisi'?g.sisi:g.alas)]];e[2]=[2,0];}
     else if(b==='jajar_genjang'||b==='trapesium'){var base=Number(g.alas)*S,ht=Number(g.tinggi)*S,top=b==='trapesium'?base*.58:base,off=base*.18;poly([[-base/2,-ht/2],[base/2,-ht/2],[top/2+off,ht/2],[-top/2+off,ht/2]]);d=[[0,cm(g.alas)],[2,cm(g.sisi||g.alas)]];m=[0,2];e[3]=[3,0];}
     else if(b==='belah_ketupat'||b==='layang_layang'){var diag=Number(g.diagonal)*S/2,side=Number(g.sisi)*S/2;poly([[0,-diag],[side,0],[0,diag],[-side,0]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)]];if(b==='belah_ketupat')m=[0,1,2,3];}
-    else {var r=Number(g.jariJari)*S;if(b==='lingkaran'||b==='setengah_lingkaran'){x.beginPath();if(b==='lingkaran'){x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}else{x.arc(cx,cy,r,Math.PI,0);x.lineTo(cx-r,cy);x.closePath();x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}x.setLineDash([8,7]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();x.setLineDash([]);if(g.labelUkuran!==false){x.fillStyle='#172b4d';x.font='bold 20px Arial';x.fillText('r = '+cm(g.jariJari),cx+10,cy-12);}return;}poly([[-r,0],[r,0],[0,-r]]);d=[[0,'r = '+cm(g.jariJari)]];}
-    var q=p.map(function(v){return{x:cx+v[0],y:cy-v[1]};});x.fillStyle='rgba(37,99,235,.08)';x.beginPath();x.moveTo(q[0].x,q[0].y);q.slice(1).forEach(function(v){x.lineTo(v.x,v.y);});x.closePath();x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;e.forEach(function(v){x.beginPath();x.moveTo(q[v[0]].x,q[v[0]].y);x.lineTo(q[v[1]].x,q[v[1]].y);x.stroke();});
+    else {var r=Number(g.jariJari)*S;if(b==='lingkaran'||b==='setengah_lingkaran'){
+      var circleFit=Math.min(1,(c.width-160)/(2*r),(c.height-160)/(2*r));r*=Math.max(.1,circleFit);
+      x.beginPath();if(b==='lingkaran'){x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}else{x.arc(cx,cy,r,Math.PI,0);x.lineTo(cx-r,cy);x.closePath();x.fillStyle='rgba(37,99,235,.08)';x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;x.stroke();}x.setLineDash([8,7]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();x.setLineDash([]);if(g.labelUkuran!==false){x.fillStyle='#172b4d';x.font='bold 20px Arial';x.fillText('r = '+cm(g.jariJari),cx+10,cy-12);}return;}poly([[-r,0],[r,0],[0,-r]]);d=[[0,'r = '+cm(g.jariJari)]];}
+    // Pusatkan bangun pada centroid poligonnya, bukan hanya pada koordinat
+    // awal canvas; ini juga menyeimbangkan segitiga siku-siku dan trapesium.
+    var twiceArea=0,centroidX=0,centroidY=0,minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    for(var pi=0;pi<p.length;pi++){
+      var current=p[pi],next=p[(pi+1)%p.length],cross=current[0]*next[1]-next[0]*current[1];
+      twiceArea+=cross;centroidX+=(current[0]+next[0])*cross;centroidY+=(current[1]+next[1])*cross;
+      minX=Math.min(minX,current[0]);maxX=Math.max(maxX,current[0]);minY=Math.min(minY,current[1]);maxY=Math.max(maxY,current[1]);
+    }
+    if(Math.abs(twiceArea)>1e-8){centroidX/=3*twiceArea;centroidY/=3*twiceArea;}
+    else{centroidX=(minX+maxX)/2;centroidY=(minY+maxY)/2;}
+    var spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
+    var fitScale=Math.max(.1,Math.min(1,(c.width-160)/spanX,(c.height-160)/spanY));
+    var q=p.map(function(v){return{x:cx+(v[0]-centroidX)*fitScale,y:cy-(v[1]-centroidY)*fitScale};});x.fillStyle='rgba(37,99,235,.08)';x.beginPath();x.moveTo(q[0].x,q[0].y);q.slice(1).forEach(function(v){x.lineTo(v.x,v.y);});x.closePath();x.fill();x.strokeStyle='#2456a6';x.lineWidth=3;e.forEach(function(v){x.beginPath();x.moveTo(q[v[0]].x,q[v[0]].y);x.lineTo(q[v[1]].x,q[v[1]].y);x.stroke();});
     x.setLineDash([9,7]);x.strokeStyle='#64748b';x.lineWidth=2;if(p.length===4){x.beginPath();x.moveTo(q[0].x,q[0].y);x.lineTo(q[2].x,q[2].y);x.stroke();}x.setLineDash([]);
     if(g.labelTitik2D!==false){
       var planarNames=Array.isArray(g.namaTitik2D)?g.namaTitik2D:[];
