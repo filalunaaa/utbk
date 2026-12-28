@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "3dad48698ec7ff411df408ac260f3c29d6892e8c";
-const FRONTEND_BUILD = "geometry-zoom-integrated-20261228-10";
+const FRONTEND_COMMIT = "b61ed6459bbd61d7851e133b3d6b7f317134749b";
+const FRONTEND_BUILD = "geometry-zoom-integrated-20261228-11";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
@@ -345,8 +345,8 @@ export default {
     if (url.pathname === "/" && request.method === "GET") {
       let page = null;
       try {
-        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/" + FRONTEND_COMMIT + "/index.html", {
-          headers: { "Accept": "text/html", "User-Agent": "Nalarine-Static-Assets/1.0" },
+        const remote = await fetch("https://raw.githubusercontent.com/filalunaaa/utbk/" + FRONTEND_COMMIT + "/index.html?build=" + encodeURIComponent(FRONTEND_BUILD), {
+          headers: { "Accept": "text/html", "User-Agent": "Nalarine-Static-Assets/1.0", "Cache-Control": "no-cache, no-store", "Pragma": "no-cache" },
           signal: AbortSignal.timeout(12000)
         });
         if (remote.ok) page = remote;
@@ -355,8 +355,8 @@ export default {
       }
       if (!page) {
         try {
-          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@" + FRONTEND_COMMIT + "/index.html", {
-            headers: { "Accept": "text/html" },
+          const remote = await fetch("https://cdn.jsdelivr.net/gh/filalunaaa/utbk@" + FRONTEND_COMMIT + "/index.html?build=" + encodeURIComponent(FRONTEND_BUILD), {
+            headers: { "Accept": "text/html", "Cache-Control": "no-cache, no-store", "Pragma": "no-cache" },
             signal: AbortSignal.timeout(12000)
           });
           if (remote.ok) page = remote;
