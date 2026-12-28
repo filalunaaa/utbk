@@ -1177,7 +1177,7 @@
         return{x:qv[1],y:qv[2],z:qv[3]};
       }
       var rotated=geo.vertices.map(rotatePoint);
-      var scale=Math.min((w-88)/(2*modelRadius),(h-82)/(2*modelRadius))*.9*netViewState.zoom;
+      var scale=Math.min((w-64)/(2*modelRadius),(h-64)/(2*modelRadius))*.97*netViewState.zoom;
       var cx=w/2,baseY=h/2;
       function projectLocal(v){
         var p=rotatePoint(v);
