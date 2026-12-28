@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "2b8bd7d8cca3f4926839cbf3bdfaf6c83b27a78f";
-const FRONTEND_BUILD = "geometry-lab-bank-renderer-20261228-01";
+const FRONTEND_COMMIT = "fcb9aa3cb8d7cb72a3731b7f6a73f5d7f66de5f5";
+const FRONTEND_BUILD = "geometry-slider-inplace-20261228-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
