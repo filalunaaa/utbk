@@ -1711,18 +1711,20 @@
   }
 
   function drawPlanarGeometry(box,g){
-    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=1000;c.height=680;c.style.cssText='display:block;width:100%;height:auto;max-height:none;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:none;cursor:grab';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
-    var view={zoom:1,panX:0,panY:0},pointers=Object.create(null),gesture=null;
-    var toolbar=document.createElement('div');toolbar.className='ng-planar-toolbar ng-zoom-toolbar';toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Kontrol bidang geometri');
-    function control(label,aria){var button=document.createElement('button');button.type='button';button.className='ng-zoom-button';button.textContent=label;button.setAttribute('aria-label',aria);return button;}
-    var minus=control('−','Perkecil bidang geometri'),level=document.createElement('span');level.className='ng-zoom-level';level.setAttribute('aria-live','polite');
-    var plus=control('+','Perbesar bidang geometri'),reset=control('Reset','Kembalikan bidang ke posisi awal');
-    toolbar.appendChild(minus);toolbar.appendChild(level);toolbar.appendChild(plus);toolbar.appendChild(reset);box.insertBefore(toolbar,c);
+    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=1000;c.height=680;c.tabIndex=0;c.style.cssText='display:block;width:100%;height:auto;max-height:none;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:pan-y;cursor:default';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
+    var view={zoom:1};
+    box.style.position='relative';
+    var toolbar=document.createElement('div');toolbar.className='ng-planar-toolbar';toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Kontrol zoom bidang geometri');
+    var group=document.createElement('div');group.className='ng-planar-zoom-group';
+    function control(label,aria,extraClass){var button=document.createElement('button');button.type='button';button.className='ng-planar-zoom-button'+(extraClass?' '+extraClass:'');button.textContent=label;button.setAttribute('aria-label',aria);button.title=aria;return button;}
+    var minus=control('−','Perkecil bidang geometri'),level=document.createElement('span');level.className='ng-planar-zoom-level';level.setAttribute('aria-live','polite');level.setAttribute('aria-atomic','true');
+    var plus=control('+','Perbesar bidang geometri'),reset=control('Reset','Kembalikan ukuran awal','ng-planar-zoom-reset');
+    group.appendChild(minus);group.appendChild(level);group.appendChild(plus);group.appendChild(reset);toolbar.appendChild(group);box.insertBefore(toolbar,c);
     function updatePlanar(nextGraph){
       if(nextGraph)g=nextGraph;
       x.clearRect(0,0,c.width,c.height);
       var cx=c.width/2,cy=c.height/2,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
-      x.save();x.translate(view.panX,view.panY);x.translate(cx,cy);x.scale(view.zoom,view.zoom);x.translate(-cx,-cy);
+      x.save();x.translate(cx,cy);x.scale(view.zoom,view.zoom);x.translate(-cx,-cy);
       var rawGridUnit=40/(S*view.zoom),gridPower=Math.pow(10,Math.floor(Math.log10(rawGridUnit))),gridRatio=rawGridUnit/gridPower;
       var gridUnit=(gridRatio<=1?1:gridRatio<=2?2:gridRatio<=5?5:10)*gridPower,gridStep=S*gridUnit;
       x.save();x.lineWidth=1/view.zoom;x.strokeStyle='#e8edf4';
@@ -1770,15 +1772,13 @@
     if(g.labelUkuran!==false)d.forEach(function(v){var z=e[v[0]],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1;x.font='bold 21px Arial';x.fillStyle='#172b4d';x.textAlign='center';x.fillText(v[1],(u.x+t.x)/2-dy/n*22,(u.y+t.y)/2+dx/n*22);});
     if(g.tandaKongruen!==false)m.forEach(function(i){var z=e[i],u=q[z[0]],t=q[z[1]],dx=t.x-u.x,dy=t.y-u.y,n=Math.hypot(dx,dy)||1,mx=(u.x+t.x)/2,my=(u.y+t.y)/2;x.beginPath();x.moveTo(mx-dy/n*8,my+dx/n*8);x.lineTo(mx+dy/n*8,my-dx/n*8);x.strokeStyle='#0f766e';x.lineWidth=2.5;x.stroke();});
     x.fillStyle='#64748b';x.font='18px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,c.height-25);
-      x.restore();level.textContent=Math.round(view.zoom*100).toLocaleString('id-ID')+'%';
+      x.restore();updatePlanarZoomControls();
     }
-    function setPlanarZoom(factor,anchorX,anchorY){var old=view.zoom,next=Math.max(.35,Math.min(5,old*factor));if(Math.abs(next-old)<1e-4)return;var ax=anchorX==null?c.width/2:anchorX,ay=anchorY==null?c.height/2:anchorY;view.panX=ax-(ax-view.panX)*next/old;view.panY=ay-(ay-view.panY)*next/old;view.zoom=next;updatePlanar();}
-    minus.addEventListener('click',function(){setPlanarZoom(1/1.25);});plus.addEventListener('click',function(){setPlanarZoom(1.25);});reset.addEventListener('click',function(){view={zoom:1,panX:0,panY:0};updatePlanar();});
-    c.addEventListener('wheel',function(event){event.preventDefault();var rect=c.getBoundingClientRect(),scaleX=c.width/Math.max(1,rect.width),scaleY=c.height/Math.max(1,rect.height);setPlanarZoom(Math.exp(-event.deltaY*.0015),(event.clientX-rect.left)*scaleX,(event.clientY-rect.top)*scaleY);},{passive:false});
-    c.addEventListener('pointerdown',function(event){if(event.pointerType==='mouse'&&event.button!==0)return;pointers[event.pointerId]={x:event.clientX,y:event.clientY};var ids=Object.keys(pointers);if(ids.length>=2){var a=pointers[ids[0]],b=pointers[ids[1]];gesture={mode:'pinch',distance:Math.hypot(a.x-b.x,a.y-b.y),zoom:view.zoom,panX:view.panX,panY:view.panY,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};}else{gesture={mode:'pan',x:event.clientX,y:event.clientY,panX:view.panX,panY:view.panY};}c.style.cursor='grabbing';try{c.setPointerCapture(event.pointerId);}catch(e){}event.preventDefault();});
-    c.addEventListener('pointermove',function(event){if(!Object.prototype.hasOwnProperty.call(pointers,event.pointerId))return;pointers[event.pointerId]={x:event.clientX,y:event.clientY};var ids=Object.keys(pointers);if(ids.length>=2&&gesture&&gesture.mode==='pinch'){var a=pointers[ids[0]],b=pointers[ids[1]],distance=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),rect=c.getBoundingClientRect(),sx=c.width/Math.max(1,rect.width),sy=c.height/Math.max(1,rect.height),midX=(a.x+b.x)/2,midY=(a.y+b.y)/2;var nextZoom=Math.max(.35,Math.min(5,gesture.zoom*distance/Math.max(1,gesture.distance))),initialMidX=(gesture.midX-rect.left)*sx,initialMidY=(gesture.midY-rect.top)*sy,currentMidX=(midX-rect.left)*sx,currentMidY=(midY-rect.top)*sy;view.zoom=nextZoom;view.panX=currentMidX-(initialMidX-gesture.panX)*nextZoom/gesture.zoom;view.panY=currentMidY-(initialMidY-gesture.panY)*nextZoom/gesture.zoom;updatePlanar();}else if(gesture&&gesture.mode==='pan'){var rect2=c.getBoundingClientRect();view.panX=gesture.panX+(event.clientX-gesture.x)*c.width/Math.max(1,rect2.width);view.panY=gesture.panY+(event.clientY-gesture.y)*c.height/Math.max(1,rect2.height);updatePlanar();}event.preventDefault();});
-    function endPlanarPointer(event){delete pointers[event.pointerId];if(!Object.keys(pointers).length){gesture=null;c.style.cursor='grab';}else{var ids=Object.keys(pointers),p=pointers[ids[0]];gesture={mode:'pan',x:p.x,y:p.y,panX:view.panX,panY:view.panY};}}
-    c.addEventListener('pointerup',endPlanarPointer);c.addEventListener('pointercancel',endPlanarPointer);c.addEventListener('lostpointercapture',endPlanarPointer);
+    function updatePlanarZoomControls(){level.textContent=Math.round(view.zoom*100).toLocaleString('id-ID')+'%';minus.disabled=view.zoom<=.351;plus.disabled=view.zoom>=4.999;reset.disabled=Math.abs(view.zoom-1)<.001;}
+    function setPlanarZoom(factor){var next=Math.max(.35,Math.min(5,view.zoom*factor));if(Math.abs(next-view.zoom)<1e-4)return;view.zoom=next;updatePlanar();}
+    minus.addEventListener('click',function(){setPlanarZoom(1/1.25);});plus.addEventListener('click',function(){setPlanarZoom(1.25);});reset.addEventListener('click',function(){view.zoom=1;updatePlanar();});
+    c.addEventListener('wheel',function(event){event.preventDefault();var delta=event.deltaY;if(event.deltaMode===1)delta*=16;else if(event.deltaMode===2)delta*=c.clientHeight||300;setPlanarZoom(Math.exp(-delta*.0015));},{passive:false});
+    c.addEventListener('keydown',function(event){if(event.key==='+'||event.key==='='){event.preventDefault();setPlanarZoom(1.25);}else if(event.key==='-'){event.preventDefault();setPlanarZoom(1/1.25);}else if(event.key==='0'){event.preventDefault();view.zoom=1;updatePlanar();}});
     updatePlanar();
     return updatePlanar;
   }
