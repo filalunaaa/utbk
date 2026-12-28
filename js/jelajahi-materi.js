@@ -1263,6 +1263,7 @@
 <p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,3)$ berada dua satuan ke kiri dan tiga satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
 <figure style="margin:20px 0 22px">
 <svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan titik A pada 3,2 dan B pada minus 2,4" style="display:block;width:100%;height:auto">
+<rect x="0" y="0" width="620" height="330" fill="#FFFFFF"/>
 <g stroke="#E5E1D8" stroke-width="1">
 <path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
 <path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550 M70 290H550"/>
