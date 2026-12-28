@@ -1918,6 +1918,7 @@
     var controlsNode=root.querySelector('[data-mg-controls]');
     var note=root.querySelector('[data-mg-note]');
     var title=root.querySelector('[data-mg-title]');
+    var currentGraphNode=null;
     function fmt(value){
       var n=Number(value);
       if(!Number.isFinite(n))return '—';
@@ -2030,8 +2031,16 @@
       ]};
       return {graph:graph,metrics:metric('Jarak AB',fmt(distance)+' satuan')+metric('Titik tengah','('+fmt(mx)+'; '+fmt(my)+')')+metric('Perubahan koordinat','Δx = '+fmt(dx)+', Δy = '+fmt(dy)),note:'Jarak dihitung dari selisih koordinat X dan Y dengan Teorema Pythagoras.'};
     }
-    function renderBoard(){
+    function renderBoard(updateExisting){
       var result=state.tab==='plane'?planeResult():state.tab==='solid'?solidResult():coordinateResult();
+      if(updateExisting&&state.tab==='solid'&&currentGraphNode&&document.documentElement.contains(currentGraphNode)&&
+        window.NalarineGraph&&typeof window.NalarineGraph.updateGraph==='function'&&
+        window.NalarineGraph.updateGraph(currentGraphNode,result.graph)){
+        var metricsNode=board.querySelector('.mg-metrics');
+        if(metricsNode)metricsNode.innerHTML=result.metrics;
+        note.textContent=result.note;
+        return;
+      }
       var graph='';
       if(window.NalarineGraph&&typeof window.NalarineGraph.graphHTML==='function'){
         graph=window.NalarineGraph.graphHTML(result.graph);
@@ -2039,6 +2048,7 @@
         graph='<div class="mg-engine-error">Mesin visual Bank Soal belum tersedia. Muat ulang halaman untuk mencoba kembali.</div>';
       }
       board.innerHTML=graph+'<div class="mg-metrics">'+result.metrics+'</div>';
+      currentGraphNode=board.querySelector('[data-ng-graph]');
       if(window.NalarineGraph&&typeof window.NalarineGraph.renderAll==='function')window.NalarineGraph.renderAll(board);
       note.textContent=result.note;
     }
@@ -2070,7 +2080,7 @@
       var input=event.target.closest('[data-mg-param]');
       if(!input||!root.contains(input))return;
       state[input.dataset.mgParam]=Number(input.value);
-      renderBoard();updateValues();
+      renderBoard(state.tab==='solid');updateValues();
     });
     root.addEventListener('change',function(event){
       var select=event.target.closest('[data-mg-select]');
