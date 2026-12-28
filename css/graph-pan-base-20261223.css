@@ -21,3 +21,8 @@
   max-width: none !important;
   margin: 0 !important;
 }
+
+/* Coordinate graph gestures belong to the plotted plane, not the page scroll. */
+.ng-zoomable-graph .ng-zoom-viewport {
+  touch-action: none;
+}
