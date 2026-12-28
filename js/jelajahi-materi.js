@@ -1260,10 +1260,12 @@
 
 <h4>Koordinat Kartesius</h4>
 <p>Bidang koordinat Kartesius digunakan untuk menunjukkan letak titik dengan dua bilangan. Garis mendatar disebut sumbu-$x$, sedangkan garis tegak disebut sumbu-$y$. Keduanya bertemu pada titik asal, yaitu $(0,0)$. Nilai pertama pada pasangan berurutan $(x,y)$ menunjukkan posisi mendatar, sedangkan nilai kedua menunjukkan posisi tegak.</p>
-<p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,3)$ berada dua satuan ke kiri dan tiga satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
+<p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,4)$ berada dua satuan ke kiri dan empat satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
 <figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan titik A pada 3,2 dan B pada minus 2,4" style="display:block;width:100%;height:auto">
+<svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan dua segitiga siku-siku dari titik asal menuju A (3,2) dan B (-2,4)" style="display:block;width:100%;height:auto">
 <rect x="0" y="0" width="620" height="330" fill="#FFFFFF"/>
+<polygon points="310,210 430,210 430,130" style="fill:#E8F0FA !important;fill-opacity:1 !important;stroke:#6D8FB9 !important;stroke-width:1.5 !important;stroke-linejoin:round !important;"/>
+<polygon points="310,210 230,210 230,50" style="fill:#E6EFE9 !important;fill-opacity:1 !important;stroke:#6F967D !important;stroke-width:1.5 !important;stroke-linejoin:round !important;"/>
 <g stroke="#E5E1D8" stroke-width="1">
 <path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
 <path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550 M70 290H550"/>
@@ -1288,7 +1290,7 @@
 <text x="322" y="225" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
 </g>
 </svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Koordinat dibaca mendatar lebih dulu, kemudian tegak. Titik A berada di kanan dan di atas titik asal.</figcaption>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Bidang biru muda menunjukkan segitiga siku-siku dari titik asal ke A (3,2), sedangkan bidang hijau muda menunjukkan segitiga dari titik asal ke B (−2,4). Garis kisi tetap terlihat agar proyeksi mendatar dan tegaknya mudah dibaca.</figcaption>
 </figure>
 <p>Bidang koordinat terbagi menjadi empat kuadran. Kuadran I berada di kanan atas dan memiliki $x$ serta $y$ positif. Kuadran II berada di kiri atas, sehingga $x$ negatif dan $y$ positif. Kuadran III berada di kiri bawah dan kedua koordinat negatif. Kuadran IV berada di kanan bawah, dengan $x$ positif dan $y$ negatif. Titik yang berada tepat pada sumbu tidak termasuk kuadran.</p>
 <p>Koordinat sering dipakai untuk membaca denah dan grafik. Namun, posisi titik tidak selalu menunjukkan ukuran sebenarnya jika skala gambar tidak diberikan. Pada bidang koordinat matematika, jarak satu satuan pada sumbu-$x$ dan sumbu-$y$ biasanya dianggap sama, kecuali soal menyatakan pengaturan lain.</p>
