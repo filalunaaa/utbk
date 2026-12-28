@@ -297,3 +297,23 @@
   }
   #materi .mt-lesson-content .mt-triangle-copy { font-size: 14px; }
 }
+
+
+/* Bidang segitiga pada grafik Kartesius: kunci warna isi agar tidak jatuh
+   ke fill hitam bawaan SVG, termasuk saat tema aplikasi gelap. */
+#materi .mt-lesson-content svg .mt-kartesius-triangle {
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+  stroke-width: 1.8px !important;
+  stroke-linejoin: round !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+#materi .mt-lesson-content svg .mt-kartesius-triangle-a {
+  fill: #DCEBFA !important;
+  stroke: #587EA9 !important;
+}
+#materi .mt-lesson-content svg .mt-kartesius-triangle-b {
+  fill: #DDECE3 !important;
+  stroke: #5C866C !important;
+}
