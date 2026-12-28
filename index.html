@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://id.nalarine.workers.dev/og-image.png?v=3">
 <link rel="icon" type="image/png" href="/favicon.png?v=20261215-modern-03">
 <meta name="theme-color" content="#0A2C6E">
-<meta name="pytago-build" content="appearance-accessibility-redesign-20261228-01">
+<meta name="pytago-build" content="privacy-settings-redesign-20261228-01">
 <script>
 // Welcome page: tampil untuk pengunjung baru atau saat reload di tengah onboarding yang belum selesai.
 (function(){try{
@@ -139,7 +139,7 @@ window.MathJax = {
 <link rel="stylesheet" href="/css/statistik-warmstone-20261221.css?v=mathjax-native-chtml-subtree-20261223-15">
 <link rel="stylesheet" href="/css/statistik-chart-beranda-20261223.css?v=fredoka-interface-numerals-20261223-01">
 <link rel="stylesheet" href="/css/rekomendasi-warmstone-20261221.css?v=mathjax-native-chtml-subtree-20261223-15">
-<link rel="stylesheet" href="/css/pengaturan-warmstone-20261221.css?v=appearance-accessibility-redesign-20261228-01">
+<link rel="stylesheet" href="/css/pengaturan-warmstone-20261221.css?v=privacy-settings-redesign-20261228-01">
 <link rel="stylesheet" href="/css/kuis-warmstone-20261222.css?v=mathjax-native-chtml-subtree-20261223-15">
 <link rel="stylesheet" href="/css/hasil-warmstone-20261222.css?v=mathjax-native-chtml-subtree-20261223-15">
 <link rel="stylesheet" href="/css/review-history-shared-20261222.css?v=review-history-shared-20261222-01">
@@ -660,7 +660,55 @@ window.MathJax = {
     </div>
   </section>
 </section>
-</div><div class="set-panel" data-isi="privasi" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Privasi</h2><div class="card"><h3 class="kartu-judul">Profil publik</h3><p class="muted">Orang lain bisa melihat profilmu lewat link. Username wajib diisi di halaman profil.</p><div class="pilihan"><label class="chip"><input type="checkbox" id="pubatur-publik"><span>Tampilkan profil</span></label><label class="chip"><input type="checkbox" id="pubatur-statistik"><span>Tampilkan statistik</span></label></div></div><div class="card"><h3 class="kartu-judul">Apa yang dilihat orang lain?</h3><ul class="set-info"><li><b>Terlihat:</b> nama, username, avatar, dan statistik hanya jika kamu mengaktifkannya.</li><li><b>Tidak pernah ditampilkan:</b> tanggal lahir, sekolah atau kampus, kota, email, dan data akun.</li></ul><p class="muted">Pembatasan ini dijaga di server lewat fungsi profil publik, bukan hanya disembunyikan di tampilan.</p></div></div><div class="set-panel" data-isi="data" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Data dan Penyimpanan</h2><div class="card"><h3 class="kartu-judul">Status sinkronisasi</h3><p id="set-sinkron" class="muted"></p><button class="btn btn-secondary btn-kecil" id="set-sinkron-btn">Sinkronkan sekarang</button></div>
+</div><div class="set-panel" data-isi="privasi" hidden>
+  <button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button>
+  <h2 class="set-jdl">Privasi</h2>
+  <section class="card set-privacy-card" aria-labelledby="set-privacy-controls-title">
+    <div class="set-privacy-block">
+      <header class="set-privacy-section-head">
+        <h3 class="kartu-judul" id="set-privacy-controls-title">Kontrol profil publik</h3>
+        <p class="muted">Orang lain bisa melihat profilmu lewat link. Username wajib diisi di halaman profil.</p>
+      </header>
+      <div class="set-privacy-options">
+        <label class="set-privacy-row" for="pubatur-publik">
+          <span class="set-privacy-copy">
+            <strong>Tampilkan profil</strong>
+            <small>Izinkan orang lain membuka halaman profilmu melalui tautan publik.</small>
+          </span>
+          <span class="set-privacy-switch">
+            <input type="checkbox" id="pubatur-publik" class="set-privacy-toggle">
+            <span class="set-privacy-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="set-privacy-row" for="pubatur-statistik">
+          <span class="set-privacy-copy">
+            <strong>Tampilkan statistik</strong>
+            <small>Statistik belajar ikut terlihat di profil publik saat opsi ini aktif.</small>
+          </span>
+          <span class="set-privacy-switch">
+            <input type="checkbox" id="pubatur-statistik" class="set-privacy-toggle">
+            <span class="set-privacy-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+    <section class="set-privacy-block" aria-labelledby="set-privacy-visible-title">
+      <h3 class="kartu-judul" id="set-privacy-visible-title">Informasi pada profil publik</h3>
+      <div class="set-privacy-info-grid">
+        <div class="set-privacy-info-group">
+          <h4>Dapat terlihat</h4>
+          <p>Nama, username, dan avatar.</p>
+          <p>Statistik hanya jika kamu mengaktifkannya.</p>
+        </div>
+        <div class="set-privacy-info-group">
+          <h4>Tidak ditampilkan</h4>
+          <p>Tanggal lahir, sekolah atau kampus, kota, email, dan data akun.</p>
+        </div>
+      </div>
+      <p class="set-privacy-note">Pembatasan ini dijaga di server lewat fungsi profil publik, bukan hanya disembunyikan di tampilan.</p>
+    </section>
+  </section>
+</div><div class="set-panel" data-isi="data" hidden><button type="button" class="set-balik" data-panel="">&lsaquo; Pengaturan</button><h2 class="set-jdl">Data dan Penyimpanan</h2><div class="card"><h3 class="kartu-judul">Status sinkronisasi</h3><p id="set-sinkron" class="muted"></p><button class="btn btn-secondary btn-kecil" id="set-sinkron-btn">Sinkronkan sekarang</button></div>
 <div class="card"><h3 class="kartu-judul">Ekspor data</h3><p class="muted">Berisi riwayat pengerjaanmu: tanggal, topik, mapel, status, dan jawaban. Tidak memuat email atau data profil.</p><div class="aksi aksi-kiri"><button class="btn btn-secondary btn-kecil" id="set-csv">Ekspor CSV</button><button class="btn btn-secondary btn-kecil" id="set-pdf">Laporan PDF</button></div><p class="muted" id="set-ekspor-msg" style="margin-top:8px"></p></div>
 <div class="card"><h3 class="kartu-judul">Reset statistik</h3><p class="muted">Menghapus statistik, riwayat, dan analisis pilihan jawaban. Bank soal, profil, dan pengaturan tidak dihapus.</p><button class="btn btn-secondary btn-kecil" id="set-reset">Reset statistik</button></div>
 <div class="card"><h3 class="kartu-judul">Hapus data lokal</h3><p class="muted">Menghapus data yang tersimpan di perangkat ini: statistik, riwayat, bank soal, profil, dan pengaturan. Akunmu tidak dihapus, dan jika masuk dengan akun, data bisa diunduh lagi dari server saat sinkronisasi.</p><button class="btn btn-secondary btn-kecil" id="set-lokal">Hapus data lokal</button></div>
