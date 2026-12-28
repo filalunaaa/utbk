@@ -1746,31 +1746,36 @@
           '<li class="is-answer"><span>Nilai x</span><strong>x ≈ '+xText+'</strong></li>'+
         '</ol><p class="ma-explain">Pemeriksaan dengan nilai pendekatan: '+fmt(a)+' × '+xText+' + '+fmt(b)+' ≈ '+fmt(checked)+'. Ruas kanan = '+fmt(c)+'.</p></div>';
     }
+    var GRAPH_LEFT=48,GRAPH_RIGHT=552,GRAPH_TOP=18,GRAPH_BOTTOM=522,GRAPH_MIN=-10,GRAPH_MAX=10;
+    function graphX(value){
+      return GRAPH_LEFT+(value-GRAPH_MIN)/(GRAPH_MAX-GRAPH_MIN)*(GRAPH_RIGHT-GRAPH_LEFT);
+    }
+    function graphY(value){
+      return GRAPH_TOP+(GRAPH_MAX-value)/(GRAPH_MAX-GRAPH_MIN)*(GRAPH_BOTTOM-GRAPH_TOP);
+    }
     function chartSvg(path,label){
-      var x0=48,x1=552,y0=18,y1=164;
-      function px(x){return x0+(x+5)/10*(x1-x0)}
-      function py(y){return y0+(10-y)/20*(y1-y0)}
+      var x0=GRAPH_LEFT,x1=GRAPH_RIGHT,y0=GRAPH_TOP,y1=GRAPH_BOTTOM;
       var grid='';
-      for(var x=-5;x<=5;x++){
-        grid+='<line x1="'+px(x)+'" y1="'+y0+'" x2="'+px(x)+'" y2="'+y1+'" class="ma-grid-line"></line>';
-        if(x)grid+='<text x="'+px(x)+'" y="184" text-anchor="middle" class="ma-axis-label">'+x+'</text>';
+      for(var x=GRAPH_MIN;x<=GRAPH_MAX;x+=2){
+        grid+='<line x1="'+graphX(x)+'" y1="'+y0+'" x2="'+graphX(x)+'" y2="'+y1+'" class="ma-grid-line"></line>';
+        if(x)grid+='<text x="'+graphX(x)+'" y="542" text-anchor="middle" class="ma-axis-label">'+x+'</text>';
       }
-      for(var y=-10;y<=10;y+=5){
-        grid+='<line x1="'+x0+'" y1="'+py(y)+'" x2="'+x1+'" y2="'+py(y)+'" class="ma-grid-line"></line>';
-        if(y)grid+='<text x="38" y="'+(py(y)+4)+'" text-anchor="end" class="ma-axis-label">'+y+'</text>';
+      for(var y=GRAPH_MIN;y<=GRAPH_MAX;y+=2){
+        grid+='<line x1="'+x0+'" y1="'+graphY(y)+'" x2="'+x1+'" y2="'+graphY(y)+'" class="ma-grid-line"></line>';
+        if(y)grid+='<text x="38" y="'+(graphY(y)+4)+'" text-anchor="end" class="ma-axis-label">'+y+'</text>';
       }
-      grid+='<line x1="'+x0+'" y1="'+py(0)+'" x2="'+x1+'" y2="'+py(0)+'" class="ma-axis"></line>'+
-        '<line x1="'+px(0)+'" y1="'+y0+'" x2="'+px(0)+'" y2="'+y1+'" class="ma-axis"></line>'+
-        '<text x="561" y="'+(py(0)+4)+'" class="ma-axis-name">x</text><text x="'+(px(0)+8)+'" y="14" class="ma-axis-name">y</text>';
-      return '<svg class="ma-graph" viewBox="0 0 600 194" role="img" aria-label="'+label+'">'+
+      grid+='<line x1="'+x0+'" y1="'+graphY(0)+'" x2="'+x1+'" y2="'+graphY(0)+'" class="ma-axis"></line>'+
+        '<line x1="'+graphX(0)+'" y1="'+y0+'" x2="'+graphX(0)+'" y2="'+y1+'" class="ma-axis"></line>'+
+        '<text x="561" y="'+(graphY(0)+4)+'" class="ma-axis-name">x</text><text x="'+(graphX(0)+8)+'" y="14" class="ma-axis-name">y</text>';
+      return '<svg class="ma-graph" viewBox="0 0 600 552" role="img" aria-label="'+label+'">'+
         '<defs><clipPath id="ma-plot-clip"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"></rect></clipPath></defs>'+
         grid+'<path d="'+path+'" class="ma-curve" clip-path="url(#ma-plot-clip)"></path></svg>';
     }
     function linearBoard(){
       var m=state.m,k=state.k,x=state.lx,y=m*x+k,path='';
-      for(var i=0;i<=100;i++){
-        var xx=-5+i/10,yy=m*xx+k;
-        path+=(i?' L ':'M ')+(48+(xx+5)/10*504).toFixed(2)+' '+(18+(10-yy)/20*146).toFixed(2);
+      for(var i=0;i<=200;i++){
+        var xx=-10+i/10,yy=m*xx+k;
+        path+=(i?' L ':'M ')+graphX(xx).toFixed(2)+' '+graphY(yy).toFixed(2);
       }
       return '<div class="ma-function"><div class="ma-formula">y = '+expression(m,'x',k)+'</div>'+
         chartSvg(path,'Grafik fungsi linear')+
@@ -1780,17 +1785,17 @@
       var a=state.qa,b=state.qb,c=state.qc,path='',disc=b*b-4*a*c,formula='',info='',description='';
       if(a===0){
         formula='y = '+expression(b,'x',c);
-        for(var i=0;i<=100;i++){
-          var lx=-5+i/10,ly=b*lx+c;
-          path+=(i?' L ':'M ')+(48+(lx+5)/10*504).toFixed(2)+' '+(18+(10-ly)/20*146).toFixed(2);
+        for(var i=0;i<=200;i++){
+          var lx=-10+i/10,ly=b*lx+c;
+          path+=(i?' L ':'M ')+graphX(lx).toFixed(2)+' '+graphY(ly).toFixed(2);
         }
         info=metric('Jenis grafik','Garis lurus')+metric('Gradien',fmt(b))+metric('Potong sumbu y',fmt(c));
         description='Saat a = 0, suku x² hilang sehingga grafik berubah menjadi garis lurus.';
       }else{
         formula='y = '+term(a,'x²',true)+(b?(b<0?' − ':' + ')+fmt(Math.abs(b))+'x':'')+(c?(c<0?' − ':' + ')+fmt(Math.abs(c)):'');
-        for(var j=0;j<=100;j++){
-          var qx=-5+j/10,qy=a*qx*qx+b*qx+c;
-          path+=(j?' L ':'M ')+(48+(qx+5)/10*504).toFixed(2)+' '+(18+(10-qy)/20*146).toFixed(2);
+        for(var j=0;j<=200;j++){
+          var qx=-10+j/10,qy=a*qx*qx+b*qx+c;
+          path+=(j?' L ':'M ')+graphX(qx).toFixed(2)+' '+graphY(qy).toFixed(2);
         }
         var vx=-b/(2*a),vy=a*vx*vx+b*vx+c,roots=disc>=0;
         info=metric('Diskriminan',fmt(disc))+metric('Titik puncak','('+fmt(vx)+'; '+fmt(vy)+')')+
