@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "c3e0be972bf12b5efa2fa9d2963f4d001ec35212";
-const FRONTEND_BUILD = "algebra-lab-graph-square-20261228-01";
+const FRONTEND_COMMIT = "e53bb43cfb6d9549a08763662364e36daab8df62";
+const FRONTEND_BUILD = "algebra-lab-all-charts-wide-20261228-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
