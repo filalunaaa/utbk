@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "4463391eb775f1208c812b56f3c1f47cbb591f21";
-const FRONTEND_BUILD = "geometry-desmos-navigation-20261228-08";
+const FRONTEND_COMMIT = "4b11b7f6553290fe0e9befba626b756791c819b9";
+const FRONTEND_BUILD = "geometry-zoom-integrated-20261228-09";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
