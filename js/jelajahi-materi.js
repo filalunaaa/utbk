@@ -1746,35 +1746,64 @@
           '<li class="is-answer"><span>Nilai x</span><strong>x ≈ '+xText+'</strong></li>'+
         '</ol><p class="ma-explain">Pemeriksaan dengan nilai pendekatan: '+fmt(a)+' × '+xText+' + '+fmt(b)+' ≈ '+fmt(checked)+'. Ruas kanan = '+fmt(c)+'.</p></div>';
     }
-    var GRAPH_LEFT=48,GRAPH_RIGHT=552,GRAPH_TOP=18,GRAPH_BOTTOM=522,GRAPH_MIN=-10,GRAPH_MAX=10;
+    var GRAPH_LEFT=48,GRAPH_RIGHT=552,GRAPH_TOP=18,GRAPH_BOTTOM=522;
+    var graphZoom={linear:1,quadratic:1};
+    var graphSvgSequence=0;
+    function graphRange(){
+      var halfRange=10/(graphZoom[state.tab]||1);
+      return {min:-halfRange,max:halfRange};
+    }
+    function graphTickStep(span){
+      var raw=Math.max(span/10,0.000001),power=Math.pow(10,Math.floor(Math.log10(raw))),ratio=raw/power;
+      return (ratio<=1?1:ratio<=2?2:ratio<=5?5:10)*power;
+    }
     function graphX(value){
-      return GRAPH_LEFT+(value-GRAPH_MIN)/(GRAPH_MAX-GRAPH_MIN)*(GRAPH_RIGHT-GRAPH_LEFT);
+      var range=graphRange();
+      return GRAPH_LEFT+(value-range.min)/(range.max-range.min)*(GRAPH_RIGHT-GRAPH_LEFT);
     }
     function graphY(value){
-      return GRAPH_TOP+(GRAPH_MAX-value)/(GRAPH_MAX-GRAPH_MIN)*(GRAPH_BOTTOM-GRAPH_TOP);
+      var range=graphRange();
+      return GRAPH_TOP+(range.max-value)/(range.max-range.min)*(GRAPH_BOTTOM-GRAPH_TOP);
     }
     function chartSvg(path,label){
-      var x0=GRAPH_LEFT,x1=GRAPH_RIGHT,y0=GRAPH_TOP,y1=GRAPH_BOTTOM;
-      var grid='';
-      for(var x=GRAPH_MIN;x<=GRAPH_MAX;x+=2){
-        grid+='<line x1="'+graphX(x)+'" y1="'+y0+'" x2="'+graphX(x)+'" y2="'+y1+'" class="ma-grid-line"></line>';
-        if(x)grid+='<text x="'+graphX(x)+'" y="542" text-anchor="middle" class="ma-axis-label">'+x+'</text>';
+      var x0=GRAPH_LEFT,x1=GRAPH_RIGHT,y0=GRAPH_TOP,y1=GRAPH_BOTTOM,range=graphRange();
+      var step=graphTickStep(range.max-range.min),grid='',xStart=Math.ceil(range.min/step)*step,yStart=Math.ceil(range.min/step)*step;
+      for(var xi=0,x=xStart;x<=range.max+step*0.0001&&xi<80;xi++,x=xStart+xi*step){
+        var px=graphX(x);
+        grid+='<line x1="'+px+'" y1="'+y0+'" x2="'+px+'" y2="'+y1+'" class="ma-grid-line"></line>';
+        if(Math.abs(x)>step*0.0001)grid+='<text x="'+px+'" y="542" text-anchor="middle" class="ma-axis-label">'+fmt(x)+'</text>';
       }
-      for(var y=GRAPH_MIN;y<=GRAPH_MAX;y+=2){
-        grid+='<line x1="'+x0+'" y1="'+graphY(y)+'" x2="'+x1+'" y2="'+graphY(y)+'" class="ma-grid-line"></line>';
-        if(y)grid+='<text x="38" y="'+(graphY(y)+4)+'" text-anchor="end" class="ma-axis-label">'+y+'</text>';
+      for(var yi=0,y=yStart;y<=range.max+step*0.0001&&yi<80;yi++,y=yStart+yi*step){
+        var py=graphY(y);
+        grid+='<line x1="'+x0+'" y1="'+py+'" x2="'+x1+'" y2="'+py+'" class="ma-grid-line"></line>';
+        if(Math.abs(y)>step*0.0001)grid+='<text x="38" y="'+(py+4)+'" text-anchor="end" class="ma-axis-label">'+fmt(y)+'</text>';
       }
       grid+='<line x1="'+x0+'" y1="'+graphY(0)+'" x2="'+x1+'" y2="'+graphY(0)+'" class="ma-axis"></line>'+
         '<line x1="'+graphX(0)+'" y1="'+y0+'" x2="'+graphX(0)+'" y2="'+y1+'" class="ma-axis"></line>'+
         '<text x="561" y="'+(graphY(0)+4)+'" class="ma-axis-name">x</text><text x="'+(graphX(0)+8)+'" y="14" class="ma-axis-name">y</text>';
-      return '<svg class="ma-graph" viewBox="0 0 600 552" role="img" aria-label="'+label+'">'+
-        '<defs><clipPath id="ma-plot-clip"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"></rect></clipPath></defs>'+
-        grid+'<path d="'+path+'" class="ma-curve" clip-path="url(#ma-plot-clip)"></path></svg>';
+      var clipId='ma-plot-clip-'+(++graphSvgSequence),zoomPercent=Math.round((graphZoom[state.tab]||1)*100);
+      var toolbar='<div class="ng-planar-toolbar" role="group" aria-label="Kontrol zoom grafik">'+
+        '<div class="ng-planar-zoom-group">'+
+          '<button type="button" class="ng-planar-zoom-button" data-ma-graph-zoom="out" aria-label="Perkecil grafik" title="Perkecil grafik">−</button>'+
+          '<span class="ng-planar-zoom-level" aria-live="polite" aria-atomic="true">'+zoomPercent.toLocaleString("id-ID")+'%</span>'+
+          '<button type="button" class="ng-planar-zoom-button" data-ma-graph-zoom="in" aria-label="Perbesar grafik" title="Perbesar grafik">+</button>'+
+          '<button type="button" class="ng-planar-zoom-button ng-planar-zoom-reset" data-ma-graph-zoom="reset" aria-label="Kembalikan tampilan awal grafik" title="Kembalikan tampilan awal grafik">Reset</button>'+
+        '</div></div>';
+      return '<div class="ma-graph-frame" data-ma-graph-frame="'+state.tab+'" tabindex="0" role="group" aria-label="'+label+'; gunakan roda mouse atau tombol zoom untuk mengubah skala">'+toolbar+
+        '<svg class="ma-graph" viewBox="0 0 600 552" role="img" aria-label="'+label+'">'+
+        '<defs><clipPath id="'+clipId+'"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"></rect></clipPath></defs>'+
+        grid+'<path d="'+path+'" class="ma-curve" clip-path="url(#'+clipId+')"></path></svg></div>';
+    }
+    function zoomAlgebraGraph(factor,reset){
+      var current=graphZoom[state.tab]||1,next=reset?1:Math.max(.35,Math.min(5,current*factor));
+      if(Math.abs(next-current)<0.0001)return;
+      graphZoom[state.tab]=next;
+      renderBoard();updateControls();
     }
     function linearBoard(){
-      var m=state.m,k=state.k,x=state.lx,y=m*x+k,path='';
+      var m=state.m,k=state.k,x=state.lx,y=m*x+k,path='',range=graphRange();
       for(var i=0;i<=200;i++){
-        var xx=-10+i/10,yy=m*xx+k;
+        var xx=range.min+(range.max-range.min)*i/200,yy=m*xx+k;
         path+=(i?' L ':'M ')+graphX(xx).toFixed(2)+' '+graphY(yy).toFixed(2);
       }
       return '<div class="ma-function"><div class="ma-formula">y = '+expression(m,'x',k)+'</div>'+
@@ -1785,16 +1814,18 @@
       var a=state.qa,b=state.qb,c=state.qc,path='',disc=b*b-4*a*c,formula='',info='',description='';
       if(a===0){
         formula='y = '+expression(b,'x',c);
+        var linearRange=graphRange();
         for(var i=0;i<=200;i++){
-          var lx=-10+i/10,ly=b*lx+c;
+          var lx=linearRange.min+(linearRange.max-linearRange.min)*i/200,ly=b*lx+c;
           path+=(i?' L ':'M ')+graphX(lx).toFixed(2)+' '+graphY(ly).toFixed(2);
         }
         info=metric('Jenis grafik','Garis lurus')+metric('Gradien',fmt(b))+metric('Potong sumbu y',fmt(c));
         description='Saat a = 0, suku x² hilang sehingga grafik berubah menjadi garis lurus.';
       }else{
         formula='y = '+term(a,'x²',true)+(b?(b<0?' − ':' + ')+fmt(Math.abs(b))+'x':'')+(c?(c<0?' − ':' + ')+fmt(Math.abs(c)):'');
+        var quadraticRange=graphRange();
         for(var j=0;j<=200;j++){
-          var qx=-10+j/10,qy=a*qx*qx+b*qx+c;
+          var qx=quadraticRange.min+(quadraticRange.max-quadraticRange.min)*j/200,qy=a*qx*qx+b*qx+c;
           path+=(j?' L ':'M ')+graphX(qx).toFixed(2)+' '+graphY(qy).toFixed(2);
         }
         var vx=-b/(2*a),vy=a*vx*vx+b*vx+c,roots=disc>=0;
@@ -1874,12 +1905,34 @@
       renderBoard();updateControls();
     });
     root.addEventListener('click',function(e){
+      var graphZoomButton=e.target.closest('[data-ma-graph-zoom]');
+      if(graphZoomButton){
+        var graphAction=graphZoomButton.dataset.maGraphZoom;
+        zoomAlgebraGraph(graphAction==='in'?1.25:graphAction==='out'?1/1.25:1,graphAction==='reset');
+        return;
+      }
       var tab=e.target.closest('[data-ma-tab]');
       if(tab){state.tab=tab.dataset.maTab;draw(true);return}
       var seq=e.target.closest('[data-ma-seq]');
       if(seq){state.seq=seq.dataset.maSeq;draw(true);return}
       var reset=e.target.closest('[data-ma-action="reset"]');
-      if(reset){Object.keys(defaults).forEach(function(k){state[k]=defaults[k]});draw(true)}
+      if(reset){Object.keys(defaults).forEach(function(k){state[k]=defaults[k]});graphZoom.linear=1;graphZoom.quadratic=1;draw(true)}
+    });
+    root.addEventListener('wheel',function(e){
+      var frame=e.target.closest('[data-ma-graph-frame]');
+      if(!frame)return;
+      e.preventDefault();
+      var delta=e.deltaY;
+      if(e.deltaMode===1)delta*=16;
+      else if(e.deltaMode===2)delta*=frame.clientHeight||300;
+      zoomAlgebraGraph(Math.exp(-delta*0.0015));
+    },{passive:false});
+    root.addEventListener('keydown',function(e){
+      var frame=e.target.closest('[data-ma-graph-frame]');
+      if(!frame)return;
+      if(e.key==='+'||e.key==='='){e.preventDefault();zoomAlgebraGraph(1.25)}
+      else if(e.key==='-'){e.preventDefault();zoomAlgebraGraph(1/1.25)}
+      else if(e.key==='0'){e.preventDefault();zoomAlgebraGraph(1,true)}
     });
     draw(true);
   }
