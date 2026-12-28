@@ -1093,18 +1093,22 @@
     // Keduanya tidak berubah saat yaw/pitch berubah, sehingga drag hanya memutar,
     // bukan melakukan auto-zoom berdasarkan bounding box hasil proyeksi.
     var modelCenter=[0,0,0],modelRadius=0;
-    if(geo.vertices.length){
-      geo.vertices.forEach(function(v){
-        modelCenter[0]+=v[0]/geo.vertices.length;
-        modelCenter[1]+=v[1]/geo.vertices.length;
-        modelCenter[2]+=v[2]/geo.vertices.length;
-      });
-      geo.vertices.forEach(function(v){
-        var dx=v[0]-modelCenter[0],dy=v[1]-modelCenter[1],dz=v[2]-modelCenter[2];
-        modelRadius=Math.max(modelRadius,Math.sqrt(dx*dx+dy*dy+dz*dz));
-      });
+    function updateModelBounds(){
+      modelCenter=[0,0,0];modelRadius=0;
+      if(geo.vertices.length){
+        geo.vertices.forEach(function(v){
+          modelCenter[0]+=v[0]/geo.vertices.length;
+          modelCenter[1]+=v[1]/geo.vertices.length;
+          modelCenter[2]+=v[2]/geo.vertices.length;
+        });
+        geo.vertices.forEach(function(v){
+          var dx=v[0]-modelCenter[0],dy=v[1]-modelCenter[1],dz=v[2]-modelCenter[2];
+          modelRadius=Math.max(modelRadius,Math.sqrt(dx*dx+dy*dy+dz*dz));
+        });
+      }
+      modelRadius=Math.max(.001,modelRadius);
     }
-    modelRadius=Math.max(.001,modelRadius);
+    updateModelBounds();
 
     function render(){
       solidHitPolygons=[];solidHitSegments=[];
@@ -1656,6 +1660,30 @@
     resetButton.addEventListener('click',function(){if(displayMode==='3d')resetRotation();else resetNetView();});
     if(typeof ResizeObserver!=='undefined'){var ro=new ResizeObserver(render);ro.__ngSolidTarget=wrap;solidObservers.add(ro);ro.observe(wrap);}
     render();
+
+    // Slider laboratorium memperbarui model pada kanvas yang sama. DOM, observer,
+    // rotasi, zoom, proyeksi, dan posisi jaring-jaring tidak perlu dibuat ulang.
+    function updateSolidGraph(nextGraph){
+      if(!nextGraph||nextGraph.jenis!=='bangun_ruang')return false;
+      g=nextGraph;
+      geo=solidGeometry(g);
+      viewGeo=makeEditedSolidGeometry(geo,g);
+      updateModelBounds();
+      netViewState.selectedFace=-1;
+      netViewState.selectedSourceFace=-1;
+      netViewState.selectedSourceEdge=-1;
+      netViewState.screenPolygons=[];
+      netViewState.screenEdges=[];
+      netViewState.projectionFaces=[];
+      netViewState.projectionEdges=[];
+      solidHitPolygons=[];
+      solidHitSegments=[];
+      caption.textContent=solidCaption(g);
+      canvas.setAttribute('aria-label',(g.judul||'Visualisasi')+' · '+solidCaption(g));
+      render();
+      return true;
+    }
+    return updateSolidGraph;
   }
 
   function drawPlanarGeometry(box,g){
@@ -1747,6 +1775,18 @@
   function graphHTML(g) {
     if (!g) return '';
     return '<div class="ng-visualisasi" data-ng-graph="' + encodeURIComponent(JSON.stringify(g)) + '"></div>';
+  }
+  function updateGraph(node,g){
+    if(!node||!g)return false;
+    var next=normalize(g),error=validation(next);
+    if(error||next.jenis!=='bangun_ruang'||typeof node.__ngUpdateSolidGraph!=='function')return false;
+    try{
+      node.setAttribute('data-ng-graph',encodeURIComponent(JSON.stringify(next)));
+      return node.__ngUpdateSolidGraph(next)!==false;
+    }catch(error){
+      console.warn('Pembaruan geometri 3D gagal:',error&&error.message||'Gagal memperbarui model');
+      return false;
+    }
   }
   function destroyDisconnected() {
     chartInstances.forEach(function (chart) {
@@ -3654,11 +3694,12 @@
   function drawGraph(node, g) {
     var title = g.judul ? '<div class="ng-visual-title">' + esc(g.judul) + '</div>' : '';
     node.classList.add('ng-visualisasi');
+    node.__ngUpdateSolidGraph=null;
     node.innerHTML = title + '<div class="ng-canvas-wrap"></div>';
     var box = node.querySelector('.ng-canvas-wrap');
     if (g.jenis === 'bangun_ruang') {
       var editorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
-      drawSolidGeometry(box,g,editorPreview,!!g.labControls);
+      node.__ngUpdateSolidGraph=drawSolidGeometry(box,g,editorPreview,!!g.labControls);
     } else if (g.jenis === 'bangun_datar') {
       drawPlanarGeometry(box,g);
     } else if (g.jenis === 'geometry_scene') {
@@ -4223,6 +4264,7 @@
   window.NalarineGraph = {
     graphHTML: graphHTML,
     renderAll: renderAll,
+    updateGraph: updateGraph,
     captureAnnotatedVisuals: captureAnnotatedVisuals,
     initEditor: initEditor,
     setEditorValue: setEditorValue,
