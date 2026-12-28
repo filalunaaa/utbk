@@ -1260,12 +1260,12 @@
 
 <h4>Koordinat Kartesius</h4>
 <p>Bidang koordinat Kartesius digunakan untuk menunjukkan letak titik dengan dua bilangan. Garis mendatar disebut sumbu-$x$, sedangkan garis tegak disebut sumbu-$y$. Keduanya bertemu pada titik asal, yaitu $(0,0)$. Nilai pertama pada pasangan berurutan $(x,y)$ menunjukkan posisi mendatar, sedangkan nilai kedua menunjukkan posisi tegak.</p>
-<p>Jika titik $A$ berada di $(3,2)$, artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik $B$ di $(-2,4)$ berada dua satuan ke kiri dan empat satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
+<p>Jika titik A berada di (3, 2), artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik B di (−2, 4) berada dua satuan ke kiri dan empat satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
 <figure style="margin:20px 0 22px">
 <svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan dua segitiga siku-siku dari titik asal menuju A (3,2) dan B (-2,4)" style="display:block;width:100%;height:auto">
 <rect x="0" y="0" width="620" height="330" fill="#FFFFFF"/>
-<polygon points="310,210 430,210 430,130" style="fill:#E8F0FA !important;fill-opacity:1 !important;stroke:#6D8FB9 !important;stroke-width:1.5 !important;stroke-linejoin:round !important;"/>
-<polygon points="310,210 230,210 230,50" style="fill:#E6EFE9 !important;fill-opacity:1 !important;stroke:#6F967D !important;stroke-width:1.5 !important;stroke-linejoin:round !important;"/>
+<path class="mt-kartesius-triangle mt-kartesius-triangle-a" d="M310 210 L430 210 L430 130 Z" fill="#DCEBFA" fill-opacity="1" stroke="#587EA9" stroke-width="1.8" stroke-linejoin="round"/>
+<path class="mt-kartesius-triangle mt-kartesius-triangle-b" d="M310 210 L230 210 L230 50 Z" fill="#DDECE3" fill-opacity="1" stroke="#5C866C" stroke-width="1.8" stroke-linejoin="round"/>
 <g stroke="#E5E1D8" stroke-width="1">
 <path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
 <path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550 M70 290H550"/>
