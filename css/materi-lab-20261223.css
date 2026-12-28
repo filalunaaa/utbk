@@ -442,7 +442,7 @@
   display:block;min-width:0;min-height:0;overflow:visible;padding:12px 0 8px;
 }
 #materi .mt-geometry-lab .mg-board .ng-visualisasi{
-  display:block;width:100%;max-width:100%;margin:0 0 14px;
+  display:block;width:calc(100% + 24px);max-width:none;margin:0 -12px 14px;
 }
 #materi .mt-geometry-lab .mg-board .ng-canvas-wrap{
   display:block;width:100%;height:auto!important;min-height:0!important;max-width:100%;
@@ -451,9 +451,12 @@
 #materi .mt-geometry-lab .mg-board .ng-plot{
   display:block;width:100%;height:auto;max-height:none;
 }
+#materi .mt-geometry-lab .mg-board .ng-plot .ng-tick{font-size:12px}
+#materi .mt-geometry-lab .mg-board .ng-plot .ng-axis-label,
+#materi .mt-geometry-lab .mg-board .ng-plot .ng-point-label{font-size:14px}
 #materi .mt-geometry-lab .mg-board .ng-solid-wrap{width:100%;min-width:0}
 #materi .mt-geometry-lab .mg-board .ng-solid-canvas{
-  display:block;width:100%;height:480px!important;max-width:100%;touch-action:none;
+  display:block;width:100%;height:600px!important;max-width:100%;touch-action:none;
 }
 #materi .mt-geometry-lab .mg-board .ng-solid-toolbar{align-items:center;gap:8px 12px}
 #materi .mt-geometry-lab .mg-board .ng-net-controls{margin-top:8px}
@@ -508,8 +511,12 @@
   #materi .mt-geometry-lab .mg-tabs{gap:16px}
   #materi .mt-geometry-lab .mg-layout{gap:12px;padding:12px;border-radius:10px}
   #materi .mt-geometry-lab .mg-board{padding:8px 0 4px}
+  #materi .mt-geometry-lab .mg-board .ng-visualisasi{width:calc(100% + 16px);margin-left:-8px;margin-right:-8px}
   #materi .mt-geometry-lab .mg-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  #materi .mt-geometry-lab .mg-board .ng-solid-canvas{height:400px!important}
+  #materi .mt-geometry-lab .mg-board .ng-solid-canvas{height:500px!important}
+  #materi .mt-geometry-lab .mg-board .ng-plot .ng-tick{font-size:15px!important}
+  #materi .mt-geometry-lab .mg-board .ng-plot .ng-axis-label,
+  #materi .mt-geometry-lab .mg-board .ng-plot .ng-point-label{font-size:16px!important}
   #materi .mt-geometry-lab .mg-metric{padding:8px}
   #materi .mt-geometry-lab .mg-metric strong{font-size:16px}
 }
