@@ -448,9 +448,12 @@
   display:block;width:100%;height:auto!important;min-height:0!important;max-width:100%;
   overflow:visible;
 }
+#materi .mt-geometry-lab .mg-board .ng-plot{
+  display:block;width:100%;height:auto;max-height:none;
+}
 #materi .mt-geometry-lab .mg-board .ng-solid-wrap{width:100%;min-width:0}
 #materi .mt-geometry-lab .mg-board .ng-solid-canvas{
-  display:block;width:100%;height:420px!important;max-width:100%;touch-action:none;
+  display:block;width:100%;height:480px!important;max-width:100%;touch-action:none;
 }
 #materi .mt-geometry-lab .mg-board .ng-solid-toolbar{align-items:center;gap:8px 12px}
 #materi .mt-geometry-lab .mg-board .ng-net-controls{margin-top:8px}
@@ -506,7 +509,7 @@
   #materi .mt-geometry-lab .mg-layout{gap:12px;padding:12px;border-radius:10px}
   #materi .mt-geometry-lab .mg-board{padding:8px 0 4px}
   #materi .mt-geometry-lab .mg-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  #materi .mt-geometry-lab .mg-board .ng-solid-canvas{height:340px!important}
+  #materi .mt-geometry-lab .mg-board .ng-solid-canvas{height:400px!important}
   #materi .mt-geometry-lab .mg-metric{padding:8px}
   #materi .mt-geometry-lab .mg-metric strong{font-size:16px}
 }
