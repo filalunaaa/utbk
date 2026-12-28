@@ -1035,3 +1035,161 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     min-height: 40px;
   }
 }
+
+
+/* Preferensi Belajar — settings are grouped as labeled rows, not loose label/control pairs. */
+#pengaturan .set-panel[data-isi="belajar"] {
+  max-width: 900px !important;
+}
+#pengaturan .set-pref-intro {
+  max-width: 650px;
+  margin: -7px 0 20px;
+  color: var(--set-muted);
+  font: 400 13px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-panel[data-isi="belajar"] .set-pref-card {
+  display: block;
+  padding: 22px 24px !important;
+}
+#pengaturan .set-pref-head {
+  margin: 0;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--set-line);
+}
+#pengaturan .set-pref-head h3 {
+  margin: 0;
+  color: var(--set-ink);
+  font: 500 16px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-pref-head p {
+  margin: 4px 0 0;
+  color: var(--set-muted);
+  font: 400 12px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-pref-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#pengaturan .set-pref-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .78fr);
+  align-items: center;
+  gap: 18px 28px;
+  min-width: 0;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--set-line);
+}
+#pengaturan .set-pref-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+#pengaturan .set-pref-copy label,
+#pengaturan .set-pref-memory-copy label {
+  color: var(--set-ink);
+  font: 500 14px/1.35 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#pengaturan .set-pref-copy p,
+#pengaturan .set-pref-memory-copy p {
+  margin: 0;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-pref-control {
+  width: 100%;
+  min-width: 0;
+}
+#pengaturan .set-pref-control > .input,
+#pengaturan .set-pref-control > .nl-pengaturan-trigger {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+#pengaturan .set-pref-control > .nl-pengaturan-trigger {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px !important;
+  border: 1px solid var(--set-line) !important;
+  border-radius: 8px !important;
+  background: var(--set-surface) !important;
+  color: var(--set-ink) !important;
+  text-align: left;
+  box-shadow: none !important;
+}
+#pengaturan .set-pref-control > .nl-pengaturan-trigger:hover {
+  border-color: color-mix(in srgb, var(--set-ink) 24%, var(--set-line)) !important;
+  background: var(--set-surface) !important;
+}
+#pengaturan .set-pref-control > .nl-pengaturan-trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--set-ink) 20%, transparent);
+  outline-offset: 2px;
+}
+#pengaturan .set-pref-control > .nl-pengaturan-trigger .nl-teks {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--set-ink);
+  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#pengaturan .set-pref-memory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 18px;
+  margin-top: 4px;
+  padding: 18px 0 4px;
+}
+#pengaturan .set-pref-memory-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+#pengaturan .set-pref-memory-copy label {
+  font-size: 13px;
+}
+#pengaturan .set-pref-memory-copy p {
+  max-width: 590px;
+}
+#pengaturan .set-pref-memory > .sw {
+  justify-self: end;
+  margin: 0;
+}
+#pengaturan .set-pref-footnote {
+  margin: 12px 0 0;
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+@media (max-width: 640px) {
+  #pengaturan .set-panel[data-isi="belajar"] .set-pref-card {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-pref-intro {
+    margin: -5px 0 16px;
+    font-size: 12px;
+  }
+  #pengaturan .set-pref-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 15px 0;
+  }
+  #pengaturan .set-pref-control {
+    max-width: none;
+  }
+  #pengaturan .set-pref-memory {
+    align-items: start;
+    gap: 12px;
+    padding-top: 16px;
+  }
+  #pengaturan .set-pref-memory-copy p {
+    font-size: 11px;
+  }
+}
