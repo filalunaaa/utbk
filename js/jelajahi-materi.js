@@ -1025,9 +1025,9 @@
   </div>
   <div class="mt-triangle-item">
     <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga tumpul dengan satu sudut lebih dari 90 derajat">
-      <path class="mt-triangle-shape" d="M22 126L192 126L88 42Z"/>
-      <path class="mt-triangle-angle-mark" d="M104 55A22 22 0 0 1 108 77"/>
-      <circle class="mt-triangle-vertex" cx="22" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="192" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="88" cy="42" r="3"/>
+      <path class="mt-triangle-shape" d="M22 126L192 126L58 76Z"/>
+      <path class="mt-triangle-angle-mark" d="M49.8 87.4A14 14 0 0 0 71.1 80.9"/>
+      <circle class="mt-triangle-vertex" cx="22" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="192" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="58" cy="76" r="3"/>
     </svg>
     <div class="mt-triangle-copy"><strong>Segitiga tumpul</strong><span>Satu sudutnya lebih dari 90°</span></div>
   </div>
@@ -1039,7 +1039,7 @@
   <div class="mt-triangle-item">
     <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sama sisi dengan tiga sisi sama panjang">
       <path class="mt-triangle-shape" d="M110 22L36 150L184 150Z"/>
-      <path class="mt-triangle-equal-mark" d="M66 89L77 95 M143 95L154 89 M104 150L116 150"/>
+      <path class="mt-triangle-equal-mark" d="M68 83L78 89 M142 89L152 83 M110 143L110 157"/>
       <circle class="mt-triangle-vertex" cx="110" cy="22" r="3"/><circle class="mt-triangle-vertex" cx="36" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="184" cy="150" r="3"/>
     </svg>
     <div class="mt-triangle-copy"><strong>Sama sisi</strong><span>Ketiga sisinya sama panjang</span></div>
@@ -1047,7 +1047,7 @@
   <div class="mt-triangle-item">
     <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sama kaki dengan dua sisi sama panjang">
       <path class="mt-triangle-shape" d="M110 22L54 150L166 150Z"/>
-      <path class="mt-triangle-equal-mark" d="M76 91L87 96 M133 96L144 91"/>
+      <path class="mt-triangle-equal-mark" d="M76.5 83.6L87.5 88.4 M132.5 88.4L143.5 83.6"/>
       <circle class="mt-triangle-vertex" cx="110" cy="22" r="3"/><circle class="mt-triangle-vertex" cx="54" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="166" cy="150" r="3"/>
     </svg>
     <div class="mt-triangle-copy"><strong>Sama kaki</strong><span>Dua sisinya sama panjang</span></div>
@@ -1055,7 +1055,7 @@
   <div class="mt-triangle-item">
     <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sembarang dengan ketiga sisi berbeda panjang">
       <path class="mt-triangle-shape" d="M30 150L190 150L76 28Z"/>
-      <path class="mt-triangle-equal-mark" d="M108 150L108 140 M48 85L58 91 M54 75L64 81 M130 75L139 69 M137 84L146 78 M144 93L153 87"/>
+      <path class="mt-triangle-equal-mark" d="M110 143L110 157 M43 100L54 104 M50 82L61 86 M112 75L120 67 M129 93L137 85 M146 111L154 103"/>
       <circle class="mt-triangle-vertex" cx="30" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="190" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="76" cy="28" r="3"/>
     </svg>
     <div class="mt-triangle-copy"><strong>Sembarang</strong><span>Ketiga sisinya berbeda panjang</span></div>
