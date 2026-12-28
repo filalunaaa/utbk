@@ -2693,6 +2693,7 @@
     var panOriginX = 0;
     var panOriginY = 0;
     var lastViewportWidth = 0;
+    var lastViewportHeight = 0;
     var pinchStartDistance = 0;
     var pinchStartScale = 1;
     var observer = null;
@@ -2735,8 +2736,6 @@
         stage.style.height = (baseHeight + panOriginY * 2) + 'px';
         var plot = target.querySelector('.ng-plot');
         if (plot) plot.style.maxHeight = 'none';
-        viewport.scrollLeft = baseWidth;
-        viewport.scrollTop = baseHeight;
       }
       target.style.maxWidth = 'none';
       target.style.maxHeight = 'none';
@@ -2744,12 +2743,19 @@
         stage.style.width = baseWidth + 'px';
         stage.style.height = baseHeight + 'px';
       } else {
-        // Tinggi viewport tetap; tambahan ruang hanya berada di dalam area gulir.
+        // Batasi viewport sebelum mengatur scroll offset. Stage sudah tiga kali
+        // lebih besar dari kanvas; bila scrollTop dipasang saat tinggi masih auto,
+        // browser akan menganggap tidak ada overflow vertikal dan memangkasnya ke 0.
         viewport.style.height = baseHeight + 'px';
         viewport.style.maxHeight = baseHeight + 'px';
         viewport.style.overflow = 'auto';
+        // Paksa layout agar scroll range sudah tersedia pada saat posisi awal diatur.
+        viewport.getBoundingClientRect();
+        viewport.scrollLeft = panOriginX;
+        viewport.scrollTop = panOriginY;
       }
-      lastViewportWidth = available;
+      lastViewportWidth = viewport.clientWidth;
+      lastViewportHeight = viewport.clientHeight;
       if (inkTools) inkTools.sync();
     }
 
@@ -2771,9 +2777,9 @@
         scale = 1;
         target.style.transform = '';
         target.style.transformOrigin = '';
+        // measureBase mengembalikan kanvas ke offset tengah (baseWidth/baseHeight).
+        // Jangan nolkan scroll lagi: kanvas berada pada posisi itu di dalam stage.
         measureBase();
-        viewport.scrollLeft = 0;
-        viewport.scrollTop = 0;
         updateControls();
         return;
       }
@@ -3124,7 +3130,13 @@
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(function () {
         if (scale !== 1 || !frame.isConnected) return;
-        if (Math.abs(viewport.clientWidth - lastViewportWidth) < 2) return;
+        var width = viewport.clientWidth;
+        var height = viewport.clientHeight;
+        // Jangan mengukur ulang saat induk masih tersembunyi; tunggu sampai
+        // viewport benar-benar memiliki lebar. Pantau tinggi juga, bukan lebar saja.
+        if (width < 2) return;
+        if (Math.abs(width - lastViewportWidth) < 2
+          && Math.abs(height - lastViewportHeight) < 2) return;
         measureBase();
       });
       observer.observe(viewport);
