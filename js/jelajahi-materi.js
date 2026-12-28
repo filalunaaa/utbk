@@ -1876,7 +1876,12 @@
     if(!target||target.dataset.segmented==='1')return;
     var nodes=Array.prototype.slice.call(target.childNodes),sections=[];
     var current={title:'Pengantar',nodes:[]};
-    function simpan(){if(current.nodes.length)sections.push(current)}
+    function simpan(){
+      var isi=current.nodes.filter(function(node){
+        return node.nodeType!==3||String(node.textContent||'').trim();
+      });
+      if(isi.length)sections.push({title:current.title,nodes:isi});
+    }
     nodes.forEach(function(node){
       if(node.nodeType===1&&node.tagName==='H4'){
         simpan();
@@ -1886,8 +1891,12 @@
       if(node.nodeType===1&&node.tagName==='P'){
         var strong=node.querySelector('strong');
         if(strong&&String(strong.textContent||'').trim().indexOf('Inti materi:')===0){
-          simpan();
-          current={title:'Kesimpulan',nodes:[node]};
+          if(String(current.title||'').trim().toLowerCase()==='kesimpulan'){
+            current.nodes.push(node);
+          }else{
+            simpan();
+            current={title:'Kesimpulan',nodes:[node]};
+          }
           return;
         }
       }
