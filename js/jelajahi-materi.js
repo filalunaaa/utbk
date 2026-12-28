@@ -1884,6 +1884,209 @@
     draw(true);
   }
 
+  // ---------- Lab Geometri dan Pengukuran: memakai renderer visual yang sama dengan Bank Soal ----------
+  function mountLabGeometri(root){
+    if(!root||root.dataset.labReady==='geometry')return;
+    root.dataset.labReady='geometry';
+    root.classList.add('mt-geometry-lab');
+    var defaults={
+      tab:'plane',plane:'persegi',side:6,length:8,width:5,base:6,height:4,radius:4,
+      solid:'kubus',edge:5,depth:4,solidWidth:6,solidHeight:5,prismBase:6,prismHeight:4,prismLength:8,
+      xA:-3,yA:-2,xB:4,yB:3
+    };
+    var state={};
+    Object.keys(defaults).forEach(function(key){state[key]=defaults[key]});
+    var controls=root;
+    root.innerHTML=
+      '<div class="mt-lab-heading"><h3 id="mt-lab-title">Lab Geometri dan Pengukuran</h3>'+
+      '<button type="button" class="mt-lab-reset" data-mg-action="reset" aria-label="Reset semua eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button></div>'+
+      '<p class="mg-intro">Ubah ukuran, putar bangun, dan amati hubungan antara bentuk, luas, volume, serta jarak.</p>'+
+      '<div class="mg-tabs" role="group" aria-label="Pilih eksperimen geometri">'+
+        '<button type="button" data-mg-tab="plane" aria-pressed="true">Bangun datar</button>'+
+        '<button type="button" data-mg-tab="solid" aria-pressed="false">Bangun ruang</button>'+
+        '<button type="button" data-mg-tab="coordinate" aria-pressed="false">Koordinat</button>'+
+      '</div>'+
+      '<div class="mt-lab-layout mg-layout">'+
+        '<section class="mt-lab-workbench mg-workbench" aria-label="Visual eksperimen geometri">'+
+          '<div class="mt-lab-workbench-head"><span class="mg-board-title" data-mg-title>Bangun datar</span></div>'+
+          '<div class="mt-lab-board mg-board" data-mg-board></div>'+
+          '<div class="mg-observation" data-mg-note aria-live="polite"></div>'+
+        '</section>'+
+        '<aside class="mt-lab-controls mg-controls" data-mg-controls aria-label="Kendali eksperimen geometri"></aside>'+
+      '</div>';
+    var board=root.querySelector('[data-mg-board]');
+    var controlsNode=root.querySelector('[data-mg-controls]');
+    var note=root.querySelector('[data-mg-note]');
+    var title=root.querySelector('[data-mg-title]');
+    function fmt(value){
+      var n=Number(value);
+      if(!Number.isFinite(n))return '—';
+      if(Math.abs(n)<0.0000001)n=0;
+      var text=String(Number(n.toFixed(2)));
+      return text.replace('.',',');
+    }
+    function field(key,label,min,max,step,value,unit){
+      return '<div class="mt-lab-control mg-control"><div class="mt-lab-control-label">'+
+        '<label for="mg-'+key+'">'+label+'</label><output data-mg-value="'+key+'" for="mg-'+key+'">'+fmt(value)+(unit?' '+unit:'')+'</output></div>'+
+        '<input id="mg-'+key+'" type="range" data-mg-param="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></div>';
+    }
+    function selector(key,label,options,value){
+      return '<label class="mg-select-control"><span>'+label+'</span><select data-mg-select="'+key+'" aria-label="'+label+'">'+
+        options.map(function(option){return '<option value="'+option[0]+'" '+(option[0]===value?'selected':'')+'>'+option[1]+'</option>'}).join('')+
+        '</select></label>';
+    }
+    function metric(label,value){
+      return '<div class="mg-metric"><span>'+label+'</span><strong>'+value+'</strong></div>';
+    }
+    function planeControls(){
+      var out=selector('plane','Pilih bangun datar',[
+        ['persegi','Persegi'],['persegi_panjang','Persegi panjang'],
+        ['segitiga_siku_siku','Segitiga siku-siku'],['lingkaran','Lingkaran']
+      ],state.plane);
+      if(state.plane==='persegi')out+=field('side','Panjang sisi',1,12,0.5,state.side,'cm');
+      else if(state.plane==='persegi_panjang'){
+        out+=field('length','Panjang',1,16,0.5,state.length,'cm');
+        out+=field('width','Lebar',1,12,0.5,state.width,'cm');
+      }else if(state.plane==='segitiga_siku_siku'){
+        out+=field('base','Alas',1,16,0.5,state.base,'cm');
+        out+=field('height','Tinggi',1,12,0.5,state.height,'cm');
+      }else out+=field('radius','Jari-jari',1,10,0.5,state.radius,'cm');
+      return out+'<p class="mg-control-hint">Ubah ukuran bangun. Gambar dan hasil pengukurannya akan ikut berubah.</p>';
+    }
+    function solidControls(){
+      var out=selector('solid','Pilih bangun ruang',[
+        ['kubus','Kubus'],['balok','Balok'],['prisma_segitiga','Prisma segitiga'],
+        ['tabung','Tabung'],['kerucut','Kerucut'],['bola','Bola']
+      ],state.solid);
+      if(state.solid==='kubus')out+=field('edge','Panjang rusuk',1,12,0.5,state.edge,'cm');
+      else if(state.solid==='balok'){
+        out+=field('solidWidth','Panjang',1,14,0.5,state.solidWidth,'cm');
+        out+=field('depth','Lebar',1,12,0.5,state.depth,'cm');
+        out+=field('solidHeight','Tinggi',1,12,0.5,state.solidHeight,'cm');
+      }else if(state.solid==='prisma_segitiga'){
+        out+=field('prismBase','Alas segitiga',1,12,0.5,state.prismBase,'cm');
+        out+=field('prismHeight','Tinggi segitiga',1,10,0.5,state.prismHeight,'cm');
+        out+=field('prismLength','Panjang prisma',1,14,0.5,state.prismLength,'cm');
+      }else{
+        out+=field('radius','Jari-jari',1,10,0.5,state.radius,'cm');
+        if(state.solid!=='bola')out+=field('solidHeight','Tinggi',1,14,0.5,state.solidHeight,'cm');
+      }
+      return out+'<p class="mg-control-hint">Sentuh dan seret bangun untuk memutar. Pilih tampilan jaring-jaring pada menu di atas kanvas untuk mengamati pembentangannya.</p>';
+    }
+    function coordinateControls(){
+      return field('xA','Koordinat x titik A',-10,10,1,state.xA,'')+
+        field('yA','Koordinat y titik A',-10,10,1,state.yA,'')+
+        field('xB','Koordinat x titik B',-10,10,1,state.xB,'')+
+        field('yB','Koordinat y titik B',-10,10,1,state.yB,'')+
+        '<p class="mg-control-hint">Geser koordinat kedua titik. Jarak dan titik tengah dihitung dari posisi A dan B.</p>';
+    }
+    function planeResult(){
+      var perimeter=0,area=0,description='',g={versi:1,jenis:'bangun_datar',judul:'Bangun datar · ukuran dalam cm',labelUkuran:true,tandaKongruen:true,labelTitik2D:true};
+      if(state.plane==='persegi'){
+        var a=state.side;g.bentuk='persegi';g.sisi=a;
+        perimeter=4*a;area=a*a;description='Keempat sisi persegi sama panjang. Luas diperoleh dari sisi × sisi.';
+      }else if(state.plane==='persegi_panjang'){
+        var p=state.length,l=state.width;g.bentuk='persegi_panjang';g.panjang=p;g.lebar=l;
+        perimeter=2*(p+l);area=p*l;description='Keliling menjumlahkan keempat sisi. Luas diperoleh dari panjang × lebar.';
+      }else if(state.plane==='segitiga_siku_siku'){
+        var b=state.base,h=state.height,hyp=Math.hypot(b,h);g.bentuk='segitiga_siku_siku';g.alas=b;g.tinggi=h;
+        perimeter=b+h+hyp;area=b*h/2;description='Luas segitiga adalah setengah dari alas × tinggi. Sisi miring dihitung dengan Teorema Pythagoras.';
+      }else{
+        var r=state.radius;g.bentuk='lingkaran';g.jariJari=r;
+        perimeter=2*Math.PI*r;area=Math.PI*r*r;description='Keliling lingkaran memakai 2πr, sedangkan luasnya memakai πr².';
+      }
+      return {graph:g,metrics:metric('Keliling',fmt(perimeter)+' cm')+metric('Luas',fmt(area)+' cm²'),note:description};
+    }
+    function solidResult(){
+      var g={versi:1,jenis:'bangun_ruang',judul:'Bangun ruang · ukuran dalam cm',labControls:true,tinggiKanvas:420,labelUkuran:true};
+      var volume=0,surface=0,description='';
+      if(state.solid==='kubus'){
+        var a=state.edge;g.bentuk='kubus';g.sisi=a;
+        volume=a*a*a;surface=6*a*a;description='Kubus memiliki enam sisi persegi yang sama. Volume adalah rusuk³ dan luas permukaan adalah 6 × rusuk².';
+      }else if(state.solid==='balok'){
+        var p=state.solidWidth,l=state.depth,h=state.solidHeight;g.bentuk='balok';g.panjang=p;g.lebar=l;g.tinggi=h;
+        volume=p*l*h;surface=2*(p*l+p*h+l*h);description='Volume balok adalah panjang × lebar × tinggi. Luas permukaan menjumlahkan luas keenam sisinya.';
+      }else if(state.solid==='prisma_segitiga'){
+        var b=state.prismBase,h=state.prismHeight,len=state.prismLength,side=Math.hypot(b,h),baseArea=b*h/2,basePerimeter=b+h+side;
+        g.bentuk='prisma_segitiga';g.alas=b;g.tinggiAlas=h;g.panjangPrisma=len;
+        volume=baseArea*len;surface=2*baseArea+basePerimeter*len;
+        description='Volume prisma adalah luas alas × panjang prisma. Luas permukaan terdiri dari dua alas segitiga dan tiga sisi tegak.';
+      }else if(state.solid==='tabung'){
+        var r=state.radius,t=state.solidHeight;g.bentuk='tabung';g.jariJari=r;g.tinggi=t;
+        volume=Math.PI*r*r*t;surface=2*Math.PI*r*(r+t);description='Tabung memiliki dua lingkaran sebagai alas dan tutup, serta satu sisi lengkung.';
+      }else if(state.solid==='kerucut'){
+        var r2=state.radius,t2=state.solidHeight,slant=Math.hypot(r2,t2);g.bentuk='kerucut';g.jariJari=r2;g.tinggi=t2;
+        volume=Math.PI*r2*r2*t2/3;surface=Math.PI*r2*(r2+slant);description='Volume kerucut adalah sepertiga volume tabung dengan alas dan tinggi yang sama. Garis pelukis diperoleh dari Pythagoras.';
+      }else{
+        var r3=state.radius;g.bentuk='bola';g.jariJari=r3;
+        volume=4*Math.PI*r3*r3*r3/3;surface=4*Math.PI*r3*r3;description='Volume bola adalah 4/3 πr³ dan luas permukaannya 4πr².';
+      }
+      return {graph:g,metrics:metric('Volume',fmt(volume)+' cm³')+metric('Luas permukaan',fmt(surface)+' cm²'),note:description};
+    }
+    function coordinateResult(){
+      var dx=state.xB-state.xA,dy=state.yB-state.yA,distance=Math.hypot(dx,dy),mx=(state.xA+state.xB)/2,my=(state.yA+state.yB)/2;
+      var graph={versi:1,jenis:'koordinat',judul:'Bidang koordinat Kartesius',__viewX:[-10,10],__viewY:[-10,10],hubungkan:true,titik:[
+        {nama:'A',x:state.xA,y:state.yA},{nama:'B',x:state.xB,y:state.yB}
+      ]};
+      return {graph:graph,metrics:metric('Jarak AB',fmt(distance)+' satuan')+metric('Titik tengah','('+fmt(mx)+'; '+fmt(my)+')')+metric('Perubahan koordinat','Δx = '+fmt(dx)+', Δy = '+fmt(dy)),note:'Jarak dihitung dari selisih koordinat X dan Y dengan Teorema Pythagoras.'};
+    }
+    function renderBoard(){
+      var result=state.tab==='plane'?planeResult():state.tab==='solid'?solidResult():coordinateResult();
+      var graph='';
+      if(window.NalarineGraph&&typeof window.NalarineGraph.graphHTML==='function'){
+        graph=window.NalarineGraph.graphHTML(result.graph);
+      }else{
+        graph='<div class="mg-engine-error">Mesin visual Bank Soal belum tersedia. Muat ulang halaman untuk mencoba kembali.</div>';
+      }
+      board.innerHTML=graph+'<div class="mg-metrics">'+result.metrics+'</div>';
+      if(window.NalarineGraph&&typeof window.NalarineGraph.renderAll==='function')window.NalarineGraph.renderAll(board);
+      note.textContent=result.note;
+    }
+    function controlMarkup(){
+      if(state.tab==='plane')return planeControls();
+      if(state.tab==='solid')return solidControls();
+      return coordinateControls();
+    }
+    function titles(){
+      var map={plane:'Bentuk dua dimensi',solid:'Bentuk tiga dimensi',coordinate:'Posisi dan jarak pada bidang'};
+      title.textContent=map[state.tab];
+    }
+    function updateValues(){
+      controlsNode.querySelectorAll('[data-mg-param]').forEach(function(input){
+        var output=controlsNode.querySelector('[data-mg-value="'+input.dataset.mgParam+'"]');
+        if(output)output.textContent=fmt(state[input.dataset.mgParam])+(input.dataset.mgParam==='side'||input.dataset.mgParam==='length'||input.dataset.mgParam==='width'||input.dataset.mgParam==='base'||input.dataset.mgParam==='height'||input.dataset.mgParam==='radius'||input.dataset.mgParam==='edge'||input.dataset.mgParam==='solidWidth'||input.dataset.mgParam==='depth'||input.dataset.mgParam==='solidHeight'||input.dataset.mgParam==='prismBase'||input.dataset.mgParam==='prismHeight'||input.dataset.mgParam==='prismLength'?' cm':'');
+      });
+    }
+    function draw(rebuild){
+      root.querySelectorAll('[data-mg-tab]').forEach(function(button){
+        button.setAttribute('aria-pressed',String(button.dataset.mgTab===state.tab));
+      });
+      titles();
+      if(rebuild)controlsNode.innerHTML=controlMarkup();
+      renderBoard();
+      updateValues();
+    }
+    root.addEventListener('input',function(event){
+      var input=event.target.closest('[data-mg-param]');
+      if(!input||!root.contains(input))return;
+      state[input.dataset.mgParam]=Number(input.value);
+      renderBoard();updateValues();
+    });
+    root.addEventListener('change',function(event){
+      var select=event.target.closest('[data-mg-select]');
+      if(!select||!root.contains(select))return;
+      state[select.dataset.mgSelect]=select.value;
+      draw(true);
+    });
+    root.addEventListener('click',function(event){
+      var tab=event.target.closest('[data-mg-tab]');
+      if(tab){state.tab=tab.dataset.mgTab;draw(true);return}
+      var reset=event.target.closest('[data-mg-action="reset"]');
+      if(reset){Object.keys(defaults).forEach(function(key){state[key]=defaults[key]});draw(true)}
+    });
+    draw(true);
+  }
+
   function susunSegmenMateri(target){
     if(!target||target.dataset.segmented==='1')return;
     var nodes=Array.prototype.slice.call(target.childNodes),sections=[];
@@ -1955,7 +2158,15 @@
       target.querySelectorAll('.mt-lesson-segment').forEach(function(segment){segment.open=shouldOpen});
     });
   }
-  function tampilkanMateri(n,el){var target=el.querySelector('[data-materi-content]');if(!target)return;var isi=MATERI_PEMBELAJARAN[n.id];if(isi){target.innerHTML=isi;susunSegmenMateri(target);typesetMateri(target)}if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(el.querySelector('[data-materi-lab]'));else if(n.id==='pk.aljabar')mountLabAljabar(el.querySelector('[data-materi-lab]'))}
+  function tampilkanMateri(n,el){
+    var target=el.querySelector('[data-materi-content]'),isi=MATERI_PEMBELAJARAN[n.id];
+    if(target&&isi){target.innerHTML=isi;susunSegmenMateri(target);typesetMateri(target)}
+    var lab=el.querySelector('[data-materi-lab]');
+    if(!lab)return;
+    if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(lab);
+    else if(n.id==='pk.aljabar')mountLabAljabar(lab);
+    else if(n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran')mountLabGeometri(lab);
+  }
 
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
     var nsub=(n.type==='subtes'||n.type==='rumpun'||n.type==='topik')?subDari(n).length:null,ntop=n.type==='rumpun'?topikTampak(n.r).length:n.type==='subtes'?taksonomiMapel(n.s).rumpun.reduce(function(a,r){return a+topikTampak(r).length},0):null;
@@ -1972,7 +2183,7 @@
       h+='<section class="card mt-lesson" data-materi-id="'+esc(n.id)+'" aria-labelledby="mt-lesson-title">'
         +'<header class="mt-lesson-header"><h4 id="mt-lesson-title">Materi pembelajaran</h4></header>'
         +'<article class="mt-lesson-content" data-materi-content="'+esc(n.id)+'" aria-label="Teks materi '+esc(n.nama)+'"></article>'
-        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
+        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'||n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
         +'</section>';
     }
     h+=statCard(n);
