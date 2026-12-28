@@ -1665,3 +1665,153 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     transition: none;
   }
 }
+
+
+/* Data and storage: group routine maintenance together, isolate account deletion. */
+#pengaturan .set-panel[data-isi="data"] {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+#pengaturan .set-panel[data-isi="data"] > .set-data-card,
+#pengaturan .set-panel[data-isi="data"] > .set-data-danger {
+  grid-column: 1;
+  min-width: 0;
+}
+#pengaturan .set-panel[data-isi="data"] .set-data-card {
+  display: block;
+  padding: 22px 24px;
+}
+#pengaturan .set-data-section + .set-data-section {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-data-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#pengaturan .set-data-section-head .kartu-judul,
+#pengaturan .set-data-sync .kartu-judul {
+  margin: 0;
+}
+#pengaturan .set-data-section-head > p,
+#pengaturan .set-data-sync .muted {
+  max-width: 66ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-data-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  min-width: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-data-sync {
+  padding: 0;
+  border-top: 0;
+}
+#pengaturan .set-data-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+#pengaturan .set-data-copy h4 {
+  margin: 0;
+  color: var(--set-ink);
+  font: 500 14px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-data-copy .muted {
+  margin: 0;
+  max-width: 66ch;
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-data-row > .btn {
+  min-width: 132px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+#pengaturan .set-data-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+#pengaturan .set-data-export-actions .btn {
+  min-height: 40px;
+}
+#pengaturan .set-data-feedback {
+  min-height: 18px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-panel[data-isi="data"] > .set-data-danger {
+  padding: 20px 22px;
+}
+#pengaturan .set-data-danger .kartu-judul {
+  margin-bottom: 8px;
+}
+#pengaturan .set-data-danger > .muted {
+  max-width: 70ch;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+#pengaturan .set-data-danger #blok-hapus {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, #B45353 22%, var(--set-line));
+}
+#pengaturan .set-data-danger #blok-hapus .label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--set-ink);
+}
+#pengaturan .set-data-danger #blok-hapus .input {
+  max-width: 360px;
+}
+#pengaturan .set-data-danger #blok-hapus .aksi {
+  margin-top: 12px;
+}
+#pengaturan .set-data-danger #pesan-hapus {
+  margin: 10px 0 0;
+}
+@media (max-width: 640px) {
+  #pengaturan .set-panel[data-isi="data"] .set-data-card {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-data-section + .set-data-section {
+    margin-top: 18px;
+    padding-top: 17px;
+  }
+  #pengaturan .set-data-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 14px 0;
+  }
+  #pengaturan .set-data-sync {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #pengaturan .set-data-row > .btn {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+  }
+  #pengaturan .set-data-export-actions {
+    gap: 8px;
+  }
+  #pengaturan .set-panel[data-isi="data"] > .set-data-danger {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-data-danger #blok-hapus .input {
+    max-width: none;
+  }
+}
