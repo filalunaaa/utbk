@@ -1498,3 +1498,170 @@ html[data-theme="dark"] body[data-hal="pengaturan"] .nl-pop.nl-pilih.nl-pengatur
     transition: none;
   }
 }
+
+
+/* Privacy: one clear control group, with the data boundary shown beside it. */
+#pengaturan .set-panel[data-isi="privasi"] {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+#pengaturan .set-panel[data-isi="privasi"] .set-privacy-card {
+  grid-column: 1;
+  min-width: 0;
+  padding: 22px 24px;
+}
+#pengaturan .set-privacy-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#pengaturan .set-privacy-section-head .kartu-judul {
+  margin-bottom: 0;
+}
+#pengaturan .set-privacy-section-head .muted {
+  margin: 0;
+  max-width: 58ch;
+}
+#pengaturan .set-privacy-options {
+  margin-top: 16px;
+}
+#pengaturan .set-privacy-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 18px;
+  min-height: 68px;
+  padding: 14px 0;
+  border-top: 1px solid var(--set-line);
+  color: var(--set-ink);
+  cursor: pointer;
+}
+#pengaturan .set-privacy-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+#pengaturan .set-privacy-copy strong {
+  color: var(--set-ink);
+  font: 500 14px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-privacy-copy small {
+  color: var(--set-muted);
+  font: 400 12px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-privacy-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 28px;
+}
+#pengaturan .set-privacy-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+#pengaturan .set-privacy-track {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--set-muted) 24%, var(--set-stone));
+  transition: background-color 140ms ease;
+}
+#pengaturan .set-privacy-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--set-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  transition: transform 140ms ease;
+}
+#pengaturan .set-privacy-toggle:checked + .set-privacy-track {
+  background: var(--set-ink);
+}
+#pengaturan .set-privacy-toggle:checked + .set-privacy-track::after {
+  transform: translateX(18px);
+}
+#pengaturan .set-privacy-toggle:focus-visible + .set-privacy-track {
+  outline: 2px solid var(--set-accent);
+  outline-offset: 3px;
+}
+#pengaturan .set-privacy-row:hover .set-privacy-copy strong {
+  color: var(--set-accent);
+}
+#pengaturan .set-privacy-block + .set-privacy-block {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--set-line);
+}
+#pengaturan .set-privacy-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 14px;
+}
+#pengaturan .set-privacy-info-group {
+  min-width: 0;
+}
+#pengaturan .set-privacy-info-group + .set-privacy-info-group {
+  padding-left: 22px;
+  border-left: 1px solid var(--set-line);
+}
+#pengaturan .set-privacy-info-group h4 {
+  margin: 0 0 8px;
+  color: var(--set-ink);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-privacy-info-group p {
+  margin: 0 0 6px;
+  color: var(--set-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#pengaturan .set-privacy-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--set-line);
+  color: var(--set-muted);
+  font: 400 12px/1.55 "Fredoka", system-ui, sans-serif;
+}
+@media (max-width: 640px) {
+  #pengaturan .set-panel[data-isi="privasi"] .set-privacy-card {
+    padding: 18px 16px !important;
+  }
+  #pengaturan .set-privacy-row {
+    min-height: 72px;
+    gap: 12px;
+  }
+  #pengaturan .set-privacy-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #pengaturan .set-privacy-info-group + .set-privacy-info-group {
+    padding: 14px 0 0;
+    border-top: 1px solid var(--set-line);
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pengaturan .set-privacy-track,
+  #pengaturan .set-privacy-track::after {
+    transition: none;
+  }
+}
