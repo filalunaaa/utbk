@@ -317,3 +317,11 @@
   fill: #DDECE3 !important;
   stroke: #5C866C !important;
 }
+
+
+/* Projection helpers are open SVG paths, not filled polygons. Explicitly
+   disable SVG's default closing fill so they cannot paint the triangle areas. */
+#materi .mt-lesson-content svg .mt-kartesius-projection {
+  fill: none !important;
+  fill-opacity: 0 !important;
+}
