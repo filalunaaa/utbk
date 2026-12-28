@@ -1264,12 +1264,12 @@
 <figure style="margin:20px 0 22px">
 <svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan dua segitiga siku-siku dari titik asal menuju A (3,2) dan B (-2,4)" style="display:block;width:100%;height:auto">
 <rect x="0" y="0" width="620" height="330" fill="#FFFFFF"/>
-<path class="mt-kartesius-triangle mt-kartesius-triangle-a" d="M310 210 L430 210 L430 130 Z" fill="#DCEBFA" fill-opacity="1" stroke="#587EA9" stroke-width="1.8" stroke-linejoin="round"/>
-<path class="mt-kartesius-triangle mt-kartesius-triangle-b" d="M310 210 L230 210 L230 50 Z" fill="#DDECE3" fill-opacity="1" stroke="#5C866C" stroke-width="1.8" stroke-linejoin="round"/>
 <g stroke="#E5E1D8" stroke-width="1">
 <path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
 <path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550 M70 290H550"/>
 </g>
+<path class="mt-kartesius-triangle mt-kartesius-triangle-a" d="M310 210 L430 210 L430 130 Z" fill="#DCEBFA" fill-opacity="1" stroke="#587EA9" stroke-width="1.8" stroke-linejoin="round"/>
+<path class="mt-kartesius-triangle mt-kartesius-triangle-b" d="M310 210 L230 210 L230 50 Z" fill="#DDECE3" fill-opacity="1" stroke="#5C866C" stroke-width="1.8" stroke-linejoin="round"/>
 <g stroke="#141413" stroke-width="1.8">
 <path d="M70 210H565 M310 322V24"/>
 <path d="M565 170l-8 -4v8z M310 24l-4 8h8z" fill="#141413"/>
@@ -1290,7 +1290,7 @@
 <text x="322" y="225" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
 </g>
 </svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Bidang biru muda menunjukkan segitiga siku-siku dari titik asal ke A (3,2), sedangkan bidang hijau muda menunjukkan segitiga dari titik asal ke B (−2,4). Garis kisi tetap terlihat agar proyeksi mendatar dan tegaknya mudah dibaca.</figcaption>
+<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Arsiran biru muda menunjukkan segitiga O–A (3,2), sedangkan arsiran hijau muda menunjukkan segitiga O–B (−2,4). Bidang segitiga menutupi garis kisi di bawahnya; garis kisi hanya tampak di luar arsiran.</figcaption>
 </figure>
 <p>Bidang koordinat terbagi menjadi empat kuadran. Kuadran I berada di kanan atas dan memiliki $x$ serta $y$ positif. Kuadran II berada di kiri atas, sehingga $x$ negatif dan $y$ positif. Kuadran III berada di kiri bawah dan kedua koordinat negatif. Kuadran IV berada di kanan bawah, dengan $x$ positif dan $y$ negatif. Titik yang berada tepat pada sumbu tidak termasuk kuadran.</p>
 <p>Koordinat sering dipakai untuk membaca denah dan grafik. Namun, posisi titik tidak selalu menunjukkan ukuran sebenarnya jika skala gambar tidak diberikan. Pada bidang koordinat matematika, jarak satu satuan pada sumbu-$x$ dan sumbu-$y$ biasanya dianggap sama, kecuali soal menyatakan pengaturan lain.</p>
