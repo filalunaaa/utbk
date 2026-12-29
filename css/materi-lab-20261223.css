@@ -1856,3 +1856,31 @@
     grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
   }
 }
+
+
+/* Shared lab focus treatment.
+   Pointer/touch focus does not need a full-width outline around slider tracks.
+   Keyboard focus remains visible, with a compact neutral ring instead of navy. */
+#materi .mt-lab.mt-lab-pointer-active :is(button,input,select,textarea,[tabindex]):focus,
+#materi .mt-lab.mt-lab-pointer-active :is(button,input,select,textarea,[tabindex]):focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+#materi .mt-lab:not(.mt-lab-pointer-active) input[type="range"]:focus,
+#materi .mt-lab:not(.mt-lab-pointer-active) input[type="range"]:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+#materi .mt-lab:not(.mt-lab-pointer-active) input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(20, 20, 19, .16) !important;
+}
+#materi .mt-lab:not(.mt-lab-pointer-active) input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(20, 20, 19, .16) !important;
+}
+#materi .mt-lab:not(.mt-lab-pointer-active) :is(button,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid #A8A298 !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
