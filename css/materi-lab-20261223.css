@@ -1303,3 +1303,15 @@
   #materi .mt-stat-lab .sd-marker-label { font-size: 18px; }
   #materi .mt-stat-lab .sd-axis-title { font-size: 18px; }
 }
+
+
+/* Keep dataset controls below the chart on every screen width. */
+#materi .mt-stat-lab .sd-data-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+#materi .mt-stat-lab .sd-data-layout > .sd-editor {
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid var(--sd-line);
+}
