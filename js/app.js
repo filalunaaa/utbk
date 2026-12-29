@@ -553,8 +553,8 @@ async function pastikanSoalBawaanUntukSetup() {
     try {
       await DefaultSoal.muat();
       if (document.body.dataset.hal === 'setup' && !modeAdmin) {
-        renderPilihSumber();
-        buatTopik();
+        // Muat ulang bank tanpa menghapus pilihan filter yang sedang diatur pengguna.
+        buatTopik({ pertahankanPilihan: true });
         hitungSoal();
       }
       return true;
@@ -1973,7 +1973,14 @@ document.addEventListener('click', (e) => {
 });
 // Subtopik satu soal (bisa lebih dari satu), dari subtopikId / subtopikIds.
 function idSub(s) { return [...new Set([s.subtopikId, ...(s.subtopikIds || [])].filter(Boolean))]; }
-// Baca pilihan per topik. Subtopik yang dicentang menjadi whitelist, bukan sekadar pengecualian.
+// Gunakan hanya ID subtopik yang memang berada di bawah topik soal pada mapel yang sama.
+function idSubLatihan(s) {
+  const tax = topikTaxUntukSoal(s);
+  if (!tax) return [];
+  const sah = new Set((tax.topik.sub || []).map((sb) => sb.id));
+  return idSub(s).filter((id) => id === tax.topik.id || sah.has(id));
+}
+// Pilihan disimpan berdasarkan ID taksonomi, bukan nama tampilan.
 function pilihanTaksonomiLatihan() {
   const pilihan = new Map();
   document.querySelectorAll('#pilih-topik .tp-blok').forEach((blok) => {
@@ -1981,7 +1988,7 @@ function pilihanTaksonomiLatihan() {
     if (!tp || !tp.checked) return;
     const sub = [...blok.querySelectorAll('input[data-sub]')];
     const terpilih = sub.filter((i) => i.checked).map((i) => i.dataset.sub);
-    pilihan.set(tp.value, {
+    pilihan.set(tp.dataset.tpId || ('nama:' + tp.value), {
       punyaSubtopik: sub.length > 0,
       semuaSubtopik: sub.length > 0 && terpilih.length === sub.length,
       topikId: tp.dataset.tpId || '',
@@ -1991,12 +1998,13 @@ function pilihanTaksonomiLatihan() {
   return pilihan;
 }
 function lolosPilihanTaksonomi(s, pilihan) {
-  const filter = pilihan.get(namaTopikResmi(s));
+  const tax = topikTaxUntukSoal(s);
+  const kunci = tax ? tax.topik.id : (modeAdmin && s.topik ? 'nama:' + s.topik : '');
+  const filter = kunci ? pilihan.get(kunci) : null;
   if (!filter) return false;
   if (!filter.punyaSubtopik) return true;
-  const ids = idSub(s);
-  // Soal lama yang baru dipetakan sampai tingkat topik tetap muncul saat seluruh subtopik dipilih,
-  // tetapi tidak boleh menyusup ke sesi yang hanya meminta satu subtopik tertentu.
+  const ids = idSubLatihan(s);
+  // Soal yang hanya diketahui sampai tingkat topik masuk hanya saat semua subtopik dipilih.
   if (!ids.length || ids.includes(filter.topikId)) return filter.semuaSubtopik;
   return ids.some((id) => filter.subtopik.has(id));
 }
@@ -2047,43 +2055,67 @@ function ringkasTopik(bukaSebelumnya = false) {
 }
 // Daftar topik dibangun dari taksonomi (sama dengan Jelajahi Materi), bukan dari soal yang ada,
 // supaya hierarki tetap tampil walau sumber soal masih kosong atau belum termuat.
-function buatTopik() {
+function buatTopik({ pertahankanPilihan = false } = {}) {
+  const statusLama = new Map();
+  const grupTerbukaLama = new Set();
+  const filterTouchedLama = !!window._filterTopikTouched;
+  if (pertahankanPilihan) {
+    document.querySelectorAll('#pilih-topik .tp-blok').forEach((blok) => {
+      const tp = blok.querySelector('input[data-tp]');
+      if (!tp) return;
+      const kunci = tp.dataset.tpId || ('nama:' + tp.value);
+      statusLama.set(kunci, {
+        checked: tp.checked,
+        subtopik: new Set([...blok.querySelectorAll('input[data-sub]:checked')].map((i) => i.dataset.sub)),
+        terbuka: blok.classList.contains('buka')
+      });
+    });
+    document.querySelectorAll('#pilih-topik .pv-grup:not(.tutup)').forEach((grup) => grupTerbukaLama.add(grup.dataset.kunci));
+  }
   const mapel = nilai('mapel');
   const soalPilih = sumberSoal().filter((s) => (mapel === 'semua' || s.mataPelajaran === mapel) && (modeAdmin || s.status !== 'draf'));
-  const jTopik = {}, jSub = {};
+  const jTopik = {}, jSub = {}, jLain = {};
   soalPilih.forEach((s) => {
-    const n = namaTopikResmi(s);
-    jTopik[n] = (jTopik[n] || 0) + 1;
-    idSub(s).forEach((id) => { jSub[id] = (jSub[id] || 0) + 1; });
+    const tax = topikTaxUntukSoal(s);
+    if (tax) jTopik[tax.topik.id] = (jTopik[tax.topik.id] || 0) + 1;
+    else {
+      const nama = s.topik || 'Topik belum dipetakan';
+      jLain[nama] = (jLain[nama] || 0) + 1;
+    }
+    idSubLatihan(s).forEach((id) => { jSub[id] = (jSub[id] || 0) + 1; });
   });
   const dikenal = new Set(), grup = [];
   Object.keys(TAKSONOMI).forEach((k) => TAKSONOMI[k].rumpun.forEach((r) => {
     r.topik.forEach((tp) => dikenal.add(tp.nama));
     if (mapel !== 'semua' && k !== namaMapelTaksonomi(mapel)) return;
-    const topik = r.topik.filter((tp) => !(r.sembunyiKosong && !jTopik[tp.nama]));
+    const topik = r.topik.filter((tp) => !(r.sembunyiKosong && !jTopik[tp.id]));
     if (topik.length) grup.push({ kunci: k + '|' + r.id, nama: r.nama, mapel: k, topik });
   }));
-  const lain = Object.keys(jTopik).filter((n) => !dikenal.has(n)).sort((x, y) => x.localeCompare(y));
-  // Topik di luar taksonomi hanya ditampilkan kepada admin untuk audit/pemetaan, bukan sebagai filter latihan pengguna.
+  const lain = Object.keys(jLain).filter((n) => !dikenal.has(n)).sort((x, y) => x.localeCompare(y));
+  // Topik di luar taksonomi tetap dapat diaudit admin, tetapi tidak menjadi pilihan pengguna.
   if (modeAdmin && lain.length) grup.push({ kunci: '_lain', nama: 'Belum dipetakan ke taksonomi', mapel: '', topik: lain.map((n) => ({ nama: n, sub: [] })) });
   const blok = (tp) => {
-    const n = jTopik[tp.nama] || 0, subs = tp.sub || [];
-    return `<div class="tp-blok${n ? '' : ' nol'}">
-      <label class="chip pv-chip"><input type="checkbox" value="${esc(tp.nama)}" data-tp data-tp-id="${esc(tp.id)}" checked><span>${esc(tp.nama)}</span><em>${n} soal</em></label>
-      ${subs.length ? `<button type="button" class="sb-toggle" data-sb aria-expanded="false">${subs.length} subtopik</button>
-      <div class="sb-isi" hidden>${subs.map((sb) => `<label class="chip sb-chip${jSub[sb.id] ? '' : ' nol'}"><input type="checkbox" data-sub="${esc(sb.id)}" checked><span>${esc(sb.nama)}</span><em>${jSub[sb.id] || 0}</em></label>`).join('')}</div>` : ''}
+    const kunci = tp.id || ('nama:' + tp.nama);
+    const lama = pertahankanPilihan ? statusLama.get(kunci) : null;
+    const n = tp.id ? (jTopik[tp.id] || 0) : (jLain[tp.nama] || 0);
+    const subs = tp.sub || [];
+    const terbuka = lama ? lama.terbuka : false;
+    return `<div class="tp-blok${n ? '' : ' nol'}${terbuka ? ' buka' : ''}">
+      <label class="chip pv-chip"><input type="checkbox" value="${esc(tp.nama)}" data-tp data-tp-id="${esc(tp.id || '')}" ${lama ? (lama.checked ? 'checked' : '') : 'checked'}><span>${esc(tp.nama)}</span><em>${n} soal</em></label>
+      ${subs.length ? `<button type="button" class="sb-toggle" data-sb aria-expanded="${terbuka}">${subs.length} subtopik</button>
+      <div class="sb-isi" ${terbuka ? '' : 'hidden'}>${subs.map((sb) => `<label class="chip sb-chip${jSub[sb.id] ? '' : ' nol'}"><input type="checkbox" data-sub="${esc(sb.id)}" ${lama ? (lama.subtopik.has(sb.id) ? 'checked' : '') : 'checked'}><span>${esc(sb.nama)}</span><em>${jSub[sb.id] || 0}</em></label>`).join('')}</div>` : ''}
     </div>`;
   };
   const html = grup.map((g) => {
-    const totalSoal = g.topik.reduce((t, tp) => t + (jTopik[tp.nama] || 0), 0);
+    const totalSoal = g.topik.reduce((t, tp) => t + (tp.id ? (jTopik[tp.id] || 0) : (jLain[tp.nama] || 0)), 0);
     const jmlSub = g.topik.reduce((t, tp) => t + (tp.sub || []).length, 0);
     const kodeMapel = g.mapel === 'Pengetahuan Kuantitatif' ? 'PK' : g.mapel === 'Penalaran Matematika' ? 'PM' : g.mapel;
     const labelMapel = document.documentElement.classList.contains('perangkat-android') ? kodeMapel : g.mapel;
     const tag = g.mapel ? `<span class="pv-tag">${esc(labelMapel)}</span>` : '';
-    const bukaGrup = window._pvBuka && window._pvBuka.has(g.kunci);
+    const bukaGrup = pertahankanPilihan ? grupTerbukaLama.has(g.kunci) : window._pvBuka && window._pvBuka.has(g.kunci);
     return `<div class="pv-grup${bukaGrup ? '' : ' tutup'}" data-kunci="${esc(g.kunci)}">
       <div class="pv-head">
-        <button type="button" class="pv-judul" data-buka aria-expanded="${bukaGrup}"><span class="pv-panah">${bukaGrup ? '&#9662;' : '&#9656;'}</span><span class="pv-dot"></span>${esc(g.nama)}${tag}</button>
+        <button type="button" class="pv-judul" data-buka aria-expanded="${!!bukaGrup}"><span class="pv-panah">${bukaGrup ? '&#9662;' : '&#9656;'}</span><span class="pv-dot"></span>${esc(g.nama)}${tag}</button>
         <span class="pv-jml">${g.topik.length} topik${jmlSub ? ' · ' + jmlSub + ' subtopik' : ''} · ${totalSoal} soal</span>
         <span class="pv-aksi"><button type="button" class="tp-link" data-pv="pilih">Semua</button><button type="button" class="tp-link" data-pv="kosong">Kosong</button></span>
       </div>
@@ -2092,10 +2124,44 @@ function buatTopik() {
   }).join('');
   const catatan = soalPilih.length ? '' : '<p class="tp-catatan muted">Belum ada soal pada sumber ini. Struktur materi tetap ditampilkan; tambahkan soal lewat Bank Soal.</p>';
   $('pilih-topik').innerHTML = catatan + html;
-  // Tampilan awal berarti semua materi dipilih. Interaksi pertama pada checkbox akan
-  // memulai pilihan eksplisit agar satu subtopik tidak bercampur dengan topik lain.
-  window._filterTopikTouched = false;
+  window._filterTopikTouched = pertahankanPilihan ? filterTouchedLama : false;
+  terapkanPencarianTopik();
   hitungSoal();
+}
+// Cari rumpun, topik, dan subtopik tanpa mengubah pilihan yang sudah dicentang.
+function terapkanPencarianTopik() {
+  const q = String($('tp-cari')?.value || '').trim().toLocaleLowerCase('id');
+  let terlihat = 0;
+  document.querySelectorAll('#pilih-topik .pv-grup').forEach((grup) => {
+    let ada = 0;
+    const namaRumpun = (grup.querySelector('.pv-judul')?.textContent || '').toLocaleLowerCase('id');
+    const rumpunCocok = !!q && namaRumpun.includes(q);
+    grup.querySelectorAll('.tp-blok').forEach((blok) => {
+      const tp = blok.querySelector('input[data-tp]');
+      const namaTopik = (tp?.value || '').toLocaleLowerCase('id');
+      const sub = [...blok.querySelectorAll('input[data-sub]')];
+      const cocokTopik = !q || rumpunCocok || namaTopik.includes(q);
+      const cocokSub = sub.filter((i) => (i.nextElementSibling?.textContent || '').toLocaleLowerCase('id').includes(q));
+      const cocok = cocokTopik || cocokSub.length > 0;
+      blok.hidden = !cocok;
+      if (cocok) ada++;
+      sub.forEach((i) => {
+        const label = i.closest('label');
+        if (label) label.hidden = !!q && !cocokTopik && !cocokSub.includes(i);
+      });
+      if (q && !cocokTopik && cocokSub.length) {
+        blok.classList.add('buka');
+        const isi = blok.querySelector('.sb-isi');
+        const tombol = blok.querySelector('[data-sb]');
+        if (isi) isi.hidden = false;
+        if (tombol) tombol.setAttribute('aria-expanded', 'true');
+      }
+    });
+    grup.hidden = ada === 0;
+    terlihat += ada;
+  });
+  const nihil = $('tp-nihil');
+  if (nihil) nihil.hidden = terlihat > 0;
 }
 // Saat PK/PM berubah, bangun ulang topik sesuai kunci taksonomi (nama lengkap).
 document.querySelectorAll('input[name="mapel"]').forEach((i) => i.addEventListener('change', () => {
@@ -5482,6 +5548,19 @@ function topikTaxById(id) {
   }
   return null;
 }
+// Kunci topik harus selaras dengan mapel soal. ID lintas-mapel yang salah tidak boleh
+// mengambil alih klasifikasi; gunakan nama resmi/legacy pada mapel yang benar sebagai pemulihan.
+function topikTaxUntukSoal(s) {
+  if (!s || typeof TAKSONOMI === 'undefined') return null;
+  const mapel = namaMapelTaksonomi(s.mataPelajaran);
+  const byId = topikTaxById(s.topikId);
+  if (byId && byId.mapel === mapel) return byId;
+  const byNama = cariTopikTax(s.mataPelajaran, s.topik);
+  if (byNama) return byNama;
+  const idLama = topikTaxById(s.subtopikId);
+  if (idLama && idLama.mapel === mapel) return idLama;
+  return null;
+}
 // Kode mapel pada soal/form berbeda dari nama kunci pada objek TAKSONOMI.
 function namaMapelTaksonomi(mapel) {
   return ({ PK: 'Pengetahuan Kuantitatif', PM: 'Penalaran Matematika' })[mapel] || mapel;
@@ -5497,12 +5576,10 @@ function cariTopikTax(mapel, nama) {
   })));
   return hasil.length === 1 ? hasil[0] : null;
 }
-// Nama topik resmi untuk satu soal. Dipakai di menu, filter, dan statistik supaya nama lama tidak terpisah.
+// Nama topik resmi selalu diselesaikan dalam mapel yang sama, bukan hanya berdasarkan ID mentah.
 function namaTopikResmi(s) {
-  const byId = topikTaxById(s.topikId) || topikTaxById(s.subtopikId); // subtopikId yang berisi ID topik tetap dikenali
-  if (byId) return byId.topik.nama;
-  const m = cariTopikTax(s.mataPelajaran, s.topik);
-  return m ? m.topik.nama : (s.topik || '');
+  const tax = topikTaxUntukSoal(s);
+  return tax ? tax.topik.nama : (s.topik || '');
 }
 function renderRumpunForm(terpilih) {
   const k = namaMapelTaksonomi(nilai('f-mapel'));
@@ -6598,8 +6675,8 @@ function subTopikRekHTML(r) {
     </li>`).join('');
   return fokusSubHTML(rc) + `<details class="rek-subs"><summary>Rincian ${rc.subs.length} subtopik</summary><ul class="rek-sublist">${baris}</ul></details>`;
 }
-// Latihan langsung untuk satu subtopik: hanya soal yang ditandai subtopik itu
-function latihanSubtopik(id) {
+// Latihan langsung untuk satu subtopik: filter dipertahankan sampai sesi selesai dibuat.
+async function latihanSubtopik(id) {
   const M = window._mt && window._mt();
   if (!M) return;
   M.mulai(id);
@@ -6608,9 +6685,15 @@ function latihanSubtopik(id) {
   document.querySelectorAll('#pilih-level input').forEach((i) => (i.checked = true));
   window._subAktif = id;
   hitungSoal();
-  if (soalTerfilter().length) { window._tanpaRekam = true; mulai(); }
-  window._subAktif = null;
-  const si = $('sub-info'); if (si) si.hidden = true;
+  try {
+    if (soalTerfilter().length) {
+      window._tanpaRekam = true;
+      await mulai();
+    }
+  } finally {
+    window._subAktif = null;
+    const si = $('sub-info'); if (si) si.hidden = true;
+  }
 }
 // ---------- Rekomendasi belajar (dari statistik) ----------
 function renderRekomendasi() {
@@ -7440,6 +7523,24 @@ $('pilih-waktu').addEventListener('change', (e) => {
   PengaturanApp.simpan({ ...PengaturanApp.ambil(), waktuPerSoal: v });
   DETIK_PER_SOAL = v;
   ringkasSesi();
+});
+// Pencarian topik, subtopik, dan rumpun tidak boleh mengubah centang filter.
+$('tp-cari').addEventListener('input', terapkanPencarianTopik);
+$('tp-semua').addEventListener('click', () => {
+  document.querySelectorAll('#pilih-topik .tp-blok').forEach((blok) => {
+    blok.querySelectorAll('input').forEach((i) => { i.checked = true; });
+    labelSub(blok);
+  });
+  window._filterTopikTouched = true;
+  hitungSoal();
+});
+$('tp-kosong').addEventListener('click', () => {
+  document.querySelectorAll('#pilih-topik .tp-blok').forEach((blok) => {
+    blok.querySelectorAll('input').forEach((i) => { i.checked = false; });
+    labelSub(blok);
+  });
+  window._filterTopikTouched = true;
+  hitungSoal();
 });
 // Akses pengaturan sesi tetap tersedia melalui navigasi Latihan.
 // Saat sumber soal berubah, bangun ulang penghitung per topik dan subtopik.
