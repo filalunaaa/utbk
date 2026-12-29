@@ -1305,13 +1305,18 @@
 }
 
 
-/* Keep dataset controls below the chart on every screen width. */
-#materi .mt-stat-lab .sd-data-layout {
+/* Keep every statistics workspace vertically ordered: visualization first, controls and results below. */
+#materi .mt-stat-lab .sd-data-layout,
+#materi .mt-stat-lab .sd-analysis {
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 #materi .mt-stat-lab .sd-data-layout > .sd-editor {
   padding: 20px 0 0;
   border: 0;
+  border-top: 1px solid var(--sd-line);
+}
+#materi .mt-stat-lab .sd-analysis > .sd-analysis-side {
+  padding-top: 20px;
   border-top: 1px solid var(--sd-line);
 }
