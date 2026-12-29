@@ -3405,6 +3405,13 @@
     if(target&&isi){target.innerHTML=isi;susunSegmenMateri(target);typesetMateri(target)}
     var lab=el.querySelector('[data-materi-lab]');
     if(!lab)return;
+    // Pointer/touch focus should not draw a full-width outline around sliders and controls.
+    // Keyboard navigation removes this class so accessible focus indicators remain visible.
+    if(lab.dataset.pointerFocusMode!=='1'){
+      lab.dataset.pointerFocusMode='1';
+      lab.addEventListener('pointerdown',function(){lab.classList.add('mt-lab-pointer-active')},true);
+      lab.addEventListener('keydown',function(){lab.classList.remove('mt-lab-pointer-active')},true);
+    }
     if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(lab);
     else if(n.id==='pk.peluang-dan-kombinatorika')mountLabPeluang(lab);
     else if(n.id==='pk.aljabar')mountLabAljabar(lab);
