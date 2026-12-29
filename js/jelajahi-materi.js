@@ -2064,7 +2064,7 @@
         ['transport','Data kualitatif nominal'],
         ['relationship','Data bivariat']
       ];
-      return '<label class="sd-dataset"><span>Data contoh</span><select data-sd-dataset aria-label="Pilih kumpulan data">'+labels.map(function(item){
+      return '<label class="sd-dataset"><span>Dataset</span><select data-sd-dataset aria-label="Pilih kumpulan data">'+labels.map(function(item){
         return '<option value="'+item[0]+'"'+(state.dataset===item[0]?' selected':'')+'>'+item[1]+'</option>';
       }).join('')+'</select></label>';
     }
@@ -2072,19 +2072,19 @@
       var rows=d.values.map(function(value,index){
         return '<div class="sd-value-row"><label><span>'+String(index+1).padStart(2,'0')+'</span><input type="number" step="any" data-sd-value="'+index+'" value="'+escapeHtml(value)+'" aria-label="Nilai data ke-'+(index+1)+'"></label><button type="button" data-sd-remove="'+index+'" aria-label="Hapus data ke-'+(index+1)+'"'+(d.values.length<=3?' disabled':'')+'>Hapus</button></div>';
       }).join('');
-      return '<section class="sd-editor"><h4>Data mentah</h4><p>Ubah angka di tabel. Diagram dan hasil analisis akan mengikuti data terbaru.</p><div class="sd-value-list">'+rows+'</div><div class="sd-add-row"><input type="number" step="any" data-sd-new placeholder="Nilai baru" aria-label="Nilai baru"><button type="button" data-sd-add>Tambah nilai</button></div><small>'+d.values.length+' pengamatan · satuan '+escapeHtml(d.unit||'')+'</small></section>';
+      return '<section class="sd-editor"><h4>Data mentah</h4><div class="sd-value-list">'+rows+'</div><div class="sd-add-row"><input type="number" step="any" data-sd-new placeholder="Nilai baru" aria-label="Nilai baru"><button type="button" data-sd-add>Tambah nilai</button></div><small>'+d.values.length+' pengamatan</small></section>';
     }
     function categoryEditor(d){
       var rows=d.categories.map(function(item,index){
         return '<div class="sd-category-row"><input type="text" data-sd-category-name="'+index+'" value="'+escapeHtml(item.name)+'" aria-label="Nama kategori '+(index+1)+'"><input type="number" min="0" step="1" data-sd-category-value="'+index+'" value="'+item.value+'" aria-label="Frekuensi '+escapeHtml(item.name)+'"><button type="button" data-sd-remove-category="'+index+'" aria-label="Hapus kategori '+escapeHtml(item.name)+'"'+(d.categories.length<=1?' disabled':'')+'>Hapus</button></div>';
       }).join('');
-      return '<section class="sd-editor"><h4>Frekuensi kategori</h4><p>Ubah nama kategori atau jumlah pengamatannya. Jumlah keseluruhan dihitung otomatis.</p><div class="sd-category-list">'+rows+'</div><div class="sd-add-category"><input type="text" data-sd-new-category placeholder="Nama kategori" aria-label="Nama kategori baru"><input type="number" min="0" step="1" data-sd-new-category-value value="1" aria-label="Frekuensi kategori baru"><button type="button" data-sd-add-category>Tambah</button></div><small>'+d.categories.reduce(function(total,item){return total+item.value},0)+' pengamatan keseluruhan</small></section>';
+      return '<section class="sd-editor"><h4>Frekuensi kategori</h4><div class="sd-category-list">'+rows+'</div><div class="sd-add-category"><input type="text" data-sd-new-category placeholder="Nama kategori" aria-label="Nama kategori baru"><input type="number" min="0" step="1" data-sd-new-category-value value="1" aria-label="Frekuensi kategori baru"><button type="button" data-sd-add-category>Tambah</button></div><small>'+d.categories.reduce(function(total,item){return total+item.value},0)+' pengamatan keseluruhan</small></section>';
     }
     function pairEditor(d){
       var rows=d.points.map(function(point,index){
         return '<tr><td>'+(index+1)+'</td><td><input type="number" step="any" data-sd-pair-x="'+index+'" value="'+point[0]+'" aria-label="'+escapeHtml(d.xLabel)+' titik '+(index+1)+'"></td><td><input type="number" step="any" data-sd-pair-y="'+index+'" value="'+point[1]+'" aria-label="'+escapeHtml(d.yLabel)+' titik '+(index+1)+'"></td><td><button type="button" data-sd-remove-pair="'+index+'" aria-label="Hapus pasangan data '+(index+1)+'"'+(d.points.length<=2?' disabled':'')+'>Hapus</button></td></tr>';
       }).join('');
-      return '<section class="sd-editor"><h4>Pasangan data</h4><p>Setiap baris berisi satu pengamatan dari dua variabel yang sama.</p><div class="sd-table-wrap"><table class="sd-pair-table"><thead><tr><th>No.</th><th>'+escapeHtml(d.xLabel)+'</th><th>'+escapeHtml(d.yLabel)+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="sd-add-category"><input type="number" step="any" data-sd-new-pair-x placeholder="Nilai X" aria-label="Nilai X baru"><input type="number" step="any" data-sd-new-pair-y placeholder="Nilai Y" aria-label="Nilai Y baru"><button type="button" data-sd-add-pair>Tambah titik</button></div><small>'+d.points.length+' pasangan pengamatan</small></section>';
+      return '<section class="sd-editor"><h4>Pasangan data</h4><div class="sd-table-wrap"><table class="sd-pair-table"><thead><tr><th>No.</th><th>'+escapeHtml(d.xLabel)+'</th><th>'+escapeHtml(d.yLabel)+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="sd-add-category"><input type="number" step="any" data-sd-new-pair-x placeholder="Nilai X" aria-label="Nilai X baru"><input type="number" step="any" data-sd-new-pair-y placeholder="Nilai Y" aria-label="Nilai Y baru"><button type="button" data-sd-add-pair>Tambah titik</button></div><small>'+d.points.length+' pasangan pengamatan</small></section>';
     }
     function chartForData(d){
       if(d.kind==='numeric'){
@@ -2104,7 +2104,7 @@
       var viewButtons=views.map(function(item){
         return '<button type="button" data-sd-view="'+item[0]+'" aria-pressed="'+(state.view===item[0])+'">'+item[1]+'</button>';
       }).join('');
-      return '<div class="sd-data-layout"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>'+escapeHtml(d.name)+'</h4><p>'+ (d.kind==='numeric'?'Distribusi nilai pengamatan':d.kind==='category'?'Frekuensi setiap kategori':'Pola hubungan dua variabel') +'</p></div><div class="sd-view-switch" role="group" aria-label="Pilih bentuk diagram">'+viewButtons+'</div></div><div class="sd-chart-visual" data-sd-visual>'+chartForData(d)+'</div></section>'+(d.kind==='numeric'?numericEditor(d):d.kind==='category'?categoryEditor(d):pairEditor(d))+'</div>';
+      return '<div class="sd-data-layout"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>'+escapeHtml(d.name)+'</h4></div><div class="sd-view-switch" role="group" aria-label="Pilih bentuk diagram">'+viewButtons+'</div></div><div class="sd-chart-visual" data-sd-visual>'+chartForData(d)+'</div></section>'+(d.kind==='numeric'?numericEditor(d):d.kind==='category'?categoryEditor(d):pairEditor(d))+'</div>';
     }
     function centralTab(d){
       var stats=summarize(d.values);
@@ -2114,15 +2114,15 @@
       var span=Math.max(1,max-min);
       var minSlider=Math.floor(min-span*.5),maxSlider=Math.ceil(max+span*.5);
       var options=d.values.map(function(item,index){return '<option value="'+index+'"'+(state.selectedIndex===index?' selected':'')+'>Pengamatan '+(index+1)+' · '+fmt(item)+'</option>'}).join('');
-      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Letak pusat data</h4><p>Garis menunjukkan mean dan median pada kumpulan data yang sama.</p></div></div><div class="sd-chart-visual">'+dotSvg(d.values,true)+'</div><div class="sd-legend"><span><i class="sd-legend-mean"></i>Mean</span><span><i class="sd-legend-median"></i>Median</span><span><i class="sd-legend-dot"></i>Data</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-three">'+metric('Mean',fmt(stats.mean),'Rata-rata hitung')+metric('Median',fmt(stats.median),'Nilai tengah')+metric('Modus',modes,'Nilai paling sering muncul')+'</div><section class="sd-editor sd-adjust"><h4>Uji pengaruh satu nilai</h4><p>Pilih satu pengamatan, lalu ubah angkanya. Perhatikan perubahan mean, median, dan modus.</p><label for="sd-point-index">Pengamatan yang diubah</label><select id="sd-point-index" data-sd-index>'+options+'</select><label for="sd-point-adjust">Nilai pengamatan</label><input id="sd-point-adjust" type="range" min="'+minSlider+'" max="'+maxSlider+'" step="1" value="'+value+'" data-sd-adjust><output data-sd-adjust-value>'+fmt(value)+' '+escapeHtml(d.unit||'')+'</output></section></div></div>';
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Letak pusat data</h4></div></div><div class="sd-chart-visual">'+dotSvg(d.values,true)+'</div><div class="sd-legend"><span><i class="sd-legend-mean"></i>Mean</span><span><i class="sd-legend-median"></i>Median</span><span><i class="sd-legend-dot"></i>Data</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-three">'+metric('Mean',fmt(stats.mean),'Rata-rata hitung')+metric('Median',fmt(stats.median),'Nilai tengah')+metric('Modus',modes,'Nilai paling sering muncul')+'</div><section class="sd-editor sd-adjust"><h4>Uji satu nilai</h4><label for="sd-point-index">Pengamatan</label><select id="sd-point-index" data-sd-index>'+options+'</select><label for="sd-point-adjust">Nilai pengamatan</label><input id="sd-point-adjust" type="range" min="'+minSlider+'" max="'+maxSlider+'" step="1" value="'+value+'" data-sd-adjust><output data-sd-adjust-value>'+fmt(value)+' '+escapeHtml(d.unit||'')+'</output></section></div></div>';
     }
     function spreadTab(d){
       var stats=summarize(d.values);
       var outlierText=stats.outliers.length?'Calon pencilan yang terdeteksi: '+stats.outliers.map(fmt).join(', ')+'. Nilai ini perlu diperiksa berdasarkan konteks; jangan langsung dihapus.':'Tidak ada calon pencilan menurut batas 1,5 × IQR pada data ini.';
-      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Diagram kotak</h4><p>Bandingkan nilai minimum, kuartil, median, dan maksimum.</p></div></div><div class="sd-chart-visual">'+boxSvg(d.values)+'</div><div class="sd-legend"><span><i class="sd-legend-box"></i>50% bagian tengah</span><span><i class="sd-legend-dot"></i>Calon pencilan</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-two">'+metric('Jangkauan',fmt(stats.range),fmt(stats.max)+' − '+fmt(stats.min))+metric('Kuartil bawah (Q1)',fmt(stats.q1),'Median bagian bawah')+metric('Kuartil atas (Q3)',fmt(stats.q3),'Median bagian atas')+metric('IQR',fmt(stats.iqr),'Q3 − Q1')+'</div><section class="sd-observation"><strong>Yang perlu diamati</strong><p>Jangkauan memakai nilai minimum dan maksimum. IQR mengukur lebar 50% data bagian tengah sehingga tidak terlalu dipengaruhi nilai paling ekstrem.</p><p>'+outlierText+'</p></section></div></div>';
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Diagram kotak</h4></div></div><div class="sd-chart-visual">'+boxSvg(d.values)+'</div><div class="sd-legend"><span><i class="sd-legend-box"></i>50% bagian tengah</span><span><i class="sd-legend-dot"></i>Calon pencilan</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-two">'+metric('Jangkauan',fmt(stats.range),fmt(stats.max)+' − '+fmt(stats.min))+metric('Kuartil bawah (Q1)',fmt(stats.q1),'Median bagian bawah')+metric('Kuartil atas (Q3)',fmt(stats.q3),'Median bagian atas')+metric('IQR',fmt(stats.iqr),'Q3 − Q1')+'</div><section class="sd-observation"><strong>Ringkasan sebaran</strong><p>IQR mencakup 50% data bagian tengah. '+outlierText+'</p></section></div></div>';
     }
     function relationshipTab(d){
-      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Diagram pencar</h4><p>'+escapeHtml(d.xLabel)+' dan '+escapeHtml(d.yLabel)+'</p></div></div><div class="sd-chart-visual">'+scatterSvg(d.points)+'</div></section><div class="sd-analysis-side"><section class="sd-observation"><strong>Hasil pengamatan</strong><p>'+association(d.points)+'</p><p>Hubungan pada diagram pencar menunjukkan pola perubahan bersama, bukan bukti bahwa satu variabel menyebabkan variabel lainnya.</p><button type="button" data-sd-edit-data>Edit pasangan data</button></section><section class="sd-editor"><h4>Cara membaca</h4><p>Perhatikan arah kumpulan titik, seberapa rapat titik-titik mengikuti pola, dan apakah ada titik yang berbeda jauh dari kelompok utama.</p></section></div></div>';
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Diagram pencar</h4><p>X: '+escapeHtml(d.xLabel)+' · Y: '+escapeHtml(d.yLabel)+'</p></div></div><div class="sd-chart-visual">'+scatterSvg(d.points)+'</div></section><div class="sd-analysis-side"><section class="sd-observation"><strong>Hasil pengamatan</strong><p>'+association(d.points)+'</p><p>Korelasi tidak membuktikan sebab-akibat.</p><button type="button" data-sd-edit-data>Edit pasangan data</button></section></div></div>';
     }
     function render(){
       var d=current();
@@ -2132,13 +2132,12 @@
       if(d.kind==='category'&&state.view!=='pie')state.view='bar';
       if(d.kind==='pair')state.view='scatter';
       if(d.kind==='numeric'&&state.view==='pie')state.view=d.labels?'line':'dot';
-      var description=d.kind==='numeric'?'Data kuantitatif · '+d.values.length+' pengamatan':d.kind==='category'?'Data kualitatif · '+d.categories.length+' kategori':'Data bivariat · '+d.points.length+' pasangan pengamatan';
+      var description=d.kind==='numeric'?d.values.length+' pengamatan':d.kind==='category'?d.categories.length+' kategori':d.points.length+' pasangan';
       var panel=state.tab==='data'?dataTab(d):state.tab==='pemusatan'?centralTab(d):state.tab==='penyebaran'?spreadTab(d):relationshipTab(d);
       root.innerHTML=
         '<div class="mt-lab-heading"><h3 id="mt-lab-title">Eksploratorium Data</h3><button type="button" class="mt-lab-reset" data-sd-reset aria-label="Reset data dan eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button></div>'+
-        '<p class="sd-intro">Ubah data, pilih cara penyajian, lalu amati bagaimana ringkasan statistik dan diagram ikut berubah.</p>'+
-        '<div class="sd-toolbar">'+datasetSelect()+'<span class="sd-dataset-meta">'+description+'</span></div>'+
-        tabs()+panel;
+        '<div class="sd-toolbar">'+datasetSelect()+'<span class="sd-dataset-meta">'+description+'</span>'+tabs()+'</div>'+
+        panel;
     }
 
     root.addEventListener('click',function(event){
