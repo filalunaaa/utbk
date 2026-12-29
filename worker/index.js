@@ -29,7 +29,7 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "517ad58381b84b136741e0cf98227e16deeb1475";
+const FRONTEND_COMMIT = "03cd082bbc4f9f4a8d9e3fd0d3c079c2921f1265";
 const FRONTEND_BUILD = "statistics-lab-open-layout-20261229-04";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
