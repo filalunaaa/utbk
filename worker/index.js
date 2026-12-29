@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "14662b509a5d76112069ec42deeef4db7d3e7b8e";
-const FRONTEND_BUILD = "analisis-data-no-reference-20261229-01";
+const FRONTEND_COMMIT = "0513010a451e276c7cfc41bd8242cd75beef208c";
+const FRONTEND_BUILD = "materi-standalone-math-centered-20261229-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
