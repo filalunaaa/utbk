@@ -1713,16 +1713,19 @@
     return updateSolidGraph;
   }
 
-  function drawPlanarGeometry(box,g){
+  function drawPlanarGeometry(box,g,staticMode){
+    staticMode=!!staticMode;
     var c=document.createElement('canvas'),x=c.getContext('2d');c.width=1000;c.height=680;c.tabIndex=0;c.style.cssText='display:block;width:100%;height:auto;max-height:none;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:pan-y;cursor:default';c.setAttribute('role','img');c.setAttribute('aria-label',(g.judul||'Bangun datar')+' '+g.bentuk);box.appendChild(c);if(!x)return;
-    var view={zoom:1};
-    box.style.position='relative';
-    var toolbar=document.createElement('div');toolbar.className='ng-planar-toolbar';toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Kontrol zoom bidang geometri');
-    var group=document.createElement('div');group.className='ng-planar-zoom-group';
-    function control(label,aria,extraClass){var button=document.createElement('button');button.type='button';button.className='ng-planar-zoom-button'+(extraClass?' '+extraClass:'');button.textContent=label;button.setAttribute('aria-label',aria);button.title=aria;return button;}
-    var minus=control('−','Perkecil bidang geometri'),level=document.createElement('span');level.className='ng-planar-zoom-level';level.setAttribute('aria-live','polite');level.setAttribute('aria-atomic','true');
-    var plus=control('+','Perbesar bidang geometri'),reset=control('Reset','Kembalikan ukuran awal','ng-planar-zoom-reset');
-    group.appendChild(minus);group.appendChild(level);group.appendChild(plus);group.appendChild(reset);toolbar.appendChild(group);box.insertBefore(toolbar,c);
+    var view={zoom:1},level=null,minus=null,plus=null,reset=null;
+    if(!staticMode){
+      box.style.position='relative';
+      var toolbar=document.createElement('div');toolbar.className='ng-planar-toolbar';toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Kontrol zoom bidang geometri');
+      var group=document.createElement('div');group.className='ng-planar-zoom-group';
+      function control(label,aria,extraClass){var button=document.createElement('button');button.type='button';button.className='ng-planar-zoom-button'+(extraClass?' '+extraClass:'');button.textContent=label;button.setAttribute('aria-label',aria);button.title=aria;return button;}
+      minus=control('−','Perkecil bidang geometri');level=document.createElement('span');level.className='ng-planar-zoom-level';level.setAttribute('aria-live','polite');level.setAttribute('aria-atomic','true');
+      plus=control('+','Perbesar bidang geometri');reset=control('Reset','Kembalikan ukuran awal','ng-planar-zoom-reset');
+      group.appendChild(minus);group.appendChild(level);group.appendChild(plus);group.appendChild(reset);toolbar.appendChild(group);box.insertBefore(toolbar,c);
+    }
     function updatePlanar(nextGraph){
       if(nextGraph)g=nextGraph;
       x.clearRect(0,0,c.width,c.height);
@@ -1784,22 +1787,33 @@
     x.fillStyle='#64748b';x.font=(18/view.zoom)+'px Arial';x.textAlign='center';x.fillText('Ukuran dalam sentimeter (cm)',cx,c.height-25);
       x.restore();updatePlanarZoomControls();
     }
-    function updatePlanarZoomControls(){level.textContent=Math.round(view.zoom*100).toLocaleString('id-ID')+'%';minus.disabled=view.zoom<=.351;plus.disabled=view.zoom>=4.999;reset.disabled=Math.abs(view.zoom-1)<.001;}
+    function updatePlanarZoomControls(){if(!level)return;level.textContent=Math.round(view.zoom*100).toLocaleString('id-ID')+'%';minus.disabled=view.zoom<=.351;plus.disabled=view.zoom>=4.999;reset.disabled=Math.abs(view.zoom-1)<.001;}
     function setPlanarZoom(factor){var next=Math.max(.35,Math.min(5,view.zoom*factor));if(Math.abs(next-view.zoom)<1e-4)return;view.zoom=next;updatePlanar();}
-    minus.addEventListener('click',function(){setPlanarZoom(1/1.25);});plus.addEventListener('click',function(){setPlanarZoom(1.25);});reset.addEventListener('click',function(){view.zoom=1;updatePlanar();});
-    c.addEventListener('wheel',function(event){event.preventDefault();var delta=event.deltaY;if(event.deltaMode===1)delta*=16;else if(event.deltaMode===2)delta*=c.clientHeight||300;setPlanarZoom(Math.exp(-delta*.0015));},{passive:false});
-    c.addEventListener('keydown',function(event){if(event.key==='+'||event.key==='='){event.preventDefault();setPlanarZoom(1.25);}else if(event.key==='-'){event.preventDefault();setPlanarZoom(1/1.25);}else if(event.key==='0'){event.preventDefault();view.zoom=1;updatePlanar();}});
+    if(!staticMode){
+      minus.addEventListener('click',function(){setPlanarZoom(1/1.25);});plus.addEventListener('click',function(){setPlanarZoom(1.25);});reset.addEventListener('click',function(){view.zoom=1;updatePlanar();});
+      c.addEventListener('wheel',function(event){event.preventDefault();var delta=event.deltaY;if(event.deltaMode===1)delta*=16;else if(event.deltaMode===2)delta*=c.clientHeight||300;setPlanarZoom(Math.exp(-delta*.0015));},{passive:false});
+      c.addEventListener('keydown',function(event){if(event.key==='+'||event.key==='='){event.preventDefault();setPlanarZoom(1.25);}else if(event.key==='-'){event.preventDefault();setPlanarZoom(1/1.25);}else if(event.key==='0'){event.preventDefault();view.zoom=1;updatePlanar();}});
+    }
     updatePlanar();
+    if(staticMode){
+      var image=document.createElement('img');
+      image.className='ng-planar-static';
+      image.src=c.toDataURL('image/png');
+      image.alt=(g.judul||'Bangun datar')+' '+String(g.bentuk||'');
+      image.width=c.width;image.height=c.height;image.decoding='sync';
+      c.replaceWith(image);
+      return function(){return false;};
+    }
     return updatePlanar;
   }
 
   /* Kanvas geometri 2D bebas: model scene tersimpan terpisah dari SVG renderer. */
-  function geometrySceneSvg(g, interactive, studentMode) {
+  function geometrySceneSvg(g, interactive, studentMode, showGrid) {
     var objects=Array.isArray(g.objects)?g.objects:[];
     var student=!!studentMode;
     var parts=['<svg class="ng-geometry-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-label="'+esc(g.judul||'Kanvas geometri')+(student?'. Pilih objek lalu geser untuk mengubah posisinya.':'')+'" preserveAspectRatio="xMidYMid meet">'];
     parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs><rect width="1000" height="620" fill="#fff"/>');
-    if(interactive)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
+    if(interactive||showGrid)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
     objects.forEach(function(o,i){
       var x=number(o.x,100),y=number(o.y,100),isLinearObject=(o.type==='segment'||o.type==='line'||o.type==='ray'),w=isLinearObject?number(o.w,0):Math.max(24,number(o.w,120)),h=isLinearObject?number(o.h,0):Math.max(24,number(o.h,90));
       var stroke=esc(o.stroke||'#2456a6'),fill=esc(o.fill||'none'),sw=Math.max(1,number(o.strokeWidth,3)),label=esc(o.label||''),size=Math.max(10,number(o.size,20));
@@ -1820,10 +1834,10 @@
     });
     parts.push('</svg>');return parts.join('');
   }
-  function drawGeometryScene(box,g,interactive,studentMode) {
+  function drawGeometryScene(box,g,interactive,studentMode,showGrid) {
     var student=!!studentMode;
     box.classList.add('ng-geometry-box');
-    box.innerHTML=geometrySceneSvg(g,interactive,student);
+    box.innerHTML=geometrySceneSvg(g,interactive,student,showGrid);
     if(!interactive)return;
     var svg=box.querySelector('svg'),drag=null;
     if(!svg)return;
@@ -1960,7 +1974,8 @@
     try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback; }
     catch (e) { return fallback; }
   }
-  function drawChart(node, g) {
+  function drawChart(node, g, staticMode) {
+    staticMode = !!staticMode;
     if (!window.Chart) {
       node.innerHTML = '<div class="ng-gagal">Library grafik statistik tidak berhasil dimuat. Muat ulang halaman untuk mencoba kembali.</div>';
       return;
@@ -1974,7 +1989,7 @@
       plugins: {
         legend: { display: true, position: 'bottom', labels: { color: cssColor('--muted', '#5f6b85'), boxWidth: 12, usePointStyle: true } },
         title: { display: false },
-        tooltip: { enabled: true }
+        tooltip: { enabled: !staticMode }
       }
     };
     var pieCategoryLabelPlugin = {
@@ -2067,6 +2082,7 @@
       };
     }
     try {
+      if (staticMode) options.events = [];
       var chart = new window.Chart(canvas.getContext('2d'), {
         type: type,
         data: { labels: labels, datasets: datasets },
@@ -2074,6 +2090,19 @@
         plugins: type === 'pie' ? [pieCategoryLabelPlugin] : []
       });
       chartInstances.add(chart);
+      if (staticMode) {
+        var png = canvas.toDataURL('image/png');
+        var image = document.createElement('img');
+        image.className = 'ng-chart-static';
+        image.src = png;
+        image.alt = g.judul || 'Grafik statistik';
+        image.width = canvas.width;
+        image.height = canvas.height;
+        image.decoding = 'sync';
+        chart.destroy();
+        chartInstances.delete(chart);
+        canvas.replaceWith(image);
+      }
     } catch (e) {
       node.innerHTML = '<div class="ng-gagal">Grafik tidak dapat dirender: ' + esc(e.message) + '</div>';
     }
@@ -3671,12 +3700,18 @@
     var images = [];
     if (root.matches && root.matches('.konten img')) images.push(root);
     images = images.concat(Array.prototype.slice.call(root.querySelectorAll('.konten img')));
-    images.forEach(function (image) { attachZoom(image, 'image'); });
+    images.forEach(function (image) {
+      if(image.closest&&image.closest('#kuis'))return;
+      attachZoom(image, 'image');
+    });
 
     var graphAreas = [];
     if (root.matches && root.matches('.ng-visualisasi .ng-canvas-wrap')) graphAreas.push(root);
     graphAreas = graphAreas.concat(Array.prototype.slice.call(root.querySelectorAll('.ng-visualisasi .ng-canvas-wrap')));
     graphAreas.forEach(function (area) {
+      // Hanya kanvas bangun ruang 3D yang mempertahankan gestur native di soal.
+      // Visual 2D dan grafik tidak dibungkus kontrol zoom, layar penuh, atau coretan.
+      if(area.closest&&area.closest('#kuis'))return;
       // Tab Koordinat memakai navigasi koordinat; bidang 2D dan model 3D
       // memiliki gestur tersendiri agar kotak visual tidak pernah ikut bergeser.
       if (area.closest && area.closest('.mt-geometry-lab')) {
@@ -3878,17 +3913,18 @@
       var editorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
       node.__ngUpdateGeometryGraph=drawSolidGeometry(box,g,editorPreview,!!g.labControls,studentQuestion);
     } else if (g.jenis === 'bangun_datar') {
-      node.__ngUpdateGeometryGraph=drawPlanarGeometry(box,g);
+      if(studentQuestion) drawPlanarGeometry(box,g,true);
+      else node.__ngUpdateGeometryGraph=drawPlanarGeometry(box,g,false);
     } else if (g.jenis === 'geometry_scene') {
       var geometryEditorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
-      drawGeometryScene(box,g,geometryEditorPreview||studentQuestion,studentQuestion);
+      drawGeometryScene(box,g,geometryEditorPreview,false,studentQuestion);
     } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
-      drawChart(box, g);
+      drawChart(box, g, studentQuestion);
     } else {
       try {
         box.innerHTML = plotSvg(g);
-        if (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan' || g.jenis === 'koordinat') box.__ngInteractiveGraph = g;
-        if (g.jenis === 'koordinat') {
+        if (!studentQuestion && (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan' || g.jenis === 'koordinat')) box.__ngInteractiveGraph = g;
+        if (!studentQuestion && g.jenis === 'koordinat') {
           node.__ngUpdateGeometryGraph=function(nextGraph){
             box.__ngInteractiveGraph=nextGraph;
             if(box.dataset.ngFunctionViewport==='1'&&typeof box.__ngRefreshCoordinateViewport==='function')box.__ngRefreshCoordinateViewport(nextGraph);
