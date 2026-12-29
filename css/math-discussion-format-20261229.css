@@ -1,27 +1,29 @@
 /* Shared reading rule for standalone formulas in lessons and question discussions.
-   A paragraph containing only one MathJax node should read as a centered equation,
-   even when the editor saved an inline text-align:left declaration on that paragraph. */
-.feedback .konten p:has(> mjx-container:only-child),
-.koleksi-explanation .konten p:has(> mjx-container:only-child),
-#materi .mt-lesson-content p:has(> mjx-container:only-child) {
+   Paragraphs may retain text-align:left from the rich-text editor. Center only
+   block-level wrappers whose sole element child is a MathJax formula. */
+.feedback .konten :is(p, div, li):has(> mjx-container:only-child),
+.koleksi-explanation .konten :is(p, div, li):has(> mjx-container:only-child),
+#materi .mt-lesson-content :is(p, div, li):has(> mjx-container:only-child) {
   text-align: center !important;
   margin-top: 16px;
   margin-bottom: 16px;
   line-height: 1.7;
 }
 
-.feedback .konten p:has(> mjx-container:only-child) > mjx-container,
-.koleksi-explanation .konten p:has(> mjx-container:only-child) > mjx-container,
-#materi .mt-lesson-content p:has(> mjx-container:only-child) > mjx-container {
+.feedback .konten :is(p, div, li):has(> mjx-container:only-child) > mjx-container,
+.koleksi-explanation .konten :is(p, div, li):has(> mjx-container:only-child) > mjx-container,
+#materi .mt-lesson-content :is(p, div, li):has(> mjx-container:only-child) > mjx-container {
   font-size: 1.15em !important;
   max-width: 100%;
 }
 
-/* Display equations keep their intrinsic width, so auto margins center them.
-   Existing horizontal overflow behavior remains available for long equations. */
-.feedback .konten p:has(> mjx-container[display="true"]:only-child) > mjx-container[display="true"],
-.koleksi-explanation .konten p:has(> mjx-container[display="true"]:only-child) > mjx-container[display="true"],
-#materi .mt-lesson-content p:has(> mjx-container[display="true"]:only-child) > mjx-container[display="true"] {
+/* A display equation that is already a direct child of the rich-text content
+   keeps its own centered, intrinsic-width block and horizontal overflow. */
+.feedback .konten > mjx-container[display="true"],
+.koleksi-explanation .konten > mjx-container[display="true"] {
+  width: fit-content;
+  max-width: 100%;
   margin-left: auto !important;
   margin-right: auto !important;
+  font-size: 1.15em !important;
 }
