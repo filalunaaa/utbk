@@ -1620,7 +1620,7 @@ s=\\sqrt{s^2}.$</p>
 <li><a href="https://www.itl.nist.gov/div898/handbook/eda/eda.htm" target="_blank" rel="noopener noreferrer">NIST/SEMATECH e-Handbook of Statistical Methods, Exploratory Data Analysis</a>. Referensi teknis untuk pemeriksaan distribusi, pola, dan nilai yang tidak biasa.</li>
 </ul>
 
-``,
+`,
   };
   // Tandai hanya rumus display yang menjadi satu-satunya isi paragraf.
   // Rumus pendek diratakan ke tengah; rumus yang melampaui lebar wadah tetap
