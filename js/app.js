@@ -7247,7 +7247,16 @@ async function simpanFormProfil() {
 }
 // Masuk dengan Google lewat Supabase: pengguna diarahkan ke Google, memilih akunnya, lalu kembali ke aplikasi
 function masukGoogle() {
-  const kembali = location.origin + location.pathname;
+  const hostLama = new Set([
+    'nalarin-id.vercel.app',
+    'utbk-neon.vercel.app',
+    'nalarin-testing-3666.vercel.app',
+    'nalarin-git-main-testing-3666.vercel.app'
+  ]);
+  const originKanonis = hostLama.has(location.hostname.toLowerCase())
+    ? 'https://id.nalarine.workers.dev'
+    : location.origin;
+  const kembali = originKanonis + location.pathname;
   location.href = SB_URL + '/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=' + encodeURIComponent(kembali);
 }
 // Dipanggil saat aplikasi dibuka: kalau baru kembali dari Google, token ada di bagian # pada alamat
