@@ -1971,7 +1971,7 @@
     }
     function categoryBarSvg(categories){
       var max=Math.max.apply(null,categories.map(function(item){return item.value}).concat([1]));
-      var left=58,right=594,top=24,bottom=178,step=(bottom-top)/Math.max(1,categories.length);
+      var left=170,right=590,top=24,bottom=178,step=(bottom-top)/Math.max(1,categories.length);
       var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram batang frekuensi kategori">';
       categories.forEach(function(item,index){
         var y=top+index*step+4,w=(right-left)*item.value/max;
@@ -2070,7 +2070,7 @@
     }
     function numericEditor(d){
       var rows=d.values.map(function(value,index){
-        return '<div class="sd-value-row"><label><span>'+String(index+1).padStart(2,'0')+'</span><input type="number" step="any" data-sd-value="'+index+'" value="'+escapeHtml(value)+'" aria-label="Nilai data ke-'+(index+1)+'"></label><button type="button" data-sd-remove="'+index+'" aria-label="Hapus data ke-'+(index+1)+'"'+(d.values.length<=1?' disabled':'')+'>Hapus</button></div>';
+        return '<div class="sd-value-row"><label><span>'+String(index+1).padStart(2,'0')+'</span><input type="number" step="any" data-sd-value="'+index+'" value="'+escapeHtml(value)+'" aria-label="Nilai data ke-'+(index+1)+'"></label><button type="button" data-sd-remove="'+index+'" aria-label="Hapus data ke-'+(index+1)+'"'+(d.values.length<=3?' disabled':'')+'>Hapus</button></div>';
       }).join('');
       return '<section class="sd-editor"><h4>Data mentah</h4><p>Ubah angka di tabel. Diagram dan hasil analisis akan mengikuti data terbaru.</p><div class="sd-value-list">'+rows+'</div><div class="sd-add-row"><input type="number" step="any" data-sd-new placeholder="Nilai baru" aria-label="Nilai baru"><button type="button" data-sd-add>Tambah nilai</button></div><small>'+d.values.length+' pengamatan · satuan '+escapeHtml(d.unit||'')+'</small></section>';
     }
@@ -2167,7 +2167,7 @@
       }
       if(button.dataset.sdRemove!==undefined){
         var removeIndex=Number(button.dataset.sdRemove);
-        if(d.kind==='numeric'&&d.values.length>1){
+        if(d.kind==='numeric'&&d.values.length>3){
           d.values.splice(removeIndex,1);
           state.selectedIndex=Math.min(state.selectedIndex,d.values.length-1);
           render();
@@ -2201,7 +2201,8 @@
       if(target.matches('[data-sd-dataset]')){
         if(!data[target.value])return;
         state.dataset=target.value;state.tab='data';state.selectedIndex=0;
-        state.view=d.kind==='category'?'bar':d.kind==='pair'?'scatter':d.labels?'line':'dot';
+        var next=current();
+        state.view=next.kind==='category'?'bar':next.kind==='pair'?'scatter':next.labels?'line':'dot';
         render();return;
       }
       if(target.matches('[data-sd-value]')){
