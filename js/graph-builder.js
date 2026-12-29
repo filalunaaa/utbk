@@ -3910,11 +3910,11 @@
     target.classList.add('ng-student-graph-zoom');
     target.tabIndex=0;
     target.setAttribute('role','group');
-    target.setAttribute('aria-label','Grafik koordinat. Gunakan roda gulir atau cubit dua jari untuk memperbesar dan memperkecil. Bidang grafik tidak dapat digeser.');
+    target.setAttribute('aria-label','Grafik interaktif. Seret untuk menggeser bidang, gunakan roda gulir untuk zoom, atau cubit dua jari pada layar sentuh.');
     target.style.height='auto';
     target.style.minHeight='0';
     target.style.overflow='visible';
-    target.style.touchAction='pan-y';
+    target.style.touchAction='none';
 
     var defaults=graphViewRanges(graph);
     var view={
@@ -3922,7 +3922,12 @@
       y:Array.isArray(graph.__viewY)?graph.__viewY.slice():defaults.y.slice()
     };
     var MIN_SPAN=1e-5,MAX_SPAN=1e8;
+    var activePointers=Object.create(null);
+    var navigationMode='';
+    var panStart=null;
+    var pinchStart=null;
 
+    function copyView(source){return{x:source.x.slice(),y:source.y.slice()};}
     function graphForView(){
       var next=clone(graph);
       next.__viewX=view.x.slice();
@@ -3933,21 +3938,30 @@
       target.innerHTML=plotSvg(graphForView());
       var svg=target.querySelector('.ng-plot');
       if(svg){
-        svg.setAttribute('aria-label',(graph.judul||'Grafik koordinat')+'. Skala sumbu X dan Y berubah mengikuti zoom.');
+        svg.setAttribute('aria-label',(graph.judul||'Grafik koordinat')+'. Skala sumbu X dan Y berubah mengikuti zoom dan pergeseran bidang.');
         svg.setAttribute('focusable','false');
       }
       typesetGraphMath(target);
     }
-    function normalizedPoint(clientX,clientY){
+    function plotMetrics(){
       var svg=target.querySelector('.ng-plot');
-      if(!svg)return{x:.5,y:.5};
+      if(!svg)return null;
       var rect=svg.getBoundingClientRect();
-      if(!rect.width||!rect.height)return{x:.5,y:.5};
-      var plotLeft=rect.width*(64/760),plotWidth=rect.width*(670/760);
-      var plotTop=rect.height*(26/560),plotHeight=rect.height*(480/560);
+      if(!rect.width||!rect.height)return null;
       return{
-        x:Math.max(0,Math.min(1,(clientX-rect.left-plotLeft)/Math.max(1,plotWidth))),
-        y:Math.max(0,Math.min(1,(clientY-rect.top-plotTop)/Math.max(1,plotHeight)))
+        rect:rect,
+        left:rect.width*(64/760),
+        width:rect.width*(670/760),
+        top:rect.height*(26/560),
+        height:rect.height*(480/560)
+      };
+    }
+    function normalizedPoint(clientX,clientY){
+      var m=plotMetrics();
+      if(!m)return{x:.5,y:.5};
+      return{
+        x:Math.max(0,Math.min(1,(clientX-m.rect.left-m.left)/Math.max(1,m.width))),
+        y:Math.max(0,Math.min(1,(clientY-m.rect.top-m.top)/Math.max(1,m.height)))
       };
     }
     function zoomFrom(source,factor,nx,ny){
@@ -3964,8 +3978,19 @@
     }
     function zoomAt(factor,nx,ny){zoomFrom(view,factor,nx,ny);}
     function zoomCenter(factor){zoomAt(factor,.5,.5);}
-
-    target.addEventListener('wheel',function(event){
+    function panFrom(source,dx,dy){
+      var m=plotMetrics();
+      if(!m)return;
+      var spanX=source.x[1]-source.x[0],spanY=source.y[1]-source.y[0];
+      var shiftX=-dx/Math.max(1,m.width)*spanX;
+      var shiftY=dy/Math.max(1,m.height)*spanY;
+      view={
+        x:[source.x[0]+shiftX,source.x[1]+shiftX],
+        y:[source.y[0]+shiftY,source.y[1]+shiftY]
+      };
+      render();
+    }
+    function zoomByWheel(event){
       if(!event.cancelable)return;
       event.preventDefault();
       var delta=event.deltaY;
@@ -3973,34 +3998,107 @@
       else if(event.deltaMode===2)delta*=target.clientHeight||300;
       var point=normalizedPoint(event.clientX,event.clientY);
       zoomAt(Math.exp(-delta*.0015),point.x,point.y);
-    },{passive:false});
+    }
+    target.addEventListener('wheel',zoomByWheel,{passive:false});
 
-    var pinch=null;
-    function touchGeometry(touches){
-      var a=touches[0],b=touches[1];
-      var dx=a.clientX-b.clientX,dy=a.clientY-b.clientY;
+    function pointerPair(){
+      var ids=Object.keys(activePointers);
+      if(ids.length<2)return null;
+      var a=activePointers[ids[0]],b=activePointers[ids[1]];
+      var dx=a.x-b.x,dy=a.y-b.y;
       return{
+        ids:ids.slice(0,2),
         distance:Math.max(1,Math.sqrt(dx*dx+dy*dy)),
-        x:(a.clientX+b.clientX)/2,
-        y:(a.clientY+b.clientY)/2
+        x:(a.x+b.x)/2,
+        y:(a.y+b.y)/2
       };
     }
-    target.addEventListener('touchstart',function(event){
-      if(event.touches.length!==2){pinch=null;return;}
-      var pair=touchGeometry(event.touches),point=normalizedPoint(pair.x,pair.y);
-      pinch={distance:pair.distance,view:{x:view.x.slice(),y:view.y.slice()},point:point};
+    function capturePointer(event){
+      try{target.setPointerCapture(event.pointerId);}catch(ignore){}
+    }
+    function pointerDown(event){
+      if(event.pointerType==='mouse'&&event.button!==0)return;
+      activePointers[event.pointerId]={x:event.clientX,y:event.clientY};
+      capturePointer(event);
+      var ids=Object.keys(activePointers);
+      if(ids.length>=2){
+        var pair=pointerPair(),point=normalizedPoint(pair.x,pair.y);
+        navigationMode='pinch';
+        panStart=null;
+        pinchStart={
+          distance:pair.distance,
+          view:copyView(view),
+          point:point,
+          ids:pair.ids
+        };
+      }else{
+        navigationMode='pan';
+        panStart={
+          pointerId:event.pointerId,
+          x:event.clientX,
+          y:event.clientY,
+          view:copyView(view)
+        };
+      }
+      target.classList.add('is-panning');
       if(event.cancelable)event.preventDefault();
-    },{passive:false});
-    target.addEventListener('touchmove',function(event){
-      if(!pinch||event.touches.length!==2)return;
-      if(event.cancelable)event.preventDefault();
-      var pair=touchGeometry(event.touches);
-      zoomFrom(pinch.view,pair.distance/pinch.distance,pinch.point.x,pinch.point.y);
-    },{passive:false});
-    function finishPinch(event){if(!event||event.touches.length!==2)pinch=null;}
-    target.addEventListener('touchend',finishPinch,{passive:true});
-    target.addEventListener('touchcancel',function(){pinch=null;},{passive:true});
+    }
+    function pointerMove(event){
+      if(!Object.prototype.hasOwnProperty.call(activePointers,event.pointerId))return;
+      activePointers[event.pointerId]={x:event.clientX,y:event.clientY};
+      if(navigationMode==='pinch'&&pinchStart){
+        var pair=pointerPair();
+        if(!pair)return;
+        zoomFrom(pinchStart.view,pair.distance/pinchStart.distance,pinchStart.point.x,pinchStart.point.y);
+        if(event.cancelable)event.preventDefault();
+        return;
+      }
+      if(navigationMode==='pan'&&panStart&&event.pointerId===panStart.pointerId){
+        panFrom(panStart.view,event.clientX-panStart.x,event.clientY-panStart.y);
+        if(event.cancelable)event.preventDefault();
+      }
+    }
+    function pointerEnd(event){
+      delete activePointers[event.pointerId];
+      var ids=Object.keys(activePointers);
+      if(ids.length===0){
+        navigationMode='';
+        panStart=null;
+        pinchStart=null;
+        target.classList.remove('is-panning');
+        return;
+      }
+      if(ids.length===1){
+        var remainingId=ids[0],point=activePointers[remainingId];
+        navigationMode='pan';
+        pinchStart=null;
+        panStart={
+          pointerId:Number(remainingId),
+          x:point.x,
+          y:point.y,
+          view:copyView(view)
+        };
+        target.classList.add('is-panning');
+        return;
+      }
+      var pair=pointerPair();
+      if(pair){
+        navigationMode='pinch';
+        panStart=null;
+        pinchStart={
+          distance:pair.distance,
+          view:copyView(view),
+          point:normalizedPoint(pair.x,pair.y),
+          ids:pair.ids
+        };
+      }
+    }
 
+    target.addEventListener('pointerdown',pointerDown,{passive:false});
+    target.addEventListener('pointermove',pointerMove,{passive:false});
+    target.addEventListener('pointerup',pointerEnd,{passive:true});
+    target.addEventListener('pointercancel',pointerEnd,{passive:true});
+    target.addEventListener('lostpointercapture',pointerEnd,{passive:true});
     target.addEventListener('keydown',function(event){
       if(event.key==='+'||event.key==='='){event.preventDefault();zoomCenter(1.25);}
       else if(event.key==='-'){event.preventDefault();zoomCenter(1/1.25);}
