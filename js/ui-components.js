@@ -151,14 +151,14 @@
             if (x.g !== gTampil) { gTampil = x.g; if (x.g) h += '<div class="nl-grup" role="presentation">' + esc(x.g) + '</div>'; }
             n++;
             var dipilih = x.i === sel.selectedIndex;
-            h += '<button type="button" role="option" id="nl-o' + k + '" class="nl-opsi' + (labSelect ? ' ob-combobox-option' : '') + (dipilih ? ' dipilih' : '') + '" data-i="' + x.i + '" aria-selected="' + dipilih + '"' + (x.dis ? ' disabled' : '') + '><span>' + esc(x.t) + '</span>' + (labSelect ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3 6.4 11l6.1-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (dipilih ? '' : ' opacity="0"') + '></path></svg>' : '') + '</button>';
+            h += '<button type="button" role="option" id="nl-o' + k + '" class="nl-opsi' + (labSelect ? ' ob-combobox-option' : '') + (dipilih && !labSelect ? ' dipilih' : '') + '" data-i="' + x.i + '" aria-selected="' + dipilih + '"' + (x.dis ? ' disabled' : '') + '><span>' + esc(x.t) + '</span>' + (labSelect ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3 6.4 11l6.1-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (dipilih ? '' : ' opacity="0"') + '></path></svg>' : '') + '</button>';
           });
           dft.innerHTML = h || '<div class="nl-info ob-combobox-empty">Tidak ada hasil untuk &ldquo;' + esc(q) + '&rdquo;.</div>';
           posisi();
         }
         gambar('');
         dft.addEventListener('click', function (e) { var b = e.target.closest('.nl-opsi'); if (b && !b.disabled) pilih(b); });
-        var k0 = [].findIndex.call(dft.querySelectorAll('.nl-opsi:not(:disabled)'), function (b) { return b.classList.contains('dipilih'); });
+        var k0 = [].findIndex.call(dft.querySelectorAll('.nl-opsi:not(:disabled)'), function (b) { return labSelect ? b.getAttribute('aria-selected') === 'true' : b.classList.contains('dipilih'); });
         if (kolom) {
           kolom.addEventListener('input', function () { gambar(kolom.value.trim()); sorot(0); });
           kolom.addEventListener('keydown', tombol);
