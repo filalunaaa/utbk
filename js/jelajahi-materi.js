@@ -2561,7 +2561,7 @@
       lastNode.textContent=state.last;
       observationNode.innerHTML=
         '<div><strong>'+state.total+'</strong><span>Jumlah hasil</span></div>'+
-        '<div><strong>'+percentage(1, list.length)+'</strong><span>Peluang tiap hasil secara teoretis</span></div>';
+        '<div><strong>'+(state.kind==='spinner'?'Beragam':percentage(1,list.length))+'</strong><span>'+(state.kind==='spinner'?'Peluang sesuai bobot sektor':'Peluang tiap hasil secara teoretis')+'</span></div>';
     }
     function renderSpaceMarkup(){
       var options=Object.keys(eventNames).map(function(key){
@@ -2724,7 +2724,7 @@
       }
     }
     function resetAll(){
-      state.tab='empirical';state.kind='coin';state.trials=100;state.total=0;state.counts={};state.last='—';
+      state.tab='empirical';state.kind='coin';state.trials=100;state.total=0;state.counts={};state.last='—';state.weights={A:1,B:1,C:1,D:1};
       state.event='sum7';state.selectedCell='';state.mode='permutation';state.n=4;state.r=2;state.chosen=[];
       renderTab();
     }
