@@ -1,24 +1,23 @@
-/* Shared reading rule for standalone formulas in lessons and question discussions.
-   Paragraphs may retain text-align:left from the rich-text editor. Center only
-   block-level wrappers whose sole element child is a MathJax formula. */
-.feedback .konten :is(p, div, li):has(> mjx-container:only-child),
-.koleksi-explanation .konten :is(p, div, li):has(> mjx-container:only-child),
-#materi .mt-lesson-content :is(p, div, li):has(> mjx-container:only-child) {
-  text-align: center !important;
-  margin-top: 16px;
-  margin-bottom: 16px;
+/* Center and enlarge only paragraphs proven to contain a single formula.
+   The class is applied after MathJax rendering by checking every child node,
+   including non-empty text nodes, so following prose is never included. */
+.feedback .konten p.nalarine-rumus-mandiri,
+.koleksi-explanation .konten p.nalarine-rumus-mandiri,
+#materi .mt-lesson-content p.nalarine-rumus-mandiri {
+  margin: 16px 0 !important;
   line-height: 1.7;
+  text-align: center !important;
 }
 
-.feedback .konten :is(p, div, li):has(> mjx-container:only-child) > mjx-container,
-.koleksi-explanation .konten :is(p, div, li):has(> mjx-container:only-child) > mjx-container,
-#materi .mt-lesson-content :is(p, div, li):has(> mjx-container:only-child) > mjx-container {
-  font-size: 1.15em !important;
+.feedback .konten p.nalarine-rumus-mandiri > mjx-container,
+.koleksi-explanation .konten p.nalarine-rumus-mandiri > mjx-container,
+#materi .mt-lesson-content p.nalarine-rumus-mandiri > mjx-container {
   max-width: 100%;
+  font-size: 1.15em !important;
 }
 
-/* A display equation that is already a direct child of the rich-text content
-   keeps its own centered, intrinsic-width block and horizontal overflow. */
+/* Legacy content can place a display formula directly inside .konten,
+   without a paragraph wrapper. Center that formula itself, not its siblings. */
 .feedback .konten > mjx-container[display="true"],
 .koleksi-explanation .konten > mjx-container[display="true"] {
   width: fit-content;
