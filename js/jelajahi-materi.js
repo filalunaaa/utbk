@@ -1881,8 +1881,6 @@
         var meanX=xPosition(stats.mean,limits,left,right),medianX=xPosition(stats.median,limits,left,right);
         svg+='<line x1="'+meanX+'" y1="22" x2="'+meanX+'" y2="'+baseline+'" class="sd-centre-mean"/>';
         svg+='<line x1="'+medianX+'" y1="22" x2="'+medianX+'" y2="'+baseline+'" class="sd-centre-median"/>';
-        svg+='<text x="'+Math.max(35,Math.min(585,meanX))+'" y="14" class="sd-marker-label" text-anchor="middle">Mean</text>';
-        svg+='<text x="'+Math.max(35,Math.min(585,medianX))+'" y="213" class="sd-marker-label" text-anchor="middle">Median</text>';
       }
       return svg+'</svg>';
     }
@@ -1917,7 +1915,7 @@
       var min=Math.min.apply(null,values),max=Math.max.apply(null,values);
       if(min===max){min-=1;max+=1}
       var pad=(max-min)*0.12;min-=pad;max+=pad;
-      var left=48,right=594,top=28,bottom=174;
+      var left=48,right=594,top=52,bottom=174;
       var points=values.map(function(value,index){
         return {
           x:left+(values.length===1?0:index/(values.length-1))*(right-left),
@@ -1926,17 +1924,30 @@
           label:labels[index]||String(index+1)
         };
       });
-      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram garis perubahan data dari waktu ke waktu">';
+      var svg='<svg class="sd-svg" viewBox="0 0 620 242" role="img" aria-label="Diagram garis perubahan data dari waktu ke waktu">';
       for(var grid=0;grid<=3;grid++){
         var gy=bottom-(bottom-top)*grid/3;
         svg+='<line x1="'+left+'" y1="'+gy+'" x2="'+right+'" y2="'+gy+'" class="sd-grid-line"/>';
       }
+      svg+='<line x1="'+left+'" y1="'+bottom+'" x2="'+right+'" y2="'+bottom+'" class="sd-axis-line"/>';
       svg+='<polyline points="'+points.map(function(point){return point.x+','+point.y}).join(' ')+'" class="sd-line-path"/>';
-      points.forEach(function(point){
+      var valueStep=Math.max(1,Math.ceil(points.length/12)),shown=0;
+      points.forEach(function(point,index){
         svg+='<circle cx="'+point.x+'" cy="'+point.y+'" r="5" class="sd-line-dot"/>';
-        svg+='<text x="'+point.x+'" y="198" class="sd-axis-label" text-anchor="middle">'+escapeHtml(point.label)+'</text>';
-        svg+='<text x="'+point.x+'" y="'+(point.y-10)+'" class="sd-point-label" text-anchor="middle">'+fmt(point.value)+'</text>';
+        if(index%valueStep===0||index===points.length-1){
+          var labelY=Math.max(24,point.y-(shown%2?29:13));
+          var anchor=index===0?'start':index===points.length-1?'end':'middle';
+          svg+='<text x="'+point.x+'" y="'+labelY+'" class="sd-point-label" text-anchor="'+anchor+'">'+fmt(point.value)+'</text>';
+          shown++;
+        }
       });
+      var tickStep=Math.max(1,Math.ceil((points.length-1)/4));
+      points.forEach(function(point,index){
+        if(index%tickStep!==0&&index!==points.length-1)return;
+        var anchor=index===0?'start':index===points.length-1?'end':'middle';
+        svg+='<text x="'+point.x+'" y="202" class="sd-axis-label" text-anchor="'+anchor+'">'+(index+1)+'</text>';
+      });
+      svg+='<text x="'+((left+right)/2)+'" y="230" class="sd-axis-title" text-anchor="middle">Periode</text>';
       return svg+'</svg>';
     }
     function boxSvg(values){
@@ -1945,10 +1956,9 @@
       var inside=stats.sorted.filter(function(value){return value>=stats.lowFence&&value<=stats.highFence});
       if(!inside.length)inside=stats.sorted.slice();
       var whiskerMin=inside[0],whiskerMax=inside[inside.length-1];
-      var xMin=xPosition(stats.min,limits,left,right),xMax=xPosition(stats.max,limits,left,right);
       var xLow=xPosition(whiskerMin,limits,left,right),xHigh=xPosition(whiskerMax,limits,left,right);
       var xQ1=xPosition(stats.q1,limits,left,right),xQ3=xPosition(stats.q3,limits,left,right),xMed=xPosition(stats.median,limits,left,right);
-      var svg='<svg class="sd-svg sd-box-svg" viewBox="0 0 620 208" role="img" aria-label="Diagram kotak yang menunjukkan kuartil dan jangkauan">';
+      var svg='<svg class="sd-svg sd-box-svg" viewBox="0 0 620 284" role="img" aria-label="Diagram kotak yang menunjukkan kuartil dan jangkauan">';
       svg+='<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" class="sd-axis-line"/>';
       for(var t=0;t<=4;t++){
         var tx=left+(right-left)*t/4;
@@ -1962,35 +1972,31 @@
       svg+='<rect x="'+xQ1+'" y="68" width="'+Math.max(2,xQ3-xQ1)+'" height="60" class="sd-box"/>';
       svg+='<line x1="'+xMed+'" y1="68" x2="'+xMed+'" y2="128" class="sd-box-median"/>';
       stats.outliers.forEach(function(value){svg+='<circle cx="'+xPosition(value,limits,left,right)+'" cy="'+y+'" r="5.5" class="sd-outlier"/>'});
-      var labelY=193;
-      [[stats.min,'Min'],[stats.q1,'Q1'],[stats.median,'Median'],[stats.q3,'Q3'],[stats.max,'Maks']].forEach(function(item){
-        var x=xPosition(item[0],limits,left,right);
-        svg+='<text x="'+x+'" y="'+labelY+'" class="sd-marker-label" text-anchor="middle">'+item[1]+' '+fmt(item[0])+'</text>';
+      var labels=[[stats.min,'Min'],[stats.q1,'Q1'],[stats.median,'Median'],[stats.q3,'Q3'],[stats.max,'Maks']];
+      labels.forEach(function(item,index){
+        var x=xPosition(item[0],limits,left,right),anchor=x<90?'start':x>550?'end':'middle';
+        svg+='<text x="'+x+'" y="'+(190+index*18)+'" class="sd-marker-label" text-anchor="'+anchor+'">'+item[1]+' '+fmt(item[0])+'</text>';
       });
       return svg+'</svg>';
     }
     function categoryBarSvg(categories){
       var max=Math.max.apply(null,categories.map(function(item){return item.value}).concat([1]));
-      var left=170,right=590,top=24,bottom=178,step=(bottom-top)/Math.max(1,categories.length);
-      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram batang frekuensi kategori">';
+      var left=190,right=570,top=24,rowHeight=30,height=Math.max(224,top+categories.length*rowHeight+18);
+      var svg='<svg class="sd-svg" viewBox="0 0 680 '+height+'" role="img" aria-label="Diagram batang frekuensi kategori">';
       categories.forEach(function(item,index){
-        var y=top+index*step+4,w=(right-left)*item.value/max;
-        svg+='<text x="'+(left-8)+'" y="'+(y+step*.55)+'" class="sd-axis-label" text-anchor="end">'+escapeHtml(item.name)+'</text>';
-        svg+='<rect x="'+left+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(10,step-9)+'" class="sd-bar"/>';
-        svg+='<text x="'+(left+w+8)+'" y="'+(y+step*.55)+'" class="sd-point-label">'+fmt(item.value)+'</text>';
+        var y=top+index*rowHeight+6,w=(right-left)*item.value/max;
+        svg+='<text x="'+(left-10)+'" y="'+(y+13)+'" class="sd-axis-label" text-anchor="end">'+escapeHtml(item.name)+'</text>';
+        svg+='<rect x="'+left+'" y="'+y+'" width="'+Math.max(0,w)+'" height="16" class="sd-bar"/>';
+        svg+='<text x="'+(left+w+10)+'" y="'+(y+13)+'" class="sd-point-label">'+fmt(item.value)+'</text>';
       });
       return svg+'</svg>';
-    }
-    function piePath(cx,cy,r,start,end){
-      var x1=cx+r*Math.cos(start),y1=cy+r*Math.sin(start),x2=cx+r*Math.cos(end),y2=cy+r*Math.sin(end);
-      var large=end-start>Math.PI?1:0;
-      return 'M '+cx+' '+cy+' L '+x1+' '+y1+' A '+r+' '+r+' 0 '+large+' 1 '+x2+' '+y2+' Z';
     }
     function pieSvg(categories){
       var total=categories.reduce(function(sum,item){return sum+Math.max(0,item.value)},0);
       if(!total)return '<p class="sd-empty">Masukkan frekuensi lebih dari nol untuk melihat diagram.</p>';
       var cx=188,cy=108,r=82,angle=-Math.PI/2,colors=['#3F6655','#8A9B78','#C18D55','#66859A','#A7A29A','#9A786F','#6B6B83'];
-      var svg='<svg class="sd-svg sd-pie-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram lingkaran proporsi kategori">';
+      var legendStep=32,legendTop=38,height=Math.max(224,legendTop+categories.length*legendStep+16);
+      var svg='<svg class="sd-svg sd-pie-svg" viewBox="0 0 620 '+height+'" role="img" aria-label="Diagram lingkaran proporsi kategori">';
       if(categories.filter(function(item){return item.value>0}).length===1){
         svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+colors[0]+'"/>';
       }else{
@@ -2001,11 +2007,11 @@
           angle=end;
         });
       }
-      svg+='<g transform="translate(330 38)">';
+      svg+='<g transform="translate(330 '+legendTop+')">';
       categories.forEach(function(item,index){
-        var y=index*25;
+        var y=index*legendStep;
         svg+='<rect x="0" y="'+y+'" width="11" height="11" rx="2" fill="'+colors[index%colors.length]+'"/>';
-        svg+='<text x="19" y="'+(y+10)+'" class="sd-axis-label">'+escapeHtml(item.name)+' · '+fmt(item.value)+' ('+fmt(total?item.value/total*100:0)+'%)</text>';
+        svg+='<text x="19" y="'+(y+12)+'" class="sd-axis-label">'+escapeHtml(item.name)+' · '+fmt(item.value)+' ('+fmt(total?item.value/total*100:0)+'%)</text>';
       });
       return svg+'</g></svg>';
     }
