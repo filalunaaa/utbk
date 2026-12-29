@@ -1823,3 +1823,36 @@
   #materi .mt-probability-lab .pbl-example-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #materi .mt-probability-lab .pbl-total { font-size: 34px; }
 }
+
+#materi .mt-probability-lab .pbl-spinner-config {
+  display: grid; grid-column: 1 / -1; gap: 10px;
+  padding: 12px 0 2px; border-top: 1px solid var(--lab-line);
+}
+#materi .mt-probability-lab .pbl-spinner-preview {
+  display: flex; min-height: 38px; gap: 3px; overflow: hidden;
+}
+#materi .mt-probability-lab .pbl-spinner-sector {
+  display: flex; min-width: 22px; align-items: center; justify-content: center;
+  background: #DEDAD2; color: var(--lab-ink);
+  font: 600 13px/1 "Fredoka", system-ui, sans-serif;
+  transition: flex 150ms ease;
+}
+#materi .mt-probability-lab .pbl-spinner-sector:nth-child(even) { background: #CFCAC0; }
+#materi .mt-probability-lab .pbl-spinner-weights {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 14px;
+}
+#materi .mt-probability-lab .pbl-spinner-weight {
+  display: grid; min-width: 0; gap: 5px;
+  color: var(--lab-ink); font: 500 12px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#materi .mt-probability-lab .pbl-spinner-weight output {
+  color: var(--lab-muted); font-variant-numeric: tabular-nums;
+}
+#materi .mt-probability-lab .pbl-spinner-weight input[type="range"] {
+  width: 100%; min-height: 18px; margin: 0; accent-color: var(--lab-ink);
+}
+@media (max-width: 560px) {
+  #materi .mt-probability-lab .pbl-spinner-weights {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+  }
+}
