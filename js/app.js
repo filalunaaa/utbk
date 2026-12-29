@@ -1229,6 +1229,31 @@ function sumberSoal() {
 // ---------- Helper ----------
 const antreanMathJax = new Set();
 let pendengarMathJax = false;
+// Mark only paragraphs whose complete meaningful content is one MathJax node.
+// Checking childNodes (not :only-child) is essential: CSS :only-child ignores
+// text nodes and would also center sentences that follow a formula.
+function tandaiRumusMandiri(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  root.querySelectorAll('p.nalarine-rumus-mandiri').forEach((p) =>
+    p.classList.remove('nalarine-rumus-mandiri')
+  );
+  root.querySelectorAll('p').forEach((paragraph) => {
+    const meaningfulNodes = Array.from(paragraph.childNodes).filter((node) => {
+      if (node.nodeType === Node.TEXT_NODE) return node.textContent.trim().length > 0;
+      if (node.nodeType === Node.COMMENT_NODE) return false;
+      return true;
+    });
+    if (
+      meaningfulNodes.length === 1 &&
+      meaningfulNodes[0].nodeType === Node.ELEMENT_NODE &&
+      meaningfulNodes[0].tagName === 'MJX-CONTAINER'
+    ) {
+      paragraph.classList.add('nalarine-rumus-mandiri');
+    }
+  });
+}
+window.tandaiRumusMandiri = tandaiRumusMandiri;
+
 async function rumus(el) {
   if (!el) return;
   // Grafik berbasis data-ng-graph harus dirender setelah HTML konten masuk ke DOM.
@@ -1243,6 +1268,7 @@ async function rumus(el) {
       }
       if (window.MathJax.typesetClear) window.MathJax.typesetClear([el]);
       await window.MathJax.typesetPromise([el]);
+      tandaiRumusMandiri(el);
     } catch (err) {
       console.warn('MathJax gagal merender konten:', err);
     }
@@ -1258,6 +1284,7 @@ async function rumus(el) {
           try {
             if (window.MathJax.startup && window.MathJax.startup.promise) await window.MathJax.startup.promise;
             await window.MathJax.typesetPromise(target);
+            target.forEach(tandaiRumusMandiri);
           } catch (err) {
             console.warn('MathJax gagal merender antrean:', err);
           }
@@ -1266,6 +1293,7 @@ async function rumus(el) {
     }
   }
   if (window.NalarineGraph) window.NalarineGraph.renderAll(el);
+  tandaiRumusMandiri(el);
 }
 function acak(arr) {
   const a = [...arr];
