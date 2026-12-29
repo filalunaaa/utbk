@@ -1731,24 +1731,24 @@
       x.clearRect(0,0,c.width,c.height);
       var cx=c.width/2,cy=c.height/2,S=34,b=g.bentuk,p=[],e=[],d=[],m=[];
       x.save();x.translate(cx,cy);x.scale(view.zoom,view.zoom);x.translate(-cx,-cy);
-      var rawGridUnit=40/(S*view.zoom),gridPower=Math.pow(10,Math.floor(Math.log10(rawGridUnit))),gridRatio=rawGridUnit/gridPower;
-      var gridUnit=(gridRatio<=1?1:gridRatio<=2?2:gridRatio<=5?5:10)*gridPower,gridStep=S*gridUnit;
-      // Label koordinat canvas dibuat sekurang-kurangnya 12 px pada layar HP.
-      // Canvas memiliki backing 1000 px, sehingga font perlu dikompensasi
-      // terhadap lebar CSS agar tidak ikut mengecil bersama seluruh bidang.
-      var canvasCssScale=Math.max(.2,(c.clientWidth||c.getBoundingClientRect().width||c.width)/c.width);
-      var mobileCanvasLabels=!!(window.matchMedia&&window.matchMedia('(max-width:560px)').matches);
-      var coordinateFont=mobileCanvasLabels?12/canvasCssScale:13;
-      var coordinateOffset=mobileCanvasLabels?1/canvasCssScale:1;
-      x.save();x.lineWidth=1/view.zoom;x.strokeStyle='#e8edf4';
-      for(var gx=cx%gridStep;gx<c.width;gx+=gridStep){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,c.height);x.stroke();}
-      for(var gy=cy%gridStep;gy<c.height;gy+=gridStep){x.beginPath();x.moveTo(0,gy);x.lineTo(c.width,gy);x.stroke();}
-      x.strokeStyle='#8b929c';x.lineWidth=1.5/view.zoom;x.beginPath();x.moveTo(0,cy);x.lineTo(c.width,cy);x.moveTo(cx,0);x.lineTo(cx,c.height);x.stroke();
-      x.fillStyle='#667085';x.font=(coordinateFont/view.zoom)+'px Arial';x.textAlign='center';x.textBaseline='top';
-      for(var tx=-Math.floor(cx/gridStep);tx<=Math.floor(cx/gridStep);tx++){if(tx){var txp=cx+tx*gridStep;x.fillText((tx*gridUnit).toLocaleString('id-ID',{maximumFractionDigits:4}),txp+2*coordinateOffset/view.zoom,cy+5*coordinateOffset/view.zoom);}}
-      x.textAlign='right';x.textBaseline='middle';
-      for(var ty=-Math.floor(cy/gridStep);ty<=Math.floor(cy/gridStep);ty++){if(ty){var typ=cy-ty*gridStep;x.fillText((ty*gridUnit).toLocaleString('id-ID',{maximumFractionDigits:4}),cx-7*coordinateOffset/view.zoom,typ);}}
-      x.restore();
+      if(!staticMode){
+        var rawGridUnit=40/(S*view.zoom),gridPower=Math.pow(10,Math.floor(Math.log10(rawGridUnit))),gridRatio=rawGridUnit/gridPower;
+        var gridUnit=(gridRatio<=1?1:gridRatio<=2?2:gridRatio<=5?5:10)*gridPower,gridStep=S*gridUnit;
+        // Grid bantu hanya untuk editor. Ilustrasi soal ditampilkan tanpa bidang kotak.
+        var canvasCssScale=Math.max(.2,(c.clientWidth||c.getBoundingClientRect().width||c.width)/c.width);
+        var mobileCanvasLabels=!!(window.matchMedia&&window.matchMedia('(max-width:560px)').matches);
+        var coordinateFont=mobileCanvasLabels?12/canvasCssScale:13;
+        var coordinateOffset=mobileCanvasLabels?1/canvasCssScale:1;
+        x.save();x.lineWidth=1/view.zoom;x.strokeStyle='#e8edf4';
+        for(var gx=cx%gridStep;gx<c.width;gx+=gridStep){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,c.height);x.stroke();}
+        for(var gy=cy%gridStep;gy<c.height;gy+=gridStep){x.beginPath();x.moveTo(0,gy);x.lineTo(c.width,gy);x.stroke();}
+        x.strokeStyle='#8b929c';x.lineWidth=1.5/view.zoom;x.beginPath();x.moveTo(0,cy);x.lineTo(c.width,cy);x.moveTo(cx,0);x.lineTo(cx,c.height);x.stroke();
+        x.fillStyle='#667085';x.font=(coordinateFont/view.zoom)+'px Arial';x.textAlign='center';x.textBaseline='top';
+        for(var tx=-Math.floor(cx/gridStep);tx<=Math.floor(cx/gridStep);tx++){if(tx){var txp=cx+tx*gridStep;x.fillText((tx*gridUnit).toLocaleString('id-ID',{maximumFractionDigits:4}),txp+2*coordinateOffset/view.zoom,cy+5*coordinateOffset/view.zoom);}}
+        x.textAlign='right';x.textBaseline='middle';
+        for(var ty=-Math.floor(cy/gridStep);ty<=Math.floor(cy/gridStep);ty++){if(ty){var typ=cy-ty*gridStep;x.fillText((ty*gridUnit).toLocaleString('id-ID',{maximumFractionDigits:4}),cx-7*coordinateOffset/view.zoom,typ);}}
+        x.restore();
+      }
     function poly(v){p=v;for(var i=0;i<v.length;i++)e.push([i,(i+1)%v.length]);}function cm(v){return Number(v).toLocaleString('id-ID')+' cm';}
     if(b==='persegi'){var a=Number(g.sisi)*S/2;poly([[-a,-a],[a,-a],[a,a],[-a,a]]);d=[[0,cm(g.sisi)],[1,cm(g.sisi)],[2,cm(g.sisi)],[3,cm(g.sisi)]];m=[0,1,2,3];}
     else if(b==='persegi_panjang'){var w=Number(g.panjang)*S/2,h=Number(g.lebar)*S/2;poly([[-w,-h],[w,-h],[w,h],[-w,h]]);d=[[0,cm(g.panjang)],[1,cm(g.lebar)],[2,cm(g.panjang)],[3,cm(g.lebar)]];m=[0,2];}
@@ -1813,7 +1813,7 @@
     var objects=Array.isArray(g.objects)?g.objects:[];
     var student=!!studentMode;
     var parts=['<svg class="ng-geometry-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-label="'+esc(g.judul||'Kanvas geometri')+(student?'. Pilih objek lalu geser untuk mengubah posisinya.':'')+'" preserveAspectRatio="xMidYMid meet">'];
-    parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs><rect width="1000" height="620" fill="#fff"/>');
+    parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs>');
     if(interactive||showGrid)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
     objects.forEach(function(o,i){
       var x=number(o.x,100),y=number(o.y,100),isLinearObject=(o.type==='segment'||o.type==='line'||o.type==='ray'),w=isLinearObject?number(o.w,0):Math.max(24,number(o.w,120)),h=isLinearObject?number(o.h,0):Math.max(24,number(o.h,90));
@@ -3903,6 +3903,111 @@
     svg.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Grafik fungsi') + '. Tahan klik kiri atau sentuh kurva, lalu geser untuk membaca koordinat secara langsung.');
   }
 
+  function attachStudentGraphZoomOnly(target, graph) {
+    if(!target||target.dataset.ngStudentGraphZoom==='1')return;
+    if(!graph||['fungsi','pertidaksamaan','koordinat'].indexOf(graph.jenis)<0)return;
+    target.dataset.ngStudentGraphZoom='1';
+    target.classList.add('ng-student-graph-zoom');
+    target.tabIndex=0;
+    target.setAttribute('role','group');
+    target.setAttribute('aria-label','Grafik koordinat. Gunakan roda gulir atau cubit dua jari untuk memperbesar dan memperkecil. Bidang grafik tidak dapat digeser.');
+    target.style.height='auto';
+    target.style.minHeight='0';
+    target.style.overflow='visible';
+    target.style.touchAction='pan-y';
+
+    var defaults=graphViewRanges(graph);
+    var view={
+      x:Array.isArray(graph.__viewX)?graph.__viewX.slice():defaults.x.slice(),
+      y:Array.isArray(graph.__viewY)?graph.__viewY.slice():defaults.y.slice()
+    };
+    var MIN_SPAN=1e-5,MAX_SPAN=1e8;
+
+    function graphForView(){
+      var next=clone(graph);
+      next.__viewX=view.x.slice();
+      next.__viewY=view.y.slice();
+      return next;
+    }
+    function render(){
+      target.innerHTML=plotSvg(graphForView());
+      var svg=target.querySelector('.ng-plot');
+      if(svg){
+        svg.setAttribute('aria-label',(graph.judul||'Grafik koordinat')+'. Skala sumbu X dan Y berubah mengikuti zoom.');
+        svg.setAttribute('focusable','false');
+      }
+      typesetGraphMath(target);
+    }
+    function normalizedPoint(clientX,clientY){
+      var svg=target.querySelector('.ng-plot');
+      if(!svg)return{x:.5,y:.5};
+      var rect=svg.getBoundingClientRect();
+      if(!rect.width||!rect.height)return{x:.5,y:.5};
+      var plotLeft=rect.width*(64/760),plotWidth=rect.width*(670/760);
+      var plotTop=rect.height*(26/560),plotHeight=rect.height*(480/560);
+      return{
+        x:Math.max(0,Math.min(1,(clientX-rect.left-plotLeft)/Math.max(1,plotWidth))),
+        y:Math.max(0,Math.min(1,(clientY-rect.top-plotTop)/Math.max(1,plotHeight)))
+      };
+    }
+    function zoomFrom(source,factor,nx,ny){
+      if(!Number.isFinite(factor)||factor<=0)return;
+      var oldX=source.x[1]-source.x[0],oldY=source.y[1]-source.y[0];
+      var spanX=Math.max(MIN_SPAN,Math.min(MAX_SPAN,oldX/factor));
+      var spanY=Math.max(MIN_SPAN,Math.min(MAX_SPAN,oldY/factor));
+      var anchorX=source.x[0]+oldX*nx;
+      var anchorY=source.y[1]-oldY*ny;
+      var left=anchorX-spanX*nx;
+      var top=anchorY+spanY*ny;
+      view={x:[left,left+spanX],y:[top-spanY,top]};
+      render();
+    }
+    function zoomAt(factor,nx,ny){zoomFrom(view,factor,nx,ny);}
+    function zoomCenter(factor){zoomAt(factor,.5,.5);}
+
+    target.addEventListener('wheel',function(event){
+      if(!event.cancelable)return;
+      event.preventDefault();
+      var delta=event.deltaY;
+      if(event.deltaMode===1)delta*=16;
+      else if(event.deltaMode===2)delta*=target.clientHeight||300;
+      var point=normalizedPoint(event.clientX,event.clientY);
+      zoomAt(Math.exp(-delta*.0015),point.x,point.y);
+    },{passive:false});
+
+    var pinch=null;
+    function touchGeometry(touches){
+      var a=touches[0],b=touches[1];
+      var dx=a.clientX-b.clientX,dy=a.clientY-b.clientY;
+      return{
+        distance:Math.max(1,Math.sqrt(dx*dx+dy*dy)),
+        x:(a.clientX+b.clientX)/2,
+        y:(a.clientY+b.clientY)/2
+      };
+    }
+    target.addEventListener('touchstart',function(event){
+      if(event.touches.length!==2){pinch=null;return;}
+      var pair=touchGeometry(event.touches),point=normalizedPoint(pair.x,pair.y);
+      pinch={distance:pair.distance,view:{x:view.x.slice(),y:view.y.slice()},point:point};
+      if(event.cancelable)event.preventDefault();
+    },{passive:false});
+    target.addEventListener('touchmove',function(event){
+      if(!pinch||event.touches.length!==2)return;
+      if(event.cancelable)event.preventDefault();
+      var pair=touchGeometry(event.touches);
+      zoomFrom(pinch.view,pair.distance/pinch.distance,pinch.point.x,pinch.point.y);
+    },{passive:false});
+    function finishPinch(event){if(!event||event.touches.length!==2)pinch=null;}
+    target.addEventListener('touchend',finishPinch,{passive:true});
+    target.addEventListener('touchcancel',function(){pinch=null;},{passive:true});
+
+    target.addEventListener('keydown',function(event){
+      if(event.key==='+'||event.key==='='){event.preventDefault();zoomCenter(1.25);}
+      else if(event.key==='-'){event.preventDefault();zoomCenter(1/1.25);}
+    });
+    render();
+  }
+
   function drawGraph(node, g) {
     var title = g.judul ? '<div class="ng-visual-title">' + esc(g.judul) + '</div>' : '';
     node.classList.add('ng-visualisasi');
@@ -3918,14 +4023,17 @@
       else node.__ngUpdateGeometryGraph=drawPlanarGeometry(box,g,false);
     } else if (g.jenis === 'geometry_scene') {
       var geometryEditorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
-      drawGeometryScene(box,g,geometryEditorPreview,false,studentQuestion);
+      drawGeometryScene(box,g,geometryEditorPreview,false,false);
       if(studentQuestion){box.style.height='auto';box.style.minHeight='0';box.style.overflow='visible';}
     } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
       drawChart(box, g, studentQuestion);
     } else {
       try {
         box.innerHTML = plotSvg(g);
-        if(studentQuestion){box.style.height='auto';box.style.minHeight='0';box.style.overflow='visible';}
+        if(studentQuestion){
+          box.style.height='auto';box.style.minHeight='0';box.style.overflow='visible';
+          attachStudentGraphZoomOnly(box,g);
+        }
         if (!studentQuestion && (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan' || g.jenis === 'koordinat')) box.__ngInteractiveGraph = g;
         if (!studentQuestion && g.jenis === 'koordinat') {
           node.__ngUpdateGeometryGraph=function(nextGraph){
