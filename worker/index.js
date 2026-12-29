@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "2a881c998f66f24678c9638698b6b8e120e86dc1";
-const FRONTEND_BUILD = "quiz-graph-zoom-only-20261229-33";
+const FRONTEND_COMMIT = "da665bd5d6aec34ffd464bd0aaff9cda4097d3ee";
+const FRONTEND_BUILD = "quiz-graph-pan-zoom-20261229-34";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
