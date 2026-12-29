@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "af4e4deae3924b01d71b67cfdb548581c54cb522";
-const FRONTEND_BUILD = "statistics-lab-explorer-20261229-01";
+const FRONTEND_COMMIT = "7a1df53d07bfb6c643a1885d1e562e36bbffdec7";
+const FRONTEND_BUILD = "statistics-lab-readable-20261229-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
