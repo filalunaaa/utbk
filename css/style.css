@@ -11538,14 +11538,15 @@ mjx-container[display="true"] {
 }
 #kuis .konten .ng-geometry-scene{touch-action:auto!important}
 #kuis .konten .ng-student-graph-zoom{
-  touch-action:pan-y!important;
-  cursor:default;
+  touch-action:none!important;
+  cursor:grab;
   -webkit-user-select:none;
   user-select:none;
 }
+#kuis .konten .ng-student-graph-zoom.is-panning{cursor:grabbing}
 #kuis .konten .ng-student-graph-zoom .ng-plot{
-  touch-action:pan-y!important;
-  cursor:default;
+  touch-action:none!important;
+  cursor:inherit;
 }
 
 #kuis .konten .ng-chart-static{height:100%!important;object-fit:contain}
