@@ -1915,7 +1915,7 @@
       var min=Math.min.apply(null,values),max=Math.max.apply(null,values);
       if(min===max){min-=1;max+=1}
       var pad=(max-min)*0.12;min-=pad;max+=pad;
-      var left=48,right=594,top=52,bottom=174;
+      var left=48,right=594,top=70,bottom=174;
       var points=values.map(function(value,index){
         return {
           x:left+(values.length===1?0:index/(values.length-1))*(right-left),
@@ -1935,7 +1935,7 @@
       points.forEach(function(point,index){
         svg+='<circle cx="'+point.x+'" cy="'+point.y+'" r="5" class="sd-line-dot"/>';
         if(index%valueStep===0||index===points.length-1){
-          var labelY=Math.max(24,point.y-(shown%2?29:13));
+          var labelY=shown%2?51:31;
           var anchor=index===0?'start':index===points.length-1?'end':'middle';
           svg+='<text x="'+point.x+'" y="'+labelY+'" class="sd-point-label" text-anchor="'+anchor+'">'+fmt(point.value)+'</text>';
           shown++;
