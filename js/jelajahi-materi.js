@@ -1791,10 +1791,10 @@
     root.classList.add('mt-stat-lab');
 
     var initialData={
-      study:{kind:'numeric',name:'Waktu belajar per minggu',unit:'jam',values:[2,3,3,4,4,4,5,5,6,10]},
-      visitors:{kind:'numeric',name:'Pengunjung perpustakaan per bulan',unit:'orang',labels:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu'],values:[18,20,19,24,27,25,31,34]},
-      transport:{kind:'category',name:'Cara berangkat ke sekolah',categories:[{name:'Jalan kaki',value:4},{name:'Sepeda',value:5},{name:'Sepeda motor',value:12},{name:'Angkutan umum',value:7},{name:'Mobil',value:2}]},
-      relationship:{kind:'pair',name:'Waktu belajar dan nilai latihan',xLabel:'Waktu belajar (jam)',yLabel:'Nilai latihan',points:[[1,62],[2,65],[2,69],[3,70],[4,75],[4,76],[5,82],[6,84]]}
+      study:{kind:'numeric',name:'Data kuantitatif diskrit',unit:'bebas',values:[2,3,3,4,4,4,5,5,6,10]},
+      visitors:{kind:'numeric',name:'Data deret waktu',unit:'bebas',labels:['Periode 1','Periode 2','Periode 3','Periode 4','Periode 5','Periode 6','Periode 7','Periode 8'],values:[18,20,19,24,27,25,31,34]},
+      transport:{kind:'category',name:'Data kualitatif nominal',categories:[{name:'Kategori A',value:4},{name:'Kategori B',value:5},{name:'Kategori C',value:12},{name:'Kategori D',value:7},{name:'Kategori E',value:2}] },
+      relationship:{kind:'pair',name:'Data bivariat',xLabel:'Variabel X',yLabel:'Variabel Y',points:[[1,62],[2,65],[2,69],[3,70],[4,75],[4,76],[5,82],[6,84]]}
     };
     var data=JSON.parse(JSON.stringify(initialData));
     var state={dataset:'study',tab:'data',view:'dot',bins:4,selectedIndex:0};
@@ -2059,10 +2059,10 @@
     }
     function datasetSelect(){
       var labels=[
-        ['study','Waktu belajar'],
-        ['visitors','Pengunjung perpustakaan'],
-        ['transport','Cara berangkat sekolah'],
-        ['relationship','Waktu belajar dan nilai']
+        ['study','Data kuantitatif diskrit'],
+        ['visitors','Data deret waktu'],
+        ['transport','Data kualitatif nominal'],
+        ['relationship','Data bivariat']
       ];
       return '<label class="sd-dataset"><span>Data contoh</span><select data-sd-dataset aria-label="Pilih kumpulan data">'+labels.map(function(item){
         return '<option value="'+item[0]+'"'+(state.dataset===item[0]?' selected':'')+'>'+item[1]+'</option>';
@@ -2132,7 +2132,7 @@
       if(d.kind==='category'&&state.view!=='pie')state.view='bar';
       if(d.kind==='pair')state.view='scatter';
       if(d.kind==='numeric'&&state.view==='pie')state.view=d.labels?'line':'dot';
-      var description=d.kind==='numeric'?'Data numerik · '+d.values.length+' pengamatan':d.kind==='category'?'Data kategori · '+d.categories.length+' kategori':'Data berpasangan · '+d.points.length+' pasangan';
+      var description=d.kind==='numeric'?'Data kuantitatif · '+d.values.length+' pengamatan':d.kind==='category'?'Data kualitatif · '+d.categories.length+' kategori':'Data bivariat · '+d.points.length+' pasangan pengamatan';
       var panel=state.tab==='data'?dataTab(d):state.tab==='pemusatan'?centralTab(d):state.tab==='penyebaran'?spreadTab(d):relationshipTab(d);
       root.innerHTML=
         '<div class="mt-lab-heading"><h3 id="mt-lab-title">Eksploratorium Data</h3><button type="button" class="mt-lab-reset" data-sd-reset aria-label="Reset data dan eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button></div>'+
