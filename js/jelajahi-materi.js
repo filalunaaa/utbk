@@ -2448,7 +2448,7 @@
     root.dataset.labReady='probability';
     root.classList.add('mt-probability-lab');
     var state={
-      tab:'empirical',kind:'coin',trials:100,total:0,counts:{},last:'—',
+      tab:'empirical',kind:'coin',trials:100,total:0,counts:{},last:'—',weights:{A:1,B:1,C:1,D:1},
       event:'sum7',selectedCell:'',
       mode:'permutation',n:4,r:2,chosen:[]
     };
@@ -2479,11 +2479,22 @@
       if(state.kind==='die')return ['1','2','3','4','5','6'];
       return ['A','B','C','D'];
     }
-    function expectedChance(){return 100/outcomes().length}
+    function chanceFor(name){
+      var list=outcomes();
+      if(state.kind!=='spinner')return 100/list.length;
+      var total=list.reduce(function(sum,item){return sum+(state.weights[item]||1)},0);
+      return total?(state.weights[name]||1)/total*100:0;
+    }
     function randomOutcome(){
       if(state.kind==='coin')return Math.random()<0.5?'Angka':'Gambar';
       if(state.kind==='die')return String(Math.floor(Math.random()*6)+1);
-      return ['A','B','C','D'][Math.floor(Math.random()*4)];
+      var list=outcomes(),total=list.reduce(function(sum,item){return sum+(state.weights[item]||1)},0);
+      var draw=Math.random()*total;
+      for(var i=0;i<list.length;i++){
+        draw-=state.weights[list[i]]||1;
+        if(draw<0)return list[i];
+      }
+      return list[list.length-1];
     }
     function percentage(value,total){
       return total?((value/total)*100).toFixed(1).replace('.',',')+'%':'0,0%';
@@ -2496,6 +2507,7 @@
             '<option value="die" '+(state.kind==='die'?'selected':'')+'>Lempar dadu</option>'+
             '<option value="spinner" '+(state.kind==='spinner'?'selected':'')+'>Putar spinner</option>'+
           '</select></label>'+
+          (state.kind==='spinner'?'<div class="pbl-spinner-config"><div class="pbl-spinner-preview" data-pb-spinner-preview aria-label="Perbandingan bobot sektor spinner"></div><div class="pbl-spinner-weights">'+['A','B','C','D'].map(function(name){return '<label class="pbl-spinner-weight"><span>Sektor '+name+'</span><output data-pb-weight-value="'+name+'">'+state.weights[name]+'</output><input type="range" data-pb-weight="'+name+'" min="1" max="5" step="1" value="'+state.weights[name]+'"></label>'}).join('')+'</div></div>':'')+
           '<label class="pbl-range"><span><span>Jumlah percobaan</span><output data-pb-trials-value>'+state.trials+' kali</output></span>'+
             '<input type="range" data-pb-trials min="10" max="1000" step="10" value="'+state.trials+'">'+
           '</label>'+
@@ -2527,9 +2539,14 @@
       var trialOutput=content.querySelector('[data-pb-trials-value]');
       if(!frequencyNode||!lastNode||!observationNode)return;
       if(trialOutput)trialOutput.textContent=state.trials+' kali';
-      var list=outcomes(),chance=expectedChance(),html='';
+      var list=outcomes(),html='';
+      var preview=content.querySelector('[data-pb-spinner-preview]');
+      if(preview){
+        var totalWeight=list.reduce(function(sum,name){return sum+(state.weights[name]||1)},0);
+        preview.innerHTML=list.map(function(name){return '<span class="pbl-spinner-sector" style="flex:'+((state.weights[name]||1)/totalWeight)+'">'+name+'</span>'}).join('');
+      }
       list.forEach(function(name){
-        var count=state.counts[name]||0;
+        var chance=chanceFor(name),count=state.counts[name]||0;
         var ratio=state.total?count/state.total*100:0;
         html+='<div class="pbl-frequency-row">'+
           '<div class="pbl-frequency-head"><span>'+name+'</span><strong>'+count+' kali <small>'+percentage(count,state.total)+'</small></strong></div>'+
@@ -2769,12 +2786,19 @@
         state.r=Number(target.value)||1;
         state.chosen=state.chosen.slice(0,state.r);
         renderCountingDynamic();
+      }else if(target.matches('[data-pb-weight]')){
+        var sector=target.dataset.pbWeight;
+        state.weights[sector]=Number(target.value)||1;
+        var weightOutput=content.querySelector('[data-pb-weight-value="'+sector+'"]');
+        if(weightOutput)weightOutput.textContent=String(state.weights[sector]);
+        renderEmpiricalDynamic();
       }
     });
     root.addEventListener('change',function(event){
       var target=event.target;
       if(target.matches('[data-pb-kind]')){
         state.kind=target.value;state.total=0;state.counts={};state.last='—';
+        content.innerHTML=empiricalMarkup();
         renderEmpiricalDynamic();
       }
     });
