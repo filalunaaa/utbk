@@ -1777,8 +1777,8 @@ body .sidebar *::after {
 
 
 /* Dashboard cards: remove the lift; hover only darkens the existing surface slightly. */
-#menu .play-card,
-#menu .dash-main > .card:not(#mulai-belajar),
+#menu .play-card:not(#kartu-grafik),
+#menu .dash-main > .card:not(#mulai-belajar):not(#kartu-grafik),
 #menu .dash-side > .card,
 #menu #kartu-ringkasan .sum-card,
 #menu #mulai-belajar .qa,
@@ -1797,8 +1797,8 @@ body .sidebar *::after {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  #menu .play-card:hover,
-  #menu .dash-main > .card:not(#mulai-belajar):hover,
+  #menu .play-card:not(#kartu-grafik):hover,
+  #menu .dash-main > .card:not(#mulai-belajar):not(#kartu-grafik):hover,
   #menu .dash-side > .card:hover,
   #menu #kartu-ringkasan .sum-card:hover,
   #menu #mulai-belajar .qa:hover,
@@ -1858,4 +1858,24 @@ body .sidebar *::after {
     box-shadow: none !important;
     border-color: var(--dash-line) !important;
   }
+}
+
+
+/* Perkembangan Belajar stays still; only the date range buttons respond to hover. */
+#menu #kartu-grafik,
+#menu #kartu-grafik:hover,
+#menu #kartu-grafik:active {
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  rotate: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  border-color: var(--dash-line) !important;
+  background: var(--dash-surface) !important;
+}
+
+#menu #kartu-grafik #gr-metrik > button:hover:not([aria-pressed="true"]) {
+  background: transparent !important;
+  color: var(--dash-muted) !important;
 }
