@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "70b27869fabed6acd3be08e6aef22f6fe0c558f7";
-const FRONTEND_BUILD = "probability-mathjax-fix-20261229-18";
+const FRONTEND_COMMIT = "c68feb732c604099487e02af32caf8f0f6e35003";
+const FRONTEND_BUILD = "remove-probability-references-20261229-19";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
