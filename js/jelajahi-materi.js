@@ -1958,7 +1958,7 @@
       var whiskerMin=inside[0],whiskerMax=inside[inside.length-1];
       var xLow=xPosition(whiskerMin,limits,left,right),xHigh=xPosition(whiskerMax,limits,left,right);
       var xQ1=xPosition(stats.q1,limits,left,right),xQ3=xPosition(stats.q3,limits,left,right),xMed=xPosition(stats.median,limits,left,right);
-      var svg='<svg class="sd-svg sd-box-svg" viewBox="0 0 620 284" role="img" aria-label="Diagram kotak yang menunjukkan kuartil dan jangkauan">';
+      var svg='<svg class="sd-svg sd-box-svg" viewBox="0 0 620 302" role="img" aria-label="Diagram kotak yang menunjukkan kuartil dan jangkauan">';
       svg+='<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" class="sd-axis-line"/>';
       for(var t=0;t<=4;t++){
         var tx=left+(right-left)*t/4;
@@ -1975,7 +1975,7 @@
       var labels=[[stats.min,'Min'],[stats.q1,'Q1'],[stats.median,'Median'],[stats.q3,'Q3'],[stats.max,'Maks']];
       labels.forEach(function(item,index){
         var x=xPosition(item[0],limits,left,right),anchor=x<90?'start':x>550?'end':'middle';
-        svg+='<text x="'+x+'" y="'+(190+index*18)+'" class="sd-marker-label" text-anchor="'+anchor+'">'+item[1]+' '+fmt(item[0])+'</text>';
+        svg+='<text x="'+x+'" y="'+(192+index*22)+'" class="sd-marker-label" text-anchor="'+anchor+'">'+item[1]+' '+fmt(item[0])+'</text>';
       });
       return svg+'</svg>';
     }
