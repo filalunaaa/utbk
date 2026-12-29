@@ -1558,16 +1558,9 @@
   // rata kiri agar bagian awalnya tidak terpotong ketika digulir.
   function tandaiRumusMandiriMateri(target){
     if(!target)return;
-    target.querySelectorAll('p').forEach(function(paragraph){
-      var nodes=Array.prototype.filter.call(paragraph.childNodes,function(node){
-        return node.nodeType!==3||node.textContent.trim();
-      });
-      if(nodes.length!==1||nodes[0].nodeType!==1||nodes[0].tagName!=='MJX-CONTAINER')return;
-      var math=nodes[0];
-      if(math.getAttribute('display')!=='true')return;
-      math.classList.add('mt-rumus-mandiri');
-      math.classList.toggle('mt-rumus-panjang',math.scrollWidth>math.clientWidth+2);
-    });
+    if(typeof window.tandaiRumusMandiri==='function'){
+      window.tandaiRumusMandiri(target);
+    }
   }
 
   function typesetMateri(target){
