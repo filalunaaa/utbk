@@ -573,3 +573,23 @@
     font-size: 32px !important;
   }
 }
+
+
+/* Sequence chart labels: keep suku values and U-number labels legible on phones. */
+@media (max-width: 560px) {
+  #materi .mt-algebra-lab .ma-sequence-chart .ma-bar-value {
+    font-size: 26px;
+    font-weight: 600;
+  }
+  #materi .mt-algebra-lab .ma-sequence-chart .ma-axis-label {
+    font-size: 24px;
+    font-weight: 500;
+  }
+  #materi .mt-algebra-lab .ma-sequence-values {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  #materi .mt-algebra-lab .ma-sequence .ma-metric strong {
+    font-size: 16px;
+  }
+}
