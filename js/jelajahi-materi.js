@@ -2465,7 +2465,7 @@
         '<h3 id="mt-lab-title">Lab Peluang dan Kombinatorika</h3>'+
         '<button type="button" class="mt-lab-reset" data-pb-action="reset-all" aria-label="Reset semua eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button>'+
       '</div>'+
-      '<p class="pbl-intro">Ubah kondisi percobaan, jalankan simulasi, lalu amati bagaimana peluang dan banyaknya kemungkinan dapat dihitung.</p>'+
+
       '<div class="pbl-tabs" role="group" aria-label="Pilih eksperimen">'+
         '<button type="button" data-pb-tab="empirical" aria-pressed="true">Peluang empiris</button>'+
         '<button type="button" data-pb-tab="space" aria-pressed="false">Ruang sampel</button>'+
@@ -2518,7 +2518,7 @@
         '</div>'+
         '<div class="pbl-empirical-layout">'+
           '<section class="pbl-chart-area" aria-label="Frekuensi relatif hasil percobaan">'+
-            '<div class="pbl-section-head"><h4>Hasil pengamatan</h4><p>Batang menunjukkan frekuensi relatif. Garis tipis menandai peluang teoretis.</p></div>'+
+            '<div class="pbl-section-head"><h4>Hasil pengamatan</h4></div>'+
             '<div class="pbl-frequency-list" data-pb-frequencies></div>'+
           '</section>'+
           '<aside class="pbl-observation" aria-live="polite">'+
@@ -2528,7 +2528,7 @@
             '<div class="pbl-observation-metrics" data-pb-observation></div>'+
           '</aside>'+
         '</div>'+
-        '<p class="pbl-footnote">Simulasi menggunakan hasil acak. Frekuensi relatif dapat berubah setiap kali percobaan diulang; peluang teoretisnya tetap.</p>'+
+        
       '</section>';
     }
     function renderEmpiricalDynamic(){
@@ -2549,7 +2549,7 @@
         var chance=chanceFor(name),count=state.counts[name]||0;
         var ratio=state.total?count/state.total*100:0;
         html+='<div class="pbl-frequency-row">'+
-          '<div class="pbl-frequency-head"><span>'+name+'</span><strong>'+count+' kali <small>'+percentage(count,state.total)+'</small></strong></div>'+
+          '<div class="pbl-frequency-head"><span>'+name+'</span><strong>'+count+' kali</strong></div>'+
           '<div class="pbl-track" role="img" aria-label="'+name+': '+percentage(count,state.total)+'; peluang teoretis '+chance.toFixed(1).replace('.',',')+' persen">'+
             '<span class="pbl-track-fill" style="width:'+ratio.toFixed(2)+'%"></span>'+
             '<i class="pbl-expected-mark" style="left:'+chance.toFixed(2)+'%"></i>'+
@@ -2568,7 +2568,7 @@
         return '<button type="button" class="pbl-event-button" data-pb-event="'+key+'" aria-pressed="'+(state.event===key)+'">'+eventNames[key]+'</button>';
       }).join('');
       return '<section class="pbl-panel pbl-space" aria-label="Eksperimen ruang sampel dua dadu">'+
-        '<div class="pbl-section-head"><h4>Ruang sampel dua dadu</h4><p>Setiap sel mewakili satu pasangan hasil. Pilih kejadian untuk melihat titik sampel yang memenuhinya.</p></div>'+
+        '<div class="pbl-section-head"><h4>Ruang sampel dua dadu</h4></div>'+
         '<div class="pbl-event-list" role="group" aria-label="Pilih kejadian">'+options+'</div>'+
         '<div class="pbl-space-layout">'+
           '<div class="pbl-sample-board">'+
@@ -2577,7 +2577,7 @@
           '</div>'+
           '<aside class="pbl-space-result" aria-live="polite" data-pb-space-result></aside>'+
         '</div>'+
-        '<p class="pbl-footnote">Kedua dadu dianggap adil dan saling bebas, sehingga setiap pasangan hasil memiliki peluang yang sama.</p>'+
+        
       '</section>';
     }
     function matchesEvent(a,b){
@@ -2608,7 +2608,7 @@
       }
       grid.innerHTML=html;
       var picked=state.selectedCell?state.selectedCell.split('-'):[];
-      var pickedText=picked.length?'Pasangan ('+picked[0]+', '+picked[1]+') menghasilkan jumlah '+(Number(picked[0])+Number(picked[1]))+'.':'Pilih salah satu sel untuk memeriksa hasilnya.';
+      var pickedText=picked.length?'Jumlah ('+picked[0]+', '+picked[1]+') = '+(Number(picked[0])+Number(picked[1])):'Pilih sel untuk melihat jumlahnya';
       result.innerHTML=
         '<span class="pbl-overline">Kejadian yang diamati</span>'+
         '<h4>'+eventNames[state.event]+'</h4>'+
@@ -2616,7 +2616,7 @@
         '<div class="pbl-equation"><span>P(A)</span><span>=</span>'+fraction(count,36)+'<span>=</span><strong>'+percentage(count,36)+'</strong></div>'+
         '<div class="pbl-observation-rule"></div>'+
         '<p class="pbl-picked-sample">'+pickedText+'</p>'+
-        '<p class="pbl-footnote">Banyak titik sampel dalam kejadian dibagi dengan banyak seluruh titik sampel.</p>';
+        '<p class="pbl-assumption">Asumsi: kedua dadu adil dan saling bebas.</p>';
       root.querySelectorAll('[data-pb-event]').forEach(function(button){
         button.setAttribute('aria-pressed',String(button.dataset.pbEvent===state.event));
       });
@@ -2653,7 +2653,7 @@
     }
     function renderCountingMarkup(){
       return '<section class="pbl-panel pbl-counting" aria-label="Eksperimen permutasi dan kombinasi">'+
-        '<div class="pbl-section-head"><h4>Menyusun atau memilih objek</h4><p>Gunakan objek yang sama untuk membandingkan hasil ketika urutan diperhitungkan dan ketika urutan diabaikan.</p></div>'+
+        '<div class="pbl-section-head"><h4>Menyusun atau memilih objek</h4></div>'+
         '<div class="pbl-count-modes" role="group" aria-label="Pilih aturan pencacahan">'+
           '<button type="button" data-pb-mode="permutation" aria-pressed="'+(state.mode==='permutation')+'">Permutasi · urutan penting</button>'+
           '<button type="button" data-pb-mode="combination" aria-pressed="'+(state.mode==='combination')+'">Kombinasi · urutan tidak penting</button>'+
@@ -2666,7 +2666,7 @@
           '</div>'+
           '<div class="pbl-count-output" data-pb-count-output></div>'+
         '</div>'+
-        '<p class="pbl-footnote">Contoh susunan ditampilkan sebagian agar mudah diperiksa. Angka total tetap menghitung seluruh kemungkinan yang berbeda.</p>'+
+        
       '</section>';
     }
     function renderCountingDynamic(){
@@ -2681,11 +2681,11 @@
         return '<button type="button" class="pbl-object'+(active?' is-selected':'')+'" data-pb-item="'+name+'" aria-pressed="'+active+'" '+(!active&&state.chosen.length>=state.r?'disabled':'')+'>'+name+'</button>';
       }).join('');
       picked.innerHTML=
-        '<div class="pbl-picked-head"><span>Contoh pilihanmu</span><button type="button" data-pb-action="clear-picked" '+(!state.chosen.length?'disabled':'')+'>Kosongkan</button></div>'+
+        '<div class="pbl-picked-head"><span>Objek terpilih</span><button type="button" data-pb-action="clear-picked" '+(!state.chosen.length?'disabled':'')+'>Kosongkan</button></div>'+
         '<div class="pbl-picked-slots">'+Array.from({length:state.r},function(_,i){
           return '<span class="pbl-picked-slot'+(state.chosen[i]?' is-filled':'')+'">'+(state.chosen[i]||'·')+'</span>';
         }).join('')+'</div>'+
-        '<small>'+(state.chosen.length===state.r?'Pilihan lengkap':state.chosen.length+' dari '+state.r+' objek dipilih')+'</small>';
+        '';
       var total=currentCount(),ordered=state.mode==='permutation';
       var results=enumerate(names,state.r,ordered);
       var symbol=ordered?'P':'C';
@@ -2695,10 +2695,10 @@
       output.innerHTML=
         '<div class="pbl-total-block"><span class="pbl-overline">Banyak kemungkinan</span><strong class="pbl-total">'+total.toLocaleString('id-ID')+'</strong>'+
         '<div class="pbl-equation"><span>'+symbol+'('+state.n+','+state.r+')</span><span>=</span>'+formula+'<span>=</span><b>'+total.toLocaleString('id-ID')+'</b></div>'+
-        '<p>'+(ordered?'Setiap perubahan urutan menghasilkan susunan yang berbeda.':'Kelompok yang berisi objek sama dihitung satu kali, meskipun urutannya berubah.')+'</p></div>'+
+        '</div>'+
         '<div class="pbl-examples"><div class="pbl-examples-head"><h5>Contoh kemungkinan</h5><span>'+Math.min(results.length,12)+' dari '+results.length+'</span></div>'+
           '<div class="pbl-example-list">'+results.slice(0,12).map(function(value){return '<span class="pbl-example">'+value.split('').join(' · ')+'</span>'}).join('')+'</div>'+
-          (results.length>12?'<p class="pbl-more-examples">Menampilkan 12 contoh pertama dari '+results.length+' kemungkinan.</p>':'')+
+          
         '</div>';
       content.querySelector('[data-pb-n-value]').textContent=state.n+' objek';
       content.querySelector('[data-pb-r-value]').textContent=state.r+' objek';
