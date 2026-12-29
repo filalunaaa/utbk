@@ -1179,3 +1179,109 @@
   #materi .mt-stat-lab .sd-adjust label { font-size: 13px; }
   #materi .mt-stat-lab .sd-adjust output { font-size: 15px; }
 }
+
+
+/* Statistics lab — open plot canvas and a tighter working layout. */
+#materi .mt-stat-lab .sd-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) max-content minmax(0, 1fr);
+  align-items: end;
+  gap: 8px 20px;
+  margin: 0 0 20px;
+}
+#materi .mt-stat-lab .sd-dataset { min-width: 0; width: 100%; }
+#materi .mt-stat-lab .sd-dataset-meta {
+  align-self: end;
+  padding: 0 0 12px;
+  white-space: nowrap;
+}
+#materi .mt-stat-lab .sd-tabs {
+  grid-column: 3;
+  align-self: end;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  gap: 4px 20px;
+}
+#materi .mt-stat-lab .sd-tabs button { min-height: 42px; padding: 7px 0 9px; }
+#materi .mt-stat-lab .sd-data-layout,
+#materi .mt-stat-lab .sd-analysis {
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, .9fr);
+  align-items: start;
+  gap: 28px;
+}
+#materi .mt-stat-lab .sd-chart-head {
+  align-items: center;
+  margin: 0 0 8px;
+}
+#materi .mt-stat-lab .sd-chart-head h4,
+#materi .mt-stat-lab .sd-editor h4 { font-size: 21px; }
+#materi .mt-stat-lab .sd-chart-visual {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#materi .mt-stat-lab .sd-svg {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+#materi .mt-stat-lab .sd-editor {
+  padding: 0 0 0 20px;
+  border-top: 0;
+  border-left: 1px solid var(--sd-line);
+}
+#materi .mt-stat-lab .sd-analysis-side { gap: 14px; }
+
+@media (max-width: 850px) {
+  #materi .mt-stat-lab .sd-toolbar {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 8px 16px;
+  }
+  #materi .mt-stat-lab .sd-tabs {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  #materi .mt-stat-lab .sd-data-layout,
+  #materi .mt-stat-lab .sd-analysis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  #materi .mt-stat-lab .sd-chart-visual { min-height: 0; }
+  #materi .mt-stat-lab .sd-editor {
+    padding: 16px 0 0;
+    border-top: 1px solid var(--sd-line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  #materi .mt-stat-lab .sd-toolbar {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+  }
+  #materi .mt-stat-lab .sd-dataset { grid-column: 1; }
+  #materi .mt-stat-lab .sd-dataset-meta {
+    grid-column: 2;
+    padding: 0 0 12px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: right;
+  }
+  #materi .mt-stat-lab .sd-tabs {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    overflow: visible;
+  }
+  #materi .mt-stat-lab .sd-tabs button { min-height: 38px; }
+  #materi .mt-stat-lab .sd-chart-visual {
+    min-height: 0;
+    padding: 0;
+  }
+  #materi .mt-stat-lab .sd-editor { padding-top: 14px; }
+}
