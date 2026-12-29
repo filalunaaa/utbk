@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "fc803d9343ec9e31a4cd13d2a7a5360b90673d68";
-const FRONTEND_BUILD = "canonical-host-oauth-20261229-17";
+const FRONTEND_COMMIT = "70b27869fabed6acd3be08e6aef22f6fe0c558f7";
+const FRONTEND_BUILD = "probability-mathjax-fix-20261229-18";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
