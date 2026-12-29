@@ -11550,3 +11550,11 @@ mjx-container[display="true"] {
 }
 
 #kuis .konten .ng-chart-static{height:100%!important;object-fit:contain}
+
+
+/* Quiz graphs: SVG viewBox scales with the phone width, so use larger
+   user-space type to keep coordinate values readable on narrow screens. */
+@media(max-width:600px){
+  #kuis .konten .ng-plot .ng-tick{font-size:22px!important}
+  #kuis .konten .ng-plot .ng-axis-label{font-size:23px!important}
+}
