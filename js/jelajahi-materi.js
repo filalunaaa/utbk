@@ -1551,8 +1551,7 @@
 <h4>Inti materi</h4>
 <p>Analisis data dan statistika membantu mengubah pengamatan menjadi informasi yang dapat digunakan untuk memahami suatu persoalan. Prosesnya dimulai dengan pertanyaan yang jelas, pengumpulan data yang tepat, pemeriksaan dan penyusunan data, lalu pemilihan tabel, diagram, serta ukuran statistik yang sesuai. Mean, median, dan modus merangkum pemusatan; jangkauan dan kuartil menjelaskan penyebaran; sedangkan interpretasi memastikan hasil dibaca sesuai konteks dan keterbatasannya. Tujuan akhirnya bukan sekadar memperoleh angka, melainkan membuat kesimpulan yang masuk akal dan benar-benar didukung oleh data.</p>
 
-<h4>Rujukan bacaan</h4>
-<p>Materi ini dikembangkan dengan merujuk pada buku ajar <a href="https://openstax.org/books/introductory-statistics-2e/pages/2-introduction" target="_blank" rel="noopener noreferrer">OpenStax, <em>Introductory Statistics 2e</em>, Bab 2: Descriptive Statistics</a> untuk penyajian data, ukuran pemusatan, lokasi, dan penyebaran; serta <a href="https://www.itl.nist.gov/div898/handbook/eda/eda.htm" target="_blank" rel="noopener noreferrer">NIST/SEMATECH e-Handbook of Statistical Methods: Exploratory Data Analysis</a> untuk pembacaan pola, histogram, dan pemeriksaan pencilan. Data angka pada contoh waktu belajar dibuat khusus untuk keperluan pembelajaran, bukan hasil survei nyata.</p>`,
+`,
   };
   function typesetMateri(target){
     if(!target)return;
