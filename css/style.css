@@ -11519,4 +11519,33 @@ mjx-container[display="true"] {
 }
 #kuis .konten .ng-table-visual{margin-block:16px!important}
 
+/* In-question 2D visuals have no card, canvas frame or opaque drawing surface. */
+#kuis .konten .ng-visualisasi,
+#kuis .konten .ng-visual-card,
+#kuis .konten .ng-visualisasi .ng-canvas-wrap,
+#kuis .konten .ng-visualisasi .ng-geometry-box,
+#kuis .konten .ng-geometry-box{
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#kuis .konten .ng-visualisasi .ng-canvas-wrap{
+  min-width:0!important;
+  overflow:visible!important;
+}
+#kuis .konten .ng-geometry-scene{touch-action:auto!important}
+#kuis .konten .ng-student-graph-zoom{
+  touch-action:pan-y!important;
+  cursor:default;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#kuis .konten .ng-student-graph-zoom .ng-plot{
+  touch-action:pan-y!important;
+  cursor:default;
+}
+
 #kuis .konten .ng-chart-static{height:100%!important;object-fit:contain}
