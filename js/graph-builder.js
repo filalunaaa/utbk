@@ -460,9 +460,10 @@
     if(b==='bola')d.push('r = '+g.jariJari);
     return (labels[b]||'Bangun ruang')+(g.labelUkuran!==false?' · '+d.join(' · '):'');
   }
-  function drawSolidGeometry(box,g,editorPreview,labControls){
+  function drawSolidGeometry(box,g,editorPreview,labControls,studentControls){
     box.style.height='auto';
-    var controlsEnabled=!!(editorPreview||labControls);
+    var controlsEnabled=!!(editorPreview||labControls||studentControls);
+    var persistControls=!!(editorPreview||labControls);
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
     var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!controlsEnabled;
     var help=document.createElement('span');help.className='ng-solid-help';
@@ -1060,7 +1061,7 @@
       quaternionFromAxisAngle([0,0,1],.68)
     ));
     var rotation=savedView&&Array.isArray(savedView.rotation)&&savedView.rotation.length===4?normalizeQuaternion(savedView.rotation):initialRotation.slice();
-    function persistEditorViewState(){if(!controlsEnabled)return;var view={mode:displayMode,rotation:rotation.slice(),zoom:netViewState.zoom,panX:netViewState.panX,panY:netViewState.panY,selectedFace:netViewState.selectedFace,selectedSourceFace:netViewState.selectedSourceFace,selectedSourceEdge:netViewState.selectedSourceEdge,faceOffsets:clone(netViewState.faceOffsets),netProgress:netProgress};if(editorPreview)solidEditorViewMemory=view;else solidLabViewMemory=view;}
+    function persistEditorViewState(){if(!persistControls)return;var view={mode:displayMode,rotation:rotation.slice(),zoom:netViewState.zoom,panX:netViewState.panX,panY:netViewState.panY,selectedFace:netViewState.selectedFace,selectedSourceFace:netViewState.selectedSourceFace,selectedSourceEdge:netViewState.selectedSourceEdge,faceOffsets:clone(netViewState.faceOffsets),netProgress:netProgress};if(editorPreview)solidEditorViewMemory=view;else solidLabViewMemory=view;}
     function rotateByAxis(axis,angle){
       rotation=normalizeQuaternion(quaternionMultiply(quaternionFromAxisAngle(axis,angle),rotation));
     }
@@ -1791,16 +1792,17 @@
   }
 
   /* Kanvas geometri 2D bebas: model scene tersimpan terpisah dari SVG renderer. */
-  function geometrySceneSvg(g, interactive) {
+  function geometrySceneSvg(g, interactive, studentMode) {
     var objects=Array.isArray(g.objects)?g.objects:[];
-    var parts=['<svg class="ng-geometry-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-label="'+esc(g.judul||'Kanvas geometri')+'" preserveAspectRatio="xMidYMid meet">'];
+    var student=!!studentMode;
+    var parts=['<svg class="ng-geometry-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-label="'+esc(g.judul||'Kanvas geometri')+(student?'. Pilih objek lalu geser untuk mengubah posisinya.':'')+'" preserveAspectRatio="xMidYMid meet">'];
     parts.push('<defs><pattern id="ng-geo-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e8edf4" stroke-width="1"/></pattern><marker id="ng-geo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2456a6" stroke-width="1.4"/></marker></defs><rect width="1000" height="620" fill="#fff"/>');
     if(interactive)parts.push('<rect width="1000" height="620" fill="url(#ng-geo-grid)" pointer-events="none"/>');
     objects.forEach(function(o,i){
       var x=number(o.x,100),y=number(o.y,100),isLinearObject=(o.type==='segment'||o.type==='line'||o.type==='ray'),w=isLinearObject?number(o.w,0):Math.max(24,number(o.w,120)),h=isLinearObject?number(o.h,0):Math.max(24,number(o.h,90));
       var stroke=esc(o.stroke||'#2456a6'),fill=esc(o.fill||'none'),sw=Math.max(1,number(o.strokeWidth,3)),label=esc(o.label||''),size=Math.max(10,number(o.size,20));
-      var selected=interactive&&String(g.selectedId||'')===String(o.id);
-      parts.push('<g data-geo-index="'+i+'" transform="translate('+x+' '+y+')"'+(interactive?' tabindex="0" role="button" aria-label="Pilih objek '+(label||o.type)+'"':'')+'>');
+      var selected=interactive&&!student&&String(g.selectedId||'')===String(o.id);
+      parts.push('<g data-geo-index="'+i+'" transform="translate('+x+' '+y+')"'+(interactive?' tabindex="0" role="button" aria-label="'+(student?'Geser objek ':'Pilih objek ')+(label||o.type)+'"':'')+'>');
       if(selected)parts.push('<rect class="ng-geo-selection" x="-13" y="-13" width="'+(o.type==='point'?44:w+26)+'" height="'+(o.type==='point'?44:h+26)+'" rx="3"/>');
       if(o.type==='point'){parts.push('<circle r="7" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>');if(label)parts.push('<text x="12" y="-13" font-size="'+size+'" font-weight="700" fill="#172b4d">'+label+'</text>');}
       else if(o.type==='segment'||o.type==='line'||o.type==='ray'){
@@ -1816,9 +1818,71 @@
     });
     parts.push('</svg>');return parts.join('');
   }
-  function drawGeometryScene(box,g,interactive) {
-    box.classList.add('ng-geometry-box');box.innerHTML=geometrySceneSvg(g,interactive);if(!interactive)return;
-    var svg=box.querySelector('svg'),drag=null;if(!svg)return;
+  function drawGeometryScene(box,g,interactive,studentMode) {
+    var student=!!studentMode;
+    box.classList.add('ng-geometry-box');
+    box.innerHTML=geometrySceneSvg(g,interactive,student);
+    if(!interactive)return;
+    var svg=box.querySelector('svg'),drag=null;
+    if(!svg)return;
+    if(student){
+      // Siswa dapat menggeser titik, garis, dan bangun sebagai eksplorasi lokal.
+      // Perubahan hanya hidup pada salinan konfigurasi visual di sesi ini.
+      svg.dataset.ngStudentInteractive='1';
+      svg.style.touchAction='none';
+      function pointFromEvent(e){
+        var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+        var m=svg.getScreenCTM();
+        return m?p.matrixTransform(m.inverse()):{x:0,y:0};
+      }
+      function selesai(e){
+        if(!drag|| (e&&e.pointerId!=null&&e.pointerId!==drag.id))return;
+        drag=null;
+        if(e){e.preventDefault();e.stopPropagation();}
+      }
+      svg.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&e.button!==0)return;
+        var group=e.target.closest('[data-geo-index]');
+        if(!group)return;
+        var obj=objects[Number(group.getAttribute('data-geo-index'))];
+        if(!obj)return;
+        var p=pointFromEvent(e);
+        drag={id:e.pointerId,obj:obj,group:group,sx:p.x,sy:p.y,x:number(obj.x,100),y:number(obj.y,100)};
+        try{svg.setPointerCapture(e.pointerId);}catch(ignore){}
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      svg.addEventListener('pointermove',function(e){
+        if(!drag||drag.id!==e.pointerId)return;
+        var p=pointFromEvent(e),dx=p.x-drag.sx,dy=p.y-drag.sy;
+        drag.obj.x=Math.max(-100,Math.min(1000,drag.x+dx));
+        drag.obj.y=Math.max(-100,Math.min(620,drag.y+dy));
+        drag.group.setAttribute('transform','translate('+drag.obj.x+' '+drag.obj.y+')');
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      svg.addEventListener('pointerup',selesai);
+      svg.addEventListener('pointercancel',selesai);
+      svg.addEventListener('lostpointercapture',selesai);
+      svg.addEventListener('keydown',function(e){
+        var group=e.target.closest('[data-geo-index]');
+        if(!group)return;
+        var obj=objects[Number(group.getAttribute('data-geo-index'))];
+        if(!obj)return;
+        var step=e.shiftKey?10:1,dx=0,dy=0;
+        if(e.key==='ArrowLeft')dx=-step;
+        else if(e.key==='ArrowRight')dx=step;
+        else if(e.key==='ArrowUp')dy=-step;
+        else if(e.key==='ArrowDown')dy=step;
+        else return;
+        obj.x=Math.max(-100,Math.min(1000,number(obj.x,100)+dx));
+        obj.y=Math.max(-100,Math.min(620,number(obj.y,100)+dy));
+        group.setAttribute('transform','translate('+obj.x+' '+obj.y+')');
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      return;
+    }
     function pointFromEvent(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
     svg.addEventListener('pointerdown',function(e){
       var group=e.target.closest('[data-geo-index]');
@@ -3800,13 +3864,15 @@
     node.__ngUpdateGeometryGraph=null;
     node.innerHTML = title + '<div class="ng-canvas-wrap"></div>';
     var box = node.querySelector('.ng-canvas-wrap');
+    var studentQuestion=!!(node.closest&&node.closest('#kuis'));
     if (g.jenis === 'bangun_ruang') {
       var editorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
-      node.__ngUpdateGeometryGraph=drawSolidGeometry(box,g,editorPreview,!!g.labControls);
+      node.__ngUpdateGeometryGraph=drawSolidGeometry(box,g,editorPreview,!!g.labControls,studentQuestion);
     } else if (g.jenis === 'bangun_datar') {
       node.__ngUpdateGeometryGraph=drawPlanarGeometry(box,g);
     } else if (g.jenis === 'geometry_scene') {
-      drawGeometryScene(box,g,!!(editorRoot&&node.closest&&node.closest('#ng-preview')));
+      var geometryEditorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
+      drawGeometryScene(box,g,geometryEditorPreview||studentQuestion,studentQuestion);
     } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
       drawChart(box, g);
     } else {
