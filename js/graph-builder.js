@@ -1802,6 +1802,7 @@
       image.alt=(g.judul||'Bangun datar')+' '+String(g.bentuk||'');
       image.width=c.width;image.height=c.height;image.decoding='sync';
       c.replaceWith(image);
+      box.style.height='auto';box.style.minHeight='0';box.style.overflow='visible';
       return function(){return false;};
     }
     return updatePlanar;
@@ -3918,11 +3919,13 @@
     } else if (g.jenis === 'geometry_scene') {
       var geometryEditorPreview=!!(editorRoot&&node.closest&&node.closest('#ng-preview'));
       drawGeometryScene(box,g,geometryEditorPreview,false,studentQuestion);
+      if(studentQuestion){box.style.height='auto';box.style.minHeight='0';box.style.overflow='visible';}
     } else if (['bar', 'line', 'pie'].indexOf(g.jenis) >= 0) {
       drawChart(box, g, studentQuestion);
     } else {
       try {
         box.innerHTML = plotSvg(g);
+        if(studentQuestion){box.style.height='auto';box.style.minHeight='0';box.style.overflow='visible';}
         if (!studentQuestion && (g.jenis === 'fungsi' || g.jenis === 'pertidaksamaan' || g.jenis === 'koordinat')) box.__ngInteractiveGraph = g;
         if (!studentQuestion && g.jenis === 'koordinat') {
           node.__ngUpdateGeometryGraph=function(nextGraph){
