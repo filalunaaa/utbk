@@ -11501,7 +11501,6 @@ mjx-container[display="true"] {
   overflow:visible!important;
 }
 #kuis .konten .ng-visual-title{margin:0 0 10px!important;text-align:center}
-#kuis .konten .ng-canvas-wrap{height:auto!important;min-height:0!important;overflow:visible!important}
 #kuis .konten .ng-solid-canvas{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #kuis .konten .ng-planar-static,
 #kuis .konten .ng-chart-static,
@@ -11519,3 +11518,5 @@ mjx-container[display="true"] {
   box-shadow:none!important;
 }
 #kuis .konten .ng-table-visual{margin-block:16px!important}
+
+#kuis .konten .ng-chart-static{height:100%!important;object-fit:contain}
