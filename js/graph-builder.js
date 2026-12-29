@@ -463,9 +463,11 @@
   function drawSolidGeometry(box,g,editorPreview,labControls,studentControls){
     box.style.height='auto';
     var controlsEnabled=!!(editorPreview||labControls||studentControls);
+    var toolbarEnabled=!!(!studentControls&&(editorPreview||labControls));
     var persistControls=!!(editorPreview||labControls);
     // Kontrol rotasi ditempatkan di luar kotak kanvas agar tidak ikut menjadi bagian gambar.
-    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!controlsEnabled;
+    var toolbar=document.createElement('div');toolbar.className='ng-solid-toolbar';toolbar.hidden=!toolbarEnabled;
+    if(!toolbarEnabled)toolbar.style.display='none';
     var help=document.createElement('span');help.className='ng-solid-help';
     help.textContent='Sentuh bangun untuk memutar. Scroll atau cubit dua jari untuk zoom.';
     var zoomOut=document.createElement('button');zoomOut.type='button';zoomOut.className='btn btn-secondary btn-kecil';zoomOut.textContent='−';zoomOut.setAttribute('aria-label','Perkecil bangun ruang');
@@ -490,7 +492,7 @@
     }:null;
     var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:(labControls&&solidLabViewMemory?solidLabViewMemory:savedConfigView);
     var validViewModes=['3d','front','back','right','left','top','bottom','all','net'];
-    var displayMode=savedView&&validViewModes.indexOf(savedView.mode)>=0?savedView.mode:'3d';
+    var displayMode=studentControls?'3d':(savedView&&validViewModes.indexOf(savedView.mode)>=0?savedView.mode:'3d');
     var netViewState={zoom:savedView&&Number.isFinite(savedView.zoom)?savedView.zoom:1,panX:savedView&&Number.isFinite(savedView.panX)?savedView.panX:0,panY:savedView&&Number.isFinite(savedView.panY)?savedView.panY:0,
       selectedFace:savedView&&Number.isInteger(savedView.selectedFace)?savedView.selectedFace:-1,
       selectedSourceFace:savedView&&Number.isInteger(savedView.selectedSourceFace)?savedView.selectedSourceFace:-1,
@@ -2365,6 +2367,13 @@
   }
   function typesetGraphMath(root) {
     if (!root || !root.isConnected) return;
+    // Semua pemanggilan MathJax memakai satu antrean agar tidak saling bertabrakan.
+    if (window.NalarineMathJax && typeof window.NalarineMathJax.typeset === 'function') {
+      window.NalarineMathJax.typeset(root).catch(function (err) {
+        console.warn('MathJax pada visualisasi gagal dirender:', err);
+      });
+      return;
+    }
     var attempts = 0;
     var finished = false;
     function render() {
