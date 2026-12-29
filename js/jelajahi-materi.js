@@ -1783,6 +1783,462 @@
   }
 
 
+
+  // ---------- Lab Analisis Data dan Statistika: data mentah, visualisasi, dan ringkasan ----------
+  function mountLabStatistika(root){
+    if(!root||root.dataset.labReady==='statistics')return;
+    root.dataset.labReady='statistics';
+    root.classList.add('mt-stat-lab');
+
+    var initialData={
+      study:{kind:'numeric',name:'Waktu belajar per minggu',unit:'jam',values:[2,3,3,4,4,4,5,5,6,10]},
+      visitors:{kind:'numeric',name:'Pengunjung perpustakaan per bulan',unit:'orang',labels:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu'],values:[18,20,19,24,27,25,31,34]},
+      transport:{kind:'category',name:'Cara berangkat ke sekolah',categories:[{name:'Jalan kaki',value:4},{name:'Sepeda',value:5},{name:'Sepeda motor',value:12},{name:'Angkutan umum',value:7},{name:'Mobil',value:2}]},
+      relationship:{kind:'pair',name:'Waktu belajar dan nilai latihan',xLabel:'Waktu belajar (jam)',yLabel:'Nilai latihan',points:[[1,62],[2,65],[2,69],[3,70],[4,75],[4,76],[5,82],[6,84]]}
+    };
+    var data=JSON.parse(JSON.stringify(initialData));
+    var state={dataset:'study',tab:'data',view:'dot',bins:4,selectedIndex:0};
+
+    function escapeHtml(value){
+      return String(value==null?'':value).replace(/[&<>"']/g,function(char){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+      });
+    }
+    function current(){return data[state.dataset]}
+    function fmt(value){
+      var number=Number(value);
+      if(!Number.isFinite(number))return '–';
+      if(Math.abs(number)<0.0000001)number=0;
+      return new Intl.NumberFormat('id-ID',{maximumFractionDigits:2}).format(number);
+    }
+    function median(values){
+      if(!values.length)return NaN;
+      var middle=Math.floor(values.length/2);
+      return values.length%2?values[middle]:(values[middle-1]+values[middle])/2;
+    }
+    function summarize(values){
+      var sorted=values.map(Number).filter(Number.isFinite).sort(function(a,b){return a-b});
+      if(!sorted.length)return null;
+      var counts=new Map();
+      sorted.forEach(function(value){counts.set(value,(counts.get(value)||0)+1)});
+      var highest=0,modes=[];
+      counts.forEach(function(count,value){
+        if(count>highest){highest=count;modes=[value]}
+        else if(count===highest)modes.push(value);
+      });
+      var lower=sorted.slice(0,Math.floor(sorted.length/2));
+      var upper=sorted.slice(Math.ceil(sorted.length/2));
+      var q1=median(lower),q3=median(upper);
+      var iqr=q3-q1,lowFence=q1-1.5*iqr,highFence=q3+1.5*iqr;
+      var outliers=sorted.filter(function(value){return value<lowFence||value>highFence});
+      return {
+        sorted:sorted,
+        count:sorted.length,
+        min:sorted[0],
+        max:sorted[sorted.length-1],
+        mean:sorted.reduce(function(total,value){return total+value},0)/sorted.length,
+        median:median(sorted),
+        mode:highest>1?modes:[],
+        modeCount:highest,
+        q1:q1,
+        q3:q3,
+        range:sorted[sorted.length-1]-sorted[0],
+        iqr:iqr,
+        lowFence:lowFence,
+        highFence:highFence,
+        outliers:outliers
+      };
+    }
+    function domain(values){
+      var min=Math.min.apply(null,values),max=Math.max.apply(null,values);
+      if(!Number.isFinite(min)||!Number.isFinite(max))return [0,1];
+      if(min===max){min-=1;max+=1}
+      var pad=(max-min)*0.08;
+      return [min-pad,max+pad];
+    }
+    function xPosition(value,limits,left,right){
+      return left+(value-limits[0])/(limits[1]-limits[0])*(right-left);
+    }
+    function dotSvg(values,centres){
+      if(!values.length)return '<p class="sd-empty">Belum ada data untuk ditampilkan.</p>';
+      var limits=domain(values),left=48,right=594,baseline=174,counts=new Map();
+      values.forEach(function(value){counts.set(Number(value),(counts.get(Number(value))||0)+1)});
+      var keys=Array.from(counts.keys()).sort(function(a,b){return a-b});
+      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram titik dari data numerik">';
+      for(var grid=0;grid<=4;grid++){
+        var gx=left+(right-left)*grid/4;
+        var tick=limits[0]+(limits[1]-limits[0])*grid/4;
+        svg+='<line x1="'+gx+'" y1="28" x2="'+gx+'" y2="'+baseline+'" class="sd-grid-line"/>';
+        svg+='<text x="'+gx+'" y="198" class="sd-axis-label" text-anchor="middle">'+fmt(tick)+'</text>';
+      }
+      svg+='<line x1="'+left+'" y1="'+baseline+'" x2="'+right+'" y2="'+baseline+'" class="sd-axis-line"/>';
+      keys.forEach(function(value){
+        var cx=xPosition(value,limits,left,right),count=counts.get(value);
+        for(var i=0;i<count;i++)svg+='<circle cx="'+cx+'" cy="'+(baseline-13-i*19)+'" r="5.5" class="sd-dot"/>';
+      });
+      if(centres){
+        var stats=summarize(values);
+        var meanX=xPosition(stats.mean,limits,left,right),medianX=xPosition(stats.median,limits,left,right);
+        svg+='<line x1="'+meanX+'" y1="22" x2="'+meanX+'" y2="'+baseline+'" class="sd-centre-mean"/>';
+        svg+='<line x1="'+medianX+'" y1="22" x2="'+medianX+'" y2="'+baseline+'" class="sd-centre-median"/>';
+        svg+='<text x="'+Math.max(35,Math.min(585,meanX))+'" y="14" class="sd-marker-label" text-anchor="middle">Mean</text>';
+        svg+='<text x="'+Math.max(35,Math.min(585,medianX))+'" y="213" class="sd-marker-label" text-anchor="middle">Median</text>';
+      }
+      return svg+'</svg>';
+    }
+    function histogramSvg(values,bins){
+      if(!values.length)return '<p class="sd-empty">Belum ada data untuk ditampilkan.</p>';
+      var limits=domain(values),left=48,right=594,top=28,bottom=174,width=(right-left)/bins,counts=new Array(bins).fill(0);
+      values.forEach(function(value){
+        var index=Math.floor((value-limits[0])/(limits[1]-limits[0])*bins);
+        index=Math.max(0,Math.min(bins-1,index));
+        counts[index]++;
+      });
+      var maxCount=Math.max.apply(null,counts.concat([1]));
+      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Histogram distribusi frekuensi">';
+      for(var grid=0;grid<=3;grid++){
+        var gy=bottom-(bottom-top)*grid/3,number=Math.round(maxCount*grid/3);
+        svg+='<line x1="'+left+'" y1="'+gy+'" x2="'+right+'" y2="'+gy+'" class="sd-grid-line"/>';
+        svg+='<text x="36" y="'+(gy+4)+'" class="sd-axis-label" text-anchor="end">'+number+'</text>';
+      }
+      counts.forEach(function(count,index){
+        var bh=(bottom-top)*count/maxCount,bx=left+index*width+1;
+        svg+='<rect x="'+bx+'" y="'+(bottom-bh)+'" width="'+Math.max(1,width-2)+'" height="'+bh+'" class="sd-hist-bar"/>';
+      });
+      svg+='<line x1="'+left+'" y1="'+bottom+'" x2="'+right+'" y2="'+bottom+'" class="sd-axis-line"/>';
+      for(var t=0;t<=4;t++){
+        var tx=left+(right-left)*t/4,number=limits[0]+(limits[1]-limits[0])*t/4;
+        svg+='<text x="'+tx+'" y="198" class="sd-axis-label" text-anchor="middle">'+fmt(number)+'</text>';
+      }
+      return svg+'</svg>';
+    }
+    function lineSvg(values,labels){
+      if(!values.length)return '<p class="sd-empty">Belum ada data untuk ditampilkan.</p>';
+      var min=Math.min.apply(null,values),max=Math.max.apply(null,values);
+      if(min===max){min-=1;max+=1}
+      var pad=(max-min)*0.12;min-=pad;max+=pad;
+      var left=48,right=594,top=28,bottom=174;
+      var points=values.map(function(value,index){
+        return {
+          x:left+(values.length===1?0:index/(values.length-1))*(right-left),
+          y:bottom-(value-min)/(max-min)*(bottom-top),
+          value:value,
+          label:labels[index]||String(index+1)
+        };
+      });
+      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram garis perubahan data dari waktu ke waktu">';
+      for(var grid=0;grid<=3;grid++){
+        var gy=bottom-(bottom-top)*grid/3;
+        svg+='<line x1="'+left+'" y1="'+gy+'" x2="'+right+'" y2="'+gy+'" class="sd-grid-line"/>';
+      }
+      svg+='<polyline points="'+points.map(function(point){return point.x+','+point.y}).join(' ')+'" class="sd-line-path"/>';
+      points.forEach(function(point){
+        svg+='<circle cx="'+point.x+'" cy="'+point.y+'" r="5" class="sd-line-dot"/>';
+        svg+='<text x="'+point.x+'" y="198" class="sd-axis-label" text-anchor="middle">'+escapeHtml(point.label)+'</text>';
+        svg+='<text x="'+point.x+'" y="'+(point.y-10)+'" class="sd-point-label" text-anchor="middle">'+fmt(point.value)+'</text>';
+      });
+      return svg+'</svg>';
+    }
+    function boxSvg(values){
+      if(!values.length)return '<p class="sd-empty">Belum ada data untuk ditampilkan.</p>';
+      var stats=summarize(values),limits=domain(values),left=48,right=594,y=98;
+      var inside=stats.sorted.filter(function(value){return value>=stats.lowFence&&value<=stats.highFence});
+      if(!inside.length)inside=stats.sorted.slice();
+      var whiskerMin=inside[0],whiskerMax=inside[inside.length-1];
+      var xMin=xPosition(stats.min,limits,left,right),xMax=xPosition(stats.max,limits,left,right);
+      var xLow=xPosition(whiskerMin,limits,left,right),xHigh=xPosition(whiskerMax,limits,left,right);
+      var xQ1=xPosition(stats.q1,limits,left,right),xQ3=xPosition(stats.q3,limits,left,right),xMed=xPosition(stats.median,limits,left,right);
+      var svg='<svg class="sd-svg sd-box-svg" viewBox="0 0 620 208" role="img" aria-label="Diagram kotak yang menunjukkan kuartil dan jangkauan">';
+      svg+='<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" class="sd-axis-line"/>';
+      for(var t=0;t<=4;t++){
+        var tx=left+(right-left)*t/4;
+        svg+='<line x1="'+tx+'" y1="54" x2="'+tx+'" y2="140" class="sd-grid-line"/>';
+        svg+='<text x="'+tx+'" y="166" class="sd-axis-label" text-anchor="middle">'+fmt(limits[0]+(limits[1]-limits[0])*t/4)+'</text>';
+      }
+      svg+='<line x1="'+xLow+'" y1="'+y+'" x2="'+xQ1+'" y2="'+y+'" class="sd-whisker"/>';
+      svg+='<line x1="'+xQ3+'" y1="'+y+'" x2="'+xHigh+'" y2="'+y+'" class="sd-whisker"/>';
+      svg+='<line x1="'+xLow+'" y1="82" x2="'+xLow+'" y2="114" class="sd-whisker"/>';
+      svg+='<line x1="'+xHigh+'" y1="82" x2="'+xHigh+'" y2="114" class="sd-whisker"/>';
+      svg+='<rect x="'+xQ1+'" y="68" width="'+Math.max(2,xQ3-xQ1)+'" height="60" class="sd-box"/>';
+      svg+='<line x1="'+xMed+'" y1="68" x2="'+xMed+'" y2="128" class="sd-box-median"/>';
+      stats.outliers.forEach(function(value){svg+='<circle cx="'+xPosition(value,limits,left,right)+'" cy="'+y+'" r="5.5" class="sd-outlier"/>'});
+      var labelY=193;
+      [[stats.min,'Min'],[stats.q1,'Q1'],[stats.median,'Median'],[stats.q3,'Q3'],[stats.max,'Maks']].forEach(function(item){
+        var x=xPosition(item[0],limits,left,right);
+        svg+='<text x="'+x+'" y="'+labelY+'" class="sd-marker-label" text-anchor="middle">'+item[1]+' '+fmt(item[0])+'</text>';
+      });
+      return svg+'</svg>';
+    }
+    function categoryBarSvg(categories){
+      var max=Math.max.apply(null,categories.map(function(item){return item.value}).concat([1]));
+      var left=58,right=594,top=24,bottom=178,step=(bottom-top)/Math.max(1,categories.length);
+      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram batang frekuensi kategori">';
+      categories.forEach(function(item,index){
+        var y=top+index*step+4,w=(right-left)*item.value/max;
+        svg+='<text x="'+(left-8)+'" y="'+(y+step*.55)+'" class="sd-axis-label" text-anchor="end">'+escapeHtml(item.name)+'</text>';
+        svg+='<rect x="'+left+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(10,step-9)+'" class="sd-bar"/>';
+        svg+='<text x="'+(left+w+8)+'" y="'+(y+step*.55)+'" class="sd-point-label">'+fmt(item.value)+'</text>';
+      });
+      return svg+'</svg>';
+    }
+    function piePath(cx,cy,r,start,end){
+      var x1=cx+r*Math.cos(start),y1=cy+r*Math.sin(start),x2=cx+r*Math.cos(end),y2=cy+r*Math.sin(end);
+      var large=end-start>Math.PI?1:0;
+      return 'M '+cx+' '+cy+' L '+x1+' '+y1+' A '+r+' '+r+' 0 '+large+' 1 '+x2+' '+y2+' Z';
+    }
+    function pieSvg(categories){
+      var total=categories.reduce(function(sum,item){return sum+Math.max(0,item.value)},0);
+      if(!total)return '<p class="sd-empty">Masukkan frekuensi lebih dari nol untuk melihat diagram.</p>';
+      var cx=188,cy=108,r=82,angle=-Math.PI/2,colors=['#3F6655','#8A9B78','#C18D55','#66859A','#A7A29A','#9A786F','#6B6B83'];
+      var svg='<svg class="sd-svg sd-pie-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram lingkaran proporsi kategori">';
+      if(categories.filter(function(item){return item.value>0}).length===1){
+        svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+colors[0]+'"/>';
+      }else{
+        categories.forEach(function(item,index){
+          if(item.value<=0)return;
+          var end=angle+item.value/total*Math.PI*2;
+          svg+='<path d="'+piePath(cx,cy,r,angle,end)+'" fill="'+colors[index%colors.length]+'" stroke="#FFFFFF" stroke-width="2"/>';
+          angle=end;
+        });
+      }
+      svg+='<g transform="translate(330 38)">';
+      categories.forEach(function(item,index){
+        var y=index*25;
+        svg+='<rect x="0" y="'+y+'" width="11" height="11" rx="2" fill="'+colors[index%colors.length]+'"/>';
+        svg+='<text x="19" y="'+(y+10)+'" class="sd-axis-label">'+escapeHtml(item.name)+' · '+fmt(item.value)+' ('+fmt(total?item.value/total*100:0)+'%)</text>';
+      });
+      return svg+'</g></svg>';
+    }
+    function scatterSvg(points){
+      if(!points.length)return '<p class="sd-empty">Tambahkan pasangan data untuk membuat diagram pencar.</p>';
+      var xs=points.map(function(point){return point[0]}),ys=points.map(function(point){return point[1]});
+      var dx=domain(xs),dy=domain(ys),left=58,right=592,top=24,bottom=170;
+      var svg='<svg class="sd-svg" viewBox="0 0 620 224" role="img" aria-label="Diagram pencar dua variabel numerik">';
+      for(var t=0;t<=4;t++){
+        var gx=left+(right-left)*t/4,gy=top+(bottom-top)*t/4;
+        svg+='<line x1="'+gx+'" y1="'+top+'" x2="'+gx+'" y2="'+bottom+'" class="sd-grid-line"/>';
+        svg+='<line x1="'+left+'" y1="'+gy+'" x2="'+right+'" y2="'+gy+'" class="sd-grid-line"/>';
+        svg+='<text x="'+gx+'" y="190" class="sd-axis-label" text-anchor="middle">'+fmt(dx[0]+(dx[1]-dx[0])*t/4)+'</text>';
+        svg+='<text x="46" y="'+(gy+4)+'" class="sd-axis-label" text-anchor="end">'+fmt(dy[1]-(dy[1]-dy[0])*t/4)+'</text>';
+      }
+      svg+='<line x1="'+left+'" y1="'+bottom+'" x2="'+right+'" y2="'+bottom+'" class="sd-axis-line"/>';
+      points.forEach(function(point){
+        var x=xPosition(point[0],dx,left,right),y=bottom-(point[1]-dy[0])/(dy[1]-dy[0])*(bottom-top);
+        svg+='<circle cx="'+x+'" cy="'+y+'" r="5.5" class="sd-dot"/>';
+      });
+      return svg+'</svg>';
+    }
+    function association(points){
+      if(points.length<3)return 'Tambahkan setidaknya tiga pasangan data untuk membaca kecenderungannya.';
+      var meanX=points.reduce(function(total,p){return total+p[0]},0)/points.length;
+      var meanY=points.reduce(function(total,p){return total+p[1]},0)/points.length;
+      var covariance=0,varX=0,varY=0;
+      points.forEach(function(p){
+        var dx=p[0]-meanX,dy=p[1]-meanY;
+        covariance+=dx*dy;varX+=dx*dx;varY+=dy*dy;
+      });
+      if(!varX||!varY)return 'Belum terlihat variasi pada kedua variabel.';
+      var r=covariance/Math.sqrt(varX*varY);
+      if(r>=0.35)return 'Titik-titik menunjukkan kecenderungan positif: nilai pada sumbu mendatar cenderung meningkat bersama nilai pada sumbu tegak.';
+      if(r<=-0.35)return 'Titik-titik menunjukkan kecenderungan negatif: ketika nilai pada sumbu mendatar meningkat, nilai pada sumbu tegak cenderung menurun.';
+      return 'Titik-titik belum menunjukkan kecenderungan linear yang kuat. Perhatikan pola sebarannya sebelum membuat kesimpulan.';
+    }
+    function metric(label,value,note){
+      return '<div class="sd-metric"><span>'+label+'</span><strong>'+value+'</strong>'+(note?'<small>'+note+'</small>':'')+'</div>';
+    }
+    function tabs(){
+      var d=current(),items=[
+        ['data','Data & diagram',true],
+        ['pemusatan','Pemusatan',d.kind==='numeric'],
+        ['penyebaran','Penyebaran',d.kind==='numeric'],
+        ['hubungan','Hubungan',d.kind==='pair']
+      ];
+      return '<nav class="sd-tabs" role="tablist" aria-label="Eksperimen statistika">'+items.map(function(item){
+        return '<button type="button" role="tab" data-sd-tab="'+item[0]+'" aria-selected="'+(state.tab===item[0])+'"'+(item[2]?'':' disabled')+'>'+item[1]+'</button>';
+      }).join('')+'</nav>';
+    }
+    function datasetSelect(){
+      var labels=[
+        ['study','Waktu belajar'],
+        ['visitors','Pengunjung perpustakaan'],
+        ['transport','Cara berangkat sekolah'],
+        ['relationship','Waktu belajar dan nilai']
+      ];
+      return '<label class="sd-dataset"><span>Data contoh</span><select data-sd-dataset aria-label="Pilih kumpulan data">'+labels.map(function(item){
+        return '<option value="'+item[0]+'"'+(state.dataset===item[0]?' selected':'')+'>'+item[1]+'</option>';
+      }).join('')+'</select></label>';
+    }
+    function numericEditor(d){
+      var rows=d.values.map(function(value,index){
+        return '<div class="sd-value-row"><label><span>'+String(index+1).padStart(2,'0')+'</span><input type="number" step="any" data-sd-value="'+index+'" value="'+escapeHtml(value)+'" aria-label="Nilai data ke-'+(index+1)+'"></label><button type="button" data-sd-remove="'+index+'" aria-label="Hapus data ke-'+(index+1)+'"'+(d.values.length<=1?' disabled':'')+'>Hapus</button></div>';
+      }).join('');
+      return '<section class="sd-editor"><h4>Data mentah</h4><p>Ubah angka di tabel. Diagram dan hasil analisis akan mengikuti data terbaru.</p><div class="sd-value-list">'+rows+'</div><div class="sd-add-row"><input type="number" step="any" data-sd-new placeholder="Nilai baru" aria-label="Nilai baru"><button type="button" data-sd-add>Tambah nilai</button></div><small>'+d.values.length+' pengamatan · satuan '+escapeHtml(d.unit||'')+'</small></section>';
+    }
+    function categoryEditor(d){
+      var rows=d.categories.map(function(item,index){
+        return '<div class="sd-category-row"><input type="text" data-sd-category-name="'+index+'" value="'+escapeHtml(item.name)+'" aria-label="Nama kategori '+(index+1)+'"><input type="number" min="0" step="1" data-sd-category-value="'+index+'" value="'+item.value+'" aria-label="Frekuensi '+escapeHtml(item.name)+'"><button type="button" data-sd-remove-category="'+index+'" aria-label="Hapus kategori '+escapeHtml(item.name)+'"'+(d.categories.length<=1?' disabled':'')+'>Hapus</button></div>';
+      }).join('');
+      return '<section class="sd-editor"><h4>Frekuensi kategori</h4><p>Ubah nama kategori atau jumlah pengamatannya. Jumlah keseluruhan dihitung otomatis.</p><div class="sd-category-list">'+rows+'</div><div class="sd-add-category"><input type="text" data-sd-new-category placeholder="Nama kategori" aria-label="Nama kategori baru"><input type="number" min="0" step="1" data-sd-new-category-value value="1" aria-label="Frekuensi kategori baru"><button type="button" data-sd-add-category>Tambah</button></div><small>'+d.categories.reduce(function(total,item){return total+item.value},0)+' pengamatan keseluruhan</small></section>';
+    }
+    function pairEditor(d){
+      var rows=d.points.map(function(point,index){
+        return '<tr><td>'+(index+1)+'</td><td><input type="number" step="any" data-sd-pair-x="'+index+'" value="'+point[0]+'" aria-label="'+escapeHtml(d.xLabel)+' titik '+(index+1)+'"></td><td><input type="number" step="any" data-sd-pair-y="'+index+'" value="'+point[1]+'" aria-label="'+escapeHtml(d.yLabel)+' titik '+(index+1)+'"></td><td><button type="button" data-sd-remove-pair="'+index+'" aria-label="Hapus pasangan data '+(index+1)+'"'+(d.points.length<=2?' disabled':'')+'>Hapus</button></td></tr>';
+      }).join('');
+      return '<section class="sd-editor"><h4>Pasangan data</h4><p>Setiap baris berisi satu pengamatan dari dua variabel yang sama.</p><div class="sd-table-wrap"><table class="sd-pair-table"><thead><tr><th>No.</th><th>'+escapeHtml(d.xLabel)+'</th><th>'+escapeHtml(d.yLabel)+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="sd-add-category"><input type="number" step="any" data-sd-new-pair-x placeholder="Nilai X" aria-label="Nilai X baru"><input type="number" step="any" data-sd-new-pair-y placeholder="Nilai Y" aria-label="Nilai Y baru"><button type="button" data-sd-add-pair>Tambah titik</button></div><small>'+d.points.length+' pasangan pengamatan</small></section>';
+    }
+    function chartForData(d){
+      if(d.kind==='numeric'){
+        if(state.view==='hist')return histogramSvg(d.values,state.bins);
+        if(state.view==='line'&&d.labels)return lineSvg(d.values,d.labels);
+        return dotSvg(d.values,false);
+      }
+      if(d.kind==='category')return state.view==='pie'?pieSvg(d.categories):categoryBarSvg(d.categories);
+      return scatterSvg(d.points);
+    }
+    function dataTab(d){
+      var views=[];
+      if(d.kind==='numeric'){
+        views=[['dot','Diagram titik'],['hist','Histogram']];
+        if(d.labels)views.push(['line','Diagram garis']);
+      }else if(d.kind==='category')views=[['bar','Diagram batang'],['pie','Diagram lingkaran']];
+      var viewButtons=views.map(function(item){
+        return '<button type="button" data-sd-view="'+item[0]+'" aria-pressed="'+(state.view===item[0])+'">'+item[1]+'</button>';
+      }).join('');
+      return '<div class="sd-data-layout"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>'+escapeHtml(d.name)+'</h4><p>'+ (d.kind==='numeric'?'Distribusi nilai pengamatan':d.kind==='category'?'Frekuensi setiap kategori':'Pola hubungan dua variabel') +'</p></div><div class="sd-view-switch" role="group" aria-label="Pilih bentuk diagram">'+viewButtons+'</div></div><div class="sd-chart-visual" data-sd-visual>'+chartForData(d)+'</div></section>'+(d.kind==='numeric'?numericEditor(d):d.kind==='category'?categoryEditor(d):pairEditor(d))+'</div>';
+    }
+    function centralTab(d){
+      var stats=summarize(d.values);
+      var modes=stats.mode.length?stats.mode.map(fmt).join(', '):'Tidak ada';
+      var value=Number(d.values[state.selectedIndex]??d.values[0]);
+      var min=Math.min.apply(null,d.values),max=Math.max.apply(null,d.values);
+      var span=Math.max(1,max-min);
+      var minSlider=Math.floor(min-span*.5),maxSlider=Math.ceil(max+span*.5);
+      var options=d.values.map(function(item,index){return '<option value="'+index+'"'+(state.selectedIndex===index?' selected':'')+'>Pengamatan '+(index+1)+' · '+fmt(item)+'</option>'}).join('');
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Letak pusat data</h4><p>Garis menunjukkan mean dan median pada kumpulan data yang sama.</p></div></div><div class="sd-chart-visual">'+dotSvg(d.values,true)+'</div><div class="sd-legend"><span><i class="sd-legend-mean"></i>Mean</span><span><i class="sd-legend-median"></i>Median</span><span><i class="sd-legend-dot"></i>Data</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-three">'+metric('Mean',fmt(stats.mean),'Rata-rata hitung')+metric('Median',fmt(stats.median),'Nilai tengah')+metric('Modus',modes,'Nilai paling sering muncul')+'</div><section class="sd-editor sd-adjust"><h4>Uji pengaruh satu nilai</h4><p>Pilih satu pengamatan, lalu ubah angkanya. Perhatikan perubahan mean, median, dan modus.</p><label for="sd-point-index">Pengamatan yang diubah</label><select id="sd-point-index" data-sd-index>'+options+'</select><label for="sd-point-adjust">Nilai pengamatan</label><input id="sd-point-adjust" type="range" min="'+minSlider+'" max="'+maxSlider+'" step="1" value="'+value+'" data-sd-adjust><output data-sd-adjust-value>'+fmt(value)+' '+escapeHtml(d.unit||'')+'</output></section></div></div>';
+    }
+    function spreadTab(d){
+      var stats=summarize(d.values);
+      var outlierText=stats.outliers.length?'Calon pencilan yang terdeteksi: '+stats.outliers.map(fmt).join(', ')+'. Nilai ini perlu diperiksa berdasarkan konteks; jangan langsung dihapus.':'Tidak ada calon pencilan menurut batas 1,5 × IQR pada data ini.';
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Diagram kotak</h4><p>Bandingkan nilai minimum, kuartil, median, dan maksimum.</p></div></div><div class="sd-chart-visual">'+boxSvg(d.values)+'</div><div class="sd-legend"><span><i class="sd-legend-box"></i>50% bagian tengah</span><span><i class="sd-legend-dot"></i>Calon pencilan</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-two">'+metric('Jangkauan',fmt(stats.range),fmt(stats.max)+' − '+fmt(stats.min))+metric('Kuartil bawah (Q1)',fmt(stats.q1),'Median bagian bawah')+metric('Kuartil atas (Q3)',fmt(stats.q3),'Median bagian atas')+metric('IQR',fmt(stats.iqr),'Q3 − Q1')+'</div><section class="sd-observation"><strong>Yang perlu diamati</strong><p>Jangkauan memakai nilai minimum dan maksimum. IQR mengukur lebar 50% data bagian tengah sehingga tidak terlalu dipengaruhi nilai paling ekstrem.</p><p>'+outlierText+'</p></section></div></div>';
+    }
+    function relationshipTab(d){
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Diagram pencar</h4><p>'+escapeHtml(d.xLabel)+' dan '+escapeHtml(d.yLabel)+'</p></div></div><div class="sd-chart-visual">'+scatterSvg(d.points)+'</div></section><div class="sd-analysis-side"><section class="sd-observation"><strong>Hasil pengamatan</strong><p>'+association(d.points)+'</p><p>Hubungan pada diagram pencar menunjukkan pola perubahan bersama, bukan bukti bahwa satu variabel menyebabkan variabel lainnya.</p><button type="button" data-sd-edit-data>Edit pasangan data</button></section><section class="sd-editor"><h4>Cara membaca</h4><p>Perhatikan arah kumpulan titik, seberapa rapat titik-titik mengikuti pola, dan apakah ada titik yang berbeda jauh dari kelompok utama.</p></section></div></div>';
+    }
+    function render(){
+      var d=current();
+      if(state.tab==='pemusatan'&&d.kind!=='numeric')state.tab='data';
+      if(state.tab==='penyebaran'&&d.kind!=='numeric')state.tab='data';
+      if(state.tab==='hubungan'&&d.kind!=='pair')state.tab='data';
+      if(d.kind==='category'&&state.view!=='pie')state.view='bar';
+      if(d.kind==='pair')state.view='scatter';
+      if(d.kind==='numeric'&&state.view==='pie')state.view=d.labels?'line':'dot';
+      var description=d.kind==='numeric'?'Data numerik · '+d.values.length+' pengamatan':d.kind==='category'?'Data kategori · '+d.categories.length+' kategori':'Data berpasangan · '+d.points.length+' pasangan';
+      var panel=state.tab==='data'?dataTab(d):state.tab==='pemusatan'?centralTab(d):state.tab==='penyebaran'?spreadTab(d):relationshipTab(d);
+      root.innerHTML=
+        '<div class="mt-lab-heading"><h3 id="mt-lab-title">Eksploratorium Data</h3><button type="button" class="mt-lab-reset" data-sd-reset aria-label="Reset data dan eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button></div>'+
+        '<p class="sd-intro">Ubah data, pilih cara penyajian, lalu amati bagaimana ringkasan statistik dan diagram ikut berubah.</p>'+
+        '<div class="sd-toolbar">'+datasetSelect()+'<span class="sd-dataset-meta">'+description+'</span></div>'+
+        tabs()+panel;
+    }
+
+    root.addEventListener('click',function(event){
+      var target=event.target;
+      var button=target.closest('button');
+      if(!button||!root.contains(button))return;
+      if(button.hasAttribute('data-sd-reset')){
+        data=JSON.parse(JSON.stringify(initialData));
+        state={dataset:'study',tab:'data',view:'dot',bins:4,selectedIndex:0};
+        render();return;
+      }
+      if(button.dataset.sdTab){
+        state.tab=button.dataset.sdTab;render();return;
+      }
+      if(button.dataset.sdView){
+        state.view=button.dataset.sdView;render();return;
+      }
+      if(button.hasAttribute('data-sd-edit-data')){
+        state.tab='data';render();return;
+      }
+      var d=current();
+      if(button.hasAttribute('data-sd-add')){
+        var numericInput=root.querySelector('[data-sd-new]'),number=numericInput?Number(numericInput.value):NaN;
+        if(Number.isFinite(number)&&d.values.length<50){d.values.push(number);state.selectedIndex=d.values.length-1;render()}
+        return;
+      }
+      if(button.dataset.sdRemove!==undefined){
+        var removeIndex=Number(button.dataset.sdRemove);
+        if(d.kind==='numeric'&&d.values.length>1){
+          d.values.splice(removeIndex,1);
+          state.selectedIndex=Math.min(state.selectedIndex,d.values.length-1);
+          render();
+        }
+        return;
+      }
+      if(button.hasAttribute('data-sd-add-category')){
+        var nameInput=root.querySelector('[data-sd-new-category]'),valueInput=root.querySelector('[data-sd-new-category-value]');
+        var name=nameInput?nameInput.value.trim():'',value=valueInput?Number(valueInput.value):NaN;
+        if(name&&Number.isFinite(value)&&value>=0&&d.categories.length<12){
+          d.categories.push({name:name,value:Math.floor(value)});render();
+        }
+        return;
+      }
+      if(button.dataset.sdRemoveCategory!==undefined){
+        if(d.categories.length>1){d.categories.splice(Number(button.dataset.sdRemoveCategory),1);render()}
+        return;
+      }
+      if(button.hasAttribute('data-sd-add-pair')){
+        var xInput=root.querySelector('[data-sd-new-pair-x]'),yInput=root.querySelector('[data-sd-new-pair-y]');
+        var x=xInput?Number(xInput.value):NaN,y=yInput?Number(yInput.value):NaN;
+        if(Number.isFinite(x)&&Number.isFinite(y)&&d.points.length<30){d.points.push([x,y]);render()}
+        return;
+      }
+      if(button.dataset.sdRemovePair!==undefined){
+        if(d.points.length>2){d.points.splice(Number(button.dataset.sdRemovePair),1);render()}
+      }
+    });
+    root.addEventListener('change',function(event){
+      var target=event.target,d=current();
+      if(target.matches('[data-sd-dataset]')){
+        if(!data[target.value])return;
+        state.dataset=target.value;state.tab='data';state.selectedIndex=0;
+        state.view=d.kind==='category'?'bar':d.kind==='pair'?'scatter':d.labels?'line':'dot';
+        render();return;
+      }
+      if(target.matches('[data-sd-value]')){
+        var index=Number(target.dataset.sdValue),value=Number(target.value);
+        if(Number.isFinite(value)&&index>=0&&index<d.values.length){d.values[index]=value;render()}
+        return;
+      }
+      if(target.matches('[data-sd-category-name]')){
+        var nameIndex=Number(target.dataset.sdCategoryName),newName=target.value.trim();
+        if(newName&&d.categories[nameIndex]){d.categories[nameIndex].name=newName;render()}
+        return;
+      }
+      if(target.matches('[data-sd-category-value]')){
+        var categoryIndex=Number(target.dataset.sdCategoryValue),frequency=Number(target.value);
+        if(Number.isFinite(frequency)&&frequency>=0&&d.categories[categoryIndex]){d.categories[categoryIndex].value=Math.floor(frequency);render()}
+        return;
+      }
+      if(target.matches('[data-sd-pair-x]')||target.matches('[data-sd-pair-y]')){
+        var pairIndex=Number(target.matches('[data-sd-pair-x]')?target.dataset.sdPairX:target.dataset.sdPairY),coordinate=Number(target.value);
+        if(Number.isFinite(coordinate)&&d.points[pairIndex]){
+          d.points[pairIndex][target.matches('[data-sd-pair-x]')?0:1]=coordinate;render();
+        }
+        return;
+      }
+      if(target.matches('[data-sd-index]')){
+        state.selectedIndex=Math.max(0,Math.min(d.values.length-1,Number(target.value)||0));render();return;
+      }
+      if(target.matches('[data-sd-adjust]')){
+        var adjusted=Number(target.value);
+        if(Number.isFinite(adjusted)&&d.values[state.selectedIndex]!==undefined){
+          d.values[state.selectedIndex]=adjusted;render();
+        }
+      }
+    });
+    render();
+  }
+
   // ---------- Lab Aljabar: eksperimen bentuk, persamaan, fungsi, dan barisan ----------
   function mountLabAljabar(root){
     if(!root||root.dataset.labReady==='1')return;
@@ -2386,6 +2842,7 @@
     if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(lab);
     else if(n.id==='pk.aljabar')mountLabAljabar(lab);
     else if(n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran')mountLabGeometri(lab);
+    else if(n.id==='pk.analisis-data-dan-statistika')mountLabStatistika(lab);
   }
 
   function renderDetail(){var el=$('mt-detail'),n=idx[mt.sel]||idx['s:'+mt.s],u=ukur(n);
@@ -2403,7 +2860,7 @@
       h+='<section class="card mt-lesson" data-materi-id="'+esc(n.id)+'" aria-labelledby="mt-lesson-title">'
         +'<header class="mt-lesson-header"><h4 id="mt-lesson-title">Materi pembelajaran</h4></header>'
         +'<article class="mt-lesson-content" data-materi-content="'+esc(n.id)+'" aria-label="Teks materi '+esc(n.nama)+'"></article>'
-        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'||n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
+        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'||n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran'||n.id==='pk.analisis-data-dan-statistika'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
         +'</section>';
     }
     h+=statCard(n);
