@@ -1581,10 +1581,10 @@
 
 <h4>Peluang teoretis pada hasil yang sama mungkin</h4>
 <p>Jika semua titik sampel memiliki peluang yang sama, peluang suatu kejadian dapat dihitung dengan membandingkan banyak titik sampel yang memenuhi kejadian dengan banyak seluruh titik sampel. Untuk kejadian $A$ pada ruang sampel berhingga yang seluruh hasilnya sama mungkin:</p>
-<p>$P(A)=\\frac{n(A)}{n(S)}.$</p>
+<p>$P(A)=\frac{n(A)}{n(S)}.$</p>
 <p>Rumus tersebut hanya dapat digunakan langsung ketika setiap titik sampel memang sama mungkin. Kesamaan bentuk atau jumlah hasil saja tidak cukup untuk menjamin kesamaan peluang; model percobaannya harus mendukung asumsi tersebut.</p>
 <p>Misalkan satu bilangan dipilih secara acak dan dengan peluang sama dari $S=\{1,2,3,4,5,6\}$. Kejadian $A$ adalah terpilihnya bilangan genap, yaitu $A=\{2,4,6\}$. Karena terdapat tiga hasil yang memenuhi kejadian dari enam hasil yang mungkin, diperoleh:</p>
-<p>$P(A)=\\frac{n(A)}{n(S)}=\\frac{3}{6}=\\frac12.$</p>
+<p>$P(A)=\frac{n(A)}{n(S)}=\frac{3}{6}=\frac12.$</p>
 <p>Peluang tersebut dapat dibaca sebagai satu per dua. Dalam jangka panjang, jika percobaan dilakukan berulang kali dengan kondisi yang sama, frekuensi relatif hasil genap cenderung mendekati nilai tersebut. Namun, pada sejumlah percobaan yang terbatas, perbandingan hasil genap dan ganjil tidak harus tepat sama.</p>
 <p>Contoh lain menggunakan dua keping yang dapat dibedakan. Ruang sampelnya memiliki empat titik sampel. Kejadian muncul tepat satu sisi $A$ adalah $\{(A,B),(B,A)\}$. Jika keempat hasil sama mungkin, peluang kejadian tersebut adalah $2/4=1/2$. Menuliskan ruang sampel secara lengkap membantu menghindari kekeliruan karena $(A,B)$ dan $(B,A)$ merupakan hasil yang berbeda.</p>
 
@@ -1600,25 +1600,25 @@
 <h4>Peluang teoretis, peluang empiris, dan frekuensi relatif</h4>
 <p>Peluang dapat ditentukan melalui model matematis atau diamati dari hasil percobaan. <strong>Peluang teoretis</strong> dihitung berdasarkan asumsi dan struktur model, misalnya semua sisi pada keping yang adil memiliki kemungkinan sama. <strong>Peluang empiris</strong> diperoleh dari hasil pengamatan setelah percobaan dilakukan berulang kali.</p>
 <p>Jika suatu kejadian muncul sebanyak $f$ kali dalam $N$ percobaan, frekuensi relatifnya adalah:</p>
-<p>$f_r=\\frac{f}{N}.$</p>
-<p>Dalam konteks percobaan, frekuensi relatif tersebut dapat digunakan sebagai peluang empiris. Misalnya, suatu kejadian muncul $18$ kali dalam $40$ percobaan. Frekuensi relatifnya $18/40=0{,}45$ atau $45\\%$. Angka ini menggambarkan proporsi hasil yang benar-benar tercatat pada rangkaian percobaan itu.</p>
+<p>$f_r=\frac{f}{N}.$</p>
+<p>Dalam konteks percobaan, frekuensi relatif tersebut dapat digunakan sebagai peluang empiris. Misalnya, suatu kejadian muncul $18$ kali dalam $40$ percobaan. Frekuensi relatifnya $18/40=0{,}45$ atau $45\%$. Angka ini menggambarkan proporsi hasil yang benar-benar tercatat pada rangkaian percobaan itu.</p>
 <p>Peluang empiris dapat berubah ketika jumlah percobaan bertambah. Hasil pada percobaan awal mungkin berbeda cukup jauh dari peluang teoretis. Ketika jumlah percobaan semakin besar dan kondisi percobaan tetap, frekuensi relatif umumnya cenderung mendekati peluang teoretis. Kedekatan ini merupakan kecenderungan jangka panjang, bukan janji bahwa hasil akan selalu mendekati nilai teoretis pada setiap rangkaian pendek.</p>
 <p><strong>Frekuensi harapan</strong> adalah banyaknya kemunculan suatu kejadian yang diperkirakan dalam sejumlah percobaan berdasarkan peluang teoretisnya. Jika peluang kejadian adalah $p$ dan percobaan dilakukan sebanyak $N$ kali dalam kondisi yang sama, frekuensi harapannya:</p>
-<p>$F_h=N\\times p.$</p>
-<p>Jika peluang suatu kejadian adalah $0{,}3$ dan percobaan dilakukan sebanyak $100$ kali, frekuensi harapannya adalah $100\\times0{,}3=30$. Nilai $30$ merupakan nilai harapan, bukan jumlah yang wajib muncul. Hasil sebenarnya dapat lebih kecil atau lebih besar.</p>
+<p>$F_h=N\times p.$</p>
+<p>Jika peluang suatu kejadian adalah $0{,}3$ dan percobaan dilakukan sebanyak $100$ kali, frekuensi harapannya adalah $100\times0{,}3=30$. Nilai $30$ merupakan nilai harapan, bukan jumlah yang wajib muncul. Hasil sebenarnya dapat lebih kecil atau lebih besar.</p>
 <p>Perbedaan ketiga istilah ini perlu dijaga. Peluang teoretis berasal dari model, peluang empiris berasal dari pengamatan, sedangkan frekuensi harapan memperkirakan jumlah kemunculan dalam banyak percobaan. Ketiganya berhubungan, tetapi tidak menyatakan hal yang sama.</p>
 
 <h4>Gabungan dua kejadian</h4>
-<p>Dalam satu percobaan, pertanyaan dapat melibatkan dua kejadian sekaligus. Gabungan kejadian $A$ dan $B$, ditulis $A\\cup B$, berarti hasil yang termasuk $A$ atau $B$, termasuk hasil yang berada pada keduanya. Kata “atau” dalam matematika biasanya bersifat inklusif: hasil yang memenuhi kedua kondisi tetap termasuk gabungan.</p>
+<p>Dalam satu percobaan, pertanyaan dapat melibatkan dua kejadian sekaligus. Gabungan kejadian $A$ dan $B$, ditulis $A\cup B$, berarti hasil yang termasuk $A$ atau $B$, termasuk hasil yang berada pada keduanya. Kata “atau” dalam matematika biasanya bersifat inklusif: hasil yang memenuhi kedua kondisi tetap termasuk gabungan.</p>
 <p>Untuk menghitung peluang gabungan, jumlahkan peluang kedua kejadian, kemudian kurangi peluang irisan yang telah terhitung dua kali:</p>
-<p>$P(A\\cup B)=P(A)+P(B)-P(A\\cap B).$</p>
-<p>Irisan $A\\cap B$ adalah kejadian bahwa $A$ dan $B$ terjadi pada hasil yang sama. Pengurangan diperlukan karena ketika $P(A)$ dan $P(B)$ dijumlahkan, bagian irisan ikut dihitung sekali dari $A$ dan sekali lagi dari $B$. Menguranginya satu kali membuat setiap hasil dalam gabungan dihitung tepat satu kali.</p>
-<p>Dua kejadian disebut <strong>saling lepas</strong> jika tidak memiliki titik sampel yang sama. Dalam hal ini $A\\cap B=\\varnothing$ dan $P(A\\cap B)=0$. Rumus gabungannya menjadi lebih sederhana:</p>
-<p>$P(A\\cup B)=P(A)+P(B).$</p>
+<p>$P(A\cup B)=P(A)+P(B)-P(A\cap B).$</p>
+<p>Irisan $A\cap B$ adalah kejadian bahwa $A$ dan $B$ terjadi pada hasil yang sama. Pengurangan diperlukan karena ketika $P(A)$ dan $P(B)$ dijumlahkan, bagian irisan ikut dihitung sekali dari $A$ dan sekali lagi dari $B$. Menguranginya satu kali membuat setiap hasil dalam gabungan dihitung tepat satu kali.</p>
+<p>Dua kejadian disebut <strong>saling lepas</strong> jika tidak memiliki titik sampel yang sama. Dalam hal ini $A\cap B=\varnothing$ dan $P(A\cap B)=0$. Rumus gabungannya menjadi lebih sederhana:</p>
+<p>$P(A\cup B)=P(A)+P(B).$</p>
 <p>Jika dua kejadian dapat terjadi bersamaan, keduanya disebut <strong>tidak saling lepas</strong>. Peluang irisannya tidak nol, sehingga bagian yang bertumpang tindih harus dikurangkan. Menggunakan penjumlahan langsung tanpa mengurangi irisan akan menghasilkan hitungan yang terlalu besar.</p>
-<p>Misalkan satu bilangan dipilih sama mungkin dari $S=\{1,2,3,4,5,6\}$. Kejadian $A$ adalah bilangan genap, yaitu $\{2,4,6\}$, sedangkan kejadian $B$ adalah bilangan lebih besar dari $3$, yaitu $\{4,5,6\}$. Irisannya adalah $\{4,6\}$ sehingga $P(A)=3/6$, $P(B)=3/6$, dan $P(A\\cap B)=2/6$. Dengan demikian:</p>
-<p>$P(A\\cup B)=\\frac36+\\frac36-\\frac26=\\frac46=\\frac23.$</p>
-<p>Hasil tersebut sesuai dengan gabungan $A\\cup B=\{2,4,5,6\}$, yang memiliki empat anggota. Contoh ini juga menunjukkan bahwa ungkapan “genap atau lebih besar dari tiga” mencakup bilangan yang memenuhi salah satu kondisi maupun keduanya.</p>
+<p>Misalkan satu bilangan dipilih sama mungkin dari $S=\{1,2,3,4,5,6\}$. Kejadian $A$ adalah bilangan genap, yaitu $\{2,4,6\}$, sedangkan kejadian $B$ adalah bilangan lebih besar dari $3$, yaitu $\{4,5,6\}$. Irisannya adalah $\{4,6\}$ sehingga $P(A)=3/6$, $P(B)=3/6$, dan $P(A\cap B)=2/6$. Dengan demikian:</p>
+<p>$P(A\cup B)=\frac36+\frac36-\frac26=\frac46=\frac23.$</p>
+<p>Hasil tersebut sesuai dengan gabungan $A\cup B=\{2,4,5,6\}$, yang memiliki empat anggota. Contoh ini juga menunjukkan bahwa ungkapan “genap atau lebih besar dari tiga” mencakup bilangan yang memenuhi salah satu kondisi maupun keduanya.</p>
 
 <h4>Kaidah pencacahan</h4>
 <p>Kadang-kadang ruang sampel memuat terlalu banyak hasil untuk dituliskan satu per satu. <strong>Kaidah pencacahan</strong> menyediakan aturan untuk menentukan banyaknya hasil yang mungkin melalui struktur pilihan atau tahapan. Dengan cara ini, kita dapat menghitung jumlah kemungkinan secara sistematis tanpa mendaftar semuanya.</p>
@@ -1632,9 +1632,9 @@
 
 <h4>Aturan perkalian dalam pencacahan</h4>
 <p>Jika suatu proses terdiri atas beberapa tahap dan setiap hasil pada suatu tahap dapat dilanjutkan dengan sejumlah pilihan pada tahap berikutnya, banyak seluruh rangkaian diperoleh dengan mengalikan banyak pilihan pada setiap tahap. Untuk dua tahap, jika tahap pertama memiliki $m$ pilihan dan setiap pilihan dapat dilanjutkan oleh $n$ pilihan pada tahap kedua, banyak rangkaiannya adalah:</p>
-<p>$m\\times n.$</p>
-<p>Prinsip ini disebut <strong>aturan perkalian</strong> atau prinsip dasar pencacahan. Untuk tiga tahap dengan banyak pilihan masing-masing $m$, $n$, dan $k$, jumlah rangkaiannya adalah $m\\times n\\times k$. Jika jumlah pilihan pada tahap berikutnya bergantung pada pilihan sebelumnya, gunakan jumlah pilihan yang benar-benar tersedia pada setiap cabang, bukan mengalikan angka yang tidak sesuai.</p>
-<p>Misalkan suatu kode terdiri atas dua posisi. Posisi pertama diisi salah satu dari huruf $A$, $B$, atau $C$, sedangkan posisi kedua diisi angka $1$ atau $2$. Setiap huruf dapat dipasangkan dengan kedua angka. Banyak kode yang dapat terbentuk adalah $3\\times2=6$, yaitu $A1$, $A2$, $B1$, $B2$, $C1$, dan $C2$.</p>
+<p>$m\times n.$</p>
+<p>Prinsip ini disebut <strong>aturan perkalian</strong> atau prinsip dasar pencacahan. Untuk tiga tahap dengan banyak pilihan masing-masing $m$, $n$, dan $k$, jumlah rangkaiannya adalah $m\times n\times k$. Jika jumlah pilihan pada tahap berikutnya bergantung pada pilihan sebelumnya, gunakan jumlah pilihan yang benar-benar tersedia pada setiap cabang, bukan mengalikan angka yang tidak sesuai.</p>
+<p>Misalkan suatu kode terdiri atas dua posisi. Posisi pertama diisi salah satu dari huruf $A$, $B$, atau $C$, sedangkan posisi kedua diisi angka $1$ atau $2$. Setiap huruf dapat dipasangkan dengan kedua angka. Banyak kode yang dapat terbentuk adalah $3\times2=6$, yaitu $A1$, $A2$, $B1$, $B2$, $C1$, dan $C2$.</p>
 <figure style="margin:18px 0 20px">
 <svg viewBox="0 0 560 250" role="img" aria-label="Diagram pohon pencacahan dua tahap: pilihan A, B, atau C pada tahap pertama, lalu pilihan 1 atau 2 pada tahap kedua, menghasilkan enam pasangan" style="display:block;width:100%;height:auto">
 <g fill="none" stroke="#a7a29a" stroke-width="1.6" stroke-linecap="round">
@@ -1665,34 +1665,34 @@
 <text x="378" y="265" text-anchor="middle">Hasil akhir</text>
 </g>
 </svg>
-<figcaption>Diagram pohon memperlihatkan bahwa setiap pilihan huruf memiliki dua cabang lanjutan. Jumlah hasil akhirnya adalah $3\\times2=6$.</figcaption>
+<figcaption>Diagram pohon memperlihatkan bahwa setiap pilihan huruf memiliki dua cabang lanjutan. Jumlah hasil akhirnya adalah $3\times2=6$.</figcaption>
 </figure>
 <p>Diagram pohon membantu memeriksa apakah semua rangkaian sudah dihitung. Setiap jalur dari awal sampai akhir mewakili satu hasil. Jika jumlah cabang pada tahap-tahapnya jelas, aturan perkalian dapat digunakan tanpa harus menuliskan seluruh jalur.</p>
 
 <h4>Faktorial</h4>
 <p>Dalam pencacahan susunan, sering muncul perkalian bilangan asli secara berurutan dari suatu bilangan hingga $1$. Bentuk perkalian tersebut ditulis menggunakan <strong>faktorial</strong>. Untuk bilangan bulat nonnegatif $n$:</p>
-<p>$n!=n\\times(n-1)\\times(n-2)\\times\\cdots\\times2\\times1.$</p>
-<p>Misalnya, $5!=5\\times4\\times3\\times2\\times1=120$. Secara khusus, $1!=1$ dan $0!=1$. Nilai $0!$ ditetapkan sama dengan $1$ agar rumus pencacahan tetap konsisten, termasuk ketika tidak ada objek yang dipilih.</p>
-<p>Faktorial dapat disederhanakan menggunakan hubungan $n!=n(n-1)!$. Misalnya, $7!=7\\times6!$. Dalam pecahan yang memuat faktorial, faktor yang sama dapat dicoret setelah perkalian diuraikan. Cara ini biasanya lebih praktis daripada menghitung faktorial besar secara terpisah.</p>
+<p>$n!=n\times(n-1)\times(n-2)\times\cdots\times2\times1.$</p>
+<p>Misalnya, $5!=5\times4\times3\times2\times1=120$. Secara khusus, $1!=1$ dan $0!=1$. Nilai $0!$ ditetapkan sama dengan $1$ agar rumus pencacahan tetap konsisten, termasuk ketika tidak ada objek yang dipilih.</p>
+<p>Faktorial dapat disederhanakan menggunakan hubungan $n!=n(n-1)!$. Misalnya, $7!=7\times6!$. Dalam pecahan yang memuat faktorial, faktor yang sama dapat dicoret setelah perkalian diuraikan. Cara ini biasanya lebih praktis daripada menghitung faktorial besar secara terpisah.</p>
 
 <h4>Permutasi: susunan yang memperhatikan urutan</h4>
 <p><strong>Permutasi</strong> adalah susunan objek yang memperhatikan urutan. Dua susunan yang memakai objek sama dapat dihitung sebagai hasil berbeda jika posisi objeknya berubah. Sebagai contoh, susunan $ABC$ berbeda dari $BAC$ karena posisi huruf pertama dan kedua bertukar.</p>
 <p>Jika $n$ objek berbeda disusun seluruhnya dalam satu baris, banyak susunannya adalah $n!$. Posisi pertama dapat diisi dengan $n$ pilihan, posisi kedua dengan $n-1$ pilihan karena satu objek sudah digunakan, lalu posisi berikutnya berturut-turut memiliki satu pilihan lebih sedikit. Aturan perkalian menghasilkan:</p>
-<p>$n\\times(n-1)\\times\\cdots\\times2\\times1=n!.$</p>
+<p>$n\times(n-1)\times\cdots\times2\times1=n!.$</p>
 <p>Jika hanya $r$ posisi yang diisi dari $n$ objek berbeda tanpa pengulangan, banyak susunannya adalah:</p>
-<p>$P(n,r)=\\frac{n!}{(n-r)!},\\qquad 0\\leq r\\leq n.$</p>
+<p>$P(n,r)=\frac{n!}{(n-r)!},\qquad 0\leq r\leq n.$</p>
 <p>Pembilang menghitung pilihan berurutan untuk mengisi posisi. Penyebut menghilangkan faktor dari objek yang tidak digunakan. Rumus ini mengasumsikan objek berbeda dan satu objek tidak dapat digunakan kembali pada susunan yang sama.</p>
 <p>Misalkan tersedia $5$ huruf berbeda dan akan disusun kode sepanjang tiga huruf tanpa pengulangan. Posisi pertama memiliki $5$ pilihan, posisi kedua memiliki $4$ pilihan, dan posisi ketiga memiliki $3$ pilihan. Banyak susunannya:</p>
-<p>$P(5,3)=\\frac{5!}{(5-3)!}=5\\times4\\times3=60.$</p>
+<p>$P(5,3)=\frac{5!}{(5-3)!}=5\times4\times3=60.$</p>
 <p>Permutasi digunakan ketika posisi atau urutan menghasilkan perbedaan yang bermakna, misalnya urutan penyajian, peringkat, atau penempatan objek pada posisi berbeda. Jika menukar dua objek tidak mengubah hasil yang dimaksud, permutasi bukan model yang tepat.</p>
 
 <h4>Kombinasi: pemilihan tanpa memperhatikan urutan</h4>
 <p><strong>Kombinasi</strong> adalah pemilihan beberapa objek dari suatu kumpulan ketika urutan pemilihan tidak menghasilkan pilihan yang berbeda. Kelompok $\{A,B,C\}$ sama dengan $\{B,A,C\}$ karena anggotanya tetap sama. Yang diperhatikan adalah objek yang terpilih, bukan urutan saat memilihnya.</p>
 <p>Hubungan kombinasi dan permutasi dapat diturunkan dari cara menghitung susunan. Pertama, pilih $r$ objek sekaligus susun urutannya. Untuk setiap kelompok yang sama, terdapat $r!$ urutan berbeda. Karena kombinasi tidak membedakan urutan tersebut, banyak permutasi harus dibagi dengan $r!$.</p>
 <p>Rumus kombinasi untuk memilih $r$ objek dari $n$ objek berbeda tanpa pengulangan adalah:</p>
-<p>$\\binom nr=C(n,r)=\\frac{n!}{r!(n-r)!},\\qquad 0\\leq r\\leq n.$</p>
+<p>$\binom nr=C(n,r)=\frac{n!}{r!(n-r)!},\qquad 0\leq r\leq n.$</p>
 <p>Misalkan terdapat $5$ objek berbeda dan akan dipilih $3$ objek sebagai satu kelompok. Banyak kelompok yang dapat dibentuk:</p>
-<p>$C(5,3)=\\frac{5!}{3!2!}=\\frac{5\\times4}{2\\times1}=10.$</p>
+<p>$C(5,3)=\frac{5!}{3!2!}=\frac{5\times4}{2\times1}=10.$</p>
 <p>Jumlahnya lebih kecil daripada permutasi $P(5,3)=60$ karena setiap kelompok beranggotakan tiga objek mempunyai $3!=6$ urutan yang tidak dibedakan dalam kombinasi. Dengan demikian, $60/6=10$ kelompok.</p>
 <p>Kombinasi digunakan ketika susunan anggota tidak penting, misalnya membentuk kelompok, memilih beberapa objek untuk diperiksa, atau menentukan himpunan anggota. Jika posisi, jabatan, atau urutan ditetapkan, masalahnya berubah menjadi permutasi.</p>
 
@@ -1718,10 +1718,10 @@
 
 <h4>Contoh analisis terpadu</h4>
 <p>Misalkan terdapat himpunan $S=\{1,2,3,4,5,6,7,8\}$ dan satu anggota dipilih secara acak dengan peluang sama. Kejadian $A$ adalah terpilihnya bilangan kelipatan $2$, sedangkan kejadian $B$ adalah terpilihnya bilangan lebih besar dari $5$.</p>
-<p><strong>Menentukan ruang sampel dan kejadian.</strong> Ruang sampelnya memiliki delapan anggota. Kejadian $A=\{2,4,6,8\}$ dan kejadian $B=\{6,7,8\}$. Irisannya adalah $A\\cap B=\{6,8\}$.</p>
-<p><strong>Menghitung peluang masing-masing kejadian.</strong> Terdapat empat hasil pada $A$ dan tiga hasil pada $B$, sehingga $P(A)=4/8$ dan $P(B)=3/8$. Irisannya memiliki dua hasil sehingga $P(A\\cap B)=2/8$.</p>
+<p><strong>Menentukan ruang sampel dan kejadian.</strong> Ruang sampelnya memiliki delapan anggota. Kejadian $A=\{2,4,6,8\}$ dan kejadian $B=\{6,7,8\}$. Irisannya adalah $A\cap B=\{6,8\}$.</p>
+<p><strong>Menghitung peluang masing-masing kejadian.</strong> Terdapat empat hasil pada $A$ dan tiga hasil pada $B$, sehingga $P(A)=4/8$ dan $P(B)=3/8$. Irisannya memiliki dua hasil sehingga $P(A\cap B)=2/8$.</p>
 <p><strong>Menghitung peluang gabungan.</strong> Karena $A$ dan $B$ tidak saling lepas, gunakan aturan gabungan umum:</p>
-<p>$P(A\\cup B)=\\frac48+\\frac38-\\frac28=\\frac58.$</p>
+<p>$P(A\cup B)=\frac48+\frac38-\frac28=\frac58.$</p>
 <p>Gabungan tersebut adalah $\{2,4,6,7,8\}$, berisi lima dari delapan anggota ruang sampel. Hasil perhitungan sesuai dengan banyak anggota gabungan.</p>
 <p><strong>Menghitung peluang komplemen.</strong> Komplemen gabungan adalah hasil yang tidak termasuk $A$ maupun $B$, yaitu $\{1,3,5\}$. Peluangnya $3/8$. Dengan aturan komplemen, hasil yang sama diperoleh dari $1-5/8=3/8$.</p>
 <p>Contoh ini memperlihatkan bahwa ruang sampel, kejadian, irisan, gabungan, dan komplemen saling terhubung. Menuliskan anggota himpunan terlebih dahulu membantu memastikan rumus yang digunakan sesuai dengan kondisi kejadian.</p>
