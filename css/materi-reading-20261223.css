@@ -327,13 +327,3 @@
 }
 
 
-/* Rumus blok yang berdiri sendiri harus mudah ditemukan saat membaca materi.
-   Rumus pendek berada di tengah; rumus yang melampaui wadah tetap rata kiri
-   agar awal persamaan tidak terpotong ketika pengguna menggulir. */
-#materi .mt-lesson-content mjx-container.mt-rumus-mandiri {
-  font-size: 1.12em !important;
-  text-align: center !important;
-}
-#materi .mt-lesson-content mjx-container.mt-rumus-mandiri.mt-rumus-panjang {
-  text-align: left !important;
-}
