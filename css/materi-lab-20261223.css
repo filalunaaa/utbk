@@ -506,12 +506,12 @@
 #materi .mt-geometry-lab .mg-control{gap:6px}
 #materi .mt-geometry-lab .mg-select-control{
   display:grid;grid-column:1/-1;min-width:0;gap:6px;
-  color:var(--lab-ink);font:500 13px/1.3 "Fredoka",system-ui,sans-serif;
+  color:var(--text);font:600 .84rem/1.35 "IBM Plex Sans",Arial,sans-serif;
 }
 #materi .mt-geometry-lab .mg-select-control select{
-  width:100%;min-width:0;min-height:38px;padding:7px 10px;
-  border:1px solid var(--lab-line);border-radius:6px;background:var(--lab-paper);
-  color:var(--lab-ink);font:400 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;
+  width:100%;min-width:0;min-height:40px;padding:8px 11px;
+  border:1px solid #C9D1DB;border-radius:4px;background:var(--card);
+  color:var(--text);font:inherit;font-size:.9rem;box-shadow:none;
 }
 #materi .mt-geometry-lab .mg-control-hint{
   grid-column:1/-1;margin:0;color:var(--lab-muted);
@@ -524,9 +524,8 @@
 #materi .mt-geometry-lab .mg-engine-error{
   padding:14px 0;color:var(--lab-muted);font:400 13px/1.6 "IBM Plex Sans",system-ui,sans-serif;
 }
-#materi .mt-geometry-lab .mg-tabs button:focus-visible,
-#materi .mt-geometry-lab .mg-select-control select:focus-visible{
-  outline:2px solid var(--lab-accent);outline-offset:3px;
+#materi .mt-geometry-lab .mg-tabs button:focus-visible{
+  outline:2px solid var(--pytago-focus);outline-offset:3px;
 }
 @media(max-width:850px){
   #materi .mt-geometry-lab .mg-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -626,11 +625,22 @@
 #materi .mt-stat-lab .sd-dataset {
   display: grid;
   min-width: min(100%, 260px);
-  gap: 4px;
-  color: var(--sd-muted);
-  font: 400 12px/1.3 "Fredoka", system-ui, sans-serif;
+  gap: 6px;
+  color: var(--text);
+  font: 600 .84rem/1.35 "IBM Plex Sans", Arial, sans-serif;
 }
-#materi .mt-stat-lab select,
+#materi .mt-stat-lab select {
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #C9D1DB;
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  box-shadow: none;
+}
 #materi .mt-stat-lab input:not([type="range"]) {
   min-width: 0;
   min-height: 34px;
@@ -890,6 +900,10 @@
 }
 #materi .mt-stat-lab .sd-adjust { padding: 12px; border: 1px solid var(--sd-line); border-radius: 8px; }
 #materi .mt-stat-lab .sd-adjust label { display: block; margin-top: 10px; color: var(--sd-ink); font: 500 12px/1.3 "Fredoka", system-ui, sans-serif; }
+#materi .mt-stat-lab .sd-adjust label[for="sd-point-index"] {
+  color: var(--text);
+  font: 600 .84rem/1.35 "IBM Plex Sans", Arial, sans-serif;
+}
 #materi .mt-stat-lab .sd-adjust select { width: 100%; margin-top: 4px; }
 #materi .mt-stat-lab .sd-adjust input[type="range"] {
   display: block;
@@ -915,8 +929,7 @@
 #materi .mt-stat-lab .sd-adjust output { color: var(--sd-ink); font: 500 14px/1.3 "Fredoka", system-ui, sans-serif; }
 #materi .mt-stat-lab .sd-empty { margin: 0; color: var(--sd-muted); font: 400 13px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
 #materi .mt-stat-lab button:focus-visible,
-#materi .mt-stat-lab input:focus-visible,
-#materi .mt-stat-lab select:focus-visible { outline: 2px solid #3B556E; outline-offset: 2px; }
+#materi .mt-stat-lab input:focus-visible { outline: 2px solid var(--pytago-focus); outline-offset: 2px; }
 @media (max-width: 850px) {
   #materi .mt-stat-lab .sd-data-layout,
   #materi .mt-stat-lab .sd-analysis { grid-template-columns: minmax(0,1fr); gap: 16px; }
@@ -958,15 +971,14 @@
   font-size: 14px;
 }
 #materi .mt-stat-lab .sd-dataset select {
-  min-height: 42px;
-  padding: 8px 12px;
-  font-size: 15px;
+  min-height: 40px;
+  padding: 8px 11px;
+  font-size: .9rem;
 }
 #materi .mt-stat-lab .sd-dataset-meta {
   padding-bottom: 9px;
   font-size: 13px;
 }
-#materi .mt-stat-lab select,
 #materi .mt-stat-lab input:not([type="range"]) {
   min-height: 40px;
   padding: 8px 11px;
@@ -1130,7 +1142,7 @@
   #materi .mt-stat-lab { margin-top: 28px; padding-top: 18px; }
   #materi .mt-stat-lab .sd-intro { font-size: 15px; line-height: 1.65; }
   #materi .mt-stat-lab .sd-dataset { min-width: 100%; font-size: 14px; }
-  #materi .mt-stat-lab .sd-dataset select { min-height: 44px; font-size: 15px; }
+  #materi .mt-stat-lab .sd-dataset select { min-height: 40px; font-size: .9rem; }
   #materi .mt-stat-lab .sd-dataset-meta { font-size: 13px; }
   #materi .mt-stat-lab .sd-tabs { gap: 2px 16px; }
   #materi .mt-stat-lab .sd-tabs button { min-height: 42px; font-size: 14px; }
