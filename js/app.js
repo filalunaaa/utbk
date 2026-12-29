@@ -1227,8 +1227,8 @@ function sumberSoal() {
 }
 
 // ---------- Helper ----------
-const antreanMathJax = new Set();
-let pendengarMathJax = false;
+let rantaiTypesetMathJax = Promise.resolve();
+let kesiapanMathJax = null;
 // Mark only paragraphs whose complete meaningful content is one MathJax node.
 // Checking childNodes (not :only-child) is essential: CSS :only-child ignores
 // text nodes and would also center sentences that follow a formula.
@@ -1254,46 +1254,90 @@ function tandaiRumusMandiri(root) {
 }
 window.tandaiRumusMandiri = tandaiRumusMandiri;
 
+// MathJax 3 tidak boleh menerima beberapa typesetPromise secara paralel.
+// Satu antrean dipakai oleh soal, opsi, pembahasan, pratinjau, dan label visualisasi.
+function tungguMathJaxSiap() {
+  const saatIni = window.MathJax;
+  if (saatIni && typeof saatIni.typesetPromise === 'function') {
+    return Promise.resolve(saatIni.startup && saatIni.startup.promise).then(() => {
+      const siap = window.MathJax;
+      return siap && typeof siap.typesetPromise === 'function' ? siap : null;
+    });
+  }
+  if (!kesiapanMathJax) {
+    const script = document.getElementById('MathJax-script');
+    if (!script) return Promise.resolve(null);
+    kesiapanMathJax = new Promise((resolve) => {
+      let selesai = false;
+      const tetapkan = (nilai) => {
+        if (selesai) return;
+        selesai = true;
+        resolve(nilai && typeof nilai.typesetPromise === 'function' ? nilai : null);
+      };
+      const selesaiMemuat = async () => {
+        const kandidat = window.MathJax;
+        if (!kandidat || typeof kandidat.typesetPromise !== 'function') {
+          tetapkan(null);
+          return;
+        }
+        try {
+          if (kandidat.startup && kandidat.startup.promise) await kandidat.startup.promise;
+          tetapkan(window.MathJax);
+        } catch (err) {
+          tetapkan(null);
+        }
+      };
+      script.addEventListener('load', selesaiMemuat, { once: true });
+      script.addEventListener('error', () => tetapkan(null), { once: true });
+      // Menutup celah ketika skrip selesai tepat sebelum listener terpasang.
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') selesaiMemuat();
+    });
+  }
+  return kesiapanMathJax;
+}
+
+function typesetMathJaxBerurutan(roots, options = {}) {
+  const daftar = (Array.isArray(roots) ? roots : [roots])
+    .filter((root) => root && root.nodeType === Node.ELEMENT_NODE);
+  if (!daftar.length) return Promise.resolve(false);
+
+  const proses = async () => {
+    const aktif = daftar.filter((root) => root.isConnected);
+    if (!aktif.length) return false;
+    const mj = await tungguMathJaxSiap();
+    if (!mj) {
+      console.warn('MathJax belum tersedia; rumus belum dapat dirender.');
+      return false;
+    }
+    const masihAktif = aktif.filter((root) => root.isConnected);
+    if (!masihAktif.length) return false;
+    if (options.clear && typeof mj.typesetClear === 'function') {
+      try { mj.typesetClear(masihAktif); } catch (err) {}
+    }
+    await mj.typesetPromise(masihAktif);
+    masihAktif.forEach(tandaiRumusMandiri);
+    return true;
+  };
+
+  const job = rantaiTypesetMathJax.then(proses, proses).catch((err) => {
+    console.warn('MathJax gagal merender konten:', err);
+    return false;
+  });
+  rantaiTypesetMathJax = job;
+  return job;
+}
+
+window.NalarineMathJax = Object.assign(window.NalarineMathJax || {}, {
+  typeset: typesetMathJaxBerurutan
+});
+
 async function rumus(el) {
   if (!el) return;
-  // Grafik berbasis data-ng-graph harus dirender setelah HTML konten masuk ke DOM.
+  // Render visual terlebih dahulu agar label TeX di dalam grafik ikut masuk antrean.
   if (window.NalarineGraph && typeof window.NalarineGraph.renderAll === 'function') {
     window.NalarineGraph.renderAll(el);
   }
-  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-    try {
-      // Tunggu MathJax selesai inisialisasi agar render tidak mendahului startup.
-      if (window.MathJax.startup && window.MathJax.startup.promise) {
-        await window.MathJax.startup.promise;
-      }
-      if (window.MathJax.typesetClear) window.MathJax.typesetClear([el]);
-      await window.MathJax.typesetPromise([el]);
-      tandaiRumusMandiri(el);
-    } catch (err) {
-      console.warn('MathJax gagal merender konten:', err);
-    }
-  } else {
-    antreanMathJax.add(el);
-    const skripMathJax = document.getElementById('MathJax-script');
-    if (skripMathJax && !pendengarMathJax) {
-      pendengarMathJax = true;
-      skripMathJax.addEventListener('load', async () => {
-        const target = [...antreanMathJax].filter((node) => node.isConnected);
-        antreanMathJax.clear();
-        if (target.length && window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-          try {
-            if (window.MathJax.startup && window.MathJax.startup.promise) await window.MathJax.startup.promise;
-            await window.MathJax.typesetPromise(target);
-            target.forEach(tandaiRumusMandiri);
-          } catch (err) {
-            console.warn('MathJax gagal merender antrean:', err);
-          }
-        }
-      }, { once: true });
-    }
-  }
-  if (window.NalarineGraph) window.NalarineGraph.renderAll(el);
-  tandaiRumusMandiri(el);
+  await typesetMathJaxBerurutan(el, { clear: true });
 }
 function acak(arr) {
   const a = [...arr];
@@ -2814,18 +2858,9 @@ function renderEditorSoalLivePreview() {
     const root = $('editor-soal-live');
     if (root && window.NalarineGraph) window.NalarineGraph.renderAll(root);
 
-    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-      try {
-        if (window.MathJax.startup && window.MathJax.startup.promise) await window.MathJax.startup.promise;
-        // Jika ada ketikan baru selama MathJax startup, jangan render snapshot lama.
-        if (token !== renderEditorSoalLivePreview.token) return;
-        await window.MathJax.typesetPromise([soal, pembahasan].filter(Boolean));
-      } catch (err) {
-        console.warn('MathJax gagal merender pratinjau editor:', err);
-      }
-    } else if (root) {
-      antreanMathJax.add(root);
-    }
+    // Abaikan snapshot lama, lalu gunakan antrean MathJax bersama.
+    if (token !== renderEditorSoalLivePreview.token) return;
+    await typesetMathJaxBerurutan([soal, pembahasan].filter(Boolean));
   };
 
   const antrean = renderEditorSoalLivePreview.antrean || Promise.resolve();
