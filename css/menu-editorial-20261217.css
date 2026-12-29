@@ -1774,3 +1774,63 @@ body .sidebar *::before,
 body .sidebar *::after {
   font-family: "Fredoka", system-ui, -apple-system, sans-serif !important;
 }
+
+
+/* Dashboard cards: remove the lift; hover only darkens the existing surface slightly. */
+#menu .play-card,
+#menu .dash-main > .card:not(#mulai-belajar),
+#menu .dash-side > .card,
+#menu #kartu-ringkasan .sum-card,
+#menu #mulai-belajar .qa,
+#menu #mulai-belajar,
+#menu .dash-side > #kartu-hitung.countdown-panel {
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  rotate: none !important;
+  transition: filter 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
+}
+
+#menu #mulai-belajar:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #menu .play-card:hover,
+  #menu .dash-main > .card:not(#mulai-belajar):hover,
+  #menu .dash-side > .card:hover,
+  #menu #kartu-ringkasan .sum-card:hover,
+  #menu #mulai-belajar .qa:hover,
+  #menu .dash-side > #kartu-hitung.countdown-panel:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    filter: brightness(.97) !important;
+    border-color: var(--dash-line) !important;
+    box-shadow: none !important;
+  }
+
+  #menu #mulai-belajar:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu .play-card,
+  #menu .dash-main > .card,
+  #menu .dash-side > .card,
+  #menu #kartu-ringkasan .sum-card,
+  #menu #mulai-belajar .qa,
+  #menu #mulai-belajar {
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+  }
+}
