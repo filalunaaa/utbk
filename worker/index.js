@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "5e45c689175243749e37045f711f2dcfaf8367f2";
-const FRONTEND_BUILD = "math-discussion-standalone-equations-20261229-02";
+const FRONTEND_COMMIT = "98b420abebdea3f95c715f75b87d3d6d4c7f8e84";
+const FRONTEND_BUILD = "math-discussion-standalone-equations-20261229-03";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
