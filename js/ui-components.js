@@ -100,8 +100,8 @@
     if (sel._nl || sel.multiple || sel.size > 1 || sel.dataset.nl === 'off') return;
     sel._nl = true;
     var labSelect = !!sel.closest('#materi');
-    var extraClass = labSelect ? 'nl-lab-trigger' : (sel.closest('#pengaturan') ? 'nl-pengaturan-trigger' : '');
-    var tr = buatTrigger(sel, extraClass, IKON.caret);
+    var extraClass = labSelect ? 'nl-lab-trigger ob-input ob-combobox-input' : (sel.closest('#pengaturan') ? 'nl-pengaturan-trigger' : '');
+    var tr = buatTrigger(sel, extraClass, labSelect ? '' : IKON.caret);
     tr.setAttribute('aria-haspopup', 'listbox'); tr.setAttribute('aria-expanded', 'false');
     var teks = tr.querySelector('.nl-teks');
     function perbarui() {
@@ -117,7 +117,10 @@
       btns = [].slice.call(cur.pop.querySelectorAll('.nl-opsi:not(:disabled)'));
       if (!btns.length) { idx = -1; return; }
       idx = (n + btns.length) % btns.length;
-      btns.forEach(function (b, k) { b.classList.toggle('aktif', k === idx); });
+      btns.forEach(function (b, k) {
+        b.classList.toggle('aktif', k === idx);
+        if (labSelect) b.classList.toggle('is-active', k === idx);
+      });
       lihat(btns[idx]);
       var f = cur.pop.querySelector('.nl-cari') || tr; f.setAttribute('aria-activedescendant', btns[idx].id);
     }
@@ -138,8 +141,8 @@
     function bukaDaftar() {
       var data = [].map.call(sel.querySelectorAll('option'), item);
       var cari = data.length >= 8 || sel.hasAttribute('data-nl-cari');
-      buka({ jangkar: tr, trigger: tr, fokus: tr, kelas: 'nl-pilih' + (sel.closest('#pengaturan') ? ' nl-pengaturan' : '') + (labSelect ? ' nl-lab' : ''), role: 'listbox', isi: function (pop) {
-        pop.innerHTML = (cari ? '<div class="nl-cari-w"><input class="nl-cari" type="search" placeholder="Cari pilihan..." aria-label="Cari pilihan" autocomplete="off"></div>' : '') + '<div class="nl-daftar"></div>';
+      buka({ jangkar: tr, trigger: tr, fokus: tr, tanpaSheet: labSelect, kelas: 'nl-pilih' + (sel.closest('#pengaturan') ? ' nl-pengaturan' : '') + (labSelect ? ' nl-lab ob-combobox-menu' : ''), role: 'listbox', isi: function (pop) {
+        pop.innerHTML = (cari ? '<div class="nl-cari-w"><input class="nl-cari ob-input ob-combobox-input" type="search" placeholder="Cari pilihan..." aria-label="Cari pilihan" autocomplete="off"></div>' : '') + '<div class="nl-daftar"></div>';
         var dft = pop.querySelector('.nl-daftar'), kolom = pop.querySelector('.nl-cari');
         function gambar(q) {
           var h = '', gTampil = null, n = 0; q = (q || '').toLowerCase();
@@ -148,9 +151,9 @@
             if (x.g !== gTampil) { gTampil = x.g; if (x.g) h += '<div class="nl-grup" role="presentation">' + esc(x.g) + '</div>'; }
             n++;
             var dipilih = x.i === sel.selectedIndex;
-            h += '<button type="button" role="option" id="nl-o' + k + '" class="nl-opsi' + (dipilih ? ' dipilih' : '') + '" data-i="' + x.i + '" aria-selected="' + dipilih + '"' + (x.dis ? ' disabled' : '') + '><span>' + esc(x.t) + '</span></button>';
+            h += '<button type="button" role="option" id="nl-o' + k + '" class="nl-opsi' + (labSelect ? ' ob-combobox-option' : '') + (dipilih ? ' dipilih' : '') + '" data-i="' + x.i + '" aria-selected="' + dipilih + '"' + (x.dis ? ' disabled' : '') + '><span>' + esc(x.t) + '</span>' + (labSelect ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3 6.4 11l6.1-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (dipilih ? '' : ' opacity="0"') + '></path></svg>' : '') + '</button>';
           });
-          dft.innerHTML = h || '<div class="nl-info">Tidak ada hasil untuk &ldquo;' + esc(q) + '&rdquo;.</div>';
+          dft.innerHTML = h || '<div class="nl-info ob-combobox-empty">Tidak ada hasil untuk &ldquo;' + esc(q) + '&rdquo;.</div>';
           posisi();
         }
         gambar('');

@@ -337,31 +337,89 @@ html.ob-loading-on body {
 /* Nalarine combobox for campus and study-program choices. */
 #onboarding .ob-combobox{position:relative;min-width:0}
 #onboarding .ob-combobox-input{width:100%;padding-right:42px}
-#onboarding .ob-combobox-menu{
-  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:10040;
+#onboarding .ob-combobox-menu,
+.nl-pop.nl-lab.ob-combobox-menu{
   max-height:min(320px,42vh);overflow:auto;overscroll-behavior:contain;
   padding:4px;border:1px solid #E4E2DD;border-radius:11px;
   background:#fff;color:#18181B;box-shadow:0 8px 22px rgba(24,24,27,.08);
 }
+#onboarding .ob-combobox-menu{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:10040;
+}
+.nl-pop.nl-lab.ob-combobox-menu{
+  position:fixed;z-index:3000;max-height:min(320px,42vh)!important;
+  overflow:auto!important;
+}
 #onboarding .ob-combobox-menu[hidden]{display:none!important}
-#onboarding .ob-combobox-option{
+#onboarding .ob-combobox-option,
+.nl-pop.nl-lab .ob-combobox-option{
   width:100%;min-height:42px;padding:9px 11px;display:flex;align-items:center;
   justify-content:space-between;gap:12px;border:0;border-radius:7px;
-  background:#fff;color:#18181B;font-family:inherit;font-size:13px;
+  background:#fff!important;color:#18181B!important;font-family:inherit;font-size:13px;
   font-weight:400;line-height:1.35;text-align:left;cursor:pointer;
 }
 #onboarding .ob-combobox-option:hover,
 #onboarding .ob-combobox-option.is-active,
-#onboarding .ob-combobox-option[aria-selected="true"]{background:#F2F0EC}
-#onboarding .ob-combobox-option[aria-selected="true"]{font-weight:600}
-#onboarding .ob-combobox-option span{min-width:0;overflow-wrap:anywhere}
-#onboarding .ob-combobox-option svg{width:16px;height:16px;flex:0 0 16px;color:#18181B}
+#onboarding .ob-combobox-option[aria-selected="true"],
+.nl-pop.nl-lab .ob-combobox-option:hover,
+.nl-pop.nl-lab .ob-combobox-option.is-active,
+.nl-pop.nl-lab .ob-combobox-option[aria-selected="true"]{background:#F2F0EC!important;color:#18181B!important}
+#onboarding .ob-combobox-option[aria-selected="true"],
+.nl-pop.nl-lab .ob-combobox-option[aria-selected="true"]{font-weight:600}
+#onboarding .ob-combobox-option span,
+.nl-pop.nl-lab .ob-combobox-option span{min-width:0;overflow-wrap:anywhere}
+#onboarding .ob-combobox-option svg,
+.nl-pop.nl-lab .ob-combobox-option svg{width:16px;height:16px;flex:0 0 16px;color:#18181B}
+.nl-pop.nl-lab .ob-opsi.dipilih::after{content:none!important}
+.nl-pop.nl-lab .nl-daftar{overflow:visible;flex:0 0 auto}
+.nl-pop.nl-lab .nl-cari-w{padding-bottom:6px}
+.nl-pop.nl-lab .nl-cari{
+  width:100%;min-height:44px;padding:10px 13px;border:1.5px solid #18181B!important;
+  border-radius:8px!important;background:#fff!important;color:#18181B!important;
+  font-family:"Fredoka",system-ui,sans-serif!important;font-size:13px;line-height:1.4;
+  box-shadow:none!important;
+}
+.nl-pop.nl-lab .nl-cari:focus{border:2px solid #18181B!important;outline:2px solid transparent!important;box-shadow:none!important}
+
+/* The lab select trigger reuses the onboarding combobox input dimensions and ink border. */
+.nl-lab-trigger,
+.nl-lab-trigger:hover:not(:disabled),
+.nl-lab-trigger.nl-aktif,
+:root .nl-lab-trigger:focus,
+:root .nl-lab-trigger:focus-visible{
+  display:flex;align-items:center;justify-content:flex-start;
+  width:100%;min-width:0;min-height:44px;padding:10px 13px;
+  border:1.5px solid #18181B!important;border-radius:8px!important;
+  background:#fff!important;color:#18181B!important;
+  font-family:"Fredoka",system-ui,sans-serif!important;font-size:13px;line-height:1.4;
+  font-weight:400;box-shadow:none!important;
+}
+:root .nl-lab-trigger:focus,
+:root .nl-lab-trigger.nl-aktif{
+  border:2px solid #18181B!important;outline:2px solid transparent!important;
+}
+.nl-lab-trigger .nl-teks{color:#18181B!important;font-weight:400}
+.nl-lab-trigger svg{display:none!important}
+:root[data-theme="dark"] .nl-lab-trigger,
+:root[data-theme="dark"] .nl-lab-trigger:hover:not(:disabled),
+:root[data-theme="dark"] .nl-lab-trigger.nl-aktif,
+:root[data-theme="dark"] .nl-pop.nl-lab.ob-combobox-menu{
+  border-color:#E4E2DD!important;background:#fff!important;color:#18181B!important;
+}
+:root[data-theme="dark"] .nl-pop.nl-lab .ob-combobox-option,
+:root[data-theme="dark"] .nl-pop.nl-lab .ob-combobox-option:hover,
+:root[data-theme="dark"] .nl-pop.nl-lab .ob-combobox-option.is-active,
+:root[data-theme="dark"] .nl-pop.nl-lab .ob-combobox-option[aria-selected="true"]{
+  background:#F2F0EC!important;color:#18181B!important;
+}
 #onboarding .ob-combobox-empty{padding:12px;color:#6E6D68;font-size:12px}
 #onboarding .ob-combobox-input:focus{border-color:#18181B!important;box-shadow:none!important}
 #onboarding .ob-switch input{accent-color:#18181B}
 @media(max-width:520px){
-  #onboarding .ob-combobox-menu{max-height:36vh;border-radius:10px}
-  #onboarding .ob-combobox-option{min-height:44px;font-size:13px}
+  #onboarding .ob-combobox-menu,
+  .nl-pop.nl-lab.ob-combobox-menu{max-height:36vh!important;border-radius:10px}
+  #onboarding .ob-combobox-option,
+  .nl-pop.nl-lab .ob-combobox-option{min-height:44px;font-size:13px}
 }
 
 
