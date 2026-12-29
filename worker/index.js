@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "30fe8f84af4fab023b927a4abb6f5560418416b7";
-const FRONTEND_BUILD = "card-hover-period-only-20261229-26";
+const FRONTEND_COMMIT = "073a28ff105e45b92fcc592b5fcc0fe265a2a324";
+const FRONTEND_BUILD = "latihan-filter-exact-20261229-27";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
