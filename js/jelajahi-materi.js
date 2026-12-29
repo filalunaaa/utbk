@@ -1745,15 +1745,7 @@
 <p>Peluang teoretis berasal dari model, peluang empiris berasal dari frekuensi relatif hasil percobaan, dan frekuensi harapan memperkirakan banyak kemunculan dalam sejumlah percobaan. Untuk gabungan dua kejadian, peluang irisan harus diperhitungkan agar hasil yang sama tidak terhitung dua kali.</p>
 <p>Kaidah pencacahan menghitung banyak kemungkinan melalui aturan penjumlahan dan perkalian. Faktorial menjadi dasar rumus permutasi dan kombinasi. Permutasi memperhatikan urutan, sedangkan kombinasi hanya memperhatikan objek yang dipilih. Pemilihan metode yang benar selalu dimulai dengan memahami apa yang dianggap sebagai satu hasil berbeda.</p>
 
-<h4>Rujukan dan bacaan lanjutan</h4>
-<p>Materi ini disusun dengan mengacu pada dokumen kurikulum Indonesia, buku ajar matematika, dan sumber terbuka untuk peluang serta kombinatorika. Rujukan tersebut digunakan untuk memeriksa istilah, definisi, syarat rumus, dan hubungan antara prinsip pencacahan dengan permutasi serta kombinasi.</p>
-<ul>
-<li><a href="https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf" target="_blank" rel="noopener noreferrer">Pusat Kurikulum dan Pembelajaran, Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut (2025)</a>. Acuan capaian pembelajaran Fase E mengenai peluang, frekuensi relatif, dan frekuensi harapan.</li>
-<li><a href="https://sman20-jkt.sch.id/E-Learning/siswa_merdeka/MATEMATIKA-BS-KLS_X_Rev.pdf" target="_blank" rel="noopener noreferrer">Dicky Susanto dkk., Matematika untuk SMA/SMK Kelas X (2021), Bab 8: Peluang</a>. Rujukan ruang sampel, distribusi peluang, dan aturan penjumlahan kejadian.</li>
-<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology" target="_blank" rel="noopener noreferrer">OpenStax, Introductory Statistics 2e, 3.1 Terminology</a>. Rujukan percobaan acak, hasil, ruang sampel, kejadian, dan peluang pada hasil yang sama mungkin.</li>
-<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability" target="_blank" rel="noopener noreferrer">OpenStax, Introductory Statistics 2e, 3.3 Two Basic Rules of Probability</a>. Rujukan aturan penjumlahan peluang dan hubungan kejadian.</li>
-<li><a href="https://open-book-project.github.io/mathematics/discrete_mathematics/counting.html" target="_blank" rel="noopener noreferrer">The Open Book Project, Discrete Mathematics, Chapter 7: Counting</a>. Rujukan aturan penjumlahan, aturan perkalian, faktorial, permutasi, dan kombinasi beserta penurunan rumusnya.</li>
-</ul>
+
 
 `,
   };
