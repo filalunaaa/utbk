@@ -99,7 +99,9 @@
   function sambungSelect(sel) {
     if (sel._nl || sel.multiple || sel.size > 1 || sel.dataset.nl === 'off') return;
     sel._nl = true;
-    var tr = buatTrigger(sel, sel.closest('#pengaturan') ? 'nl-pengaturan-trigger' : '', IKON.caret);
+    var labSelect = !!sel.closest('#materi');
+    var extraClass = labSelect ? 'nl-lab-trigger' : (sel.closest('#pengaturan') ? 'nl-pengaturan-trigger' : '');
+    var tr = buatTrigger(sel, extraClass, IKON.caret);
     tr.setAttribute('aria-haspopup', 'listbox'); tr.setAttribute('aria-expanded', 'false');
     var teks = tr.querySelector('.nl-teks');
     function perbarui() {
@@ -136,7 +138,7 @@
     function bukaDaftar() {
       var data = [].map.call(sel.querySelectorAll('option'), item);
       var cari = data.length >= 8 || sel.hasAttribute('data-nl-cari');
-      buka({ jangkar: tr, trigger: tr, fokus: tr, kelas: 'nl-pilih' + (sel.closest('#pengaturan') ? ' nl-pengaturan' : ''), role: 'listbox', isi: function (pop) {
+      buka({ jangkar: tr, trigger: tr, fokus: tr, kelas: 'nl-pilih' + (sel.closest('#pengaturan') ? ' nl-pengaturan' : '') + (labSelect ? ' nl-lab' : ''), role: 'listbox', isi: function (pop) {
         pop.innerHTML = (cari ? '<div class="nl-cari-w"><input class="nl-cari" type="search" placeholder="Cari pilihan..." aria-label="Cari pilihan" autocomplete="off"></div>' : '') + '<div class="nl-daftar"></div>';
         var dft = pop.querySelector('.nl-daftar'), kolom = pop.querySelector('.nl-cari');
         function gambar(q) {
