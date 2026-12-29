@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "ba652bc3095b59b2838b37a243a0ee4579198f3d";
-const FRONTEND_BUILD = "algebra-centered-zoom-20261228-12";
+const FRONTEND_COMMIT = "03b906e493f1502d9b82cbd67a099307b038cf48";
+const FRONTEND_BUILD = "materi-mobile-axis-labels-20261229-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
