@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "927802ee31443345c03886eb3d44cb9a62614a3f";
-const FRONTEND_BUILD = "statistics-material-editorial-20261229-14";
+const FRONTEND_COMMIT = "00161dc28794ca2e59d3daf675fa164681d99118";
+const FRONTEND_BUILD = "probability-combinatorics-editorial-20261229-15";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
