@@ -492,7 +492,7 @@
     }:null;
     var savedView=editorPreview&&solidEditorViewMemory?solidEditorViewMemory:(labControls&&solidLabViewMemory?solidLabViewMemory:savedConfigView);
     var validViewModes=['3d','front','back','right','left','top','bottom','all','net'];
-    var displayMode=studentControls?'3d':(savedView&&validViewModes.indexOf(savedView.mode)>=0?savedView.mode:'3d');
+    var displayMode=savedView&&validViewModes.indexOf(savedView.mode)>=0?savedView.mode:'3d';
     var netViewState={zoom:savedView&&Number.isFinite(savedView.zoom)?savedView.zoom:1,panX:savedView&&Number.isFinite(savedView.panX)?savedView.panX:0,panY:savedView&&Number.isFinite(savedView.panY)?savedView.panY:0,
       selectedFace:savedView&&Number.isInteger(savedView.selectedFace)?savedView.selectedFace:-1,
       selectedSourceFace:savedView&&Number.isInteger(savedView.selectedSourceFace)?savedView.selectedSourceFace:-1,
