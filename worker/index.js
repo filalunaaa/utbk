@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "dd04e770f3ace90d6b7b2606b0fd1ce36b25bd11";
-const FRONTEND_BUILD = "latihan-filter-exact-20261229-28";
+const FRONTEND_COMMIT = "67ee0ac80cd51133b481dca2d9fcbacb203b378b";
+const FRONTEND_BUILD = "quiz-visual-interactive-20261229-29";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
