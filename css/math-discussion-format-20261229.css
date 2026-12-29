@@ -1,0 +1,27 @@
+/* Shared reading rule for standalone formulas in lessons and question discussions.
+   A paragraph containing only one MathJax node should read as a centered equation,
+   even when the editor saved an inline text-align:left declaration on that paragraph. */
+.feedback .konten p:has(> mjx-container:only-child),
+.koleksi-explanation .konten p:has(> mjx-container:only-child),
+#materi .mt-lesson-content p:has(> mjx-container:only-child) {
+  text-align: center !important;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.feedback .konten p:has(> mjx-container:only-child) > mjx-container,
+.koleksi-explanation .konten p:has(> mjx-container:only-child) > mjx-container,
+#materi .mt-lesson-content p:has(> mjx-container:only-child) > mjx-container {
+  font-size: 1.15em !important;
+  max-width: 100%;
+}
+
+/* Display equations keep their intrinsic width, so auto margins center them.
+   Existing horizontal overflow behavior remains available for long equations. */
+.feedback .konten p:has(> mjx-container[display="true"]:only-child) > mjx-container[display="true"],
+.koleksi-explanation .konten p:has(> mjx-container[display="true"]:only-child) > mjx-container[display="true"],
+#materi .mt-lesson-content p:has(> mjx-container[display="true"]:only-child) > mjx-container[display="true"] {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
