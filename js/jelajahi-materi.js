@@ -2441,6 +2441,346 @@
     render();
   }
 
+
+  // ---------- Lab Peluang dan Kombinatorika: percobaan, ruang sampel, pencacahan ----------
+  function mountLabPeluang(root){
+    if(!root||root.dataset.labReady==='probability')return;
+    root.dataset.labReady='probability';
+    root.classList.add('mt-probability-lab');
+    var state={
+      tab:'empirical',kind:'coin',trials:100,total:0,counts:{},last:'—',
+      event:'sum7',selectedCell:'',
+      mode:'permutation',n:4,r:2,chosen:[]
+    };
+    var content=null;
+    var eventNames={
+      all:'Semua hasil',
+      sum7:'Jumlah kedua dadu = 7',
+      even:'Jumlah kedua dadu genap',
+      prime:'Jumlah kedua dadu bilangan prima',
+      doubles:'Kedua dadu menunjukkan angka sama'
+    };
+    root.innerHTML=
+      '<div class="mt-lab-heading">'+
+        '<h3 id="mt-lab-title">Lab Peluang dan Kombinatorika</h3>'+
+        '<button type="button" class="mt-lab-reset" data-pb-action="reset-all" aria-label="Reset semua eksperimen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8a6 6 0 1 1-.1 4M4 4.5V8h3.5"/></svg><span>Reset</span></button>'+
+      '</div>'+
+      '<p class="pbl-intro">Ubah kondisi percobaan, jalankan simulasi, lalu amati bagaimana peluang dan banyaknya kemungkinan dapat dihitung.</p>'+
+      '<div class="pbl-tabs" role="group" aria-label="Pilih eksperimen">'+
+        '<button type="button" data-pb-tab="empirical" aria-pressed="true">Peluang empiris</button>'+
+        '<button type="button" data-pb-tab="space" aria-pressed="false">Ruang sampel</button>'+
+        '<button type="button" data-pb-tab="counting" aria-pressed="false">Permutasi dan kombinasi</button>'+
+      '</div>'+
+      '<div class="pbl-content" data-pb-content></div>';
+    content=root.querySelector('[data-pb-content]');
+
+    function outcomes(){
+      if(state.kind==='coin')return ['Angka','Gambar'];
+      if(state.kind==='die')return ['1','2','3','4','5','6'];
+      return ['A','B','C','D'];
+    }
+    function expectedChance(){return 100/outcomes().length}
+    function randomOutcome(){
+      if(state.kind==='coin')return Math.random()<0.5?'Angka':'Gambar';
+      if(state.kind==='die')return String(Math.floor(Math.random()*6)+1);
+      return ['A','B','C','D'][Math.floor(Math.random()*4)];
+    }
+    function percentage(value,total){
+      return total?((value/total)*100).toFixed(1).replace('.',',')+'%':'0,0%';
+    }
+    function empiricalMarkup(){
+      return '<section class="pbl-panel pbl-empirical" aria-label="Eksperimen peluang empiris">'+
+        '<div class="pbl-config">'+
+          '<label class="pbl-field"><span>Jenis percobaan</span><select data-pb-kind aria-label="Jenis percobaan">'+
+            '<option value="coin" '+(state.kind==='coin'?'selected':'')+'>Lempar koin</option>'+
+            '<option value="die" '+(state.kind==='die'?'selected':'')+'>Lempar dadu</option>'+
+            '<option value="spinner" '+(state.kind==='spinner'?'selected':'')+'>Putar spinner</option>'+
+          '</select></label>'+
+          '<label class="pbl-range"><span><span>Jumlah percobaan</span><output data-pb-trials-value>'+state.trials+' kali</output></span>'+
+            '<input type="range" data-pb-trials min="10" max="1000" step="10" value="'+state.trials+'">'+
+          '</label>'+
+          '<div class="pbl-actions">'+
+            '<button type="button" class="pbl-button pbl-secondary" data-pb-action="one">Coba sekali</button>'+
+            '<button type="button" class="pbl-button pbl-primary" data-pb-action="run">Jalankan percobaan</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="pbl-empirical-layout">'+
+          '<section class="pbl-chart-area" aria-label="Frekuensi relatif hasil percobaan">'+
+            '<div class="pbl-section-head"><h4>Hasil pengamatan</h4><p>Batang menunjukkan frekuensi relatif. Garis tipis menandai peluang teoretis.</p></div>'+
+            '<div class="pbl-frequency-list" data-pb-frequencies></div>'+
+          '</section>'+
+          '<aside class="pbl-observation" aria-live="polite">'+
+            '<span class="pbl-overline">Hasil terakhir</span>'+
+            '<strong class="pbl-last-value" data-pb-last>—</strong>'+
+            '<div class="pbl-observation-rule"></div>'+
+            '<div class="pbl-observation-metrics" data-pb-observation></div>'+
+          '</aside>'+
+        '</div>'+
+        '<p class="pbl-footnote">Simulasi menggunakan hasil acak. Frekuensi relatif dapat berubah setiap kali percobaan diulang; peluang teoretisnya tetap.</p>'+
+      '</section>';
+    }
+    function renderEmpiricalDynamic(){
+      if(!content||state.tab!=='empirical')return;
+      var frequencyNode=content.querySelector('[data-pb-frequencies]');
+      var lastNode=content.querySelector('[data-pb-last]');
+      var observationNode=content.querySelector('[data-pb-observation]');
+      var trialOutput=content.querySelector('[data-pb-trials-value]');
+      if(!frequencyNode||!lastNode||!observationNode)return;
+      if(trialOutput)trialOutput.textContent=state.trials+' kali';
+      var list=outcomes(),chance=expectedChance(),html='';
+      list.forEach(function(name){
+        var count=state.counts[name]||0;
+        var ratio=state.total?count/state.total*100:0;
+        html+='<div class="pbl-frequency-row">'+
+          '<div class="pbl-frequency-head"><span>'+name+'</span><strong>'+count+' kali <small>'+percentage(count,state.total)+'</small></strong></div>'+
+          '<div class="pbl-track" role="img" aria-label="'+name+': '+percentage(count,state.total)+'; peluang teoretis '+chance.toFixed(1).replace('.',',')+' persen">'+
+            '<span class="pbl-track-fill" style="width:'+ratio.toFixed(2)+'%"></span>'+
+            '<i class="pbl-expected-mark" style="left:'+chance.toFixed(2)+'%"></i>'+
+          '</div>'+
+          '<div class="pbl-track-meta"><span>Frekuensi relatif '+percentage(count,state.total)+'</span><span>Teoretis '+chance.toFixed(1).replace('.',',')+'%</span></div>'+
+        '</div>';
+      });
+      frequencyNode.innerHTML=html;
+      lastNode.textContent=state.last;
+      observationNode.innerHTML=
+        '<div><strong>'+state.total+'</strong><span>Jumlah hasil</span></div>'+
+        '<div><strong>'+percentage(1, list.length)+'</strong><span>Peluang tiap hasil secara teoretis</span></div>';
+    }
+    function renderSpaceMarkup(){
+      var options=Object.keys(eventNames).map(function(key){
+        return '<button type="button" class="pbl-event-button" data-pb-event="'+key+'" aria-pressed="'+(state.event===key)+'">'+eventNames[key]+'</button>';
+      }).join('');
+      return '<section class="pbl-panel pbl-space" aria-label="Eksperimen ruang sampel dua dadu">'+
+        '<div class="pbl-section-head"><h4>Ruang sampel dua dadu</h4><p>Setiap sel mewakili satu pasangan hasil. Pilih kejadian untuk melihat titik sampel yang memenuhinya.</p></div>'+
+        '<div class="pbl-event-list" role="group" aria-label="Pilih kejadian">'+options+'</div>'+
+        '<div class="pbl-space-layout">'+
+          '<div class="pbl-sample-board">'+
+            '<div class="pbl-grid-caption"><span>Dadu pertama ↓</span><span>Dadu kedua →</span></div>'+
+            '<div class="pbl-sample-grid" data-pb-grid></div>'+
+          '</div>'+
+          '<aside class="pbl-space-result" aria-live="polite" data-pb-space-result></aside>'+
+        '</div>'+
+        '<p class="pbl-footnote">Kedua dadu dianggap adil dan saling bebas, sehingga setiap pasangan hasil memiliki peluang yang sama.</p>'+
+      '</section>';
+    }
+    function matchesEvent(a,b){
+      var sum=a+b;
+      if(state.event==='all')return true;
+      if(state.event==='sum7')return sum===7;
+      if(state.event==='even')return sum%2===0;
+      if(state.event==='prime')return [2,3,5,7,11].indexOf(sum)>-1;
+      if(state.event==='doubles')return a===b;
+      return false;
+    }
+    function fraction(n,d){
+      return '<span class="pbl-fraction" aria-label="'+n+' per '+d+'"><span>'+n+'</span><span>'+d+'</span></span>';
+    }
+    function renderSpaceDynamic(){
+      if(!content||state.tab!=='space')return;
+      var grid=content.querySelector('[data-pb-grid]');
+      var result=content.querySelector('[data-pb-space-result]');
+      if(!grid||!result)return;
+      var count=0,html='';
+      for(var a=1;a<=6;a++){
+        for(var b=1;b<=6;b++){
+          var match=matchesEvent(a,b),key=a+'-'+b;
+          if(match)count++;
+          html+='<button type="button" class="pbl-sample-cell'+(match?' is-match':'')+(state.selectedCell===key?' is-picked':'')+'" data-pb-cell="'+key+'" aria-pressed="'+(state.selectedCell===key)+'" aria-label="Dadu pertama '+a+', dadu kedua '+b+', jumlah '+(a+b)+'">'+
+            '<span>'+a+' · '+b+'</span><small>'+(a+b)+'</small></button>';
+        }
+      }
+      grid.innerHTML=html;
+      var picked=state.selectedCell?state.selectedCell.split('-'):[];
+      var pickedText=picked.length?'Pasangan ('+picked[0]+', '+picked[1]+') menghasilkan jumlah '+(Number(picked[0])+Number(picked[1]))+'.':'Pilih salah satu sel untuk memeriksa hasilnya.';
+      result.innerHTML=
+        '<span class="pbl-overline">Kejadian yang diamati</span>'+
+        '<h4>'+eventNames[state.event]+'</h4>'+
+        '<div class="pbl-space-big">'+count+' <span>dari 36 hasil</span></div>'+
+        '<div class="pbl-equation"><span>P(A)</span><span>=</span>'+fraction(count,36)+'<span>=</span><strong>'+percentage(count,36)+'</strong></div>'+
+        '<div class="pbl-observation-rule"></div>'+
+        '<p class="pbl-picked-sample">'+pickedText+'</p>'+
+        '<p class="pbl-footnote">Banyak titik sampel dalam kejadian dibagi dengan banyak seluruh titik sampel.</p>';
+      root.querySelectorAll('[data-pb-event]').forEach(function(button){
+        button.setAttribute('aria-pressed',String(button.dataset.pbEvent===state.event));
+      });
+    }
+    function factorial(n){
+      var value=1;
+      for(var i=2;i<=n;i++)value*=i;
+      return value;
+    }
+    function enumerate(items,r,ordered){
+      var results=[],used=[];
+      function walk(path,start){
+        if(path.length===r){results.push(path.join(''));return}
+        for(var i=ordered?0:start;i<items.length;i++){
+          if(ordered&&used[i])continue;
+          if(!ordered&&i<start)continue;
+          used[i]=true;
+          path.push(items[i]);
+          walk(path,ordered?0:i+1);
+          path.pop();
+          used[i]=false;
+        }
+      }
+      walk([],0);
+      return results;
+    }
+    function currentCount(){
+      return state.mode==='permutation'
+        ?factorial(state.n)/factorial(state.n-state.r)
+        :factorial(state.n)/(factorial(state.r)*factorial(state.n-state.r));
+    }
+    function itemNames(){
+      return ['A','B','C','D','E','F','G'].slice(0,state.n);
+    }
+    function renderCountingMarkup(){
+      return '<section class="pbl-panel pbl-counting" aria-label="Eksperimen permutasi dan kombinasi">'+
+        '<div class="pbl-section-head"><h4>Menyusun atau memilih objek</h4><p>Gunakan objek yang sama untuk membandingkan hasil ketika urutan diperhitungkan dan ketika urutan diabaikan.</p></div>'+
+        '<div class="pbl-count-modes" role="group" aria-label="Pilih aturan pencacahan">'+
+          '<button type="button" data-pb-mode="permutation" aria-pressed="'+(state.mode==='permutation')+'">Permutasi · urutan penting</button>'+
+          '<button type="button" data-pb-mode="combination" aria-pressed="'+(state.mode==='combination')+'">Kombinasi · urutan tidak penting</button>'+
+        '</div>'+
+        '<div class="pbl-count-layout">'+
+          '<div class="pbl-count-controls">'+
+            '<label class="pbl-range"><span><span>Jumlah objek (n)</span><output data-pb-n-value>'+state.n+' objek</output></span><input type="range" data-pb-n min="3" max="7" step="1" value="'+state.n+'"></label>'+
+            '<label class="pbl-range"><span><span>Objek yang dipilih (r)</span><output data-pb-r-value>'+state.r+' objek</output></span><input type="range" data-pb-r min="1" max="'+state.n+'" step="1" value="'+state.r+'"></label>'+
+            '<div class="pbl-pool-wrap"><span class="pbl-control-title">Pilih objek untuk contohmu</span><div class="pbl-object-pool" data-pb-pool></div><div class="pbl-picked" data-pb-picked></div></div>'+
+          '</div>'+
+          '<div class="pbl-count-output" data-pb-count-output></div>'+
+        '</div>'+
+        '<p class="pbl-footnote">Contoh susunan ditampilkan sebagian agar mudah diperiksa. Angka total tetap menghitung seluruh kemungkinan yang berbeda.</p>'+
+      '</section>';
+    }
+    function renderCountingDynamic(){
+      if(!content||state.tab!=='counting')return;
+      var names=itemNames(),pool=content.querySelector('[data-pb-pool]');
+      var picked=content.querySelector('[data-pb-picked]');
+      var output=content.querySelector('[data-pb-count-output]');
+      if(!pool||!picked||!output)return;
+      if(state.mode==='combination')state.chosen.sort(function(a,b){return names.indexOf(a)-names.indexOf(b)});
+      pool.innerHTML=names.map(function(name){
+        var active=state.chosen.indexOf(name)>-1;
+        return '<button type="button" class="pbl-object'+(active?' is-selected':'')+'" data-pb-item="'+name+'" aria-pressed="'+active+'" '+(!active&&state.chosen.length>=state.r?'disabled':'')+'>'+name+'</button>';
+      }).join('');
+      picked.innerHTML=
+        '<div class="pbl-picked-head"><span>Contoh pilihanmu</span><button type="button" data-pb-action="clear-picked" '+(!state.chosen.length?'disabled':'')+'>Kosongkan</button></div>'+
+        '<div class="pbl-picked-slots">'+Array.from({length:state.r},function(_,i){
+          return '<span class="pbl-picked-slot'+(state.chosen[i]?' is-filled':'')+'">'+(state.chosen[i]||'·')+'</span>';
+        }).join('')+'</div>'+
+        '<small>'+(state.chosen.length===state.r?'Pilihan lengkap':state.chosen.length+' dari '+state.r+' objek dipilih')+'</small>';
+      var total=currentCount(),ordered=state.mode==='permutation';
+      var results=enumerate(names,state.r,ordered);
+      var symbol=ordered?'P':'C';
+      var formula=ordered
+        ?'<span class="pbl-fraction"><span>n!</span><span>(n − r)!</span></span>'
+        :'<span class="pbl-fraction"><span>n!</span><span>r!(n − r)!</span></span>';
+      output.innerHTML=
+        '<div class="pbl-total-block"><span class="pbl-overline">Banyak kemungkinan</span><strong class="pbl-total">'+total.toLocaleString('id-ID')+'</strong>'+
+        '<div class="pbl-equation"><span>'+symbol+'('+state.n+','+state.r+')</span><span>=</span>'+formula+'<span>=</span><b>'+total.toLocaleString('id-ID')+'</b></div>'+
+        '<p>'+(ordered?'Setiap perubahan urutan menghasilkan susunan yang berbeda.':'Kelompok yang berisi objek sama dihitung satu kali, meskipun urutannya berubah.')+'</p></div>'+
+        '<div class="pbl-examples"><div class="pbl-examples-head"><h5>Contoh kemungkinan</h5><span>'+Math.min(results.length,12)+' dari '+results.length+'</span></div>'+
+          '<div class="pbl-example-list">'+results.slice(0,12).map(function(value){return '<span class="pbl-example">'+value.split('').join(' · ')+'</span>'}).join('')+'</div>'+
+          (results.length>12?'<p class="pbl-more-examples">Menampilkan 12 contoh pertama dari '+results.length+' kemungkinan.</p>':'')+
+        '</div>';
+      content.querySelector('[data-pb-n-value]').textContent=state.n+' objek';
+      content.querySelector('[data-pb-r-value]').textContent=state.r+' objek';
+      content.querySelector('[data-pb-r]').max=state.n;
+      content.querySelector('[data-pb-r]').value=state.r;
+      content.querySelectorAll('[data-pb-mode]').forEach(function(button){
+        button.setAttribute('aria-pressed',String(button.dataset.pbMode===state.mode));
+      });
+    }
+    function renderTab(){
+      root.querySelectorAll('[data-pb-tab]').forEach(function(button){
+        button.setAttribute('aria-pressed',String(button.dataset.pbTab===state.tab));
+      });
+      if(state.tab==='empirical'){
+        content.innerHTML=empiricalMarkup();
+        renderEmpiricalDynamic();
+      }else if(state.tab==='space'){
+        content.innerHTML=renderSpaceMarkup();
+        renderSpaceDynamic();
+      }else{
+        content.innerHTML=renderCountingMarkup();
+        renderCountingDynamic();
+      }
+    }
+    function resetAll(){
+      state.tab='empirical';state.kind='coin';state.trials=100;state.total=0;state.counts={};state.last='—';
+      state.event='sum7';state.selectedCell='';state.mode='permutation';state.n=4;state.r=2;state.chosen=[];
+      renderTab();
+    }
+
+    root.addEventListener('click',function(event){
+      var target=event.target.closest('[data-pb-tab],[data-pb-action],[data-pb-event],[data-pb-cell],[data-pb-mode],[data-pb-item]');
+      if(!target||!root.contains(target))return;
+      if(target.hasAttribute('data-pb-tab')){
+        state.tab=target.dataset.pbTab;renderTab();return;
+      }
+      if(target.hasAttribute('data-pb-action')){
+        var action=target.dataset.pbAction;
+        if(action==='reset-all'){resetAll();return}
+        if(action==='one'||action==='run'){
+          var amount=action==='one'?1:state.trials;
+          for(var i=0;i<amount;i++){
+            var outcome=randomOutcome();
+            state.counts[outcome]=(state.counts[outcome]||0)+1;
+            state.total++;
+            state.last=outcome;
+          }
+          renderEmpiricalDynamic();return;
+        }
+        if(action==='clear-picked'){
+          state.chosen=[];renderCountingDynamic();return;
+        }
+      }
+      if(target.hasAttribute('data-pb-event')){
+        state.event=target.dataset.pbEvent;renderSpaceDynamic();return;
+      }
+      if(target.hasAttribute('data-pb-cell')){
+        state.selectedCell=target.dataset.pbCell;renderSpaceDynamic();return;
+      }
+      if(target.hasAttribute('data-pb-mode')){
+        state.mode=target.dataset.pbMode;
+        if(state.mode==='combination')state.chosen.sort(function(a,b){return a.localeCompare(b)});
+        renderCountingDynamic();return;
+      }
+      if(target.hasAttribute('data-pb-item')){
+        var item=target.dataset.pbItem,index=state.chosen.indexOf(item);
+        if(index>-1)state.chosen.splice(index,1);
+        else if(state.chosen.length<state.r)state.chosen.push(item);
+        if(state.mode==='combination')state.chosen.sort(function(a,b){return a.localeCompare(b)});
+        renderCountingDynamic();
+      }
+    });
+    root.addEventListener('input',function(event){
+      var target=event.target;
+      if(target.matches('[data-pb-trials]')){
+        state.trials=Number(target.value)||10;
+        var output=content.querySelector('[data-pb-trials-value]');
+        if(output)output.textContent=state.trials+' kali';
+      }else if(target.matches('[data-pb-n]')){
+        state.n=Number(target.value)||3;
+        if(state.r>state.n)state.r=state.n;
+        state.chosen=state.chosen.filter(function(item){return itemNames().indexOf(item)>-1}).slice(0,state.r);
+        renderCountingDynamic();
+      }else if(target.matches('[data-pb-r]')){
+        state.r=Number(target.value)||1;
+        state.chosen=state.chosen.slice(0,state.r);
+        renderCountingDynamic();
+      }
+    });
+    root.addEventListener('change',function(event){
+      var target=event.target;
+      if(target.matches('[data-pb-kind]')){
+        state.kind=target.value;state.total=0;state.counts={};state.last='—';
+        renderEmpiricalDynamic();
+      }
+    });
+    renderTab();
+  }
+
   // ---------- Lab Aljabar: eksperimen bentuk, persamaan, fungsi, dan barisan ----------
   function mountLabAljabar(root){
     if(!root||root.dataset.labReady==='1')return;
@@ -3042,6 +3382,7 @@
     var lab=el.querySelector('[data-materi-lab]');
     if(!lab)return;
     if(n.id==='pk.bilangan-dan-operasi')mountLabPecahan(lab);
+    else if(n.id==='pk.peluang-dan-kombinatorika')mountLabPeluang(lab);
     else if(n.id==='pk.aljabar')mountLabAljabar(lab);
     else if(n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran')mountLabGeometri(lab);
     else if(n.id==='pk.analisis-data-dan-statistika')mountLabStatistika(lab);
@@ -3062,7 +3403,7 @@
       h+='<section class="card mt-lesson" data-materi-id="'+esc(n.id)+'" aria-labelledby="mt-lesson-title">'
         +'<header class="mt-lesson-header"><h4 id="mt-lesson-title">Materi pembelajaran</h4></header>'
         +'<article class="mt-lesson-content" data-materi-content="'+esc(n.id)+'" aria-label="Teks materi '+esc(n.nama)+'"></article>'
-        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'||n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran'||n.id==='pk.analisis-data-dan-statistika'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
+        +(n.id==='pk.bilangan-dan-operasi'||n.id==='pk.aljabar'||n.id==='pk.geometri-dan-pengukuran'||n.id==='pm.geometri-dan-pengukuran'||n.id==='pk.analisis-data-dan-statistika'||n.id==='pk.peluang-dan-kombinatorika'?'<section class="mt-lab" data-materi-lab aria-labelledby="mt-lab-title"></section>':'')
         +'</section>';
     }
     h+=statCard(n);
