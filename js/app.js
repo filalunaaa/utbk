@@ -533,7 +533,7 @@ async function segarkanSoalBawaan(paksa = false) {
     return;
   }
   buatDatalist();
-  renderPilihSumber();
+  renderPilihSumber({ pertahankanPilihan: document.body.dataset.hal === 'setup' });
   renderBeranda();
   renderSemuaBank();
 }
@@ -1871,7 +1871,7 @@ function terapkanAksesTamu() {
 
 // ---------- Menu & filter ----------
 // Pilihan sumber soal: semua, bawaan, bank saya, lalu tiap folder
-function renderPilihSumber() {
+function renderPilihSumber({ pertahankanPilihan = false } = {}) {
   const tamu = !AkunApp.sesi();
   const cur = document.querySelector('input[name="sumber"]:checked')?.value || (tamu ? 'bawaan' : 'semua');
   const folders = tamu ? [] : BankFolder.ambil();
@@ -1900,7 +1900,7 @@ function renderPilihSumber() {
       <div class="sr-only">${fol.map(([v, t]) => radio(v, t, 'Folder: ' + t)).join('')}</div>`;
   }
   $('pilih-sumber').innerHTML = html;
-  buatTopik();
+  buatTopik({ pertahankanPilihan });
   sinkronFolderUI();
 }
 function pilihSumberNilai(v) {
@@ -1973,28 +1973,28 @@ document.addEventListener('click', (e) => {
 });
 // Subtopik satu soal (bisa lebih dari satu), dari subtopikId / subtopikIds.
 function idSub(s) { return [...new Set([s.subtopikId, ...(s.subtopikIds || [])].filter(Boolean))]; }
+// Padanan ID subtopik bank lama ke struktur PM yang sekarang. Dibuat sekali, bukan per soal.
+const SUBTOPIK_PM_LAMA = {
+  'pk.bilangan-dan-operasi.aritmetika-sosial.untung-rugi': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari',
+  'pk.aljabar.fungsi.fungsi-kuadrat': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik',
+  'pk.aljabar.fungsi.fungsi-linear': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik',
+  'pk.geometri-dan-pengukuran.bangun-datar.luas-persegi-panjang': 'pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.luas-dan-volume-dalam-penerapan',
+  'pk.bilangan-dan-operasi.pengukuran.jarak-kecepatan-waktu': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.satuan-dan-konversi',
+  'pk.analisis-data-dan-statistika.peluang.peluang-sederhana': 'pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.menghitung-kemungkinan-kejadian',
+  'pk.bilangan-dan-operasi.persentase.persentase': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari',
+  'pk.aljabar.pertidaksamaan.pertidaksamaan-linear': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.membuat-model-matematika',
+  'pk.aljabar.pola-bilangan.barisan-aritmetika': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.pola-hubungan-antarvariabel',
+  'pk.bilangan-dan-operasi.rasio-dan-perbandingan.rasio': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.rasio-dan-proporsi-kontekstual',
+  'pk.aljabar.sistem-persamaan.spldv': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan',
+  'pk.aljabar.sistem-persamaan.sistem-persamaan-linear-dua-variabel': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan',
+  'pk.analisis-data-dan-statistika.ukuran-pemusatan.mean': 'pm.analisis-data-dan-statistika.data-dan-statistika.menghitung-nilai-statistik'
+};
 // Gunakan hanya ID subtopik yang memang berada di bawah topik soal pada mapel yang sama.
 function idSubLatihan(s) {
   const tax = topikTaxUntukSoal(s);
   if (!tax) return [];
   const sah = new Set((tax.topik.sub || []).map((sb) => sb.id));
-  // ID dari bank lama dipetakan ke padanan subtopik pada taksonomi yang sekarang.
-  const lamaKeBaru = {
-    'pk.bilangan-dan-operasi.aritmetika-sosial.untung-rugi': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari',
-    'pk.aljabar.fungsi.fungsi-kuadrat': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik',
-    'pk.aljabar.fungsi.fungsi-linear': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik',
-    'pk.geometri-dan-pengukuran.bangun-datar.luas-persegi-panjang': 'pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.luas-dan-volume-dalam-penerapan',
-    'pk.bilangan-dan-operasi.pengukuran.jarak-kecepatan-waktu': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.satuan-dan-konversi',
-    'pk.analisis-data-dan-statistika.peluang.peluang-sederhana': 'pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.menghitung-kemungkinan-kejadian',
-    'pk.bilangan-dan-operasi.persentase.persentase': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari',
-    'pk.aljabar.pertidaksamaan.pertidaksamaan-linear': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.membuat-model-matematika',
-    'pk.aljabar.pola-bilangan.barisan-aritmetika': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.pola-hubungan-antarvariabel',
-    'pk.bilangan-dan-operasi.rasio-dan-perbandingan.rasio': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.rasio-dan-proporsi-kontekstual',
-    'pk.aljabar.sistem-persamaan.spldv': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan',
-    'pk.aljabar.sistem-persamaan.sistem-persamaan-linear-dua-variabel': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan',
-    'pk.analisis-data-dan-statistika.ukuran-pemusatan.mean': 'pm.analisis-data-dan-statistika.data-dan-statistika.menghitung-nilai-statistik'
-  };
-  return idSub(s).map((id) => lamaKeBaru[id] || id).filter((id) => id === tax.topik.id || sah.has(id));
+  return idSub(s).map((id) => SUBTOPIK_PM_LAMA[id] || id).filter((id) => id === tax.topik.id || sah.has(id));
 }
 // Pilihan disimpan berdasarkan ID taksonomi, bukan nama tampilan.
 function pilihanTaksonomiLatihan() {
