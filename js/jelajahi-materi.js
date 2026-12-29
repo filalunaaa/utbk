@@ -1405,7 +1405,154 @@
 
 <h4>Kesimpulan</h4>
 <p><strong>Inti materi:</strong> geometri membantu kita memahami bentuk, posisi, ukuran, dan ruang. Bangun datar membahas keliling serta luas, sedangkan bangun ruang membahas volume dan luas permukaan. Koordinat menunjukkan letak dan jarak. Kesebangunan serta kekongruenan menjelaskan hubungan ukuran dan bentuk. Pengukuran memastikan setiap hasil memakai satuan yang tepat, sementara trigonometri dasar menghubungkan sudut dengan perbandingan sisi.</p>
-<p>Rumus akan lebih mudah diingat ketika kamu memahami apa yang dihitung. Keliling adalah panjang batas, luas adalah besar permukaan, dan volume adalah ruang yang ditempati atau ditampung. Tandai bagian gambar yang relevan, pilih hubungan yang sesuai, hitung dengan satuan yang benar, lalu periksa apakah hasilnya masuk akal. Itulah kebiasaan yang membuat soal geometri lebih mudah diurai.</p>`
+<p>Rumus akan lebih mudah diingat ketika kamu memahami apa yang dihitung. Keliling adalah panjang batas, luas adalah besar permukaan, dan volume adalah ruang yang ditempati atau ditampung. Tandai bagian gambar yang relevan, pilih hubungan yang sesuai, hitung dengan satuan yang benar, lalu periksa apakah hasilnya masuk akal. Itulah kebiasaan yang membuat soal geometri lebih mudah diurai.</p>`,
+    'pk.analisis-data-dan-statistika': String.raw`<p>Data hadir dalam banyak keputusan sehari-hari. Kita membandingkan harga sebelum membeli barang, membaca perubahan jumlah pengunjung dari bulan ke bulan, memeriksa hasil survei, atau melihat nilai ujian untuk mengetahui bagian yang perlu dipelajari kembali. Angka-angka tersebut baru menjadi informasi yang berguna setelah dikumpulkan dengan cara yang tepat, disusun, lalu dibaca sesuai konteksnya.</p>
+
+<p>Statistika mempelajari cara merencanakan pengumpulan data, mengatur dan menyajikannya, kemudian menganalisis serta menafsirkan hasilnya. Analisis data adalah proses menggunakan langkah-langkah tersebut untuk menjawab pertanyaan tertentu. Keduanya saling berkaitan: statistika menyediakan cara berpikir dan alat, sedangkan analisis data menerapkannya pada persoalan yang sedang dihadapi.</p>
+
+<p>Hal pertama yang perlu ditentukan bukan rumus, melainkan pertanyaan. Kita perlu tahu apa yang ingin diketahui, data apa yang dapat menjawabnya, siapa atau apa yang akan diamati, dan batas kesimpulan yang dapat dibuat. Pertanyaan yang jelas membantu menghindari pengumpulan angka yang banyak tetapi tidak benar-benar menjelaskan masalah.</p>
+
+<h4>Ruang lingkup Analisis Data dan Statistika</h4>
+<p>Rumpun ini mempelajari empat kelompok bahasan yang saling melengkapi.</p>
+<ol>
+<li><strong>Penyajian data.</strong> Mengubah kumpulan angka atau kategori menjadi tabel dan diagram agar susunannya mudah dibaca. Bentuk yang dibahas meliputi tabel, diagram batang, diagram garis, dan diagram lingkaran.</li>
+<li><strong>Ukuran pemusatan.</strong> Menentukan nilai yang dapat mewakili bagian tengah atau nilai yang paling sering muncul. Ukuran utamanya adalah mean, median, dan modus.</li>
+<li><strong>Ukuran penyebaran.</strong> Melihat seberapa jauh data tersebar. Pembahasan dasarnya mencakup jangkauan dan kuartil, termasuk jangkauan interkuartil.</li>
+<li><strong>Interpretasi data.</strong> Membaca pola, membandingkan kelompok, menilai apakah sebuah pernyataan didukung oleh data, dan menyusun kesimpulan yang tidak melampaui bukti.</li>
+</ol>
+<p>Keempat kelompok tersebut tidak sebaiknya dipelajari sebagai bagian yang terpisah. Diagram membantu melihat pola, ukuran pemusatan merangkum nilai, ukuran penyebaran menunjukkan variasinya, dan interpretasi menghubungkan semua hasil itu dengan pertanyaan awal.</p>
+
+<h4>Data, variabel, populasi, dan sampel</h4>
+<p><strong>Data</strong> adalah catatan hasil pengamatan atau pengukuran. Satu catatan disebut pengamatan. Hal yang dicatat disebut <strong>variabel</strong>. Jika sebuah survei mencatat waktu belajar setiap siswa, variabelnya adalah waktu belajar dan setiap siswa yang disurvei memberikan satu pengamatan.</p>
+<p>Variabel dapat berupa kategori atau angka. Data kategorikal menyatakan kelompok atau jenis, misalnya jenis kendaraan, pilihan ekstrakurikuler, atau metode pembayaran. Data numerik menyatakan jumlah atau ukuran yang dapat dihitung. Data numerik dapat bersifat diskrit, seperti jumlah buku, atau kontinu, seperti waktu dan panjang yang dapat diukur dengan tingkat ketelitian berbeda.</p>
+<p>Pembedaan ini berpengaruh pada cara data diringkas. Rata-rata waktu belajar dapat dihitung karena waktunya dinyatakan dengan angka. Sebaliknya, menghitung rata-rata jenis kendaraan tidak memiliki arti matematis. Untuk data kategori, kita biasanya membandingkan frekuensi atau persentase setiap kategori.</p>
+<p><strong>Populasi</strong> adalah seluruh kelompok yang menjadi sasaran penelitian. <strong>Sampel</strong> adalah sebagian anggota populasi yang benar-benar diamati. Jika ingin mengetahui kebiasaan membaca siswa di sebuah sekolah, populasi dapat mencakup seluruh siswa sekolah tersebut. Beberapa siswa yang dipilih untuk mengisi survei menjadi sampelnya.</p>
+<p>Mengamati setiap anggota populasi disebut sensus. Cara ini dapat memberi gambaran lengkap, tetapi tidak selalu praktis karena memerlukan waktu dan biaya. Sampel sering digunakan agar pengumpulan data lebih memungkinkan. Agar hasilnya dapat menggambarkan populasi, pemilihan sampel harus dilakukan dengan cara yang masuk akal dan tidak hanya mengambil orang yang paling mudah ditemui.</p>
+<p>Sampel yang besar belum tentu mewakili populasi jika cara memilihnya keliru. Misalnya, survei tentang kebiasaan belajar yang hanya dibagikan kepada siswa yang mengikuti bimbingan belajar dapat menghasilkan gambaran yang berbeda dari seluruh siswa. Keadaan ketika cara pengambilan data membuat sebagian kelompok lebih mungkin terpilih disebut <strong>bias</strong>. Karena itu, laporan yang baik perlu menjelaskan dari siapa data dikumpulkan dan bagaimana pemilihannya dilakukan.</p>
+
+<h4>Mengumpulkan dan merapikan data</h4>
+<p>Pengumpulan data dimulai dengan merumuskan pertanyaan yang dapat dijawab melalui pengamatan. Setelah itu, tentukan siapa yang akan diamati, variabel apa yang dicatat, satuan yang digunakan, dan rentang waktu pengamatan. Pertanyaan “berapa lama kamu belajar?” masih terlalu terbuka jika tidak dijelaskan apakah yang dimaksud per hari, per minggu, atau hanya waktu belajar di luar sekolah.</p>
+<p>Data dapat diperoleh secara langsung, misalnya melalui pengukuran, pengamatan, wawancara, atau kuesioner. Data juga dapat berasal dari catatan yang sudah tersedia, seperti laporan resmi atau hasil pencatatan sebelumnya. Apa pun sumbernya, periksa apakah data tersebut sesuai dengan pertanyaan, memiliki satuan yang jelas, dan dikumpulkan pada periode yang relevan.</p>
+<p>Setelah terkumpul, data perlu diperiksa. Perhatikan nilai yang kosong, catatan ganda, salah ketik, satuan yang tidak konsisten, dan angka yang tidak mungkin menurut konteks. Jika waktu belajar dicatat dalam jam pada sebagian jawaban dan menit pada jawaban lain, satuannya harus disamakan sebelum dihitung. Nilai yang tampak jauh berbeda juga perlu diperiksa, bukan langsung dihapus.</p>
+<p>Untuk kumpulan data yang kecil, nilai dapat ditulis berurutan dari yang terkecil ke terbesar. Untuk data yang lebih banyak, tabel frekuensi membantu meringkas jumlah kemunculan setiap nilai atau kategori. <strong>Frekuensi</strong> adalah banyaknya pengamatan yang masuk ke suatu nilai atau kelompok.</p>
+<table>
+<thead><tr><th>Waktu belajar per minggu</th><th>Frekuensi</th><th>Frekuensi relatif</th></tr></thead>
+<tbody>
+<tr><td>2 jam</td><td>1</td><td>10%</td></tr>
+<tr><td>3 jam</td><td>2</td><td>20%</td></tr>
+<tr><td>4 jam</td><td>3</td><td>30%</td></tr>
+<tr><td>5 jam</td><td>2</td><td>20%</td></tr>
+<tr><td>6 jam</td><td>1</td><td>10%</td></tr>
+<tr><td>10 jam</td><td>1</td><td>10%</td></tr>
+<tr><th>Jumlah</th><th>10</th><th>100%</th></tr>
+</tbody>
+</table>
+<p>Tabel tersebut menggunakan sepuluh pengamatan contoh. Frekuensi relatif menyatakan bagian setiap kelompok terhadap seluruh data. Nilainya diperoleh dengan membagi frekuensi kelompok dengan jumlah pengamatan, kemudian mengalikannya dengan $100\%$. Karena seluruh pengamatan harus terhitung, jumlah frekuensi relatif pada tabel lengkap adalah $100\%$.</p>
+<p>Jika rentang nilai sangat lebar, beberapa nilai dapat dikelompokkan ke dalam interval. Misalnya, waktu dapat disajikan dalam kelompok 0–2 jam, lebih dari 2–4 jam, dan seterusnya. Pengelompokan membuat tabel lebih ringkas, tetapi sebagian rincian nilai asli tidak lagi terlihat. Batas interval harus dibuat konsisten agar setiap pengamatan hanya masuk ke satu kelompok.</p>
+
+<h4>Menyajikan data dengan tabel dan diagram</h4>
+<p>Tabel cocok ketika pembaca perlu melihat angka secara tepat. Diagram lebih membantu ketika tujuan utamanya membandingkan kategori, melihat perubahan dari waktu ke waktu, atau memahami bagian terhadap keseluruhan. Tidak ada satu jenis diagram yang paling baik untuk semua data. Bentuk penyajian harus mengikuti jenis variabel dan pertanyaan yang ingin dijawab.</p>
+<p><strong>Diagram batang</strong> digunakan untuk membandingkan jumlah atau frekuensi antarkategori. Setiap kategori memiliki batang terpisah dan panjang atau tinggi batang menunjukkan nilainya. Jarak antarbarnya membantu menegaskan bahwa kategori yang dibandingkan berbeda satu sama lain.</p>
+<p><strong>Diagram garis</strong> tepat untuk memperlihatkan perubahan menurut urutan waktu, misalnya jumlah pengunjung setiap bulan atau suhu setiap jam. Titik-titik pengamatan dihubungkan untuk menunjukkan arah perubahan. Garis penghubung tidak berarti bahwa setiap nilai di antara dua pengamatan benar-benar sudah diukur; garis hanya membantu membaca kecenderungan.</p>
+<p><strong>Diagram lingkaran</strong> menunjukkan bagian dari satu keseluruhan. Setiap sektor mewakili proporsi kategori terhadap jumlah total. Karena seluruh lingkaran menyatakan $100\%$, kategori yang ditampilkan harus saling terpisah dan mencakup keseluruhan yang sedang dibahas. Besar sudut sektor dapat dihitung dengan:</p>
+<p>$\text{Sudut sektor}=\frac{\text{frekuensi kategori}}{\text{jumlah seluruh data}}\times360^\circ.$</p>
+<p>Diagram lingkaran kurang sesuai jika kategori terlalu banyak atau nilainya hampir sama, karena perbedaan antarsektor menjadi sulit dibandingkan. Dalam keadaan seperti itu, diagram batang biasanya lebih mudah dibaca.</p>
+<p>Untuk contoh waktu belajar pada tabel sebelumnya, frekuensi tertinggi berada pada kelompok 4 jam. Diagram batang berikut memperlihatkan berapa kali setiap nilai muncul. Angka pada sumbu mendatar menunjukkan waktu belajar, sedangkan tinggi batang menunjukkan frekuensinya.</p>
+<figure style="margin:18px 0 20px">
+<svg viewBox="0 0 420 270" role="img" aria-label="Diagram batang frekuensi waktu belajar: 2 jam satu siswa, 3 jam dua siswa, 4 jam tiga siswa, 5 jam dua siswa, 6 jam satu siswa, dan 10 jam satu siswa" style="display:block;width:100%;height:auto">
+<g stroke="#e5e1da" stroke-width="1">
+<path d="M42 214H400 M42 160H400 M42 106H400 M42 52H400"/>
+</g>
+<g stroke="#5c5a54" stroke-width="1.4" fill="none">
+<path d="M42 30V214H402"/>
+</g>
+<g fill="#625f58" font-family="Arial,sans-serif" font-size="13" text-anchor="end">
+<text x="34" y="218">0</text><text x="34" y="164">1</text><text x="34" y="110">2</text><text x="34" y="56">3</text>
+</g>
+<g fill="#537b61">
+<rect x="60" y="160" width="34" height="54" rx="2"/>
+<rect x="116" y="106" width="34" height="108" rx="2"/>
+<rect x="172" y="52" width="34" height="162" rx="2"/>
+<rect x="228" y="106" width="34" height="108" rx="2"/>
+<rect x="284" y="160" width="34" height="54" rx="2"/>
+<rect x="340" y="160" width="34" height="54" rx="2"/>
+</g>
+<g fill="#34332f" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">
+<text x="77" y="151">1</text><text x="133" y="97">2</text><text x="189" y="43">3</text><text x="245" y="97">2</text><text x="301" y="151">1</text><text x="357" y="151">1</text>
+<text x="77" y="236">2</text><text x="133" y="236">3</text><text x="189" y="236">4</text><text x="245" y="236">5</text><text x="301" y="236">6</text><text x="357" y="236">10</text>
+</g>
+<g fill="#625f58" font-family="Arial,sans-serif" font-size="12">
+<text x="218" y="260" text-anchor="middle">Waktu belajar per minggu (jam)</text>
+<text x="13" y="125" text-anchor="middle" transform="rotate(-90 13 125)">Frekuensi</text>
+</g>
+</svg>
+<figcaption>Diagram batang dari data contoh. Frekuensi tertinggi adalah 3 pengamatan pada waktu belajar 4 jam per minggu.</figcaption>
+</figure>
+<p>Diagram batang perlu dibedakan dari <strong>histogram</strong>. Diagram batang biasanya membandingkan kategori yang terpisah, sehingga batangnya memiliki jarak. Histogram digunakan untuk melihat sebaran data numerik yang dikelompokkan ke dalam interval; batangnya saling berdempetan karena interval tersebut berurutan pada satu skala ukuran.</p>
+<p>Beberapa penyajian lain juga berguna. Diagram titik memperlihatkan setiap pengamatan sebagai titik dan cocok untuk kumpulan data kecil. Diagram kotak atau <em>box plot</em> merangkum letak data melalui kuartil dan membantu membandingkan sebaran. Diagram pencar menempatkan pasangan nilai dua variabel numerik untuk melihat apakah keduanya cenderung berubah bersama. Pemilihan bentuk tersebut bergantung pada jenis data dan pertanyaan yang sedang diperiksa.</p>
+
+<h4>Ukuran pemusatan: mean, median, dan modus</h4>
+<p>Ukuran pemusatan merangkum sekumpulan data dengan satu nilai yang menggambarkan bagian tengah atau nilai yang paling sering muncul. Tiga ukuran yang paling umum adalah mean, median, dan modus. Ketiganya tidak selalu menghasilkan angka yang sama karena masing-masing melihat data dari sudut yang berbeda.</p>
+<p><strong>Mean</strong> atau rata-rata hitung diperoleh dengan menjumlahkan seluruh nilai, lalu membaginya dengan banyaknya pengamatan. Jika data ditulis sebagai $x_1,x_2,\ldots,x_n$, rumusnya adalah:</p>
+<p>$\bar{x}=\frac{x_1+x_2+\cdots+x_n}{n}=\frac{\sum x_i}{n}.$</p>
+<p>Untuk sepuluh waktu belajar pada contoh sebelumnya, jumlah seluruhnya adalah $2+3+3+4+4+4+5+5+6+10=46$ jam. Maka mean-nya:</p>
+<p>$\bar{x}=\frac{46}{10}=4{,}6\text{ jam}.$</p>
+<p>Artinya, jumlah waktu belajar seluruh pengamatan jika dibagi sama rata akan menghasilkan 4,6 jam per orang. Nilai tersebut tidak berarti ada seseorang yang benar-benar belajar tepat 4,6 jam. Mean adalah hasil peringkasan, bukan selalu salah satu nilai yang muncul di dalam data.</p>
+<p>Jika data disajikan dalam tabel frekuensi, mean dapat dihitung dengan mengalikan setiap nilai dengan frekuensinya. Jumlah hasil perkalian tersebut kemudian dibagi jumlah seluruh frekuensi:</p>
+<p>$\bar{x}=\frac{\sum f_i x_i}{\sum f_i}.$</p>
+<p>Di sini $f_i$ menyatakan frekuensi dan $x_i$ menyatakan nilai yang bersesuaian. Cara ini memberi hasil yang sama seperti menjumlahkan semua pengamatan satu per satu, selama tabel frekuensi memuat data yang sama dan tidak kehilangan rincian melalui pengelompokan interval.</p>
+<p><strong>Median</strong> adalah nilai tengah setelah data diurutkan dari yang terkecil ke terbesar. Jika jumlah pengamatan ganjil, median berada pada satu posisi tengah. Jika jumlahnya genap, median diperoleh dari rata-rata dua nilai yang berada di tengah. Karena memperhatikan urutan, median tidak berubah terlalu jauh hanya karena satu nilai yang sangat besar atau sangat kecil.</p>
+<p>Data waktu belajar yang sudah diurutkan adalah $2,3,3,4,4,4,5,5,6,10$. Karena ada sepuluh pengamatan, dua nilai tengah berada pada posisi kelima dan keenam. Keduanya sama-sama $4$, sehingga mediannya adalah $\frac{4+4}{2}=4$ jam.</p>
+<p><strong>Modus</strong> adalah nilai atau kategori yang paling sering muncul. Pada data tersebut, nilai $4$ muncul tiga kali, lebih banyak daripada nilai lainnya. Jadi modusnya adalah $4$ jam. Suatu kumpulan data dapat memiliki satu modus, lebih dari satu modus, atau tidak memiliki modus yang menonjol jika seluruh nilai muncul dengan frekuensi sama.</p>
+<p>Mean, median, dan modus sebaiknya dipilih berdasarkan bentuk data. Mean menggunakan semua nilai sehingga peka terhadap nilai ekstrem. Median lebih tahan terhadap nilai yang sangat jauh dari sebagian besar data. Modus berguna untuk menemukan nilai yang paling sering muncul dan dapat digunakan pada data kategori yang tidak dapat dirata-ratakan.</p>
+
+<h4>Ukuran penyebaran: jangkauan dan kuartil</h4>
+<p>Ukuran pemusatan belum menjelaskan apakah data berkumpul rapat atau tersebar jauh. Dua kelompok dapat memiliki mean dan median yang sama, tetapi variasi nilainya berbeda. Ukuran penyebaran digunakan untuk melengkapi informasi tersebut.</p>
+<p><strong>Jangkauan</strong> adalah selisih antara nilai terbesar dan nilai terkecil:</p>
+<p>$R=x_{\text{maks}}-x_{\text{min}}.$</p>
+<p>Pada data waktu belajar, nilai terbesar adalah $10$ jam dan nilai terkecil adalah $2$ jam. Jangkauannya $10-2=8$ jam. Jangkauan mudah dihitung, tetapi hanya menggunakan dua nilai ujung. Perubahan pada salah satu nilai ekstrem dapat mengubah jangkauan secara besar meskipun sebagian besar data tetap sama.</p>
+<p><strong>Kuartil</strong> membagi data yang sudah diurutkan menjadi empat bagian yang kira-kira sama banyak. Kuartil pertama ($Q_1$) menunjukkan batas sekitar seperempat bagian bawah data. Kuartil kedua ($Q_2$) adalah median. Kuartil ketiga ($Q_3$) menunjukkan batas sekitar tiga perempat bagian data. Sebelum menentukan kuartil, urutkan data terlebih dahulu.</p>
+<p>Salah satu cara yang umum digunakan untuk data berjumlah genap adalah membagi data menjadi dua bagian sama banyak. $Q_1$ merupakan median bagian bawah, sedangkan $Q_3$ merupakan median bagian atas. Untuk data $2,3,3,4,4,4,5,5,6,10$, bagian bawahnya adalah $2,3,3,4,4$ dan bagian atasnya adalah $4,5,5,6,10$. Maka $Q_1=3$, median $=4$, dan $Q_3=5$.</p>
+<p>Jangkauan interkuartil atau <strong>IQR</strong> mengukur lebar bagian tengah data yang mencakup sekitar 50% pengamatan:</p>
+<p>$IQR=Q_3-Q_1.$</p>
+<p>Pada contoh tersebut, $IQR=5-3=2$ jam. Artinya, jarak antara kuartil pertama dan kuartil ketiga adalah 2 jam. Berbeda dari jangkauan, IQR tidak ditentukan langsung oleh nilai terkecil dan terbesar sehingga lebih tahan terhadap satu nilai ekstrem.</p>
+<p>Ada beberapa konvensi untuk menentukan kuartil, terutama ketika jumlah data ganjil atau ketika posisi kuartil jatuh di antara dua pengamatan. Karena itu, ikuti metode yang dinyatakan dalam soal atau buku yang digunakan. Jangan mencampur dua metode dalam satu perhitungan.</p>
+<p>Kuartil dapat ditampilkan melalui diagram kotak. Bagian kotak membentang dari $Q_1$ sampai $Q_3$, garis di dalam kotak menunjukkan median, dan garis di luar kotak menunjukkan jangkauan nilai yang ditampilkan oleh metode diagram tersebut. Pada sebagian box plot, nilai yang sangat jauh ditandai sebagai titik tersendiri, bukan disatukan ke ujung garis.</p>
+<p>Nilai yang jauh berbeda dari sebagian besar data sering disebut <strong>pencilan</strong> atau <em>outlier</em>. Salah satu aturan pemeriksaan menggunakan batas $Q_1-1{,}5\times IQR$ dan $Q_3+1{,}5\times IQR$. Nilai di luar batas tersebut dapat ditandai sebagai calon pencilan. Pada contoh ini, batas atasnya adalah $5+1{,}5(2)=8$ jam, sehingga nilai $10$ jam perlu diperiksa lebih lanjut.</p>
+<p>Calon pencilan tidak otomatis salah dan tidak boleh langsung dihapus. Nilai itu mungkin berasal dari kesalahan pencatatan, tetapi mungkin juga menunjukkan keadaan yang memang berbeda. Periksa sumbernya dan alasan kemunculannya sebelum memutuskan bagaimana nilai tersebut diperlakukan.</p>
+
+<h4>Membaca pola dan menafsirkan hasil</h4>
+<p>Analisis tidak berhenti setelah rumus menghasilkan angka. Hasil perlu dikembalikan ke pertanyaan awal. Jika mean waktu belajar adalah 4,6 jam per minggu, jelaskan kelompok yang diamati, periode pengukurannya, dan apa arti rata-rata tersebut. Tanpa konteks itu, angka 4,6 hanya menjadi nilai yang sulit ditafsirkan.</p>
+<p>Perhatikan bentuk sebaran data. Jika nilai terkumpul di sekitar bagian tengah dan kedua sisinya relatif seimbang, distribusinya dapat disebut kurang lebih simetris. Jika sebagian besar nilai berada di bagian rendah tetapi ada beberapa nilai yang jauh lebih tinggi, distribusinya memiliki ekor ke kanan. Sebaliknya, jika ekornya memanjang ke kiri, distribusinya menceng ke kiri. Bentuk distribusi membantu menjelaskan mengapa mean dan median dapat berbeda.</p>
+<p>Perbandingan dua kelompok sebaiknya tidak hanya mengandalkan satu ukuran. Misalnya, kelompok A memiliki data $3,3,4,4,4,5,5$, sedangkan kelompok B memiliki data $1,2,4,4,4,6,7$. Keduanya memiliki mean $4$, median $4$, dan modus $4$. Namun jangkauan kelompok A adalah $2$, sedangkan kelompok B adalah $6$. Jadi, pusat kedua kelompok sama menurut tiga ukuran tersebut, tetapi data kelompok B lebih tersebar.</p>
+<p>Ketika membandingkan diagram, periksa skala sumbu dan satuannya. Diagram batang yang sumbu vertikalnya dimulai dari angka selain nol dapat membuat perbedaan tampak lebih besar daripada keadaan sebenarnya. Lebar interval histogram juga memengaruhi bentuk yang terlihat. Judul, label, sumber, dan periode data perlu dibaca sebelum menarik kesimpulan.</p>
+<p>Jika dua variabel numerik diamati bersama, diagram pencar dapat membantu melihat apakah keduanya cenderung bergerak searah atau berlawanan. Pola seperti itu disebut asosiasi. Namun, adanya asosiasi tidak dengan sendirinya membuktikan bahwa perubahan pada satu variabel menyebabkan perubahan pada variabel lain. Bisa saja ada faktor ketiga yang memengaruhi keduanya, atau hubungan yang terlihat muncul karena cara data dipilih.</p>
+<p>Kesimpulan yang baik membedakan hal yang benar-benar terlihat dari dugaan yang belum diuji. Gunakan kalimat seperti “pada data yang diamati, kelompok A memiliki median lebih tinggi” ketika itulah yang didukung data. Hindari mengubahnya menjadi pernyataan tentang seluruh populasi jika sampel belum mewakili populasi tersebut.</p>
+
+<h4>Contoh membaca satu kumpulan data secara utuh</h4>
+<p>Sebuah catatan pembelajaran memuat waktu belajar sepuluh siswa selama satu minggu: $2,3,3,4,4,4,5,5,6,10$ jam. Pertanyaannya adalah bagaimana menggambarkan kebiasaan belajar kelompok tersebut, bukan menilai apakah setiap siswa sudah belajar cukup lama.</p>
+<p>Pertama, data diurutkan dan diperiksa. Tidak ada nilai yang berada di luar konteks satuan jam. Jumlah pengamatan adalah sepuluh. Tabel frekuensi menunjukkan bahwa nilai yang paling banyak muncul adalah 4 jam, sedangkan hanya satu pengamatan berada pada 10 jam.</p>
+<p>Kedua, ukuran pemusatan dihitung. Mean-nya 4,6 jam, median 4 jam, dan modus 4 jam. Perbedaan mean dan median terjadi karena nilai 10 jam menarik rata-rata ke arah yang lebih tinggi. Karena itu, median dapat menjadi gambaran yang lebih mewakili bagian tengah kelompok ini, sementara mean tetap berguna untuk menggambarkan jumlah waktu secara keseluruhan jika dibagi rata.</p>
+<p>Ketiga, penyebaran diperiksa. Jangkauannya 8 jam, sedangkan IQR-nya 2 jam. Artinya, nilai ujung berjauhan, tetapi separuh bagian tengah data berada dalam rentang yang relatif sempit. Nilai 10 jam juga melewati batas atas pemeriksaan pencilan berbasis IQR, sehingga sumbernya patut diperiksa. Nilai itu tidak boleh dihapus hanya karena berbeda dari yang lain.</p>
+<p>Kesimpulan yang wajar adalah: pada sepuluh pengamatan contoh ini, waktu belajar paling sering tercatat 4 jam per minggu. Nilai tengahnya 4 jam, sedangkan rata-ratanya 4,6 jam karena ada satu catatan yang lebih tinggi. Sebagian besar nilai berada di sekitar 3–5 jam, tetapi terdapat satu catatan 10 jam yang perlu diperiksa. Kesimpulan tersebut hanya menggambarkan sepuluh pengamatan ini; belum cukup untuk menyatakan kebiasaan seluruh siswa di sekolah.</p>
+<p>Contoh ini memperlihatkan mengapa analisis data menggunakan beberapa alat sekaligus. Tabel memperlihatkan frekuensi, diagram membantu melihat pola, ukuran pemusatan merangkum nilai tipikal, ukuran penyebaran menjelaskan variasi, dan interpretasi menghubungkan hasil dengan batas data yang tersedia.</p>
+
+<h4>Kesalahan yang perlu dihindari</h4>
+<ul>
+<li><strong>Menghitung sebelum memeriksa data.</strong> Salah ketik, data ganda, dan satuan yang berbeda dapat menghasilkan kesimpulan keliru meskipun operasi hitungnya benar.</li>
+<li><strong>Menganggap mean selalu paling mewakili.</strong> Nilai ekstrem dapat menarik mean menjauh dari sebagian besar data. Bandingkan dengan median dan bentuk distribusinya.</li>
+<li><strong>Mengabaikan penyebaran.</strong> Dua kelompok dengan rata-rata sama belum tentu memiliki pola yang sama. Periksa jangkauan atau kuartil ketika variasi penting.</li>
+<li><strong>Menggunakan diagram yang tidak sesuai.</strong> Diagram lingkaran bukan pilihan yang baik untuk data yang kategorinya tumpang tindih; diagram garis bukan pilihan utama untuk kategori tanpa urutan waktu.</li>
+<li><strong>Membaca grafik tanpa memeriksa skala.</strong> Titik awal sumbu, jarak antarinterval, satuan, dan periode pengamatan dapat mengubah cara pembaca melihat perbedaan.</li>
+<li><strong>Menyamakan hubungan dengan sebab-akibat.</strong> Dua variabel yang bergerak bersama belum tentu berarti salah satunya menyebabkan yang lain.</li>
+<li><strong>Menghapus pencilan tanpa penyelidikan.</strong> Nilai yang tidak biasa bisa menjadi kesalahan, tetapi juga bisa memuat informasi penting.</li>
+</ul>
+
+<h4>Inti materi</h4>
+<p>Analisis data dan statistika membantu mengubah pengamatan menjadi informasi yang dapat digunakan untuk memahami suatu persoalan. Prosesnya dimulai dengan pertanyaan yang jelas, pengumpulan data yang tepat, pemeriksaan dan penyusunan data, lalu pemilihan tabel, diagram, serta ukuran statistik yang sesuai. Mean, median, dan modus merangkum pemusatan; jangkauan dan kuartil menjelaskan penyebaran; sedangkan interpretasi memastikan hasil dibaca sesuai konteks dan keterbatasannya. Tujuan akhirnya bukan sekadar memperoleh angka, melainkan membuat kesimpulan yang masuk akal dan benar-benar didukung oleh data.</p>
+
+<h4>Rujukan bacaan</h4>
+<p>Materi ini dikembangkan dengan merujuk pada buku ajar <a href="https://openstax.org/books/introductory-statistics-2e/pages/2-introduction" target="_blank" rel="noopener noreferrer">OpenStax, <em>Introductory Statistics 2e</em>, Bab 2: Descriptive Statistics</a> untuk penyajian data, ukuran pemusatan, lokasi, dan penyebaran; serta <a href="https://www.itl.nist.gov/div898/handbook/eda/eda.htm" target="_blank" rel="noopener noreferrer">NIST/SEMATECH e-Handbook of Statistical Methods: Exploratory Data Analysis</a> untuk pembacaan pola, histogram, dan pemeriksaan pencilan. Data angka pada contoh waktu belajar dibuat khusus untuk keperluan pembelajaran, bukan hasil survei nyata.</p>`,
   };
   function typesetMateri(target){
     if(!target)return;
