@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "03b906e493f1502d9b82cbd67a099307b038cf48";
-const FRONTEND_BUILD = "materi-mobile-axis-labels-20261229-01";
+const FRONTEND_COMMIT = "e1826d4753985604a26c952bcc6da79c1a10904e";
+const FRONTEND_BUILD = "materi-mobile-sequence-labels-20261229-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
