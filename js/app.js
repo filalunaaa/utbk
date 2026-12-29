@@ -1978,7 +1978,23 @@ function idSubLatihan(s) {
   const tax = topikTaxUntukSoal(s);
   if (!tax) return [];
   const sah = new Set((tax.topik.sub || []).map((sb) => sb.id));
-  return idSub(s).filter((id) => id === tax.topik.id || sah.has(id));
+  // ID dari bank lama dipetakan ke padanan subtopik pada taksonomi yang sekarang.
+  const lamaKeBaru = {
+    'pk.bilangan-dan-operasi.aritmetika-sosial.untung-rugi': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari',
+    'pk.aljabar.fungsi.fungsi-kuadrat': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik',
+    'pk.aljabar.fungsi.fungsi-linear': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.interpretasi-fungsi-dan-grafik',
+    'pk.geometri-dan-pengukuran.bangun-datar.luas-persegi-panjang': 'pm.geometri-dan-pengukuran.pengukuran-dan-bentuk.luas-dan-volume-dalam-penerapan',
+    'pk.bilangan-dan-operasi.pengukuran.jarak-kecepatan-waktu': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.satuan-dan-konversi',
+    'pk.analisis-data-dan-statistika.peluang.peluang-sederhana': 'pm.peluang-dan-pengambilan-keputusan.peluang-dan-keputusan.menghitung-kemungkinan-kejadian',
+    'pk.bilangan-dan-operasi.persentase.persentase': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.persentase-dalam-permasalahan-sehari-hari',
+    'pk.aljabar.pertidaksamaan.pertidaksamaan-linear': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.membuat-model-matematika',
+    'pk.aljabar.pola-bilangan.barisan-aritmetika': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel.pola-hubungan-antarvariabel',
+    'pk.bilangan-dan-operasi.rasio-dan-perbandingan.rasio': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks.rasio-dan-proporsi-kontekstual',
+    'pk.aljabar.sistem-persamaan.spldv': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan',
+    'pk.aljabar.sistem-persamaan.sistem-persamaan-linear-dua-variabel': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar.sistem-persamaan',
+    'pk.analisis-data-dan-statistika.ukuran-pemusatan.mean': 'pm.analisis-data-dan-statistika.data-dan-statistika.menghitung-nilai-statistik'
+  };
+  return idSub(s).map((id) => lamaKeBaru[id] || id).filter((id) => id === tax.topik.id || sah.has(id));
 }
 // Pilihan disimpan berdasarkan ID taksonomi, bukan nama tampilan.
 function pilihanTaksonomiLatihan() {
@@ -2073,7 +2089,7 @@ function buatTopik({ pertahankanPilihan = false } = {}) {
     document.querySelectorAll('#pilih-topik .pv-grup:not(.tutup)').forEach((grup) => grupTerbukaLama.add(grup.dataset.kunci));
   }
   const mapel = nilai('mapel');
-  const soalPilih = sumberSoal().filter((s) => (mapel === 'semua' || s.mataPelajaran === mapel) && (modeAdmin || s.status !== 'draf'));
+  const soalPilih = sumberSoal().filter((s) => (mapel === 'semua' || mapelSoalTaksonomi(s) === mapel) && (modeAdmin || s.status !== 'draf'));
   const jTopik = {}, jSub = {}, jLain = {};
   soalPilih.forEach((s) => {
     const tax = topikTaxUntukSoal(s);
@@ -2239,7 +2255,7 @@ $('pilih-topik').addEventListener('change', (e) => {
 function soalTerfilter() {
   const mapel = nilai('mapel'), pilihan = pilihanTaksonomiLatihan(), level = nilai('level') || 'semua';
   return sumberSoal().filter((s) =>
-    (mapel === 'semua' || s.mataPelajaran === mapel) &&
+    (mapel === 'semua' || mapelSoalTaksonomi(s) === mapel) &&
     lolosPilihanTaksonomi(s, pilihan) &&
     (level === 'semua' || level === s.tingkatKesulitan) &&
     (modeAdmin || s.status !== 'draf') &&
@@ -5553,13 +5569,22 @@ function topikTaxById(id) {
 function topikTaxUntukSoal(s) {
   if (!s || typeof TAKSONOMI === 'undefined') return null;
   const mapel = namaMapelTaksonomi(s.mataPelajaran);
-  const byId = topikTaxById(s.topikId);
-  if (byId && byId.mapel === mapel) return byId;
+  // Nama lama/alias yang cocok dengan mapel soal lebih dipercaya daripada ID silang.
   const byNama = cariTopikTax(s.mataPelajaran, s.topik);
   if (byNama) return byNama;
+  const byId = topikTaxById(s.topikId);
+  if (byId && byId.mapel === mapel) return byId;
+  // Beberapa soal lama salah menandai mapel, tetapi nama topiknya sama persis dengan
+  // nama resmi pada ID. Ini cukup kuat untuk memulihkan mapel yang semestinya.
+  if (byId && String(s.topik || '').trim().toLowerCase() === byId.topik.nama.toLowerCase()) return byId;
   const idLama = topikTaxById(s.subtopikId);
   if (idLama && idLama.mapel === mapel) return idLama;
   return null;
+}
+function mapelSoalTaksonomi(s) {
+  const tax = topikTaxUntukSoal(s);
+  if (!tax) return s?.mataPelajaran || '';
+  return tax.mapel === 'Pengetahuan Kuantitatif' ? 'PK' : 'PM';
 }
 // Kode mapel pada soal/form berbeda dari nama kunci pada objek TAKSONOMI.
 function namaMapelTaksonomi(mapel) {
@@ -5574,7 +5599,22 @@ function cariTopikTax(mapel, nama) {
   Object.keys(TAKSONOMI).filter((k) => !mapel || k === kunciMapel).forEach((k) => TAKSONOMI[k].rumpun.forEach((r) => r.topik.forEach((tp) => {
     if (tp.nama.toLowerCase() === n || (tp.legacy || []).some((x) => x.toLowerCase() === n)) hasil.push({ mapel: k, rumpun: r, topik: tp });
   })));
-  return hasil.length === 1 ? hasil[0] : null;
+  if (hasil.length === 1) return hasil[0];
+  if (hasil.length) return null;
+  // Alias dari bank lama ke kelompok PM yang setara.
+  const aliasPM = {
+    'aritmetika sosial': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks',
+    'fungsi linear': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel',
+    'geometri': 'pm.geometri-dan-pengukuran.pengukuran-dan-bentuk',
+    'kecepatan dan waktu': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks',
+    'persentase': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks',
+    'pertidaksamaan': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar',
+    'pola bilangan': 'pm.aljabar-dan-pemodelan.fungsi-dan-hubungan-variabel',
+    'rasio dan perbandingan': 'pm.kuantitas-dan-aritmetika.bilangan-dalam-konteks',
+    'sistem persamaan': 'pm.aljabar-dan-pemodelan.pemodelan-aljabar',
+    'statistika': 'pm.analisis-data-dan-statistika.data-dan-statistika'
+  };
+  return kunciMapel === 'Penalaran Matematika' && aliasPM[n] ? topikTaxById(aliasPM[n]) : null;
 }
 // Nama topik resmi selalu diselesaikan dalam mapel yang sama, bukan hanya berdasarkan ID mentah.
 function namaTopikResmi(s) {
