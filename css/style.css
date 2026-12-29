@@ -11484,3 +11484,38 @@ mjx-container[display="true"] {
 }
 
 
+
+
+/* Visual soal latihan: konten gambar tanpa bingkai pemisah atau kontrol tambahan. */
+#kuis .konten .ng-visualisasi,
+#kuis .konten .ng-visual-card{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:16px 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#kuis .konten .ng-visual-title{margin:0 0 10px!important;text-align:center}
+#kuis .konten .ng-canvas-wrap{height:auto!important;min-height:0!important;overflow:visible!important}
+#kuis .konten .ng-solid-canvas{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#kuis .konten .ng-planar-static,
+#kuis .konten .ng-chart-static,
+#kuis .konten .ng-geometry-scene,
+#kuis .konten .ng-plot{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#kuis .konten .ng-table-visual{margin-block:16px!important}
