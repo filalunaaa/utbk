@@ -1834,3 +1834,28 @@ body .sidebar *::after {
     rotate: none !important;
   }
 }
+
+
+/* Higher-specificity guard for legacy quick-action and countdown hover rules. */
+@media (hover: hover) and (pointer: fine) {
+  #menu #mulai-belajar .qa:hover:not(:active),
+  #menu #mulai-belajar .qa:hover,
+  #menu #mulai-belajar .qa:active {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    filter: brightness(.97) !important;
+    box-shadow: none !important;
+  }
+
+  #menu .dash-side > #kartu-hitung.countdown-panel:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    filter: brightness(.97) !important;
+    box-shadow: none !important;
+    border-color: var(--dash-line) !important;
+  }
+}
