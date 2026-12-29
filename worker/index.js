@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "12b9a0e303c3ea8cdedacf977393f29b5e9df9ac";
-const FRONTEND_BUILD = "probability-lab-compact-20261229-23";
+const FRONTEND_COMMIT = "a4e39477555419013bbbbe50000a84c00255c641";
+const FRONTEND_BUILD = "card-hover-neutral-20261229-24";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
