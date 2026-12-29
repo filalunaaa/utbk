@@ -1285,3 +1285,21 @@
   }
   #materi .mt-stat-lab .sd-editor { padding-top: 14px; }
 }
+
+
+/* Statistics chart labels: readable scale and clear spacing. */
+#materi .mt-stat-lab .sd-axis-label { font-size: 16px; }
+#materi .mt-stat-lab .sd-point-label { font-size: 17px; }
+#materi .mt-stat-lab .sd-marker-label { font-size: 16px; }
+#materi .mt-stat-lab .sd-axis-title {
+  fill: #77736C;
+  font: 500 16px "Fredoka", system-ui, sans-serif;
+}
+#materi .mt-stat-lab .sd-pie-svg { max-width: none; }
+
+@media (max-width: 560px) {
+  #materi .mt-stat-lab .sd-axis-label { font-size: 18px; }
+  #materi .mt-stat-lab .sd-point-label { font-size: 18px; }
+  #materi .mt-stat-lab .sd-marker-label { font-size: 18px; }
+  #materi .mt-stat-lab .sd-axis-title { font-size: 18px; }
+}
