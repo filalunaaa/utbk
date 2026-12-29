@@ -547,3 +547,29 @@
 @media(prefers-reduced-motion:reduce){
   #materi .mt-geometry-lab .mg-tabs button{transition:none}
 }
+
+
+/* Mobile Lab graph labels: compensate for SVG viewBox scaling so axis numbers
+   remain readable on a phone instead of shrinking with the plotted artwork. */
+@media (max-width: 560px) {
+  #materi .mt-algebra-lab .ma-graph .ma-axis-label {
+    font-size: 24px;
+    font-weight: 500;
+  }
+  #materi .mt-algebra-lab .ma-graph .ma-axis-name {
+    font-size: 26px;
+    font-weight: 600;
+  }
+  #materi .mt-lab .mt-lab-numberline .mt-lab-tick-label {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  #materi .mt-geometry-lab .mg-board .ng-plot .ng-tick {
+    font-size: 30px !important;
+    font-weight: 500;
+  }
+  #materi .mt-geometry-lab .mg-board .ng-plot .ng-axis-label,
+  #materi .mt-geometry-lab .mg-board .ng-plot .ng-point-label {
+    font-size: 32px !important;
+  }
+}
