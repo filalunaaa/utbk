@@ -2070,7 +2070,7 @@
         ['transport','Data kualitatif nominal'],
         ['relationship','Data bivariat']
       ];
-      return '<label class="sd-dataset"><span>Dataset</span><select data-sd-dataset aria-label="Pilih kumpulan data">'+labels.map(function(item){
+      return '<label class="sd-dataset"><span>Dataset</span><select class="input" data-sd-dataset aria-label="Pilih kumpulan data">'+labels.map(function(item){
         return '<option value="'+item[0]+'"'+(state.dataset===item[0]?' selected':'')+'>'+item[1]+'</option>';
       }).join('')+'</select></label>';
     }
@@ -2120,7 +2120,7 @@
       var span=Math.max(1,max-min);
       var minSlider=Math.floor(min-span*.5),maxSlider=Math.ceil(max+span*.5);
       var options=d.values.map(function(item,index){return '<option value="'+index+'"'+(state.selectedIndex===index?' selected':'')+'>Pengamatan '+(index+1)+' · '+fmt(item)+'</option>'}).join('');
-      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Letak pusat data</h4></div></div><div class="sd-chart-visual">'+dotSvg(d.values,true)+'</div><div class="sd-legend"><span><i class="sd-legend-mean"></i>Mean</span><span><i class="sd-legend-median"></i>Median</span><span><i class="sd-legend-dot"></i>Data</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-three">'+metric('Mean',fmt(stats.mean),'Rata-rata hitung')+metric('Median',fmt(stats.median),'Nilai tengah')+metric('Modus',modes,'Nilai paling sering muncul')+'</div><section class="sd-editor sd-adjust"><h4>Uji satu nilai</h4><label for="sd-point-index">Pengamatan</label><select id="sd-point-index" data-sd-index>'+options+'</select><label for="sd-point-adjust">Nilai pengamatan</label><input id="sd-point-adjust" type="range" min="'+minSlider+'" max="'+maxSlider+'" step="1" value="'+value+'" data-sd-adjust><output data-sd-adjust-value>'+fmt(value)+' '+escapeHtml(d.unit||'')+'</output></section></div></div>';
+      return '<div class="sd-analysis"><section class="sd-chart-panel"><div class="sd-chart-head"><div><h4>Letak pusat data</h4></div></div><div class="sd-chart-visual">'+dotSvg(d.values,true)+'</div><div class="sd-legend"><span><i class="sd-legend-mean"></i>Mean</span><span><i class="sd-legend-median"></i>Median</span><span><i class="sd-legend-dot"></i>Data</span></div></section><div class="sd-analysis-side"><div class="sd-metrics sd-metrics-three">'+metric('Mean',fmt(stats.mean),'Rata-rata hitung')+metric('Median',fmt(stats.median),'Nilai tengah')+metric('Modus',modes,'Nilai paling sering muncul')+'</div><section class="sd-editor sd-adjust"><h4>Uji satu nilai</h4><label for="sd-point-index">Pengamatan</label><select class="input" id="sd-point-index" data-sd-index>'+options+'</select><label for="sd-point-adjust">Nilai pengamatan</label><input id="sd-point-adjust" type="range" min="'+minSlider+'" max="'+maxSlider+'" step="1" value="'+value+'" data-sd-adjust><output data-sd-adjust-value>'+fmt(value)+' '+escapeHtml(d.unit||'')+'</output></section></div></div>';
     }
     function spreadTab(d){
       var stats=summarize(d.values);
@@ -2604,7 +2604,7 @@
         '<input id="mg-'+key+'" type="range" data-mg-param="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></div>';
     }
     function selector(key,label,options,value){
-      return '<label class="mg-select-control"><span>'+label+'</span><select data-mg-select="'+key+'" aria-label="'+label+'">'+
+      return '<label class="mg-select-control"><span>'+label+'</span><select class="input" data-mg-select="'+key+'" aria-label="'+label+'">'+
         options.map(function(option){return '<option value="'+option[0]+'" '+(option[0]===value?'selected':'')+'>'+option[1]+'</option>'}).join('')+
         '</select></label>';
     }
