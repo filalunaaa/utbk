@@ -306,7 +306,7 @@
     if(a)mt.gp=a.dataset.sp;if(b)mt.gm=b.dataset.sm;
     sinkronKontrolStatistik();
     lukisStat(idx[mt.sel]||idx['s:'+mt.s])});
-  var _rs=null;window.addEventListener('resize',function(){clearTimeout(_rs);_rs=setTimeout(function(){if(!$('materi').hidden){sinkronKontrolStatistik();lukisStat(idx[mt.sel]||idx['s:'+mt.s])}},150)});
+  var _rs=null;window.addEventListener('resize',function(){clearTimeout(_rs);_rs=setTimeout(function(){if(!$('materi').hidden){var isiMateri=document.querySelector('#materi [data-materi-content]');if(isiMateri)tandaiRumusMandiriMateri(isiMateri);sinkronKontrolStatistik();lukisStat(idx[mt.sel]||idx['s:'+mt.s])}},150)});
   // Materi disusun sesuai tingkat taksonomi. Rumpun berisi pengantar dan hubungan antartopik;
   // uraian yang lebih rinci akan ditempatkan pada halaman topik dan subtopik masing-masing.
   var MATERI_PEMBELAJARAN={
@@ -1553,6 +1553,23 @@
 
 `,
   };
+  // Tandai hanya rumus display yang menjadi satu-satunya isi paragraf.
+  // Rumus pendek diratakan ke tengah; rumus yang melampaui lebar wadah tetap
+  // rata kiri agar bagian awalnya tidak terpotong ketika digulir.
+  function tandaiRumusMandiriMateri(target){
+    if(!target)return;
+    target.querySelectorAll('p').forEach(function(paragraph){
+      var nodes=Array.prototype.filter.call(paragraph.childNodes,function(node){
+        return node.nodeType!==3||node.textContent.trim();
+      });
+      if(nodes.length!==1||nodes[0].nodeType!==1||nodes[0].tagName!=='MJX-CONTAINER')return;
+      var math=nodes[0];
+      if(math.getAttribute('display')!=='true')return;
+      math.classList.add('mt-rumus-mandiri');
+      math.classList.toggle('mt-rumus-panjang',math.scrollWidth>math.clientWidth+2);
+    });
+  }
+
   function typesetMateri(target){
     if(!target)return;
     var mathjax=window.MathJax;
@@ -1578,6 +1595,7 @@
       if(!mj||typeof mj.typesetPromise!=='function')return Promise.resolve();
       if(mj.typesetClear)mj.typesetClear([target]);
       return mj.typesetPromise([target]).then(function(){
+        tandaiRumusMandiriMateri(target);
         if(target.dataset.mathjaxPending==='1'){
           delete target.dataset.mathjaxPending;
           return proses();
