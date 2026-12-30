@@ -1,5 +1,5 @@
-/* Perpustakaan — struktur program dan modul pembelajaran
-   Mesin Jelajahi Materi yang sudah ada tetap dipakai sebagai sumber konten. */
+/* Perpustakaan — perjalanan belajar fundamental.
+   Artikel modul tetap disimpan; halaman awal kini memakai alur cerita dan peta konsep. */
 (function () {
   'use strict';
 
@@ -14,16 +14,82 @@
     browseView.hidden = true;
     browseNodes.forEach((node) => browseView.appendChild(node));
 
-    const modules = [
-      { id: 'bilangan', name: 'Mengenal Bilangan' },
-      { id: 'operasi', name: 'Operasi Hitung' },
-      { id: 'pecahan', name: 'Pecahan, Desimal, dan Persen' },
-      { id: 'faktor', name: 'Faktor dan Kelipatan' },
-      { id: 'rasio', name: 'Perbandingan dan Proporsi' },
-      { id: 'pangkat', name: 'Pangkat dan Akar' },
-      { id: 'pengukuran', name: 'Pengukuran' },
-      { id: 'aljabar', name: 'Dasar Aljabar' }
+    const introStorageKey = 'nalarine_library_intro_complete_v1';
+    const storySlides = [
+      {
+        kicker: 'MULAI DARI KEHIDUPAN KITA',
+        title: 'Matematika dimulai dari rasa ingin tahu manusia',
+        body: 'Setiap hari kita membandingkan, memperkirakan, memilih, dan mencari pola. Jauh sebelum rumus ditulis, manusia sudah berhadapan dengan pertanyaan-pertanyaan seperti ini.',
+        visual: 'objects'
+      },
+      {
+        kicker: 'SEBELUM ADA ANGKA',
+        title: 'Manusia sudah perlu memahami kuantitas',
+        body: 'Makanan perlu dibagi. Hasil buruan perlu dibandingkan. Jarak dan pergantian musim perlu dikenali. Kebutuhan itu hadir bahkan sebelum manusia memiliki lambang bilangan seperti yang kita gunakan sekarang.',
+        visual: 'tally'
+      },
+      {
+        kicker: 'KETIKA KEHIDUPAN BERUBAH',
+        title: 'Menetap membuat persoalan semakin beragam',
+        body: 'Pertanian, persediaan, pembangunan, dan perdagangan membawa kebutuhan baru. Manusia perlu mencatat, mengukur, membandingkan, dan mengatur sesuatu dengan lebih teratur.',
+        visual: 'fields'
+      },
+      {
+        kicker: 'DI BERBAGAI PERADABAN',
+        title: 'Matematika tumbuh melalui banyak kebudayaan',
+        body: 'Masyarakat di berbagai belahan dunia mengembangkan cara sendiri untuk menghitung, mengukur, membangun, dan membaca langit. Gagasan-gagasan itu kemudian saling bertemu dan berkembang.',
+        visual: 'tablet'
+      },
+      {
+        kicker: 'MEMAHAMI KETERATURAN',
+        title: 'Manusia mulai mencari pola di balik alam',
+        body: 'Matematika berkembang dari alat untuk menyelesaikan kebutuhan sehari-hari menjadi cara untuk menyelidiki hubungan, bentuk, gerak, perubahan, dan kemungkinan.',
+        visual: 'orbit'
+      },
+      {
+        kicker: 'DARI MASA LALU KE HARI INI',
+        title: 'Gagasan matematika membentuk dunia modern',
+        body: 'Teknologi, komunikasi, transportasi, ilmu pengetahuan, dan pengolahan informasi bertumpu pada gagasan matematika yang dikembangkan lintas generasi.',
+        visual: 'network'
+      },
+      {
+        kicker: 'SEKARANG GILIRAN KITA',
+        title: 'Perjalanan panjang itu bisa kamu mulai dari dasar',
+        body: 'Kita tidak perlu langsung menguasai semuanya. Kita akan membangun intuisi, memahami satu gagasan pada satu waktu, lalu menghubungkannya dengan konsep yang lebih luas.',
+        visual: 'path'
+      }
     ];
+
+    const stages = {
+      prabilangan: {
+        eyebrow: 'FONDASI AWAL',
+        title: 'Sebelum mengenal bilangan',
+        summary: 'Membangun intuisi tentang objek, kelompok, kuantitas, perbandingan, dan pola.',
+        concepts: [
+          { id: 'objek', title: 'Mengenali objek dan sifatnya', detail: 'Mengamati persamaan dan perbedaan.' },
+          { id: 'kelompok', title: 'Mengelompokkan objek', detail: 'Menyusun kelompok berdasarkan aturan.' },
+          { id: 'pasangan', title: 'Memasangkan satu dengan satu', detail: 'Melihat hubungan antaranggota dua kelompok.' },
+          { id: 'kuantitas', title: 'Mengenali banyaknya sesuatu', detail: 'Membangun intuisi tentang kuantitas.' },
+          { id: 'perbandingan', title: 'Membandingkan kuantitas', detail: 'Mengenali lebih banyak, lebih sedikit, dan sama banyak.' },
+          { id: 'pola', title: 'Mengenali pola dan urutan', detail: 'Menemukan keteraturan dan aturan sederhana.' }
+        ]
+      },
+      bilangan: {
+        eyebrow: 'MODUL FUNDAMENTAL',
+        title: 'Bilangan',
+        summary: 'Memahami makna bilangan, cara penulisannya, nilai tempat, garis bilangan, serta hubungan antara kelompok bilangan.',
+        concepts: [
+          { id: 'makna-bilangan', title: 'Makna bilangan', detail: 'Apa yang sebenarnya dinyatakan oleh bilangan?' },
+          { id: 'lambang-bilangan', title: 'Bilangan dan lambangnya', detail: 'Membedakan nilai dengan simbol yang mewakilinya.' },
+          { id: 'sistem-desimal', title: 'Sistem desimal', detail: 'Mengenali digit dan sistem basis sepuluh.' },
+          { id: 'nilai-tempat', title: 'Nilai tempat', detail: 'Memahami nilai digit berdasarkan posisinya.' },
+          { id: 'kedudukan-nol', title: 'Kedudukan nol', detail: 'Memahami nol sebagai kuantitas dan penanda tempat.' },
+          { id: 'garis-bilangan', title: 'Garis bilangan', detail: 'Memahami posisi dan jarak.' },
+          { id: 'membandingkan-bilangan', title: 'Membandingkan bilangan', detail: 'Menentukan hubungan antara dua nilai.' },
+          { id: 'kelompok-bilangan', title: 'Kelompok bilangan', detail: 'Mengenali klasifikasi dan hubungan himpunan bilangan.' }
+        ]
+      }
+    };
 
     const page = document.createElement('div');
     page.className = 'pl-library';
@@ -31,33 +97,118 @@
       '<header class="pl-page-head">',
         '<div>',
           '<h1>Perpustakaan</h1>',
+          '<p>Selalu ada yang menarik untuk dipikirkan.</p>',
         '</div>',
       '</header>',
 
       '<div class="pl-tabs" role="tablist" aria-label="Bagian Perpustakaan">',
-        '<button class="pl-tab" id="pl-tab-terarah" type="button" role="tab" aria-selected="true" aria-controls="pl-view-terarah">Belajar Terarah</button>',
+        '<button class="pl-tab" id="pl-tab-terarah" type="button" role="tab" aria-selected="true" aria-controls="pl-view-terarah">Perjalanan Belajar</button>',
         '<button class="pl-tab" id="pl-tab-jelajahi" type="button" role="tab" aria-selected="false" aria-controls="perpustakaan-jelajahi" tabindex="-1">Jelajahi Materi</button>',
       '</div>',
 
       '<section class="pl-guided" id="pl-view-terarah" role="tabpanel" aria-labelledby="pl-tab-terarah">',
         '<div id="pl-program-view">',
-          '<header class="pl-stage-intro">',
-            '<div>',
-              '<h2>Fondasi Matematika</h2>',
+          '<section class="pl-journey-home" id="pl-journey-intro">',
+            '<div class="pl-journey-copy">',
+              '<p class="pl-kicker">SEBUAH PERJALANAN PANJANG</p>',
+              '<h2>Matematika tidak dimulai dari rumus</h2>',
+              '<p>Ia dimulai dari rasa ingin tahu manusia: tentang jumlah, jarak, waktu, bentuk, dan dunia yang terus berubah.</p>',
+              '<p class="pl-journey-lead">Mari melihat bagaimana kebutuhan sederhana membawa manusia menemukan gagasan yang mengubah peradaban.</p>',
+              '<button class="pl-primary-action" type="button" data-pl-start-story>',
+                'Mulai perjalanan',
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+              '</button>',
             '</div>',
-          '</header>',
+            '<div class="pl-journey-art" aria-label="Gambaran perjalanan gagasan matematika dari masa ke masa">',
+              '<svg viewBox="0 0 660 360" role="img" aria-labelledby="pl-journey-art-title">',
+                '<title id="pl-journey-art-title">Jejak gagasan manusia dari penanda sederhana hingga pola dan teknologi</title>',
+                '<path class="pl-art-route" d="M54 185 C130 185 132 108 222 108 S318 250 398 250 S500 128 606 128"/>',
+                '<g class="pl-art-node pl-art-node-one"><circle cx="76" cy="185" r="35"/><path d="M60 194l13-27M72 197l13-30M84 194l11-22"/></g>',
+                '<g class="pl-art-node pl-art-node-two"><circle cx="222" cy="108" r="43"/><path d="M196 89h52M196 101h52M196 113h52M196 125h35"/></g>',
+                '<g class="pl-art-node pl-art-node-three"><circle cx="398" cy="250" r="43"/><path d="M371 232h54M371 244h54M371 256h54M371 268h54M385 221v58M412 221v58"/></g>',
+                '<g class="pl-art-node pl-art-node-four"><circle cx="606" cy="128" r="35"/><path d="M586 141l13-17 11 8 18-25"/></g>',
+                '<g class="pl-art-label"><text x="76" y="246" text-anchor="middle">Tanda</text><text x="222" y="174" text-anchor="middle">Catatan</text><text x="398" y="316" text-anchor="middle">Pola</text><text x="606" y="187" text-anchor="middle">Teknologi</text></g>',
+              '</svg>',
+              '<div class="pl-art-caption">Dari mengamati hal sederhana hingga memahami dunia yang kompleks</div>',
+            '</div>',
+          '</section>',
 
-          '<div class="pl-layout">',
-            '<section aria-labelledby="pl-module-heading">',
-              '<div class="pl-section-title">',
-                '<h3 id="pl-module-heading">Daftar modul</h3>',
+          '<section class="pl-story-reader" id="pl-story-reader" hidden aria-label="Cerita perjalanan matematika">',
+            '<div class="pl-story-top">',
+              '<button class="pl-text-action" type="button" data-pl-story-back>← Kembali ke pembuka</button>',
+              '<span class="pl-story-count" id="pl-story-count">01 / 07</span>',
+            '</div>',
+            '<div class="pl-story-progress" id="pl-story-progress" aria-label="Kemajuan cerita"></div>',
+            '<article class="pl-story-slide" id="pl-story-slide" aria-live="polite"></article>',
+            '<div class="pl-story-controls">',
+              '<button class="pl-secondary-action" type="button" id="pl-story-prev">Sebelumnya</button>',
+              '<button class="pl-primary-action" type="button" id="pl-story-next">Lanjutkan',
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+              '</button>',
+            '</div>',
+          '</section>',
+
+          '<section class="pl-journey-map" id="pl-journey-map" hidden>',
+            '<header class="pl-map-heading">',
+              '<p class="pl-kicker">PETA PERJALANANMU</p>',
+              '<h2>Memahami matematika, selangkah demi selangkah</h2>',
+              '<p>Mulai dari cara berpikir paling dasar, lalu bangun pemahaman yang saling terhubung.</p>',
+            '</header>',
+            '<section class="pl-understanding-progress" aria-labelledby="pl-understanding-title">',
+              '<div class="pl-progress-heading">',
+                '<div><h3 id="pl-understanding-title">Pemahaman konsep</h3><p>Dihitung dari konsep yang dipahami, bukan dari jumlah soal yang dikerjakan.</p></div>',
+                '<strong>0%</strong>',
               '</div>',
-              '<ol class="pl-module-list" id="pl-module-list"></ol>',
+              '<div class="pl-progress-track" role="progressbar" aria-label="Progress pemahaman konsep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>',
+              '<p class="pl-progress-note">Belum ada konsep yang ditandai dipahami</p>',
             '</section>',
+            '<div class="pl-map-section-head"><h3>Urutan perjalanan</h3><button class="pl-text-action" type="button" data-pl-repeat-story>Ulangi pembukaan</button></div>',
+            '<div class="pl-path-list">',
+              '<article class="pl-path-item pl-path-complete">',
+                '<span class="pl-path-index">01</span>',
+                '<div class="pl-path-copy"><h3>Pembukaan dan sejarah matematika</h3><p>Mengenal alasan manusia mengembangkan matematika dari masa ke masa</p><span class="pl-path-status">Cerita selesai</span></div>',
+                '<span class="pl-path-check" aria-hidden="true">✓</span>',
+              '</article>',
+              '<article class="pl-path-item pl-path-current">',
+                '<span class="pl-path-index">02</span>',
+                '<div class="pl-path-copy"><h3>Pra-Bilangan</h3><p>Membangun intuisi tentang objek, kelompok, kuantitas, dan pola sebelum mengenal bilangan secara formal</p><span class="pl-path-status">Tahap berikutnya</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="prabilangan" aria-label="Buka tahap Pra-Bilangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
+              '</article>',
+              '<article class="pl-path-item">',
+                '<span class="pl-path-index">03</span>',
+                '<div class="pl-path-copy"><h3>Bilangan</h3><p>Memahami makna bilangan, lambang, nilai tempat, garis bilangan, dan kelompok bilangan</p><span class="pl-path-status">Setelah Pra-Bilangan</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="bilangan" aria-label="Lihat rancangan modul Bilangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
+              '</article>',
+              '<article class="pl-path-item pl-path-upcoming">',
+                '<span class="pl-path-index">04</span>',
+                '<div class="pl-path-copy"><h3>Operasi Hitung dan konsep berikutnya</h3><p>Perjalanan berlanjut menuju hubungan dan operasi antarbilangan</p><span class="pl-path-status">Akan dipelajari berikutnya</span></div>',
+              '</article>',
+            '</div>',
+          '</section>',
 
+          '<section class="pl-stage-view" id="pl-stage-view" hidden>',
+            '<div class="pl-stage-top"><button class="pl-text-action" type="button" data-pl-map-back>← Kembali ke peta perjalanan</button><span class="pl-stage-position" id="pl-stage-position"></span></div>',
+            '<header class="pl-stage-heading"><p class="pl-kicker" id="pl-stage-eyebrow"></p><h2 id="pl-stage-title"></h2><p id="pl-stage-summary"></p></header>',
+            '<div class="pl-concept-list" id="pl-concept-list"></div>',
+            '<div class="pl-deep-reading-gate" id="pl-deep-reading-gate" hidden>',
+              '<div><h3>Pembahasan lengkap</h3><p>Uraian mendalam akan tersedia setelah rangkaian konsep dan pemeriksaan pemahaman diselesaikan.</p></div>',
+              '<button type="button" class="pl-secondary-action" disabled aria-disabled="true">Belum terbuka</button>',
+            '</div>',
+          '</section>',
 
-          '</div>',
-
+          '<section class="pl-concept-view" id="pl-concept-view" hidden>',
+            '<div class="pl-stage-top"><button class="pl-text-action" type="button" data-pl-stage-back>← Kembali ke daftar konsep</button><span class="pl-stage-position" id="pl-concept-position"></span></div>',
+            '<header class="pl-concept-heading"><p class="pl-kicker">RANCANGAN PEMBELAJARAN</p><h2 id="pl-concept-title"></h2></header>',
+            '<div class="pl-concept-layout">',
+              '<section class="pl-concept-visual"><div id="pl-concept-visual-art"></div><h3>Visualisasi dan animasi</h3><p>Area untuk memperlihatkan konsep secara bertahap</p></section>',
+              '<div class="pl-concept-support">',
+                '<section class="pl-concept-explanation"><h3>Penjelasan konsep</h3><div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div></section>',
+                '<section class="pl-concept-experiment"><h3>Eksplorasi interaktif</h3><div class="pl-content-placeholder pl-content-placeholder-short" aria-label="Area interaksi konsep"></div></section>',
+                '<section class="pl-concept-check"><h3>Pemeriksaan pemahaman</h3><div class="pl-content-placeholder pl-content-placeholder-short" aria-label="Area pemeriksaan pemahaman"></div></section>',
+              '</div>',
+            '</div>',
+            '<div class="pl-concept-controls"><button type="button" class="pl-secondary-action" data-pl-concept-prev>Sebelumnya</button><button type="button" class="pl-primary-action" data-pl-concept-next>Konsep berikutnya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>',
+          '</section>',
         '</div>',
 
         '<section class="pl-module-detail" id="pl-module-detail" hidden aria-live="polite">',
@@ -65,15 +216,13 @@
             '<div>',
               '<button class="pl-back" type="button" data-pl-back>',
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-                'Kembali ke daftar modul',
+                'Kembali ke perjalanan belajar',
               '</button>',
               '<h2 id="pl-module-title">Nama modul</h2>',
               '<p id="pl-module-summary"></p>',
             '</div>',
           '</div>',
-
           '<div class="pl-module-overview" id="pl-module-overview"></div>',
-
           '<div class="pl-article-shell" id="pl-module-article-shell" hidden>',
             '<nav class="pl-article-toc" aria-label="Daftar isi modul">',
               '<strong>Daftar isi</strong>',
@@ -81,7 +230,6 @@
             '</nav>',
             '<article class="pl-article" id="pl-module-article" lang="id"></article>',
           '</div>',
-
         '</section>',
       '</section>'
     ].join('');
@@ -90,24 +238,15 @@
     root.appendChild(browseView);
     root.dataset.perpustakaanReady = 'true';
 
-    const list = page.querySelector('#pl-module-list');
-    list.innerHTML = modules.map((module, index) => {
-      const number = String(index + 1).padStart(2, '0');
-      return [
-        '<li>',
-          '<button class="pl-module-row" type="button" data-pl-module="', module.id, '" aria-label="Buka Modul ', number, ': ', module.name, '">',
-            '<span class="pl-module-number">', number, '</span>',
-            '<span class="pl-module-name">', module.name, '</span>',
-            '<svg class="pl-module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
-          '</button>',
-        '</li>'
-      ].join('');
-    }).join('');
-
     const tabs = [
       { button: page.querySelector('#pl-tab-terarah'), view: page.querySelector('#pl-view-terarah'), name: 'terarah' },
       { button: page.querySelector('#pl-tab-jelajahi'), view: browseView, name: 'jelajahi' }
     ];
+
+    let currentScreen = 'intro';
+    let currentSlide = 0;
+    let activeStage = 'prabilangan';
+    let activeConcept = 0;
 
     function setView(name) {
       tabs.forEach((tab) => {
@@ -119,9 +258,112 @@
       page.dataset.activeView = name;
     }
 
-    function showProgram() {
+    function showScreen(name) {
+      const screens = {
+        intro: page.querySelector('#pl-journey-intro'),
+        story: page.querySelector('#pl-story-reader'),
+        map: page.querySelector('#pl-journey-map'),
+        stage: page.querySelector('#pl-stage-view'),
+        concept: page.querySelector('#pl-concept-view')
+      };
+      Object.keys(screens).forEach((key) => { screens[key].hidden = key !== name; });
       page.querySelector('#pl-module-detail').hidden = true;
       page.querySelector('#pl-program-view').hidden = false;
+      currentScreen = name;
+      page.dataset.screen = name;
+      page.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    function hasCompletedIntro() {
+      try { return window.localStorage.getItem(introStorageKey) === '1'; }
+      catch (error) { return false; }
+    }
+
+    function completeIntro() {
+      try { window.localStorage.setItem(introStorageKey, '1'); } catch (error) {}
+      showScreen('map');
+    }
+
+    function svgForScene(type) {
+      const art = {
+        objects: '<g fill=\"#3B556E\"><circle cx=\"95\" cy=\"92\" r=\"15\"/><circle cx=\"143\" cy=\"92\" r=\"15\"/><circle cx=\"191\" cy=\"92\" r=\"15\"/><circle cx=\"239\" cy=\"92\" r=\"15\"/></g><g fill=\"#A66D36\"><rect x=\"340\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/><rect x=\"388\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/><rect x=\"436\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/><rect x=\"484\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/></g><path d=\"M95 150H516\" stroke=\"#A8A49C\" stroke-width=\"2\" stroke-dasharray=\"5 8\"/><text x=\"167\" y=\"188\" text-anchor=\"middle\">Satu kumpulan</text><text x=\"428\" y=\"188\" text-anchor=\"middle\">Kumpulan lain</text>',
+        tally: '<path d=\"M118 66l-28 92M153 66l-28 92M188 66l-28 92M223 66l-28 92M245 66l-28 92\" stroke=\"#3B556E\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M360 74h155v105H360z\" fill=\"#E7E3DC\" stroke=\"#BDB8AE\" stroke-width=\"2\"/><path d=\"M386 102h103M386 126h103M386 150h72\" stroke=\"#8A857C\" stroke-width=\"4\" stroke-linecap=\"round\"/>',
+        fields: '<path d=\"M80 172L206 70l126 102M206 70v102M143 121h126M332 172l126-102 126 102M458 70v102M395 121h126\" fill=\"none\" stroke=\"#7D8B68\" stroke-width=\"4\"/><path d=\"M80 194h504\" stroke=\"#A8A49C\" stroke-width=\"2\"/><path d=\"M111 182v-22M143 182v-22M175 182v-22M207 182v-22M239 182v-22M271 182v-22M303 182v-22\" stroke=\"#A66D36\" stroke-width=\"4\"/>',
+        tablet: '<rect x=\"180\" y=\"40\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#D9C5A6\" stroke=\"#9A8060\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#806747\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M220 88h180M220 119h225M220 150h155M220 181h205\"/></g><g fill=\"#806747\"><circle cx=\"418\" cy=\"88\" r=\"6\"/><circle cx=\"456\" cy=\"119\" r=\"6\"/><circle cx=\"392\" cy=\"150\" r=\"6\"/><circle cx=\"432\" cy=\"181\" r=\"6\"/></g>',
+        orbit: '<circle cx=\"330\" cy=\"128\" r=\"84\" fill=\"none\" stroke=\"#A8A49C\" stroke-width=\"2\"/><ellipse cx=\"330\" cy=\"128\" rx=\"145\" ry=\"48\" fill=\"none\" stroke=\"#3B556E\" stroke-width=\"3\" transform=\"rotate(-24 330 128)\"/><ellipse cx=\"330\" cy=\"128\" rx=\"145\" ry=\"48\" fill=\"none\" stroke=\"#A66D36\" stroke-width=\"3\" transform=\"rotate(35 330 128)\"/><circle cx=\"330\" cy=\"128\" r=\"18\" fill=\"#3B556E\"/><circle cx=\"450\" cy=\"80\" r=\"9\" fill=\"#A66D36\"/><circle cx=\"216\" cy=\"68\" r=\"7\" fill=\"#7D8B68\"/>',
+        network: '<path d=\"M115 195L220 72l112 98 112-92 102 116M115 195l217-25 224 24M220 72l224 6M332 170l-112-98\" fill=\"none\" stroke=\"#9D9A92\" stroke-width=\"2.5\"/><g fill=\"#3B556E\"><circle cx=\"115\" cy=\"195\" r=\"12\"/><circle cx=\"220\" cy=\"72\" r=\"12\"/><circle cx=\"332\" cy=\"170\" r=\"12\"/><circle cx=\"444\" cy=\"78\" r=\"12\"/><circle cx=\"546\" cy=\"193\" r=\"12\"/></g><path d=\"M115 235H546\" stroke=\"#A8A49C\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/>',
+        path: '<path d=\"M78 162C152 162 150 78 246 78S348 202 424 202 497 105 586 105\" fill=\"none\" stroke=\"#3B556E\" stroke-width=\"4\" stroke-linecap=\"round\"/><g fill=\"#F9F8F6\" stroke=\"#3B556E\" stroke-width=\"4\"><circle cx=\"78\" cy=\"162\" r=\"12\"/><circle cx=\"246\" cy=\"78\" r=\"12\"/><circle cx=\"424\" cy=\"202\" r=\"12\"/><circle cx=\"586\" cy=\"105\" r=\"12\"/></g>'
+      };
+      return '<svg viewBox=\"0 0 660 280\" role=\"img\" aria-label=\"Ilustrasi konsep ' + type + '\"><g font-family=\"Fredoka, sans-serif\" font-size=\"16\" fill=\"#6E6D68\">' + (art[type] || art.path) + '</g></svg>';
+    }
+
+    function renderStorySlide(index) {
+      currentSlide = Math.max(0, Math.min(storySlides.length - 1, index));
+      const slide = storySlides[currentSlide];
+      const progress = page.querySelector('#pl-story-progress');
+      progress.innerHTML = storySlides.map((item, i) => '<span class=\"' + (i <= currentSlide ? 'is-filled' : '') + '\"></span>').join('');
+      page.querySelector('#pl-story-count').textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(storySlides.length).padStart(2, '0');
+      page.querySelector('#pl-story-slide').innerHTML = [
+        '<div class=\"pl-story-copy\">',
+          '<p class=\"pl-kicker\">', slide.kicker, '</p>',
+          '<h2>', slide.title, '</h2>',
+          '<p>', slide.body, '</p>',
+        '</div>',
+        '<div class=\"pl-story-art\">', svgForScene(slide.visual), '</div>'
+      ].join('');
+      page.querySelector('#pl-story-prev').disabled = currentSlide === 0;
+      page.querySelector('#pl-story-next').innerHTML = currentSlide === storySlides.length - 1
+        ? 'Lihat peta perjalanan <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>'
+        : 'Lanjutkan <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>';
+      const slideNode = page.querySelector('#pl-story-slide');
+      slideNode.classList.remove('pl-motion-in');
+      void slideNode.offsetWidth;
+      slideNode.classList.add('pl-motion-in');
+    }
+
+    function beginStory() {
+      renderStorySlide(0);
+      showScreen('story');
+    }
+
+    function renderStage(stageId) {
+      const stage = stages[stageId];
+      if (!stage) return;
+      activeStage = stageId;
+      activeConcept = 0;
+      page.querySelector('#pl-stage-eyebrow').textContent = stage.eyebrow;
+      page.querySelector('#pl-stage-title').textContent = stage.title;
+      page.querySelector('#pl-stage-summary').textContent = stage.summary;
+      page.querySelector('#pl-stage-position').textContent = String(stage.concepts.length) + ' konsep';
+      page.querySelector('#pl-concept-list').innerHTML = stage.concepts.map((concept, index) => [
+        '<button class=\"pl-concept-row\" type=\"button\" data-pl-concept=\"', index, '\">',
+          '<span class=\"pl-concept-number\">', String(index + 1).padStart(2, '0'), '</span>',
+          '<span class=\"pl-concept-row-copy\"><strong>', concept.title, '</strong><span>', concept.detail, '</span></span>',
+          '<span class=\"pl-concept-row-status\">Belum dimulai</span>',
+          '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg>',
+        '</button>'
+      ].join('')).join('');
+      page.querySelector('#pl-deep-reading-gate').hidden = stageId !== 'bilangan';
+      showScreen('stage');
+    }
+
+    function renderConcept(index) {
+      const stage = stages[activeStage];
+      if (!stage) return;
+      activeConcept = Math.max(0, Math.min(stage.concepts.length - 1, index));
+      const concept = stage.concepts[activeConcept];
+      page.querySelector('#pl-concept-position').textContent = String(activeConcept + 1).padStart(2, '0') + ' / ' + String(stage.concepts.length).padStart(2, '0');
+      page.querySelector('#pl-concept-title').textContent = concept.title;
+      page.querySelector('#pl-concept-visual-art').innerHTML = svgForScene(activeStage === 'prabilangan' ? ['objects', 'fields', 'tally', 'objects', 'tally', 'path'][activeConcept] : ['objects', 'tablet', 'network', 'fields', 'tally', 'path', 'orbit', 'network'][activeConcept]);
+      page.querySelector('[data-pl-concept-prev]').disabled = activeConcept === 0;
+      page.querySelector('[data-pl-concept-next]').textContent = activeConcept === stage.concepts.length - 1 ? 'Kembali ke daftar konsep' : 'Konsep berikutnya';
+      showScreen('concept');
+    }
+
+    function showProgram() {
+      page.querySelector('#pl-module-detail').hidden = true;
+      if (hasCompletedIntro()) showScreen('map');
+      else showScreen('intro');
     }
 
     function mountNumberLine(article) {
@@ -194,6 +436,16 @@
     }
 
     function openModule(id) {
+      const modules = [
+        { id: 'bilangan', name: 'Mengenal Bilangan' },
+        { id: 'operasi', name: 'Operasi Hitung' },
+        { id: 'pecahan', name: 'Pecahan, Desimal, dan Persen' },
+        { id: 'faktor', name: 'Faktor dan Kelipatan' },
+        { id: 'rasio', name: 'Perbandingan dan Proporsi' },
+        { id: 'pangkat', name: 'Pangkat dan Akar' },
+        { id: 'pengukuran', name: 'Pengukuran' },
+        { id: 'aljabar', name: 'Dasar Aljabar' }
+      ];
       const index = modules.findIndex((item) => item.id === id);
       if (index < 0) return;
       const module = modules[index];
@@ -222,14 +474,12 @@
         overview.hidden = true;
         articleShell.hidden = true;
       }
-
       page.querySelector('#pl-program-view').hidden = true;
       page.querySelector('#pl-module-detail').hidden = false;
       page.querySelector('#pl-module-detail').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
     tabs.forEach((tab) => tab.button.addEventListener('click', () => setView(tab.name)));
-
     page.querySelector('.pl-tabs').addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
@@ -239,22 +489,51 @@
       setView(tabs[next].name);
     });
 
-    list.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-pl-module]');
-      if (button) openModule(button.dataset.plModule);
+    page.addEventListener('click', (event) => {
+      const target = event.target.closest('button');
+      if (!target) return;
+      if (target.matches('[data-pl-start-story]')) beginStory();
+      else if (target.matches('[data-pl-story-back]')) showScreen('intro');
+      else if (target.matches('#pl-story-prev')) {
+        if (currentSlide > 0) renderStorySlide(currentSlide - 1);
+        else showScreen('intro');
+      } else if (target.matches('#pl-story-next')) {
+        if (currentSlide < storySlides.length - 1) renderStorySlide(currentSlide + 1);
+        else completeIntro();
+      } else if (target.matches('[data-pl-repeat-story]')) showScreen('intro');
+      else if (target.matches('[data-pl-open-stage]')) renderStage(target.dataset.plOpenStage);
+      else if (target.matches('[data-pl-map-back]')) showScreen('map');
+      else if (target.matches('[data-pl-concept]')) renderConcept(Number(target.dataset.plConcept));
+      else if (target.matches('[data-pl-stage-back]')) renderStage(activeStage);
+      else if (target.matches('[data-pl-concept-prev]')) renderConcept(activeConcept - 1);
+      else if (target.matches('[data-pl-concept-next]')) {
+        if (activeConcept < stages[activeStage].concepts.length - 1) renderConcept(activeConcept + 1);
+        else renderStage(activeStage);
+      } else if (target.matches('[data-pl-back]')) showProgram();
+      else if (target.matches('[data-pl-module]') && !target.disabled) openModule(target.dataset.plModule);
     });
 
-    page.addEventListener('click', (event) => {
-      if (event.target.closest('[data-pl-back]')) showProgram();
+    page.addEventListener('keydown', (event) => {
+      if (currentScreen !== 'story' || page.querySelector('#pl-story-reader').hidden) return;
+      if (event.key === 'ArrowRight' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        page.querySelector('#pl-story-next').click();
+      } else if (event.key === 'ArrowLeft' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        page.querySelector('#pl-story-prev').click();
+      }
     });
 
     window.Perpustakaan = {
       showBrowse: function () { setView('jelajahi'); },
       showGuided: function () { setView('terarah'); },
-      showProgram: showProgram
+      showProgram: showProgram,
+      showMap: function () { setView('terarah'); showScreen('map'); },
+      openModule: openModule
     };
 
     setView('terarah');
+    showScreen(hasCompletedIntro() ? 'map' : 'intro');
   }
 
   if (document.readyState === 'loading') {

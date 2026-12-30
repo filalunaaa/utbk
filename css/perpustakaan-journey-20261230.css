@@ -1,0 +1,630 @@
+/* Perpustakaan — narasi bertahap, peta konsep, dan template pembelajaran. */
+#materi .pl-library {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+#materi .pl-page-head {
+  align-items: flex-start;
+  margin: 0;
+  padding: 0 0 16px;
+  border: 0;
+}
+#materi .pl-page-head h1 {
+  color: var(--materi-ink, #141413);
+  font: 600 clamp(29px, 3vw, 36px)/1.16 "Fredoka", system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+#materi .pl-page-head p {
+  margin: 7px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 16px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-tabs {
+  gap: 4px;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+}
+#materi .pl-tab {
+  min-height: 46px;
+  padding: 10px 17px;
+  font-size: 16px;
+}
+#materi .pl-journey-home {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+#materi .pl-journey-copy { min-width: 0; }
+#materi .pl-kicker {
+  margin: 0 0 14px;
+  color: var(--materi-muted, #6E6D68);
+  font: 500 13px/1.4 "Fredoka", system-ui, sans-serif;
+  letter-spacing: .02em;
+}
+#materi .pl-journey-copy h2,
+#materi .pl-map-heading h2,
+#materi .pl-stage-heading h2,
+#materi .pl-concept-heading h2 {
+  margin: 0;
+  color: var(--materi-ink, #141413);
+  font: 500 clamp(32px, 3.2vw, 46px)/1.13 "Fredoka", system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+#materi .pl-journey-copy > p:not(.pl-kicker) {
+  max-width: 540px;
+  margin: 17px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 17px/1.7 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-journey-copy .pl-journey-lead {
+  color: var(--materi-ink, #141413);
+}
+#materi .pl-primary-action,
+#materi .pl-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: 500 16px/1.3 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+#materi .pl-primary-action {
+  margin-top: 24px;
+  background: #171717;
+  color: #FFFFFF;
+}
+#materi .pl-primary-action:hover { background: #353535; }
+#materi .pl-secondary-action {
+  border-color: var(--materi-line, #EAE7E1);
+  background: #FFFFFF;
+  color: var(--materi-ink, #141413);
+}
+#materi .pl-secondary-action:hover:not(:disabled) { background: var(--materi-stone, #F2F0EC); }
+#materi .pl-primary-action svg,
+#materi .pl-secondary-action svg,
+#materi .pl-path-open svg,
+#materi .pl-concept-row > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+#materi .pl-primary-action:active,
+#materi .pl-secondary-action:active { transform: translateY(1px); }
+#materi .pl-secondary-action:disabled {
+  color: #92908A;
+  background: #F2F0EC;
+  cursor: not-allowed;
+}
+#materi .pl-primary-action:focus-visible,
+#materi .pl-secondary-action:focus-visible,
+#materi .pl-text-action:focus-visible,
+#materi .pl-path-open:focus-visible,
+#materi .pl-concept-row:focus-visible {
+  outline: 2px solid var(--materi-ink, #141413);
+  outline-offset: 3px;
+}
+#materi .pl-journey-art {
+  display: flex;
+  min-width: 0;
+  min-height: 310px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 16px 16px;
+  border-radius: 12px;
+  background: var(--materi-canvas, #F9F8F6);
+}
+#materi .pl-journey-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#materi .pl-art-route {
+  fill: none;
+  stroke: #B9B4AA;
+  stroke-width: 3;
+  stroke-dasharray: 7 8;
+}
+#materi .pl-art-node circle {
+  fill: #FFFFFF;
+  stroke: #D8D3C9;
+  stroke-width: 2;
+}
+#materi .pl-art-node path {
+  fill: none;
+  stroke: #3B556E;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+#materi .pl-art-node-two path { stroke: #A66D36; }
+#materi .pl-art-node-three path { stroke: #7D8B68; }
+#materi .pl-art-node-four path { stroke: #3B556E; stroke-width: 5; }
+#materi .pl-art-label {
+  fill: var(--materi-muted, #6E6D68);
+  font: 500 15px "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-art-caption {
+  margin-top: 5px;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 14px/1.5 "Fredoka", system-ui, sans-serif;
+  text-align: center;
+}
+#materi .pl-story-reader,
+#materi .pl-journey-map,
+#materi .pl-stage-view,
+#materi .pl-concept-view {
+  min-width: 0;
+}
+#materi .pl-story-top,
+#materi .pl-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+#materi .pl-text-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--materi-muted, #6E6D68);
+  font: 500 15px/1.4 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#materi .pl-text-action:hover { color: var(--materi-ink, #141413); }
+#materi .pl-story-count,
+#materi .pl-stage-position {
+  color: var(--materi-muted, #6E6D68);
+  font: 500 14px/1.4 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#materi .pl-story-progress {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 18px;
+}
+#materi .pl-story-progress span {
+  height: 5px;
+  border-radius: 5px;
+  background: #E7E4DE;
+}
+#materi .pl-story-progress span.is-filled { background: #222222; }
+#materi .pl-story-slide {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 48px);
+  min-height: 390px;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+#materi .pl-story-copy { min-width: 0; }
+#materi .pl-story-copy h2 {
+  margin: 0;
+  color: var(--materi-ink, #141413);
+  font: 500 clamp(29px, 3vw, 40px)/1.16 "Fredoka", system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+#materi .pl-story-copy > p:not(.pl-kicker) {
+  margin: 16px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 17px/1.75 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-story-art {
+  display: flex;
+  min-width: 0;
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--materi-canvas, #F9F8F6);
+}
+#materi .pl-story-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#materi .pl-story-art svg text { font: 500 16px "Fredoka", system-ui, sans-serif; }
+#materi .pl-story-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+#materi .pl-story-controls .pl-primary-action { margin-top: 0; }
+#materi .pl-motion-in { animation: pl-story-enter 260ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes pl-story-enter {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+#materi .pl-map-heading {
+  max-width: 760px;
+  margin: 4px 0 24px;
+}
+#materi .pl-map-heading h2 { max-width: 700px; }
+#materi .pl-map-heading > p:last-child {
+  max-width: 660px;
+  margin: 13px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 17px/1.65 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-understanding-progress {
+  margin-bottom: 30px;
+  padding: 22px 24px;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+#materi .pl-progress-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+#materi .pl-progress-heading h3,
+#materi .pl-map-section-head h3 {
+  margin: 0;
+  color: var(--materi-ink, #141413);
+  font: 500 21px/1.3 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-progress-heading p {
+  margin: 5px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 15px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-progress-heading > strong {
+  color: var(--materi-ink, #141413);
+  font: 500 27px/1.2 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#materi .pl-progress-track {
+  height: 9px;
+  overflow: hidden;
+  margin-top: 17px;
+  border-radius: 9px;
+  background: #EAE7E1;
+}
+#materi .pl-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #222222;
+}
+#materi .pl-progress-note {
+  margin: 9px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 14px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-map-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+#materi .pl-path-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+#materi .pl-path-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+}
+#materi .pl-path-index {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 50%;
+  color: var(--materi-muted, #6E6D68);
+  font: 500 15px/1 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#materi .pl-path-complete .pl-path-index {
+  border-color: #222222;
+  background: #222222;
+  color: #FFFFFF;
+}
+#materi .pl-path-current .pl-path-index {
+  border: 2px solid #222222;
+  color: var(--materi-ink, #141413);
+}
+#materi .pl-path-copy { min-width: 0; }
+#materi .pl-path-copy h3 {
+  margin: 0;
+  color: var(--materi-ink, #141413);
+  font: 500 19px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-path-copy p {
+  max-width: 720px;
+  margin: 5px 0 7px;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 15px/1.55 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-path-status {
+  color: var(--materi-muted, #6E6D68);
+  font: 500 14px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-path-check {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border-radius: 50%;
+  background: #222222;
+  font: 500 18px/1 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-path-open {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: var(--materi-ink, #141413);
+  cursor: pointer;
+}
+#materi .pl-path-open:hover { background: var(--materi-stone, #F2F0EC); }
+#materi .pl-path-upcoming { opacity: .68; }
+#materi .pl-stage-heading {
+  max-width: 760px;
+  margin: 8px 0 26px;
+}
+#materi .pl-stage-heading h2,
+#materi .pl-concept-heading h2 { font-size: clamp(30px, 3vw, 40px); }
+#materi .pl-stage-heading > p:last-child {
+  margin: 12px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 17px/1.65 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--materi-line, #EAE7E1);
+}
+#materi .pl-concept-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+  background: transparent;
+  color: var(--materi-ink, #141413);
+  text-align: left;
+  cursor: pointer;
+}
+#materi .pl-concept-row:hover { background: rgba(20,20,19,.025); }
+#materi .pl-concept-number {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--materi-stone, #F2F0EC);
+  color: var(--materi-muted, #6E6D68);
+  font: 500 14px/1 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#materi .pl-concept-row-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+#materi .pl-concept-row-copy strong {
+  color: var(--materi-ink, #141413);
+  font: 500 17px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-row-copy span {
+  color: var(--materi-muted, #6E6D68);
+  font: 400 14px/1.45 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-row-status {
+  color: var(--materi-muted, #6E6D68);
+  font: 400 14px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-row > svg { color: var(--materi-muted, #6E6D68); }
+#materi .pl-deep-reading-gate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 26px;
+  padding: 20px;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+#materi .pl-deep-reading-gate h3 {
+  margin: 0;
+  color: var(--materi-ink, #141413);
+  font: 500 18px/1.35 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-deep-reading-gate p {
+  margin: 5px 0 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 14px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-deep-reading-gate .pl-secondary-action { margin: 0; }
+#materi .pl-concept-heading { margin: 8px 0 22px; }
+#materi .pl-concept-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  align-items: start;
+  gap: 20px;
+}
+#materi .pl-concept-visual,
+#materi .pl-concept-explanation,
+#materi .pl-concept-experiment,
+#materi .pl-concept-check {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+#materi .pl-concept-visual {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--materi-canvas, #F9F8F6);
+}
+#materi .pl-concept-visual > div { width: 100%; }
+#materi .pl-concept-visual svg { display: block; width: 100%; height: auto; }
+#materi .pl-concept-visual h3,
+#materi .pl-concept-explanation h3,
+#materi .pl-concept-experiment h3,
+#materi .pl-concept-check h3 {
+  margin: 12px 0 5px;
+  color: var(--materi-ink, #141413);
+  font: 500 18px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-visual p {
+  margin: 0;
+  color: var(--materi-muted, #6E6D68);
+  font: 400 15px/1.5 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-support {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#materi .pl-concept-explanation h3,
+#materi .pl-concept-experiment h3,
+#materi .pl-concept-check h3 { margin-top: 0; }
+#materi .pl-content-placeholder {
+  min-height: 116px;
+  border-radius: 8px;
+  background: var(--materi-canvas, #F9F8F6);
+}
+#materi .pl-content-placeholder-short { min-height: 68px; }
+#materi .pl-concept-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+#materi .pl-concept-controls .pl-primary-action,
+#materi .pl-concept-controls .pl-secondary-action { margin-top: 0; }
+#materi .pl-story-reader[hidden],
+#materi .pl-journey-map[hidden],
+#materi .pl-stage-view[hidden],
+#materi .pl-concept-view[hidden],
+#materi .pl-journey-home[hidden],
+#materi .pl-deep-reading-gate[hidden] { display: none !important; }
+
+@media (max-width: 820px) {
+  #materi .pl-journey-home,
+  #materi .pl-story-slide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #materi .pl-journey-home { gap: 24px; }
+  #materi .pl-journey-art { min-height: 250px; }
+  #materi .pl-story-slide { gap: 18px; }
+  #materi .pl-story-art { min-height: 235px; }
+  #materi .pl-concept-layout { grid-template-columns: minmax(0, 1fr); }
+  #materi .pl-concept-visual { min-height: 280px; }
+}
+@media (max-width: 620px) {
+  #materi .pl-library { gap: 14px; }
+  #materi .pl-page-head { padding-bottom: 10px; }
+  #materi .pl-page-head h1 { font-size: 30px; }
+  #materi .pl-page-head p { font-size: 15px; }
+  #materi .pl-tabs { min-height: 44px; }
+  #materi .pl-tab { flex: 1 1 0; min-height: 44px; padding: 9px 7px; font-size: 15px; }
+  #materi .pl-journey-home { padding: 20px; gap: 18px; border-radius: 12px; }
+  #materi .pl-journey-copy h2 { font-size: clamp(31px, 9vw, 38px); }
+  #materi .pl-journey-copy > p:not(.pl-kicker) { margin-top: 13px; font-size: 16px; line-height: 1.65; }
+  #materi .pl-kicker { margin-bottom: 11px; font-size: 12px; }
+  #materi .pl-journey-art { min-height: 185px; padding: 10px; }
+  #materi .pl-art-caption { font-size: 13px; }
+  #materi .pl-primary-action,
+  #materi .pl-secondary-action { min-height: 48px; font-size: 15px; }
+  #materi .pl-story-top { margin-bottom: 10px; }
+  #materi .pl-story-progress { gap: 4px; margin-bottom: 12px; }
+  #materi .pl-story-slide { min-height: 0; padding: 20px; gap: 16px; }
+  #materi .pl-story-copy h2 { font-size: clamp(29px, 8vw, 36px); }
+  #materi .pl-story-copy > p:not(.pl-kicker) { margin-top: 12px; font-size: 16px; line-height: 1.65; }
+  #materi .pl-story-art { min-height: 190px; padding: 9px; }
+  #materi .pl-story-controls { align-items: stretch; }
+  #materi .pl-story-controls > button { flex: 1 1 0; padding-inline: 10px; }
+  #materi .pl-map-heading { margin-bottom: 18px; }
+  #materi .pl-map-heading h2 { font-size: 32px; }
+  #materi .pl-map-heading > p:last-child,
+  #materi .pl-stage-heading > p:last-child { font-size: 16px; }
+  #materi .pl-understanding-progress { padding: 17px; margin-bottom: 22px; }
+  #materi .pl-progress-heading h3 { font-size: 19px; }
+  #materi .pl-progress-heading p { max-width: 250px; font-size: 14px; }
+  #materi .pl-progress-heading > strong { font-size: 24px; }
+  #materi .pl-map-section-head h3 { font-size: 19px; }
+  #materi .pl-path-item { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 9px; padding: 17px 0; }
+  #materi .pl-path-index { width: 34px; height: 34px; font-size: 14px; }
+  #materi .pl-path-copy h3 { font-size: 17px; }
+  #materi .pl-path-copy p { font-size: 14px; line-height: 1.5; }
+  #materi .pl-path-status { font-size: 13px; }
+  #materi .pl-path-check { width: 32px; height: 32px; }
+  #materi .pl-path-open { width: 36px; height: 36px; }
+  #materi .pl-stage-heading { margin-bottom: 19px; }
+  #materi .pl-stage-heading h2,
+  #materi .pl-concept-heading h2 { font-size: 31px; }
+  #materi .pl-stage-top { align-items: flex-start; }
+  #materi .pl-concept-row { grid-template-columns: 36px minmax(0, 1fr) 16px; gap: 9px; min-height: 76px; padding: 12px 0; }
+  #materi .pl-concept-number { width: 32px; height: 32px; }
+  #materi .pl-concept-row-copy strong { font-size: 16px; }
+  #materi .pl-concept-row-copy span { font-size: 14px; }
+  #materi .pl-concept-row-status { display: none; }
+  #materi .pl-deep-reading-gate { align-items: flex-start; flex-direction: column; padding: 16px; }
+  #materi .pl-concept-visual,
+  #materi .pl-concept-explanation,
+  #materi .pl-concept-experiment,
+  #materi .pl-concept-check { padding: 16px; }
+  #materi .pl-concept-visual { min-height: 220px; }
+  #materi .pl-concept-controls > button { flex: 1 1 0; padding-inline: 10px; }
+  #materi .pl-text-action { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #materi .pl-motion-in { animation: none !important; }
+  #materi .pl-primary-action,
+  #materi .pl-secondary-action { transition: none !important; }
+}
