@@ -11552,6 +11552,16 @@ mjx-container[display="true"] {
 #kuis .konten .ng-chart-static{height:100%!important;object-fit:contain}
 
 
+/* Desktop quiz graph: balanced reading width, with the SVG's original proportions. */
+@media(min-width:601px){
+  #kuis .konten .ng-student-graph-zoom .ng-plot{
+    max-width:720px!important;
+    height:auto!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
+
 /* Quiz graphs: SVG viewBox scales with the phone width, so use larger
    user-space type to keep coordinate values readable on narrow screens. */
 @media(max-width:600px){
