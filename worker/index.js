@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "a742530b9dafaf63bace76eea6e65ac0ca8cdaf3";
-const FRONTEND_BUILD = "module-header-20261230-01";
+const FRONTEND_COMMIT = "e30665d190b9f2013c24e8f12174df2274eacb8b";
+const FRONTEND_BUILD = "remove-bacaan-acuan-20261230-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
