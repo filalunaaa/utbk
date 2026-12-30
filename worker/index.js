@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "b67fb3eba90801bd1f99f36fcc5deaad83034244";
-const FRONTEND_BUILD = "library-bilangan-lessons-connected-20261230-01";
+const FRONTEND_COMMIT = "47cfc88c8d31f3d0c3c61aaa10cd3566645f02df";
+const FRONTEND_BUILD = "numberline-description-layout-fix-20261230-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
