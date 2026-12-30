@@ -4183,7 +4183,7 @@ $('isi-statistik').addEventListener('click', (e) => {
   const g = e.target.closest('[data-kem-lagi]'), m = e.target.closest('[data-kem-materi]');
   if (!f && !l && !g && !m) return;
   if (l) { const M = window._mt && window._mt(); if (M) M.mulai(l.dataset.kemLatih); return; }
-  if (m) { const navMateri = document.querySelector('.sidebar .side-nav .nav-link[data-hal="materi"]'); if (navMateri) navMateri.click(); return; }
+  if (m) { const navMateri = document.querySelector('.sidebar .side-nav .nav-link[data-hal="materi"]'); if (navMateri) navMateri.click(); if (window.Perpustakaan && typeof window.Perpustakaan.showBrowse === 'function') window.Perpustakaan.showBrowse(); return; }
   if (f) { filterKem = f.dataset.kemFilter; batasKem = 12; } else batasKem = 1e6;
   $('kemampuan-sub').innerHTML = kemampuanSubHTML();
 });
