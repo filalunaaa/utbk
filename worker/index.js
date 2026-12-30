@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "e67efa5a366da7dc57b0a7b81edfcdeb10b745c8";
-const FRONTEND_BUILD = "perpustakaan-ui-audit-20261230-02";
+const FRONTEND_COMMIT = "fea78319c7517d51688f6f169e838ca3a16a54de";
+const FRONTEND_BUILD = "perpustakaan-ui-audit-20261230-03";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
