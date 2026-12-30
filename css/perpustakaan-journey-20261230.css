@@ -224,9 +224,10 @@
   letter-spacing: -.02em;
 }
 #materi .pl-story-copy > p:not(.pl-kicker) {
+  max-width: 68ch;
   margin: 16px 0 0;
-  color: var(--materi-muted, #6E6D68);
-  font: 400 17px/1.75 "Fredoka", system-ui, sans-serif;
+  color: #4D4B45;
+  font: 400 17px/1.78 "Fredoka", system-ui, sans-serif;
 }
 #materi .pl-story-art {
   display: flex;
@@ -585,7 +586,7 @@
   #materi .pl-story-progress { gap: 4px; margin-bottom: 12px; }
   #materi .pl-story-slide { min-height: 0; padding: 20px; gap: 16px; }
   #materi .pl-story-copy h2 { font-size: clamp(29px, 8vw, 36px); }
-  #materi .pl-story-copy > p:not(.pl-kicker) { margin-top: 12px; font-size: 16px; line-height: 1.65; }
+  #materi .pl-story-copy > p:not(.pl-kicker) { margin-top: 12px; font-size: 16px; line-height: 1.72; }
   #materi .pl-story-art { min-height: 190px; padding: 9px; }
   #materi .pl-story-controls { align-items: stretch; }
   #materi .pl-story-controls > button { flex: 1 1 0; padding-inline: 10px; }
