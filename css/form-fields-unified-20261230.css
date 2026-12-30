@@ -1,0 +1,180 @@
+/* Nalarine shared form fields.
+   Visual source: the Perkenalan text field in the onboarding flow.
+   Keep semantic selection controls and rich-text editors separate. */
+:root{
+  --nl-field-ink:#18181B;
+  --nl-field-paper:#FFFFFF;
+  --nl-field-muted:#6E6D68;
+  --nl-field-disabled:#F3F2EF;
+}
+
+/* General form surfaces, including dynamically created dialogs. */
+body[data-hal="menu"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):not(#naro-ai-input):not([data-field-style="exempt"]),
+body[data-hal="menu"] textarea:not(#naro-ai-input):not([data-field-style="exempt"]),
+body[data-hal="menu"] select:not([data-field-style="exempt"]){
+  min-width:0;
+  border:1.5px solid var(--nl-field-ink)!important;
+  border-radius:8px!important;
+  background-color:var(--nl-field-paper)!important;
+  color:#141413!important;
+  box-shadow:none!important;
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  transition:border-color .14s ease,background-color .14s ease;
+}
+
+/* Strong scoped rule wins over page-specific field declarations. */
+:root body[data-hal="menu"] :is(
+  #welcome,#onboarding,#menu,#materi,#setup,#kuis,#tryout,#hasil,#review,
+  #koleksi,#bank,#statistik,#rekomendasi,#pengaturan,#profil,#laporan-admin,
+  #riwayatdetail,#naro-ai-panel
+) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):not(#naro-ai-input),
+  textarea:not(#naro-ai-input),
+  select
+):not([data-field-style="exempt"]){
+  min-width:0!important;
+  min-height:44px!important;
+  padding:10px 13px!important;
+  border:1.5px solid var(--nl-field-ink)!important;
+  border-radius:8px!important;
+  background-color:var(--nl-field-paper)!important;
+  color:#141413!important;
+  box-shadow:none!important;
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  transition:border-color .14s ease,background-color .14s ease;
+}
+
+:root body[data-hal="menu"] :is(
+  #welcome,#onboarding,#menu,#materi,#setup,#kuis,#tryout,#hasil,#review,
+  #koleksi,#bank,#statistik,#rekomendasi,#pengaturan,#profil,#laporan-admin,
+  #riwayatdetail,#naro-ai-panel
+) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):not(#naro-ai-input),
+  textarea:not(#naro-ai-input),
+  select
+):not([data-field-style="exempt"]):focus{
+  border:2px solid var(--nl-field-ink)!important;
+  outline:2px solid transparent!important;
+  outline-offset:1px!important;
+  box-shadow:none!important;
+}
+
+body[data-hal="menu"] textarea:not(#naro-ai-input):not([data-field-style="exempt"]){
+  min-height:84px;
+  padding:10px 13px!important;
+  resize:vertical;
+}
+:root body[data-hal="menu"] :is(#welcome,#onboarding,#menu,#materi,#setup,#kuis,#tryout,#hasil,#review,#koleksi,#bank,#statistik,#rekomendasi,#pengaturan,#profil,#laporan-admin,#riwayatdetail,#naro-ai-panel) textarea:not(#naro-ai-input):not([data-field-style="exempt"]){
+  min-height:84px!important;
+}
+
+body[data-hal="menu"] input::placeholder,
+body[data-hal="menu"] textarea::placeholder{
+  color:var(--nl-field-muted)!important;
+  opacity:1!important;
+}
+:root body[data-hal="menu"] :is(#welcome,#onboarding,#menu,#materi,#setup,#kuis,#tryout,#hasil,#review,#koleksi,#bank,#statistik,#rekomendasi,#pengaturan,#profil,#laporan-admin,#riwayatdetail,#naro-ai-panel) :is(input,textarea)::placeholder{
+  color:var(--nl-field-muted)!important;
+  opacity:1!important;
+}
+body[data-hal="menu"] :is(input,textarea,select):disabled{
+  background-color:var(--nl-field-disabled)!important;
+  cursor:not-allowed;
+  opacity:.72;
+}
+body[data-hal="menu"] select{
+  color-scheme:light;
+  cursor:pointer;
+}
+body[data-hal="menu"] select option{
+  color:#141413;
+  background:#fff;
+}
+body[data-hal="menu"] :is(input,textarea,select)[aria-invalid="true"]{
+  border-color:#B42318!important;
+}
+body[data-hal="menu"] :is(input,textarea,select)[aria-invalid="true"]:focus{
+  border:2px solid #B42318!important;
+  outline:2px solid transparent!important;
+  box-shadow:none!important;
+}
+
+/* Custom select / combobox triggers use the same field shell. */
+:root body[data-hal="menu"] :is(
+  #welcome,#onboarding,#menu,#materi,#setup,#kuis,#tryout,#hasil,#review,
+  #koleksi,#bank,#statistik,#rekomendasi,#pengaturan,#profil,#laporan-admin,
+  #riwayatdetail,#naro-ai-panel
+) :is(.lt-combobox-trigger,.nl-lab-trigger,button[aria-haspopup="listbox"],[role="combobox"]:not(input):not(select)):not([data-field-style="exempt"]){
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  min-width:0!important;
+  min-height:44px!important;
+  padding:10px 13px!important;
+  border:1.5px solid var(--nl-field-ink)!important;
+  border-radius:8px!important;
+  background:var(--nl-field-paper)!important;
+  color:#141413!important;
+  box-shadow:none!important;
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  text-align:left!important;
+  transition:border-color .14s ease,background-color .14s ease;
+}
+:root body[data-hal="menu"] :is(
+  #welcome,#onboarding,#menu,#materi,#setup,#kuis,#tryout,#hasil,#review,
+  #koleksi,#bank,#statistik,#rekomendasi,#pengaturan,#profil,#laporan-admin,
+  #riwayatdetail,#naro-ai-panel
+) :is(.lt-combobox-trigger,.nl-lab-trigger,button[aria-haspopup="listbox"],[role="combobox"]:not(input):not(select)):is(:focus,:focus-visible,[aria-expanded="true"]){
+  border:2px solid var(--nl-field-ink)!important;
+  outline:2px solid transparent!important;
+  outline-offset:1px!important;
+  box-shadow:none!important;
+}
+
+/* The NARO composer is a single field: its outer shell carries the border,
+   while the textarea inside stays borderless to avoid a double frame. */
+#naro-ai-panel #naro-chat-form.naro-chat-composer,
+#naro-ai-panel #naro-chat-form.naro-chat-composer:hover,
+#naro-ai-panel #naro-chat-form.naro-chat-composer:focus,
+#naro-ai-panel #naro-chat-form.naro-chat-composer:focus-within,
+#naro-ai-panel #naro-chat-form.naro-chat-composer:active{
+  border:1.5px solid var(--nl-field-ink)!important;
+  border-radius:8px!important;
+  background:var(--nl-field-paper)!important;
+  box-shadow:none!important;
+}
+#naro-ai-panel #naro-chat-form.naro-chat-composer:focus-within{
+  border:2px solid var(--nl-field-ink)!important;
+  border-color:var(--nl-field-ink)!important;
+}
+#naro-ai-panel #naro-chat-form #naro-ai-input,
+#naro-ai-panel #naro-chat-form #naro-ai-input:hover,
+#naro-ai-panel #naro-chat-form #naro-ai-input:focus,
+#naro-ai-panel #naro-chat-form #naro-ai-input:focus-visible,
+#naro-ai-panel #naro-chat-form #naro-ai-input:active{
+  border:0!important;
+  border-radius:0!important;
+  outline:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-family:"Fredoka",system-ui,-apple-system,sans-serif!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-hal="menu"] input,
+  body[data-hal="menu"] textarea,
+  body[data-hal="menu"] select,
+  body[data-hal="menu"] .lt-combobox-trigger,
+  body[data-hal="menu"] .nl-lab-trigger{
+    transition:none!important;
+  }
+}
