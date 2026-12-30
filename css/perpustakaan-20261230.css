@@ -300,7 +300,7 @@
   font: 500 clamp(23px, 2.1vw, 28px)/1.2 "Fredoka", system-ui, sans-serif;
 }
 
-#materi .pl-module-detail > p {
+#materi .pl-detail-top p {
   max-width: 720px;
   margin: 0;
   color: var(--materi-muted, #6E6D68);
