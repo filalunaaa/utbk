@@ -6280,7 +6280,7 @@ $('file-gambar').addEventListener('change', (e) => {
 
 function labelNavigasiAndroid(id) {
   const nama = {
-    menu: 'Beranda', materi: 'Jelajahi Materi', setup: 'Latihan',
+    menu: 'Beranda', materi: 'Perpustakaan', setup: 'Latihan',
     tryout: 'Tryout', koleksi: 'Koleksi Soal', bank: 'Bank Soal',
     'laporan-admin': 'Laporan Soal', statistik: 'Statistik',
     rekomendasi: 'Rekomendasi', pengaturan: 'Pengaturan', profil: 'Profil'
