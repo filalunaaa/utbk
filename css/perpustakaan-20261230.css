@@ -752,3 +752,68 @@
   #materi .pl-numberline-svg { min-height: 105px; }
   #materi .pl-numberline-control { gap: 7px 12px; }
 }
+
+
+/* Number-line slider: remove the browser's blue focus frame while keeping
+   a small neutral focus cue on the thumb for keyboard navigation. */
+#materi .pl-numberline-control input[type="range"] {
+  display: block;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  -webkit-tap-highlight-color: transparent;
+}
+#materi .pl-numberline-control input[type="range"]:focus,
+#materi .pl-numberline-control input[type="range"]:focus-visible {
+  border: 0 !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+#materi .pl-numberline-control input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border: 0;
+  border-radius: 0;
+  background: #D8D3CA;
+}
+#materi .pl-numberline-control input[type="range"]::-moz-range-track {
+  height: 3px;
+  border: 0;
+  border-radius: 0;
+  background: #D8D3CA;
+}
+#materi .pl-numberline-control input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2E7D5B;
+  box-shadow: 0 0 0 1px #2E7D5B;
+}
+#materi .pl-numberline-control input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: #2E7D5B;
+  box-shadow: 0 0 0 1px #2E7D5B;
+}
+#materi .pl-numberline-control input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(20, 20, 19, .16);
+}
+#materi .pl-numberline-control input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(20, 20, 19, .16);
+}
