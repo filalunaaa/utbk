@@ -31,7 +31,6 @@
       '<header class="pl-page-head">',
         '<div>',
           '<h1>Perpustakaan</h1>',
-          '<p>Slot deskripsi halaman — diisi dengan penjelasan fungsi Perpustakaan serta hubungan antara program terarah dan katalog materi.</p>',
         '</div>',
       '</header>',
 
@@ -44,9 +43,7 @@
         '<div id="pl-program-view">',
           '<header class="pl-stage-intro">',
             '<div>',
-              '<span class="pl-eyebrow">Program pembelajaran · Program fondasi</span>',
               '<h2>Fondasi Matematika</h2>',
-              '<p>Slot deskripsi program — jelaskan bahwa hasil diagnostik merekomendasikan modul yang relevan, sementara akses ke Pengetahuan Kuantitatif dan Penalaran Matematika tetap terbuka.</p>',
             '</div>',
           '</header>',
 
@@ -54,45 +51,13 @@
             '<section aria-labelledby="pl-module-heading">',
               '<div class="pl-section-title">',
                 '<h3 id="pl-module-heading">Daftar modul</h3>',
-                '<span>8 modul rancangan</span>',
               '</div>',
               '<ol class="pl-module-list" id="pl-module-list"></ol>',
             '</section>',
 
-            '<aside class="pl-structure" aria-labelledby="pl-structure-heading">',
-              '<h3 id="pl-structure-heading">Struktur program</h3>',
-              '<div class="pl-slot">',
-                '<b>Program</b>',
-                '<p>Wadah pembelajaran yang mengelompokkan modul berdasarkan tujuan kompetensi.</p>',
-              '</div>',
-              '<div class="pl-slot">',
-                '<b>Modul</b>',
-                '<p>Bagian program yang memiliki tujuan, prasyarat, materi, aktivitas, latihan, dan evaluasi.</p>',
-              '</div>',
-              '<div class="pl-slot">',
-                '<b>Kegiatan belajar</b>',
-                '<p>Urutan aktivitas di dalam modul, dari memahami konsep hingga menguji penguasaan.</p>',
-              '</div>',
-              '<div class="pl-slot">',
-                '<b>Hubungan prasyarat</b>',
-                '<p>Slot aturan — jelaskan hubungan antarmodul. Hasil diagnostik merekomendasikan modul yang perlu dipelajari; modul yang sudah dikuasai dapat dilewati dan akses PK/PM tetap terbuka.</p>',
-              '</div>',
-            '</aside>',
+
           '</div>',
 
-          '<section class="pl-next-stage" aria-labelledby="pl-next-heading">',
-            '<h3 id="pl-next-heading">Program UTBK</h3>',
-            '<div class="pl-branches">',
-              '<article class="pl-branch">',
-                '<h4>Pengetahuan Kuantitatif</h4>',
-                '<p>Slot deskripsi program — diisi dengan cakupan kompetensi dan karakter penalaran PK. Program dapat dibuka kapan saja; modul fondasi hanya menjadi rekomendasi penguatan.</p>',
-              '</article>',
-              '<article class="pl-branch">',
-                '<h4>Penalaran Matematika</h4>',
-                '<p>Slot deskripsi program — diisi dengan cakupan kompetensi dan karakter penalaran PM. Program dapat dibuka kapan saja; modul fondasi hanya menjadi rekomendasi penguatan.</p>',
-              '</article>',
-            '</div>',
-          '</section>',
         '</div>',
 
         '<section class="pl-module-detail" id="pl-module-detail" hidden aria-live="polite">',
@@ -102,22 +67,12 @@
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
                 'Kembali ke daftar modul',
               '</button>',
-              '<span class="pl-eyebrow" id="pl-module-position">Modul 01 · Fondasi Matematika</span>',
               '<h2 id="pl-module-title">Nama modul</h2>',
-              '<p id="pl-module-summary">Slot deskripsi modul — diisi dengan ruang lingkup, kompetensi yang dituju, dan hasil belajar spesifik modul ini.</p>',
+              '<p id="pl-module-summary"></p>',
             '</div>',
           '</div>',
 
-          '<div class="pl-module-overview" id="pl-module-overview">',
-            '<article class="pl-slot">',
-              '<b>Tujuan pembelajaran</b>',
-              '<p>Slot isi — rumuskan kemampuan yang dapat ditunjukkan siswa setelah menyelesaikan modul.</p>',
-            '</article>',
-            '<article class="pl-slot">',
-              '<b>Prasyarat modul</b>',
-              '<p>Slot isi — cantumkan modul atau kompetensi prasyarat. Kosongkan atau tandai sebagai fondasi awal bila tidak ada prasyarat.</p>',
-            '</article>',
-          '</div>',
+          '<div class="pl-module-overview" id="pl-module-overview"></div>',
 
           '<div class="pl-article-shell" id="pl-module-article-shell" hidden>',
             '<nav class="pl-article-toc" aria-label="Daftar isi modul">',
@@ -127,57 +82,6 @@
             '<article class="pl-article" id="pl-module-article" lang="id"></article>',
           '</div>',
 
-          '<div class="pl-activity-head" id="pl-activity-head">',
-            '<h3>Urutan kegiatan modul</h3>',
-            '<p>Slot aturan — urutan dan jenis kegiatan yang harus diselesaikan atau dapat dilewati berdasarkan rancangan pembelajaran.</p>',
-          '</div>',
-
-          '<div class="pl-learning-sections" id="pl-learning-sections">',
-            '<article class="pl-learning-slot">',
-              '<span class="pl-eyebrow">Kegiatan 01</span>',
-              '<h3>Materi inti</h3>',
-              '<p>Rujukan ke penjelasan konsep di Jelajahi Materi. Modul menautkan sumber materi yang sama, bukan menyalin kontennya.</p>',
-              '<span class="pl-placeholder">Slot data: ID materi, subtopik, dan bagian yang menjadi rujukan.</span>',
-            '</article>',
-            '<article class="pl-learning-slot">',
-              '<span class="pl-eyebrow">Kegiatan 02</span>',
-              '<h3>Contoh dan pembahasan</h3>',
-              '<p>Contoh terselesaikan yang memperlihatkan pemilihan strategi dan alasan di balik setiap langkah.</p>',
-              '<span class="pl-placeholder">Slot data: ID contoh, urutan langkah, dan pembahasan.</span>',
-            '</article>',
-            '<article class="pl-learning-slot">',
-              '<span class="pl-eyebrow">Kegiatan 03</span>',
-              '<h3>Eksplorasi dan visualisasi</h3>',
-              '<p>Diagram, grafik, atau laboratorium interaktif yang membantu siswa mengamati hubungan matematis.</p>',
-              '<span class="pl-placeholder">Slot data: ID visualisasi atau laboratorium yang digunakan kembali.</span>',
-            '</article>',
-            '<article class="pl-learning-slot">',
-              '<span class="pl-eyebrow">Kegiatan 04</span>',
-              '<h3>Latihan terbimbing</h3>',
-              '<p>Soal bertahap dengan petunjuk dan umpan balik untuk membantu memperbaiki proses berpikir.</p>',
-              '<span class="pl-placeholder">Slot data: kumpulan soal, urutan petunjuk, dan aturan umpan balik.</span>',
-            '</article>',
-            '<article class="pl-learning-slot">',
-              '<span class="pl-eyebrow">Kegiatan 05</span>',
-              '<h3>Latihan mandiri</h3>',
-              '<p>Soal penerapan tanpa petunjuk, dengan variasi bentuk dan tingkat kesulitan yang sesuai tujuan modul.</p>',
-              '<span class="pl-placeholder">Slot data: kumpulan soal penerapan dan pengayaan.</span>',
-            '</article>',
-            '<article class="pl-learning-slot">',
-              '<span class="pl-eyebrow">Kegiatan 06</span>',
-              '<h3>Evaluasi modul</h3>',
-              '<p>Asesmen untuk memeriksa ketercapaian tujuan dan menentukan penguatan atau rekomendasi belajar selanjutnya.</p>',
-              '<span class="pl-placeholder">Slot data: asesmen, kriteria penguasaan, dan aturan tindak lanjut.</span>',
-            '</article>',
-          '</div>',
-
-          '<div class="pl-detail-footer" id="pl-detail-footer">',
-            '<p>Kerangka modul untuk audit UI. Konten, prasyarat, urutan wajib, dan pencatatan progres belum diaktifkan.</p>',
-            '<button class="pl-text-action" type="button" data-pl-browse>',
-              'Buka Jelajahi Materi',
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-            '</button>',
-          '</div>',
         '</section>',
       '</section>'
     ].join('');
@@ -230,8 +134,7 @@
       const guide = lab.querySelector('[data-pl-numberline-guide]');
       const label = lab.querySelector('[data-pl-numberline-label]');
       const output = lab.querySelector('[data-pl-numberline-output]');
-      const description = lab.querySelector('[data-pl-numberline-description]');
-      if (!range || !ticks || !point || !guide || !label || !output || !description) return;
+      if (!range || !ticks || !point || !guide || !label || !output) return;
 
       const xFor = (value) => 54 + ((value + 10) / 20) * 572;
       ticks.innerHTML = Array.from({ length: 21 }, (_, index) => {
@@ -258,9 +161,6 @@
         label.setAttribute('fill', color);
         label.textContent = format(value);
         output.textContent = format(value);
-        if (value < 0) description.textContent = 'Bilangan negatif: posisinya berada di sebelah kiri nol.';
-        else if (value > 0) description.textContent = 'Bilangan positif: posisinya berada di sebelah kanan nol.';
-        else description.textContent = 'Nol: berada tepat di titik asal, bukan bilangan positif maupun negatif.';
         range.setAttribute('aria-valuetext', format(value));
       };
       range.addEventListener('input', update);
@@ -301,19 +201,13 @@
       const articleShell = page.querySelector('#pl-module-article-shell');
       const article = page.querySelector('#pl-module-article');
       const overview = page.querySelector('#pl-module-overview');
-      const activityHead = page.querySelector('#pl-activity-head');
-      const learningSections = page.querySelector('#pl-learning-sections');
-      const footer = page.querySelector('#pl-detail-footer');
-
       page.querySelector('#pl-module-title').textContent = module.name;
-      page.querySelector('#pl-module-position').textContent =
-        'Modul ' + String(index + 1).padStart(2, '0') + ' dari ' + String(modules.length).padStart(2, '0') + ' · Fondasi Matematika';
-
       if (content) {
         page.querySelector('#pl-module-summary').textContent = content.summary;
         overview.innerHTML =
           '<article class="pl-slot"><b>Tujuan pembelajaran</b><p>' + content.objectives + '</p></article>' +
           '<article class="pl-slot"><b>Prasyarat</b><p>' + content.prerequisite + '</p></article>';
+        overview.hidden = false;
         article.innerHTML = content.html;
         const headings = Array.from(article.querySelectorAll('section[id] > h3'));
         page.querySelector('#pl-article-toc').innerHTML = headings.map((heading) => {
@@ -321,18 +215,12 @@
           return '<li><a href="#' + section.id + '">' + heading.textContent + '</a></li>';
         }).join('');
         articleShell.hidden = false;
-        activityHead.hidden = true;
-        learningSections.hidden = true;
-        footer.hidden = true;
         mountNumberLine(article);
         typesetModuleArticle(article);
       } else {
-        page.querySelector('#pl-module-summary').textContent =
-          'Kerangka modul tersedia. Materi lengkap akan dimasukkan setelah cakupan dan urutan pembahasannya ditetapkan.';
+        page.querySelector('#pl-module-summary').textContent = 'Materi modul ini belum tersedia.';
+        overview.hidden = true;
         articleShell.hidden = true;
-        activityHead.hidden = false;
-        learningSections.hidden = false;
-        footer.hidden = false;
       }
 
       page.querySelector('#pl-program-view').hidden = true;
@@ -358,7 +246,6 @@
 
     page.addEventListener('click', (event) => {
       if (event.target.closest('[data-pl-back]')) showProgram();
-      if (event.target.closest('[data-pl-browse]')) setView('jelajahi');
     });
 
     window.Perpustakaan = {
