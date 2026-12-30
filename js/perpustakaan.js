@@ -23,8 +23,7 @@
           'Bayangkan sekelompok manusia harus menyimpan bekal untuk perjalanan beberapa hari. Mereka perlu memperkirakan persediaan yang tersisa, membagi makanan untuk setiap anggota, dan menentukan kapan harus kembali mencari sumber makanan. Tidak ada buku rumus untuk membantu mereka. Mereka mengandalkan pengamatan, ingatan, pengalaman, dan kesepakatan dengan orang lain.',
           'Pertanyaan sederhana seperti itu sesungguhnya memuat gagasan matematika: berapa banyak, seberapa jauh, berapa lama, mana yang lebih besar, dan bagaimana sesuatu berubah. Manusia tidak harus mengenal simbol angka untuk mulai berhadapan dengan persoalan tersebut. Mereka hanya perlu menyadari bahwa keadaan di sekelilingnya memiliki jumlah, ukuran, pola, dan hubungan yang dapat dibandingkan.',
           'Matematika tumbuh dari usaha panjang untuk memahami hubungan-hubungan itu. Ia tidak ditemukan oleh satu orang dalam satu masa, melainkan berkembang melalui pengalaman dan pemikiran banyak masyarakat. Untuk melihat bagaimana prosesnya berlangsung, kita perlu kembali ke masa ketika angka belum ditulis seperti sekarang.',
-        ],
-        visual: null
+        ]
       },
       {
         kicker: 'SEBELUM ADA ANGKA TERTULIS',
@@ -33,8 +32,7 @@
           'Kelompok manusia yang hidup dengan berburu, meramu, dan berpindah tempat harus memperhatikan jumlah anggota, bekal, hasil buruan, serta persediaan yang dapat dibawa. Mereka perlu mengetahui apakah makanan cukup untuk dibagikan, apakah hasil yang terkumpul bertambah, dan apakah satu kelompok memiliki lebih banyak daripada kelompok lain. Kemampuan membedakan banyak dan sedikit mempunyai arti langsung bagi kehidupan sehari-hari.',
           'Perbandingan bahkan dapat dilakukan tanpa menyebut angka. Bayangkan setiap orang dalam suatu kelompok dipasangkan dengan satu bagian makanan. Jika semua orang mendapat pasangan, jumlah bagian dan jumlah orang sama banyak. Jika masih ada orang yang belum mendapat pasangan, persediaannya lebih sedikit daripada kebutuhan. Cara memasangkan satu dengan satu ini merupakan salah satu cara memahami kesetaraan kuantitas.',
           'Sejumlah benda prasejarah memiliki guratan yang pernah ditafsirkan sebagai penanda hitungan. Namun, kegunaan beberapa artefak masih diperdebatkan; guratan tidak selalu membuktikan adanya sistem bilangan. Bukti yang tersedia mengingatkan kita bahwa perkembangan matematika awal berlangsung jauh sebelum catatan tertulis, dan tidak seluruh tahapannya dapat diketahui dengan pasti.',
-        ],
-        visual: 'tally'
+        ]
       },
       {
         kicker: 'KETIKA MANUSIA MULAI MENETAP',
@@ -43,8 +41,7 @@
           'Ketika sebagian masyarakat mulai menetap dan mengembangkan pertanian, cara mereka mengelola sumber daya ikut berubah. Hasil panen perlu disimpan untuk masa berikutnya, benih harus disisihkan, hewan ternak perlu dihitung, dan hasil produksi harus dibagikan. Pertukaran barang juga menuntut kesepakatan tentang jumlah dan nilai. Urusan semacam ini melibatkan banyak orang serta berlangsung dari satu musim ke musim berikutnya.',
           'Ingatan tetap berguna, tetapi tidak selalu cukup untuk mencatat persediaan dan kewajiban yang terus bertambah. Di wilayah Mesopotamia, bukti arkeologis menunjukkan penggunaan benda pencatat dan kemudian sistem tulisan untuk merekam barang yang disimpan atau dipertukarkan. Pencatatan tersebut mendorong cara berhitung yang lebih teratur karena seseorang harus membandingkan jumlah, mengelompokkan barang, dan memastikan catatan sesuai dengan keadaan.',
           'Kebutuhan mengukur tanah, membagi hasil, membangun tempat tinggal, dan mengatur pekerjaan juga memperluas penggunaan pengetahuan matematis. Dari persoalan praktis inilah banyak teknik perhitungan dan pengukuran berkembang menjadi pengetahuan yang dapat diajarkan serta digunakan kembali.',
-        ],
-        visual: null
+        ]
       },
       {
         kicker: 'DI BERBAGAI PERADABAN',
@@ -53,8 +50,7 @@
           'Di Mesopotamia, para juru tulis menggunakan tablet tanah liat untuk mencatat transaksi, mengerjakan perhitungan, dan menyusun pengetahuan tentang bilangan. Sistem bilangan berbasis enam puluh yang berkembang di kawasan itu meninggalkan jejak hingga sekarang, antara lain pada pembagian satu jam menjadi enam puluh menit dan satu menit menjadi enam puluh detik.',
           'Di Mesir, pengelolaan pertanian di sekitar Sungai Nil, pembagian wilayah, pembangunan, dan pengamatan musim memerlukan aritmetika, geometri, serta penanggalan. Pengukuran membantu masyarakat menangani persoalan yang tidak dapat diselesaikan hanya dengan perkiraan. Pengetahuan serupa juga berkembang di wilayah lain, dengan bentuk, lambang, dan tujuan yang mengikuti kebutuhan masing-masing masyarakat.',
           'India, Tiongkok, Yunani, dan berbagai pusat pengetahuan lain memiliki sejarah matematika yang berbeda-beda. Karena itu, sejarah matematika tidak tepat jika diceritakan seolah-olah hanya bergerak dari satu peradaban menuju peradaban berikutnya. Banyak gagasan tumbuh secara mandiri, sementara sebagian lainnya bertemu melalui perdagangan, perjalanan, penerjemahan, dan pertukaran ilmu.',
-        ],
-        visual: 'tablet'
+        ]
       },
       {
         kicker: 'DARI CARA MENGHITUNG MENUJU CARA MEMBUKTIKAN',
@@ -63,8 +59,7 @@
           'Teknik menghitung dapat membantu seseorang memperoleh jawaban untuk suatu persoalan. Namun, muncul pertanyaan yang lebih luas: apakah cara tersebut selalu berlaku? Mengapa hubungan antara dua ukuran tetap benar? Bagaimana kita dapat memastikan bahwa suatu hasil bukan sekadar kebetulan dari satu contoh?',
           'Pertanyaan semacam itu mendorong matematika bergerak melampaui penyelesaian kasus tertentu. Dalam tradisi matematika Yunani kuno, penalaran deduktif dan pembuktian berkembang menjadi cara penting untuk menunjukkan mengapa suatu pernyataan berlaku. Geometri, misalnya, tidak hanya membahas cara menggambar bentuk atau mengukur bidang, tetapi juga hubungan yang dapat dijelaskan dan dibuktikan secara umum.',
           'Perubahan ini tidak menghapus kegunaan praktis matematika. Sebaliknya, perhitungan, pengukuran, pengamatan, dan pembuktian saling memperkaya. Matematika menjadi sekaligus alat untuk menyelesaikan persoalan dan cara untuk menguji apakah suatu gagasan benar.',
-        ],
-        visual: null
+        ]
       },
       {
         kicker: 'GAGASAN YANG SALING BERTEMU',
@@ -73,8 +68,7 @@
           'Lambang angka yang kita gunakan sehari-hari merupakan hasil perjalanan panjang. Sistem nilai tempat berbasis sepuluh, yang menggunakan sembilan digit dan nol, berkembang dalam tradisi matematika India. Keistimewaannya terletak pada posisi: digit yang sama dapat menunjukkan nilai berbeda bergantung pada tempatnya, sementara nol dapat menandai posisi yang kosong.',
           'Sistem tersebut dipelajari dan dikembangkan lebih lanjut oleh para ilmuwan di dunia Islam. Karya berbahasa Arab tentang perhitungan dengan angka India membantu menjelaskan metode itu dan menjadi salah satu jalur penyebarannya ke Eropa. Dalam proses tersebut, pengetahuan tidak sekadar dipindahkan; para cendekiawan menerjemahkan, mengolah, mengkritik, dan menambahkan gagasan baru.',
           'Perjalanan ini memperlihatkan bahwa matematika dibentuk oleh hubungan antarmasyarakat. Cara menulis bilangan, metode aljabar, astronomi, dan berbagai teknik hitung terus berubah ketika orang dari tempat dan masa berbeda saling mempelajari hasil pekerjaan satu sama lain.',
-        ],
-        visual: 'network'
+        ]
       },
       {
         kicker: 'MATEMATIKA PADA MASA KINI',
@@ -83,8 +77,7 @@
           'Matematika sekarang hadir dalam banyak kegiatan yang mungkin tidak langsung terlihat sebagai kegiatan berhitung. Prakiraan cuaca menggunakan model untuk mempelajari perubahan atmosfer. Sistem navigasi memperhitungkan posisi dan jarak. Pemeriksaan medis dapat mengolah sinyal dan citra, sedangkan komunikasi digital mengandalkan metode untuk menyimpan, mengirim, dan memeriksa informasi.',
           'Di balik penerapannya, terdapat gagasan yang sama dengan persoalan manusia pada masa lampau: mengenali besaran, mencari pola, mengukur perubahan, dan memahami hubungan. Perbedaannya terletak pada tingkat kerumitan, ketelitian, serta alat yang tersedia. Komputer dapat mengerjakan perhitungan dalam jumlah sangat besar, tetapi manusia tetap perlu menyusun model, menentukan asumsi, dan menilai apakah hasilnya masuk akal.',
           'Perjalanan belajar kita dimulai dari dasar yang sering dianggap sederhana: mengenali objek, mengelompokkan, memasangkan, membandingkan, dan menemukan pola. Dari fondasi itu, kita akan memahami kuantitas dan bilangan, lalu mempelajari bagaimana gagasan matematika saling terhubung. Tujuannya bukan sekadar menghafal rumus, melainkan membangun cara berpikir yang dapat digunakan untuk memahami persoalan baru.',
-        ],
-        visual: null
+        ]
       }
     ];
 
@@ -332,18 +325,14 @@
       progress.innerHTML = storySlides.map((item, i) => '<span class=\"' + (i <= currentSlide ? 'is-filled' : '') + '\"></span>').join('');
       page.querySelector('#pl-story-count').textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(storySlides.length).padStart(2, '0');
       const storySlideNode = page.querySelector('#pl-story-slide');
-      const copy = [
-        '<div class=\"pl-story-copy\">',
-          '<p class=\"pl-kicker\">', slide.kicker, '</p>',
+      storySlideNode.classList.add('is-text-only');
+      storySlideNode.innerHTML = [
+        '<div class="pl-story-copy">',
+          '<p class="pl-kicker">', slide.kicker, '</p>',
           '<h2>', slide.title, '</h2>',
           slide.paragraphs.map((paragraph) => '<p>' + paragraph + '</p>').join(''),
         '</div>'
-      ];
-      storySlideNode.classList.toggle('is-text-only', !slide.visual);
-      if (slide.visual) {
-        copy.push('<div class=\"pl-story-art\">', svgForScene(slide.visual), '</div>');
-      }
-      storySlideNode.innerHTML = copy.join('');
+      ].join('');
       page.querySelector('#pl-story-prev').disabled = currentSlide === 0;
       page.querySelector('#pl-story-next').innerHTML = currentSlide === storySlides.length - 1
         ? 'Lihat peta perjalanan <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>'

@@ -638,7 +638,7 @@
 }
 #materi .pl-story-slide.is-text-only .pl-story-copy {
   width: 100%;
-  max-width: 780px;
+  max-width: 900px;
 }
 @media (max-width: 620px) {
   #materi .pl-story-slide.is-text-only {
