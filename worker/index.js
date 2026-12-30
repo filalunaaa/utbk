@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "6d1ca307cc8fd7e8d26713331b3a769be3dae3fb";
-const FRONTEND_BUILD = "lab-slider-native-reference-20261230-01";
+const FRONTEND_COMMIT = "6748ca2739ba739b52287c39226f87531d60f5d6";
+const FRONTEND_BUILD = "nalarine-proportional-type-20261230-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
