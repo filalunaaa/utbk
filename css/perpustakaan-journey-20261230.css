@@ -645,3 +645,107 @@
     min-height: 245px;
   }
 }
+
+
+/* Pra-Bilangan: long-form explanation with readable mathematical representations. */
+#materi .pl-concept-heading #pl-concept-intro {
+  max-width: 780px;
+  margin: 12px 0 0;
+  color: #4D4B45;
+  font: 400 17px/1.72 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr);
+  align-items: start;
+  gap: 20px;
+}
+#materi .pl-concept-visual { align-self: start; }
+#materi .pl-concept-visual > div { min-width: 0; }
+#materi .pl-concept-rich-content {
+  color: #4D4B45;
+  font: 400 16px/1.78 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-rich-content p { margin: 0 0 14px; }
+#materi .pl-concept-rich-content h4 {
+  margin: 22px 0 7px;
+  color: var(--materi-ink, #141413);
+  font: 500 18px/1.4 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-concept-rich-content em { color: var(--materi-ink, #141413); }
+#materi .pl-prelab-table-wrap { overflow-x: auto; }
+#materi .pl-prelab-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--materi-ink, #141413);
+  font: 400 14px/1.5 "Fredoka", system-ui, sans-serif;
+  text-align: left;
+}
+#materi .pl-prelab-table th,
+#materi .pl-prelab-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+  white-space: nowrap;
+}
+#materi .pl-prelab-table thead th,
+#materi .pl-prelab-table tbody th { font-weight: 500; }
+#materi .pl-prelab-table thead th { color: var(--materi-muted, #6E6D68); }
+#materi .pl-prelab-note { margin: 14px 0 0; color: var(--materi-muted, #6E6D68); font: 400 14px/1.6 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-groups { display: grid; gap: 14px; }
+#materi .pl-prelab-groups > div { padding: 14px; border: 1px solid var(--materi-line, #EAE7E1); border-radius: 9px; background: #FFFFFF; }
+#materi .pl-prelab-groups strong,
+#materi .pl-prelab-quantity strong,
+#materi .pl-prelab-compare strong,
+#materi .pl-prelab-pattern strong { display: block; margin-bottom: 9px; color: var(--materi-ink, #141413); font: 500 15px/1.4 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-groups p { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 7px; }
+#materi .pl-prelab-token { display: inline-flex; padding: 5px 8px; border: 1px solid var(--materi-line, #EAE7E1); border-radius: 6px; color: var(--materi-ink, #141413); font: 400 13px/1.4 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-token.is-red { background: #F6ECE8; border-color: #E7CFC6; }
+#materi .pl-prelab-token.is-blue { background: #EDF1F5; border-color: #D6DEE6; }
+#materi .pl-prelab-pairing { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr); align-items: center; gap: 8px; }
+#materi .pl-prelab-pair-column { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#materi .pl-prelab-pair-column strong { margin-bottom: 3px; color: var(--materi-ink, #141413); font: 500 14px/1.4 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-pair-column span { display: block; padding: 8px; border: 1px solid var(--materi-line, #EAE7E1); border-radius: 7px; background: #FFFFFF; color: var(--materi-ink, #141413); font: 400 14px/1.4 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-pair-lines { display: flex; flex-direction: column; gap: 8px; color: var(--materi-muted, #6E6D68); text-align: center; }
+#materi .pl-prelab-quantity,
+#materi .pl-prelab-compare,
+#materi .pl-prelab-pattern { display: grid; gap: 16px; }
+#materi .pl-prelab-quantity > div,
+#materi .pl-prelab-compare > div,
+#materi .pl-prelab-pattern > div { padding: 14px; border: 1px solid var(--materi-line, #EAE7E1); border-radius: 9px; background: #FFFFFF; }
+#materi .pl-prelab-dots { display: flex; align-items: center; gap: 10px; margin: 0; color: #3B556E; font: 500 27px/1 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-dots.is-spread { justify-content: space-between; gap: 0; }
+#materi .pl-prelab-sequence { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--materi-ink, #141413); font: 500 27px/1.2 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-pattern small { color: var(--materi-muted, #6E6D68); font: 400 13px/1.5 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-bars { display: flex; align-items: end; gap: 9px; height: 54px; margin: 0 0 8px; }
+#materi .pl-prelab-bars i { display: block; width: 30px; border-radius: 4px 4px 0 0; background: #D8D3C9; }
+#materi .pl-prelab-bars i:nth-child(1) { height: 14px; }
+#materi .pl-prelab-bars i:nth-child(2) { height: 24px; }
+#materi .pl-prelab-bars i:nth-child(3) { height: 38px; }
+#materi .pl-prelab-bars i:nth-child(4) { height: 50px; }
+#materi .pl-prelab-prompt,
+#materi .pl-prelab-question { margin: 0 0 12px; color: var(--materi-ink, #141413); font: 500 15px/1.6 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-choices,
+#materi .pl-prelab-answers { display: flex; flex-wrap: wrap; gap: 8px; }
+#materi .pl-prelab-choices button,
+#materi .pl-prelab-answer { min-height: 40px; padding: 8px 11px; border: 1px solid var(--materi-line, #DCD8D0); border-radius: 7px; background: #FFFFFF; color: var(--materi-ink, #141413); font: 400 14px/1.4 "Fredoka", system-ui, sans-serif; cursor: pointer; }
+#materi .pl-prelab-choices button:hover,
+#materi .pl-prelab-answer:hover { background: #F5F4F1; }
+#materi .pl-prelab-choices button.is-selected,
+#materi .pl-prelab-answer.is-selected { border-color: #292724; background: #F2F0EC; }
+#materi .pl-prelab-answer.is-correct { border-color: #2E7D5B; background: #EDF5EF; }
+#materi .pl-prelab-answer.is-incorrect { border-color: #B65D54; background: #F8EFED; }
+#materi .pl-prelab-feedback { margin: 12px 0 0; padding: 10px 12px; border-radius: 7px; background: #F5F4F1; color: #4D4B45; font: 400 14px/1.6 "Fredoka", system-ui, sans-serif; }
+#materi .pl-prelab-feedback.is-success { background: #EDF5EF; color: #24583D; }
+#materi .pl-concept-row.is-understood .pl-concept-row-status { color: #2E7D5B; }
+#materi .pl-concept-row.is-understood .pl-concept-number { border-color: #2E7D5B; color: #24583D; background: #EDF5EF; }
+@media (max-width: 820px) {
+  #materi .pl-concept-layout { grid-template-columns: minmax(0, 1fr); }
+  #materi .pl-concept-visual { min-height: 0; }
+}
+@media (max-width: 620px) {
+  #materi .pl-concept-heading #pl-concept-intro { font-size: 16px; line-height: 1.68; }
+  #materi .pl-concept-rich-content { font-size: 16px; line-height: 1.72; }
+  #materi .pl-prelab-table { font-size: 13px; }
+  #materi .pl-prelab-pair-column span { padding: 7px 5px; font-size: 13px; }
+  #materi .pl-prelab-dots { gap: 7px; font-size: 24px; }
+  #materi .pl-prelab-sequence { gap: 8px; font-size: 25px; }
+}
