@@ -119,12 +119,20 @@
             '</article>',
           '</div>',
 
-          '<div class="pl-activity-head">',
+          '<div class="pl-article-shell" id="pl-module-article-shell" hidden>',
+            '<nav class="pl-article-toc" aria-label="Daftar isi modul">',
+              '<strong>Daftar isi</strong>',
+              '<ol id="pl-article-toc"></ol>',
+            '</nav>',
+            '<article class="pl-article" id="pl-module-article" lang="id"></article>',
+          '</div>',
+
+          '<div class="pl-activity-head" id="pl-activity-head">',
             '<h3>Urutan kegiatan modul</h3>',
             '<p>Slot aturan — urutan dan jenis kegiatan yang harus diselesaikan atau dapat dilewati berdasarkan rancangan pembelajaran.</p>',
           '</div>',
 
-          '<div class="pl-learning-sections">',
+          '<div class="pl-learning-sections" id="pl-learning-sections">',
             '<article class="pl-learning-slot">',
               '<span class="pl-eyebrow">Kegiatan 01</span>',
               '<h3>Materi inti</h3>',
@@ -163,7 +171,7 @@
             '</article>',
           '</div>',
 
-          '<div class="pl-detail-footer">',
+          '<div class="pl-detail-footer" id="pl-detail-footer">',
             '<p>Kerangka modul untuk audit UI. Konten, prasyarat, urutan wajib, dan pencatatan progres belum diaktifkan.</p>',
             '<button class="pl-text-action" type="button" data-pl-browse>',
               'Buka Jelajahi Materi',
@@ -212,15 +220,121 @@
       page.querySelector('#pl-program-view').hidden = false;
     }
 
+    function mountNumberLine(article) {
+      const lab = article.querySelector('[data-pl-numberline-lab]');
+      if (!lab || lab.dataset.ready === 'true') return;
+      lab.dataset.ready = 'true';
+      const range = lab.querySelector('[data-pl-numberline-input]');
+      const ticks = lab.querySelector('[data-pl-numberline-ticks]');
+      const point = lab.querySelector('[data-pl-numberline-point]');
+      const guide = lab.querySelector('[data-pl-numberline-guide]');
+      const label = lab.querySelector('[data-pl-numberline-label]');
+      const output = lab.querySelector('[data-pl-numberline-output]');
+      const description = lab.querySelector('[data-pl-numberline-description]');
+      if (!range || !ticks || !point || !guide || !label || !output || !description) return;
+
+      const xFor = (value) => 54 + ((value + 10) / 20) * 572;
+      ticks.innerHTML = Array.from({ length: 21 }, (_, index) => {
+        const value = index - 10;
+        const x = xFor(value);
+        const major = value % 5 === 0;
+        return '<line x1="' + x + '" y1="' + (major ? 67 : 71) + '" x2="' + x + '" y2="85" stroke="#77736D" stroke-width="' + (major ? 1.5 : 1) + '"/>' +
+          (major ? '<text x="' + x + '" y="110" text-anchor="middle" fill="#64615B" font-size="13">' + value + '</text>' : '');
+      }).join('');
+
+      const format = (value) => {
+        const textValue = Number.isInteger(value) ? String(value) : value.toFixed(1).replace('.', ',');
+        return textValue.replace('-', '−');
+      };
+      const update = () => {
+        const value = Number(range.value);
+        const x = xFor(value);
+        const color = value < 0 ? '#A66D36' : value > 0 ? '#2E7D5B' : '#292724';
+        point.setAttribute('cx', x);
+        point.setAttribute('fill', color);
+        guide.setAttribute('x1', x);
+        guide.setAttribute('x2', x);
+        label.setAttribute('x', x);
+        label.setAttribute('fill', color);
+        label.textContent = format(value);
+        output.textContent = format(value);
+        if (value < 0) description.textContent = 'Bilangan negatif: posisinya berada di sebelah kiri nol.';
+        else if (value > 0) description.textContent = 'Bilangan positif: posisinya berada di sebelah kanan nol.';
+        else description.textContent = 'Nol: berada tepat di titik asal, bukan bilangan positif maupun negatif.';
+        range.setAttribute('aria-valuetext', format(value));
+      };
+      range.addEventListener('input', update);
+      update();
+    }
+
+    function typesetModuleArticle(article) {
+      if (!article) return;
+      const mathjax = window.MathJax;
+      if (mathjax && typeof mathjax.typesetPromise === 'function') {
+        Promise.resolve(mathjax.startup && mathjax.startup.promise)
+          .then(() => {
+            if (!article.isConnected) return null;
+            if (mathjax.typesetClear) mathjax.typesetClear([article]);
+            return mathjax.typesetPromise([article]);
+          })
+          .then(() => {
+            if (typeof window.tandaiRumusMandiri === 'function') window.tandaiRumusMandiri(article);
+          })
+          .catch((error) => console.warn('MathJax gagal merender modul:', error));
+        return;
+      }
+      const script = document.getElementById('MathJax-script');
+      if (script && article.dataset.mathjaxWaiting !== 'true') {
+        article.dataset.mathjaxWaiting = 'true';
+        script.addEventListener('load', () => {
+          delete article.dataset.mathjaxWaiting;
+          typesetModuleArticle(article);
+        }, { once: true });
+      }
+    }
+
     function openModule(id) {
       const index = modules.findIndex((item) => item.id === id);
       if (index < 0) return;
       const module = modules[index];
+      const content = window.NalarineModuleContent && window.NalarineModuleContent[id];
+      const articleShell = page.querySelector('#pl-module-article-shell');
+      const article = page.querySelector('#pl-module-article');
+      const overview = page.querySelector('#pl-module-overview');
+      const activityHead = page.querySelector('#pl-activity-head');
+      const learningSections = page.querySelector('#pl-learning-sections');
+      const footer = page.querySelector('#pl-detail-footer');
+
       page.querySelector('#pl-module-title').textContent = module.name;
       page.querySelector('#pl-module-position').textContent =
         'Modul ' + String(index + 1).padStart(2, '0') + ' dari ' + String(modules.length).padStart(2, '0') + ' · Fondasi Matematika';
-      page.querySelector('#pl-module-summary').textContent =
-        'Slot deskripsi modul — diisi dengan ruang lingkup, kompetensi yang dituju, dan hasil belajar yang dapat diamati.';
+
+      if (content) {
+        page.querySelector('#pl-module-summary').textContent = content.summary;
+        overview.innerHTML =
+          '<article class="pl-slot"><b>Tujuan pembelajaran</b><p>' + content.objectives + '</p></article>' +
+          '<article class="pl-slot"><b>Prasyarat</b><p>' + content.prerequisite + '</p></article>';
+        article.innerHTML = content.html;
+        const headings = Array.from(article.querySelectorAll('section[id] > h3'));
+        page.querySelector('#pl-article-toc').innerHTML = headings.map((heading) => {
+          const section = heading.closest('section[id]');
+          return '<li><a href="#' + section.id + '">' + heading.textContent + '</a></li>';
+        }).join('');
+        articleShell.hidden = false;
+        activityHead.hidden = true;
+        learningSections.hidden = true;
+        footer.hidden = true;
+        mountNumberLine(article);
+        typesetModuleArticle(article);
+      } else {
+        page.querySelector('#pl-module-summary').textContent =
+          'Kerangka modul tersedia. Materi lengkap akan dimasukkan setelah cakupan dan urutan pembahasannya ditetapkan.';
+        articleShell.hidden = true;
+        activityHead.hidden = false;
+        learningSections.hidden = false;
+        footer.hidden = false;
+      }
+
       page.querySelector('#pl-program-view').hidden = true;
       page.querySelector('#pl-module-detail').hidden = false;
       page.querySelector('#pl-module-detail').scrollIntoView({ block: 'start', behavior: 'smooth' });
