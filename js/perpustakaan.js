@@ -114,14 +114,8 @@
 
     
     const preNumberLessons = window.NalarinePreNumberLessons || {};
-    const preNumberProgressKey = 'nalarine_library_prabilangan_progress_v1';
-    let preNumberProgress = {};
-    try {
-      const savedProgress = JSON.parse(window.localStorage.getItem(preNumberProgressKey) || '{}');
-      if (savedProgress && typeof savedProgress === 'object' && !Array.isArray(savedProgress)) preNumberProgress = savedProgress;
-    } catch (error) {}
 
-    const page = document.createElement('div');
+const page = document.createElement('div');
     page.className = 'pl-library';
     page.innerHTML = [
       '<header class="pl-page-head">',
@@ -184,14 +178,6 @@
               '<h2>Memahami matematika, selangkah demi selangkah</h2>',
               '<p>Mulai dari cara berpikir paling dasar, lalu bangun pemahaman yang saling terhubung.</p>',
             '</header>',
-            '<section class="pl-understanding-progress" aria-labelledby="pl-understanding-title">',
-              '<div class="pl-progress-heading">',
-                '<div><h3 id="pl-understanding-title">Pemahaman Pra-Bilangan</h3><p>Dihitung dari keenam konsep fondasi yang berhasil dipahami.</p></div>',
-                '<strong id="pl-understanding-value">0%</strong>',
-              '</div>',
-              '<div class="pl-progress-track" role="progressbar" aria-label="Progress pemahaman konsep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pl-understanding-bar"><span id="pl-understanding-fill" style="width:0%"></span></div>',
-              '<p class="pl-progress-note" id="pl-understanding-note">0 dari 6 konsep Pra-Bilangan dipahami</p>',
-            '</section>',
             '<div class="pl-map-section-head"><h3>Urutan perjalanan</h3><button class="pl-text-action" type="button" data-pl-repeat-story>Ulangi pembukaan</button></div>',
             '<div class="pl-path-list">',
               '<article class="pl-path-item pl-path-complete">',
@@ -221,21 +207,31 @@
             '<header class="pl-stage-heading"><p class="pl-kicker" id="pl-stage-eyebrow"></p><h2 id="pl-stage-title"></h2><p id="pl-stage-summary"></p></header>',
             '<div class="pl-concept-list" id="pl-concept-list"></div>',
             '<div class="pl-deep-reading-gate" id="pl-deep-reading-gate" hidden>',
-              '<div><h3>Pembahasan lengkap</h3><p>Uraian mendalam akan tersedia setelah rangkaian konsep dan pemeriksaan pemahaman diselesaikan.</p></div>',
+              '<div><h3>Pembahasan lengkap</h3><p>Uraian mendalam akan tersedia setelah seluruh konsep dasar Bilangan disusun.</p></div>',
               '<button type="button" class="pl-secondary-action" disabled aria-disabled="true">Belum terbuka</button>',
             '</div>',
           '</section>',
 
           '<section class="pl-concept-view" id="pl-concept-view" hidden>',
             '<div class="pl-stage-top"><button class="pl-text-action" type="button" data-pl-stage-back>← Kembali ke daftar konsep</button><span class="pl-stage-position" id="pl-concept-position"></span></div>',
-            '<header class="pl-concept-heading"><p class="pl-kicker" id="pl-concept-kicker">KONSEP DASAR</p><h2 id="pl-concept-title"></h2><p id="pl-concept-intro"></p></header>',
-            '<div class="pl-concept-layout">',
-              '<section class="pl-concept-visual"><h3 id="pl-concept-representation-title">Representasi konsep</h3><p id="pl-concept-representation-caption">Model untuk membantu membaca hubungan</p><div id="pl-concept-visual-art"></div></section>',
-              '<div class="pl-concept-support">',
-                '<section class="pl-concept-explanation"><h3>Pembahasan</h3><div id="pl-concept-explanation-content" class="pl-concept-rich-content"></div></section>',
-                '<section class="pl-concept-check"><h3>Pemeriksaan pemahaman</h3><div id="pl-concept-check-content"></div></section>',
-              '</div>',
-            '</div>',
+            '<article class="pl-concept-content-card">',
+              '<header class="pl-concept-heading">',
+                '<p class="pl-kicker" id="pl-concept-kicker">KONSEP DASAR</p>',
+                '<h2 id="pl-concept-title"></h2>',
+                '<p id="pl-concept-intro"></p>',
+              '</header>',
+              '<section class="pl-concept-representation" aria-labelledby="pl-concept-representation-title">',
+                '<div class="pl-concept-representation-heading">',
+                  '<h3 id="pl-concept-representation-title">Representasi konsep</h3>',
+                  '<p id="pl-concept-representation-caption">Model untuk membantu membaca hubungan</p>',
+                '</div>',
+                '<div id="pl-concept-visual-art"></div>',
+              '</section>',
+              '<section class="pl-concept-explanation" aria-label="Uraian materi">',
+                '<h3>Pembahasan</h3>',
+                '<div id="pl-concept-explanation-content" class="pl-concept-rich-content"></div>',
+              '</section>',
+            '</article>',
             '<div class="pl-concept-controls"><button type="button" class="pl-secondary-action" data-pl-concept-prev>Sebelumnya</button><button type="button" class="pl-primary-action" data-pl-concept-next>Konsep berikutnya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>',
           '</section>',
         '</div>',
@@ -365,52 +361,15 @@
       page.querySelector('#pl-stage-title').textContent = stage.title;
       page.querySelector('#pl-stage-summary').textContent = stage.summary;
       page.querySelector('#pl-stage-position').textContent = String(stage.concepts.length) + ' konsep';
-      page.querySelector('#pl-concept-list').innerHTML = stage.concepts.map((concept, index) => {
-        const isUnderstood = stageId === 'prabilangan' && preNumberProgress[concept.id] === true;
-        return [
-          '<button class="pl-concept-row', isUnderstood ? ' is-understood' : '', '" type="button" data-pl-concept="', index, '">',
-            '<span class="pl-concept-number">', String(index + 1).padStart(2, '0'), '</span>',
-            '<span class="pl-concept-row-copy"><strong>', concept.title, '</strong><span>', concept.detail, '</span></span>',
-            '<span class="pl-concept-row-status">', isUnderstood ? 'Dipahami' : 'Belum dipahami', '</span>',
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
-          '</button>'
-        ].join('');
-      }).join('');
+      page.querySelector('#pl-concept-list').innerHTML = stage.concepts.map((concept, index) => [
+        '<button class="pl-concept-row" type="button" data-pl-concept="', index, '">',
+          '<span class="pl-concept-number">', String(index + 1).padStart(2, '0'), '</span>',
+          '<span class="pl-concept-row-copy"><strong>', concept.title, '</strong><span>', concept.detail, '</span></span>',
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+        '</button>'
+      ].join('')).join('');
       page.querySelector('#pl-deep-reading-gate').hidden = stageId !== 'bilangan';
       showScreen('stage');
-    }
-
-    function renderUnderstandingProgress() {
-      const total = Object.keys(preNumberLessons).length;
-      const completed = Object.keys(preNumberLessons).filter((id) => preNumberProgress[id] === true).length;
-      const percent = Math.round((completed / total) * 100);
-      const value = page.querySelector('#pl-understanding-value');
-      const bar = page.querySelector('#pl-understanding-bar');
-      const fill = page.querySelector('#pl-understanding-fill');
-      const note = page.querySelector('#pl-understanding-note');
-      if (value) value.textContent = percent + '%';
-      if (bar) bar.setAttribute('aria-valuenow', String(percent));
-      if (fill) fill.style.width = percent + '%';
-      if (note) note.textContent = completed + ' dari ' + total + ' konsep Pra-Bilangan dipahami';
-    }
-
-    function renderPreNumberCheck(check) {
-      const conceptId = stages.prabilangan.concepts[activeConcept].id;
-      const alreadyUnderstood = preNumberProgress[conceptId] === true;
-      return [
-        '<div class="pl-prelab-check" data-prelab-check>',
-          '<p class="pl-prelab-question">', check.question, '</p>',
-          '<div class="pl-prelab-answers">',
-            check.options.map((option) => [
-              '<button type="button" class="pl-prelab-answer" data-prelab-answer data-correct="', option.correct ? 'true' : 'false',
-              '" data-feedback="', option.feedback.replace(/"/g, '&quot;'), '">', option.label, '</button>'
-            ].join('')).join(''),
-          '</div>',
-          '<p class="pl-prelab-feedback', alreadyUnderstood ? ' is-success' : '', '" data-prelab-check-feedback aria-live="polite">',
-            alreadyUnderstood ? 'Konsep ini sudah ditandai dipahami.' : 'Pilih satu jawaban untuk memeriksa pemahamanmu.',
-          '</p>',
-        '</div>'
-      ].join('');
     }
 
     function renderConcept(index) {
@@ -431,13 +390,11 @@
         page.querySelector('#pl-concept-representation-caption').textContent = lesson.representationCaption;
         page.querySelector('#pl-concept-visual-art').innerHTML = lesson.representation;
         page.querySelector('#pl-concept-explanation-content').innerHTML = lesson.explanation;
-        page.querySelector('#pl-concept-check-content').innerHTML = renderPreNumberCheck(lesson.check);
       } else {
         page.querySelector('#pl-concept-representation-title').textContent = 'Representasi konsep';
         page.querySelector('#pl-concept-representation-caption').textContent = 'Model untuk membantu membaca hubungan';
         page.querySelector('#pl-concept-visual-art').innerHTML = svgForScene(['objects', 'tablet', 'network', 'fields', 'tally', 'path', 'orbit', 'network'][activeConcept]);
         page.querySelector('#pl-concept-explanation-content').innerHTML = '<div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div>';
-        page.querySelector('#pl-concept-check-content').innerHTML = '<div class="pl-content-placeholder pl-content-placeholder-short" aria-label="Area pemeriksaan pemahaman"></div>';
       }
       showScreen('concept');
     }
@@ -571,8 +528,6 @@
       setView(tabs[next].name);
     });
 
-    renderUnderstandingProgress();
-
     page.addEventListener('click', (event) => {
       const target = event.target.closest('button');
       if (!target) return;
@@ -593,25 +548,6 @@
       else if (target.matches('[data-pl-concept-next]')) {
         if (activeConcept < stages[activeStage].concepts.length - 1) renderConcept(activeConcept + 1);
         else renderStage(activeStage);
-      } else if (target.matches('[data-prelab-answer]')) {
-        const check = target.closest('[data-prelab-check]');
-        if (!check || activeStage !== 'prabilangan') return;
-        const feedback = check.querySelector('[data-prelab-check-feedback]');
-        const correct = target.dataset.correct === 'true';
-        check.querySelectorAll('[data-prelab-answer]').forEach((button) => {
-          button.classList.remove('is-selected', 'is-correct', 'is-incorrect');
-          if (button === target) button.classList.add(correct ? 'is-correct' : 'is-incorrect');
-        });
-        if (feedback) {
-          feedback.textContent = target.dataset.feedback || '';
-          feedback.classList.toggle('is-success', correct);
-        }
-        if (correct) {
-          const conceptId = stages.prabilangan.concepts[activeConcept].id;
-          preNumberProgress[conceptId] = true;
-          try { window.localStorage.setItem(preNumberProgressKey, JSON.stringify(preNumberProgress)); } catch (error) {}
-          renderUnderstandingProgress();
-        }
       } else if (target.matches('[data-pl-back]')) showProgram();
       else if (target.matches('[data-pl-module]') && !target.disabled) openModule(target.dataset.plModule);
     });
