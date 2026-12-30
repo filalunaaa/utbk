@@ -20,63 +20,63 @@
         kicker: 'MULAI DARI KEHIDUPAN MANUSIA',
         title: 'Jauh sebelum menjadi pelajaran, matematika hadir dalam kehidupan',
         paragraphs: [
-          'Bayangkan sekelompok manusia harus menyimpan bekal untuk perjalanan beberapa hari. Mereka perlu memperkirakan persediaan yang tersisa, membagi makanan untuk setiap anggota, dan menentukan kapan harus kembali mencari sumber makanan. Tidak ada buku rumus untuk membantu mereka. Mereka mengandalkan pengamatan, ingatan, pengalaman, dan kesepakatan dengan orang lain.',
-          'Pertanyaan sederhana seperti itu sesungguhnya memuat gagasan matematika: berapa banyak, seberapa jauh, berapa lama, mana yang lebih besar, dan bagaimana sesuatu berubah. Manusia tidak harus mengenal simbol angka untuk mulai berhadapan dengan persoalan tersebut. Mereka hanya perlu menyadari bahwa keadaan di sekelilingnya memiliki jumlah, ukuran, pola, dan hubungan yang dapat dibandingkan.',
-          'Matematika tumbuh dari usaha panjang untuk memahami hubungan-hubungan itu. Ia tidak ditemukan oleh satu orang dalam satu masa, melainkan berkembang melalui pengalaman dan pemikiran banyak masyarakat. Untuk melihat bagaimana prosesnya berlangsung, kita perlu kembali ke masa ketika angka belum ditulis seperti sekarang.',
+          'Coba bayangkan kamu harus menyiapkan perjalanan tanpa jam, kalkulator, atau catatan angka. Kamu tetap perlu memperkirakan bekal, membagi makanan, dan menentukan kapan harus mencari persediaan lagi. Orang-orang pada masa lampau menghadapi persoalan serupa, meski cara mereka menyelesaikannya tentu berbeda-beda.',
+          'Di balik hal-hal sederhana itu ada pertanyaan matematika: berapa banyak, seberapa jauh, mana yang lebih besar, dan bagaimana sesuatu berubah? Untuk menjawabnya, manusia tidak harus mengenal simbol angka lebih dulu. Mereka cukup mengamati benda, membandingkan jumlah, mengenali ukuran, dan mencari keteraturan.',
+          'Jadi, matematika bukan bermula dari halaman buku atau rumus di papan tulis. Ia tumbuh perlahan dari berbagai kebutuhan manusia, lalu berkembang menjadi cara untuk memahami hubungan di sekitar kita. Mari telusuri perjalanannya, dari hal yang paling mendasar.'
         ]
       },
       {
         kicker: 'SEBELUM ADA ANGKA TERTULIS',
         title: 'Manusia lebih dahulu belajar mengenali kuantitas',
         paragraphs: [
-          'Kelompok manusia yang hidup dengan berburu, meramu, dan berpindah tempat harus memperhatikan jumlah anggota, bekal, hasil buruan, serta persediaan yang dapat dibawa. Mereka perlu mengetahui apakah makanan cukup untuk dibagikan, apakah hasil yang terkumpul bertambah, dan apakah satu kelompok memiliki lebih banyak daripada kelompok lain. Kemampuan membedakan banyak dan sedikit mempunyai arti langsung bagi kehidupan sehari-hari.',
-          'Perbandingan bahkan dapat dilakukan tanpa menyebut angka. Bayangkan setiap orang dalam suatu kelompok dipasangkan dengan satu bagian makanan. Jika semua orang mendapat pasangan, jumlah bagian dan jumlah orang sama banyak. Jika masih ada orang yang belum mendapat pasangan, persediaannya lebih sedikit daripada kebutuhan. Cara memasangkan satu dengan satu ini merupakan salah satu cara memahami kesetaraan kuantitas.',
-          'Sejumlah benda prasejarah memiliki guratan yang pernah ditafsirkan sebagai penanda hitungan. Namun, kegunaan beberapa artefak masih diperdebatkan; guratan tidak selalu membuktikan adanya sistem bilangan. Bukti yang tersedia mengingatkan kita bahwa perkembangan matematika awal berlangsung jauh sebelum catatan tertulis, dan tidak seluruh tahapannya dapat diketahui dengan pasti.',
+          'Sebelum ada angka tertulis, manusia sudah perlu tahu apakah bekal mereka cukup, berapa banyak hasil buruan terkumpul, dan apakah persediaan bisa dibagi untuk semua anggota kelompok. Kemampuan membedakan banyak dan sedikit bukan sekadar urusan hitung-hitungan. Dalam kehidupan sehari-hari, kemampuan itu membantu orang mengambil keputusan.',
+          'Jumlah bahkan bisa dibandingkan tanpa menyebut angka. Misalnya, setiap orang dipasangkan dengan satu bagian makanan. Kalau semua orang mendapat pasangan, jumlah orang dan bagian makanan sama banyak. Kalau masih ada orang yang belum mendapat bagian, persediaannya belum cukup. Cara sederhana ini menunjukkan bahwa kita bisa membandingkan kuantitas sebelum mengenal lambang bilangan.',
+          'Beberapa benda prasejarah memiliki guratan yang pernah ditafsirkan sebagai catatan hitung. Namun, arti sejumlah artefak masih diperdebatkan. Kita tidak bisa memastikan bahwa setiap guratan adalah angka. Yang lebih jelas, kebutuhan untuk mengenali kuantitas sudah ada jauh sebelum manusia memakai sistem bilangan tertulis.'
         ]
       },
       {
         kicker: 'KETIKA MANUSIA MULAI MENETAP',
         title: 'Pertanian dan perdagangan membuat pencatatan semakin penting',
         paragraphs: [
-          'Ketika sebagian masyarakat mulai menetap dan mengembangkan pertanian, cara mereka mengelola sumber daya ikut berubah. Hasil panen perlu disimpan untuk masa berikutnya, benih harus disisihkan, hewan ternak perlu dihitung, dan hasil produksi harus dibagikan. Pertukaran barang juga menuntut kesepakatan tentang jumlah dan nilai. Urusan semacam ini melibatkan banyak orang serta berlangsung dari satu musim ke musim berikutnya.',
-          'Ingatan tetap berguna, tetapi tidak selalu cukup untuk mencatat persediaan dan kewajiban yang terus bertambah. Di wilayah Mesopotamia, bukti arkeologis menunjukkan penggunaan benda pencatat dan kemudian sistem tulisan untuk merekam barang yang disimpan atau dipertukarkan. Pencatatan tersebut mendorong cara berhitung yang lebih teratur karena seseorang harus membandingkan jumlah, mengelompokkan barang, dan memastikan catatan sesuai dengan keadaan.',
-          'Kebutuhan mengukur tanah, membagi hasil, membangun tempat tinggal, dan mengatur pekerjaan juga memperluas penggunaan pengetahuan matematis. Dari persoalan praktis inilah banyak teknik perhitungan dan pengukuran berkembang menjadi pengetahuan yang dapat diajarkan serta digunakan kembali.',
+          'Ketika sebagian masyarakat mulai menetap dan bertani, urusan sehari-hari ikut berubah. Hasil panen perlu disimpan, benih harus disisihkan, ternak perlu dihitung, dan makanan perlu dibagi. Saat barang mulai dipertukarkan, orang juga perlu menyepakati berapa banyak yang diberikan dan diterima. Semua itu membuat catatan semakin berguna.',
+          'Ingatan saja tidak selalu cukup ketika persediaan, barang, dan kewajiban terus bertambah. Di Mesopotamia, bukti arkeologis menunjukkan bahwa masyarakat menggunakan benda pencatat, lalu sistem tulisan, untuk merekam barang yang disimpan atau dipertukarkan. Catatan seperti ini membuat orang perlu menghitung dengan lebih teratur, mengelompokkan barang, dan mencocokkan jumlah dengan keadaan sebenarnya.',
+          'Ada kebutuhan lain yang ikut mendorong perkembangan matematika: mengukur tanah, membagi hasil panen, membangun tempat tinggal, dan mengatur pekerjaan. Cara menghitung dan mengukur yang awalnya dipakai untuk menyelesaikan urusan praktis kemudian disusun, diajarkan, dan digunakan kembali.'
         ]
       },
       {
         kicker: 'DI BERBAGAI PERADABAN',
         title: 'Setiap masyarakat mengembangkan cara untuk memahami dunianya',
         paragraphs: [
-          'Di Mesopotamia, para juru tulis menggunakan tablet tanah liat untuk mencatat transaksi, mengerjakan perhitungan, dan menyusun pengetahuan tentang bilangan. Sistem bilangan berbasis enam puluh yang berkembang di kawasan itu meninggalkan jejak hingga sekarang, antara lain pada pembagian satu jam menjadi enam puluh menit dan satu menit menjadi enam puluh detik.',
-          'Di Mesir, pengelolaan pertanian di sekitar Sungai Nil, pembagian wilayah, pembangunan, dan pengamatan musim memerlukan aritmetika, geometri, serta penanggalan. Pengukuran membantu masyarakat menangani persoalan yang tidak dapat diselesaikan hanya dengan perkiraan. Pengetahuan serupa juga berkembang di wilayah lain, dengan bentuk, lambang, dan tujuan yang mengikuti kebutuhan masing-masing masyarakat.',
-          'India, Tiongkok, Yunani, dan berbagai pusat pengetahuan lain memiliki sejarah matematika yang berbeda-beda. Karena itu, sejarah matematika tidak tepat jika diceritakan seolah-olah hanya bergerak dari satu peradaban menuju peradaban berikutnya. Banyak gagasan tumbuh secara mandiri, sementara sebagian lainnya bertemu melalui perdagangan, perjalanan, penerjemahan, dan pertukaran ilmu.',
+          'Di Mesopotamia, para juru tulis memakai tablet tanah liat untuk mencatat transaksi dan mengerjakan perhitungan. Masyarakat di wilayah ini juga mengembangkan sistem bilangan berbasis enam puluh. Jejaknya masih kita temui sekarang: satu jam dibagi menjadi enam puluh menit, dan satu menit menjadi enam puluh detik.',
+          'Di Mesir, masyarakat membutuhkan aritmetika, geometri, dan penanggalan untuk mengelola pertanian di sekitar Sungai Nil, membagi wilayah, serta membangun bangunan. Mengukur dengan lebih teliti membantu mereka menyelesaikan persoalan yang sulit ditangani hanya dengan perkiraan. Masyarakat lain mengembangkan pengetahuan serupa sesuai kebutuhan dan pengalaman mereka sendiri.',
+          'India, Tiongkok, Yunani, dan banyak wilayah lain punya sejarah matematika masing-masing. Karena itu, perkembangan matematika bukan cerita satu peradaban yang menemukan semuanya lalu mengajarkannya kepada dunia. Ada gagasan yang berkembang secara mandiri, ada pula yang saling bertemu lewat perdagangan, perjalanan, penerjemahan, dan pertukaran pengetahuan.'
         ]
       },
       {
         kicker: 'DARI CARA MENGHITUNG MENUJU CARA MEMBUKTIKAN',
-        title: 'Matematika berkembang ketika manusia mencari alasan',
+        title: 'Matematika berkembang ketika manusia mulai mencari alasan',
         paragraphs: [
-          'Teknik menghitung dapat membantu seseorang memperoleh jawaban untuk suatu persoalan. Namun, muncul pertanyaan yang lebih luas: apakah cara tersebut selalu berlaku? Mengapa hubungan antara dua ukuran tetap benar? Bagaimana kita dapat memastikan bahwa suatu hasil bukan sekadar kebetulan dari satu contoh?',
-          'Pertanyaan semacam itu mendorong matematika bergerak melampaui penyelesaian kasus tertentu. Dalam tradisi matematika Yunani kuno, penalaran deduktif dan pembuktian berkembang menjadi cara penting untuk menunjukkan mengapa suatu pernyataan berlaku. Geometri, misalnya, tidak hanya membahas cara menggambar bentuk atau mengukur bidang, tetapi juga hubungan yang dapat dijelaskan dan dibuktikan secara umum.',
-          'Perubahan ini tidak menghapus kegunaan praktis matematika. Sebaliknya, perhitungan, pengukuran, pengamatan, dan pembuktian saling memperkaya. Matematika menjadi sekaligus alat untuk menyelesaikan persoalan dan cara untuk menguji apakah suatu gagasan benar.',
+          'Mendapatkan jawaban untuk sebuah persoalan belum selalu cukup. Kita juga ingin tahu: mengapa cara itu berhasil? Apakah hasilnya tetap benar untuk contoh lain? Bagaimana memastikan bahwa hubungan yang kita temukan bukan sekadar kebetulan?',
+          'Pertanyaan seperti ini mendorong matematika berkembang melampaui kegiatan menghitung. Dalam tradisi matematika Yunani kuno, penalaran deduktif dan pembuktian menjadi cara penting untuk menunjukkan mengapa suatu pernyataan berlaku. Geometri, misalnya, bukan hanya soal menggambar bentuk atau mencari ukuran. Kita juga mempelajari hubungan di balik bentuk itu dan alasan mengapa hubungan tersebut benar.',
+          'Perkembangan ini tidak membuat matematika menjauh dari kehidupan sehari-hari. Menghitung, mengukur, mengamati, dan membuktikan justru saling melengkapi. Matematika menjadi alat untuk menyelesaikan persoalan sekaligus cara untuk menguji apakah suatu gagasan memang masuk akal.'
         ]
       },
       {
         kicker: 'GAGASAN YANG SALING BERTEMU',
         title: 'Sistem angka yang kita gunakan menyimpan sejarah pertukaran ilmu',
         paragraphs: [
-          'Lambang angka yang kita gunakan sehari-hari merupakan hasil perjalanan panjang. Sistem nilai tempat berbasis sepuluh, yang menggunakan sembilan digit dan nol, berkembang dalam tradisi matematika India. Keistimewaannya terletak pada posisi: digit yang sama dapat menunjukkan nilai berbeda bergantung pada tempatnya, sementara nol dapat menandai posisi yang kosong.',
-          'Sistem tersebut dipelajari dan dikembangkan lebih lanjut oleh para ilmuwan di dunia Islam. Karya berbahasa Arab tentang perhitungan dengan angka India membantu menjelaskan metode itu dan menjadi salah satu jalur penyebarannya ke Eropa. Dalam proses tersebut, pengetahuan tidak sekadar dipindahkan; para cendekiawan menerjemahkan, mengolah, mengkritik, dan menambahkan gagasan baru.',
-          'Perjalanan ini memperlihatkan bahwa matematika dibentuk oleh hubungan antarmasyarakat. Cara menulis bilangan, metode aljabar, astronomi, dan berbagai teknik hitung terus berubah ketika orang dari tempat dan masa berbeda saling mempelajari hasil pekerjaan satu sama lain.',
+          'Cara kita menulis angka sekarang terbentuk melalui perjalanan panjang. Sistem nilai tempat berbasis sepuluh yang memakai digit 0 sampai 9 berkembang dalam tradisi matematika India. Keunggulannya ada pada posisi: digit yang sama bisa bernilai berbeda, bergantung pada tempatnya. Nol juga membantu menandai posisi yang tidak berisi nilai.',
+          'Sistem ini kemudian dipelajari dan dikembangkan oleh para ilmuwan di dunia Islam. Karya berbahasa Arab tentang perhitungan dengan angka India ikut menjelaskan metode tersebut dan menjadi salah satu jalur penyebarannya ke Eropa. Dalam prosesnya, para cendekiawan tidak hanya menerjemahkan pengetahuan, tetapi juga mengolah, mengkritik, dan menambahkan gagasan baru.',
+          'Perjalanan angka memperlihatkan bahwa matematika tumbuh melalui hubungan antarmasyarakat. Cara menulis bilangan, aljabar, astronomi, dan teknik hitung terus berkembang ketika orang dari tempat dan masa berbeda saling mempelajari hasil pekerjaan satu sama lain.'
         ]
       },
       {
         kicker: 'MATEMATIKA PADA MASA KINI',
         title: 'Dari kebutuhan sehari-hari hingga memahami dunia modern',
         paragraphs: [
-          'Matematika sekarang hadir dalam banyak kegiatan yang mungkin tidak langsung terlihat sebagai kegiatan berhitung. Prakiraan cuaca menggunakan model untuk mempelajari perubahan atmosfer. Sistem navigasi memperhitungkan posisi dan jarak. Pemeriksaan medis dapat mengolah sinyal dan citra, sedangkan komunikasi digital mengandalkan metode untuk menyimpan, mengirim, dan memeriksa informasi.',
-          'Di balik penerapannya, terdapat gagasan yang sama dengan persoalan manusia pada masa lampau: mengenali besaran, mencari pola, mengukur perubahan, dan memahami hubungan. Perbedaannya terletak pada tingkat kerumitan, ketelitian, serta alat yang tersedia. Komputer dapat mengerjakan perhitungan dalam jumlah sangat besar, tetapi manusia tetap perlu menyusun model, menentukan asumsi, dan menilai apakah hasilnya masuk akal.',
-          'Perjalanan belajar kita dimulai dari dasar yang sering dianggap sederhana: mengenali objek, mengelompokkan, memasangkan, membandingkan, dan menemukan pola. Dari fondasi itu, kita akan memahami kuantitas dan bilangan, lalu mempelajari bagaimana gagasan matematika saling terhubung. Tujuannya bukan sekadar menghafal rumus, melainkan membangun cara berpikir yang dapat digunakan untuk memahami persoalan baru.',
+          'Sekarang, kita mungkin tidak merasa sedang memakai matematika saat membuka peta digital, melihat prakiraan cuaca, atau mengirim pesan. Padahal, semua itu melibatkan perhitungan dan model. Sistem navigasi memperkirakan posisi serta jarak, prakiraan cuaca mempelajari perubahan atmosfer, dan komunikasi digital memakai metode untuk menyimpan serta memeriksa informasi.',
+          'Di balik teknologi yang rumit itu, gagasannya masih berhubungan dengan kebutuhan manusia sejak dulu: mengenali besaran, mencari pola, mengukur perubahan, dan memahami hubungan. Komputer bisa menghitung dalam jumlah sangat besar, tetapi manusia tetap perlu menentukan model, memilih asumsi, dan memeriksa apakah hasilnya masuk akal.',
+          'Dari sini perjalanan belajar kita dimulai. Kita akan mengenali objek, mengelompokkan, memasangkan, membandingkan, dan menemukan pola sebelum masuk ke kuantitas dan bilangan. Dasar-dasar ini mungkin terlihat sederhana, tetapi dari sinilah cara berpikir matematika mulai terbentuk.'
         ]
       }
     ];
