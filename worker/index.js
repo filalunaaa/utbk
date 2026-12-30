@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "f20f245171ae1bd326b45977c43c83283b9e084a";
-const FRONTEND_BUILD = "nalarine-fields-onboarding-20261230-01";
+const FRONTEND_COMMIT = "e67efa5a366da7dc57b0a7b81edfcdeb10b745c8";
+const FRONTEND_BUILD = "perpustakaan-ui-audit-20261230-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
