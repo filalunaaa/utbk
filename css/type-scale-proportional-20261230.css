@@ -1,0 +1,140 @@
+/* Nalarine responsive type scale
+   Restores readable mobile text sizes across the app without changing desktop.
+   User preference: Kecil / Normal / Besar remains the source of the minimum scale. */
+
+:root {
+  --nl-mobile-body-min: 14.5px;
+  --nl-mobile-meta-min: 12.5px;
+  --nl-mobile-h1-min: 28px;
+  --nl-mobile-h2-min: 22px;
+  --nl-mobile-h3-min: 18px;
+  --nl-mobile-h4-min: 16px;
+}
+
+:root[data-teks="kecil"] {
+  --nl-mobile-body-min: 13.5px;
+  --nl-mobile-meta-min: 12px;
+  --nl-mobile-h1-min: 26px;
+  --nl-mobile-h2-min: 21px;
+  --nl-mobile-h3-min: 17px;
+  --nl-mobile-h4-min: 15px;
+}
+
+:root[data-teks="besar"] {
+  --nl-mobile-body-min: 15.5px;
+  --nl-mobile-meta-min: 13.5px;
+  --nl-mobile-h1-min: 30px;
+  --nl-mobile-h2-min: 24px;
+  --nl-mobile-h3-min: 20px;
+  --nl-mobile-h4-min: 17px;
+}
+
+@media screen and (max-width: 1023px) {
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :where(
+    p, li, label, button, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    select, textarea, td, th, summary, a, span, div, strong, b, em
+  ):not(mjx-container):not(mjx-container *):not(svg):not(svg *) {
+    font-size: max(var(--nl-mobile-body-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :where(
+    small, time, figcaption, .muted, [class*="meta"], [class*="caption"],
+    [class*="overline"], [class*="eyebrow"]
+  ):not(mjx-container):not(mjx-container *):not(svg):not(svg *) {
+    font-size: max(var(--nl-mobile-meta-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :where(h1) {
+    font-size: max(var(--nl-mobile-h1-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :where(h2) {
+    font-size: max(var(--nl-mobile-h2-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :where(h3) {
+    font-size: max(var(--nl-mobile-h3-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :where(h4) {
+    font-size: max(var(--nl-mobile-h4-min), 1em) !important;
+  }
+
+  /* The shared form stylesheet intentionally has strong selectors and
+     !important declarations. Repeat its scope here so mobile fields inherit
+     the same readable scale after every page stylesheet has loaded. */
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):not(#naro-ai-input),
+    textarea:not(#naro-ai-input),
+    select
+  ):not([data-field-style="exempt"]) {
+    font-size: max(var(--nl-mobile-body-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] :is(
+    #welcome, #onboarding, #menu, #materi, #setup, #kuis, #tryout,
+    #hasil, #review, #koleksi, #bank, #statistik, #rekomendasi,
+    #pengaturan, #profil, #laporan-admin, #riwayatdetail, #naro-ai-panel
+  ) :is(
+    .lt-combobox-trigger, .nl-lab-trigger, button[aria-haspopup="listbox"],
+    [role="combobox"]:not(input):not(select)
+  ):not([data-field-style="exempt"]) {
+    font-size: max(var(--nl-mobile-body-min), 1em) !important;
+  }
+
+  /* Compact navigation keeps its own role, but is no longer rendered at
+     10px-sized labels on phones. */
+  :root body[data-hal="menu"] :is(
+    .side-nav, .bottomnav, .topbar, .mobile-page-name,
+    .sidebar-head, .side-profil
+  ) :is(a, button, span, small, strong, b) {
+    font-size: max(var(--nl-mobile-meta-min), 1em) !important;
+  }
+
+  /* Dashboard's nested card selectors use two IDs, so give their text the
+     same accessible floor rather than letting old tiny labels win. */
+  :root body[data-hal="menu"] #menu :is(
+    #mulai-belajar, #kartu-hitung, #kartu-grafik, #kartu-ringkasan,
+    #kartu-perkuat, #kartu-berita
+  ) :where(
+    p, li, label, button, input, select, textarea, td, th, summary,
+    a, span, div, small, strong, b, em
+  ):not(svg):not(svg *):not(mjx-container):not(mjx-container *) {
+    font-size: max(var(--nl-mobile-body-min), 1em) !important;
+  }
+
+  :root body[data-hal="menu"] #menu :is(
+    #mulai-belajar, #kartu-hitung, #kartu-grafik, #kartu-ringkasan,
+    #kartu-perkuat, #kartu-berita
+  ) :where(small, .muted, [class*="meta"], [class*="caption"]) {
+    font-size: max(var(--nl-mobile-meta-min), 1em) !important;
+  }
+}
