@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "337e340c81c88843717798ad6234213bbcbcdf1f";
-const FRONTEND_BUILD = "library-conversational-copy-20261230-01";
+const FRONTEND_COMMIT = "328d69b66536bfc3e65e4440ec4872a6ddeac0c6";
+const FRONTEND_BUILD = "library-conversational-copy-20261230-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
