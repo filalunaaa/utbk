@@ -230,10 +230,9 @@
             '<div class="pl-stage-top"><button class="pl-text-action" type="button" data-pl-stage-back>← Kembali ke daftar konsep</button><span class="pl-stage-position" id="pl-concept-position"></span></div>',
             '<header class="pl-concept-heading"><p class="pl-kicker" id="pl-concept-kicker">KONSEP DASAR</p><h2 id="pl-concept-title"></h2><p id="pl-concept-intro"></p></header>',
             '<div class="pl-concept-layout">',
-              '<section class="pl-concept-visual"><div id="pl-concept-visual-art"></div><h3 id="pl-concept-representation-title">Representasi konsep</h3><p id="pl-concept-representation-caption">Model untuk membantu membaca hubungan</p></section>',
+              '<section class="pl-concept-visual"><h3 id="pl-concept-representation-title">Representasi konsep</h3><p id="pl-concept-representation-caption">Model untuk membantu membaca hubungan</p><div id="pl-concept-visual-art"></div></section>',
               '<div class="pl-concept-support">',
                 '<section class="pl-concept-explanation"><h3>Pembahasan</h3><div id="pl-concept-explanation-content" class="pl-concept-rich-content"></div></section>',
-                '<section class="pl-concept-experiment"><h3>Eksplorasi</h3><div id="pl-concept-experiment-content"></div></section>',
                 '<section class="pl-concept-check"><h3>Pemeriksaan pemahaman</h3><div id="pl-concept-check-content"></div></section>',
               '</div>',
             '</div>',
@@ -432,14 +431,12 @@
         page.querySelector('#pl-concept-representation-caption').textContent = lesson.representationCaption;
         page.querySelector('#pl-concept-visual-art').innerHTML = lesson.representation;
         page.querySelector('#pl-concept-explanation-content').innerHTML = lesson.explanation;
-        page.querySelector('#pl-concept-experiment-content').innerHTML = lesson.experiment;
         page.querySelector('#pl-concept-check-content').innerHTML = renderPreNumberCheck(lesson.check);
       } else {
         page.querySelector('#pl-concept-representation-title').textContent = 'Representasi konsep';
         page.querySelector('#pl-concept-representation-caption').textContent = 'Model untuk membantu membaca hubungan';
         page.querySelector('#pl-concept-visual-art').innerHTML = svgForScene(['objects', 'tablet', 'network', 'fields', 'tally', 'path', 'orbit', 'network'][activeConcept]);
         page.querySelector('#pl-concept-explanation-content').innerHTML = '<div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div>';
-        page.querySelector('#pl-concept-experiment-content').innerHTML = '<div class="pl-content-placeholder pl-content-placeholder-short" aria-label="Area interaksi konsep"></div>';
         page.querySelector('#pl-concept-check-content').innerHTML = '<div class="pl-content-placeholder pl-content-placeholder-short" aria-label="Area pemeriksaan pemahaman"></div>';
       }
       showScreen('concept');
@@ -596,12 +593,6 @@
       else if (target.matches('[data-pl-concept-next]')) {
         if (activeConcept < stages[activeStage].concepts.length - 1) renderConcept(activeConcept + 1);
         else renderStage(activeStage);
-      } else if (target.matches('[data-prelab-demo]')) {
-        const experiment = target.closest('.pl-concept-experiment');
-        if (!experiment) return;
-        experiment.querySelectorAll('[data-prelab-demo]').forEach((button) => button.classList.toggle('is-selected', button === target));
-        const output = experiment.querySelector('[data-prelab-demo-output]');
-        if (output) output.textContent = target.dataset.output || '';
       } else if (target.matches('[data-prelab-answer]')) {
         const check = target.closest('[data-prelab-check]');
         if (!check || activeStage !== 'prabilangan') return;
