@@ -108,7 +108,7 @@
             '</div>',
           '</div>',
 
-          '<div class="pl-module-overview">',
+          '<div class="pl-module-overview" id="pl-module-overview">',
             '<article class="pl-slot">',
               '<b>Tujuan pembelajaran</b>',
               '<p>Slot isi — rumuskan kemampuan yang dapat ditunjukkan siswa setelah menyelesaikan modul.</p>',
