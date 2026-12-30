@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "eeba0696cff2714ff659061004e3f4b9d694676d";
-const FRONTEND_BUILD = "mengenal-bilangan-module-20261230-01";
+const FRONTEND_COMMIT = "e3f77f87aebbcbdd2c3275c78ea2e48473877101";
+const FRONTEND_BUILD = "mengenal-bilangan-module-20261230-02";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
