@@ -100,20 +100,38 @@
         title: 'Bilangan',
         summary: 'Memahami makna bilangan, cara penulisannya, nilai tempat, garis bilangan, serta hubungan antara kelompok bilangan.',
         concepts: [
-          { id: 'makna-bilangan', title: 'Makna bilangan', detail: 'Apa yang sebenarnya dinyatakan oleh bilangan?' },
-          { id: 'lambang-bilangan', title: 'Bilangan dan lambangnya', detail: 'Membedakan nilai dengan simbol yang mewakilinya.' },
-          { id: 'sistem-desimal', title: 'Sistem desimal', detail: 'Mengenali digit dan sistem basis sepuluh.' },
-          { id: 'nilai-tempat', title: 'Nilai tempat', detail: 'Memahami nilai digit berdasarkan posisinya.' },
-          { id: 'kedudukan-nol', title: 'Kedudukan nol', detail: 'Memahami nol sebagai kuantitas dan penanda tempat.' },
-          { id: 'garis-bilangan', title: 'Garis bilangan', detail: 'Memahami posisi dan jarak.' },
-          { id: 'membandingkan-bilangan', title: 'Membandingkan bilangan', detail: 'Menentukan hubungan antara dua nilai.' },
-          { id: 'kelompok-bilangan', title: 'Kelompok bilangan', detail: 'Mengenali klasifikasi dan hubungan himpunan bilangan.' }
+          { id: 'makna-bilangan', sectionId: 'pl-bilangan-konsep', title: 'Makna bilangan', detail: 'Memahami hal yang dapat dinyatakan oleh bilangan.' },
+          { id: 'lambang-bilangan', sectionId: 'pl-bilangan-lambang', title: 'Bilangan dan lambangnya', detail: 'Membedakan nilai dengan lambang yang mewakilinya.' },
+          { id: 'sistem-desimal', sectionId: 'pl-bilangan-desimal', title: 'Sistem desimal dan nilai tempat', detail: 'Membaca digit berdasarkan posisinya dalam basis sepuluh.' },
+          { id: 'kedudukan-nol', sectionId: 'pl-bilangan-nol', title: 'Mengapa nol penting?', detail: 'Memahami nol sebagai kuantitas dan penanda tempat.' },
+          { id: 'garis-bilangan', sectionId: 'pl-bilangan-garis', title: 'Garis bilangan', detail: 'Membaca posisi, arah, dan jarak antarnilai.' },
+          { id: 'kelompok-bilangan', sectionId: 'pl-bilangan-himpunan', title: 'Kelompok bilangan', detail: 'Mengenali bilangan asli, bulat, rasional, irasional, dan real.' },
+          { id: 'tanda-bilangan', sectionId: 'pl-bilangan-tanda', title: 'Bilangan positif dan negatif', detail: 'Memahami arah bilangan dan nilai mutlak.' },
+          { id: 'urut-bilangan', sectionId: 'pl-bilangan-urut', title: 'Membandingkan dan mengurutkan', detail: 'Menentukan hubungan dan urutan beberapa bilangan.' },
+          { id: 'intuisi-bilangan', sectionId: 'pl-bilangan-intuisi', title: 'Intuisi bilangan', detail: 'Memperkirakan besar nilai dan memeriksa kewajaran hasil.' },
+          { id: 'contoh-bilangan', sectionId: 'pl-bilangan-contoh', title: 'Mencoba konsep lewat contoh', detail: 'Melihat cara konsep bilangan digunakan dalam persoalan.' },
+          { id: 'kesalahan-bilangan', sectionId: 'pl-bilangan-kesalahan', title: 'Hal yang sering tertukar', detail: 'Membedakan gagasan yang sekilas tampak serupa.' },
+          { id: 'ringkasan-bilangan', sectionId: 'pl-bilangan-ringkasan', title: 'Mengikat semua konsep', detail: 'Menghubungkan gagasan utama dalam modul.' },
+          { id: 'istilah-bilangan', sectionId: 'pl-bilangan-istilah', title: 'Istilah penting', detail: 'Mengenal istilah yang digunakan sepanjang modul.' }
         ]
       }
     };
 
     
     const preNumberLessons = window.NalarinePreNumberLessons || {};
+
+    const bilanganModuleContent = window.NalarineModuleContent && window.NalarineModuleContent.bilangan;
+    const bilanganSectionById = {};
+    let bilanganIntroHtml = '';
+    if (bilanganModuleContent && bilanganModuleContent.html) {
+      const bilanganTemplate = document.createElement('div');
+      bilanganTemplate.innerHTML = bilanganModuleContent.html;
+      const bilanganIntro = bilanganTemplate.querySelector('.pl-article-intro');
+      bilanganIntroHtml = bilanganIntro ? bilanganIntro.innerHTML : '';
+      bilanganTemplate.querySelectorAll('section[id]').forEach((section) => {
+        bilanganSectionById[section.id] = section.cloneNode(true);
+      });
+    }
 
 const page = document.createElement('div');
     page.className = 'pl-library';
@@ -206,10 +224,6 @@ const page = document.createElement('div');
             '<div class="pl-stage-top"><button class="pl-text-action" type="button" data-pl-map-back>← Kembali ke peta perjalanan</button><span class="pl-stage-position" id="pl-stage-position"></span></div>',
             '<header class="pl-stage-heading"><p class="pl-kicker" id="pl-stage-eyebrow"></p><h2 id="pl-stage-title"></h2><p id="pl-stage-summary"></p></header>',
             '<div class="pl-concept-list" id="pl-concept-list"></div>',
-            '<div class="pl-deep-reading-gate" id="pl-deep-reading-gate" hidden>',
-              '<div><h3>Pembahasan lengkap</h3><p>Uraian mendalam akan tersedia setelah seluruh konsep dasar Bilangan disusun.</p></div>',
-              '<button type="button" class="pl-secondary-action" disabled aria-disabled="true">Belum terbuka</button>',
-            '</div>',
           '</section>',
 
           '<section class="pl-concept-view" id="pl-concept-view" hidden>',
@@ -368,7 +382,6 @@ const page = document.createElement('div');
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
         '</button>'
       ].join('')).join('');
-      page.querySelector('#pl-deep-reading-gate').hidden = stageId !== 'bilangan';
       showScreen('stage');
     }
 
@@ -378,6 +391,11 @@ const page = document.createElement('div');
       activeConcept = Math.max(0, Math.min(stage.concepts.length - 1, index));
       const concept = stage.concepts[activeConcept];
       const lesson = activeStage === 'prabilangan' ? preNumberLessons[concept.id] : null;
+      const articleSection = activeStage === 'bilangan' ? bilanganSectionById[concept.sectionId] : null;
+      const representation = page.querySelector('.pl-concept-representation');
+      const explanation = page.querySelector('.pl-concept-explanation');
+      const explanationContent = page.querySelector('#pl-concept-explanation-content');
+
       page.querySelector('#pl-concept-position').textContent = String(activeConcept + 1).padStart(2, '0') + ' / ' + String(stage.concepts.length).padStart(2, '0');
       page.querySelector('#pl-concept-title').textContent = concept.title;
       page.querySelector('#pl-concept-kicker').textContent = lesson ? 'PRA-BILANGAN · FONDASI PEMAHAMAN' : 'KONSEP DASAR';
@@ -385,16 +403,38 @@ const page = document.createElement('div');
       page.querySelector('[data-pl-concept-prev]').disabled = activeConcept === 0;
       page.querySelector('[data-pl-concept-next]').textContent = activeConcept === stage.concepts.length - 1 ? 'Kembali ke daftar konsep' : 'Konsep berikutnya';
 
+      explanationContent.classList.toggle('pl-article', Boolean(articleSection));
       if (lesson) {
+        representation.hidden = false;
+        explanation.hidden = false;
         page.querySelector('#pl-concept-representation-title').textContent = lesson.representationTitle;
         page.querySelector('#pl-concept-representation-caption').textContent = lesson.representationCaption;
         page.querySelector('#pl-concept-visual-art').innerHTML = lesson.representation;
-        page.querySelector('#pl-concept-explanation-content').innerHTML = lesson.explanation;
+        explanationContent.innerHTML = lesson.explanation;
+      } else if (articleSection) {
+        representation.hidden = true;
+        explanation.hidden = false;
+        const section = articleSection.cloneNode(true);
+        if (section.firstElementChild && section.firstElementChild.tagName === 'H3') {
+          section.firstElementChild.remove();
+        }
+        const intro = activeConcept === 0 && bilanganIntroHtml
+          ? '<div class="pl-article-intro">' + bilanganIntroHtml + '</div>'
+          : '';
+        explanationContent.innerHTML = intro + section.innerHTML;
+        mountNumberLine(explanationContent);
+        typesetModuleArticle(explanationContent);
+      } else if (activeStage === 'bilangan') {
+        representation.hidden = true;
+        explanation.hidden = false;
+        explanationContent.innerHTML = '<p>Materi untuk konsep ini belum dapat dimuat. Muat ulang halaman untuk mencoba kembali.</p>';
       } else {
+        representation.hidden = false;
+        explanation.hidden = false;
         page.querySelector('#pl-concept-representation-title').textContent = 'Representasi konsep';
         page.querySelector('#pl-concept-representation-caption').textContent = 'Model untuk membantu membaca hubungan';
         page.querySelector('#pl-concept-visual-art').innerHTML = svgForScene(['objects', 'tablet', 'network', 'fields', 'tally', 'path', 'orbit', 'network'][activeConcept]);
-        page.querySelector('#pl-concept-explanation-content').innerHTML = '<div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div>';
+        explanationContent.innerHTML = '<div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div>';
       }
       showScreen('concept');
     }
