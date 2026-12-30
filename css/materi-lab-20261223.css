@@ -98,12 +98,8 @@
   color: var(--lab-ink); font: 500 13px/1.2 "Fredoka", system-ui, sans-serif;
   white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-#materi .mt-lab-control input[type="range"] { width: 100%; height: 17px; min-height: 17px; margin: 0; padding: 0; border: 0; -webkit-appearance: none; appearance: none; background: transparent !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important; cursor: ew-resize; }
-#materi .mt-lab-control input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 0; background: #D8D3CA; }
-#materi .mt-lab-control input[type="range"]::-moz-range-track { height: 3px; border-radius: 0; background: #D8D3CA; }
-#materi .mt-lab-control input[type="range"]::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.5px; border: 2px solid var(--lab-paper); border-radius: 50%; appearance: none; background: var(--lab-ink); box-shadow: 0 0 0 1px var(--lab-ink); }
-#materi .mt-lab-control input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--lab-paper); border-radius: 50%; background: var(--lab-ink); box-shadow: 0 0 0 1px var(--lab-ink); }
-#materi .mt-lab-control:not(.ma-control) input[type="range"]:focus-visible,
+
+#materi .mt-lab-control input[type="range"] { width: 100%; height: 18px; min-height: 18px; margin: 0; accent-color: var(--lab-ink); cursor: ew-resize; }
 #materi .mt-lab-piece:focus-visible,
 #materi .mt-lab-wedge:focus-visible,
 #materi .mt-lab-numberline:focus-visible,
@@ -362,8 +358,6 @@
 /* Slider keyboard focus: no blue frame around the track; signal focus on the thumb instead. */
 #materi .mt-algebra-lab .mt-lab-control.ma-control input[type="range"]:focus,
 #materi .mt-algebra-lab .mt-lab-control.ma-control input[type="range"]:focus-visible { outline: none !important; outline-offset: 0 !important; box-shadow: none !important; }
-#materi .mt-algebra-lab .ma-control input:focus-visible::-webkit-slider-thumb { transform: scale(1.18); }
-#materi .mt-algebra-lab .ma-control input:focus-visible::-moz-range-thumb { transform: scale(1.18); }
 #materi .mt-algebra-lab.mt-lab-pointer-active .ma-tab:focus,
 #materi .mt-algebra-lab.mt-lab-pointer-active .ma-sequence-mode button:focus { outline: none !important; box-shadow: none !important; }
 @media (max-width: 850px) {
@@ -909,27 +903,15 @@
   display: block;
   width: 100%;
   height: 18px;
-  margin: 5px 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  appearance: none;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--lab-ink);
   cursor: ew-resize;
-}
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-webkit-slider-runnable-track { height: 3px; background: #D8D3CA; }
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-moz-range-track { height: 3px; background: #D8D3CA; }
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-webkit-slider-thumb {
-  width: 12px; height: 12px; margin-top: -4.5px; border: 2px solid #FFFFFF;
-  border-radius: 50%; appearance: none; background: #141413; box-shadow: 0 0 0 1px #141413;
-}
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-moz-range-thumb {
-  width: 10px; height: 10px; border: 2px solid #FFFFFF;
-  border-radius: 50%; background: #141413; box-shadow: 0 0 0 1px #141413;
 }
 #materi .mt-stat-lab .sd-adjust output { color: var(--sd-ink); font: 500 14px/1.3 "Fredoka", system-ui, sans-serif; }
 #materi .mt-stat-lab .sd-empty { margin: 0; color: var(--sd-muted); font: 400 13px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
 #materi .mt-stat-lab button:focus-visible,
-#materi .mt-stat-lab input:focus-visible { outline: 2px solid var(--pytago-focus); outline-offset: 2px; }
+#materi .mt-stat-lab input:not([type="range"]):focus-visible { outline: 2px solid var(--pytago-focus); outline-offset: 2px; }
 @media (max-width: 850px) {
   #materi .mt-stat-lab .sd-data-layout,
   #materi .mt-stat-lab .sd-analysis { grid-template-columns: minmax(0,1fr); gap: 16px; }
@@ -1122,15 +1104,6 @@
 #materi .mt-stat-lab .sd-adjust { padding: 16px; }
 #materi .mt-stat-lab .sd-adjust label { font-size: 14px; }
 #materi .mt-stat-lab .sd-adjust output { font-size: 16px; }
-#materi .mt-stat-lab .sd-adjust input[type="range"] { height: 24px; }
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-webkit-slider-runnable-track { height: 4px; }
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-moz-range-track { height: 4px; }
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-webkit-slider-thumb {
-  width: 16px; height: 16px; margin-top: -6px;
-}
-#materi .mt-stat-lab .sd-adjust input[type="range"]::-moz-range-thumb {
-  width: 14px; height: 14px;
-}
 #materi .mt-stat-lab .sd-empty { font-size: 15px; }
 
 @media (max-width: 850px) {
