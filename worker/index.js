@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "7cf8d9ed5f04947130a7e73b8d01240e3b2f6066";
-const FRONTEND_BUILD = "nalarine-proportional-type-20261230-02";
+const FRONTEND_COMMIT = "d4508f8cab80016c9c2b28e826ff592a5a9c9990";
+const FRONTEND_BUILD = "remove-bacaan-acuan-bilangan-20261230-01";
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
 const REPO_STATIC_TYPES = {
