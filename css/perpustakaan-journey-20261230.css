@@ -628,3 +628,19 @@
   #materi .pl-primary-action,
   #materi .pl-secondary-action { transition: none !important; }
 }
+
+/* Narrative pauses: text-only slides use the full reading width instead of an empty visual column. */
+#materi .pl-story-slide.is-text-only {
+  display: flex;
+  min-height: 320px;
+  align-items: center;
+}
+#materi .pl-story-slide.is-text-only .pl-story-copy {
+  width: 100%;
+  max-width: 780px;
+}
+@media (max-width: 620px) {
+  #materi .pl-story-slide.is-text-only {
+    min-height: 245px;
+  }
+}

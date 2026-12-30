@@ -20,7 +20,7 @@
         kicker: 'MULAI DARI KEHIDUPAN KITA',
         title: 'Matematika dimulai dari rasa ingin tahu manusia',
         body: 'Setiap hari kita membandingkan, memperkirakan, memilih, dan mencari pola. Jauh sebelum rumus ditulis, manusia sudah berhadapan dengan pertanyaan-pertanyaan seperti ini.',
-        visual: 'objects'
+        visual: null
       },
       {
         kicker: 'SEBELUM ADA ANGKA',
@@ -32,7 +32,7 @@
         kicker: 'KETIKA KEHIDUPAN BERUBAH',
         title: 'Menetap membuat persoalan semakin beragam',
         body: 'Pertanian, persediaan, pembangunan, dan perdagangan membawa kebutuhan baru. Manusia perlu mencatat, mengukur, membandingkan, dan mengatur sesuatu dengan lebih teratur.',
-        visual: 'fields'
+        visual: null
       },
       {
         kicker: 'DI BERBAGAI PERADABAN',
@@ -44,7 +44,7 @@
         kicker: 'MEMAHAMI KETERATURAN',
         title: 'Manusia mulai mencari pola di balik alam',
         body: 'Matematika berkembang dari alat untuk menyelesaikan kebutuhan sehari-hari menjadi cara untuk menyelidiki hubungan, bentuk, gerak, perubahan, dan kemungkinan.',
-        visual: 'orbit'
+        visual: null
       },
       {
         kicker: 'DARI MASA LALU KE HARI INI',
@@ -56,7 +56,7 @@
         kicker: 'SEKARANG GILIRAN KITA',
         title: 'Perjalanan panjang itu bisa kamu mulai dari dasar',
         body: 'Kita tidak perlu langsung menguasai semuanya. Kita akan membangun intuisi, memahami satu gagasan pada satu waktu, lalu menghubungkannya dengan konsep yang lebih luas.',
-        visual: 'path'
+        visual: null
       }
     ];
 
@@ -303,14 +303,19 @@
       const progress = page.querySelector('#pl-story-progress');
       progress.innerHTML = storySlides.map((item, i) => '<span class=\"' + (i <= currentSlide ? 'is-filled' : '') + '\"></span>').join('');
       page.querySelector('#pl-story-count').textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(storySlides.length).padStart(2, '0');
-      page.querySelector('#pl-story-slide').innerHTML = [
+      const storySlideNode = page.querySelector('#pl-story-slide');
+      const copy = [
         '<div class=\"pl-story-copy\">',
           '<p class=\"pl-kicker\">', slide.kicker, '</p>',
           '<h2>', slide.title, '</h2>',
           '<p>', slide.body, '</p>',
-        '</div>',
-        '<div class=\"pl-story-art\">', svgForScene(slide.visual), '</div>'
-      ].join('');
+        '</div>'
+      ];
+      storySlideNode.classList.toggle('is-text-only', !slide.visual);
+      if (slide.visual) {
+        copy.push('<div class=\"pl-story-art\">', svgForScene(slide.visual), '</div>');
+      }
+      storySlideNode.innerHTML = copy.join('');
       page.querySelector('#pl-story-prev').disabled = currentSlide === 0;
       page.querySelector('#pl-story-next').innerHTML = currentSlide === storySlides.length - 1
         ? 'Lihat peta perjalanan <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>'
