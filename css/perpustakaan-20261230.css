@@ -662,7 +662,7 @@
   grid-column: 1 / -1;
   width: 100%;
   margin: 3px 0;
-  accent-color: #2E7D5B;
+  accent-color: #141413;
   cursor: pointer;
 }
 #materi .pl-range-ends {
@@ -800,16 +800,16 @@
   border-radius: 50%;
   -webkit-appearance: none;
   appearance: none;
-  background: #2E7D5B;
-  box-shadow: 0 0 0 1px #2E7D5B;
+  background: #141413;
+  box-shadow: 0 0 0 1px #141413;
 }
 #materi .pl-numberline-control input[type="range"]::-moz-range-thumb {
   width: 10px;
   height: 10px;
   border: 2px solid #FFFFFF;
   border-radius: 50%;
-  background: #2E7D5B;
-  box-shadow: 0 0 0 1px #2E7D5B;
+  background: #141413;
+  box-shadow: 0 0 0 1px #141413;
 }
 #materi .pl-numberline-control input[type="range"]:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px rgba(20, 20, 19, .16);
