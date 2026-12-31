@@ -321,7 +321,7 @@
 }
 #materi .pl-article {
   width: 100%;
-  max-width: 860px;
+  max-width: none;
   min-width: 0;
   color: var(--materi-ink, #141413);
   font: 400 17.3px/1.9 "Fredoka", system-ui, sans-serif;
