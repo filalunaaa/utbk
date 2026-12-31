@@ -15,6 +15,7 @@
     browseNodes.forEach((node) => browseView.appendChild(node));
 
     const introStorageKey = 'nalarine_library_intro_complete_v1';
+    const progressStorageKey = 'nalarine_library_read_progress_v1';
     const storySlides = [
       {
         kicker: 'MULAI DARI KEHIDUPAN MANUSIA',
@@ -190,20 +191,20 @@ const page = document.createElement('div');
             '</header>',
             '<div class="pl-map-section-head"><h3>Urutan perjalanan</h3><button class="pl-text-action" type="button" data-pl-repeat-story>Ulangi pembukaan</button></div>',
             '<div class="pl-path-list">',
-              '<article class="pl-path-item pl-path-complete">',
+              '<article class="pl-path-item" id="pl-path-intro">',
                 '<span class="pl-path-index">01</span>',
-                '<div class="pl-path-copy"><h3>Pembukaan dan sejarah matematika</h3><p>Mengenal alasan manusia mengembangkan matematika dari masa ke masa</p><span class="pl-path-status">Cerita selesai</span></div>',
-                '<span class="pl-path-check" aria-hidden="true">✓</span>',
+                '<div class="pl-path-copy"><h3>Pembukaan dan sejarah matematika</h3><p>Mengenal alasan manusia mengembangkan matematika dari masa ke masa</p><span class="pl-path-status" data-pl-path-status="intro">Cerita selesai</span></div>',
+                '<button class="pl-path-open pl-path-check" type="button" data-pl-repeat-story aria-label="Buka kembali pembukaan dan sejarah matematika"><span aria-hidden="true">✓</span></button>',
               '</article>',
-              '<article class="pl-path-item pl-path-current">',
+              '<article class="pl-path-item pl-path-current" id="pl-path-prabilangan">',
                 '<span class="pl-path-index">02</span>',
-                '<div class="pl-path-copy"><h3>Pra-Bilangan</h3><p>Membangun intuisi tentang objek, kelompok, kuantitas, dan pola sebelum mengenal bilangan secara formal</p><span class="pl-path-status">Tahap berikutnya</span></div>',
+                '<div class="pl-path-copy"><h3>Pra-Bilangan</h3><p>Membangun intuisi tentang objek, kelompok, kuantitas, dan pola sebelum mengenal bilangan secara formal</p><span class="pl-path-status" data-pl-path-status="prabilangan">Tahap berikutnya</span></div>',
                 '<button class="pl-path-open" type="button" data-pl-open-stage="prabilangan" aria-label="Buka tahap Pra-Bilangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
-              '<article class="pl-path-item">',
+              '<article class="pl-path-item" id="pl-path-bilangan">',
                 '<span class="pl-path-index">03</span>',
-                '<div class="pl-path-copy"><h3>Bilangan</h3><p>Memahami makna bilangan, lambang, nilai tempat, garis bilangan, dan kelompok bilangan</p><span class="pl-path-status">Setelah Pra-Bilangan</span></div>',
-                '<button class="pl-path-open" type="button" data-pl-open-stage="bilangan" aria-label="Lihat rancangan modul Bilangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
+                '<div class="pl-path-copy"><h3>Bilangan</h3><p>Memahami makna bilangan, lambang, nilai tempat, garis bilangan, dan kelompok bilangan</p><span class="pl-path-status" data-pl-path-status="bilangan">Setelah Pra-Bilangan</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="bilangan" aria-label="Buka tahap Bilangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
               '<article class="pl-path-item pl-path-upcoming">',
                 '<span class="pl-path-index">04</span>',
@@ -300,6 +301,7 @@ const page = document.createElement('div');
       Object.keys(screens).forEach((key) => { screens[key].hidden = key !== name; });
       page.querySelector('#pl-module-detail').hidden = true;
       page.querySelector('#pl-program-view').hidden = false;
+      if (name === 'map') updateJourneyMap();
       currentScreen = name;
       page.dataset.screen = name;
       page.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -313,6 +315,120 @@ const page = document.createElement('div');
     function completeIntro() {
       try { window.localStorage.setItem(introStorageKey, '1'); } catch (error) {}
       showScreen('map');
+    }
+
+    function readLearningProgress() {
+      const empty = { prabilangan: [], bilangan: [] };
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(progressStorageKey) || 'null');
+        if (!saved || typeof saved !== 'object') return empty;
+        return {
+          prabilangan: Array.isArray(saved.prabilangan) ? saved.prabilangan.filter((id) => stages.prabilangan.concepts.some((concept) => concept.id === id)) : [],
+          bilangan: Array.isArray(saved.bilangan) ? saved.bilangan.filter((id) => stages.bilangan.concepts.some((concept) => concept.id === id)) : []
+        };
+      } catch (error) {
+        return empty;
+      }
+    }
+
+    function isConceptRead(stageId, conceptId) {
+      const progress = readLearningProgress();
+      return Boolean(progress[stageId] && progress[stageId].includes(conceptId));
+    }
+
+    function getStageProgress(stageId) {
+      const stage = stages[stageId];
+      const progress = readLearningProgress();
+      const readIds = progress[stageId] || [];
+      const count = stage.concepts.filter((concept) => readIds.includes(concept.id)).length;
+      return { count, total: stage.concepts.length, complete: count === stage.concepts.length };
+    }
+
+    function updateJourneyMap() {
+      const introItem = page.querySelector('#pl-path-intro');
+      if (introItem) {
+        const complete = hasCompletedIntro();
+        introItem.classList.toggle('pl-path-complete', complete);
+        introItem.classList.toggle('pl-path-current', !complete);
+        const status = introItem.querySelector('[data-pl-path-status]');
+        if (status) status.textContent = complete ? 'Cerita selesai' : 'Belum dibaca';
+      }
+
+      const prabilangan = getStageProgress('prabilangan');
+      const bilangan = getStageProgress('bilangan');
+      const pathStates = [
+        { id: 'prabilangan', progress: prabilangan, initial: 'Tahap berikutnya' },
+        { id: 'bilangan', progress: bilangan, initial: 'Setelah Pra-Bilangan' }
+      ];
+      let currentAssigned = false;
+      pathStates.forEach(({ id, progress, initial }) => {
+        const item = page.querySelector('#pl-path-' + id);
+        if (!item) return;
+        item.classList.toggle('pl-path-complete', progress.complete);
+        const isCurrent = !progress.complete && !currentAssigned;
+        item.classList.toggle('pl-path-current', isCurrent);
+        if (isCurrent) currentAssigned = true;
+
+        const status = item.querySelector('[data-pl-path-status]');
+        if (status) {
+          status.textContent = progress.complete
+            ? 'Selesai dibaca'
+            : progress.count > 0
+              ? progress.count + ' dari ' + progress.total + ' konsep dibaca'
+              : initial;
+        }
+
+        const button = item.querySelector('[data-pl-open-stage]');
+        if (button) {
+          button.classList.toggle('pl-path-check', progress.complete);
+          button.innerHTML = progress.complete
+            ? '<span aria-hidden="true">✓</span>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+          button.setAttribute('aria-label', progress.complete
+            ? 'Buka kembali tahap ' + (id === 'prabilangan' ? 'Pra-Bilangan' : 'Bilangan') + ' yang sudah selesai'
+            : 'Buka tahap ' + (id === 'prabilangan' ? 'Pra-Bilangan' : 'Bilangan'));
+        }
+      });
+    }
+
+    function markConceptRead(stageId, conceptId) {
+      if (!stages[stageId] || !stages[stageId].concepts.some((concept) => concept.id === conceptId)) return;
+      const progress = readLearningProgress();
+      if (!progress[stageId].includes(conceptId)) {
+        progress[stageId].push(conceptId);
+        try { window.localStorage.setItem(progressStorageKey, JSON.stringify(progress)); } catch (error) {}
+      }
+      updateJourneyMap();
+    }
+
+    function trackFullRead(stageId, conceptId, content) {
+      if (!content || isConceptRead(stageId, conceptId)) return;
+      const sentinel = document.createElement('div');
+      sentinel.className = 'pl-read-completion-sentinel';
+      sentinel.setAttribute('aria-hidden', 'true');
+      content.appendChild(sentinel);
+
+      const finish = () => markConceptRead(stageId, conceptId);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            finish();
+          }
+        }, { root: null, threshold: 0.1 });
+        observer.observe(sentinel);
+        return;
+      }
+
+      const checkEnd = () => {
+        const rect = sentinel.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom >= 0) {
+          window.removeEventListener('scroll', checkEnd);
+          finish();
+        }
+      };
+      window.addEventListener('scroll', checkEnd, { passive: true });
+      window.requestAnimationFrame(checkEnd);
     }
 
     function renderStorySlide(index) {
@@ -354,13 +470,18 @@ const page = document.createElement('div');
       page.querySelector('#pl-stage-title').textContent = stage.title;
       page.querySelector('#pl-stage-summary').textContent = stage.summary;
       page.querySelector('#pl-stage-position').textContent = String(stage.concepts.length) + ' konsep';
-      page.querySelector('#pl-concept-list').innerHTML = stage.concepts.map((concept, index) => [
-        '<button class="pl-concept-row" type="button" data-pl-concept="', index, '">',
-          '<span class="pl-concept-number">', String(index + 1).padStart(2, '0'), '</span>',
-          '<span class="pl-concept-row-copy"><strong>', concept.title, '</strong><span>', concept.detail, '</span></span>',
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
-        '</button>'
-      ].join('')).join('');
+      page.querySelector('#pl-concept-list').innerHTML = stage.concepts.map((concept, index) => {
+        const read = isConceptRead(stageId, concept.id);
+        return [
+          '<button class="pl-concept-row', read ? ' is-read' : '', '" type="button" data-pl-concept="', index, '" aria-label="', concept.title, read ? ', sudah dibaca' : '', '">',
+            '<span class="pl-concept-number">', String(index + 1).padStart(2, '0'), '</span>',
+            '<span class="pl-concept-row-copy"><strong>', concept.title, '</strong><span>', concept.detail, '</span></span>',
+            read
+              ? '<span class="pl-concept-row-check" aria-label="Sudah dibaca">✓</span>'
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+          '</button>'
+        ].join('');
+      }).join('');
       showScreen('stage');
     }
 
@@ -415,6 +536,7 @@ const page = document.createElement('div');
         page.querySelector('#pl-concept-visual-art').innerHTML = '';
         explanationContent.innerHTML = '<div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div>';
       }
+      if (lesson || articleSection) trackFullRead(activeStage, concept.id, explanationContent);
       showScreen('concept');
     }
 
@@ -590,6 +712,7 @@ const page = document.createElement('div');
       openModule: openModule
     };
 
+    updateJourneyMap();
     setView('terarah');
     showScreen(hasCompletedIntro() ? 'map' : 'intro');
   }
