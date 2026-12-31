@@ -926,22 +926,27 @@
 }
 
 
-/* Keep the short first journey entry proportional to its content. */
-#materi #pl-path-intro {
-  width: min(100%, 760px);
-  grid-template-columns: 40px minmax(0, 1fr) 40px;
-  gap: 12px;
+
+
+/* Narrative text cards: size the card to the reading content, not the full page. */
+#materi .pl-story-slide.is-text-only {
+  display: flex;
+  width: min(100%, 960px);
+  min-height: 320px;
+  align-items: center;
+  margin-inline: auto;
 }
-#materi #pl-path-intro .pl-path-copy p {
-  max-width: 560px;
+#materi .pl-story-slide.is-text-only .pl-story-copy {
+  width: 100%;
+  max-width: none;
+}
+#materi .pl-story-slide.is-text-only .pl-story-copy > p:not(.pl-kicker) {
+  max-width: none;
 }
 @media (max-width: 620px) {
-  #materi #pl-path-intro {
+  #materi .pl-story-slide.is-text-only {
     width: 100%;
-    grid-template-columns: 38px minmax(0, 1fr) 38px;
-    gap: 9px;
-  }
-  #materi #pl-path-intro .pl-path-copy p {
-    max-width: 100%;
+    min-height: 245px;
+    margin-inline: 0;
   }
 }
