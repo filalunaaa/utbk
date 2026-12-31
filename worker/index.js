@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "bf4fbcc65db21a24b1b734290ce856da6a4c4cf4";
-const FRONTEND_BUILD = "library-selector-layout-20261231-01";
+const FRONTEND_COMMIT = "2ae283d98b84fb6410b572116f863a5661b7e5a4";
+const FRONTEND_BUILD = "library-selector-spacing-20261231-01";
 // Perpustakaan progress is stored per concept after its reading-end marker is reached.
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
