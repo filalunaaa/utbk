@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "10a2918525cf6cbb3c031d6c7ffe481df9b50369";
-const FRONTEND_BUILD = "journey-intro-row-compact-20261231-01";
+const FRONTEND_COMMIT = "c337511ca3327cd2a0254e8b8af6d701249d5fc4";
+const FRONTEND_BUILD = "journey-story-card-width-20261231-02";
 // Perpustakaan progress is stored per concept after its reading-end marker is reached.
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
