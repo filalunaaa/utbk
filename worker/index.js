@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "4a1f7485280b6884a7f6592307ea7bc306396c1a";
-const FRONTEND_BUILD = "factor-multiples-module-20261231-01";
+const FRONTEND_COMMIT = "9147d1d5373e29852fd18a9273098acaf2c4e584";
+const FRONTEND_BUILD = "factor-multiples-tone-visuals-20261231-01";
 // Perpustakaan progress is stored per concept after its reading-end marker is reached.
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
