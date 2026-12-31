@@ -382,6 +382,9 @@ const page = document.createElement('div');
 
     root.appendChild(page);
     root.appendChild(browseView);
+    if (window.NalarineLibraryImageLoading && typeof window.NalarineLibraryImageLoading.observe === 'function') {
+      window.NalarineLibraryImageLoading.observe(root);
+    }
     root.dataset.perpustakaanReady = 'true';
 
     const tabs = [
