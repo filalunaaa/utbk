@@ -41,7 +41,7 @@ body[data-hal="bank"] main.container { background:transparent!important; }
 }
 #bank .bank-page-title { display:flex;align-items:center;gap:12px;min-width:0; }
 #bank .bank-page-icon {
-  width:24px;height:24px;flex:0 0 24px;fill:none;stroke:var(--bank-accent);
+  width:24px;height:24px;flex:0 0 24px;fill:none;stroke:var(--bank-ink, #141413);
   stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
 #bank .bank-page-title h1 {
@@ -393,4 +393,22 @@ body[data-hal="bank"] .nl-sheet.nl-pilih .nl-opsi {
 
 :root[data-theme="dark"] body[data-hal="bank"] .nl-pop.nl-pilih {
   box-shadow:0 12px 30px rgba(0,0,0,.28)!important;
+}
+
+#bank .ringkasan-bank {
+  gap: 12px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#bank .ringkasan-bank .stat-tile,
+#bank .ringkasan-bank .stat-tile:last-child {
+  border: 1px solid var(--bank-line) !important;
+  border-radius: 12px !important;
+  background: var(--bank-surface) !important;
+}
+@media (max-width: 760px) {
+  #bank .ringkasan-bank { gap: 8px !important; }
+  #bank .ringkasan-bank .stat-tile:nth-child(2) { border-right: 1px solid var(--bank-line) !important; }
+  #bank .ringkasan-bank .stat-tile:nth-child(-n+2) { border-bottom: 1px solid var(--bank-line) !important; }
 }
