@@ -2,7 +2,7 @@
 #materi .pl-library {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   min-width: 0;
 }
 #materi .pl-page-head {
@@ -36,13 +36,36 @@
   font: 400 16px/1.5 "Fredoka", system-ui, sans-serif;
 }
 #materi .pl-tabs {
-  gap: 4px;
-  border-bottom: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--materi-line, #EAE7E1);
 }
 #materi .pl-tab {
-  min-height: 46px;
-  padding: 10px 17px;
-  font-size: 16px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--materi-line, #EAE7E1);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--materi-muted, #6E6D68);
+  font: 500 15px/1.25 "Fredoka", system-ui, sans-serif;
+  white-space: nowrap;
+}
+#materi .pl-tab[aria-selected="true"] {
+  border-color: #141413;
+  background: #141413;
+  color: #FFFFFF;
+}
+#materi .pl-tab:hover:not([aria-selected="true"]) {
+  border-color: #D6D3CD;
+  background: #F7F6F3;
+  color: #141413;
 }
 #materi .pl-journey-home {
   display: grid;
@@ -491,8 +514,8 @@
   #materi .pl-page-head h1 { font-size: 30px; }
   #materi .pl-page-title-icon { width: 25px; height: 25px; flex-basis: 25px; }
   #materi .pl-page-head p { font-size: 15px; }
-  #materi .pl-tabs { min-height: 44px; }
-  #materi .pl-tab { flex: 1 1 0; min-height: 44px; padding: 9px 7px; font-size: 15px; }
+  #materi .pl-tabs { min-height: 0; gap: 8px; padding-bottom: 12px; }
+  #materi .pl-tab { flex: 0 0 auto; min-height: 40px; padding: 8px 11px; font-size: 14px; }
   #materi .pl-journey-home { padding: 20px; gap: 18px; border-radius: 12px; }
   #materi .pl-journey-copy h2 { font-size: clamp(31px, 9vw, 38px); }
   #materi .pl-journey-copy > p:not(.pl-kicker) { margin-top: 13px; font-size: 16px; line-height: 1.65; }
@@ -809,11 +832,11 @@
 
 /* The catalogue view keeps its subject selector, without a duplicate page title or divider. */
 #materi .pl-browse-view > .mt-head.mt-head-subtes-only {
-  align-items: center !important;
+  align-items: flex-start !important;
   justify-content: flex-start !important;
   flex-direction: row !important;
   gap: 0 !important;
-  margin: 0 !important;
+  margin: 0 0 16px !important;
   padding: 0 !important;
   border: 0 !important;
 }
@@ -833,42 +856,48 @@
   border-bottom: 1px solid var(--materi-line, #EAE7E1) !important;
 }
 #materi .pl-browse-view > .mt-head.mt-head-subtes-only > #mt-subtes.seg {
-  display: inline-flex !important;
+  display: flex !important;
   flex: 0 1 auto !important;
   align-self: flex-start !important;
+  align-items: center !important;
   justify-content: flex-start !important;
   width: fit-content !important;
   max-width: 100% !important;
-  flex-wrap: nowrap !important;
-  gap: 0 !important;
+  flex-wrap: wrap !important;
+  column-gap: 8px !important;
+  row-gap: 8px !important;
   padding: 0 !important;
-  overflow-x: auto !important;
+  overflow: visible !important;
   border: 0 !important;
-  border-radius: 9px !important;
-  background: var(--dash-stone, #F2F0EC) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 #materi .pl-browse-view > .mt-head.mt-head-subtes-only > #mt-subtes.seg > button {
   display: inline-flex !important;
   flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
   width: auto !important;
   min-width: max-content !important;
-  min-height: 36px !important;
+  min-height: 40px !important;
   margin: 0 !important;
-  padding: 6px 12px !important;
-  border: 0 !important;
-  border-radius: 9px !important;
-  background: transparent !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--materi-line, #EAE7E1) !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
   color: var(--dash-muted, #6E6D68) !important;
-  font: 500 .78rem/1.2 "Fredoka", system-ui, sans-serif !important;
+  font: 500 .82rem/1.2 "Fredoka", system-ui, sans-serif !important;
   white-space: nowrap !important;
   box-shadow: none !important;
 }
 #materi .pl-browse-view > .mt-head.mt-head-subtes-only > #mt-subtes.seg > button[aria-pressed="true"] {
+  border-color: var(--dash-ink, #141413) !important;
   background: var(--dash-ink, #141413) !important;
   color: #FFFFFF !important;
 }
 #materi .pl-browse-view > .mt-head.mt-head-subtes-only > #mt-subtes.seg > button:hover:not([aria-pressed="true"]) {
-  background: color-mix(in srgb, var(--dash-ink, #141413) 6%, transparent) !important;
+  border-color: #D6D3CD !important;
+  background: #F7F6F3 !important;
   color: var(--dash-ink, #141413) !important;
 }
 #materi .pl-browse-view > .mt-grid {
