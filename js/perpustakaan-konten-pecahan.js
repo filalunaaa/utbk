@@ -99,7 +99,7 @@
   <p>Contoh:</p>
   <p>\(\frac{3}{5}=\frac{3\times2}{5\times2}=\frac{6}{10}\)</p>
   <p>Hubungan ini juga dapat dibalik. Jika pembilang dan penyebut memiliki faktor yang sama, keduanya dapat dibagi dengan faktor tersebut tanpa mengubah nilai pecahan. Proses ini menjadi dasar penyederhanaan pecahan.</p>
-  <p>Jangan hanya melihat apakah angka pembilang dan penyebut bertambah. Pecahan \(\frac{2}{5}\) tidak senilai dengan \(\frac{3}{6}\), meskipun keduanya memiliki angka pembilang dan penyebut yang bertambah satu dari bentuk lain. Kesetaraan harus mempertahankan rasio atau nilai pembagian.</p>
+  <p>Jangan hanya melihat apakah angka pembilang dan penyebut bertambah. Menambah bilangan yang sama pada pembilang dan penyebut tidak otomatis menghasilkan pecahan senilai. Misalnya, \(\frac{1}{2}\) tidak sama dengan \(\frac{2}{3}\). Kesetaraan harus mempertahankan rasio atau nilai pembagian.</p>
 </section>
 
 <section id="pl-pecahan-banding">
