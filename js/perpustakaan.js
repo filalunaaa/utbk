@@ -154,6 +154,29 @@
           { id: 'faktor-ringkasan', sectionId: 'pl-faktor-ringkasan', title: 'Menghubungkan seluruh gagasan', detail: 'Merangkum hubungan faktor, kelipatan, FPB, dan KPK.' },
           { id: 'faktor-istilah', sectionId: 'pl-faktor-istilah', title: 'Istilah penting dan rujukan belajar', detail: 'Mengenali istilah pokok dan sumber untuk belajar lebih lanjut.' }
         ]
+      },
+      pecahan: {
+        eyebrow: 'MODUL FUNDAMENTAL',
+        title: 'Pecahan',
+        summary: 'Memahami pecahan sebagai bilangan dan ukuran; membaca pembilang serta penyebut; membandingkan, menyederhanakan, dan mengoperasikan pecahan dalam berbagai konteks.',
+        concepts: [
+          { id: 'pecahan-makna', sectionId: 'pl-pecahan-makna', title: 'Pecahan menyatakan nilai', detail: 'Mengenali pecahan sebagai bagian, hasil pembagian, dan ukuran.' },
+          { id: 'pecahan-unit', sectionId: 'pl-pecahan-unit', title: 'Bagian sama besar, pembilang, dan penyebut', detail: 'Memahami unit pecahan dan arti kedua bilangan pada pecahan.' },
+          { id: 'pecahan-garis', sectionId: 'pl-pecahan-garis', title: 'Pecahan pada garis bilangan', detail: 'Menempatkan pecahan dan membaca nilainya sebagai jarak dari nol.' },
+          { id: 'pecahan-bentuk', sectionId: 'pl-pecahan-bentuk', title: 'Pecahan biasa, tidak wajar, dan campuran', detail: 'Membaca dan mengubah bentuk pecahan tanpa mengubah nilainya.' },
+          { id: 'pecahan-senilai', sectionId: 'pl-pecahan-senilai', title: 'Pecahan senilai', detail: 'Memahami mengapa bentuk berbeda dapat menunjukkan nilai yang sama.' },
+          { id: 'pecahan-banding', sectionId: 'pl-pecahan-banding', title: 'Membandingkan dan mengurutkan pecahan', detail: 'Menggunakan penyebut sama, pecahan acuan, dan penyebut bersama.' },
+          { id: 'pecahan-sederhana', sectionId: 'pl-pecahan-sederhana', title: 'Menyederhanakan pecahan dengan FPB', detail: 'Menemukan bentuk paling sederhana tanpa mengubah nilai.' },
+          { id: 'pecahan-tambah', sectionId: 'pl-pecahan-tambah', title: 'Penjumlahan dan pengurangan berpenyebut sama', detail: 'Menggabungkan atau mencari selisih unit pecahan yang sama.' },
+          { id: 'pecahan-tambah-beda', sectionId: 'pl-pecahan-tambah-beda', title: 'Operasi dengan penyebut berbeda', detail: 'Menggunakan pecahan senilai dan KPK untuk menyamakan satuan.' },
+          { id: 'pecahan-kali', sectionId: 'pl-pecahan-kali', title: 'Perkalian pecahan', detail: 'Memahami perkalian sebagai pengambilan bagian dari suatu nilai.' },
+          { id: 'pecahan-bagi', sectionId: 'pl-pecahan-bagi', title: 'Pembagian pecahan', detail: 'Memahami banyak kelompok dan alasan penggunaan kebalikan.' },
+          { id: 'pecahan-campuran', sectionId: 'pl-pecahan-campuran', title: 'Pecahan campuran dan operasi berurutan', detail: 'Mengolah pecahan campuran dan menjaga urutan operasi.' },
+          { id: 'pecahan-kontekstual', sectionId: 'pl-pecahan-kontekstual', title: 'Pecahan dalam persoalan', detail: 'Menggunakan pecahan untuk menentukan bagian dan keseluruhan.' },
+          { id: 'pecahan-kesalahan', sectionId: 'pl-pecahan-kesalahan', title: 'Kesalahan yang sering terjadi', detail: 'Mengenali miskonsepsi dan memeriksa kewajaran hasil.' },
+          { id: 'pecahan-ringkasan', sectionId: 'pl-pecahan-ringkasan', title: 'Menghubungkan seluruh gagasan', detail: 'Merangkum hubungan makna, representasi, dan operasi pecahan.' },
+          { id: 'pecahan-istilah', sectionId: 'pl-pecahan-istilah', title: 'Istilah penting', detail: 'Mengenali istilah yang digunakan sepanjang modul.' }
+        ]
       }
     };
 
@@ -179,6 +202,7 @@
     collectStageArticle('bilangan', 'bilangan');
     collectStageArticle('operasi', 'operasi');
     collectStageArticle('faktor', 'faktor');
+    collectStageArticle('pecahan', 'pecahan');
 
 const page = document.createElement('div');
     page.className = 'pl-library';
@@ -264,6 +288,11 @@ const page = document.createElement('div');
                 '<span class="pl-path-index">05</span>',
                 '<div class="pl-path-copy"><h3>Faktor dan Kelipatan</h3><p>Memahami keterbagian, bilangan prima, faktorisasi prima, FPB, dan KPK sebagai dasar penguasaan pecahan</p><span class="pl-path-status" data-pl-path-status="faktor">Setelah Operasi Hitung</span></div>',
                 '<button class="pl-path-open" type="button" data-pl-open-stage="faktor" aria-label="Buka tahap Faktor dan Kelipatan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
+              '</article>',
+              '<article class="pl-path-item pl-path-upcoming" id="pl-path-pecahan">',
+                '<span class="pl-path-index">06</span>',
+                '<div class="pl-path-copy"><h3>Pecahan</h3><p>Memahami pecahan sebagai bilangan, membandingkan nilainya, dan menggunakannya dalam operasi serta persoalan sehari-hari</p><span class="pl-path-status" data-pl-path-status="pecahan">Setelah Faktor dan Kelipatan</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="pecahan" aria-label="Buka tahap Pecahan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
             '</div>',
           '</section>',
@@ -417,17 +446,20 @@ const page = document.createElement('div');
       const bilangan = getStageProgress('bilangan');
       const operasi = getStageProgress('operasi');
       const faktor = getStageProgress('faktor');
+      const pecahan = getStageProgress('pecahan');
       const pathStates = [
         { id: 'prabilangan', progress: prabilangan, initial: 'Tahap berikutnya' },
         { id: 'bilangan', progress: bilangan, initial: 'Setelah Pra-Bilangan' },
         { id: 'operasi', progress: operasi, initial: 'Setelah Bilangan' },
-        { id: 'faktor', progress: faktor, initial: 'Setelah Operasi Hitung' }
+        { id: 'faktor', progress: faktor, initial: 'Setelah Operasi Hitung' },
+        { id: 'pecahan', progress: pecahan, initial: 'Setelah Faktor dan Kelipatan' }
       ];
       const stageLabels = {
         prabilangan: 'Pra-Bilangan',
         bilangan: 'Bilangan',
         operasi: 'Operasi Hitung',
-        faktor: 'Faktor dan Kelipatan'
+        faktor: 'Faktor dan Kelipatan',
+        pecahan: 'Pecahan'
       };
       let currentAssigned = false;
       pathStates.forEach(({ id, progress, initial }) => {
