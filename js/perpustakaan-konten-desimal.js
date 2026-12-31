@@ -41,7 +41,7 @@
 <section id="pl-desimal-nilai-tempat">
   <h3>3. Membaca nilai tempat pada bilangan desimal</h3>
   <p>Perhatikan bilangan 12,345. Setiap digit mempunyai nilai berbeda karena menempati posisi yang berbeda. Angka 1 berarti satu puluhan, angka 2 berarti dua satuan, angka 3 berarti tiga persepuluhan, angka 4 berarti empat perseratusan, dan angka 5 berarti lima perseribuan.</p>
-  <figure class="pl-web-visual">
+  <figure class="pl-figure pl-web-visual">
     <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Decimal_Place_Value_Chart_%28emphasizing_the_One%27s_Column%29.jpg" alt="Bagan nilai tempat bilangan yang menunjukkan hubungan posisi satuan, persepuluhan, perseratusan, dan seterusnya" loading="lazy" decoding="async">
     <figcaption>Bagan ini menempatkan satuan sebagai titik acuan. Setiap posisi ke kanan bernilai sepersepuluh dari posisi sebelumnya. Ilustrasi: GregWelch8, CC0 1.0.</figcaption>
   </figure>
@@ -121,7 +121,7 @@
   <p>Setiap langkah di antara dua tanda berurutan bernilai 0,1. Dengan demikian, 0,3 berada di sebelah kiri 0,4, sedangkan 0,5 berada di sebelah kanannya. Semakin ke kanan, nilai bilangan semakin besar.</p>
   <p>Untuk menempatkan 0,43, kita perlu memperbesar satu interval persepuluhan. Jarak dari 0,4 ke 0,5 dapat dibagi lagi menjadi sepuluh bagian sama panjang. Setiap bagian kecil bernilai 0,01. Nilai 0,43 berada tiga langkah perseratus setelah 0,4.</p>
   <p>Gagasan ini dapat dilanjutkan ke perseribuan. Jarak antara 0,43 dan 0,44 dapat dibagi menjadi sepuluh bagian lagi. Setiap bagian bernilai 0,001. Semakin banyak tempat desimal, semakin teliti posisi yang dapat kita nyatakan.</p>
-  <figure class="pl-web-visual">
+  <figure class="pl-figure pl-web-visual">
     <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Number_line_method.svg" alt="Garis bilangan yang menampilkan urutan posisi bilangan pada satu garis" loading="lazy" decoding="async">
     <figcaption>Garis bilangan oleh Phlsph7, CC0 1.0. Interval antara dua bilangan dapat dibagi lagi menjadi sepuluh bagian untuk menandai persepuluhan, perseratusan, dan nilai yang lebih teliti.</figcaption>
   </figure>
