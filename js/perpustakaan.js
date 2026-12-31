@@ -115,24 +115,48 @@
           { id: 'ringkasan-bilangan', sectionId: 'pl-bilangan-ringkasan', title: 'Mengikat semua konsep', detail: 'Menghubungkan gagasan utama dalam modul.' },
           { id: 'istilah-bilangan', sectionId: 'pl-bilangan-istilah', title: 'Istilah penting', detail: 'Mengenal istilah yang digunakan sepanjang modul.' }
         ]
+      },
+      operasi: {
+        eyebrow: 'MODUL FUNDAMENTAL',
+        title: 'Operasi Hitung',
+        summary: 'Memahami makna penjumlahan, pengurangan, perkalian, dan pembagian; hubungan antaroperasi; sifat hitung; serta cara menyusun ekspresi dan persamaan.',
+        concepts: [
+          { id: 'makna-operasi', sectionId: 'pl-operasi-makna', title: 'Mengapa bilangan perlu dioperasikan?', detail: 'Memahami hubungan yang dinyatakan oleh operasi hitung.' },
+          { id: 'penjumlahan', sectionId: 'pl-operasi-tambah', title: 'Penjumlahan', detail: 'Menggabungkan dan menambah kuantitas.' },
+          { id: 'pengurangan', sectionId: 'pl-operasi-kurang', title: 'Pengurangan', detail: 'Menentukan sisa, selisih, dan bagian yang belum diketahui.' },
+          { id: 'hubungan-tambah-kurang', sectionId: 'pl-operasi-tambah-kurang', title: 'Hubungan penjumlahan dan pengurangan', detail: 'Memahami keduanya sebagai operasi yang saling berkaitan.' },
+          { id: 'perkalian', sectionId: 'pl-operasi-kali', title: 'Perkalian', detail: 'Menghitung kelompok-kelompok yang sama banyak.' },
+          { id: 'pembagian', sectionId: 'pl-operasi-bagi', title: 'Pembagian', detail: 'Membagi rata dan menentukan banyak kelompok.' },
+          { id: 'hubungan-kali-bagi', sectionId: 'pl-operasi-kali-bagi', title: 'Hubungan perkalian dan pembagian', detail: 'Menggunakan operasi kebalikan untuk mencari nilai yang belum diketahui.' },
+          { id: 'sifat-operasi', sectionId: 'pl-operasi-sifat', title: 'Sifat-sifat operasi hitung', detail: 'Mengubah urutan dan pengelompokan dengan tetap menjaga nilai.' },
+          { id: 'operasi-negatif', sectionId: 'pl-operasi-negatif', title: 'Operasi pada bilangan negatif', detail: 'Memahami perubahan nilai dan aturan tanda.' },
+          { id: 'urutan-operasi', sectionId: 'pl-operasi-urutan', title: 'Urutan operasi hitung', detail: 'Membaca ekspresi yang memuat lebih dari satu operasi.' },
+          { id: 'ekspresi-persamaan', sectionId: 'pl-operasi-bentuk', title: 'Dari persoalan menjadi ekspresi dan persamaan', detail: 'Menerjemahkan hubungan kuantitas ke dalam bentuk matematika.' }
+        ]
       }
     };
 
     
     const preNumberLessons = window.NalarinePreNumberLessons || {};
 
-    const bilanganModuleContent = window.NalarineModuleContent && window.NalarineModuleContent.bilangan;
-    const bilanganSectionById = {};
-    let bilanganIntroHtml = '';
-    if (bilanganModuleContent && bilanganModuleContent.html) {
-      const bilanganTemplate = document.createElement('div');
-      bilanganTemplate.innerHTML = bilanganModuleContent.html;
-      const bilanganIntro = bilanganTemplate.querySelector('.pl-article-intro');
-      bilanganIntroHtml = bilanganIntro ? bilanganIntro.innerHTML : '';
-      bilanganTemplate.querySelectorAll('section[id]').forEach((section) => {
-        bilanganSectionById[section.id] = section.cloneNode(true);
-      });
+    const stageArticleContent = {};
+    function collectStageArticle(stageId, moduleId) {
+      const moduleContent = window.NalarineModuleContent && window.NalarineModuleContent[moduleId];
+      const sections = {};
+      let introHtml = '';
+      if (moduleContent && moduleContent.html) {
+        const template = document.createElement('div');
+        template.innerHTML = moduleContent.html;
+        const intro = template.querySelector('.pl-article-intro');
+        introHtml = intro ? intro.innerHTML : '';
+        template.querySelectorAll('section[id]').forEach((section) => {
+          sections[section.id] = section.cloneNode(true);
+        });
+      }
+      stageArticleContent[stageId] = { sections, introHtml };
     }
+    collectStageArticle('bilangan', 'bilangan');
+    collectStageArticle('operasi', 'operasi');
 
 const page = document.createElement('div');
     page.className = 'pl-library';
@@ -206,9 +230,10 @@ const page = document.createElement('div');
                 '<div class="pl-path-copy"><h3>Bilangan</h3><p>Memahami makna bilangan, lambang, nilai tempat, garis bilangan, dan kelompok bilangan</p><span class="pl-path-status" data-pl-path-status="bilangan">Setelah Pra-Bilangan</span></div>',
                 '<button class="pl-path-open" type="button" data-pl-open-stage="bilangan" aria-label="Buka tahap Bilangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
-              '<article class="pl-path-item pl-path-upcoming">',
+              '<article class="pl-path-item pl-path-upcoming" id="pl-path-operasi">',
                 '<span class="pl-path-index">04</span>',
-                '<div class="pl-path-copy"><h3>Operasi Hitung dan konsep berikutnya</h3><p>Perjalanan berlanjut menuju hubungan dan operasi antarbilangan</p><span class="pl-path-status">Akan dipelajari berikutnya</span></div>',
+                '<div class="pl-path-copy"><h3>Operasi Hitung</h3><p>Memahami bagaimana bilangan digabungkan, dibandingkan, dikalikan, dan dibagi—serta hubungan di antara empat operasi dasar</p><span class="pl-path-status" data-pl-path-status="operasi">Setelah Bilangan</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="operasi" aria-label="Buka tahap Operasi Hitung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
             '</div>',
           '</section>',
@@ -318,14 +343,18 @@ const page = document.createElement('div');
     }
 
     function readLearningProgress() {
-      const empty = { prabilangan: [], bilangan: [] };
+      const empty = {};
+      Object.keys(stages).forEach((stageId) => { empty[stageId] = []; });
       try {
         const saved = JSON.parse(window.localStorage.getItem(progressStorageKey) || 'null');
         if (!saved || typeof saved !== 'object') return empty;
-        return {
-          prabilangan: Array.isArray(saved.prabilangan) ? saved.prabilangan.filter((id) => stages.prabilangan.concepts.some((concept) => concept.id === id)) : [],
-          bilangan: Array.isArray(saved.bilangan) ? saved.bilangan.filter((id) => stages.bilangan.concepts.some((concept) => concept.id === id)) : []
-        };
+        Object.keys(stages).forEach((stageId) => {
+          const validIds = stages[stageId].concepts.map((concept) => concept.id);
+          empty[stageId] = Array.isArray(saved[stageId])
+            ? saved[stageId].filter((id) => validIds.includes(id))
+            : [];
+        });
+        return empty;
       } catch (error) {
         return empty;
       }
@@ -356,9 +385,11 @@ const page = document.createElement('div');
 
       const prabilangan = getStageProgress('prabilangan');
       const bilangan = getStageProgress('bilangan');
+      const operasi = getStageProgress('operasi');
       const pathStates = [
         { id: 'prabilangan', progress: prabilangan, initial: 'Tahap berikutnya' },
-        { id: 'bilangan', progress: bilangan, initial: 'Setelah Pra-Bilangan' }
+        { id: 'bilangan', progress: bilangan, initial: 'Setelah Pra-Bilangan' },
+        { id: 'operasi', progress: operasi, initial: 'Setelah Bilangan' }
       ];
       let currentAssigned = false;
       pathStates.forEach(({ id, progress, initial }) => {
@@ -367,6 +398,7 @@ const page = document.createElement('div');
         item.classList.toggle('pl-path-complete', progress.complete);
         const isCurrent = !progress.complete && !currentAssigned;
         item.classList.toggle('pl-path-current', isCurrent);
+        item.classList.toggle('pl-path-upcoming', !progress.complete && !isCurrent);
         if (isCurrent) currentAssigned = true;
 
         const status = item.querySelector('[data-pl-path-status]');
@@ -491,7 +523,8 @@ const page = document.createElement('div');
       activeConcept = Math.max(0, Math.min(stage.concepts.length - 1, index));
       const concept = stage.concepts[activeConcept];
       const lesson = activeStage === 'prabilangan' ? preNumberLessons[concept.id] : null;
-      const articleSection = activeStage === 'bilangan' ? bilanganSectionById[concept.sectionId] : null;
+      const stageArticle = stageArticleContent[activeStage];
+      const articleSection = stageArticle && stageArticle.sections[concept.sectionId];
       const representation = page.querySelector('.pl-concept-representation');
       const explanation = page.querySelector('.pl-concept-explanation');
       const explanationContent = page.querySelector('#pl-concept-explanation-content');
@@ -518,8 +551,8 @@ const page = document.createElement('div');
         if (section.firstElementChild && section.firstElementChild.tagName === 'H3') {
           section.firstElementChild.remove();
         }
-        const intro = activeConcept === 0 && bilanganIntroHtml
-          ? '<div class="pl-article-intro">' + bilanganIntroHtml + '</div>'
+        const intro = activeConcept === 0 && stageArticle && stageArticle.introHtml
+          ? '<div class="pl-article-intro">' + stageArticle.introHtml + '</div>'
           : '';
         explanationContent.innerHTML = intro + section.innerHTML;
         mountNumberLine(explanationContent);
