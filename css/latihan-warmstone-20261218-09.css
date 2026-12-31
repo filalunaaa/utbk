@@ -81,7 +81,7 @@ body[data-hal="setup"] .bottomnav .nav-link.nl.aktif svg {
   flex: 0 0 23px;
   margin: 0 !important;
   fill: none;
-  stroke: var(--practice-accent);
+  stroke: var(--practice-ink, #141413);
   stroke-width: 1.8;
 }
 #setup .setup-head p {
