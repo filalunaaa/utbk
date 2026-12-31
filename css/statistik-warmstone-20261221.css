@@ -93,7 +93,7 @@ body[data-hal="statistik"] .mobile-menu-toggle {
   height:24px;
   flex:0 0 24px;
   fill:none;
-  stroke:var(--stat-accent);
+  stroke:var(--stat-ink, #141413);
   stroke-width:1.8;
   stroke-linecap:round;
   stroke-linejoin:round;
@@ -729,4 +729,23 @@ body[data-hal="statistik"] .mobile-menu-toggle {
   #statistik .kem-chip,
   #statistik .sx-kartu,
   #statistik .stat-judul span:first-child::before { transition:none; }
+}
+
+#statistik .stat-overview {
+  gap: 12px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#statistik .stat-overview .stat-tile,
+#statistik .stat-overview .stat-tile:last-child {
+  border: 1px solid var(--stat-line) !important;
+  border-radius: 12px !important;
+  background: var(--stat-surface) !important;
+}
+@media (max-width: 760px) {
+  #statistik .stat-overview { gap: 8px !important; }
+  #statistik .stat-overview .stat-tile:nth-child(2) { border-right: 1px solid var(--stat-line) !important; }
+  #statistik .stat-overview .stat-tile:nth-child(-n+2) { border-bottom: 1px solid var(--stat-line) !important; }
 }
