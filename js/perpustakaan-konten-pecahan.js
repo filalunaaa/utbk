@@ -63,6 +63,10 @@
     </table>
   </div>
   <p>Garis bilangan juga memperlihatkan bahwa pecahan dapat berada di antara bilangan bulat. Misalnya, \(\frac{1}{2}\) terletak di antara 0 dan 1. Pecahan lain seperti \(\frac{1}{4}\) dan \(\frac{3}{4}\) berada di sisi kiri dan kanan \(\frac{1}{2}\).</p>
+  <figure class="pl-web-visual">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Mean_on_the_number_line.png" alt="Garis bilangan yang menunjukkan posisi pecahan dua perlima, delapan per lima belas, dan dua pertiga" loading="lazy" decoding="async">
+    <figcaption>Dua perlima terletak di sebelah kiri dua pertiga, sedangkan delapan per lima belas berada di antara keduanya. Ilustrasi oleh Hyacinth, Wikimedia Commons, lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</figcaption>
+  </figure>
   <p>Jika pembilang lebih besar daripada penyebut, posisi pecahan dapat melewati angka 1. Contohnya, \(\frac{5}{4}\) berarti lima langkah seperempat dari nol. Setelah empat langkah kita sampai di 1, lalu satu langkah lagi membawa kita ke \(1\frac{1}{4}\).</p>
   <p>Pecahan negatif juga dapat ditempatkan pada garis bilangan. Nilai \(-\frac{3}{4}\) berada di sebelah kiri nol, sedangkan \(\frac{3}{4}\) berada di sebelah kanan. Keduanya berjarak sama dari nol, tetapi arahnya berlawanan. Garis bilangan menunjukkan mengapa tanda negatif lebih tepat dipahami sebagai arah atau posisi, bukan sebagai “potongan negatif” dari suatu benda.</p>
 </section>
@@ -181,7 +185,9 @@
   <p>\(\frac{3}{4}\div\frac{1}{8}=6\)</p>
   <p>Hasilnya 6 karena \(\frac{3}{4}\) sama dengan \(\frac{6}{8}\). Jadi, ada enam potongan yang masing-masing panjangnya \(\frac{1}{8}\) meter.</p>
   <h4>Mengapa pembagian berubah menjadi perkalian dengan kebalikan?</h4>
-  <p>Pembagian dapat diperiksa dengan perkalian. Jika \(x\div\frac{1}{8}=\frac{3}{4}\), maka nilai \(x\) harus memenuhi hubungan \(x\times\frac{1}{8}=\frac{3}{4}\). Untuk mencari \(x\), kita membutuhkan bilangan yang dapat menghilangkan faktor \(\frac{1}{8}\), yaitu kebalikannya, 8.</p>
+  <p>Misalkan \(x\) adalah banyak potongan yang dapat dibuat. Karena setiap potongan panjangnya \(\frac{1}{8}\) meter dan seluruh pita panjangnya \(\frac{3}{4}\) meter, hubungan yang harus dipenuhi adalah \(x\times\frac{1}{8}=\frac{3}{4}\). Jadi, untuk mencari banyak potongan, kita perlu menghitung \(\frac{3}{4}\div\frac{1}{8}\).</p>
+  <p>\(x=\frac{3}{4}\div\frac{1}{8}=\frac{3}{4}\times8=6\)</p>
+  <p>Hasilnya 6 potongan. Dengan demikian, pembagian dengan pecahan dapat dipahami sebagai pertanyaan tentang berapa banyak unit pecahan tertentu yang termuat dalam suatu nilai.</p>
   <p>Karena itulah pembagian dengan pecahan bukan nol dapat diubah menjadi perkalian dengan kebalikannya. Kebalikan dari \(\frac{c}{d}\) adalah \(\frac{d}{c}\), sebab hasil kali keduanya sama dengan 1.</p>
   <p>\(\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}\), dengan \(b,d,c\ne0\).</p>
   <p>Contoh:</p>
