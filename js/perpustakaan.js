@@ -161,25 +161,11 @@ const page = document.createElement('div');
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
               '</button>',
             '</div>',
-            '<div class="pl-journey-art" aria-label="Gambaran perjalanan gagasan matematika dari masa ke masa">',
-              '<svg viewBox="0 0 660 360" role="img" aria-labelledby="pl-journey-art-title">',
-                '<title id="pl-journey-art-title">Jejak gagasan manusia dari penanda sederhana hingga pola dan teknologi</title>',
-                '<path class="pl-art-route" d="M54 185 C130 185 132 108 222 108 S318 250 398 250 S500 128 606 128"/>',
-                '<g class="pl-art-node pl-art-node-one"><circle cx="76" cy="185" r="35"/><path d="M60 194l13-27M72 197l13-30M84 194l11-22"/></g>',
-                '<g class="pl-art-node pl-art-node-two"><circle cx="222" cy="108" r="43"/><path d="M196 89h52M196 101h52M196 113h52M196 125h35"/></g>',
-                '<g class="pl-art-node pl-art-node-three"><circle cx="398" cy="250" r="43"/><path d="M371 232h54M371 244h54M371 256h54M371 268h54M385 221v58M412 221v58"/></g>',
-                '<g class="pl-art-node pl-art-node-four"><circle cx="606" cy="128" r="35"/><path d="M586 141l13-17 11 8 18-25"/></g>',
-                '<g class="pl-art-label"><text x="76" y="246" text-anchor="middle">Tanda</text><text x="222" y="174" text-anchor="middle">Catatan</text><text x="398" y="316" text-anchor="middle">Pola</text><text x="606" y="187" text-anchor="middle">Teknologi</text></g>',
-              '</svg>',
-              '<div class="pl-art-caption">Dari mengamati hal sederhana hingga memahami dunia yang kompleks</div>',
-            '</div>',
-          '</section>',
-
-          '<section class="pl-story-reader" id="pl-story-reader" hidden aria-label="Cerita perjalanan matematika">',
-            '<div class="pl-story-top">',
-              '<button class="pl-text-action" type="button" data-pl-story-back>← Kembali ke pembuka</button>',
-              '<span class="pl-story-count" id="pl-story-count">01 / 07</span>',
-            '</div>',
+            '<div class="pl-journey-art" aria-label="Foto artefak tulang Ishango">',
+'<img class="pl-journey-photo" src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Ishango_Bone.jpg" alt="Tulang Ishango dengan beberapa deret guratan pada permukaannya" loading="lazy" decoding="async">',
+'<div class="pl-art-caption">Guratan pada artefak prasejarah pernah ditafsirkan sebagai penanda hitungan; makna pastinya masih diperdebatkan.',
+'<small>Sumber: <a href="https://commons.wikimedia.org/wiki/File:Ishango_Bone.jpg" target="_blank" rel="noopener noreferrer">Claire H.</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></small></div>',
+'</div>',
             '<div class="pl-story-progress" id="pl-story-progress" aria-label="Kemajuan cerita"></div>',
             '<article class="pl-story-slide" id="pl-story-slide" aria-live="polite"></article>',
             '<div class="pl-story-controls">',
@@ -323,19 +309,6 @@ const page = document.createElement('div');
       showScreen('map');
     }
 
-    function svgForScene(type) {
-      const art = {
-        objects: '<g fill=\"#3B556E\"><circle cx=\"95\" cy=\"92\" r=\"15\"/><circle cx=\"143\" cy=\"92\" r=\"15\"/><circle cx=\"191\" cy=\"92\" r=\"15\"/><circle cx=\"239\" cy=\"92\" r=\"15\"/></g><g fill=\"#A66D36\"><rect x=\"340\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/><rect x=\"388\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/><rect x=\"436\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/><rect x=\"484\" y=\"76\" width=\"32\" height=\"32\" rx=\"4\"/></g><path d=\"M95 150H516\" stroke=\"#A8A49C\" stroke-width=\"2\" stroke-dasharray=\"5 8\"/><text x=\"167\" y=\"188\" text-anchor=\"middle\">Satu kumpulan</text><text x=\"428\" y=\"188\" text-anchor=\"middle\">Kumpulan lain</text>',
-        tally: '<path d=\"M118 66l-28 92M153 66l-28 92M188 66l-28 92M223 66l-28 92M245 66l-28 92\" stroke=\"#3B556E\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M360 74h155v105H360z\" fill=\"#E7E3DC\" stroke=\"#BDB8AE\" stroke-width=\"2\"/><path d=\"M386 102h103M386 126h103M386 150h72\" stroke=\"#8A857C\" stroke-width=\"4\" stroke-linecap=\"round\"/>',
-        fields: '<path d=\"M80 172L206 70l126 102M206 70v102M143 121h126M332 172l126-102 126 102M458 70v102M395 121h126\" fill=\"none\" stroke=\"#7D8B68\" stroke-width=\"4\"/><path d=\"M80 194h504\" stroke=\"#A8A49C\" stroke-width=\"2\"/><path d=\"M111 182v-22M143 182v-22M175 182v-22M207 182v-22M239 182v-22M271 182v-22M303 182v-22\" stroke=\"#A66D36\" stroke-width=\"4\"/>',
-        tablet: '<rect x=\"180\" y=\"40\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#D9C5A6\" stroke=\"#9A8060\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#806747\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M220 88h180M220 119h225M220 150h155M220 181h205\"/></g><g fill=\"#806747\"><circle cx=\"418\" cy=\"88\" r=\"6\"/><circle cx=\"456\" cy=\"119\" r=\"6\"/><circle cx=\"392\" cy=\"150\" r=\"6\"/><circle cx=\"432\" cy=\"181\" r=\"6\"/></g>',
-        orbit: '<circle cx=\"330\" cy=\"128\" r=\"84\" fill=\"none\" stroke=\"#A8A49C\" stroke-width=\"2\"/><ellipse cx=\"330\" cy=\"128\" rx=\"145\" ry=\"48\" fill=\"none\" stroke=\"#3B556E\" stroke-width=\"3\" transform=\"rotate(-24 330 128)\"/><ellipse cx=\"330\" cy=\"128\" rx=\"145\" ry=\"48\" fill=\"none\" stroke=\"#A66D36\" stroke-width=\"3\" transform=\"rotate(35 330 128)\"/><circle cx=\"330\" cy=\"128\" r=\"18\" fill=\"#3B556E\"/><circle cx=\"450\" cy=\"80\" r=\"9\" fill=\"#A66D36\"/><circle cx=\"216\" cy=\"68\" r=\"7\" fill=\"#7D8B68\"/>',
-        network: '<path d=\"M115 195L220 72l112 98 112-92 102 116M115 195l217-25 224 24M220 72l224 6M332 170l-112-98\" fill=\"none\" stroke=\"#9D9A92\" stroke-width=\"2.5\"/><g fill=\"#3B556E\"><circle cx=\"115\" cy=\"195\" r=\"12\"/><circle cx=\"220\" cy=\"72\" r=\"12\"/><circle cx=\"332\" cy=\"170\" r=\"12\"/><circle cx=\"444\" cy=\"78\" r=\"12\"/><circle cx=\"546\" cy=\"193\" r=\"12\"/></g><path d=\"M115 235H546\" stroke=\"#A8A49C\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/>',
-        path: '<path d=\"M78 162C152 162 150 78 246 78S348 202 424 202 497 105 586 105\" fill=\"none\" stroke=\"#3B556E\" stroke-width=\"4\" stroke-linecap=\"round\"/><g fill=\"#F9F8F6\" stroke=\"#3B556E\" stroke-width=\"4\"><circle cx=\"78\" cy=\"162\" r=\"12\"/><circle cx=\"246\" cy=\"78\" r=\"12\"/><circle cx=\"424\" cy=\"202\" r=\"12\"/><circle cx=\"586\" cy=\"105\" r=\"12\"/></g>'
-      };
-      return '<svg viewBox=\"0 0 660 280\" role=\"img\" aria-label=\"Ilustrasi konsep ' + type + '\"><g font-family=\"Fredoka, sans-serif\" font-size=\"16\" fill=\"#6E6D68\">' + (art[type] || art.path) + '</g></svg>';
-    }
-
     function renderStorySlide(index) {
       currentSlide = Math.max(0, Math.min(storySlides.length - 1, index));
       const slide = storySlides[currentSlide];
@@ -433,7 +406,7 @@ const page = document.createElement('div');
         explanation.hidden = false;
         page.querySelector('#pl-concept-representation-title').textContent = 'Representasi konsep';
         page.querySelector('#pl-concept-representation-caption').textContent = 'Model untuk membantu membaca hubungan';
-        page.querySelector('#pl-concept-visual-art').innerHTML = svgForScene(['objects', 'tablet', 'network', 'fields', 'tally', 'path', 'orbit', 'network'][activeConcept]);
+        page.querySelector('#pl-concept-visual-art').innerHTML = '';
         explanationContent.innerHTML = '<div class="pl-content-placeholder" aria-label="Area penjelasan konsep"></div>';
       }
       showScreen('concept');
