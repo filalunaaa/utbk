@@ -63,7 +63,7 @@ body[data-hal="pengaturan"] main.container { background: transparent !important;
   height: 23px;
   flex: 0 0 23px;
   fill: none;
-  stroke: var(--set-accent);
+  stroke: var(--set-ink, #141413);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
