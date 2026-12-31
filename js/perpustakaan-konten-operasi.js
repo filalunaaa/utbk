@@ -39,7 +39,7 @@
   \end{aligned}
   \]
   <p>Cara tersebut disebut <em>membentuk puluhan</em>. Intinya bukan mencari trik khusus, melainkan mengubah susunan perhitungan menjadi lebih mudah tanpa mengubah nilainya. Saat bilangan semakin besar, pemahaman nilai tempat membantu kita menjumlahkan satuan dengan satuan, puluhan dengan puluhan, ratusan dengan ratusan, dan seterusnya.</p>
-  <p>Contohnya, \(236+142\) dapat dipahami sebagai penjumlahan tiga ratusan? Bukan. Kita menguraikan nilai masing-masing bilangan terlebih dahulu:</p>
+  <p>Perhatikan contoh \(236+142\). Kita uraikan nilai masing-masing bilangan terlebih dahulu:</p>
   \[
   \begin{aligned}
   236+142
@@ -203,7 +203,7 @@
   \[
   5-(-3)=5+3=8
   \]
-  <p>Untuk perkalian dan pembagian, pola tanda dapat diringkas sebagai berikut: dua bilangan dengan tanda sama menghasilkan nilai positif, sedangkan dua bilangan dengan tanda berbeda menghasilkan nilai negatif. Nilai mutlak kedua bilangan tetap menentukan besar hasilnya.</p>
+  <p>Untuk perkalian dan pembagian dua bilangan bukan nol, pola tandanya dapat diringkas sebagai berikut: bilangan dengan tanda sama menghasilkan nilai positif, sedangkan bilangan dengan tanda berbeda menghasilkan nilai negatif. Nilai mutlak kedua bilangan tetap menentukan besar hasilnya.</p>
   \[
   \begin{aligned}
   (-3)\times4&=-12\\
