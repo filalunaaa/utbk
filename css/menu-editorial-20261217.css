@@ -305,7 +305,7 @@ main.container {
   width: 20px !important;
   height: 20px !important;
   margin-right: 8px !important;
-  color: var(--menu-accent) !important;
+  color: var(--menu-ink, #141413) !important;
   stroke: currentColor !important;
   stroke-width: 1.6 !important;
 }
