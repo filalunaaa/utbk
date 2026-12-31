@@ -195,7 +195,7 @@
   \[
   \operatorname{KPK}(24,30)=2^3\times3^1\times5=120
   \]
-  <p>Mengapa aturannya berbeda? FPB harus bisa membagi semua bilangan asal, jadi kita hanya mengambil faktor yang sama dengan jumlah kemunculan paling sedikit. KPK harus bisa dibagi oleh setiap bilangan asal, jadi kita perlu menyediakan semua faktor yang dibutuhkan dengan jumlah kemunculan terbanyak. FPB harus menjadi faktor dari semua bilangan, sehingga hanya mengambil bagian yang pasti dimiliki bersama. KPK harus menjadi kelipatan dari semua bilangan, sehingga harus menyediakan setiap faktor prima yang dibutuhkan oleh salah satu bilangan, termasuk jumlah kemunculan terbanyaknya.</p>
+  <p>Intinya, FPB mencari faktor terbesar yang masih dimiliki bersama oleh semua bilangan. KPK perlu memuat semua faktor yang dibutuhkan oleh setiap bilangan. Karena itu, FPB memakai pangkat terkecil, sedangkan KPK memakai pangkat terbesar.</p>
     <figure class="pl-web-visual">
     <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Lcm.png" alt="Diagram dua lingkaran yang membandingkan faktor prima 24 dan 30. Irisan menunjukkan faktor prima yang sama, yaitu 2 dan 3; bagian luar menunjukkan faktor yang hanya dimiliki masing-masing bilangan." loading="lazy" decoding="async">
     <figcaption>Faktor prima yang berada di irisan dipakai untuk FPB. Untuk KPK, kita menggabungkan semua faktor prima yang diperlukan dengan jumlah kemunculan yang tepat.<small class="pl-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Lcm.png" target="_blank" rel="noopener noreferrer">Michael Hardy</a> · Domain publik</small></figcaption>
