@@ -924,3 +924,24 @@
     gap: 16px !important;
   }
 }
+
+
+/* Keep the short first journey entry proportional to its content. */
+#materi #pl-path-intro {
+  width: min(100%, 760px);
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: 12px;
+}
+#materi #pl-path-intro .pl-path-copy p {
+  max-width: 560px;
+}
+@media (max-width: 620px) {
+  #materi #pl-path-intro {
+    width: 100%;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: 9px;
+  }
+  #materi #pl-path-intro .pl-path-copy p {
+    max-width: 100%;
+  }
+}
