@@ -194,7 +194,7 @@ const page = document.createElement('div');
               '<article class="pl-path-item" id="pl-path-intro">',
                 '<span class="pl-path-index">01</span>',
                 '<div class="pl-path-copy"><h3>Pembukaan dan sejarah matematika</h3><p>Mengenal alasan manusia mengembangkan matematika dari masa ke masa</p><span class="pl-path-status" data-pl-path-status="intro">Cerita selesai</span></div>',
-                '<button class="pl-path-open pl-path-check" type="button" data-pl-repeat-story aria-label="Buka kembali pembukaan dan sejarah matematika"><span aria-hidden="true">✓</span></button>',
+                '<button class="pl-path-open pl-path-check" type="button" data-pl-open-story aria-label="Buka kembali pembukaan dan sejarah matematika"><span aria-hidden="true">✓</span></button>',
               '</article>',
               '<article class="pl-path-item pl-path-current" id="pl-path-prabilangan">',
                 '<span class="pl-path-index">02</span>',
@@ -681,6 +681,7 @@ const page = document.createElement('div');
         if (currentSlide < storySlides.length - 1) renderStorySlide(currentSlide + 1);
         else completeIntro();
       } else if (target.matches('[data-pl-repeat-story]')) showScreen('intro');
+      else if (target.matches('[data-pl-open-story]')) beginStory();
       else if (target.matches('[data-pl-open-stage]')) renderStage(target.dataset.plOpenStage);
       else if (target.matches('[data-pl-map-back]')) showScreen('map');
       else if (target.matches('[data-pl-concept]')) renderConcept(Number(target.dataset.plConcept));
