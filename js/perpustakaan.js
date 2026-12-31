@@ -163,7 +163,10 @@ const page = document.createElement('div');
     page.innerHTML = [
       '<header class="pl-page-head">',
         '<div>',
-          '<h1>Perpustakaan</h1>',
+          '<h1 class="pl-page-title">',
+            '<svg class="pl-page-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 5.5v17M8 7h8M8 11h8"/></svg>',
+            '<span>Perpustakaan</span>',
+          '</h1>',
           '<p>Selalu ada yang menarik untuk dipikirkan.</p>',
         '</div>',
       '</header>',
