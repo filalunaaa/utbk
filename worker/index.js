@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "fb46f29afb6876a4db624348fdd3318736dd9407";
-const FRONTEND_BUILD = "page-headings-unified-20261231-01";
+const FRONTEND_COMMIT = "2f61342e8c87ef2635de503ca2e51d379e63e1df";
+const FRONTEND_BUILD = "decimal-place-value-20261231-01";
 // Perpustakaan progress is stored per concept after its reading-end marker is reached.
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
