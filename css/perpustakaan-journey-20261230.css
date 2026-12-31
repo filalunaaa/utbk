@@ -836,7 +836,7 @@
   justify-content: flex-start !important;
   flex-direction: row !important;
   gap: 0 !important;
-  margin: 0 0 16px !important;
+  margin: 12px 0 16px !important;
   padding: 0 !important;
   border: 0 !important;
 }
