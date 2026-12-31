@@ -10,7 +10,7 @@
 <div class="pl-article-intro">
   <p>Bayangkan kamu mengukur panjang sebuah pensil. Panjangnya ternyata lebih dari 14 sentimeter, tetapi belum mencapai 15 sentimeter. Menuliskan panjangnya sebagai 14 sentimeter saja belum cukup teliti. Kita membutuhkan bilangan yang dapat menyatakan bagian di antara dua bilangan bulat.</p>
   <p>Di sinilah desimal digunakan. Penulisan 14,6 sentimeter berarti panjang pensil itu 14 sentimeter dan 6 persepuluh sentimeter. Angka 6 di belakang koma bukan angka tambahan tanpa arti. Posisinya menunjukkan ukuran bagian yang sedang kita hitung.</p>
-  <p>Desimal bukan jenis bilangan yang terpisah dari pecahan. Keduanya dapat menyatakan nilai yang sama dengan cara penulisan berbeda. Misalnya, 0,5 sama dengan \\(\\frac{5}{10}\\), yang juga sama dengan \\(\\frac{1}{2}\\). Perbedaannya terletak pada cara kita menuliskan nilai tersebut.</p>
+  <p>Desimal bukan jenis bilangan yang terpisah dari pecahan. Keduanya dapat menyatakan nilai yang sama dengan cara penulisan berbeda. Misalnya, 0,5 sama dengan \\(\frac{5}{10}\\), yang juga sama dengan \\(\frac{1}{2}\\). Perbedaannya terletak pada cara kita menuliskan nilai tersebut.</p>
   <p>Kita akan mempelajari desimal dari dasar: bagaimana sistem nilai tempat bekerja, mengapa nol bisa mengubah nilai ketika diletakkan di posisi yang berbeda, bagaimana menentukan posisi desimal pada garis bilangan, serta bagaimana operasi hitung desimal sebenarnya mengikuti gagasan yang sudah kita kenal dari bilangan bulat dan pecahan.</p>
 </div>
 
@@ -18,7 +18,7 @@
   <h3>1. Mengapa kita membutuhkan desimal?</h3>
   <p>Bilangan bulat sangat baik untuk menghitung benda yang utuh. Kita dapat menyebut ada 3 buku, 12 kursi, atau 25 siswa. Namun, pengukuran tidak selalu menghasilkan bilangan bulat. Tinggi sebuah benda bisa berada di antara 20 dan 21 sentimeter. Waktu tempuh bisa lebih dari 5 menit, tetapi kurang dari 6 menit. Massa sebuah benda juga dapat berada di antara dua angka pada timbangan.</p>
   <p>Pecahan sudah memberi kita cara untuk menuliskan bagian dari satu keseluruhan. Desimal menawarkan cara lain yang sangat teratur: satu keseluruhan dibagi menjadi sepuluh bagian, lalu bagian itu dapat dibagi lagi menjadi sepuluh bagian, dan seterusnya.</p>
-  <p>Misalnya, satu meter terdiri atas 100 sentimeter. Jika satu meter dibagi menjadi sepuluh bagian sama panjang, setiap bagian adalah 10 sentimeter atau \\(\\frac{1}{10}\\) meter. Jika satu bagian itu dibagi lagi menjadi sepuluh bagian, setiap bagian kecil bernilai \\(\\frac{1}{100}\\) meter, yaitu satu sentimeter.</p>
+  <p>Misalnya, satu meter terdiri atas 100 sentimeter. Jika satu meter dibagi menjadi sepuluh bagian sama panjang, setiap bagian adalah 10 sentimeter atau \\(\frac{1}{10}\\) meter. Jika satu bagian itu dibagi lagi menjadi sepuluh bagian, setiap bagian kecil bernilai \\(\frac{1}{100}\\) meter, yaitu satu sentimeter.</p>
   <p>Desimal memudahkan kita menuliskan ukuran seperti 0,1 meter, 0,01 meter, atau 1,25 meter tanpa harus selalu menggunakan bentuk pecahan. Sistem ini sangat berguna dalam pengukuran, perhitungan, sains, teknologi, dan kegiatan sehari-hari.</p>
   <p>Jadi, desimal tidak hanya muncul dalam harga barang. Justru pengukuran panjang, massa, volume, dan waktu membantu kita melihat bahwa desimal merupakan cara umum untuk menyatakan besaran yang tidak selalu utuh.</p>
 </section>
@@ -29,9 +29,9 @@
   <p>Prinsip yang sama berlanjut ke sebelah kanan satuan. Bedanya, setiap posisi di sebelah kanan bernilai sepersepuluh dari posisi di sebelah kirinya. Setelah satuan, kita mengenal persepuluhan, perseratusan, perseribuan, dan seterusnya.</p>
   <p>Hubungan antartempat dapat dituliskan sebagai berikut:</p>
   \[
-  1 = 10\\times0{,}1
-  = 100\\times0{,}01
-  = 1.000\\times0{,}001
+  1 = 10\times0{,}1
+  = 100\times0{,}01
+  = 1.000\times0{,}001
   \]
   <p>Satu satuan dapat dibagi menjadi 10 persepuluhan. Satu persepuluhan dapat dibagi menjadi 10 perseratusan. Satu perseratusan dapat dibagi menjadi 10 perseribuan. Pola pembagian sepuluh ini terus berlanjut.</p>
   <p>Itulah alasan sistem ini disebut sistem desimal atau sistem berbasis sepuluh. Kata desimal berkaitan dengan sepuluh. Nilai tempat di sebelah kanan satuan merupakan pecahan satuan yang penyebutnya berupa pangkat sepuluh.</p>
@@ -72,9 +72,9 @@
   <p>Nol berfungsi sebagai penanda tempat. Ia dapat menjaga agar digit lain tetap berada pada posisi yang benar, meskipun pada posisi tersebut tidak ada nilai yang dihitung.</p>
   <p>Bandingkan 0,7 dengan 0,07. Pada 0,7, angka 7 menempati posisi persepuluhan sehingga nilainya tujuh persepuluh. Pada 0,07, angka 7 berada dua tempat di kanan satuan sehingga nilainya tujuh perseratus. Karena itu:</p>
   \[
-  0{,}7 = \\frac{7}{10}
-  \\qquad\\text{sedangkan}\\qquad
-  0{,}07 = \\frac{7}{100}
+  0{,}7 = \frac{7}{10}
+  \qquad\text{sedangkan}\qquad
+  0{,}07 = \frac{7}{100}
   \]
   <p>Nol di antara koma dan angka 7 pada 0,07 bukan hiasan. Nol itu menjaga posisi 7 agar tetap di perseratusan. Jika nol tersebut dihapus, nilainya berubah sepuluh kali lebih besar.</p>
   <p>Sebaliknya, nol yang ditambahkan di ujung kanan bagian desimal tidak mengubah nilai bilangan:</p>
@@ -93,26 +93,26 @@
     <table class="pl-place-table">
       <thead><tr><th>Desimal</th><th>Bentuk pecahan</th><th>Makna</th></tr></thead>
       <tbody>
-        <tr><td>0,4</td><td>\\(\\frac{4}{10}\\)</td><td>Empat persepuluh</td></tr>
-        <tr><td>0,27</td><td>\\(\\frac{27}{100}\\)</td><td>Dua puluh tujuh perseratus</td></tr>
-        <tr><td>0,125</td><td>\\(\\frac{125}{1.000}\\)</td><td>Seratus dua puluh lima perseribu</td></tr>
-        <tr><td>2,35</td><td>\\(2\\frac{35}{100}\\)</td><td>Dua satuan dan tiga puluh lima perseratus</td></tr>
+        <tr><td>0,4</td><td>\\(\frac{4}{10}\\)</td><td>Empat persepuluh</td></tr>
+        <tr><td>0,27</td><td>\\(\frac{27}{100}\\)</td><td>Dua puluh tujuh perseratus</td></tr>
+        <tr><td>0,125</td><td>\\(\frac{125}{1.000}\\)</td><td>Seratus dua puluh lima perseribu</td></tr>
+        <tr><td>2,35</td><td>\\(2\frac{35}{100}\\)</td><td>Dua satuan dan tiga puluh lima perseratus</td></tr>
       </tbody>
     </table>
   </div>
   <p>Untuk mengubah 0,36 menjadi pecahan, ada dua digit di belakang koma. Jadi, penyebut awalnya 100:</p>
   \[
-  0{,}36 = \\frac{36}{100} = \\frac{9}{25}
+  0{,}36 = \frac{36}{100} = \frac{9}{25}
   \]
   <p>Pecahan terakhir merupakan bentuk paling sederhana. Pembilang dan penyebut sama-sama dibagi 4. Nilainya tetap sama karena kita membagi keduanya dengan faktor yang sama.</p>
   <h4>Mengubah pecahan menjadi desimal</h4>
   <p>Untuk mengubah pecahan menjadi desimal, kita dapat membagi pembilang dengan penyebut. Misalnya:</p>
   \[
-  \\frac{3}{4}=3\\div4=0{,}75
+  \frac{3}{4}=3\div4=0{,}75
   \]
   <p>Karena pembagian 3 oleh 4 tidak menghasilkan bilangan bulat, kita dapat menambahkan nol di belakang koma dan melanjutkan pembagian. Hasilnya 0,75.</p>
-  <p>Tidak semua pecahan menghasilkan desimal yang berhenti. Satu per tiga menghasilkan 0,333... dengan angka 3 yang terus berulang. Nilai seperti ini disebut desimal berulang. Pecahan \\(\\frac{1}{6}\\), misalnya, menghasilkan 0,1666... . Tiga titik menunjukkan bahwa pola angka tersebut berlanjut tanpa akhir.</p>
-  <p>Untuk pecahan yang sudah disederhanakan, desimalnya berhenti jika penyebut hanya mempunyai faktor prima 2 dan 5. Contohnya, penyebut 20 dapat ditulis sebagai \\(2^2\\times5\\), sehingga pecahan berpenyebut 20 dapat diubah menjadi desimal yang berhenti. Jika penyebut mengandung faktor prima lain, hasilnya akan berulang.</p>
+  <p>Tidak semua pecahan menghasilkan desimal yang berhenti. Satu per tiga menghasilkan 0,333... dengan angka 3 yang terus berulang. Nilai seperti ini disebut desimal berulang. Pecahan \\(\frac{1}{6}\\), misalnya, menghasilkan 0,1666... . Tiga titik menunjukkan bahwa pola angka tersebut berlanjut tanpa akhir.</p>
+  <p>Untuk pecahan yang sudah disederhanakan, desimalnya berhenti jika penyebut hanya mempunyai faktor prima 2 dan 5. Contohnya, penyebut 20 dapat ditulis sebagai \\(2^2\times5\\), sehingga pecahan berpenyebut 20 dapat diubah menjadi desimal yang berhenti. Jika penyebut mengandung faktor prima lain, hasilnya akan berulang.</p>
 </section>
 
 <section id="pl-desimal-garis">
@@ -148,13 +148,13 @@
   <h4>Contoh membulatkan ke perseratusan</h4>
   <p>Bilangan 7,346 akan dibulatkan ke perseratusan terdekat. Digit perseratusannya adalah 4, sedangkan digit di sebelah kanannya adalah 6. Karena 6 lebih besar atau sama dengan 5, angka 4 naik menjadi 5.</p>
   \[
-  7{,}346 \\approx 7{,}35
+  7{,}346 \approx 7{,}35
   \]
   <p>Bandingkan dengan 7,342. Digit perseratusannya tetap 4 karena digit berikutnya adalah 2. Jadi, pembulatannya menjadi 7,34.</p>
   \[
-  7{,}342 \\approx 7{,}34
+  7{,}342 \approx 7{,}34
   \]
-  <p>Simbol \\(\\approx\\) berarti “kira-kira sama dengan”, bukan sama persis. Pembulatan mengubah nilai menjadi pendekatan yang lebih sederhana. Karena itu, kita perlu tahu seberapa teliti hasil yang dibutuhkan sebelum menentukan tempat pembulatannya.</p>
+  <p>Simbol \\(\approx\\) berarti “kira-kira sama dengan”, bukan sama persis. Pembulatan mengubah nilai menjadi pendekatan yang lebih sederhana. Karena itu, kita perlu tahu seberapa teliti hasil yang dibutuhkan sebelum menentukan tempat pembulatannya.</p>
   <p>Garis bilangan dapat digunakan untuk memeriksa hasil. Bilangan 2,72 lebih dekat ke 3 daripada ke 2, sehingga pembulatan ke satuan terdekat adalah 3. Untuk pembulatan ke persepuluhan, 2,72 lebih dekat ke 2,7 daripada ke 2,8, sehingga hasilnya 2,7.</p>
 </section>
 
@@ -164,12 +164,12 @@
   <p>Karena itu, ketika menuliskan perhitungan secara bersusun, sejajarkan tanda koma. Jika banyak digit di belakang koma berbeda, tambahkan nol di ujung kanan agar nilai tempat yang bersesuaian terlihat jelas.</p>
   <h4>Contoh penjumlahan</h4>
   \[
-  \\begin{array}{r}
+  \begin{array}{r}
   12{,}40\\\\
-  \\phantom{0}+\\;3{,}75\\\\
-  \\hline
+  \phantom{0}+\\;3{,}75\\\\
+  \hline
   16{,}15
-  \\end{array}
+  \end{array}
   \]
   <p>Bilangan 12,4 ditulis sebagai 12,40. Penambahan nol tidak mengubah nilainya, tetapi membuat kolom perseratusan sejajar. Hasilnya adalah 16,15.</p>
   <h4>Contoh pengurangan</h4>
@@ -184,23 +184,23 @@
   <h3>10. Perkalian desimal</h3>
   <p>Perkalian desimal lebih mudah dipahami jika kita menghubungkannya dengan perkalian pecahan. Contohnya, 0,3 sama dengan tiga persepuluh, sedangkan 0,7 sama dengan tujuh persepuluh.</p>
   \[
-  0{,}3\\times0{,}7
-  = \\frac{3}{10}\\times\\frac{7}{10}
-  = \\frac{21}{100}
+  0{,}3\times0{,}7
+  = \frac{3}{10}\times\frac{7}{10}
+  = \frac{21}{100}
   = 0{,}21
   \]
   <p>Hasilnya adalah 21 perseratus, bukan 21 persepuluh. Dua bilangan yang masing-masing memiliki satu digit di belakang koma menghasilkan dua tempat desimal pada perkalian ini, karena persepuluhan dikalikan persepuluhan menghasilkan perseratusan.</p>
   <h4>Contoh dengan bilangan lebih dari satu</h4>
   \[
-  1{,}2\\times0{,}3
-  = \\frac{12}{10}\\times\\frac{3}{10}
-  = \\frac{36}{100}
+  1{,}2\times0{,}3
+  = \frac{12}{10}\times\frac{3}{10}
+  = \frac{36}{100}
   = 0{,}36
   \]
   <p>Setelah memahami maknanya, kita dapat memakai prosedur yang lebih cepat. Kalikan digit seolah-olah bilangan bulat. Kemudian, hitung jumlah seluruh digit di belakang koma pada kedua faktor. Tempatkan koma pada hasil sehingga jumlah tempat desimalnya sesuai.</p>
   <p>Misalnya, 2,4 memiliki satu tempat desimal dan 1,25 memiliki dua tempat desimal. Hasil perkaliannya harus memiliki tiga tempat desimal:</p>
   \[
-  2{,}4\\times1{,}25 = 3{,}000 = 3
+  2{,}4\times1{,}25 = 3{,}000 = 3
   \]
   <p>Perkalian dengan 10, 100, atau 1.000 juga mengikuti nilai tempat. Mengalikan 2,35 dengan 10 menghasilkan 23,5 karena setiap digit berpindah satu posisi ke nilai tempat yang sepuluh kali lebih besar. Koma tampak bergeser ke kanan, tetapi yang sebenarnya berubah adalah nilai tempat digit-digitnya.</p>
 </section>
@@ -209,12 +209,12 @@
   <h3>11. Membagi desimal dengan bilangan bulat</h3>
   <p>Pembagian desimal dengan bilangan bulat dapat dimaknai sebagai membagi sejumlah bagian desimal ke dalam beberapa kelompok sama banyak. Misalnya, 0,8 dibagi menjadi empat bagian sama besar. Setiap bagian bernilai 0,2.</p>
   \[
-  0{,}8\\div4=0{,}2
+  0{,}8\div4=0{,}2
   \]
   <p>Perhatikan bahwa delapan persepuluh dibagi empat menghasilkan dua persepuluh. Nilai tempat pada hasil tetap dipertahankan. Hal ini sama seperti membagi 8 satuan menjadi empat kelompok, hanya saja unit yang dihitung sekarang adalah persepuluhan.</p>
   <p>Contoh lain adalah 0,12 dibagi 3. Bilangan 0,12 sama dengan 12 perseratus. Jika dibagi menjadi tiga bagian sama besar, setiap bagian berisi empat perseratus.</p>
   \[
-  0{,}12\\div3=0{,}04
+  0{,}12\div3=0{,}04
   \]
   <p>Dalam pembagian bersusun, tanda koma pada hasil ditempatkan sejajar secara vertikal dengan tanda koma pada bilangan yang dibagi. Jika pembagian perlu dilanjutkan, nol dapat ditambahkan di ujung kanan bilangan desimal tanpa mengubah nilainya.</p>
 </section>
@@ -224,14 +224,14 @@
   <p>Ketika pembaginya berupa desimal, kita dapat mengubahnya menjadi bilangan bulat. Caranya adalah mengalikan bilangan yang dibagi dan pembagi dengan pangkat sepuluh yang sama. Karena kedua bilangan dikalikan dengan faktor yang sama, hasil pembagian tidak berubah.</p>
   <p>Misalnya:</p>
   \[
-  4{,}2\\div0{,}6
-  = 42\\div6
+  4{,}2\div0{,}6
+  = 42\div6
   = 7
   \]
   <p>Bilangan 0,6 dikalikan 10 menjadi 6. Agar nilai pembagian tetap sama, 4,2 juga harus dikalikan 10 menjadi 42. Sekarang pembaginya sudah berupa bilangan bulat, sehingga pembagian lebih mudah dilakukan.</p>
   <p>Contoh lain memperlihatkan bahwa membagi dengan bilangan yang lebih kecil dari 1 dapat menghasilkan nilai yang lebih besar:</p>
   \[
-  0{,}8\\div0{,}2=8\\div2=4
+  0{,}8\div0{,}2=8\div2=4
   \]
   <p>Hasilnya 4 karena kita sedang mencari berapa banyak kelompok berukuran 0,2 yang dapat dibentuk dari 0,8. Ada empat kelompok. Jangan menganggap hasil pembagian selalu lebih kecil daripada bilangan yang dibagi; hasilnya bergantung pada ukuran pembagi.</p>
   <p>Jika pembagi memiliki dua digit di belakang koma, kalikan kedua bilangan dengan 100. Jika memiliki tiga digit di belakang koma, kalikan keduanya dengan 1.000. Pastikan jumlah tempat yang digunakan sama untuk bilangan yang dibagi dan pembaginya.</p>
@@ -260,7 +260,7 @@
   <h3>14. Desimal dalam pengukuran dan kehidupan sehari-hari</h3>
   <p>Desimal sering digunakan ketika hasil pengukuran tidak tepat berupa bilangan bulat. Dalam sistem metrik, hubungan antarsatuan memudahkan kita mengubah ukuran. Satu meter sama dengan 100 sentimeter, sehingga 1,25 meter setara dengan 125 sentimeter.</p>
   \[
-  1{,}25\\text{ m}=125\\text{ cm}
+  1{,}25\text{ m}=125\text{ cm}
   \]
   <p>Dalam pengukuran massa, 0,75 kilogram sama dengan 750 gram. Dalam pengukuran volume, 1,5 liter sama dengan 1.500 mililiter. Perubahan satuan ini sebenarnya menggunakan hubungan perkalian dan pembagian dengan 10, 100, atau 1.000.</p>
   <p>Desimal juga sering muncul pada harga. Namun, ketelitian harga tidak selalu sama dengan ketelitian alat ukur. Harga uang biasanya dibatasi oleh satuan mata uang yang berlaku, sedangkan alat ukur dapat menampilkan beberapa digit sesuai kemampuan dan ketelitiannya.</p>
@@ -296,7 +296,7 @@
   <h4>Satu contoh yang menghubungkan beberapa konsep</h4>
   <p>Sebuah pita memiliki panjang 2,4 meter. Pita itu dipotong menjadi 6 bagian sama panjang. Untuk mencari panjang setiap bagian, kita menghitung:</p>
   \[
-  2{,}4\\div6=0{,}4\\text{ meter}
+  2{,}4\div6=0{,}4\text{ meter}
   \]
   <p>Hasilnya 0,4 meter atau 40 sentimeter. Kita menggunakan pembagian desimal, membaca nilai tempat, lalu mengubah satuan metrik. Ketiga langkah itu saling terhubung karena semuanya menyatakan besaran yang sama dengan cara berbeda.</p>
   <p>Bekal ini akan digunakan saat mempelajari persentase, rasio, proporsi, dan pengukuran. Desimal membantu kita berpindah dari bentuk pecahan menuju perhitungan yang lebih ringkas dan mudah diterapkan.</p>
