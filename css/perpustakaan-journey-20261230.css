@@ -746,3 +746,47 @@
   #materi .mt-reference-image-item img { height: 104px; }
   #materi .mt-reference-image-item span { font-size: 12px; }
 }
+
+
+/* Reading progress: completed items remain actionable and show a clear check. */
+#materi .pl-path-open.pl-path-check {
+  width: 36px;
+  height: 36px;
+  border-color: #222222;
+  border-radius: 50%;
+  background: #222222;
+  color: #FFFFFF;
+}
+#materi .pl-path-open.pl-path-check:hover {
+  border-color: #3A3A3A;
+  background: #3A3A3A;
+}
+#materi .pl-path-open.pl-path-check span {
+  display: block;
+  font: 500 18px/1 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-path-complete .pl-path-status { color: var(--materi-ink, #141413); }
+#materi .pl-concept-row.is-read .pl-concept-number {
+  background: #222222;
+  color: #FFFFFF;
+}
+#materi .pl-concept-row-check {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #222222;
+  color: #FFFFFF;
+  font: 500 13px/1 "Fredoka", system-ui, sans-serif;
+}
+#materi .pl-read-completion-sentinel {
+  display: block;
+  width: 100%;
+  height: 2px;
+  min-height: 2px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
