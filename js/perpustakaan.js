@@ -158,24 +158,24 @@
       pecahan: {
         eyebrow: 'MODUL FUNDAMENTAL',
         title: 'Pecahan',
-        summary: 'Memahami pecahan sebagai bilangan dan ukuran; membaca pembilang serta penyebut; membandingkan, menyederhanakan, dan mengoperasikan pecahan dalam berbagai konteks.',
+        summary: 'Pecahan membantu kita menyatakan bagian, ukuran, dan hasil pembagian. Kita akan belajar membaca nilainya, membandingkannya, lalu menggunakannya dalam perhitungan.',
         concepts: [
-          { id: 'pecahan-makna', sectionId: 'pl-pecahan-makna', title: 'Pecahan menyatakan nilai', detail: 'Mengenali pecahan sebagai bagian, hasil pembagian, dan ukuran.' },
-          { id: 'pecahan-unit', sectionId: 'pl-pecahan-unit', title: 'Bagian sama besar, pembilang, dan penyebut', detail: 'Memahami unit pecahan dan arti kedua bilangan pada pecahan.' },
-          { id: 'pecahan-garis', sectionId: 'pl-pecahan-garis', title: 'Pecahan pada garis bilangan', detail: 'Menempatkan pecahan dan membaca nilainya sebagai jarak dari nol.' },
-          { id: 'pecahan-bentuk', sectionId: 'pl-pecahan-bentuk', title: 'Pecahan biasa, tidak wajar, dan campuran', detail: 'Membaca dan mengubah bentuk pecahan tanpa mengubah nilainya.' },
-          { id: 'pecahan-senilai', sectionId: 'pl-pecahan-senilai', title: 'Pecahan senilai', detail: 'Memahami mengapa bentuk berbeda dapat menunjukkan nilai yang sama.' },
-          { id: 'pecahan-banding', sectionId: 'pl-pecahan-banding', title: 'Membandingkan dan mengurutkan pecahan', detail: 'Menggunakan penyebut sama, pecahan acuan, dan penyebut bersama.' },
-          { id: 'pecahan-sederhana', sectionId: 'pl-pecahan-sederhana', title: 'Menyederhanakan pecahan dengan FPB', detail: 'Menemukan bentuk paling sederhana tanpa mengubah nilai.' },
-          { id: 'pecahan-tambah', sectionId: 'pl-pecahan-tambah', title: 'Penjumlahan dan pengurangan berpenyebut sama', detail: 'Menggabungkan atau mencari selisih unit pecahan yang sama.' },
-          { id: 'pecahan-tambah-beda', sectionId: 'pl-pecahan-tambah-beda', title: 'Operasi dengan penyebut berbeda', detail: 'Menggunakan pecahan senilai dan KPK untuk menyamakan satuan.' },
-          { id: 'pecahan-kali', sectionId: 'pl-pecahan-kali', title: 'Perkalian pecahan', detail: 'Memahami perkalian sebagai pengambilan bagian dari suatu nilai.' },
-          { id: 'pecahan-bagi', sectionId: 'pl-pecahan-bagi', title: 'Pembagian pecahan', detail: 'Memahami banyak kelompok dan alasan penggunaan kebalikan.' },
-          { id: 'pecahan-campuran', sectionId: 'pl-pecahan-campuran', title: 'Pecahan campuran dan operasi berurutan', detail: 'Mengolah pecahan campuran dan menjaga urutan operasi.' },
-          { id: 'pecahan-kontekstual', sectionId: 'pl-pecahan-kontekstual', title: 'Pecahan dalam persoalan', detail: 'Menggunakan pecahan untuk menentukan bagian dan keseluruhan.' },
-          { id: 'pecahan-kesalahan', sectionId: 'pl-pecahan-kesalahan', title: 'Kesalahan yang sering terjadi', detail: 'Mengenali miskonsepsi dan memeriksa kewajaran hasil.' },
-          { id: 'pecahan-ringkasan', sectionId: 'pl-pecahan-ringkasan', title: 'Menghubungkan seluruh gagasan', detail: 'Merangkum hubungan makna, representasi, dan operasi pecahan.' },
-          { id: 'pecahan-istilah', sectionId: 'pl-pecahan-istilah', title: 'Istilah penting', detail: 'Mengenali istilah yang digunakan sepanjang modul.' }
+          { id: 'pecahan-makna', sectionId: 'pl-pecahan-makna', title: 'Pecahan menyatakan nilai', detail: 'Mulai dari pembagian roti untuk melihat apa yang sebenarnya dinyatakan pecahan.' },
+          { id: 'pecahan-unit', sectionId: 'pl-pecahan-unit', title: 'Bagian sama besar, pembilang, dan penyebut', detail: 'Kenali mengapa bagian harus sama besar dan apa arti angka atas serta bawah.' },
+          { id: 'pecahan-garis', sectionId: 'pl-pecahan-garis', title: 'Pecahan pada garis bilangan', detail: 'Tempatkan pecahan di antara bilangan lain, termasuk yang lebih besar dari satu.' },
+          { id: 'pecahan-bentuk', sectionId: 'pl-pecahan-bentuk', title: 'Pecahan wajar, tidak wajar, dan campuran', detail: 'Ubah cara penulisan pecahan tanpa mengubah nilai yang ditunjukkan.' },
+          { id: 'pecahan-senilai', sectionId: 'pl-pecahan-senilai', title: 'Pecahan senilai', detail: 'Cari tahu mengapa 1/2, 2/4, dan 4/8 bisa menunjukkan nilai yang sama.' },
+          { id: 'pecahan-banding', sectionId: 'pl-pecahan-banding', title: 'Membandingkan pecahan', detail: 'Tentukan mana yang lebih besar tanpa terjebak pada angka atas atau bawah.' },
+          { id: 'pecahan-sederhana', sectionId: 'pl-pecahan-sederhana', title: 'Menyederhanakan pecahan dengan FPB', detail: 'Tulis nilai yang sama dengan angka yang lebih ringkas.' },
+          { id: 'pecahan-tambah', sectionId: 'pl-pecahan-tambah', title: 'Penjumlahan dan pengurangan berpenyebut sama', detail: 'Gabungkan atau kurangi pecahan yang memakai unit sama.' },
+          { id: 'pecahan-tambah-beda', sectionId: 'pl-pecahan-tambah-beda', title: 'Operasi dengan penyebut berbeda', detail: 'Samakan satuan terlebih dahulu agar pecahan bisa dihitung bersama.' },
+          { id: 'pecahan-kali', sectionId: 'pl-pecahan-kali', title: 'Perkalian pecahan', detail: 'Lihat arti mengambil sebagian dari suatu nilai.' },
+          { id: 'pecahan-bagi', sectionId: 'pl-pecahan-bagi', title: 'Pembagian pecahan', detail: 'Hitung berapa kali satu ukuran muat di dalam ukuran lain.' },
+          { id: 'pecahan-campuran', sectionId: 'pl-pecahan-campuran', title: 'Pecahan campuran dan operasi berurutan', detail: 'Hitung pecahan campuran tanpa kehilangan bagian utuhnya.' },
+          { id: 'pecahan-kontekstual', sectionId: 'pl-pecahan-kontekstual', title: 'Pecahan dalam persoalan', detail: 'Gunakan pecahan untuk mencari bagian, sisa, atau keseluruhan.' },
+          { id: 'pecahan-kesalahan', sectionId: 'pl-pecahan-kesalahan', title: 'Kekeliruan yang sering muncul', detail: 'Kenali kesalahan umum dan cara memeriksa hasil hitungan.' },
+          { id: 'pecahan-ringkasan', sectionId: 'pl-pecahan-ringkasan', title: 'Menyatukan makna dan cara menghitung', detail: 'Hubungkan gagasan pecahan melalui satu persoalan utuh.' },
+          { id: 'pecahan-istilah', sectionId: 'pl-pecahan-istilah', title: 'Istilah yang akan sering digunakan', detail: 'Pahami istilah matematika yang muncul dalam modul ini.' }
         ]
       }
     };
