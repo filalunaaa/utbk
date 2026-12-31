@@ -6,7 +6,7 @@
     summary: 'Memahami makna empat operasi dasar, hubungan antaroperasi, sifat-sifatnya, serta cara memilih operasi untuk menyelesaikan persoalan.',
     objectives: 'Setelah mempelajari modul ini, kamu dapat menjelaskan makna penjumlahan, pengurangan, perkalian, dan pembagian; melihat hubungan kebalikan antaroperasi; menggunakan sifat operasi untuk menyederhanakan perhitungan; mengoperasikan bilangan bulat positif dan negatif; serta menerjemahkan persoalan menjadi ekspresi dan persamaan.',
     prerequisite: 'Sudah mengenal bilangan, nilai tempat, garis bilangan, bilangan bulat, serta cara membandingkan nilai.',
-    html: String.raw\`
+    html: String.raw`
 <div class="pl-article-intro">
   <p>Setelah mengenal bilangan, kita sudah bisa menyatakan banyaknya benda, menunjukkan posisi, membandingkan nilai, dan membaca ukuran. Namun, kehidupan tidak berhenti pada pertanyaan “berapa banyak?”. Kita juga perlu mengetahui berapa jumlah seluruhnya, berapa yang tersisa, berapa kali suatu kelompok diulang, atau bagaimana sebuah jumlah dibagi menjadi bagian yang sama.</p>
   <p>Untuk menjawab pertanyaan seperti itu, kita menggunakan operasi hitung. Ada empat operasi dasar: penjumlahan, pengurangan, perkalian, dan pembagian. Keempatnya bukan sekadar simbol atau langkah yang harus dihafal. Setiap operasi mewakili hubungan tertentu antarkuantitas, dan hubungan itulah yang membantu kita menentukan cara menghitung.</p>
@@ -265,6 +265,6 @@
     <li><strong>Persamaan:</strong> pernyataan bahwa dua ekspresi memiliki nilai yang sama.</li>
   </ul>
 </section>
-\`
+`
   };
 })();
