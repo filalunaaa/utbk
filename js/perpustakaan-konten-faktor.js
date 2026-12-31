@@ -65,7 +65,7 @@
   \]
   <p>Setiap suku bertambah 6 karena kita terus menambahkan 6 pada hasil sebelumnya. Barisan tersebut juga dapat ditulis sebagai \(6\times1\), \(6\times2\), \(6\times3\), dan seterusnya.</p>
   <p>Tanda titik-titik berarti urutannya masih berlanjut. Di sinilah perbedaan pentingnya: faktor dari suatu bilangan jumlahnya terbatas, sedangkan kelipatannya tidak pernah habis.</p>
-  <p>Dalam beberapa buku, nol juga dimasukkan sebagai kelipatan karena \(6\times0=0\). Pada pembahasan KPK di modul ini, kita menggunakan kelipatan positif agar istilah “kelipatan persekutuan terkecil” menunjuk pada bilangan positif terkecil yang sama-sama menjadi kelipatan. Memasukkan nol tidak mengubah hasil KPK positif.</p>
+  <p>Beberapa buku juga memasukkan 0 sebagai kelipatan karena \(6\times0=0\). Namun, untuk mencari KPK, kita menggunakan kelipatan positif. Jadi, yang kita cari adalah bilangan positif terkecil yang menjadi kelipatan bersama.</p>
   <p>Suatu bilangan dapat menjadi kelipatan dari beberapa bilangan sekaligus. Contohnya, 24 adalah kelipatan 6 karena \(6\times4=24\), dan juga kelipatan 8 karena \(8\times3=24\). Inilah dasar untuk mengenali kelipatan persekutuan.</p>
 </section>
 
@@ -177,7 +177,7 @@
 
 <section id="pl-fpb-kpk-prima">
   <h3>9. Mencari FPB dan KPK dengan faktorisasi prima</h3>
-  <p>Daftar faktor dan kelipatan cocok untuk bilangan kecil. Jika bilangannya lebih besar, faktorisasi prima biasanya lebih praktis. Kita hanya perlu membandingkan faktor prima yang muncul dan berapa kali masing-masing faktor digunakan. Kuncinya adalah membandingkan faktor prima yang muncul pada setiap bilangan beserta pangkatnya.</p>
+  <p>Untuk bilangan kecil, kita bisa memakai daftar faktor dan kelipatan. Jika bilangannya lebih besar, faktorisasi prima biasanya lebih praktis. Caranya, bandingkan faktor prima yang muncul pada setiap bilangan dan pangkatnya.</p>
   <p>Misalnya, kita akan mencari FPB dan KPK dari 24 dan 30. Uraian faktor prima keduanya adalah:</p>
   \[
   \begin{aligned}
@@ -186,12 +186,12 @@
   \end{aligned}
   \]
   <h4>Aturan untuk FPB</h4>
-  <p>Untuk mencari FPB, ambil faktor prima yang muncul pada semua bilangan dengan pangkat terkecil. Faktor yang tidak dimiliki bersama tidak ikut dihitung. Pada 24 dan 30, faktor prima yang sama adalah 2 dan 3. Pangkat terkecil untuk 2 adalah 1, sedangkan pangkat terkecil untuk 3 adalah 2.</p>
+  <p>Untuk mencari FPB, ambil faktor prima yang muncul pada semua bilangan dengan pangkat terkecil. Faktor yang tidak dimiliki bersama tidak ikut dihitung. Pada 24 dan 30, faktor prima yang sama adalah 2 dan 3. Keduanya muncul satu kali pada masing-masing bilangan, sehingga kita mengambil 2 dan 3 satu kali.</p>
   \[
   \operatorname{FPB}(24,30)=2^1\times3^1=6
   \]
   <h4>Aturan untuk KPK</h4>
-  <p>Untuk KPK, kita perlu mengambil semua faktor prima yang muncul, termasuk faktor yang hanya ada pada salah satu bilangan. Gunakan pangkat terbesar dari setiap faktor. Pada contoh yang sama, pangkat terbesar untuk 2 adalah 3, untuk 3 adalah 2, dan faktor 5 juga harus dimasukkan.</p>
+  <p>Untuk KPK, ambil semua faktor prima yang muncul dan gunakan pangkat terbesar. Pada 24 dan 30, kita mengambil tiga faktor 2, satu faktor 3, dan satu faktor 5. Dengan begitu, KPK-nya adalah \(2^3\times3\times5=120\).</p>
   \[
   \operatorname{KPK}(24,30)=2^3\times3^1\times5=120
   \]
@@ -211,7 +211,7 @@
     </table>
   </div>
   <p>Setelah hasil diperoleh, periksa dua syarat: FPB harus membagi 24 dan 30, sedangkan KPK harus habis dibagi 24 dan juga 30. Pemeriksaan ini membantu menemukan kesalahan ketika memilih pangkat.</p>
-
+</section>
 
 <section id="pl-fpb-atau-kpk">
   <h3>10. Memilih FPB atau KPK dalam soal cerita</h3>
