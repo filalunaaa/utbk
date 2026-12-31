@@ -68,7 +68,7 @@ body[data-hal="koleksi"] main.container {
   height: 24px;
   flex: 0 0 24px;
   fill: none;
-  stroke: var(--koleksi-accent);
+  stroke: var(--koleksi-ink, #141413);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
