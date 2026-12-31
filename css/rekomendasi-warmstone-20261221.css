@@ -106,7 +106,7 @@ body[data-hal="rekomendasi"] .mobile-menu-toggle {background:transparent!importa
 }
 #rekomendasi .rek-page-heading h1 svg {
   width:23px;height:23px;flex:0 0 23px;
-  fill:none;stroke:var(--rek-accent);stroke-width:1.8;stroke-linejoin:round;
+  fill:none;stroke:var(--rek-ink, #141413);stroke-width:1.8;stroke-linejoin:round;
 }
 #rekomendasi .rek-page-heading p {
   max-width:700px;
@@ -496,4 +496,23 @@ body[data-hal="rekomendasi"] .mobile-menu-toggle {background:transparent!importa
 }
 @media (prefers-reduced-motion:reduce) {
   #rekomendasi * {transition:none!important;scroll-behavior:auto!important}
+}
+
+#rekomendasi .rek-overview {
+  gap: 12px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#rekomendasi .rek-metric,
+#rekomendasi .rek-metric:last-child {
+  border: 1px solid var(--rek-line) !important;
+  border-radius: 12px !important;
+  background: var(--rek-surface) !important;
+}
+@media (max-width: 760px) {
+  #rekomendasi .rek-overview { gap: 8px !important; }
+  #rekomendasi .rek-metric:nth-child(2) { border-right: 1px solid var(--rek-line) !important; }
+  #rekomendasi .rek-metric:nth-child(-n+2) { border-bottom: 1px solid var(--rek-line) !important; }
 }
