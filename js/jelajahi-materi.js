@@ -335,21 +335,7 @@
 <h4>Bilangan bulat dan operasi hitung</h4>
 <p>Bilangan bulat positif sering dipakai untuk menyatakan jumlah atau pertambahan. Bilangan negatif dapat menyatakan keadaan yang berada di bawah titik acuan, seperti suhu di bawah nol atau saldo yang kurang dari nol. Nol menjadi titik pemisah antara bilangan positif dan negatif. Nol sendiri bukan bilangan positif maupun negatif.</p>
 <p>Garis bilangan membantu melihat hubungan tersebut. Semakin ke kanan, nilainya semakin besar. Semakin ke kiri, nilainya semakin kecil. Karena itu, $-2$ lebih besar daripada $-5$, meskipun angka $5$ tampak lebih besar daripada angka $2$. Pada garis bilangan, posisi $-2$ memang berada di sebelah kanan $-5$.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 640 112" role="img" aria-label="Garis bilangan dari minus empat sampai empat, dengan titik pada minus dua" style="display:block;width:100%;height:auto">
-<line x1="48" y1="43" x2="592" y2="43" stroke="#8B8982" stroke-width="2"/>
-<path d="M48 43 l10 -5 v10 z M592 43 l-10 -5 v10 z" fill="#8B8982"/>
-<g stroke="#77756F" stroke-width="1.5">
-<path d="M64 34v18 M128 34v18 M192 30v26 M256 34v18 M320 27v32 M384 34v18 M448 30v26 M512 34v18 M576 34v18"/>
-</g>
-<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
-<text x="64" y="76">−4</text><text x="128" y="76">−3</text><text x="192" y="76">−2</text><text x="256" y="76">−1</text><text x="320" y="76">0</text><text x="384" y="76">1</text><text x="448" y="76">2</text><text x="512" y="76">3</text><text x="576" y="76">4</text>
-</g>
-<circle cx="192" cy="43" r="6" fill="#141413"/>
-<text x="192" y="17" text-anchor="middle" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">−2</text>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pada garis bilangan, posisi yang lebih ke kanan selalu menunjukkan nilai yang lebih besar.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Number-line-4.svg" alt="Garis bilangan yang memperlihatkan urutan bilangan bulat di sekitar nol" loading="lazy" decoding="async"><figcaption>Garis bilangan membantu membaca urutan: posisi yang lebih ke kanan menunjukkan nilai yang lebih besar.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Number-line-4.svg" target="_blank" rel="noopener noreferrer">Rumil</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 <p>Empat operasi hitung dasar memiliki arti yang berbeda.</p>
 <ul>
 <li><strong>Penjumlahan</strong> menggabungkan dua nilai. Jika ada $4$ buku lalu mendapat $3$ buku lagi, jumlahnya menjadi $4+3=7$ buku.</li>
@@ -385,27 +371,7 @@
 <p>Pecahan menyatakan bagian dari satu keseluruhan atau hasil pembagian dua bilangan. Bentuk umumnya adalah $\frac{a}{b}$, dengan $a$ sebagai pembilang dan $b$ sebagai penyebut. Pembilang menunjukkan berapa bagian yang sedang dibicarakan, sedangkan penyebut menunjukkan berapa bagian sama besar yang membentuk satu keseluruhan. Penyebut tidak boleh bernilai nol.</p>
 <p>Pada pecahan $\frac{3}{4}$, satu keseluruhan dibagi menjadi empat bagian yang sama besar, lalu tiga bagian diambil. Pecahan itu tidak berarti tiga dibagi empat benda secara terpisah; ia menyatakan tiga dari empat bagian yang ukurannya sama.</p>
 <p>Dua pecahan dapat terlihat berbeda, tetapi nilainya sama. Contohnya, $\frac{1}{2}$ dan $\frac{2}{4}$. Pecahan pertama membagi satu keseluruhan menjadi dua bagian dan mengambil satu bagian. Pecahan kedua membaginya menjadi empat bagian dan mengambil dua bagian. Bagian yang diambil tetap setengah dari keseluruhan.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 600 126" role="img" aria-label="Perbandingan visual pecahan satu per dua dan dua per empat yang memiliki luas sama" style="display:block;width:100%;height:auto">
-<g font-family="IBM Plex Sans, sans-serif" fill="#141413" font-size="14">
-<text x="22" y="20">1/2</text><text x="322" y="20">2/4</text>
-</g>
-<g stroke="#FFFFFF" stroke-width="3">
-<rect x="22" y="32" width="128" height="42" rx="3" fill="#141413"/>
-<rect x="150" y="32" width="128" height="42" rx="3" fill="#E7E4DE" stroke="#D8D3CA"/>
-<rect x="322" y="32" width="64" height="42" rx="3" fill="#141413"/>
-<rect x="386" y="32" width="64" height="42" rx="3" fill="#141413"/>
-<rect x="450" y="32" width="64" height="42" rx="3" fill="#E7E4DE" stroke="#D8D3CA"/>
-<rect x="514" y="32" width="64" height="42" rx="3" fill="#E7E4DE" stroke="#D8D3CA"/>
-</g>
-<g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#6E6D68">
-<text x="22" y="99">Satu dari dua bagian</text>
-<text x="322" y="99">Dua dari empat bagian</text>
-<text x="300" y="119" text-anchor="middle">Luas yang diarsir sama</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Mengubah banyaknya potongan tidak selalu mengubah nilai pecahan. Yang penting adalah bagian dari keseluruhan yang diambil.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/FractionStrips.PNG" alt="Strip pecahan dengan keseluruhan yang dibagi menjadi beberapa bagian sama besar" loading="lazy" decoding="async"><figcaption>Strip pecahan memperlihatkan bagaimana satu keseluruhan dapat dibagi dengan cara berbeda dan digunakan untuk membandingkan pecahan.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:FractionStrips.PNG" target="_blank" rel="noopener noreferrer">Zapotz</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 <p>Karena nilainya sama, pembilang dan penyebut boleh dikalikan atau dibagi dengan bilangan yang sama, selama bilangan tersebut bukan nol. Misalnya, $\frac{2}{3}=\frac{4}{6}$ karena pembilang dan penyebut sama-sama dikalikan dua. Cara ini disebut mencari pecahan senilai.</p>
 <p>Jika pembilang dan penyebut masih memiliki pembagi yang sama, pecahan dapat disederhanakan. Pada $\frac{12}{18}$, keduanya dapat dibagi enam sehingga menjadi $\frac{2}{3}$. Nilainya tidak berubah; hanya penulisannya yang lebih ringkas.</p>
 <p><strong>Penjumlahan dan pengurangan pecahan</strong> membutuhkan penyebut yang sama. Alasannya sederhana: kita hanya boleh menjumlahkan bagian yang ukurannya sama. Setengah kue dan sepertiga kue belum bisa dijumlahkan dengan menjumlahkan angka atas dan bawah begitu saja. Kita perlu mengubah keduanya menjadi bagian dengan ukuran yang sama.</p>
@@ -552,28 +518,7 @@
 <p>$$\begin{aligned}(2x+3)(x-4)&=2x(x)+2x(-4)+3(x)+3(-4)\\&=2x^2-8x+3x-12\\&=2x^2-5x-12.\end{aligned}$$</p>
 <p>Hasil perkalian pertama adalah $2x^2$, sebab $2x$ dikalikan dengan $x$. Dua hasil di tengah sama-sama memuat $x$, sehingga dapat digabungkan menjadi $-5x$. Terakhir, perkalian $3$ dengan $-4$ menghasilkan $-12$.</p>
 
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 600 238" role="img" aria-label="Model luas untuk perkalian bentuk aljabar x ditambah 2 dikalikan x ditambah 3" style="display:block;width:100%;height:auto">
-<g font-family="IBM Plex Sans, sans-serif" fill="#141413" font-size="15" text-anchor="middle">
-<text x="250" y="20">x</text><text x="430" y="20">2</text>
-<text x="75" y="92">x</text><text x="75" y="184">3</text>
-</g>
-<g stroke="#8B8982" stroke-width="1.4">
-<rect x="130" y="35" width="240" height="92" fill="#E7E4DE"/>
-<rect x="370" y="35" width="120" height="92" fill="#D8D3CA"/>
-<rect x="130" y="127" width="240" height="72" fill="#D8D3CA"/>
-<rect x="370" y="127" width="120" height="72" fill="#BEB8AD"/>
-</g>
-<g font-family="IBM Plex Sans, sans-serif" fill="#141413" font-size="17" text-anchor="middle">
-<text x="250" y="86">x²</text><text x="430" y="86">2x</text>
-<text x="250" y="170">3x</text><text x="430" y="170">6</text>
-</g>
-<g font-family="IBM Plex Sans, sans-serif" fill="#6E6D68" font-size="12">
-<text x="130" y="222">Lebar total: x + 2</text><text x="370" y="222">Tinggi total: x + 3</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Luas seluruh persegi panjang adalah jumlah luas empat bagian: $x^2+2x+3x+6$. Itulah alasan $(x+2)(x+3)=x^2+5x+6$.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Algebra_tile_factoring.jpg" alt="Keping aljabar yang disusun untuk menunjukkan pemfaktoran bentuk kuadrat" loading="lazy" decoding="async"><figcaption>Keping aljabar memvisualisasikan perkalian sebagai susunan luas. Gambar sumber memakai contoh pemfaktoran yang berbeda dari angka pada teks.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Algebra_tile_factoring.jpg" target="_blank" rel="noopener noreferrer">Gbengle</a> · <a href="https://www.gnu.org/licenses/fdl-1.3.html" target="_blank" rel="noopener noreferrer">GFDL</a></small></figcaption></figure>
 
 <p>Pembagian bentuk aljabar dapat dilakukan jika pembilang dan penyebut memiliki faktor yang sama. Misalnya, $\frac{6x^2+9x}{3x}$. Kedua suku di pembilang dapat dibagi dengan $3x$, sehingga hasilnya $2x+3$, dengan syarat $x\neq0$. Syarat tersebut diperlukan karena pembagian dengan nol tidak diperbolehkan.</p>
 
@@ -642,30 +587,7 @@
 
 <p>Pada metode substitusi, jika dari satu persamaan diperoleh $y=x-1$, bentuk tersebut dapat dimasukkan ke persamaan lain. Pada metode eliminasi, kita dapat menjumlahkan atau mengurangkan kedua persamaan setelah koefisien salah satu variabel dibuat sama atau berlawanan. Pilih cara yang membuat angka lebih sederhana. Tidak ada keharusan memakai satu metode untuk semua soal.</p>
 
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 600 300" role="img" aria-label="Grafik dua garis yang berpotongan pada titik empat koma tiga sebagai penyelesaian sistem persamaan linear dua variabel" style="display:block;width:100%;height:auto">
-<g stroke="#E7E3DC" stroke-width="1">
-<path d="M70 30V250 M140 30V250 M210 30V250 M280 30V250 M350 30V250 M420 30V250 M490 30V250"/>
-<path d="M70 30H490 M70 74H490 M70 118H490 M70 162H490 M70 206H490 M70 250H490"/>
-</g>
-<g stroke="#8B8982" stroke-width="1.6">
-<path d="M70 250H510 M70 265V20"/>
-</g>
-<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
-<text x="70" y="268">0</text><text x="140" y="268">1</text><text x="210" y="268">2</text><text x="280" y="268">3</text><text x="350" y="268">4</text><text x="420" y="268">5</text><text x="490" y="268">6</text>
-<text x="55" y="254">0</text><text x="55" y="210">1</text><text x="55" y="166">2</text><text x="55" y="122">3</text><text x="55" y="78">4</text><text x="55" y="34">5</text>
-<text x="520" y="254">x</text><text x="78" y="18">y</text>
-</g>
-<path d="M280 30 L490 294" fill="none" stroke="#141413" stroke-width="2.5"/>
-<path d="M140 250 L490 30" fill="none" stroke="#77756F" stroke-width="2.5" stroke-dasharray="6 4"/>
-<circle cx="350" cy="118" r="5.5" fill="#141413"/>
-<path d="M350 118 L385 84" stroke="#141413" stroke-width="1.2"/>
-<text x="390" y="80" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">(4, 3)</text>
-<text x="180" y="59" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">Garis 1</text>
-<text x="180" y="224" fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="12">Garis 2</text>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Titik potong kedua garis menunjukkan pasangan nilai yang memenuhi kedua persamaan. Pada contoh ini, titik tersebut adalah $(4,3)$.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/d/de/Intersection_point_of_two_linear_functions.svg" alt="Dua garis pada bidang koordinat yang berpotongan di satu titik" loading="lazy" decoding="async"><figcaption>Titik potong menunjukkan pasangan nilai yang memenuhi kedua persamaan. Gambar sumber memakai contoh koordinat yang berbeda dari contoh pada teks.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Intersection_point_of_two_linear_functions.svg" target="_blank" rel="noopener noreferrer">すじにくシチュー</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 
 <h4>Sistem persamaan linear tiga variabel</h4>
 <p>Sistem persamaan linear tiga variabel (SPLTV) memuat tiga variabel, misalnya $x$, $y$, dan $z$, yang dihubungkan oleh beberapa persamaan. Dalam bentuk soal cerita, ketiga variabel dapat mewakili tiga jenis barang, tiga harga, atau tiga jumlah yang belum diketahui. Kita mencari nilai yang memenuhi semua persamaan secara bersamaan.</p>
@@ -682,22 +604,7 @@
 
 <p>Aturan paling penting muncul ketika kedua ruas dikalikan atau dibagi dengan bilangan negatif. Arah tanda pertidaksamaan harus dibalik. Misalnya, $-2x\le4$. Jika kedua ruas dibagi dengan $-2$, tandanya berubah menjadi $x\ge-2$. Perubahan arah ini bukan aturan yang harus dihafal tanpa alasan. Mengalikan atau membagi bilangan negatif membalik urutan pada garis bilangan: $2$ lebih besar daripada $1$, tetapi $-2$ lebih kecil daripada $-1$.</p>
 
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 600 118" role="img" aria-label="Garis bilangan untuk x lebih besar atau sama dengan minus dua, titik penuh pada minus dua dan arah ke kanan" style="display:block;width:100%;height:auto">
-<line x1="55" y1="48" x2="545" y2="48" stroke="#8B8982" stroke-width="2"/>
-<path d="M545 48 l-11 -6 v12 z" fill="#8B8982"/>
-<g stroke="#8B8982" stroke-width="1.4">
-<path d="M80 39v18 M150 39v18 M220 34v28 M290 39v18 M360 39v18 M430 39v18 M500 39v18"/>
-</g>
-<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">
-<text x="80" y="80">−5</text><text x="150" y="80">−4</text><text x="220" y="80">−3</text><text x="290" y="80">−2</text><text x="360" y="80">−1</text><text x="430" y="80">0</text><text x="500" y="80">1</text>
-</g>
-<path d="M290 48H530" stroke="#141413" stroke-width="4" stroke-linecap="round"/>
-<circle cx="290" cy="48" r="7" fill="#141413"/>
-<text x="300" y="18" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">x ≥ −2</text>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Titik penuh berarti nilai batas ikut menjadi penyelesaian. Garis ke kanan menunjukkan semua nilai yang lebih besar daripada −2.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Graphing_Inequality_on_Number_example_1_Line_x_%29%3D_negative_2_4-25-2025.png" alt="Garis bilangan untuk pertidaksamaan x lebih besar atau sama dengan minus dua, dengan titik batas penuh dan panah ke kanan" loading="lazy" decoding="async"><figcaption>Titik penuh berarti −2 ikut menjadi penyelesaian; arah ke kanan menunjukkan nilai-nilai yang lebih besar.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Graphing_Inequality_on_Number_example_1_Line_x_)%3D_negative_2_4-25-2025.png" target="_blank" rel="noopener noreferrer">Akm Knight</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 
 <p>Pada pertidaksamaan yang memuat dua variabel, seperti $2x+y\le10$, penyelesaian ditunjukkan oleh suatu daerah pada bidang koordinat. Garis $2x+y=10$ menjadi batasnya. Daerah di salah satu sisi garis memenuhi pertidaksamaan, sedangkan daerah di sisi lain tidak. Jika tandanya $\le$ atau $\ge$, garis batas ikut dihitung. Jika tandanya $&lt;$ atau $&gt;$, garis batas tidak termasuk.</p>
 
@@ -774,29 +681,7 @@
 <p>$$x^2-4x+3=(x-2)^2-1.$$</p>
 <p>Dari bentuk tersebut terlihat bahwa titik puncaknya adalah $(2,-1)$. Karena koefisien $x^2$ positif, titik ini merupakan nilai paling rendah pada grafik. Sumbu simetrinya adalah garis $x=2$, yaitu garis yang membagi parabola menjadi dua bagian yang saling mencerminkan.</p>
 
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 600 320" role="img" aria-label="Grafik fungsi kuadrat y sama dengan x kuadrat dikurangi empat x ditambah tiga, dengan akar satu dan tiga serta titik puncak dua koma minus satu" style="display:block;width:100%;height:auto">
-<g stroke="#E7E3DC" stroke-width="1">
-<path d="M80 30V275 M150 30V275 M220 30V275 M290 30V275 M360 30V275 M430 30V275 M500 30V275 M570 30V275"/>
-<path d="M80 45H520 M80 90H520 M80 135H520 M80 180H520 M80 225H520 M80 270H520"/>
-</g>
-<g stroke="#8B8982" stroke-width="1.5">
-<path d="M65 180H585 M290 285V22"/>
-</g>
-<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
-<text x="150" y="197">−2</text><text x="220" y="197">−1</text><text x="290" y="197">0</text><text x="360" y="197">1</text><text x="430" y="197">2</text><text x="500" y="197">3</text><text x="570" y="197">4</text>
-<text x="50" y="184">0</text><text x="50" y="139">1</text><text x="50" y="94">2</text><text x="50" y="49">3</text><text x="50" y="229">−1</text>
-<text x="545" y="184">x</text><text x="300" y="20">y</text>
-</g>
-<path d="M290 45 Q430 405 570 45" fill="none" stroke="#141413" stroke-width="2.7"/>
-<circle cx="360" cy="180" r="5" fill="#141413"/><circle cx="500" cy="180" r="5" fill="#141413"/>
-<circle cx="430" cy="225" r="5.5" fill="#141413"/>
-<text x="365" y="166" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(1, 0)</text>
-<text x="465" y="166" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(3, 0)</text>
-<text x="440" y="244" fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="12">(2, −1)</text>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Grafik menunjukkan dua akar pada $x=1$ dan $x=3$, serta titik puncak pada $(2,-1)$. Sumbu simetrinya berada di tengah kedua akar.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Quadratic_function_graph_key_values.svg" alt="Grafik fungsi kuadrat yang menandai akar real, titik puncak, dan sumbu simetri" loading="lazy" decoding="async"><figcaption>Grafik sumber menggunakan fungsi kuadrat lain. Gunakan gambar ini untuk mengenali akar real, titik puncak, dan sumbu simetri; bukan untuk membaca koordinat contoh teks.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Quadratic_function_graph_key_values.svg" target="_blank" rel="noopener noreferrer">Cmglee</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></figcaption></figure>
 
 <p>Grafik membantu melihat hubungan antara akar dan bentuk parabola. Akar adalah titik ketika grafik bertemu sumbu $x$. Titik puncak menunjukkan nilai maksimum atau minimum fungsi. Sumbu simetri melewati titik puncak dan membagi grafik menjadi dua bagian yang sama bentuknya.</p>
 
@@ -922,43 +807,7 @@
 <p>Titik menunjukkan letak. Titik tidak memiliki panjang maupun lebar; ia hanya menandai suatu posisi. Garis berbeda dari ruas garis. Garis memanjang tanpa batas ke dua arah, sedangkan ruas garis memiliki dua ujung sehingga panjangnya dapat diukur. Ada pula sinar garis, yaitu bagian garis yang memiliki satu titik pangkal dan terus memanjang ke satu arah.</p>
 <p>Hubungan antara dua garis dapat membantu kita membaca gambar. Dua garis sejajar tidak berpotongan meskipun diperpanjang. Dua garis tegak lurus berpotongan dan membentuk sudut siku-siku, yaitu sudut sebesar $90^\circ$. Garis yang berpotongan belum tentu tegak lurus; besar sudutnya bisa berbeda.</p>
 <p>Sudut terbentuk ketika dua sinar garis bertemu pada satu titik pangkal. Titik tersebut disebut titik sudut, sedangkan kedua sinar menjadi kaki sudut. Besar sudut mengukur seberapa jauh satu kaki berputar dari kaki yang lain. Satuan yang paling sering dipakai adalah derajat ($^\circ$).</p>
-<figure class="mt-angle-figure">
-  <div class="mt-angle-grid">
-    <div class="mt-angle-item">
-      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut lancip, kurang dari 90 derajat">
-        <path class="mt-angle-rays" d="M110 112H198 M110 112L155 34"/>
-        <path class="mt-angle-mark" d="M134 112A24 24 0 0 0 122 91"/>
-        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
-      </svg>
-      <div class="mt-angle-copy"><strong>Lancip</strong><span>Kurang dari 90°</span></div>
-    </div>
-    <div class="mt-angle-item">
-      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut siku-siku, tepat 90 derajat">
-        <path class="mt-angle-rays" d="M110 112H198 M110 112V25"/>
-        <path class="mt-angle-mark" d="M134 112V88H110"/>
-        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
-      </svg>
-      <div class="mt-angle-copy"><strong>Siku-siku</strong><span>Tepat 90°</span></div>
-    </div>
-    <div class="mt-angle-item">
-      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut tumpul, lebih dari 90 derajat dan kurang dari 180 derajat">
-        <path class="mt-angle-rays" d="M110 112H198 M110 112L32 67"/>
-        <path class="mt-angle-mark" d="M134 112A24 24 0 0 0 89 100"/>
-        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
-      </svg>
-      <div class="mt-angle-copy"><strong>Tumpul</strong><span>Lebih dari 90° dan kurang dari 180°</span></div>
-    </div>
-    <div class="mt-angle-item">
-      <svg viewBox="0 0 220 145" role="img" aria-label="Sudut lurus, tepat 180 derajat">
-        <path class="mt-angle-rays" d="M22 112H198"/>
-        <path class="mt-angle-mark" d="M134 112A24 24 0 0 0 86 112"/>
-        <circle class="mt-angle-vertex" cx="110" cy="112" r="3.5"/>
-      </svg>
-      <div class="mt-angle-copy"><strong>Lurus</strong><span>Tepat 180°</span></div>
-    </div>
-  </div>
-  <figcaption class="mt-angle-caption">Jenis sudut dibedakan berdasarkan besar putarannya. Gambar menunjukkan bentuk umum; ukuran sudut tidak ditentukan dengan mengukur tampilan di layar.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Angle_obtuse_acute_straight.svg" alt="Perbandingan sudut lancip dengan sudut siku-siku, disertai contoh sudut tumpul dan lurus" loading="lazy" decoding="async"><figcaption>Besar sudut menentukan apakah sudut termasuk lancip, siku-siku, tumpul, atau lurus. Bentuk gambar hanya ilustrasi, bukan alat ukur.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Angle_obtuse_acute_straight.svg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" target="_blank" rel="noopener noreferrer">Domain publik</a></small></figcaption></figure>
 <p>Sudut kurang dari $90^\circ$ disebut sudut lancip. Sudut tepat $90^\circ$ disebut sudut siku-siku. Sudut yang lebih dari $90^\circ$ tetapi kurang dari $180^\circ$ disebut sudut tumpul. Sudut sebesar $180^\circ$ disebut sudut lurus, sedangkan satu putaran penuh besarnya $360^\circ$.</p>
 <p>Dua sudut yang jumlahnya $90^\circ$ disebut saling berpenyiku. Jika jumlahnya $180^\circ$, keduanya saling berpelurus. Sudut bertolak belakang, yaitu sudut yang saling berhadapan ketika dua garis berpotongan, selalu sama besar. Pada dua garis sejajar yang dipotong garis lain, sudut sehadap dan sudut dalam berseberangan juga sama besar. Hubungan ini sering dipakai untuk mencari sudut yang belum diketahui tanpa mengukur gambar.</p>
 <p>Misalnya, dua sudut berpelurus masing-masing besarnya $(3x+10)^\circ$ dan $(2x+20)^\circ$. Karena jumlahnya $180^\circ$, diperoleh $3x+10+2x+20=180$. Jadi $5x=150$ dan $x=30$. Sudut pertama adalah $100^\circ$, sedangkan sudut kedua $80^\circ$. Jumlah keduanya tepat $180^\circ$.</p>
@@ -1005,64 +854,8 @@
 <p>Segitiga memiliki tiga sisi, tiga titik sudut, dan tiga sudut. Jumlah ketiga sudut dalam segitiga selalu $180^\circ$. Jika dua sudut sudah diketahui, sudut ketiga dapat dicari dengan mengurangkan jumlah keduanya dari $180^\circ$.</p>
 <p>Segitiga dapat dikelompokkan berdasarkan panjang sisi atau besar sudutnya. Berdasarkan sisi, ada segitiga sama sisi, sama kaki, dan sembarang. Segitiga sama sisi memiliki tiga sisi sama panjang, sehingga ketiga sudutnya juga sama besar, masing-masing $60^\circ$. Segitiga sama kaki memiliki dua sisi sama panjang dan dua sudut alas yang sama besar. Segitiga sembarang memiliki panjang sisi yang tidak sama satu sama lain.</p>
 <p>Berdasarkan sudutnya, segitiga dibagi menjadi segitiga lancip, siku-siku, dan tumpul. Segitiga lancip mempunyai tiga sudut kurang dari $90^\circ$. Segitiga siku-siku memiliki satu sudut $90^\circ$. Segitiga tumpul memiliki satu sudut lebih dari $90^\circ$.</p>
-<figure class="mt-triangle-figure mt-triangle-angle-figure" aria-label="Tiga jenis segitiga berdasarkan besar sudut">
-<div class="mt-triangle-grid">
-  <div class="mt-triangle-item">
-    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga lancip dengan ketiga sudut kurang dari 90 derajat">
-      <path class="mt-triangle-shape" d="M38 126L182 126L108 28Z"/>
-      <path class="mt-triangle-angle-mark" d="M51 126A13 13 0 0 0 45 115 M169 126A13 13 0 0 1 174 115 M99 40A15 15 0 0 1 117 40"/>
-      <circle class="mt-triangle-vertex" cx="38" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="182" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="108" cy="28" r="3"/>
-    </svg>
-    <div class="mt-triangle-copy"><strong>Segitiga lancip</strong><span>Ketiga sudutnya kurang dari 90°</span></div>
-  </div>
-  <div class="mt-triangle-item">
-    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga siku-siku dengan satu sudut tepat 90 derajat">
-      <path class="mt-triangle-shape" d="M42 126L42 34L178 126Z"/>
-      <path class="mt-triangle-angle-mark" d="M42 108H60V126"/>
-      <circle class="mt-triangle-vertex" cx="42" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="42" cy="34" r="3"/><circle class="mt-triangle-vertex" cx="178" cy="126" r="3"/>
-    </svg>
-    <div class="mt-triangle-copy"><strong>Segitiga siku-siku</strong><span>Satu sudutnya tepat 90°</span></div>
-  </div>
-  <div class="mt-triangle-item">
-    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga tumpul dengan satu sudut lebih dari 90 derajat">
-      <path class="mt-triangle-shape" d="M22 126L192 126L58 76Z"/>
-      <path class="mt-triangle-angle-mark" d="M49.8 87.4A14 14 0 0 0 71.1 80.9"/>
-      <circle class="mt-triangle-vertex" cx="22" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="192" cy="126" r="3"/><circle class="mt-triangle-vertex" cx="58" cy="76" r="3"/>
-    </svg>
-    <div class="mt-triangle-copy"><strong>Segitiga tumpul</strong><span>Satu sudutnya lebih dari 90°</span></div>
-  </div>
-</div>
-<figcaption class="mt-triangle-caption">Penanda hijau menunjukkan sudut yang menjadi ciri setiap jenis segitiga.</figcaption>
-</figure>
-<figure class="mt-triangle-figure mt-triangle-side-figure" aria-label="Tiga jenis segitiga berdasarkan panjang sisi">
-<div class="mt-triangle-grid">
-  <div class="mt-triangle-item">
-    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sama sisi dengan tiga sisi sama panjang">
-      <path class="mt-triangle-shape" d="M110 22L36 150L184 150Z"/>
-      <path class="mt-triangle-equal-mark" d="M68 83L78 89 M142 89L152 83 M110 143L110 157"/>
-      <circle class="mt-triangle-vertex" cx="110" cy="22" r="3"/><circle class="mt-triangle-vertex" cx="36" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="184" cy="150" r="3"/>
-    </svg>
-    <div class="mt-triangle-copy"><strong>Sama sisi</strong><span>Ketiga sisinya sama panjang</span></div>
-  </div>
-  <div class="mt-triangle-item">
-    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sama kaki dengan dua sisi sama panjang">
-      <path class="mt-triangle-shape" d="M110 22L54 150L166 150Z"/>
-      <path class="mt-triangle-equal-mark" d="M76.5 83.6L87.5 88.4 M132.5 88.4L143.5 83.6"/>
-      <circle class="mt-triangle-vertex" cx="110" cy="22" r="3"/><circle class="mt-triangle-vertex" cx="54" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="166" cy="150" r="3"/>
-    </svg>
-    <div class="mt-triangle-copy"><strong>Sama kaki</strong><span>Dua sisinya sama panjang</span></div>
-  </div>
-  <div class="mt-triangle-item">
-    <svg viewBox="0 0 220 160" role="img" aria-label="Segitiga sembarang dengan ketiga sisi berbeda panjang">
-      <path class="mt-triangle-shape" d="M30 150L190 150L76 28Z"/>
-      <path class="mt-triangle-equal-mark" d="M110 143L110 157 M43 100L54 104 M50 82L61 86 M112 75L120 67 M129 93L137 85 M146 111L154 103"/>
-      <circle class="mt-triangle-vertex" cx="30" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="190" cy="150" r="3"/><circle class="mt-triangle-vertex" cx="76" cy="28" r="3"/>
-    </svg>
-    <div class="mt-triangle-copy"><strong>Sembarang</strong><span>Ketiga sisinya berbeda panjang</span></div>
-  </div>
-</div>
-<figcaption class="mt-triangle-caption">Tanda garis kecil pada sisi menunjukkan sisi-sisi yang sama panjang. Bentuk gambar dapat berubah, tetapi tanda kesamaan panjang tetap menjadi acuannya.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><div class="mt-reference-images"><div class="mt-reference-image-item"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Triangle-acute.svg" alt="Segitiga lancip" loading="lazy" decoding="async"><span>Segitiga lancip</span></div><div class="mt-reference-image-item"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Triangle-right.svg" alt="Segitiga siku-siku" loading="lazy" decoding="async"><span>Segitiga siku-siku</span></div><div class="mt-reference-image-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Triangle-obtuse.svg" alt="Segitiga tumpul" loading="lazy" decoding="async"><span>Segitiga tumpul</span></div></div><figcaption>Jenis segitiga berdasarkan sudut ditentukan oleh ada atau tidaknya sudut 90° dan apakah ada sudut yang lebih dari 90°.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Triangle-acute.svg%3B_Triangle-right.svg%3B_Triangle-obtuse.svg" target="_blank" rel="noopener noreferrer">Saaska dan Alexander Pavlov</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" target="_blank" rel="noopener noreferrer">Domain publik</a></small></figcaption></figure>
+<figure class="mt-reference-visual"><div class="mt-reference-images"><div class="mt-reference-image-item"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Triangle-equilateral.svg" alt="Segitiga sama sisi" loading="lazy" decoding="async"><span>Segitiga sama sisi</span></div><div class="mt-reference-image-item"><img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Triangle-isosceles.svg" alt="Segitiga sama kaki" loading="lazy" decoding="async"><span>Segitiga sama kaki</span></div><div class="mt-reference-image-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Triangle-scalene.svg" alt="Segitiga sembarang" loading="lazy" decoding="async"><span>Segitiga sembarang</span></div></div><figcaption>Tanda pada sisi memperlihatkan sisi mana yang sama panjang; ukuran sudut bukan dasar klasifikasi pada gambar ini.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Triangle-equilateral.svg%3B_Triangle-isosceles.svg%3B_Triangle-scalene.svg" target="_blank" rel="noopener noreferrer">Alexander Pavlov</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" target="_blank" rel="noopener noreferrer">Domain publik</a></small></figcaption></figure>
 <p>Luas segitiga diperoleh dari setengah hasil kali alas dan tinggi. Mengapa ada faktor setengah? Dua segitiga yang sama dapat disusun menjadi sebuah jajar genjang dengan alas dan tinggi yang sama. Luas setiap segitiga berarti setengah luas jajar genjang tersebut.</p>
 <p>Contohnya, segitiga memiliki alas $12$ cm dan tinggi $7$ cm. Luasnya adalah $\frac12\times12\times7=42\text{ cm}^2$. Tinggi $7$ cm harus merupakan jarak tegak lurus dari titik puncak ke garis alas, bukan sembarang sisi miring.</p>
 <p>Panjang sisi segitiga juga memiliki batas. Jumlah panjang dua sisi mana pun harus lebih besar daripada panjang sisi ketiga. Jika sebuah segitiga memiliki dua sisi $4$ cm dan $7$ cm, sisi ketiganya harus lebih dari $3$ cm dan kurang dari $11$ cm. Sisi sepanjang $12$ cm tidak mungkin membentuk segitiga dengan dua sisi tersebut.</p>
@@ -1071,29 +864,7 @@
 <p>Teorema Pythagoras berlaku pada segitiga siku-siku. Jika $a$ dan $b$ adalah dua sisi yang membentuk sudut siku-siku, sedangkan $c$ adalah sisi di hadapan sudut siku-siku, maka berlaku:</p>
 <p>$$a^2+b^2=c^2.$$</p>
 <p>Sisi $c$ disebut hipotenusa atau sisi miring. Sisi ini selalu menjadi sisi terpanjang pada segitiga siku-siku. Jangan menentukan hipotenusa hanya berdasarkan posisi gambar. Cari sudut $90^\circ$ terlebih dahulu, lalu perhatikan sisi yang berada tepat di hadapannya.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 280" role="img" aria-label="Segitiga siku-siku 3, 4, 5 dengan persegi pada ketiga sisinya" style="display:block;width:100%;height:auto">
-<g stroke-width="1.6" stroke-linejoin="round">
-<path d="M140 160L80 160L80 100L140 100Z" fill="#EAE7E1" stroke="#A8A298"/>
-<path d="M140 160L140 240L220 240L220 160Z" fill="#D8D3CA" stroke="#A8A298"/>
-<path d="M140 100L220 160L280 80L200 20Z" fill="#F2F0EC" stroke="#A8A298"/>
-</g>
-<path d="M140 100L140 160L220 160Z" fill="#FFFFFF" stroke="#141413" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M140 144H156V160" fill="none" stroke="#141413" stroke-width="1.5"/>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">
-<text x="126" y="132" text-anchor="end">3</text>
-<text x="181" y="178" text-anchor="middle">4</text>
-<text x="187" y="119">5</text>
-<text x="355" y="72" font-size="16">3² + 4² = 5²</text>
-<text x="355" y="104">9 + 16 = 25</text>
-<text x="355" y="145">Luas persegi pada kedua</text>
-<text x="355" y="166">sisi siku-siku berjumlah</text>
-<text x="355" y="187">sama dengan luas persegi</text>
-<text x="355" y="208">pada sisi miring.</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pada segitiga 3–4–5, kuadrat kedua sisi yang lebih pendek berjumlah sama dengan kuadrat sisi miring.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Pythagorean-theorem.svg" alt="Diagram teorema Pythagoras yang memperlihatkan luas persegi pada sisi-sisi segitiga siku-siku" loading="lazy" decoding="async"><figcaption>Luas persegi pada dua sisi siku-siku jika dijumlahkan sama dengan luas persegi pada sisi miring.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Pythagorean-theorem.svg" target="_blank" rel="noopener noreferrer">Gregg Tavares</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></figcaption></figure>
 <p>Misalnya, dua sisi siku-siku sebuah segitiga panjangnya $6$ cm dan $8$ cm. Sisi miringnya memenuhi $c^2=6^2+8^2=36+64=100$. Karena panjang sisi tidak negatif, $c=10$ cm.</p>
 <p>Jika yang diketahui adalah hipotenusa dan satu sisi siku-siku, gunakan pengurangan. Contohnya, hipotenusa $13$ cm dan salah satu sisi $5$ cm. Sisi lainnya memenuhi $b^2=13^2-5^2=169-25=144$, sehingga $b=12$ cm.</p>
 <p>Beberapa kelompok bilangan sering muncul sebagai sisi segitiga siku-siku, misalnya $3,4,5$; $5,12,13$; dan $8,15,17$. Kelompok seperti ini disebut tripel Pythagoras. Mengenalinya dapat mempercepat hitungan, tetapi rumusnya tetap menjadi dasar pemeriksaan.</p>
@@ -1123,24 +894,7 @@
 <p>$$K=2\pi r=\pi d$$</p>
 <p>$$L=\pi r^2.$$</p>
 <p>Simbol $\pi$ dibaca pi. Nilainya tidak dapat ditulis sebagai pecahan desimal yang berakhir, tetapi dalam perhitungan sekolah sering digunakan pendekatan $3{,}14$ atau $\frac{22}{7}$. Pilih pendekatan yang sesuai dengan angka pada soal. Jika jari-jari kelipatan tujuh, pecahan $\frac{22}{7}$ sering membuat perhitungan lebih singkat.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 220" role="img" aria-label="Lingkaran dengan titik pusat O, jari-jari r, diameter d, dan busur pada keliling" style="display:block;width:100%;height:auto">
-<circle cx="170" cy="108" r="75" fill="#F2F0EC" stroke="#141413" stroke-width="2.2"/>
-<path d="M95 108H245" stroke="#141413" stroke-width="2"/>
-<path d="M170 108L223.03 54.97" stroke="#141413" stroke-width="2.3"/>
-<path d="M223.03 54.97A75 75 0 0 1 245 108" fill="none" stroke="#2E7D5B" stroke-width="3.2" stroke-linecap="round"/>
-<path d="M95 108l8 -4v8z M245 108l-8 -4v8z" fill="#141413"/>
-<circle cx="170" cy="108" r="3.5" fill="#141413"/>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">
-<text x="157" y="126">O</text><text x="202" y="73">r</text><text x="188" y="101">d</text>
-<text x="262" y="78" fill="#2E7D5B">Busur</text>
-<text x="170" y="199" text-anchor="middle">Diameter d = 2r</text>
-<text x="320" y="58" font-size="16">Jari-jari</text><text x="320" y="81">Ruas garis dari pusat ke keliling.</text>
-<text x="320" y="116" font-size="16">Diameter</text><text x="320" y="139">Ruas garis yang melalui pusat</text><text x="320" y="159">dan menghubungkan dua titik</text><text x="320" y="179">pada keliling.</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Jari-jari menghubungkan pusat dengan keliling. Diameter melewati pusat, sedangkan busur merupakan bagian lengkung dari keliling.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Circle-diameter-radius.svg" alt="Lingkaran dengan pusat, jari-jari, diameter, dan keliling yang ditandai" loading="lazy" decoding="async"><figcaption>Jari-jari menghubungkan pusat ke keliling, sedangkan diameter melewati pusat dan menghubungkan dua titik pada keliling.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Circle-diameter-radius.svg" target="_blank" rel="noopener noreferrer">MartinThoma</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></small></figcaption></figure>
 <p>Misalnya, sebuah roda memiliki diameter $70$ cm. Kelilingnya adalah $\pi\times70$. Dengan $\pi=\frac{22}{7}$, diperoleh $220$ cm. Artinya, satu putaran penuh membuat titik pada tepi roda menempuh jarak sekitar $220$ cm jika roda menggelinding tanpa selip.</p>
 <p>Luas lingkaran dengan jari-jari $7$ cm adalah $\frac{22}{7}\times7^2=154\text{ cm}^2$. Perhatikan bahwa keliling memakai satu faktor panjang, sedangkan luas memakai kuadrat jari-jari. Jangan memasukkan diameter ke rumus luas tanpa mengubahnya menjadi jari-jari atau memakai bentuk rumus yang setara.</p>
 
@@ -1163,32 +917,7 @@
 <h4>Mengenal bangun ruang</h4>
 <p>Bangun ruang memiliki tiga ukuran: panjang, lebar, dan tinggi. Bangun ini menempati ruang sehingga dapat memiliki volume. Permukaannya tersusun dari satu atau beberapa bidang. Bidang pembatas disebut sisi, pertemuan dua sisi disebut rusuk, dan pertemuan beberapa rusuk disebut titik sudut.</p>
 <p>Kubus dan balok memiliki sisi-sisi datar. Tabung, kerucut, dan bola memiliki permukaan lengkung. Prisma dan limas juga tersusun dari bidang datar, tetapi bentuk alas dan susunan sisinya berbeda. Mengenali alas, tinggi tegak, serta bentuk sisi membantu kita memilih rumus yang tepat.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 230" role="img" aria-label="Sketsa kubus, prisma segitiga, tabung, dan kerucut dengan garis bagian belakang alas ditampilkan putus-putus" style="display:block;width:100%;height:auto">
-<g stroke="#141413" stroke-width="2" stroke-linejoin="round">
-<path d="M48 92L95 65L142 92L95 119Z M48 92V150L95 177V119 M95 119L142 92V150L95 177Z" fill="#F2F0EC"/>
-<path d="M205 145L230 101L255 145Z M245 123L270 79L295 123Z M205 145L245 123 M230 101L270 79 M255 145L295 123" fill="#F2F0EC"/>
-</g>
-<g fill="#F2F0EC" stroke="none">
-<path d="M355 90C355 70 445 70 445 90V153C445 173 355 173 355 153Z"/>
-<path d="M505 153L548 74L591 153Z"/>
-<ellipse cx="548" cy="153" rx="43" ry="13"/>
-</g>
-<g fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round">
-<path d="M355 90C355 70 445 70 445 90C445 110 355 110 355 90 M355 90V153 M445 90V153 M355 153C355 173 445 173 445 153"/>
-<path d="M505 153L548 74L591 153"/>
-</g>
-<g fill="none" stroke="#A8A298" stroke-width="1.5" stroke-dasharray="4 4">
-<path d="M445 153C445 140 355 140 355 153"/>
-<path d="M505 153C505 146 591 146 591 153"/>
-</g>
-<path d="M505 153C505 160 591 160 591 153" fill="none" stroke="#141413" stroke-width="2"/>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">
-<text x="95" y="207">Kubus</text><text x="249" y="207">Prisma segitiga</text><text x="400" y="207">Tabung</text><text x="548" y="207">Kerucut</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Pada tabung dan kerucut, garis belakang alas yang tertutup ditunjukkan putus-putus; garis depan alas terlihat utuh.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/6/67/3D_shapes_in_isometric_projection.svg" alt="Empat bangun ruang dalam proyeksi isometrik: kubus, bola, limas, dan tabung" loading="lazy" decoding="async"><figcaption>Kubus, bola, limas, dan tabung ditampilkan dalam proyeksi isometrik agar bentuk tiga dimensinya dapat dikenali.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:3D_shapes_in_isometric_projection.svg" target="_blank" rel="noopener noreferrer">Cmglee</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></small></figcaption></figure>
 <p>Satu hal yang perlu dibedakan sejak awal adalah tinggi bangun dan garis miring pada sisinya. Tinggi bangun biasanya diukur tegak lurus dari bidang alas ke bidang atas atau ke titik puncak. Pada kerucut dan limas, tinggi tegak berbeda dari tinggi sisi atau garis pelukis yang berada pada permukaan miring.</p>
 
 <h4>Kubus dan balok</h4>
@@ -1261,37 +990,7 @@
 <h4>Koordinat Kartesius</h4>
 <p>Bidang koordinat Kartesius digunakan untuk menunjukkan letak titik dengan dua bilangan. Garis mendatar disebut sumbu-$x$, sedangkan garis tegak disebut sumbu-$y$. Keduanya bertemu pada titik asal, yaitu $(0,0)$. Nilai pertama pada pasangan berurutan $(x,y)$ menunjukkan posisi mendatar, sedangkan nilai kedua menunjukkan posisi tegak.</p>
 <p>Jika titik A berada di (3, 2), artinya dari titik asal bergerak tiga satuan ke kanan, lalu dua satuan ke atas. Titik B di (−2, 4) berada dua satuan ke kiri dan empat satuan ke atas. Tanda positif atau negatif menunjukkan arah terhadap titik asal.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 330" role="img" aria-label="Bidang koordinat Kartesius dengan dua segitiga siku-siku dari titik asal menuju A (3,2) dan B (-2,4)" style="display:block;width:100%;height:auto">
-<rect x="0" y="0" width="620" height="330" fill="#FFFFFF"/>
-<g stroke="#E5E1D8" stroke-width="1">
-<path d="M70 34V270 M110 34V270 M150 34V270 M190 34V270 M230 34V270 M270 34V270 M310 34V270 M350 34V270 M390 34V270 M430 34V270 M470 34V270 M510 34V270 M550 34V270"/>
-<path d="M70 50H550 M70 90H550 M70 130H550 M70 170H550 M70 210H550 M70 250H550 M70 290H550"/>
-</g>
-<path class="mt-kartesius-triangle mt-kartesius-triangle-a" d="M310 210 L430 210 L430 130 Z" fill="#DCEBFA" fill-opacity="1" stroke="#587EA9" stroke-width="1.8" stroke-linejoin="round"/>
-<path class="mt-kartesius-triangle mt-kartesius-triangle-b" d="M310 210 L230 210 L230 50 Z" fill="#DDECE3" fill-opacity="1" stroke="#5C866C" stroke-width="1.8" stroke-linejoin="round"/>
-<g stroke="#141413" stroke-width="1.8">
-<path d="M70 210H565 M310 322V24"/>
-<path d="M565 170l-8 -4v8z M310 24l-4 8h8z" fill="#141413"/>
-</g>
-<g fill="#6E6D68" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">
-<text x="230" y="228">−2</text><text x="270" y="228">−1</text><text x="350" y="228">1</text><text x="390" y="228">2</text><text x="430" y="228">3</text><text x="470" y="228">4</text><text x="510" y="228">5</text>
-<text x="294" y="174">1</text><text x="294" y="134">2</text><text x="294" y="94">3</text><text x="294" y="54">4</text><text x="294" y="254">−1</text><text x="294" y="294">−2</text>
-</g>
-<g fill="none" stroke="#A8A298" stroke-dasharray="4 4" stroke-width="1.3">
-<path class="mt-kartesius-projection" fill="none" d="M430 130V210H310 M230 50V210H310"/>
-</g>
-<g fill="#141413">
-<circle cx="430" cy="130" r="4.5"/><circle cx="230" cy="50" r="4.5"/>
-<text x="442" y="122" font-family="IBM Plex Sans, sans-serif" font-size="13">A (3, 2)</text>
-<text x="166" y="42" font-family="IBM Plex Sans, sans-serif" font-size="13">B (−2, 4)</text>
-<text x="575" y="214" font-family="IBM Plex Sans, sans-serif" font-size="13">x</text>
-<text x="320" y="20" font-family="IBM Plex Sans, sans-serif" font-size="13">y</text>
-<text x="322" y="225" font-family="IBM Plex Sans, sans-serif" font-size="11">0</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Arsiran biru muda menunjukkan segitiga O–A (3,2), sedangkan arsiran hijau muda menunjukkan segitiga O–B (−2,4). Bidang segitiga menutupi garis kisi di bawahnya; garis kisi hanya tampak di luar arsiran.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/7/77/XY-plane_example.svg" alt="Bidang koordinat Kartesius dengan sumbu horizontal dan vertikal" loading="lazy" decoding="async"><figcaption>Bidang koordinat memakai dua sumbu yang berpotongan tegak lurus. Posisi titik dinyatakan dengan pasangan koordinat.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:XY-plane_example.svg" target="_blank" rel="noopener noreferrer">Insanity</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 <p>Bidang koordinat terbagi menjadi empat kuadran. Kuadran I berada di kanan atas dan memiliki $x$ serta $y$ positif. Kuadran II berada di kiri atas, sehingga $x$ negatif dan $y$ positif. Kuadran III berada di kiri bawah dan kedua koordinat negatif. Kuadran IV berada di kanan bawah, dengan $x$ positif dan $y$ negatif. Titik yang berada tepat pada sumbu tidak termasuk kuadran.</p>
 <p>Koordinat sering dipakai untuk membaca denah dan grafik. Namun, posisi titik tidak selalu menunjukkan ukuran sebenarnya jika skala gambar tidak diberikan. Pada bidang koordinat matematika, jarak satu satuan pada sumbu-$x$ dan sumbu-$y$ biasanya dianggap sama, kecuali soal menyatakan pengaturan lain.</p>
 
@@ -1321,21 +1020,7 @@
 <h4>Kesebangunan</h4>
 <p>Dua bangun disebut sebangun jika bentuknya sama, meskipun ukurannya dapat berbeda. Syaratnya, sudut-sudut yang bersesuaian sama besar dan perbandingan panjang sisi-sisi yang bersesuaian tetap. Bangun yang sebangun dapat tampak seperti hasil pembesaran atau pengecilan satu sama lain.</p>
 <p>Misalnya, dua segitiga memiliki sudut-sudut bersesuaian sebesar $40^\circ$, $60^\circ$, dan $80^\circ$. Jika sisi-sisi segitiga pertama adalah $3$, $4$, dan $5$ cm, sedangkan segitiga kedua $6$, $8$, dan $10$ cm, semua sisi segitiga kedua dua kali sisi pertama. Kedua segitiga sebangun dengan faktor skala $2$.</p>
-<figure style="margin:20px 0 22px">
-<svg viewBox="0 0 620 220" role="img" aria-label="Dua segitiga sebangun dengan sisi berkorespondensi dalam perbandingan dua banding satu" style="display:block;width:100%;height:auto">
-<g fill="#F2F0EC" stroke="#141413" stroke-width="2" stroke-linejoin="round">
-<path d="M55 170L55 110L135 170Z"/>
-<path d="M290 170L290 50L450 170Z"/>
-</g>
-<g fill="#141413" font-family="IBM Plex Sans, sans-serif" font-size="13">
-<text x="43" y="143" text-anchor="end">3</text><text x="95" y="188" text-anchor="middle">4</text><text x="101" y="128">5</text>
-<text x="275" y="125" text-anchor="end">6</text><text x="360" y="188" text-anchor="middle">8</text><text x="377" y="112">10</text>
-<text x="190" y="65" text-anchor="middle" font-size="15">Faktor skala = 2</text>
-<text x="190" y="92" text-anchor="middle">3 → 6, 4 → 8, 5 → 10</text>
-</g>
-</svg>
-<figcaption style="color:#6E6D68;font-size:12px;line-height:1.5">Semua sisi bersesuaian dikalikan faktor yang sama. Bentuk dan sudutnya tetap.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Two_similar_triangles_el.svg" alt="Dua segitiga sebangun dengan perbandingan ukuran dua banding satu" loading="lazy" decoding="async"><figcaption>Dua segitiga sebangun memiliki sudut bersesuaian yang sama dan sisi bersesuaian dengan perbandingan tetap 2:1.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Two_similar_triangles_el.svg" target="_blank" rel="noopener noreferrer">Dimitris131</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 <p>Jika diketahui satu sisi yang bersesuaian, sisi lainnya dapat dicari melalui perbandingan. Contohnya, dua bangun sebangun memiliki sisi bersesuaian $5$ cm dan $15$ cm. Faktor skala dari bangun kecil ke besar adalah $15\div5=3$. Jika sisi lain pada bangun kecil panjangnya $7$ cm, sisi pasangannya pada bangun besar adalah $7\times3=21$ cm.</p>
 <p>Perbandingan luas dua bangun sebangun adalah kuadrat faktor skalanya. Jika panjang sisi menjadi tiga kali, luas menjadi sembilan kali. Perbandingan volumenya pada bangun ruang sebangun menjadi pangkat tiga faktor skala, yaitu dua puluh tujuh kali. Jangan mengalikan luas atau volume hanya dengan faktor panjang.</p>
 <p>Kesebangunan dapat digunakan pada situasi yang tidak mudah diukur langsung. Tinggi tiang dapat diperkirakan dari panjang bayangannya jika dibandingkan dengan benda lain yang tinggi dan bayangannya diketahui. Cara ini bekerja ketika sinar matahari dapat dianggap sejajar, sehingga sudut datang cahaya sama dan segitiga yang terbentuk sebangun.</p>
@@ -1458,36 +1143,7 @@
 <p>$\text{Sudut sektor}=\frac{\text{frekuensi kategori}}{\text{jumlah seluruh data}}\times360^\circ.$</p>
 <p>Diagram lingkaran kurang sesuai jika kategori terlalu banyak atau nilainya hampir sama, karena perbedaan antarsektor menjadi sulit dibandingkan. Dalam keadaan seperti itu, diagram batang biasanya lebih mudah dibaca.</p>
 <p>Untuk contoh waktu belajar pada tabel sebelumnya, frekuensi tertinggi berada pada kelompok 4 jam. Diagram batang berikut memperlihatkan berapa kali setiap nilai muncul. Angka pada sumbu mendatar menunjukkan waktu belajar, sedangkan tinggi batang menunjukkan frekuensinya.</p>
-<figure style="margin:18px 0 20px">
-<svg viewBox="0 0 420 270" role="img" aria-label="Diagram batang frekuensi waktu belajar: 2 jam satu siswa, 3 jam dua siswa, 4 jam tiga siswa, 5 jam dua siswa, 6 jam satu siswa, dan 10 jam satu siswa" style="display:block;width:100%;height:auto">
-<g stroke="#e5e1da" stroke-width="1">
-<path d="M42 214H400 M42 160H400 M42 106H400 M42 52H400"/>
-</g>
-<g stroke="#5c5a54" stroke-width="1.4" fill="none">
-<path d="M42 30V214H402"/>
-</g>
-<g fill="#625f58" font-family="Arial,sans-serif" font-size="13" text-anchor="end">
-<text x="34" y="218">0</text><text x="34" y="164">1</text><text x="34" y="110">2</text><text x="34" y="56">3</text>
-</g>
-<g fill="#537b61">
-<rect x="60" y="160" width="34" height="54" rx="2"/>
-<rect x="116" y="106" width="34" height="108" rx="2"/>
-<rect x="172" y="52" width="34" height="162" rx="2"/>
-<rect x="228" y="106" width="34" height="108" rx="2"/>
-<rect x="284" y="160" width="34" height="54" rx="2"/>
-<rect x="340" y="160" width="34" height="54" rx="2"/>
-</g>
-<g fill="#34332f" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">
-<text x="77" y="151">1</text><text x="133" y="97">2</text><text x="189" y="43">3</text><text x="245" y="97">2</text><text x="301" y="151">1</text><text x="357" y="151">1</text>
-<text x="77" y="236">2</text><text x="133" y="236">3</text><text x="189" y="236">4</text><text x="245" y="236">5</text><text x="301" y="236">6</text><text x="357" y="236">10</text>
-</g>
-<g fill="#625f58" font-family="Arial,sans-serif" font-size="12">
-<text x="218" y="260" text-anchor="middle">Waktu belajar per minggu (jam)</text>
-<text x="13" y="125" text-anchor="middle" transform="rotate(-90 13 125)">Frekuensi</text>
-</g>
-</svg>
-<figcaption>Diagram batang dari data contoh. Frekuensi tertinggi adalah 3 pengamatan pada waktu belajar 4 jam per minggu.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Barplot001.png" alt="Diagram batang untuk memperlihatkan perbandingan frekuensi antar kategori" loading="lazy" decoding="async"><figcaption>Diagram batang memudahkan pembaca membandingkan frekuensi antar kategori. Data pada gambar berbeda dari tabel contoh di atas.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Barplot001.png" target="_blank" rel="noopener noreferrer">Joxemai</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></small></figcaption></figure>
 <p>Diagram batang perlu dibedakan dari <strong>histogram</strong>. Diagram batang biasanya membandingkan kategori yang terpisah, sehingga batangnya memiliki jarak. Histogram digunakan untuk melihat sebaran data numerik yang dikelompokkan ke dalam interval; batangnya saling berdempetan karena interval tersebut berurutan pada satu skala ukuran.</p>
 <p>Beberapa penyajian lain juga berguna. Diagram titik memperlihatkan setiap pengamatan sebagai titik dan cocok untuk kumpulan data kecil. Diagram kotak atau <em>box plot</em> merangkum letak data melalui kuartil dan membantu membandingkan sebaran. Diagram pencar menempatkan pasangan nilai dua variabel numerik untuk melihat apakah keduanya cenderung berubah bersama. Pemilihan bentuk tersebut bergantung pada jenis data dan pertanyaan yang sedang diperiksa.</p>
 
@@ -1635,38 +1291,7 @@
 <p>$m\times n.$</p>
 <p>Prinsip ini disebut <strong>aturan perkalian</strong> atau prinsip dasar pencacahan. Untuk tiga tahap dengan banyak pilihan masing-masing $m$, $n$, dan $k$, jumlah rangkaiannya adalah $m\times n\times k$. Jika jumlah pilihan pada tahap berikutnya bergantung pada pilihan sebelumnya, gunakan jumlah pilihan yang benar-benar tersedia pada setiap cabang, bukan mengalikan angka yang tidak sesuai.</p>
 <p>Misalkan suatu kode terdiri atas dua posisi. Posisi pertama diisi salah satu dari huruf $A$, $B$, atau $C$, sedangkan posisi kedua diisi angka $1$ atau $2$. Setiap huruf dapat dipasangkan dengan kedua angka. Banyak kode yang dapat terbentuk adalah $3\times2=6$, yaitu $A1$, $A2$, $B1$, $B2$, $C1$, dan $C2$.</p>
-<figure style="margin:18px 0 20px">
-<svg viewBox="0 0 560 250" role="img" aria-label="Diagram pohon pencacahan dua tahap: pilihan A, B, atau C pada tahap pertama, lalu pilihan 1 atau 2 pada tahap kedua, menghasilkan enam pasangan" style="display:block;width:100%;height:auto">
-<g fill="none" stroke="#a7a29a" stroke-width="1.6" stroke-linecap="round">
-<path d="M88 124L210 42 M88 124L210 124 M88 124L210 206"/>
-<path d="M210 42L352 20 M210 42L352 64 M210 124L352 108 M210 124L352 152 M210 206L352 196 M210 206L352 238"/>
-</g>
-<g fill="#ffffff" stroke="#6f6b63" stroke-width="1.5">
-<circle cx="88" cy="124" r="24"/>
-<circle cx="210" cy="42" r="19"/><circle cx="210" cy="124" r="19"/><circle cx="210" cy="206" r="19"/>
-</g>
-<g fill="#20201e" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">
-<text x="88" y="129">Mulai</text>
-<text x="210" y="47">A</text><text x="210" y="129">B</text><text x="210" y="211">C</text>
-</g>
-<g fill="#f3f2ee" stroke="#6f6b63" stroke-width="1">
-<rect x="350" y="7" width="54" height="26" rx="5"/><rect x="350" y="51" width="54" height="26" rx="5"/>
-<rect x="350" y="95" width="54" height="26" rx="5"/><rect x="350" y="139" width="54" height="26" rx="5"/>
-<rect x="350" y="183" width="54" height="26" rx="5"/><rect x="350" y="225" width="54" height="22" rx="5"/>
-</g>
-<g fill="#20201e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">
-<text x="377" y="25">A1</text><text x="377" y="69">A2</text>
-<text x="377" y="113">B1</text><text x="377" y="157">B2</text>
-<text x="377" y="201">C1</text><text x="377" y="241">C2</text>
-</g>
-<g fill="#6b6861" font-family="Arial,sans-serif" font-size="12">
-<text x="88" y="166" text-anchor="middle">Tahap 1</text>
-<text x="210" y="240" text-anchor="middle">Pilihan huruf</text>
-<text x="378" y="265" text-anchor="middle">Hasil akhir</text>
-</g>
-</svg>
-<figcaption>Diagram pohon memperlihatkan bahwa setiap pilihan huruf memiliki dua cabang lanjutan. Jumlah hasil akhirnya adalah $3\times2=6$.</figcaption>
-</figure>
+<figure class="mt-reference-visual"><img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Probability_tree.svg" alt="Diagram pohon untuk memperlihatkan cabang kemungkinan kejadian secara bertahap" loading="lazy" decoding="async"><figcaption>Setiap cabang pada diagram pohon mewakili satu kemungkinan lanjutan. Gambar sumber merupakan contoh umum, bukan rangkaian A, B, C pada teks.<small class="mt-image-credit">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Probability_tree.svg" target="_blank" rel="noopener noreferrer">Erzbischof</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></small></figcaption></figure>
 <p>Diagram pohon membantu memeriksa apakah semua rangkaian sudah dihitung. Setiap jalur dari awal sampai akhir mewakili satu hasil. Jika jumlah cabang pada tahap-tahapnya jelas, aturan perkalian dapat digunakan tanpa harus menuliskan seluruh jalur.</p>
 
 <h4>Faktorial</h4>
