@@ -10,7 +10,7 @@
 <div class="pl-article-intro">
   <p>Bayangkan kamu mengukur panjang sebuah pensil. Panjangnya ternyata lebih dari 14 sentimeter, tetapi belum mencapai 15 sentimeter. Menuliskan panjangnya sebagai 14 sentimeter saja belum cukup teliti. Kita membutuhkan bilangan yang dapat menyatakan bagian di antara dua bilangan bulat.</p>
   <p>Di sinilah desimal digunakan. Penulisan 14,6 sentimeter berarti panjang pensil itu 14 sentimeter dan 6 persepuluh sentimeter. Angka 6 di belakang koma bukan angka tambahan tanpa arti. Posisinya menunjukkan ukuran bagian yang sedang kita hitung.</p>
-  <p>Desimal bukan jenis bilangan yang terpisah dari pecahan. Keduanya dapat menyatakan nilai yang sama dengan cara penulisan berbeda. Misalnya, 0,5 sama dengan \\(\frac{5}{10}\\), yang juga sama dengan \\(\frac{1}{2}\\). Perbedaannya terletak pada cara kita menuliskan nilai tersebut.</p>
+  <p>Desimal bukan jenis bilangan yang terpisah dari pecahan. Keduanya dapat menyatakan nilai yang sama dengan cara penulisan berbeda. Misalnya, 0,5 sama dengan \(\frac{5}{10}\), yang juga sama dengan \(\frac{1}{2}\). Perbedaannya terletak pada cara kita menuliskan nilai tersebut.</p>
   <p>Kita akan mempelajari desimal dari dasar: bagaimana sistem nilai tempat bekerja, mengapa nol bisa mengubah nilai ketika diletakkan di posisi yang berbeda, bagaimana menentukan posisi desimal pada garis bilangan, serta bagaimana operasi hitung desimal sebenarnya mengikuti gagasan yang sudah kita kenal dari bilangan bulat dan pecahan.</p>
 </div>
 
@@ -18,7 +18,7 @@
   <h3>1. Mengapa kita membutuhkan desimal?</h3>
   <p>Bilangan bulat sangat baik untuk menghitung benda yang utuh. Kita dapat menyebut ada 3 buku, 12 kursi, atau 25 siswa. Namun, pengukuran tidak selalu menghasilkan bilangan bulat. Tinggi sebuah benda bisa berada di antara 20 dan 21 sentimeter. Waktu tempuh bisa lebih dari 5 menit, tetapi kurang dari 6 menit. Massa sebuah benda juga dapat berada di antara dua angka pada timbangan.</p>
   <p>Pecahan sudah memberi kita cara untuk menuliskan bagian dari satu keseluruhan. Desimal menawarkan cara lain yang sangat teratur: satu keseluruhan dibagi menjadi sepuluh bagian, lalu bagian itu dapat dibagi lagi menjadi sepuluh bagian, dan seterusnya.</p>
-  <p>Misalnya, satu meter terdiri atas 100 sentimeter. Jika satu meter dibagi menjadi sepuluh bagian sama panjang, setiap bagian adalah 10 sentimeter atau \\(\frac{1}{10}\\) meter. Jika satu bagian itu dibagi lagi menjadi sepuluh bagian, setiap bagian kecil bernilai \\(\frac{1}{100}\\) meter, yaitu satu sentimeter.</p>
+  <p>Misalnya, satu meter terdiri atas 100 sentimeter. Jika satu meter dibagi menjadi sepuluh bagian sama panjang, setiap bagian adalah 10 sentimeter atau \(\frac{1}{10}\) meter. Jika satu bagian itu dibagi lagi menjadi sepuluh bagian, setiap bagian kecil bernilai \(\frac{1}{100}\) meter, yaitu satu sentimeter.</p>
   <p>Desimal memudahkan kita menuliskan ukuran seperti 0,1 meter, 0,01 meter, atau 1,25 meter tanpa harus selalu menggunakan bentuk pecahan. Sistem ini sangat berguna dalam pengukuran, perhitungan, sains, teknologi, dan kegiatan sehari-hari.</p>
   <p>Jadi, desimal tidak hanya muncul dalam harga barang. Justru pengukuran panjang, massa, volume, dan waktu membantu kita melihat bahwa desimal merupakan cara umum untuk menyatakan besaran yang tidak selalu utuh.</p>
 </section>
@@ -31,7 +31,7 @@
   \[
   1 = 10\times0{,}1
   = 100\times0{,}01
-  = 1.000\times0{,}001
+  = 1000\times0{,}001
   \]
   <p>Satu satuan dapat dibagi menjadi 10 persepuluhan. Satu persepuluhan dapat dibagi menjadi 10 perseratusan. Satu perseratusan dapat dibagi menjadi 10 perseribuan. Pola pembagian sepuluh ini terus berlanjut.</p>
   <p>Itulah alasan sistem ini disebut sistem desimal atau sistem berbasis sepuluh. Kata desimal berkaitan dengan sepuluh. Nilai tempat di sebelah kanan satuan merupakan pecahan satuan yang penyebutnya berupa pangkat sepuluh.</p>
@@ -93,10 +93,10 @@
     <table class="pl-place-table">
       <thead><tr><th>Desimal</th><th>Bentuk pecahan</th><th>Makna</th></tr></thead>
       <tbody>
-        <tr><td>0,4</td><td>\\(\frac{4}{10}\\)</td><td>Empat persepuluh</td></tr>
-        <tr><td>0,27</td><td>\\(\frac{27}{100}\\)</td><td>Dua puluh tujuh perseratus</td></tr>
-        <tr><td>0,125</td><td>\\(\frac{125}{1.000}\\)</td><td>Seratus dua puluh lima perseribu</td></tr>
-        <tr><td>2,35</td><td>\\(2\frac{35}{100}\\)</td><td>Dua satuan dan tiga puluh lima perseratus</td></tr>
+        <tr><td>0,4</td><td>\(\frac{4}{10}\)</td><td>Empat persepuluh</td></tr>
+        <tr><td>0,27</td><td>\(\frac{27}{100}\)</td><td>Dua puluh tujuh perseratus</td></tr>
+        <tr><td>0,125</td><td>\(\frac{125}{1000}\)</td><td>Seratus dua puluh lima perseribu</td></tr>
+        <tr><td>2,35</td><td>\(2\frac{35}{100}\)</td><td>Dua satuan dan tiga puluh lima perseratus</td></tr>
       </tbody>
     </table>
   </div>
@@ -111,8 +111,8 @@
   \frac{3}{4}=3\div4=0{,}75
   \]
   <p>Karena pembagian 3 oleh 4 tidak menghasilkan bilangan bulat, kita dapat menambahkan nol di belakang koma dan melanjutkan pembagian. Hasilnya 0,75.</p>
-  <p>Tidak semua pecahan menghasilkan desimal yang berhenti. Satu per tiga menghasilkan 0,333... dengan angka 3 yang terus berulang. Nilai seperti ini disebut desimal berulang. Pecahan \\(\frac{1}{6}\\), misalnya, menghasilkan 0,1666... . Tiga titik menunjukkan bahwa pola angka tersebut berlanjut tanpa akhir.</p>
-  <p>Untuk pecahan yang sudah disederhanakan, desimalnya berhenti jika penyebut hanya mempunyai faktor prima 2 dan 5. Contohnya, penyebut 20 dapat ditulis sebagai \\(2^2\times5\\), sehingga pecahan berpenyebut 20 dapat diubah menjadi desimal yang berhenti. Jika penyebut mengandung faktor prima lain, hasilnya akan berulang.</p>
+  <p>Tidak semua pecahan menghasilkan desimal yang berhenti. Satu per tiga menghasilkan 0,333... dengan angka 3 yang terus berulang. Nilai seperti ini disebut desimal berulang. Pecahan \(\frac{1}{6}\), misalnya, menghasilkan 0,1666... . Tiga titik menunjukkan bahwa pola angka tersebut berlanjut tanpa akhir.</p>
+  <p>Untuk pecahan yang sudah disederhanakan, desimalnya berhenti jika penyebut hanya mempunyai faktor prima 2 dan 5. Contohnya, penyebut 20 dapat ditulis sebagai \(2^2\times5\), sehingga pecahan berpenyebut 20 dapat diubah menjadi desimal yang berhenti. Jika penyebut mengandung faktor prima lain, hasilnya akan berulang.</p>
 </section>
 
 <section id="pl-desimal-garis">
@@ -158,7 +158,7 @@
   \[
   7{,}342 \approx 7{,}34
   \]
-  <p>Simbol \\(\approx\\) berarti “kira-kira sama dengan”, bukan sama persis. Pembulatan mengubah nilai menjadi pendekatan yang lebih sederhana. Karena itu, kita perlu tahu seberapa teliti hasil yang dibutuhkan sebelum menentukan tempat pembulatannya.</p>
+  <p>Simbol \(\approx\) berarti “kira-kira sama dengan”, bukan sama persis. Pembulatan mengubah nilai menjadi pendekatan yang lebih sederhana. Karena itu, kita perlu tahu seberapa teliti hasil yang dibutuhkan sebelum menentukan tempat pembulatannya.</p>
   <p>Garis bilangan dapat digunakan untuk memeriksa hasil. Bilangan 2,72 lebih dekat ke 3 daripada ke 2, sehingga pembulatan ke satuan terdekat adalah 3. Untuk pembulatan ke persepuluhan, 2,72 lebih dekat ke 2,7 daripada ke 2,8, sehingga hasilnya 2,7.</p>
 </section>
 
