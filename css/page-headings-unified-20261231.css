@@ -1,0 +1,86 @@
+/* Shared page-heading icons: Perpustakaan is the visual reference. */
+#materi .pl-page-head h1 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+#materi .pl-page-title-icon,
+:is(#materi, #setup, #tryout, #pengaturan, #laporan-admin) .ikon-judul-halaman,
+#rekomendasi .rek-page-heading h1 svg,
+#bank .bank-page-icon,
+#koleksi .koleksi-page-title > svg,
+#statistik .stat-page-icon {
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  margin: 0 !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vertical-align: middle !important;
+}
+
+#materi .pl-page-title-icon {
+  color: inherit !important;
+}
+
+#materi .mt-head h2,
+#setup .mt-head h2,
+#tryout .page-head h2,
+#pengaturan .page-head h2,
+#laporan-admin .page-head h2 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+#rekomendasi .rek-page-heading h1,
+#bank .bank-page-title,
+#koleksi .koleksi-page-title,
+#statistik .stat-page-title {
+  gap: 10px;
+}
+
+/* Android: Pengaturan title stays anchored to the content's left edge. */
+@media (max-width: 760px) {
+  #pengaturan #set-hub > .page-head {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    flex-direction: column !important;
+    width: 100%;
+    gap: 8px !important;
+    text-align: left !important;
+  }
+
+  #pengaturan #set-hub > .page-head > div {
+    display: block;
+    align-self: flex-start !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #pengaturan #set-hub > .page-head h2 {
+    display: flex !important;
+    align-self: flex-start !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    max-width: 100%;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #pengaturan #set-hub > .page-head p {
+    margin: 6px 0 0 !important;
+    text-align: left !important;
+  }
+}
