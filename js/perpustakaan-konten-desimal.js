@@ -121,6 +121,10 @@
   <p>Setiap langkah di antara dua tanda berurutan bernilai 0,1. Dengan demikian, 0,3 berada di sebelah kiri 0,4, sedangkan 0,5 berada di sebelah kanannya. Semakin ke kanan, nilai bilangan semakin besar.</p>
   <p>Untuk menempatkan 0,43, kita perlu memperbesar satu interval persepuluhan. Jarak dari 0,4 ke 0,5 dapat dibagi lagi menjadi sepuluh bagian sama panjang. Setiap bagian kecil bernilai 0,01. Nilai 0,43 berada tiga langkah perseratus setelah 0,4.</p>
   <p>Gagasan ini dapat dilanjutkan ke perseribuan. Jarak antara 0,43 dan 0,44 dapat dibagi menjadi sepuluh bagian lagi. Setiap bagian bernilai 0,001. Semakin banyak tempat desimal, semakin teliti posisi yang dapat kita nyatakan.</p>
+  <figure class="pl-web-visual">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Number_line_method.svg" alt="Garis bilangan yang menampilkan urutan posisi bilangan pada satu garis" loading="lazy" decoding="async">
+    <figcaption>Garis bilangan oleh Phlsph7, CC0 1.0. Interval antara dua bilangan dapat dibagi lagi menjadi sepuluh bagian untuk menandai persepuluhan, perseratusan, dan nilai yang lebih teliti.</figcaption>
+  </figure>
   <p>Garis bilangan juga membantu memahami desimal yang lebih besar dari 1. Bilangan 2,6 berada di antara 2 dan 3, sedangkan 12,6 berada di antara 12 dan 13. Bagian di belakang koma menunjukkan pecahan dari satu satuan pada posisi bilangan bulat tersebut.</p>
   <p>Jangan menganggap angka di belakang koma sebagai deretan bilangan baru yang terpisah. 0,8 bukan “delapan” yang ditempel setelah koma. Nilainya delapan persepuluh, sehingga berada lebih dekat ke 1 daripada ke 0.</p>
 </section>
