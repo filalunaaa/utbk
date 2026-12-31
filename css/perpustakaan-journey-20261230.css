@@ -581,7 +581,7 @@
 
 /* Pra-Bilangan: one reading card for concept, representation, and explanation. */
 #materi .pl-concept-content-card {
-  width: 100%; max-width: 968px; margin: 0 auto; padding: 24px;
+  width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px;
   border: 1px solid var(--materi-line, #EAE7E1); border-radius: 22px;
   background: var(--materi-surface, #FFFFFF); color: var(--materi-ink, #141413);
   box-shadow: 0 1px 2px rgba(20,20,19,.025);
