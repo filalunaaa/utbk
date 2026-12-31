@@ -19,14 +19,12 @@
   <p>Misalnya, satu kue dibagi menjadi empat bagian sama besar. Satu bagian bernilai \(\frac{1}{4}\) dari kue tersebut. Jika dua bagian diambil, jumlahnya \(\frac{2}{4}\). Di sini, satu kue menjadi <em>keseluruhan acuan</em>. Tanpa mengetahui apa yang dianggap sebagai satu keseluruhan, kita belum dapat menafsirkan nilai pecahan dengan tepat.</p>
   <p>Pecahan juga dapat menunjukkan hasil pembagian. Jika tiga roti dibagikan sama rata kepada empat orang, setiap orang memperoleh \(3\div4=\frac{3}{4}\) roti. Artinya, pecahan tidak hanya muncul ketika satu benda dipotong; pecahan juga muncul ketika jumlah benda dibagi rata.</p>
   <p>Gagasan ketiga adalah pecahan sebagai ukuran. Pada garis bilangan, \(\frac{3}{4}\) menunjukkan suatu posisi yang berjarak tiga satuan seperempat dari nol. Posisi ini tetap sama meskipun kita tidak sedang membicarakan roti, kue, atau benda yang dapat dipotong.</p>
-  <div class="pl-callout">
-    <strong>Tiga cara membaca pecahan</strong>
-    <ul>
-      <li><strong>Bagian dari keseluruhan:</strong> dua dari lima bagian yang sama besar, yaitu \(\frac{2}{5}\).</li>
-      <li><strong>Hasil pembagian:</strong> tiga dibagi empat, yaitu \(3\div4=\frac{3}{4}\).</li>
-      <li><strong>Ukuran atau posisi:</strong> nilai yang terletak tiga perempat satuan dari nol, yaitu \(\frac{3}{4}\).</li>
-    </ul>
-  </div>
+  <h4>Tiga cara membaca pecahan</h4>
+  <ul>
+    <li><strong>Bagian dari keseluruhan:</strong> dua dari lima bagian yang sama besar, yaitu \(\frac{2}{5}\).</li>
+    <li><strong>Hasil pembagian:</strong> tiga dibagi empat, yaitu \(3\div4=\frac{3}{4}\).</li>
+    <li><strong>Ukuran atau posisi:</strong> nilai yang terletak tiga perempat satuan dari nol, yaitu \(\frac{3}{4}\).</li>
+  </ul>
   <p>Ketika membaca soal, tentukan dahulu keseluruhan atau satuan acuannya. Seperempat dari satu meter tentu berbeda dari seperempat dari empat meter. Nilai pecahannya dapat sama, tetapi besaran yang diwakilinya bergantung pada satuan yang digunakan.</p>
 </section>
 
