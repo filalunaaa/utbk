@@ -67,7 +67,7 @@ body[data-hal="materi"] .bottomnav .nav-link.nl.aktif svg {
 }
 #materi .mt-head h2 .ikon-judul-halaman {
   width: 23px; height: 23px; flex: 0 0 23px;
-  fill: none; stroke: var(--materi-accent); stroke-width: 1.8;
+  fill: none; stroke: var(--materi-ink, #141413); stroke-width: 1.8;
 }
 #materi .mt-head p {
   max-width: 690px;
