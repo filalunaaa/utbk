@@ -29,8 +29,8 @@ const FEEDS = [
 ];
 
 
-const FRONTEND_COMMIT = "2ae283d98b84fb6410b572116f863a5661b7e5a4";
-const FRONTEND_BUILD = "library-selector-spacing-20261231-01";
+const FRONTEND_COMMIT = "0daff5e534c80fead3c4b0002d55c2ebd3db01e0";
+const FRONTEND_BUILD = "rumpun-card-overflow-20261231-01";
 // Perpustakaan progress is stored per concept after its reading-end marker is reached.
 // Frontend source pin must be a Git commit SHA (never a file/blob SHA).
 
