@@ -133,6 +133,27 @@
           { id: 'urutan-operasi', sectionId: 'pl-operasi-urutan', title: 'Urutan operasi hitung', detail: 'Membaca ekspresi yang memuat lebih dari satu operasi.' },
           { id: 'ekspresi-persamaan', sectionId: 'pl-operasi-bentuk', title: 'Dari persoalan menjadi ekspresi dan persamaan', detail: 'Menerjemahkan hubungan kuantitas ke dalam bentuk matematika.' }
         ]
+      },
+      faktor: {
+        eyebrow: 'MODUL FUNDAMENTAL',
+        title: 'Faktor dan Kelipatan',
+        summary: 'Mengenali hubungan perkalian melalui faktor dan kelipatan, bilangan prima, faktorisasi prima, FPB, serta KPK.',
+        concepts: [
+          { id: 'faktor-makna', sectionId: 'pl-faktor-makna', title: 'Dua cara melihat hubungan perkalian', detail: 'Memahami faktor dan kelipatan sebagai dua arah dari hubungan perkalian.' },
+          { id: 'faktor-pasangan', sectionId: 'pl-faktor-pasangan', title: 'Menentukan faktor dan pasangan faktor', detail: 'Menyusun semua pasangan faktor tanpa melewatkan kemungkinan.' },
+          { id: 'faktor-kelipatan', sectionId: 'pl-faktor-kelipatan', title: 'Menentukan kelipatan suatu bilangan', detail: 'Mengenali pola kelipatan dan kelipatan persekutuan.' },
+          { id: 'faktor-keterbagian', sectionId: 'pl-faktor-keterbagian', title: 'Keterbagian dan aturan pemeriksaan cepat', detail: 'Menggunakan aturan keterbagian untuk memeriksa faktor.' },
+          { id: 'faktor-prima', sectionId: 'pl-faktor-prima', title: 'Bilangan prima dan komposit', detail: 'Membedakan bilangan berdasarkan banyaknya faktor positif.' },
+          { id: 'faktorisasi-prima', sectionId: 'pl-faktorisasi-prima', title: 'Faktorisasi prima', detail: 'Menguraikan bilangan menjadi perkalian faktor-faktor prima.' },
+          { id: 'fpb-konsep', sectionId: 'pl-fpb-konsep', title: 'Faktor Persekutuan Terbesar', detail: 'Menentukan faktor yang sama dan memilih yang terbesar.' },
+          { id: 'kpk-konsep', sectionId: 'pl-kpk-konsep', title: 'Kelipatan Persekutuan Terkecil', detail: 'Menemukan kelipatan positif terkecil yang dimiliki bersama.' },
+          { id: 'fpb-kpk-prima', sectionId: 'pl-fpb-kpk-prima', title: 'FPB dan KPK melalui faktorisasi prima', detail: 'Memilih pangkat terkecil untuk FPB dan terbesar untuk KPK.' },
+          { id: 'fpb-atau-kpk', sectionId: 'pl-fpb-atau-kpk', title: 'Memilih FPB atau KPK dalam masalah', detail: 'Membedakan persoalan pembagian merata dan kejadian berulang.' },
+          { id: 'faktor-strategi', sectionId: 'pl-faktor-strategi', title: 'Strategi lain dan hubungan FPB-KPK', detail: 'Mengenal algoritma Euclid dan hubungan hasil kali FPB-KPK.' },
+          { id: 'faktor-kesalahan', sectionId: 'pl-faktor-kesalahan', title: 'Kesalahan yang sering terjadi', detail: 'Mengenali kekeliruan konsep dan memperbaiki strategi.' },
+          { id: 'faktor-ringkasan', sectionId: 'pl-faktor-ringkasan', title: 'Menghubungkan seluruh gagasan', detail: 'Merangkum hubungan faktor, kelipatan, FPB, dan KPK.' },
+          { id: 'faktor-istilah', sectionId: 'pl-faktor-istilah', title: 'Istilah penting dan rujukan belajar', detail: 'Mengenali istilah pokok dan sumber untuk belajar lebih lanjut.' }
+        ]
       }
     };
 
@@ -157,6 +178,7 @@
     }
     collectStageArticle('bilangan', 'bilangan');
     collectStageArticle('operasi', 'operasi');
+    collectStageArticle('faktor', 'faktor');
 
 const page = document.createElement('div');
     page.className = 'pl-library';
@@ -237,6 +259,11 @@ const page = document.createElement('div');
                 '<span class="pl-path-index">04</span>',
                 '<div class="pl-path-copy"><h3>Operasi Hitung</h3><p>Memahami bagaimana bilangan digabungkan, dibandingkan, dikalikan, dan dibagi—serta hubungan di antara empat operasi dasar</p><span class="pl-path-status" data-pl-path-status="operasi">Setelah Bilangan</span></div>',
                 '<button class="pl-path-open" type="button" data-pl-open-stage="operasi" aria-label="Buka tahap Operasi Hitung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
+              '</article>',
+              '<article class="pl-path-item pl-path-upcoming" id="pl-path-faktor">',
+                '<span class="pl-path-index">05</span>',
+                '<div class="pl-path-copy"><h3>Faktor dan Kelipatan</h3><p>Memahami keterbagian, bilangan prima, faktorisasi prima, FPB, dan KPK sebagai dasar penguasaan pecahan</p><span class="pl-path-status" data-pl-path-status="faktor">Setelah Operasi Hitung</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="faktor" aria-label="Buka tahap Faktor dan Kelipatan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
             '</div>',
           '</section>',
@@ -389,11 +416,19 @@ const page = document.createElement('div');
       const prabilangan = getStageProgress('prabilangan');
       const bilangan = getStageProgress('bilangan');
       const operasi = getStageProgress('operasi');
+      const faktor = getStageProgress('faktor');
       const pathStates = [
         { id: 'prabilangan', progress: prabilangan, initial: 'Tahap berikutnya' },
         { id: 'bilangan', progress: bilangan, initial: 'Setelah Pra-Bilangan' },
-        { id: 'operasi', progress: operasi, initial: 'Setelah Bilangan' }
+        { id: 'operasi', progress: operasi, initial: 'Setelah Bilangan' },
+        { id: 'faktor', progress: faktor, initial: 'Setelah Operasi Hitung' }
       ];
+      const stageLabels = {
+        prabilangan: 'Pra-Bilangan',
+        bilangan: 'Bilangan',
+        operasi: 'Operasi Hitung',
+        faktor: 'Faktor dan Kelipatan'
+      };
       let currentAssigned = false;
       pathStates.forEach(({ id, progress, initial }) => {
         const item = page.querySelector('#pl-path-' + id);
@@ -420,8 +455,8 @@ const page = document.createElement('div');
             ? '<span aria-hidden="true">✓</span>'
             : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
           button.setAttribute('aria-label', progress.complete
-            ? 'Buka kembali tahap ' + (id === 'prabilangan' ? 'Pra-Bilangan' : 'Bilangan') + ' yang sudah selesai'
-            : 'Buka tahap ' + (id === 'prabilangan' ? 'Pra-Bilangan' : 'Bilangan'));
+            ? 'Buka kembali tahap ' + stageLabels[id] + ' yang sudah selesai'
+            : 'Buka tahap ' + stageLabels[id]);
         }
       });
     }
