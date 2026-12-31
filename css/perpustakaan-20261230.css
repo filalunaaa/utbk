@@ -375,11 +375,8 @@
   background: var(--materi-canvas, #F9F8F6);
 }
 #materi .pl-article .pl-figure.pl-numberline-figure {
-  margin: 16px 0 18px;
-  padding: 12px 16px;
-}
-#materi .pl-article .pl-figure.pl-numberline-figure .pl-figure-heading {
-  margin-bottom: 4px;
+  margin: 14px 0 16px;
+  padding: 8px 12px 10px;
 }
 #materi .pl-article .pl-figure-heading {
   margin: 0 0 12px;
@@ -480,46 +477,29 @@
 #materi .pl-article .pl-numberline-control {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 16px;
+  grid-template-rows: auto auto;
+  gap: 4px 12px;
   align-items: center;
-  padding-top: 4px;
-}
-#materi .pl-numberline-control label {
-  color: var(--materi-ink, #141413);
-  font: 500 14.9px/1.4 "Fredoka", system-ui, sans-serif;
+  padding-top: 0;
 }
 #materi .pl-numberline-control output {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin: 0;
   color: var(--materi-ink, #141413);
   font: 500 23px/1.2 "Fredoka", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 #materi .pl-numberline-control input[type="range"] {
   grid-column: 1 / -1;
+  grid-row: 2;
   width: 100%;
   height: 18px;
   min-height: 18px;
   margin: 0;
   accent-color: var(--materi-ink, #141413);
   cursor: ew-resize;
-}
-#materi .pl-numberline-control .pl-range-ends {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-width: 0;
-  margin: 0;
-  color: var(--materi-muted, #6E6D68);
-  font: 400 13px/1.4 "Fredoka", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-#materi .pl-numberline-control [data-pl-numberline-description] {
-  grid-column: 1 / -1;
-  min-width: 0;
-  margin: 4px 0 0;
-  color: #4D4B45;
-  font: 400 14px/1.6 "Fredoka", system-ui, sans-serif;
-  overflow-wrap: normal;
 }
 #materi .pl-article .pl-glossary {
   margin: 10px 0 18px;
