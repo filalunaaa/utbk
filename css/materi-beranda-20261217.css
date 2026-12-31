@@ -1541,3 +1541,50 @@ body[data-hal="materi"] #materi .mt-alat > #mt-cari:focus {
     max-width: 100% !important;
   }
 }
+
+
+/* Jelajahi Materi: keep rumpun rows contained inside the left navigation card.
+   Long category names wrap in their own column instead of overflowing toward
+   the adjacent detail card. */
+body[data-hal="materi"] #materi .mt-nav {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+body[data-hal="materi"] #materi .mt-nav .mt-tree,
+body[data-hal="materi"] #materi .mt-nav .mt-tree > li,
+body[data-hal="materi"] #materi .mt-nav .mt-r > .mt-row {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+body[data-hal="materi"] #materi .mt-nav .mt-r > .mt-row .mt-nama {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  grid-template-columns: 8px 28px minmax(0, 1fr) max-content !important;
+  column-gap: 6px !important;
+  padding-inline: 6px !important;
+  box-sizing: border-box !important;
+}
+body[data-hal="materi"] #materi .mt-nav .mt-r > .mt-row .mt-nama .tx {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+body[data-hal="materi"] #materi .mt-nav .mt-r > .mt-row .mt-n {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  font-size: 10px !important;
+}
+body[data-hal="materi"] #materi .mt-nav .mt-rumpun-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
