@@ -177,6 +177,30 @@
           { id: 'pecahan-ringkasan', sectionId: 'pl-pecahan-ringkasan', title: 'Menyatukan makna dan cara menghitung', detail: 'Hubungkan gagasan pecahan melalui satu persoalan utuh.' },
           { id: 'pecahan-istilah', sectionId: 'pl-pecahan-istilah', title: 'Istilah yang akan sering digunakan', detail: 'Pahami istilah matematika yang muncul dalam modul ini.' }
         ]
+      },
+      desimal: {
+        eyebrow: 'MODUL FUNDAMENTAL',
+        title: 'Desimal',
+        summary: 'Memahami desimal sebagai perluasan sistem nilai tempat berbasis sepuluh, lalu menggunakannya untuk membandingkan, membulatkan, mengukur, dan menghitung.',
+        concepts: [
+          { id: 'desimal-kebutuhan', sectionId: 'pl-desimal-kebutuhan', title: 'Mengapa kita membutuhkan desimal?', detail: 'Melihat bagaimana bilangan dapat menyatakan ukuran yang tidak utuh.' },
+          { id: 'desimal-sistem', sectionId: 'pl-desimal-sistem', title: 'Sistem bilangan berbasis sepuluh', detail: 'Memahami hubungan setiap nilai tempat di kiri dan kanan satuan.' },
+          { id: 'desimal-nilai-tempat', sectionId: 'pl-desimal-nilai-tempat', title: 'Membaca nilai tempat desimal', detail: 'Mengenali persepuluhan, perseratusan, perseribuan, dan nilai setiap digit.' },
+          { id: 'desimal-nol', sectionId: 'pl-desimal-nol', title: 'Nol sebagai penanda tempat', detail: 'Membedakan nol di tengah dan nol di ujung kanan bilangan desimal.' },
+          { id: 'desimal-pecahan', sectionId: 'pl-desimal-pecahan', title: 'Hubungan desimal dan pecahan', detail: 'Mengubah bentuk penulisan tanpa mengubah nilai bilangan.' },
+          { id: 'desimal-garis', sectionId: 'pl-desimal-garis', title: 'Desimal pada garis bilangan', detail: 'Menentukan posisi persepuluhan, perseratusan, dan perseribuan.' },
+          { id: 'desimal-banding', sectionId: 'pl-desimal-banding', title: 'Membandingkan dan mengurutkan desimal', detail: 'Membandingkan nilai tempat dari kiri ke kanan.' },
+          { id: 'desimal-pembulatan', sectionId: 'pl-desimal-pembulatan', title: 'Pembulatan dan perkiraan', detail: 'Menentukan nilai pendekatan sesuai ketelitian yang diperlukan.' },
+          { id: 'desimal-tambah-kurang', sectionId: 'pl-desimal-tambah-kurang', title: 'Penjumlahan dan pengurangan desimal', detail: 'Menyelaraskan nilai tempat sebelum menghitung.' },
+          { id: 'desimal-perkalian', sectionId: 'pl-desimal-perkalian', title: 'Perkalian desimal', detail: 'Memahami hasil perkalian melalui pecahan persepuluhan.' },
+          { id: 'desimal-pembagian-bulat', sectionId: 'pl-desimal-pembagian-bulat', title: 'Pembagian desimal dengan bilangan bulat', detail: 'Membagi bagian desimal dengan tetap menjaga nilai tempatnya.' },
+          { id: 'desimal-pembagian-desimal', sectionId: 'pl-desimal-pembagian-desimal', title: 'Pembagian desimal dengan desimal', detail: 'Mengubah pembagi menjadi bilangan bulat dengan faktor yang sama.' },
+          { id: 'desimal-pangkat-sepuluh', sectionId: 'pl-desimal-pangkat-sepuluh', title: 'Operasi dengan pangkat sepuluh', detail: 'Memahami perubahan nilai tempat saat dikali atau dibagi 10, 100, dan 1.000.' },
+          { id: 'desimal-penerapan', sectionId: 'pl-desimal-penerapan', title: 'Desimal dalam pengukuran', detail: 'Menggunakan desimal untuk menyatakan panjang, massa, volume, dan harga.' },
+          { id: 'desimal-kesalahan', sectionId: 'pl-desimal-kesalahan', title: 'Kekeliruan yang sering muncul', detail: 'Memeriksa kesalahan membaca digit, nol, dan operasi hitung.' },
+          { id: 'desimal-ringkasan', sectionId: 'pl-desimal-ringkasan', title: 'Menyatukan seluruh gagasan', detail: 'Menghubungkan nilai tempat, pecahan, dan operasi desimal.' },
+          { id: 'desimal-istilah', sectionId: 'pl-desimal-istilah', title: 'Istilah penting', detail: 'Mengenali istilah yang digunakan sepanjang modul.' }
+        ]
       }
     };
 
@@ -203,6 +227,7 @@
     collectStageArticle('operasi', 'operasi');
     collectStageArticle('faktor', 'faktor');
     collectStageArticle('pecahan', 'pecahan');
+    collectStageArticle('desimal', 'desimal');
 
 const page = document.createElement('div');
     page.className = 'pl-library';
@@ -293,6 +318,11 @@ const page = document.createElement('div');
                 '<span class="pl-path-index">06</span>',
                 '<div class="pl-path-copy"><h3>Pecahan</h3><p>Memahami pecahan sebagai bilangan, membandingkan nilainya, dan menggunakannya dalam operasi serta persoalan sehari-hari</p><span class="pl-path-status" data-pl-path-status="pecahan">Setelah Faktor dan Kelipatan</span></div>',
                 '<button class="pl-path-open" type="button" data-pl-open-stage="pecahan" aria-label="Buka tahap Pecahan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
+              '</article>',
+              '<article class="pl-path-item pl-path-upcoming" id="pl-path-desimal">',
+                '<span class="pl-path-index">07</span>',
+                '<div class="pl-path-copy"><h3>Desimal</h3><p>Memahami nilai tempat berbasis sepuluh, membandingkan dan membulatkan bilangan, serta melakukan operasi desimal</p><span class="pl-path-status" data-pl-path-status="desimal">Setelah Pecahan</span></div>',
+                '<button class="pl-path-open" type="button" data-pl-open-stage="desimal" aria-label="Buka tahap Desimal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>',
               '</article>',
             '</div>',
           '</section>',
@@ -447,19 +477,22 @@ const page = document.createElement('div');
       const operasi = getStageProgress('operasi');
       const faktor = getStageProgress('faktor');
       const pecahan = getStageProgress('pecahan');
+      const desimal = getStageProgress('desimal');
       const pathStates = [
         { id: 'prabilangan', progress: prabilangan, initial: 'Tahap berikutnya' },
         { id: 'bilangan', progress: bilangan, initial: 'Setelah Pra-Bilangan' },
         { id: 'operasi', progress: operasi, initial: 'Setelah Bilangan' },
         { id: 'faktor', progress: faktor, initial: 'Setelah Operasi Hitung' },
-        { id: 'pecahan', progress: pecahan, initial: 'Setelah Faktor dan Kelipatan' }
+        { id: 'pecahan', progress: pecahan, initial: 'Setelah Faktor dan Kelipatan' },
+        { id: 'desimal', progress: desimal, initial: 'Setelah Pecahan' }
       ];
       const stageLabels = {
         prabilangan: 'Pra-Bilangan',
         bilangan: 'Bilangan',
         operasi: 'Operasi Hitung',
         faktor: 'Faktor dan Kelipatan',
-        pecahan: 'Pecahan'
+        pecahan: 'Pecahan',
+        desimal: 'Desimal'
       };
       let currentAssigned = false;
       pathStates.forEach(({ id, progress, initial }) => {
@@ -722,7 +755,8 @@ const page = document.createElement('div');
       const modules = [
         { id: 'bilangan', name: 'Mengenal Bilangan' },
         { id: 'operasi', name: 'Operasi Hitung' },
-        { id: 'pecahan', name: 'Pecahan, Desimal, dan Persen' },
+        { id: 'pecahan', name: 'Pecahan' },
+        { id: 'desimal', name: 'Desimal' },
         { id: 'faktor', name: 'Faktor dan Kelipatan' },
         { id: 'rasio', name: 'Perbandingan dan Proporsi' },
         { id: 'pangkat', name: 'Pangkat dan Akar' },
