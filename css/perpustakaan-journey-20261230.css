@@ -12,9 +12,23 @@
   border: 0;
 }
 #materi .pl-page-head h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--materi-ink, #141413);
   font: 600 clamp(29px, 3vw, 36px)/1.16 "Fredoka", system-ui, sans-serif;
   letter-spacing: -.02em;
+}
+#materi .pl-page-title-icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 #materi .pl-page-head p {
   margin: 7px 0 0;
@@ -23,7 +37,7 @@
 }
 #materi .pl-tabs {
   gap: 4px;
-  border-bottom: 1px solid var(--materi-line, #EAE7E1);
+  border-bottom: 0;
 }
 #materi .pl-tab {
   min-height: 46px;
@@ -475,6 +489,7 @@
   #materi .pl-library { gap: 14px; }
   #materi .pl-page-head { padding-bottom: 10px; }
   #materi .pl-page-head h1 { font-size: 30px; }
+  #materi .pl-page-title-icon { width: 25px; height: 25px; flex-basis: 25px; }
   #materi .pl-page-head p { font-size: 15px; }
   #materi .pl-tabs { min-height: 44px; }
   #materi .pl-tab { flex: 1 1 0; min-height: 44px; padding: 9px 7px; font-size: 15px; }
@@ -789,4 +804,25 @@
   margin: 0;
   padding: 0;
   pointer-events: none;
+}
+
+
+/* The catalogue view keeps its subject selector, without a duplicate page title or divider. */
+#materi .pl-browse-view > .mt-head.mt-head-subtes-only {
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-direction: row !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#materi .pl-browse-view > .mt-head.mt-head-subtes-only > #mt-subtes {
+  margin: 0 !important;
+}
+@media (max-width: 899px) {
+  #materi .pl-browse-view > .mt-head.mt-head-subtes-only {
+    align-items: center !important;
+    flex-direction: row !important;
+  }
 }
